@@ -206,9 +206,6 @@ odx_odxequities_pts_itch_v2_2.buy_sell_indicator = {}
 -- Size: Buy Sell Indicator
 odx_odxequities_pts_itch_v2_2.buy_sell_indicator.size = 1
 
--- Parse: Buy Sell Indicator
-odx_odxequities_pts_itch_v2_2.buy_sell_indicator.parse = TvbRange.string
-
 -- Display: Buy Sell Indicator
 odx_odxequities_pts_itch_v2_2.buy_sell_indicator.labels = {
   ["B"] = "Buy Sell Indicator: Buy (B)",
@@ -223,8 +220,21 @@ end
 odx_odxequities_pts_itch_v2_2.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxequities_pts_itch_v2_2.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = odx_odxequities_pts_itch_v2_2.buy_sell_indicator.parse(range)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = odx_odxequities_pts_itch_v2_2.buy_sell_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Buy Sell Indicator: No Value"
+  end
 
   tree.add(parent, omi_odx_odxequities_pts_itch_v2_2.fields.buy_sell_indicator, range, value, display)
 
