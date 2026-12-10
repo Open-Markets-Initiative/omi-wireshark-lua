@@ -124,6 +124,8 @@ omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_02 = ProtoFi
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_1 = ProtoField.new("Reserved 1", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved1", ftypes.BYTES, nil, nil, nil, "This will always be zero (0).")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_10 = ProtoField.new("Reserved 10", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved10", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_14 = ProtoField.new("Reserved 14", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved14", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_16 = ProtoField.new("Reserved 16", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved For Future Use")
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_23 = ProtoField.new("Reserved 23", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved23", ftypes.BYTES, nil, nil, nil, "Reserved For Future Use")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_37 = ProtoField.new("Reserved 37", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved37", ftypes.UINT8, nil, base.DEC, 0xF8, "Reserved for future use")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_4 = ProtoField.new("Reserved 4", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_47 = ProtoField.new("Reserved 47", "lseg.millennium.nativetradinggateway.ntgi.v21.2.reserved47", ftypes.UINT8, nil, base.DEC, 0xF0, "Reserved for future use")
@@ -3658,6 +3660,62 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_14.dissect = function(b
 end
 
 -----------------------------------------------------------------------
+-- Reserved 16: Reserved For Future Use
+
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16 = {}
+
+-- Size: Reserved 16
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.size = 16
+
+-- Parse: Reserved 16
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.parse = TvbRange.bytes
+
+-- Display: Reserved 16
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.display = function(value)
+  return "Reserved 16: "..value
+end
+
+-- Dissect: Reserved 16
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.dissect = function(buffer, offset, packet, parent)
+  local length = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.size
+  local range = buffer(offset, length)
+  local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.parse(range):tohex(false, " ")
+  local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_16, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 23: Reserved For Future Use
+
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23 = {}
+
+-- Size: Reserved 23
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.size = 23
+
+-- Parse: Reserved 23
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.parse = TvbRange.bytes
+
+-- Display: Reserved 23
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.display = function(value)
+  return "Reserved 23: "..value
+end
+
+-- Dissect: Reserved 23
+lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.dissect = function(buffer, offset, packet, parent)
+  local length = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.size
+  local range = buffer(offset, length)
+  local value = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.parse(range):tohex(false, " ")
+  local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reserved_23, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_4 = {}
@@ -5198,7 +5256,8 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.size =
   lseg_millennium_nativetradinggateway_ntgi_v21_2.investment_decision_maker.size + 
   lseg_millennium_nativetradinggateway_ntgi_v21_2.executing_trader.size + 
   lseg_millennium_nativetradinggateway_ntgi_v21_2.mi_fid_flags.size + 
-  lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.size
+  lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.size + 
+  lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.size
 
 -- Display: Rfq Quote Message
 lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.display = function(packet, parent, length)
@@ -5271,6 +5330,13 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_quote_message.fields = funct
 
   -- Party Role Qualifiers: Struct of 4 fields
   index, party_role_qualifiers = lseg_millennium_nativetradinggateway_ntgi_v21_2.party_role_qualifiers.dissect(buffer, index, packet, parent)
+
+  -- Reserved 16: String
+  if show.padding then
+    index, reserved_16 = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.dissect(buffer, index, packet, parent)
+  else
+    index = index + lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_16.size
+  end
 
   return index
 end
@@ -5503,7 +5569,8 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.size =
   lseg_millennium_nativetradinggateway_ntgi_v21_2.expire_time_milliseconds.size + 
   lseg_millennium_nativetradinggateway_ntgi_v21_2.auto_rfq_exec_strategy.size + 
   lseg_millennium_nativetradinggateway_ntgi_v21_2.num_of_competitors.size + 
-  lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.size
+  lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.size + 
+  lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.size
 
 -- Display: Quote Request Message
 lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.display = function(packet, parent, length)
@@ -5600,6 +5667,13 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_request_message.fields = f
 
   -- Market Maker Rank: UInt8
   index, market_maker_rank = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_rank.dissect(buffer, index, packet, parent)
+
+  -- Reserved 23: String
+  if show.padding then
+    index, reserved_23 = lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.dissect(buffer, index, packet, parent)
+  else
+    index = index + lseg_millennium_nativetradinggateway_ntgi_v21_2.reserved_23.size
+  end
 
   return index
 end

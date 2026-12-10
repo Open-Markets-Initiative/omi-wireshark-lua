@@ -3109,27 +3109,20 @@ end
 
 nasdaq_utp_input_utp_v4_0_b.text = {}
 
--- Size: Text
-nasdaq_utp_input_utp_v4_0_b.text.size = 0
-
--- Parse: Text
-nasdaq_utp_input_utp_v4_0_b.text.parse = TvbRange.string
-
 -- Display: Text
 nasdaq_utp_input_utp_v4_0_b.text.display = function(value)
   return "Text: "..value
 end
 
--- Dissect: Text
-nasdaq_utp_input_utp_v4_0_b.text.dissect = function(buffer, offset, packet, parent)
-  local length = nasdaq_utp_input_utp_v4_0_b.text.size
-  local range = buffer(offset, length)
-  local value = nasdaq_utp_input_utp_v4_0_b.text.parse(range)
-  local display = nasdaq_utp_input_utp_v4_0_b.text.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Text
+nasdaq_utp_input_utp_v4_0_b.text.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = nasdaq_utp_input_utp_v4_0_b.text.display(value, packet, parent, size)
 
   tree.add(parent, omi_nasdaq_utp_input_utp_v4_0_b.fields.text, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -4561,12 +4554,21 @@ end
 
 nasdaq_utp_input_utp_v4_0_b.return_general_administrative_message = {}
 
--- Size: Return General Administrative Message
-nasdaq_utp_input_utp_v4_0_b.return_general_administrative_message.size =
-  nasdaq_utp_input_utp_v4_0_b.orig.size + 
-  nasdaq_utp_input_utp_v4_0_b.sip_time.size + 
-  nasdaq_utp_input_utp_v4_0_b.text_len.size + 
-  nasdaq_utp_input_utp_v4_0_b.text.size
+-- Calculate size of: Return General Administrative Message
+nasdaq_utp_input_utp_v4_0_b.return_general_administrative_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.orig.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.sip_time.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.text_len.size
+
+  -- Parse runtime size of: Text
+  index = index + buffer(offset + index - 2, 2):uint()
+
+  return index
+end
 
 -- Display: Return General Administrative Message
 nasdaq_utp_input_utp_v4_0_b.return_general_administrative_message.display = function(packet, parent, length)
@@ -4586,8 +4588,8 @@ nasdaq_utp_input_utp_v4_0_b.return_general_administrative_message.fields = funct
   -- Text Len: short
   index, text_len = nasdaq_utp_input_utp_v4_0_b.text_len.dissect(buffer, index, packet, parent)
 
-  -- Text: varbyte[]
-  index, text = nasdaq_utp_input_utp_v4_0_b.text.dissect(buffer, index, packet, parent)
+  -- Runtime Size Of: Text
+  index, text = nasdaq_utp_input_utp_v4_0_b.text.dissect(buffer, index, packet, parent, text_len)
 
   return index
 end
@@ -5538,14 +5540,25 @@ end
 
 nasdaq_utp_input_utp_v4_0_b.general_administrative_message = {}
 
--- Size: General Administrative Message
-nasdaq_utp_input_utp_v4_0_b.general_administrative_message.size =
-  nasdaq_utp_input_utp_v4_0_b.orig.size + 
-  nasdaq_utp_input_utp_v4_0_b.timestamp_1.size + 
-  nasdaq_utp_input_utp_v4_0_b.feed_sequence.size + 
-  nasdaq_utp_input_utp_v4_0_b.part_token.size + 
-  nasdaq_utp_input_utp_v4_0_b.text_len.size + 
-  nasdaq_utp_input_utp_v4_0_b.text.size
+-- Calculate size of: General Administrative Message
+nasdaq_utp_input_utp_v4_0_b.general_administrative_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.orig.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.timestamp_1.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.feed_sequence.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.part_token.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_b.text_len.size
+
+  -- Parse runtime size of: Text
+  index = index + buffer(offset + index - 2, 2):uint()
+
+  return index
+end
 
 -- Display: General Administrative Message
 nasdaq_utp_input_utp_v4_0_b.general_administrative_message.display = function(packet, parent, length)
@@ -5571,8 +5584,8 @@ nasdaq_utp_input_utp_v4_0_b.general_administrative_message.fields = function(buf
   -- Text Len: short
   index, text_len = nasdaq_utp_input_utp_v4_0_b.text_len.dissect(buffer, index, packet, parent)
 
-  -- Text: varbyte[]
-  index, text = nasdaq_utp_input_utp_v4_0_b.text.dissect(buffer, index, packet, parent)
+  -- Runtime Size Of: Text
+  index, text = nasdaq_utp_input_utp_v4_0_b.text.dissect(buffer, index, packet, parent, text_len)
 
   return index
 end
