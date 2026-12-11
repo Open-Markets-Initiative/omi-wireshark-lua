@@ -2196,7 +2196,7 @@ athex_athexderivatives_realtime_ids_v5_2.order_release_time.display = function(v
     return "Order Release Time: "..value
   end
 
-  return "Order Release Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 12)
+  return "Order Release Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 12).." Europe/Athens"
 end
 
 -- Dissect: Order Release Time

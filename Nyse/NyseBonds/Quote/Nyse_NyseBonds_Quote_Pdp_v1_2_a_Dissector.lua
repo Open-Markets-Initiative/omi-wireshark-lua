@@ -1028,6 +1028,13 @@ nyse_nysebonds_quote_pdp_v1_2_a.source_time.display = function(value, buffer, of
       -- The venue's midnight: the frame's instant less the time of day it states
       local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
 
+      -- The zone's own date and clock, in the zone it keeps
+      if nyse_nysebonds_quote_pdp_v1_2_a.timestamp_format == 4 then
+        local day = math.floor(settled / 86400 + 0.5) * 86400
+
+        return "Source Time: "..os.date("!%Y-%m-%d %H:%M:%S.", day + seconds)..string.format("%03d", milliseconds).." America/New York"
+      end
+
       local format = nyse_nysebonds_quote_pdp_v1_2_a.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
       return "Source Time: "..os.date(format, settled + seconds)..string.format("%03d", milliseconds)
     end

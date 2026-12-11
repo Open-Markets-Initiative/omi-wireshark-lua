@@ -4670,9 +4670,18 @@ nse_nsefo_orderentry_nnfdirect_v9_51.exercise_end_date.dissect = function(buffer
   local field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.exercise_end_date
   if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.exercise_end_date_utc end
 
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
   local seconds = value + 315532800
-  local nanos = 0
-  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Exercise End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
@@ -4698,9 +4707,18 @@ nse_nsefo_orderentry_nnfdirect_v9_51.exercise_start_date.dissect = function(buff
   local field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.exercise_start_date
   if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.exercise_start_date_utc end
 
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
   local seconds = value + 315532800
-  local nanos = 0
-  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Exercise Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_51.zone_offset, 0))
 
   return offset + length, value
 end
@@ -10700,9 +10718,18 @@ nse_nsefo_orderentry_nnfdirect_v9_51.reference_price_expiry_date.dissect = funct
   local field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.reference_price_expiry_date
   if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.reference_price_expiry_date_utc end
 
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
   local seconds = value + 315532800
-  local nanos = 0
-  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_51.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Reference Price Expiry Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_51.zone_offset, 0))
 
   return offset + length, value
 end

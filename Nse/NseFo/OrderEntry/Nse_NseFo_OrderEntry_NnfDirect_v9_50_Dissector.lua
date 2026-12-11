@@ -43,8 +43,10 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.bid_size = ProtoField.new("Bid S
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.board_lot_quantity = ProtoField.new("Board Lot Quantity", "nse.nsefo.orderentry.nnfdirect.v9.50.boardlotquantity", ftypes.INT32, nil, nil, nil, "Regular lot quantity")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.boc = ProtoField.new("Boc", "nse.nsefo.orderentry.nnfdirect.v9.50.boc", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Book or cancel order")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.bonus = ProtoField.new("Bonus", "nse.nsefo.orderentry.nnfdirect.v9.50.bonus", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000)
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date = ProtoField.new("Book Closure End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosureenddate", ftypes.INT32, nil, nil, nil, "End of book closure")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date = ProtoField.new("Book Closure Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosurestartdate", ftypes.INT32, nil, nil, nil, "Start of book closure")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date_utc = ProtoField.new("Book Closure End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosureenddate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "End of book closure")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date = ProtoField.new("Book Closure End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosureenddate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "End of book closure")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date_utc = ProtoField.new("Book Closure Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosurestartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Start of book closure")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date = ProtoField.new("Book Closure Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.bookclosurestartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Start of book closure")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_type = ProtoField.new("Book Type", "nse.nsefo.orderentry.nnfdirect.v9.50.booktype", ftypes.INT16, nil, nil, nil, "Book the order belonged to")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_type_1 = ProtoField.new("Book Type 1", "nse.nsefo.orderentry.nnfdirect.v9.50.booktype1", ftypes.INT16, nil, nil, nil, "Book the first leg belongs to")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.books_merged = ProtoField.new("Books Merged", "nse.nsefo.orderentry.nnfdirect.v9.50.booksmerged", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "Whether the books are merged")
@@ -150,8 +152,10 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ex_market_status_normal = ProtoF
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ex_market_status_oddlot = ProtoField.new("Ex Market Status Oddlot", "nse.nsefo.orderentry.nnfdirect.v9.50.exmarketstatusoddlot", ftypes.INT16, nil, nil, nil, "Status of the odd lot market")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ex_market_status_spot = ProtoField.new("Ex Market Status Spot", "nse.nsefo.orderentry.nnfdirect.v9.50.exmarketstatusspot", ftypes.INT16, nil, nil, nil, "Status of the spot market")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ex_rejection_allowed = ProtoField.new("Ex Rejection Allowed", "nse.nsefo.orderentry.nnfdirect.v9.50.exrejectionallowed", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0040, "Exercise rejection allowed")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date = ProtoField.new("Exercise End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exerciseenddate", ftypes.INT32, nil, nil, nil, "End of the exercise period")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date = ProtoField.new("Exercise Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exercisestartdate", ftypes.INT32, nil, nil, nil, "Start of the exercise period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date_utc = ProtoField.new("Exercise End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exerciseenddate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "End of the exercise period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date = ProtoField.new("Exercise End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exerciseenddate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "End of the exercise period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date_utc = ProtoField.new("Exercise Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exercisestartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Start of the exercise period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date = ProtoField.new("Exercise Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.exercisestartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Start of the exercise period")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_style = ProtoField.new("Exercise Style", "nse.nsefo.orderentry.nnfdirect.v9.50.exercisestyle", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0100, "Exercise style of the option")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.existing_encryption_tail = ProtoField.new("Existing Encryption Tail", "nse.nsefo.orderentry.nnfdirect.v9.50.existingencryptiontail", ftypes.STRING, nil, nil, nil, "Initialisation vector used by the existing encryption")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exp_day = ProtoField.new("Exp Day", "nse.nsefo.orderentry.nnfdirect.v9.50.expday", ftypes.INT16, nil, nil, nil, "Day the contract expires")
@@ -163,7 +167,8 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expirydate_1_utc = ProtoField.ne
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expirydate_1 = ProtoField.new("Expirydate 1", "nse.nsefo.orderentry.nnfdirect.v9.50.expirydate1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Expiry of the first leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expirydate_2_utc = ProtoField.new("Expirydate 2", "nse.nsefo.orderentry.nnfdirect.v9.50.expirydate2.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Expiry of the second leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expirydate_2 = ProtoField.new("Expirydate 2", "nse.nsefo.orderentry.nnfdirect.v9.50.expirydate2", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Expiry of the second leg")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date = ProtoField.new("Expulsion Date", "nse.nsefo.orderentry.nnfdirect.v9.50.expulsiondate", ftypes.INT32, nil, nil, nil, "Date the security was expelled")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date_utc = ProtoField.new("Expulsion Date", "nse.nsefo.orderentry.nnfdirect.v9.50.expulsiondate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the security was expelled")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date = ProtoField.new("Expulsion Date", "nse.nsefo.orderentry.nnfdirect.v9.50.expulsiondate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the security was expelled")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.extrinsic_value = ProtoField.new("Extrinsic Value", "nse.nsefo.orderentry.nnfdirect.v9.50.extrinsicvalue", ftypes.INT32)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.fifth_reserved_1 = ProtoField.new("Fifth Reserved 1", "nse.nsefo.orderentry.nnfdirect.v9.50.fifthreserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.fill_number = ProtoField.new("Fill Number", "nse.nsefo.orderentry.nnfdirect.v9.50.fillnumber", ftypes.INT32, nil, nil, nil, "Number of the trade")
@@ -228,22 +233,27 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrument_user = ProtoField.new
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrumentname_1 = ProtoField.new("Instrumentname 1", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentname1", ftypes.STRING, nil, nil, nil, "Instrument of the first leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrumentname_2 = ProtoField.new("Instrumentname 2", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentname2", ftypes.STRING, nil, nil, nil, "Instrument of the second leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest = ProtoField.new("Interest", "nse.nsefo.orderentry.nnfdirect.v9.50.interest", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x1000)
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date = ProtoField.new("Interest Payment Date", "nse.nsefo.orderentry.nnfdirect.v9.50.interestpaymentdate", ftypes.INT32, nil, nil, nil, "Date interest is paid")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date_utc = ProtoField.new("Interest Payment Date", "nse.nsefo.orderentry.nnfdirect.v9.50.interestpaymentdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date interest is paid")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date = ProtoField.new("Interest Payment Date", "nse.nsefo.orderentry.nnfdirect.v9.50.interestpaymentdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date interest is paid")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.intrinsic_value = ProtoField.new("Intrinsic Value", "nse.nsefo.orderentry.nnfdirect.v9.50.intrinsicvalue", ftypes.INT32)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ioc = ProtoField.new("Ioc", "nse.nsefo.orderentry.nnfdirect.v9.50.ioc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Immediate or cancel order")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ip_address = ProtoField.new("Ip Address", "nse.nsefo.orderentry.nnfdirect.v9.50.ipaddress", ftypes.STRING, nil, nil, nil, "Ip address assigned by the exchange")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.is_corporate_adjusted = ProtoField.new("Is Corporate Adjusted", "nse.nsefo.orderentry.nnfdirect.v9.50.iscorporateadjusted", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "Record has been adjusted for a corporate action")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.is_this_asset = ProtoField.new("Is This Asset", "nse.nsefo.orderentry.nnfdirect.v9.50.isthisasset", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Record describes the asset itself")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date = ProtoField.new("Issue Maturity Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuematuritydate", ftypes.INT32, nil, nil, nil, "Date the issue matures")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date_utc = ProtoField.new("Issue Maturity Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuematuritydate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the issue matures")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date = ProtoField.new("Issue Maturity Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuematuritydate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the issue matures")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_rate = ProtoField.new("Issue Rate", "nse.nsefo.orderentry.nnfdirect.v9.50.issuerate", ftypes.INT16)
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date = ProtoField.new("Issue Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuestartdate", ftypes.INT32, nil, nil, nil, "Date the issue starts")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date_utc = ProtoField.new("Issue Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuestartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the issue starts")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date = ProtoField.new("Issue Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.issuestartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the issue starts")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issued_capital = ProtoField.new("Issued Capital", "nse.nsefo.orderentry.nnfdirect.v9.50.issuedcapital", ftypes.DOUBLE, nil, nil, nil, "Issued capital of the security")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.journalling_required = ProtoField.new("Journalling Required", "nse.nsefo.orderentry.nnfdirect.v9.50.journallingrequired", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x1000, "Whether the message is to be journalled")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.key = ProtoField.new("Key", "nse.nsefo.orderentry.nnfdirect.v9.50.key", ftypes.STRING, nil, nil, nil, "Token number of the contract")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last = ProtoField.new("Last", "nse.nsefo.orderentry.nnfdirect.v9.50.last", ftypes.INT32, nil, nil, nil, "Last value")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_activity_reference = ProtoField.new("Last Activity Reference", "nse.nsefo.orderentry.nnfdirect.v9.50.lastactivityreference", ftypes.INT64, nil, nil, nil, "Reference of the last activity on the order")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified", ftypes.INT32, nil, nil, nil, "Time the order was last modified")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1 = ProtoField.new("Last Modified 1", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified1", ftypes.INT32, nil, nil, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_utc = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1_utc = ProtoField.new("Last Modified 1", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1 = ProtoField.new("Last Modified 1", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order was last modified")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_date_time_utc = ProtoField.new("Last Modified Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodifieddatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the give up was last modified")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_date_time = ProtoField.new("Last Modified Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodifieddatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the give up was last modified")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_password_change_date_utc = ProtoField.new("Last Password Change Date", "nse.nsefo.orderentry.nnfdirect.v9.50.lastpasswordchangedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the password was last changed")
@@ -267,10 +277,12 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.life_high = ProtoField.new("Life
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.life_low = ProtoField.new("Life Low", "nse.nsefo.orderentry.nnfdirect.v9.50.lifelow", ftypes.INT32, nil, nil, nil, "Lowest value on record")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.limit_high = ProtoField.new("Limit High", "nse.nsefo.orderentry.nnfdirect.v9.50.limithigh", ftypes.INT32, nil, nil, nil, "Upper price limit")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.limit_low = ProtoField.new("Limit Low", "nse.nsefo.orderentry.nnfdirect.v9.50.limitlow", ftypes.INT32, nil, nil, nil, "Lower price limit")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date = ProtoField.new("Listing Date", "nse.nsefo.orderentry.nnfdirect.v9.50.listingdate", ftypes.INT32, nil, nil, nil, "Date the security was listed")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date_utc = ProtoField.new("Listing Date", "nse.nsefo.orderentry.nnfdirect.v9.50.listingdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the security was listed")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date = ProtoField.new("Listing Date", "nse.nsefo.orderentry.nnfdirect.v9.50.listingdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the security was listed")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_database_data = ProtoField.new("Local Database Data", "nse.nsefo.orderentry.nnfdirect.v9.50.localdatabasedata", ftypes.STRING, nil, nil, nil, "Record body selected by Inner Transaction Code")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_database_record_bytes = ProtoField.new("Local Database Record Bytes", "nse.nsefo.orderentry.nnfdirect.v9.50.localdatabaserecordbytes", ftypes.STRING, nil, nil, nil, "Local database record body no structure reads, as it stands")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time = ProtoField.new("Local Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.localupdatedatetime", ftypes.INT32, nil, nil, nil, "Time the record was last updated")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time_utc = ProtoField.new("Local Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.localupdatedatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the record was last updated")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time = ProtoField.new("Local Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.localupdatedatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the record was last updated")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.log_time_utc = ProtoField.new("Log Time", "nse.nsefo.orderentry.nnfdirect.v9.50.logtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the record was logged")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.log_time = ProtoField.new("Log Time", "nse.nsefo.orderentry.nnfdirect.v9.50.logtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the record was logged")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.low = ProtoField.new("Low", "nse.nsefo.orderentry.nnfdirect.v9.50.low", ftypes.INT32, nil, nil, nil, "Lowest index")
@@ -317,8 +329,10 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.name = ProtoField.new("Name", "n
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.new_encryption_tail = ProtoField.new("New Encryption Tail", "nse.nsefo.orderentry.nnfdirect.v9.50.newencryptiontail", ftypes.STRING, nil, nil, nil, "Initialisation vectors used by the new authenticated encryption")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.new_password = ProtoField.new("New Password", "nse.nsefo.orderentry.nnfdirect.v9.50.newpassword", ftypes.STRING, nil, nil, nil, "New password when the user is changing it")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.nnf_field = ProtoField.new("Nnf Field", "nse.nsefo.orderentry.nnfdirect.v9.50.nnffield", ftypes.DOUBLE, nil, nil, nil, "Non Neat front end identifier supplied by the member")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date = ProtoField.new("No Delivery End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliveryenddate", ftypes.INT32, nil, nil, nil, "End of the no delivery period")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date = ProtoField.new("No Delivery Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliverystartdate", ftypes.INT32, nil, nil, nil, "Start of the no delivery period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date_utc = ProtoField.new("No Delivery End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliveryenddate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "End of the no delivery period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date = ProtoField.new("No Delivery End Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliveryenddate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "End of the no delivery period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date_utc = ProtoField.new("No Delivery Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliverystartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Start of the no delivery period")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date = ProtoField.new("No Delivery Start Date", "nse.nsefo.orderentry.nnfdirect.v9.50.nodeliverystartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Start of the no delivery period")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_of_records = ProtoField.new("No Of Records", "nse.nsefo.orderentry.nnfdirect.v9.50.noofrecords", ftypes.INT16, nil, nil, nil, "Number of portfolio records filled in")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.noofcontractstraded = ProtoField.new("Noofcontractstraded", "nse.nsefo.orderentry.nnfdirect.v9.50.noofcontractstraded", ftypes.INT32, nil, nil, nil, "Number of contracts traded")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.normal_market = ProtoField.new("Normal Market", "nse.nsefo.orderentry.nnfdirect.v9.50.normalmarket", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Eligible for the normal market")
@@ -369,7 +383,8 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_name = ProtoField.ne
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_status = ProtoField.new("Participant Status", "nse.nsefo.orderentry.nnfdirect.v9.50.participantstatus", ftypes.STRING, nil, nil, nil, "Status of the participant")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_type = ProtoField.new("Participant Type", "nse.nsefo.orderentry.nnfdirect.v9.50.participanttype", ftypes.STRING, nil, nil, nil, "Type of participant the order belongs to")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_type_1 = ProtoField.new("Participant Type 1", "nse.nsefo.orderentry.nnfdirect.v9.50.participanttype1", ftypes.STRING, nil, nil, nil, "Type of participant the first leg belongs to")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time = ProtoField.new("Participant Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.participantupdatedatetime", ftypes.INT32, nil, nil, nil, "Time the record was last updated")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time_utc = ProtoField.new("Participant Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.participantupdatedatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the record was last updated")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time = ProtoField.new("Participant Update Date Time", "nse.nsefo.orderentry.nnfdirect.v9.50.participantupdatedatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the record was last updated")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participate_in_market_index = ProtoField.new("Participate In Market Index", "nse.nsefo.orderentry.nnfdirect.v9.50.participateinmarketindex", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Participates in the market index")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.password = ProtoField.new("Password", "nse.nsefo.orderentry.nnfdirect.v9.50.password", ftypes.STRING, nil, nil, nil, "Password of the user")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.permitted_to_trade = ProtoField.new("Permitted To Trade", "nse.nsefo.orderentry.nnfdirect.v9.50.permittedtotrade", ftypes.INT16, nil, nil, nil, "Whether the security may be traded")
@@ -391,10 +406,12 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.price_diff = ProtoField.new("Pri
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.pro_client_1 = ProtoField.new("Pro Client 1", "nse.nsefo.orderentry.nnfdirect.v9.50.proclient1", ftypes.INT16, nil, nil, nil, "Whether the order is proprietary or for a client")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.pro_client_indicator = ProtoField.new("Pro Client Indicator", "nse.nsefo.orderentry.nnfdirect.v9.50.proclientindicator", ftypes.INT16, nil, nil, nil, "Whether the order is proprietary or for a client")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.purpose_reserved_10 = ProtoField.new("Purpose Reserved 10", "nse.nsefo.orderentry.nnfdirect.v9.50.purposereserved10", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Reserved")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date = ProtoField.new("Re Admission Date", "nse.nsefo.orderentry.nnfdirect.v9.50.readmissiondate", ftypes.INT32, nil, nil, nil, "Date the security was re admitted")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date_utc = ProtoField.new("Re Admission Date", "nse.nsefo.orderentry.nnfdirect.v9.50.readmissiondate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the security was re admitted")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date = ProtoField.new("Re Admission Date", "nse.nsefo.orderentry.nnfdirect.v9.50.readmissiondate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the security was re admitted")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reason_code = ProtoField.new("Reason Code", "nse.nsefo.orderentry.nnfdirect.v9.50.reasoncode", ftypes.INT16, nil, nil, nil, "Reason the give up was rejected")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reason_code_1 = ProtoField.new("Reason Code 1", "nse.nsefo.orderentry.nnfdirect.v9.50.reasoncode1", ftypes.INT16, nil, nil, nil, "Reason the request was rejected or the order changed")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date = ProtoField.new("Record Date", "nse.nsefo.orderentry.nnfdirect.v9.50.recorddate", ftypes.INT32)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date_utc = ProtoField.new("Record Date", "nse.nsefo.orderentry.nnfdirect.v9.50.recorddate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date = ProtoField.new("Record Date", "nse.nsefo.orderentry.nnfdirect.v9.50.recorddate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference = ProtoField.new("Reference", "nse.nsefo.orderentry.nnfdirect.v9.50.reference", ftypes.STRING, nil, nil, nil, "Reference supplied with the request")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_long = ProtoField.new("Reference Long", "nse.nsefo.orderentry.nnfdirect.v9.50.referencelong", ftypes.INT32, nil, nil, nil, "Reference supplied with the request")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_amount = ProtoField.new("Reference Price Amount", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceamount", ftypes.DOUBLE, nil, nil, nil, "Reference price of the contract, in paise")
@@ -1554,19 +1571,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.size = 4
 -- Parse: Book Closure End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.parse = TvbRange.int
 
--- Display: Book Closure End Date
-nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.display = function(value)
-  return "Book Closure End Date: "..value
-end
-
 -- Dissect: Book Closure End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_end_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_end_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Book Closure End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -1582,19 +1608,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.size = 4
 -- Parse: Book Closure Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.parse = TvbRange.int
 
--- Display: Book Closure Start Date
-nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.display = function(value)
-  return "Book Closure Start Date: "..value
-end
-
 -- Dissect: Book Closure Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.book_closure_start_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.book_closure_start_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Book Closure Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -4617,19 +4652,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.size = 4
 -- Parse: Exercise End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.parse = TvbRange.int
 
--- Display: Exercise End Date
-nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.display = function(value)
-  return "Exercise End Date: "..value
-end
-
 -- Dissect: Exercise End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_end_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_end_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Exercise End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -4645,19 +4689,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.size = 4
 -- Parse: Exercise Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.parse = TvbRange.int
 
--- Display: Exercise Start Date
-nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.display = function(value)
-  return "Exercise Start Date: "..value
-end
-
 -- Dissect: Exercise Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.exercise_start_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.exercise_start_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Exercise Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -4868,19 +4921,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.size = 4
 -- Parse: Expulsion Date
 nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.parse = TvbRange.int
 
--- Display: Expulsion Date
-nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.display = function(value)
-  return "Expulsion Date: "..value
-end
-
 -- Dissect: Expulsion Date
 nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.expulsion_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.expulsion_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Expulsion Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -6417,19 +6479,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.size = 4
 -- Parse: Interest Payment Date
 nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.parse = TvbRange.int
 
--- Display: Interest Payment Date
-nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.display = function(value)
-  return "Interest Payment Date: "..value
-end
-
 -- Dissect: Interest Payment Date
 nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.interest_payment_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.interest_payment_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Interest Payment Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -6498,19 +6569,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.size = 4
 -- Parse: Issue Maturity Date
 nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.parse = TvbRange.int
 
--- Display: Issue Maturity Date
-nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.display = function(value)
-  return "Issue Maturity Date: "..value
-end
-
 -- Dissect: Issue Maturity Date
 nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.issue_maturity_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_maturity_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Issue Maturity Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -6554,19 +6634,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.size = 4
 -- Parse: Issue Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.parse = TvbRange.int
 
--- Display: Issue Start Date
-nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.display = function(value)
-  return "Issue Start Date: "..value
-end
-
 -- Dissect: Issue Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.issue_start_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.issue_start_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Issue Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -6691,19 +6780,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.size = 4
 -- Parse: Last Modified
 nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.parse = TvbRange.int
 
--- Display: Last Modified
-nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.display = function(value)
-  return "Last Modified: "..value
-end
-
 -- Dissect: Last Modified
 nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Modified: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -6719,19 +6817,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.size = 4
 -- Parse: Last Modified 1
 nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.parse = TvbRange.int
 
--- Display: Last Modified 1
-nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.display = function(value)
-  return "Last Modified 1: "..value
-end
-
 -- Dissect: Last Modified 1
 nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.last_modified_1.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified_1_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Modified 1: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -7220,19 +7327,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.size = 4
 -- Parse: Listing Date
 nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.parse = TvbRange.int
 
--- Display: Listing Date
-nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.display = function(value)
-  return "Listing Date: "..value
-end
-
 -- Dissect: Listing Date
 nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.listing_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Listing Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -7248,19 +7364,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.size = 4
 -- Parse: Local Update Date Time
 nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.parse = TvbRange.int
 
--- Display: Local Update Date Time
-nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.display = function(value)
-  return "Local Update Date Time: "..value
-end
-
 -- Dissect: Local Update Date Time
 nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.local_update_date_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.local_update_date_time_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Local Update Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -8299,19 +8424,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.size = 4
 -- Parse: No Delivery End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.parse = TvbRange.int
 
--- Display: No Delivery End Date
-nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.display = function(value)
-  return "No Delivery End Date: "..value
-end
-
 -- Dissect: No Delivery End Date
 nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_end_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_end_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("No Delivery End Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -8327,19 +8461,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.size = 4
 -- Parse: No Delivery Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.parse = TvbRange.int
 
--- Display: No Delivery Start Date
-nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.display = function(value)
-  return "No Delivery Start Date: "..value
-end
-
 -- Dissect: No Delivery Start Date
 nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.no_delivery_start_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.no_delivery_start_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("No Delivery Start Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -9667,19 +9810,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.size = 4
 -- Parse: Participant Update Date Time
 nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.parse = TvbRange.int
 
--- Display: Participant Update Date Time
-nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.display = function(value)
-  return "Participant Update Date Time: "..value
-end
-
 -- Dissect: Participant Update Date Time
 nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.participant_update_date_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.participant_update_date_time_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Participant Update Date Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -10215,19 +10367,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.size = 4
 -- Parse: Re Admission Date
 nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.parse = TvbRange.int
 
--- Display: Re Admission Date
-nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.display = function(value)
-  return "Re Admission Date: "..value
-end
-
 -- Dissect: Re Admission Date
 nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.re_admission_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.re_admission_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Re Admission Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -10351,19 +10512,28 @@ nse_nsefo_orderentry_nnfdirect_v9_50.record_date.size = 4
 -- Parse: Record Date
 nse_nsefo_orderentry_nnfdirect_v9_50.record_date.parse = TvbRange.int
 
--- Display: Record Date
-nse_nsefo_orderentry_nnfdirect_v9_50.record_date.display = function(value)
-  return "Record Date: "..value
-end
-
 -- Dissect: Record Date
 nse_nsefo_orderentry_nnfdirect_v9_50.record_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.record_date.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnfdirect_v9_50.record_date.parse(range)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_50.record_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.record_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Record Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
@@ -10504,9 +10674,18 @@ nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.dissect = funct
   local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date
   if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date_utc end
 
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
   local seconds = value + 315532800
-  local nanos = 0
-  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Reference Price Expiry Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnfdirect_v9_50.zone_offset, 0))
 
   return offset + length, value
 end

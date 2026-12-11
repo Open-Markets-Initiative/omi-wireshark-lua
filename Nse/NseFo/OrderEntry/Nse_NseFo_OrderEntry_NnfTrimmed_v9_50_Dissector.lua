@@ -49,7 +49,8 @@ omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.gtc = ProtoField.new("Gtc", "ns
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.instrument_name = ProtoField.new("Instrument Name", "nse.nsefo.orderentry.nnftrimmed.v9.50.instrumentname", ftypes.STRING, nil, nil, nil, "Instrument the contract belongs to")
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.ioc = ProtoField.new("Ioc", "nse.nsefo.orderentry.nnftrimmed.v9.50.ioc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Immediate or cancel order")
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_activity_reference = ProtoField.new("Last Activity Reference", "nse.nsefo.orderentry.nnftrimmed.v9.50.lastactivityreference", ftypes.INT64, nil, nil, nil, "Reference of the last activity on the order")
-omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnftrimmed.v9.50.lastmodified", ftypes.INT32, nil, nil, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified_utc = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnftrimmed.v9.50.lastmodified.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the order was last modified")
+omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnftrimmed.v9.50.lastmodified", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order was last modified")
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.log_time_utc = ProtoField.new("Log Time", "nse.nsefo.orderentry.nnftrimmed.v9.50.logtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was generated")
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.log_time = ProtoField.new("Log Time", "nse.nsefo.orderentry.nnftrimmed.v9.50.logtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was generated")
 omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.market = ProtoField.new("Market", "nse.nsefo.orderentry.nnftrimmed.v9.50.market", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000, "Market order")
@@ -887,19 +888,28 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.size = 4
 -- Parse: Last Modified
 nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.parse = TvbRange.int
 
--- Display: Last Modified
-nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.display = function(value)
-  return "Last Modified: "..value
-end
-
 -- Dissect: Last Modified
 nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.size
   local range = buffer(offset, length)
   local value = nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.parse(range)
-  local display = nse_nsefo_orderentry_nnftrimmed_v9_50.last_modified.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified
+  if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.last_modified_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Modified: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nse_nsefo_orderentry_nnftrimmed_v9_50.zone_offset, 0))
 
   return offset + length, value
 end
