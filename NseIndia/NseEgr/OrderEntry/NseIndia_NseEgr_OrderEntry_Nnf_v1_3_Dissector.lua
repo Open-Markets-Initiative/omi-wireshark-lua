@@ -106,8 +106,9 @@ omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.filler = ProtoField.new("Filler",
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.filler_9 = ProtoField.new("Filler 9", "nseindia.nseegr.orderentry.nnf.v1.3.filler9", ftypes.BYTES, nil, nil, nil, "Filler")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.freeze_percent = ProtoField.new("Freeze Percent", "nseindia.nseegr.orderentry.nnf.v1.3.freezepercent", ftypes.INT16, nil, nil, nil, "This field will no longer be used to calculate Freeze Percent instead it will have only the default value of 10000")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.frozen = ProtoField.new("Frozen", "nseindia.nseegr.orderentry.nnf.v1.3.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Order has resulted in a freeze awaiting approval")
-omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date = ProtoField.new("Good Till Date", "nseindia.nseegr.orderentry.nnf.v1.3.goodtilldate", ftypes.INT32, nil, nil, nil, "This field should contain the number of days for a GTD order")
-omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.gtd = ProtoField.new("Gtd", "nseindia.nseegr.orderentry.nnf.v1.3.gtd", ftypes.INT32, nil, nil, nil, "This field contains the number of days for a GTD Order")
+omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnf.v1.3.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnf.v1.3.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_days = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnf.v1.3.goodtilldays", ftypes.INT32, nil, nil, nil, "Good till date as a number of days, from two to the maximum days for GTC orders; zero when the order is not good till date")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.header_timestamp = ProtoField.new("Header Timestamp", "nseindia.nseegr.orderentry.nnf.v1.3.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.initiator_type = ProtoField.new("Initiator Type", "nseindia.nseegr.orderentry.nnf.v1.3.initiatortype", ftypes.INT16, nil, nil, nil, "Whether the auction was initiated by control or by a trader")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_alpha_char = ProtoField.new("Inner Alpha Char", "nseindia.nseegr.orderentry.nnf.v1.3.inneralphachar", ftypes.STRING, nil, nil, nil, "First two characters of Symbol when the record carries one")
@@ -119,7 +120,8 @@ omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_message_length = ProtoField
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_time_stamp_1_utc = ProtoField.new("Inner Time Stamp 1", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message arrives at the trading system host")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message arrives at the trading system host")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp2", ftypes.UINT64, nil, nil, nil, "Reserved for the host")
-omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp", ftypes.INT64, nil, nil, nil, "Time stamped at the trading system")
+omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp_utc = ProtoField.new("Inner Timestamp", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamped at the trading system")
+omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nseindia.nseegr.orderentry.nnf.v1.3.innertimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamped at the trading system")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_trader_id = ProtoField.new("Inner Trader Id", "nseindia.nseegr.orderentry.nnf.v1.3.innertraderid", ftypes.INT32, nil, nil, nil, "User Id")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_transaction_code = ProtoField.new("Inner Transaction Code", "nseindia.nseegr.orderentry.nnf.v1.3.innertransactioncode", ftypes.INT16, nil, nil, nil, "Transaction code naming the record carried")
 omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inquirydata = ProtoField.new("Inquirydata", "nseindia.nseegr.orderentry.nnf.v1.3.inquirydata", ftypes.STRING)
@@ -1202,20 +1204,14 @@ nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.parse = TvbRange.floa
 
 -- Display: Branch Buy Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.display = function(value)
-  return "Branch Buy Value Limit: "..value
-end
-
--- Translate: Branch Buy Value Limit
-nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.translate = function(raw)
-  return raw/10000000
+  return "Branch Buy Value Limit: "..string.format("%.0f", value)
 end
 
 -- Dissect: Branch Buy Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.size
   local range = buffer(offset, length)
-  local raw = nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.parse(range)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.translate(raw)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.parse(range)
   local display = nseindia_nseegr_orderentry_nnf_v1_3.branch_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.branch_buy_value_limit, range, value, display)
@@ -1264,20 +1260,14 @@ nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.parse = TvbRange.flo
 
 -- Display: Branch Sell Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.display = function(value)
-  return "Branch Sell Value Limit: "..value
-end
-
--- Translate: Branch Sell Value Limit
-nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.translate = function(raw)
-  return raw/10000000
+  return "Branch Sell Value Limit: "..string.format("%.0f", value)
 end
 
 -- Dissect: Branch Sell Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.size
   local range = buffer(offset, length)
-  local raw = nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.parse(range)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.translate(raw)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.parse(range)
   local display = nseindia_nseegr_orderentry_nnf_v1_3.branch_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.branch_sell_value_limit, range, value, display)
@@ -2258,57 +2248,73 @@ nseindia_nseegr_orderentry_nnf_v1_3.freeze_percent.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Good Till Date: This field should contain the number of days for a GTD order
+-- Good Till Date Seconds: Good till date as an absolute date, in seconds since midnight January 1,
+-- 1980
 
-nseindia_nseegr_orderentry_nnf_v1_3.good_till_date = {}
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds = {}
 
--- Size: Good Till Date
-nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.size = 4
+-- Size: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.size = 4
 
--- Parse: Good Till Date
-nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.parse = TvbRange.int
+-- Parse: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.parse = TvbRange.int
 
--- Display: Good Till Date
-nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.display = function(value)
-  return "Good Till Date: "..value
-end
-
--- Dissect: Good Till Date
-nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.size
+-- Dissect: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.size
   local range = buffer(offset, length)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.parse(range)
-  local display = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.parse(range)
 
-  tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date_seconds
+  if nseindia_nseegr_orderentry_nnf_v1_3.timestamp_format == 3 then field = omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_date_seconds_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nseegr_orderentry_nnf_v1_3.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("GoodTillDate: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseegr_orderentry_nnf_v1_3.zone_offset, 0))
 
   return offset + length, value
 end
 
 -----------------------------------------------------------------------
--- Gtd: This field contains the number of days for a GTD Order
+-- Good Till Days: Good till date as a number of days, from two to the maximum days for GTC orders;
+-- zero when the order is not good till date
 
-nseindia_nseegr_orderentry_nnf_v1_3.gtd = {}
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_days = {}
 
--- Size: Gtd
-nseindia_nseegr_orderentry_nnf_v1_3.gtd.size = 4
+-- Size: Good Till Days
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.size = 4
 
--- Parse: Gtd
-nseindia_nseegr_orderentry_nnf_v1_3.gtd.parse = TvbRange.int
+-- Parse: Good Till Days
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.parse = TvbRange.int
 
--- Display: Gtd
-nseindia_nseegr_orderentry_nnf_v1_3.gtd.display = function(value)
-  return "Gtd: "..value
+-- Display: Good Till Days
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "GoodTillDate: Not Good Till Date"
+  end
+
+  return "GoodTillDate: "..value
 end
 
--- Dissect: Gtd
-nseindia_nseegr_orderentry_nnf_v1_3.gtd.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nseegr_orderentry_nnf_v1_3.gtd.size
+-- Dissect: Good Till Days
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.size
   local range = buffer(offset, length)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.gtd.parse(range)
-  local display = nseindia_nseegr_orderentry_nnf_v1_3.gtd.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.parse(range)
+  local display = nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.gtd, range, value, display)
+  tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.good_till_days, range, value, display)
 
   return offset + length, value
 end
@@ -2593,19 +2599,29 @@ nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.size = 8
 -- Parse: Inner Timestamp
 nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.parse = TvbRange.int64
 
--- Display: Inner Timestamp
-nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.display = function(value)
-  return "Inner Timestamp: "..value
-end
-
 -- Dissect: Inner Timestamp
 nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.size
   local range = buffer(offset, length)
   local value = nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.parse(range)
-  local display = nseindia_nseegr_orderentry_nnf_v1_3.inner_timestamp.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp
+  if nseindia_nseegr_orderentry_nnf_v1_3.timestamp_format == 3 then field = omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.inner_timestamp_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = (value / UInt64(1000000000)):tonumber() + 315532800
+  local nanos = (value % UInt64(1000000000)):tonumber()
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nseegr_orderentry_nnf_v1_3.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
+    item:set_text("Inner Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseegr_orderentry_nnf_v1_3.zone_offset, nanos))
 
   return offset + length, value
 end
@@ -3921,20 +3937,14 @@ nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.parse = TvbRange.float
 
 -- Display: Order Val Limit
 nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.display = function(value)
-  return "Order Val Limit: "..value
-end
-
--- Translate: Order Val Limit
-nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.translate = function(raw)
-  return raw/10000000
+  return "Order Val Limit: "..string.format("%.0f", value)
 end
 
 -- Dissect: Order Val Limit
 nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.size
   local range = buffer(offset, length)
-  local raw = nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.parse(range)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.translate(raw)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.parse(range)
   local display = nseindia_nseegr_orderentry_nnf_v1_3.order_val_limit.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.order_val_limit, range, value, display)
@@ -6158,20 +6168,14 @@ nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.parse = TvbRange.
 
 -- Display: User Order Buy Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.display = function(value)
-  return "User Order Buy Value Limit: "..value
-end
-
--- Translate: User Order Buy Value Limit
-nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.translate = function(raw)
-  return raw/10000000
+  return "User Order Buy Value Limit: "..string.format("%.0f", value)
 end
 
 -- Dissect: User Order Buy Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.size
   local range = buffer(offset, length)
-  local raw = nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.parse(range)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.translate(raw)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.parse(range)
   local display = nseindia_nseegr_orderentry_nnf_v1_3.user_order_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.user_order_buy_value_limit, range, value, display)
@@ -6192,20 +6196,14 @@ nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.parse = TvbRange
 
 -- Display: User Order Sell Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.display = function(value)
-  return "User Order Sell Value Limit: "..value
-end
-
--- Translate: User Order Sell Value Limit
-nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.translate = function(raw)
-  return raw/10000000
+  return "User Order Sell Value Limit: "..string.format("%.0f", value)
 end
 
 -- Dissect: User Order Sell Value Limit
 nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.size
   local range = buffer(offset, length)
-  local raw = nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.parse(range)
-  local value = nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.translate(raw)
+  local value = nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.parse(range)
   local display = nseindia_nseegr_orderentry_nnf_v1_3.user_order_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nseegr_orderentry_nnf_v1_3.fields.user_order_sell_value_limit, range, value, display)
@@ -9050,6 +9048,26 @@ nseindia_nseegr_orderentry_nnf_v1_3.st_order_flags.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
+-- Good Till Date: This field should contain the number of days for a GTD order
+
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date = {}
+
+-- Size: Good Till Date
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.size = 4
+
+-- Dissect: Good Till Date
+nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Order Entry Short Message: Sent as BOARD_LOT_OUT, ORDER_CANCEL_OUT
 
 nseindia_nseegr_orderentry_nnf_v1_3.order_entry_short_message = {}
@@ -9185,8 +9203,8 @@ nseindia_nseegr_orderentry_nnf_v1_3.order_entry_short_message.fields = function(
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nseegr_orderentry_nnf_v1_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nseegr_orderentry_nnf_v1_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -9397,8 +9415,8 @@ nseindia_nseegr_orderentry_nnf_v1_3.order_entry_out_message.fields = function(bu
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nseegr_orderentry_nnf_v1_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nseegr_orderentry_nnf_v1_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -9491,6 +9509,26 @@ nseindia_nseegr_orderentry_nnf_v1_3.order_entry_out_message.dissect = function(b
 end
 
 -----------------------------------------------------------------------
+-- Gtd: This field contains the number of days for a GTD Order
+
+nseindia_nseegr_orderentry_nnf_v1_3.gtd = {}
+
+-- Size: Gtd
+nseindia_nseegr_orderentry_nnf_v1_3.gtd.size = 4
+
+-- Dissect: Gtd
+nseindia_nseegr_orderentry_nnf_v1_3.gtd.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nseegr_orderentry_nnf_v1_3.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nseegr_orderentry_nnf_v1_3.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Trade Confirmation Message: Sent as ON_STOP_NOTIFICATION, TRADE_CONFIRMATION,
 -- TRADE_CANCEL_CONFIRM, TRADE_CANCEL_REJECT, and others
 
@@ -9579,8 +9617,8 @@ nseindia_nseegr_orderentry_nnf_v1_3.trade_confirmation_message.fields = function
   -- St Order Flags: Struct of 16 fields
   index, st_order_flags = nseindia_nseegr_orderentry_nnf_v1_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nseegr_orderentry_nnf_v1_3.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nseegr_orderentry_nnf_v1_3.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nseegr_orderentry_nnf_v1_3.fill_number.dissect(buffer, index, packet, parent)
@@ -11322,8 +11360,8 @@ nseindia_nseegr_orderentry_nnf_v1_3.order_entry_in_message.fields = function(buf
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nseegr_orderentry_nnf_v1_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nseegr_orderentry_nnf_v1_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nseegr_orderentry_nnf_v1_3.entry_date_time.dissect(buffer, index, packet, parent)

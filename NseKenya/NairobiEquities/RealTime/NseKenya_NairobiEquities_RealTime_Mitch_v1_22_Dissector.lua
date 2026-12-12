@@ -1630,7 +1630,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.parse = TvbRange.stri
 
 -- Display: New End Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.display = function(value)
-  return "New End Time: "..value
+  return "New End Time: "..value.." Africa/Nairobi"
 end
 
 -- Dissect: New End Time
@@ -2795,7 +2795,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.time.parse = TvbRange.string
 
 -- Display: Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.time.display = function(value)
-  return "Time: "..value
+  return "Time: "..value.." Africa/Nairobi"
 end
 
 -- Dissect: Time
@@ -2924,7 +2924,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.parse = TvbRange.string
 
 -- Display: Trade Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.display = function(value)
-  return "Trade Time: "..value
+  return "Trade Time: "..value.." Africa/Nairobi"
 end
 
 -- Dissect: Trade Time

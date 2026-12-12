@@ -54,8 +54,10 @@ omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.fourth_reserved_1 = ProtoField
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.frozen = ProtoField.new("Frozen", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "Order is frozen for Nse Control to release")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.give_up_trade = ProtoField.new("Give Up Trade", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.giveuptrade", ftypes.STRING, nil, nil, nil, "Whether the trade is a give up")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.giveup_flag = ProtoField.new("Giveup Flag", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.giveupflag", ftypes.STRING, nil, nil, nil, "Give up flag")
+omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_days = ProtoField.new("GoodTillDate", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.goodtilldays", ftypes.INT32, nil, nil, nil, "Good till date as a number of days, from two to the maximum days for GTC orders; zero when the order is not good till date")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.gtc = ProtoField.new("Gtc", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "Good till cancelled order")
-omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.gtd = ProtoField.new("Gtd", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.gtd", ftypes.INT32, nil, nil, nil, "Number of days for a GTD order")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.header_timestamp = ProtoField.new("Header Timestamp", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.initiated_by_control = ProtoField.new("Initiated By Control", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.initiatedbycontrol", ftypes.STRING, nil, nil, nil, "Whether the give up was initiated by Nse Control")
 omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.instrument_name = ProtoField.new("Instrument Name", "nseindia.nsecd.dropcopy.nnfdirect.v1.7.instrumentname", ftypes.STRING, nil, nil, nil, "Instrument name of the contract")
@@ -1114,29 +1116,73 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Gtd: Number of days for a GTD order
+-- Good Till Date Seconds: Good till date as an absolute date, in seconds since midnight January 1,
+-- 1980
 
-nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd = {}
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds = {}
 
--- Size: Gtd
-nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.size = 4
+-- Size: Good Till Date Seconds
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.size = 4
 
--- Parse: Gtd
-nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.parse = TvbRange.int
+-- Parse: Good Till Date Seconds
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.parse = TvbRange.int
 
--- Display: Gtd
-nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.display = function(value)
-  return "Gtd: "..value
+-- Dissect: Good Till Date Seconds
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.size
+  local range = buffer(offset, length)
+  local value = nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.parse(range)
+
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_date_seconds
+  if nseindia_nsecd_dropcopy_nnfdirect_v1_7.timestamp_format == 3 then field = omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_date_seconds_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nsecd_dropcopy_nnfdirect_v1_7.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("GoodTillDate: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nsecd_dropcopy_nnfdirect_v1_7.zone_offset, 0))
+
+  return offset + length, value
 end
 
--- Dissect: Gtd
-nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.size
-  local range = buffer(offset, length)
-  local value = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.parse(range)
-  local display = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.display(value, buffer, offset, packet, parent)
+-----------------------------------------------------------------------
+-- Good Till Days: Good till date as a number of days, from two to the maximum days for GTC orders;
+-- zero when the order is not good till date
 
-  tree.add(parent, omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.gtd, range, value, display)
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days = {}
+
+-- Size: Good Till Days
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.size = 4
+
+-- Parse: Good Till Days
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.parse = TvbRange.int
+
+-- Display: Good Till Days
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "GoodTillDate: Not Good Till Date"
+  end
+
+  return "GoodTillDate: "..value
+end
+
+-- Dissect: Good Till Days
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.size
+  local range = buffer(offset, length)
+  local value = nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.parse(range)
+  local display = nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_nseindia_nsecd_dropcopy_nnfdirect_v1_7.fields.good_till_days, range, value, display)
 
   return offset + length, value
 end
@@ -3108,6 +3154,26 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.contract_desc.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
+-- Gtd: Number of days for a GTD order
+
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd = {}
+
+-- Size: Gtd
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.size = 4
+
+-- Dissect: Gtd
+nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nsecd_dropcopy_nnfdirect_v1_7.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- St Order Flags: Terms attached to the order
 
 nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags = {}
@@ -3339,8 +3405,8 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.trade_modify_reject_message.fields = func
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect(buffer, index, packet, parent)
@@ -3573,8 +3639,8 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.trade_modify_confirm_message.fields = fun
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect(buffer, index, packet, parent)
@@ -3807,8 +3873,8 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.trade_cancel_reject_message.fields = func
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect(buffer, index, packet, parent)
@@ -4041,8 +4107,8 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.trade_cancel_confirm_message.fields = fun
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect(buffer, index, packet, parent)
@@ -4275,8 +4341,8 @@ nseindia_nsecd_dropcopy_nnfdirect_v1_7.trade_confirmation_message.fields = funct
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect(buffer, index, packet, parent)

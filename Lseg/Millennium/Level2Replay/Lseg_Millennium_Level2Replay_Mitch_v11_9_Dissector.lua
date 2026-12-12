@@ -983,7 +983,7 @@ lseg_millennium_level2replay_mitch_v11_9.new_end_time.parse = TvbRange.string
 
 -- Display: New End Time
 lseg_millennium_level2replay_mitch_v11_9.new_end_time.display = function(value)
-  return "New End Time: "..value
+  return "New End Time: "..value.." Europe/London"
 end
 
 -- Dissect: New End Time

@@ -86,6 +86,7 @@
 
 | Division | [Protocol][Omi.Moex.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Moex.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [Asts][Asts.Platform] | [OrderEntry][Moex.Asts.OrderEntry] | [Twime][Omi.Encoding.Twime] | [1.2][Moex.Asts.OrderEntry.Twime.v1.2.Dissector] | 1/22/2024 | 4587 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Moex.Asts.OrderEntry.Twime.v1.2.Url] - [pdf][Moex.Asts.OrderEntry.Twime.v1.2.Pdf] - [xml][Moex.Asts.OrderEntry.Twime.v1.2.Xml] |
 | [Spectra][Spectra.Exchange] | [OrderEntry][Moex.Spectra.OrderEntry] | [Twime][Omi.Encoding.Twime] | [9.12.0][Moex.Spectra.OrderEntry.Twime.v9.12.0.Dissector] | 10/19/2026 | 4839 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Moex.Spectra.OrderEntry.Twime.v9.12.0.Url] - [pdf][Moex.Spectra.OrderEntry.Twime.v9.12.0.Pdf] - [xml][Moex.Spectra.OrderEntry.Twime.v9.12.0.Xml] |
 
 
@@ -115,6 +116,7 @@
 [Spectra.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Moex/Protocols/Spectra "Moex Spectra"
 [Moex.Asts.InstrumentDefinitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Asts/InstrumentDefinitions.md "SIMBA ASTS Instrument Definitions"
 [Moex.Asts.InstrumentStatus]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Asts/InstrumentStatus.md "SIMBA ASTS Instrument Status"
+[Moex.Asts.OrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Asts/OrderEntry.md "TWIME ASTS Order Entry"
 [Moex.Asts.OrderListIncremental]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Asts/OrderListIncremental.md "SIMBA ASTS Order List Refresh"
 [Moex.Asts.OrderListSnapshot]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Asts/OrderListSnapshot.md "SIMBA ASTS Order List Snapshot"
 [Moex.Spectra.FutInfoIncremental]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Protocols/Spectra/FutInfoIncremental.md "SIMBA Spectra Futures Instrument Incremental"
@@ -144,6 +146,10 @@
 [Moex.Asts.InstrumentStatus.Simba.v1.2.Url]: http://ftp.moex.com/pub/SIMBA/ASTS/ "Moscow Exchange 1.2 Url"
 [Moex.Asts.InstrumentStatus.Simba.v1.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Specifications/Asts/Simba/Moex.Asts.Simba.v1.2.pdf "Moscow Exchange 1.2 Pdf"
 [Moex.Asts.InstrumentStatus.Simba.v1.2.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Specifications/Asts/Simba/v1.2/sbe_asts_md.xml "Moscow Exchange 1.2 Xml"
+[Moex.Asts.OrderEntry.Twime.v1.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Moex/Asts/OrderEntry/Moex_Asts_OrderEntry_Twime_v1_2_Dissector.lua "Moex Asts OrderEntry Twime v1.2 Wireshark Dissector"
+[Moex.Asts.OrderEntry.Twime.v1.2.Url]: https://ftp.moex.com/pub/TWIME/ASTS/ "Moscow Exchange 1.2 Url"
+[Moex.Asts.OrderEntry.Twime.v1.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Specifications/Asts/OrderEntry/Moex.Asts.OrderEntry.Twime.v1.2.pdf "Moscow Exchange 1.2 Pdf"
+[Moex.Asts.OrderEntry.Twime.v1.2.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Specifications/Asts/OrderEntry/v1.2/sbe_asts_gw.xml "Moscow Exchange 1.2 Xml"
 [Moex.Asts.OrderListIncremental.Simba.v1.13.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Moex/Asts/OrderListIncremental/Moex_Asts_OrderListIncremental_Simba_v1_13_Dissector.lua "Moex Asts OrderListIncremental Simba v1.13 Wireshark Dissector"
 [Moex.Asts.OrderListIncremental.Simba.v1.13.Url]: http://ftp.moex.com/pub/SIMBA/ASTS/ "Moscow Exchange 1.13 Url"
 [Moex.Asts.OrderListIncremental.Simba.v1.13.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Moex/Specifications/Asts/Simba/Moex.Asts.Simba.v1.13.pdf "Moscow Exchange 1.13 Pdf"

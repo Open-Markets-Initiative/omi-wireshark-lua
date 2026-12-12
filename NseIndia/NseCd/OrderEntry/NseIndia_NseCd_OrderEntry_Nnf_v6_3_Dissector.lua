@@ -118,8 +118,9 @@ omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.fourth_reserved_1 = ProtoField.new
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.frozen = ProtoField.new("Frozen", "nseindia.nsecd.orderentry.nnf.v6.3.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "1 The order has gone for a freeze")
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.giveup = ProtoField.new("Giveup", "nseindia.nsecd.orderentry.nnf.v6.3.giveup", ftypes.STRING)
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.giveup_flag = ProtoField.new("Giveup Flag", "nseindia.nsecd.orderentry.nnf.v6.3.giveupflag", ftypes.STRING, nil, nil, nil, "This field should contain Give up flag")
-omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date = ProtoField.new("Good Till Date", "nseindia.nsecd.orderentry.nnf.v6.3.goodtilldate", ftypes.INT32, nil, nil, nil, "This field should contain the number of days for a GTD order")
-omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_1 = ProtoField.new("Good Till Date 1", "nseindia.nsecd.orderentry.nnf.v6.3.goodtilldate1", ftypes.INT32, nil, nil, nil, "This is not used")
+omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nsecd.orderentry.nnf.v6.3.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nsecd.orderentry.nnf.v6.3.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_days = ProtoField.new("GoodTillDate", "nseindia.nsecd.orderentry.nnf.v6.3.goodtilldays", ftypes.INT32, nil, nil, nil, "Good till date as a number of days, from two to the maximum days for GTC orders; zero when the order is not good till date")
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.gtc = ProtoField.new("Gtc", "nseindia.nsecd.orderentry.nnf.v6.3.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "1 Good Till Cancel")
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.header_timestamp = ProtoField.new("Header Timestamp", "nseindia.nsecd.orderentry.nnf.v6.3.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
 omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.host_switch_context = ProtoField.new("Host Switch Context", "nseindia.nsecd.orderentry.nnf.v6.3.hostswitchcontext", ftypes.STRING, nil, nil, nil, "This field should be set to blank")
@@ -2945,57 +2946,73 @@ nseindia_nsecd_orderentry_nnf_v6_3.giveup_flag.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Good Till Date: This field should contain the number of days for a GTD order
+-- Good Till Date Seconds: Good till date as an absolute date, in seconds since midnight January 1,
+-- 1980
 
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date = {}
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds = {}
 
--- Size: Good Till Date
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.size = 4
+-- Size: Good Till Date Seconds
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.size = 4
 
--- Parse: Good Till Date
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.parse = TvbRange.int
+-- Parse: Good Till Date Seconds
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.parse = TvbRange.int
 
--- Display: Good Till Date
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.display = function(value)
-  return "Good Till Date: "..value
-end
-
--- Dissect: Good Till Date
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.size
+-- Dissect: Good Till Date Seconds
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.size
   local range = buffer(offset, length)
-  local value = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.parse(range)
-  local display = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.parse(range)
 
-  tree.add(parent, omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_seconds
+  if nseindia_nsecd_orderentry_nnf_v6_3.timestamp_format == 3 then field = omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_seconds_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nsecd_orderentry_nnf_v6_3.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("GoodTillDate: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nsecd_orderentry_nnf_v6_3.zone_offset, 0))
 
   return offset + length, value
 end
 
 -----------------------------------------------------------------------
--- Good Till Date 1: This is not used
+-- Good Till Days: Good till date as a number of days, from two to the maximum days for GTC orders;
+-- zero when the order is not good till date
 
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1 = {}
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_days = {}
 
--- Size: Good Till Date 1
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.size = 4
+-- Size: Good Till Days
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.size = 4
 
--- Parse: Good Till Date 1
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.parse = TvbRange.int
+-- Parse: Good Till Days
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.parse = TvbRange.int
 
--- Display: Good Till Date 1
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.display = function(value)
-  return "Good Till Date 1: "..value
+-- Display: Good Till Days
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "GoodTillDate: Not Good Till Date"
+  end
+
+  return "GoodTillDate: "..value
 end
 
--- Dissect: Good Till Date 1
-nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.size
+-- Dissect: Good Till Days
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.size
   local range = buffer(offset, length)
-  local value = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.parse(range)
-  local display = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.parse(range)
+  local display = nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_date_1, range, value, display)
+  tree.add(parent, omi_nseindia_nsecd_orderentry_nnf_v6_3.fields.good_till_days, range, value, display)
 
   return offset + length, value
 end
@@ -9867,6 +9884,26 @@ nseindia_nsecd_orderentry_nnf_v6_3.contract_desc.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
+-- Good Till Date: This field should contain the number of days for a GTD order
+
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date = {}
+
+-- Size: Good Till Date
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.size = 4
+
+-- Dissect: Good Till Date
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- St Order Flags
 
 nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags = {}
@@ -10098,8 +10135,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.trade_modify_confirm_message.fields = functio
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -10626,8 +10663,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.trade_modify_reject_message.fields = function
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -10869,8 +10906,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.trade_cancel_reject_message.fields = function
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -11112,8 +11149,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.trade_cancel_confirm_message.fields = functio
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -11355,8 +11392,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.trade_confirmation_message.fields = function(
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -11598,8 +11635,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.on_stop_notification_message.fields = functio
   -- St Order Flags: Struct of 14 fields
   index, st_order_flags = nseindia_nsecd_orderentry_nnf_v6_3.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecd_orderentry_nnf_v6_3.fill_number.dissect(buffer, index, packet, parent)
@@ -11994,6 +12031,26 @@ nseindia_nsecd_orderentry_nnf_v6_3.ms_spd_leg_info_leg_2.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
+-- Good Till Date 1: This is not used
+
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1 = {}
+
+-- Size: Good Till Date 1
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.size = 4
+
+-- Dissect: Good Till Date 1
+nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nsecd_orderentry_nnf_v6_3.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Thrl Order Error Message: 2156 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST
 -- structure
 
@@ -12167,8 +12224,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.thrl_order_error_message.fields = function(bu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -12470,8 +12527,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.twol_order_error_message.fields = function(bu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -12773,8 +12830,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_mod_con_out_message.fields = functio
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -13076,8 +13133,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_mod_rej_out_message.fields = functio
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -13380,8 +13437,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.thrl_order_cxl_confirmati_message.fields = fu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -13683,8 +13740,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.twol_order_cxl_confirmati_message.fields = fu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -13986,8 +14043,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_cxl_confirmation_message.fields = fu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -14289,8 +14346,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_cxl_rej_out_message.fields = functio
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -14592,8 +14649,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.thrl_order_confirmation_message.fields = func
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -14895,8 +14952,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.twol_order_confirmation_message.fields = func
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -15198,8 +15255,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_confirmation_message.fields = functi
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -15501,8 +15558,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_mod_out_message.fields = function(bu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -15804,8 +15861,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_cancel_out_message.fields = function
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -16107,8 +16164,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.thrl_board_lot_out_message.fields = function(
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -16410,8 +16467,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.twol_board_lot_out_message.fields = function(
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -16713,8 +16770,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_board_lot_out_message.fields = function(bu
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -17014,8 +17071,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.batch_order_cancel_message.fields = function(
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -17288,8 +17345,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_error_message.fields = function(buffer,
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -17562,8 +17619,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.freeze_to_control_message.fields = function(b
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -17836,8 +17893,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.cancel_neg_order_message.fields = function(bu
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -18111,8 +18168,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_cancel_confirmation_message.fields = fu
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -18386,8 +18443,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_mod_confirmation_message.fields = funct
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -18660,8 +18717,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_confirmation_message.fields = function(
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -18934,8 +18991,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_cancel_reject_message.fields = function
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -19208,8 +19265,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_cancel_out_message.fields = function(bu
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -19482,8 +19539,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_mod_reject_message.fields = function(bu
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -19756,8 +19813,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_mod_out_message.fields = function(buffe
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -20030,8 +20087,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.neg_order_to_bl_message.fields = function(buf
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -20304,8 +20361,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.board_lot_out_message.fields = function(buffe
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -22987,8 +23044,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_mod_in_message.fields = function(buf
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -23290,8 +23347,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_order_cancel_in_message.fields = function(
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -23593,8 +23650,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.thrl_board_lot_in_message.fields = function(b
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -23896,8 +23953,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.twol_board_lot_in_message.fields = function(b
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -24198,8 +24255,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.sp_board_lot_in_message.fields = function(buf
   -- Trigger Price 1: LONG
   index, trigger_price_1 = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price_1.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date 1: LONG
-  index, good_till_date_1 = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
+  -- Good Till Date 1: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date_1.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time 1: LONG
   index, entry_date_time_1 = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time_1.dissect(buffer, index, packet, parent)
@@ -24581,8 +24638,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_cancel_in_message.fields = function(buf
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -24855,8 +24912,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.order_mod_in_message.fields = function(buffer
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)
@@ -25129,8 +25186,8 @@ nseindia_nsecd_orderentry_nnf_v6_3.board_lot_in_message.fields = function(buffer
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecd_orderentry_nnf_v6_3.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecd_orderentry_nnf_v6_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecd_orderentry_nnf_v6_3.entry_date_time.dissect(buffer, index, packet, parent)

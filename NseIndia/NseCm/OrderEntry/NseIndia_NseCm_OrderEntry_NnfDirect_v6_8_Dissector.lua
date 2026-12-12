@@ -117,9 +117,10 @@ omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.filler = ProtoField.new("Fil
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.filler_9 = ProtoField.new("Filler 9", "nseindia.nsecm.orderentry.nnfdirect.v6.8.filler9", ftypes.BYTES, nil, nil, nil, "Filler")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.freeze_percent = ProtoField.new("Freeze Percent", "nseindia.nsecm.orderentry.nnfdirect.v6.8.freezepercent", ftypes.DOUBLE, nil, nil, nil, "This field contains the volume freeze percent w.r.t")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.frozen = ProtoField.new("Frozen", "nseindia.nsecm.orderentry.nnfdirect.v6.8.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Order has resulted in a freeze awaiting approval")
-omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date = ProtoField.new("Good Till Date", "nseindia.nsecm.orderentry.nnfdirect.v6.8.goodtilldate", ftypes.INT32, nil, nil, nil, "This field should contain the number of days for a GTD order")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nsecm.orderentry.nnfdirect.v6.8.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nsecm.orderentry.nnfdirect.v6.8.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_days = ProtoField.new("GoodTillDate", "nseindia.nsecm.orderentry.nnfdirect.v6.8.goodtilldays", ftypes.INT32, nil, nil, nil, "Good till date as a number of days, from two to the maximum days for GTC orders; zero when the order is not good till date")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.gtc = ProtoField.new("Gtc", "nseindia.nsecm.orderentry.nnfdirect.v6.8.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0800, "Good till cancelled order")
-omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.gtd = ProtoField.new("Gtd", "nseindia.nsecm.orderentry.nnfdirect.v6.8.gtd", ftypes.INT32, nil, nil, nil, "This field contains the number of days for a GTD Order")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.header_timestamp = ProtoField.new("Header Timestamp", "nseindia.nsecm.orderentry.nnfdirect.v6.8.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.high_price = ProtoField.new("High Price", "nseindia.nsecm.orderentry.nnfdirect.v6.8.highprice", ftypes.DOUBLE, nil, nil, nil, "Highest trade price")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.ind_name = ProtoField.new("Ind Name", "nseindia.nsecm.orderentry.nnfdirect.v6.8.indname", ftypes.STRING, nil, nil, nil, "Name of the index being broadcast")
@@ -133,7 +134,8 @@ omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_message_length = Proto
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_time_stamp_1_utc = ProtoField.new("Inner Time Stamp 1", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message arrives at the trading system host")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message arrives at the trading system host")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp2", ftypes.UINT64, nil, nil, nil, "Reserved for the host")
-omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp", ftypes.INT64, nil, nil, nil, "Time stamped at the trading system")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp_utc = ProtoField.new("Inner Timestamp", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamped at the trading system")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamped at the trading system")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_trader_id = ProtoField.new("Inner Trader Id", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertraderid", ftypes.INT32, nil, nil, nil, "User Id")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_transaction_code = ProtoField.new("Inner Transaction Code", "nseindia.nsecm.orderentry.nnfdirect.v6.8.innertransactioncode", ftypes.INT16, nil, nil, nil, "Transaction code naming the record carried")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inquirydata = ProtoField.new("Inquirydata", "nseindia.nsecm.orderentry.nnfdirect.v6.8.inquirydata", ftypes.STRING)
@@ -2883,57 +2885,73 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.freeze_percent.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Good Till Date: This field should contain the number of days for a GTD order
+-- Good Till Date Seconds: Good till date as an absolute date, in seconds since midnight January 1,
+-- 1980
 
-nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date = {}
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds = {}
 
--- Size: Good Till Date
-nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.size = 4
+-- Size: Good Till Date Seconds
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.size = 4
 
--- Parse: Good Till Date
-nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.parse = TvbRange.int
+-- Parse: Good Till Date Seconds
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.parse = TvbRange.int
 
--- Display: Good Till Date
-nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.display = function(value)
-  return "Good Till Date: "..value
-end
-
--- Dissect: Good Till Date
-nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.size
+-- Dissect: Good Till Date Seconds
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.size
   local range = buffer(offset, length)
-  local value = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.parse(range)
-  local display = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.parse(range)
 
-  tree.add(parent, omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date_seconds
+  if nseindia_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 3 then field = omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date_seconds_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("GoodTillDate: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nsecm_orderentry_nnfdirect_v6_8.zone_offset, 0))
 
   return offset + length, value
 end
 
 -----------------------------------------------------------------------
--- Gtd: This field contains the number of days for a GTD Order
+-- Good Till Days: Good till date as a number of days, from two to the maximum days for GTC orders;
+-- zero when the order is not good till date
 
-nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd = {}
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days = {}
 
--- Size: Gtd
-nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.size = 4
+-- Size: Good Till Days
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.size = 4
 
--- Parse: Gtd
-nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.parse = TvbRange.int
+-- Parse: Good Till Days
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.parse = TvbRange.int
 
--- Display: Gtd
-nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.display = function(value)
-  return "Gtd: "..value
+-- Display: Good Till Days
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "GoodTillDate: Not Good Till Date"
+  end
+
+  return "GoodTillDate: "..value
 end
 
--- Dissect: Gtd
-nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.size
+-- Dissect: Good Till Days
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.size
   local range = buffer(offset, length)
-  local value = nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.parse(range)
-  local display = nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.display(value, buffer, offset, packet, parent)
+  local value = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.parse(range)
+  local display = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.gtd, range, value, display)
+  tree.add(parent, omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_days, range, value, display)
 
   return offset + length, value
 end
@@ -3277,19 +3295,29 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.size = 8
 -- Parse: Inner Timestamp
 nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.parse = TvbRange.int64
 
--- Display: Inner Timestamp
-nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.display = function(value)
-  return "Inner Timestamp: "..value
-end
-
 -- Dissect: Inner Timestamp
 nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.size
   local range = buffer(offset, length)
   local value = nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.parse(range)
-  local display = nseindia_nsecm_orderentry_nnfdirect_v6_8.inner_timestamp.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp
+  if nseindia_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 3 then field = omi_nseindia_nsecm_orderentry_nnfdirect_v6_8.fields.inner_timestamp_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = (value / UInt64(1000000000)):tonumber() + 315532800
+  local nanos = (value % UInt64(1000000000)):tonumber()
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
+    item:set_text("Inner Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nsecm_orderentry_nnfdirect_v6_8.zone_offset, nanos))
 
   return offset + length, value
 end
@@ -9059,6 +9087,26 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_modify_cancel_request_trimmed_mes
 end
 
 -----------------------------------------------------------------------
+-- Good Till Date: This field should contain the number of days for a GTD order
+
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date = {}
+
+-- Size: Good Till Date
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.size = 4
+
+-- Dissect: Good Till Date
+nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Order Entry Request Trimmed Message: Trimmed order entry request, and the same structure sent as
 -- an immediate acknowledgement request. Chapter 4 directs an order of book type 1, 11 or 12 to this
 -- structure rather than to the interactive MS_OE_REQUEST, under transaction code 20000 or 20400
@@ -9127,8 +9175,8 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_entry_request_trimmed_message.fie
   -- Price: LONG
   index, price = nseindia_nsecm_orderentry_nnfdirect_v6_8.price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
 
   -- St Order Flags: Struct of 16 fields
   index, st_order_flags = nseindia_nsecm_orderentry_nnfdirect_v6_8.st_order_flags.dissect(buffer, index, packet, parent)
@@ -12287,8 +12335,8 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_entry_short_message.fields = func
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecm_orderentry_nnfdirect_v6_8.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecm_orderentry_nnfdirect_v6_8.entry_date_time.dissect(buffer, index, packet, parent)
@@ -12499,8 +12547,8 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_entry_out_message.fields = functi
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecm_orderentry_nnfdirect_v6_8.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecm_orderentry_nnfdirect_v6_8.entry_date_time.dissect(buffer, index, packet, parent)
@@ -12593,6 +12641,26 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_entry_out_message.dissect = funct
 end
 
 -----------------------------------------------------------------------
+-- Gtd: This field contains the number of days for a GTD Order
+
+nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd = {}
+
+-- Size: Gtd
+nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.size = 4
+
+-- Dissect: Gtd
+nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Trade Confirmation Message: Sent as ON_STOP_NOTIFICATION, TRADE_CONFIRMATION,
 -- TRADE_CANCEL_CONFIRM, TRADE_CANCEL_REJECT, and others
 
@@ -12681,8 +12749,8 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.trade_confirmation_message.fields = fun
   -- St Order Flags: Struct of 16 fields
   index, st_order_flags = nseindia_nsecm_orderentry_nnfdirect_v6_8.st_order_flags.dissect(buffer, index, packet, parent)
 
-  -- Gtd: LONG
-  index, gtd = nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.dissect(buffer, index, packet, parent)
+  -- Gtd: Runtime Type with 2 branches
+  index = nseindia_nsecm_orderentry_nnfdirect_v6_8.gtd.dissect(buffer, index, packet, parent)
 
   -- Fill Number: LONG
   index, fill_number = nseindia_nsecm_orderentry_nnfdirect_v6_8.fill_number.dissect(buffer, index, packet, parent)
@@ -14903,8 +14971,8 @@ nseindia_nsecm_orderentry_nnfdirect_v6_8.order_entry_in_message.fields = functio
   -- Trigger Price: LONG
   index, trigger_price = nseindia_nsecm_orderentry_nnfdirect_v6_8.trigger_price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nsecm_orderentry_nnfdirect_v6_8.good_till_date.dissect(buffer, index, packet, parent)
 
   -- Entry Date Time: LONG
   index, entry_date_time = nseindia_nsecm_orderentry_nnfdirect_v6_8.entry_date_time.dissect(buffer, index, packet, parent)

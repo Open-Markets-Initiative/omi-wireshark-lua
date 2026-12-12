@@ -1836,18 +1836,9 @@ nseindia_nseslbm_orderentry_nnfdirect_v2_7.gtd.dissect = function(buffer, offset
   local field = omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.gtd
   if nseindia_nseslbm_orderentry_nnfdirect_v2_7.timestamp_format == 3 then field = omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.gtd_utc end
 
-  -- The Dos epoch is the first of January 1980, moved here onto the unix one
   local seconds = value + 315532800
-
-  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
-  if nseindia_nseslbm_orderentry_nnfdirect_v2_7.timestamp_format == 4 then
-    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
-    item:set_text("Gtd: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
-    return offset + length, value
-  end
-
-  -- An instant is the source's clock less the offset the reader states for its zone
-  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseslbm_orderentry_nnfdirect_v2_7.zone_offset, 0))
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

@@ -1711,7 +1711,7 @@ jse_itac_marketdata_mitch_v4_07.new_end_time.parse = TvbRange.string
 
 -- Display: New End Time
 jse_itac_marketdata_mitch_v4_07.new_end_time.display = function(value)
-  return "New End Time: "..value
+  return "New End Time: "..value.." Africa/Johannesburg"
 end
 
 -- Dissect: New End Time
@@ -2417,7 +2417,7 @@ jse_itac_marketdata_mitch_v4_07.recover_from_time.parse = TvbRange.string
 
 -- Display: Recover From Time
 jse_itac_marketdata_mitch_v4_07.recover_from_time.display = function(value)
-  return "Recover From Time: "..value
+  return "Recover From Time: "..value.." Africa/Johannesburg"
 end
 
 -- Dissect: Recover From Time
@@ -3295,7 +3295,7 @@ jse_itac_marketdata_mitch_v4_07.time.parse = TvbRange.string
 
 -- Display: Time
 jse_itac_marketdata_mitch_v4_07.time.display = function(value)
-  return "Time: "..value
+  return "Time: "..value.." Africa/Johannesburg"
 end
 
 -- Dissect: Time
@@ -3423,7 +3423,7 @@ jse_itac_marketdata_mitch_v4_07.trade_time.parse = TvbRange.string
 
 -- Display: Trade Time
 jse_itac_marketdata_mitch_v4_07.trade_time.display = function(value)
-  return "Trade Time: "..value
+  return "Trade Time: "..value.." Africa/Johannesburg"
 end
 
 -- Dissect: Trade Time

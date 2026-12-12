@@ -37,7 +37,9 @@ omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.fill_number = ProtoField.n
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.fill_price = ProtoField.new("Fill Price", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.fillprice", ftypes.DOUBLE, nil, nil, nil, "Price of the fill, in paise")
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.fill_qty = ProtoField.new("Fill Qty", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.fillqty", ftypes.INT32, nil, nil, nil, "Quantity of the fill")
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.frozen = ProtoField.new("Frozen", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Order has gone for a freeze")
-omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date = ProtoField.new("Good Till Date", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.goodtilldate", ftypes.INT32, nil, nil, nil, "Number of days for a GTD order, or an absolute date in seconds from midnight January 1 1980. Non-zero only when the GTC flag is off")
+omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
+omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_days = ProtoField.new("GoodTillDate", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.goodtilldays", ftypes.INT32, nil, nil, nil, "Good till date as a number of days, from two to the maximum days for GTC orders; zero when the order is not good till date")
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.gtc = ProtoField.new("Gtc", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0800, "Good Till Cancel attribute")
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.ioc = ProtoField.new("Ioc", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.ioc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "Immediate or Cancel attribute")
 omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.last_activity_reference = ProtoField.new("Last Activity Reference", "nseindia.nseegr.orderentry.nnftrimmed.v1.3.lastactivityreference", ftypes.INT64, nil, nil, nil, "In a modification or cancellation request, the LastActivityReference received in the response to the last activity on the order (an entry, modification or trade confirmation); currently in nanoseconds")
@@ -689,30 +691,73 @@ nseindia_nseegr_orderentry_nnftrimmed_v1_3.fill_qty.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Good Till Date: Number of days for a GTD order, or an absolute date in seconds from midnight
--- January 1 1980. Non-zero only when the GTC flag is off
+-- Good Till Date Seconds: Good till date as an absolute date, in seconds since midnight January 1,
+-- 1980
 
-nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date = {}
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds = {}
 
--- Size: Good Till Date
-nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.size = 4
+-- Size: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.size = 4
 
--- Parse: Good Till Date
-nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.parse = TvbRange.int
+-- Parse: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.parse = TvbRange.int
 
--- Display: Good Till Date
-nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.display = function(value)
-  return "Good Till Date: "..value
+-- Dissect: Good Till Date Seconds
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.size
+  local range = buffer(offset, length)
+  local value = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.parse(range)
+
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date_seconds
+  if nseindia_nseegr_orderentry_nnftrimmed_v1_3.timestamp_format == 3 then field = omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date_seconds_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nseegr_orderentry_nnftrimmed_v1_3.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("GoodTillDate: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseegr_orderentry_nnftrimmed_v1_3.zone_offset, 0))
+
+  return offset + length, value
 end
 
--- Dissect: Good Till Date
-nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.size
-  local range = buffer(offset, length)
-  local value = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.parse(range)
-  local display = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.display(value, buffer, offset, packet, parent)
+-----------------------------------------------------------------------
+-- Good Till Days: Good till date as a number of days, from two to the maximum days for GTC orders;
+-- zero when the order is not good till date
 
-  tree.add(parent, omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_date, range, value, display)
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days = {}
+
+-- Size: Good Till Days
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.size = 4
+
+-- Parse: Good Till Days
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.parse = TvbRange.int
+
+-- Display: Good Till Days
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "GoodTillDate: Not Good Till Date"
+  end
+
+  return "GoodTillDate: "..value
+end
+
+-- Dissect: Good Till Days
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.dissect = function(buffer, offset, packet, parent)
+  local length = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.size
+  local range = buffer(offset, length)
+  local value = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.parse(range)
+  local display = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_nseindia_nseegr_orderentry_nnftrimmed_v1_3.fields.good_till_days, range, value, display)
 
   return offset + length, value
 end
@@ -2670,6 +2715,27 @@ nseindia_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags_tr.dissect = function(
 end
 
 -----------------------------------------------------------------------
+-- Good Till Date: Number of days for a GTD order, or an absolute date in seconds from midnight
+-- January 1 1980. Non-zero only when the GTC flag is off
+
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date = {}
+
+-- Size: Good Till Date
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.size = 4
+
+-- Dissect: Good Till Date
+nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.dissect = function(buffer, offset, packet, parent)
+  local good_till_date_seconds = buffer(offset, 4):int()
+  -- Dissect Good Till Date Seconds
+  if good_till_date_seconds > 32767 then
+    return nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date_seconds.dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Good Till Days
+  return nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_days.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Order Entry Request Trimmed Message: Trimmed order entry request. Chapter 4 directs a Regular Lot
 -- order (book type 1) to this structure rather than to the interactive MS_OE_REQUEST, under
 -- transaction code 20000. Also the format for close out order entry
@@ -2738,8 +2804,8 @@ nseindia_nseegr_orderentry_nnftrimmed_v1_3.order_entry_request_trimmed_message.f
   -- Price: LONG
   index, price = nseindia_nseegr_orderentry_nnftrimmed_v1_3.price.dissect(buffer, index, packet, parent)
 
-  -- Good Till Date: LONG
-  index, good_till_date = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.dissect(buffer, index, packet, parent)
+  -- Good Till Date: Runtime Type with 2 branches
+  index = nseindia_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.dissect(buffer, index, packet, parent)
 
   -- St Order Flags Tr: Struct of 16 fields
   index, st_order_flags_tr = nseindia_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags_tr.dissect(buffer, index, packet, parent)
@@ -2907,7 +2973,7 @@ local message_bytes_remaining = function(buffer, index, available)
   end
 
   -- Each message's size is fixed per dispatch code
-  local sizes = { [20000] = 136, [20040] = 180, [20070] = 180, [20012] = 216, [20042] = 216, [20072] = 216, [20073] = 216, [20074] = 216, [20075] = 216, [20231] = 216, [20222] = 192 }
+  local sizes = { [20000] = 132, [20040] = 180, [20070] = 180, [20012] = 216, [20042] = 216, [20072] = 216, [20073] = 216, [20074] = 216, [20075] = 216, [20231] = 216, [20222] = 192 }
   local current = sizes[buffer(index + 0, 2):int()]
 
   -- An unknown code cannot be framed: ask for more rather than mis-split the stream
