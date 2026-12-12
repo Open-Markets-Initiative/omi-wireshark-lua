@@ -4196,7 +4196,7 @@ box_boxoptions_solamulticast_hsvf_v2_1.scheduled_time.display = function(value)
     return "Scheduled Time: "..value
   end
 
-  return "Scheduled Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Scheduled Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Scheduled Time
@@ -4578,7 +4578,7 @@ box_boxoptions_solamulticast_hsvf_v2_1.time.display = function(value)
     return "Time: "..value
   end
 
-  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Time
@@ -4615,7 +4615,7 @@ box_boxoptions_solamulticast_hsvf_v2_1.timestamp.display = function(value)
     return "Timestamp: "..value
   end
 
-  return "Timestamp: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Timestamp: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Timestamp

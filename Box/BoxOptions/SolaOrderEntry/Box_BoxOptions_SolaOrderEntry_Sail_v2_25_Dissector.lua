@@ -5483,7 +5483,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time.display = function(value)
     return "Time: "..value
   end
 
-  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Time
@@ -5520,7 +5520,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.display = function(value)
     return "Time Hhmmss: "..value
   end
 
-  return "Time Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Time Hhmmss
@@ -5597,7 +5597,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.display = func
     return "Time Of The Trade Hhmmss: "..value
   end
 
-  return "Time Of The Trade Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time Of The Trade Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Time Of The Trade Hhmmss
@@ -5634,7 +5634,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.display = function(va
     return "Time Trade Hhmmss: "..value
   end
 
-  return "Time Trade Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time Trade Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/New York"
 end
 
 -- Dissect: Time Trade Hhmmss

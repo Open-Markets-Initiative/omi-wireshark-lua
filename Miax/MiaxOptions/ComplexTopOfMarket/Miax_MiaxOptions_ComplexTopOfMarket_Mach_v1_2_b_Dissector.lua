@@ -1257,7 +1257,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code.p
 miax_miaxoptions_complextopofmarket_mach_v1_2_b.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
   ["B"] = "Opening Underlying Market Code: Nasdaq Omx Bx (B)",
-  ["C"] = "Opening Underlying Market Code: Nse (C)",
+  ["C"] = "Opening Underlying Market Code: Nse India (C)",
   ["D"] = "Opening Underlying Market Code: Finra Adf (D)",
   ["E"] = "Opening Underlying Market Code: Market Independent (E)",
   ["I"] = "Opening Underlying Market Code: Ise (I)",

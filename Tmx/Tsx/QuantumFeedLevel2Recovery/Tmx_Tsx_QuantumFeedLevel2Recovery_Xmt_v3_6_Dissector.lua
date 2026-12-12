@@ -2780,7 +2780,10 @@ tmx_tsx_quantumfeedlevel2recovery_xmt_v3_6.settlement_date.display = function(va
     return "Settlement Date: No Value"
   end
 
-  return "Settlement Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Settlement Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Settlement Date

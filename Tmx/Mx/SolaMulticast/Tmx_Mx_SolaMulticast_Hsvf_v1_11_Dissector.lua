@@ -7887,7 +7887,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scheduled_status_change_time.display = function(
     return "Scheduled Status Change Time: "..value
   end
 
-  return "Scheduled Status Change Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Scheduled Status Change Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Scheduled Status Change Time
@@ -8907,7 +8907,7 @@ tmx_mx_solamulticast_hsvf_v1_11.time.display = function(value)
     return "Time: "..value
   end
 
-  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Time

@@ -6449,7 +6449,7 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.display =
     return "Trading Engine Timestamp Local Hhmmss: "..value
   end
 
-  return "Trading Engine Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Trading Engine Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Trading Engine Timestamp Local Hhmmss
@@ -6487,7 +6487,7 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhm
     return "Trading Engine Timestamp Of The Trade Local Hhmmss: "..value
   end
 
-  return "Trading Engine Timestamp Of The Trade Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Trading Engine Timestamp Of The Trade Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Trading Engine Timestamp Of The Trade Local Hhmmss
@@ -6768,7 +6768,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.display = f
     return "User Message Timestamp Local Hhmmss: "..value
   end
 
-  return "User Message Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "User Message Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: User Message Timestamp Local Hhmmss
@@ -6894,7 +6894,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.display = function(
     return "User Timestamp Local Hhmmss: "..value
   end
 
-  return "User Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "User Timestamp Local Hhmmss: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: User Timestamp Local Hhmmss

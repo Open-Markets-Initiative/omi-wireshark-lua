@@ -2985,7 +2985,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.message_timestamp.display = function(v
     return "Message Timestamp: "..value
   end
 
-  return "Message Timestamp: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 12)
+  return "Message Timestamp: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 12).." America/Toronto"
 end
 
 -- Dissect: Message Timestamp
@@ -5856,7 +5856,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.scheduled_status_change_time.display =
     return "Scheduled Status Change Time: "..value
   end
 
-  return "Scheduled Status Change Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Scheduled Status Change Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Scheduled Status Change Time
@@ -6950,7 +6950,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.time.display = function(value)
     return "Time: "..value
   end
 
-  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
+  return "Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).." America/Toronto"
 end
 
 -- Dissect: Time
