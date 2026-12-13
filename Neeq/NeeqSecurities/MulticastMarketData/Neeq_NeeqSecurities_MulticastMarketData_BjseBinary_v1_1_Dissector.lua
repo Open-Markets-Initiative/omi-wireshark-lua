@@ -4900,16 +4900,16 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.flag.bits = function(ran
   -- Poss Dup Flag: 1 Bit Enum with 2 values
   tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.poss_dup_flag, range, value)
 
-  -- Packet Type: 2 Bit Enum with 2 values
+  -- Packet Type: 2 Bit Unsigned Fixed Width Integer Enum with 2 values
   tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_type, range, value)
 
   -- Resend By Seq Num: 1 Bit Enum with 2 values
   tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.resend_by_seq_num, range, value)
 
-  -- Compress: 2 Bit Enum with 4 values
+  -- Compress: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
   tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.compress, range, value)
 
-  -- Encryption: 2 Bit Enum with 4 values
+  -- Encryption: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
   tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.encryption, range, value)
 
   -- Msg Header: 1 Bit Enum with 2 values

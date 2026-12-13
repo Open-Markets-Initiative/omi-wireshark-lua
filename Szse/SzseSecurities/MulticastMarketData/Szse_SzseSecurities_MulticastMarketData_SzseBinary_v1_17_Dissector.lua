@@ -7332,16 +7332,16 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.flag.bits = function(ra
   -- Poss Dup Flag: 1 Bit Enum with 2 values
   tree.add(parent, omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.poss_dup_flag, range, value)
 
-  -- Packet Type: 2 Bit Enum with 2 values
+  -- Packet Type: 2 Bit Unsigned Fixed Width Integer Enum with 2 values
   tree.add(parent, omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.packet_type, range, value)
 
   -- Resend By Seq Num: 1 Bit Enum with 2 values
   tree.add(parent, omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.resend_by_seq_num, range, value)
 
-  -- Compress: 2 Bit Enum with 4 values
+  -- Compress: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
   tree.add(parent, omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.compress, range, value)
 
-  -- Encryption: 2 Bit Enum with 4 values
+  -- Encryption: 2 Bit Unsigned Fixed Width Integer Enum with 4 values
   tree.add(parent, omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.encryption, range, value)
 
   -- Msg Header: 1 Bit Enum with 2 values
