@@ -7,7 +7,7 @@
 
 | Division | [Protocol][Omi.Wbag.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Wbag.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [XetraVienna][XetraVienna.Exchange] | [TradableInstruments][Wbag.XetraVienna.TradableInstruments] | [Csv][Omi.Encoding.Csv] | [15.0][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Dissector] | 8/31/2026 | 6154 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Url] - [pdf][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Pdf] |
+| [XetraVienna][XetraVienna.Exchange] | [TradableInstruments][Wbag.XetraVienna.TradableInstruments] | [Csv][Omi.Encoding.Csv] | [15.0][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Dissector] | 8/31/2026 | 6150 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Url] - [pdf][Wbag.XetraVienna.TradableInstruments.Csv.v15.0.Pdf] |
 
 
 <p align="center"><a href="https://www.wienerborse.at" title="Wiener B&#246;rse AG Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Vienna_Stock_Exchange" title="Wiener B&#246;rse AG on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>

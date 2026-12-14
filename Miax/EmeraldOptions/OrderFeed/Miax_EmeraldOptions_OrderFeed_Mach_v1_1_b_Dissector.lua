@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Miax EmeraldOptions OrderFeed Mach v1.1.b Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Miami International Holdings
+--   Version: 1.1.b
+--   Date: Friday, October 16, 2026
+--   Model: "Miax.EmeraldOptions.OrderFeed.Mach.v1.1.b"
+--   Specification: MIAX_Options_Order_Feed_MOR_v1.1b.pdf
+--   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Miax EmeraldOptions OrderFeed Mach 1.1.b Protocol
@@ -4764,36 +4793,3 @@ udp_table:add_for_decode_as(omi_miax_emeraldoptions_orderfeed_mach_v1_1_b)
 -- Register Miax EmeraldOptions OrderFeed Mach 1.1.b for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_miax_emeraldoptions_orderfeed_mach_v1_1_b)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Miami International Holdings
---   Version: 1.1.b
---   Date: Friday, October 16, 2026
---   Specification: MIAX_Options_Order_Feed_MOR_v1.1b.pdf
---   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

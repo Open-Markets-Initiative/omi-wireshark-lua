@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Nasdaq PsxEquities TotalView Itch v5.0 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
+--   Version: 5.0
+--   Date: Friday, February 13, 2026
+--   Model: "Nasdaq.PsxEquities.TotalView.Itch.v5.0"
+--   Specification: 2-13_PSXTVITCHSpecification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Nasdaq PsxEquities TotalView Itch 5.0 Protocol
@@ -4401,35 +4429,3 @@ omi_nasdaq_psxequities_totalview_itch_v5_0:register_heuristic("udp", omi_nasdaq_
 -- Register Nasdaq PsxEquities TotalView Itch 5.0 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_nasdaq_psxequities_totalview_itch_v5_0)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
---   Version: 5.0
---   Date: Friday, February 13, 2026
---   Specification: 2-13_PSXTVITCHSpecification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

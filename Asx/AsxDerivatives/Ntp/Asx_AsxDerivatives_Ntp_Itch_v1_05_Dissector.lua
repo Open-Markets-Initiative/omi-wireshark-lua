@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Asx AsxDerivatives Ntp Itch v1.05 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Australian Securities Exchange
+--   Version: 1.05
+--   Date: Friday, December 1, 2017
+--   Model: "Asx.AsxDerivatives.Ntp.Itch.v1.05"
+--   Specification: asx-market-data-protocol-specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Asx AsxDerivatives Ntp Itch 1.05 Protocol
@@ -5785,35 +5813,3 @@ omi_asx_asxderivatives_ntp_itch_v1_05:register_heuristic("udp", omi_asx_asxderiv
 -- Register Asx AsxDerivatives Ntp Itch 1.05 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_asx_asxderivatives_ntp_itch_v1_05)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Australian Securities Exchange
---   Version: 1.05
---   Date: Friday, December 1, 2017
---   Specification: asx-market-data-protocol-specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

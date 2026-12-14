@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Cboe CxaEquities MulticastDepthOfBook Spin v1.0.12 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Chicago Board Options Exchange
+--   Version: 1.0.12
+--   Date: Friday, March 21, 2025
+--   Model: "Cboe.CxaEquities.MulticastDepthOfBook.Spin.v1.0.12"
+--   Specification: CXA_Multicast_PITCH_Specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Protocol
@@ -2003,35 +2031,3 @@ omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12:register_heuristic("tcp",
 -- Register Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Chicago Board Options Exchange
---   Version: 1.0.12
---   Date: Friday, March 21, 2025
---   Specification: CXA_Multicast_PITCH_Specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

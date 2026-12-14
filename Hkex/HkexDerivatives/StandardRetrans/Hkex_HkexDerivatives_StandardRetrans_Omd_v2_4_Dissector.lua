@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Hkex HkexDerivatives StandardRetrans Omd v2.4 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Hong Kong Exchanges and Clearing
+--   Version: 2.4
+--   Date: Friday, December 4, 2026
+--   Model: "Hkex.HkexDerivatives.StandardRetrans.Omd.v2.4"
+--   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v2_4.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Hkex HkexDerivatives StandardRetrans Omd 2.4 Protocol
@@ -6623,35 +6651,3 @@ omi_hkex_hkexderivatives_standardretrans_omd_v2_4:register_heuristic("tcp", omi_
 -- Register Hkex HkexDerivatives StandardRetrans Omd 2.4 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_hkex_hkexderivatives_standardretrans_omd_v2_4)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Hong Kong Exchanges and Clearing
---   Version: 2.4
---   Date: Friday, December 4, 2026
---   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v2_4.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

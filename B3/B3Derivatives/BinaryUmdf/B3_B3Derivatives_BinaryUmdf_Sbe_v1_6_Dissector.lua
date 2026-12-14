@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- B3 B3Derivatives BinaryUmdf Sbe v1.6 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Brasil, Bolsa, Balcão
+--   Version: 1.6
+--   Date: Tuesday, June 13, 2023
+--   Model: "B3.B3Derivatives.BinaryUmdf.Sbe.v1.6"
+--   Specification: BinaryUMDF-MessageReference-v.1.6.0-enUS.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- B3 B3Derivatives BinaryUmdf Sbe 1.6 Protocol
@@ -150,6 +178,7 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.recovery_msg = ProtoField.new("R
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.regular_trade = ProtoField.new("Regular Trade", "b3.b3derivatives.binaryumdf.sbe.v1.6.regulartrade", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "RegularTrade")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_11_to_16 = ProtoField.new("Reserved 11 To 16", "b3.b3derivatives.binaryumdf.sbe.v1.6.reserved11to16", ftypes.UINT16, nil, base.DEC, 0xFC00, "6 reserved bits")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_16 = ProtoField.new("Reserved 16", "b3.b3derivatives.binaryumdf.sbe.v1.6.reserved16", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "1 reserved bit")
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_7 = ProtoField.new("Reserved 7", "b3.b3derivatives.binaryumdf.sbe.v1.6.reserved7", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "1 reserved bit")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.rpt_seq = ProtoField.new("Rpt Seq", "b3.b3derivatives.binaryumdf.sbe.v1.6.rptseq", ftypes.UINT32, nil, nil, nil, "rptSeq")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.schema_id = ProtoField.new("Schema Id", "b3.b3derivatives.binaryumdf.sbe.v1.6.schemaid", ftypes.UINT16, nil, nil, nil, "Identifier of the schema publishing the message")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.secondary_order_id = ProtoField.new("Secondary Order Id", "b3.b3derivatives.binaryumdf.sbe.v1.6.secondaryorderid", ftypes.UINT64, nil, nil, nil, "secondaryOrderID")
@@ -211,7 +240,6 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.transact_time = ProtoField.new("
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trd_sub_type = ProtoField.new("Trd Sub Type", "b3.b3derivatives.binaryumdf.sbe.v1.6.trdsubtype", ftypes.UINT8, nil, nil, nil, "trdSubType")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_security_id = ProtoField.new("Underlying Security Id", "b3.b3derivatives.binaryumdf.sbe.v1.6.underlyingsecurityid", ftypes.UINT64, nil, nil, nil, "Underlying instrument's security ID.")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "b3.b3derivatives.binaryumdf.sbe.v1.6.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying instrument's ticker symbol.")
-omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused = ProtoField.new("Unused", "b3.b3derivatives.binaryumdf.sbe.v1.6.unused", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40)
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_1_to_8 = ProtoField.new("Unused Bits 1 To 8", "b3.b3derivatives.binaryumdf.sbe.v1.6.unusedbits1to8", ftypes.UINT16, nil, base.DEC, 0x00FF, "8 unused bits")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_5_to_6 = ProtoField.new("Unused Bits 5 To 6", "b3.b3derivatives.binaryumdf.sbe.v1.6.unusedbits5to6", ftypes.UINT16, nil, base.DEC, 0x0030, "2 unused bits")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused_bits_8_to_13 = ProtoField.new("Unused Bits 8 To 13", "b3.b3derivatives.binaryumdf.sbe.v1.6.unusedbits8to13", ftypes.UINT16, nil, base.DEC, 0x1F80, "6 unused bits")
@@ -6237,10 +6265,6 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.display = function(ra
   if bit.band(value, 0x20) ~= 0 then
     flags[#flags + 1] = "Recovery Msg"
   end
-  -- Is Unused flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Unused"
-  end
   -- Is End Of Event flag set?
   if bit.band(value, 0x80) ~= 0 then
     flags[#flags + 1] = "End Of Event"
@@ -6270,8 +6294,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.match_event_indicator.bits = function(range
   -- Recovery Msg: 1 Bit
   tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.recovery_msg, range, value)
 
-  -- Unused: 1 Bit
-  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.unused, range, value)
+  -- Reserved 7: 1 Bit
+  tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.reserved_7, range, value)
 
   -- End Of Event: 1 Bit
   tree.add(parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.end_of_event, range, value)
@@ -10037,35 +10061,3 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_6:register_heuristic("udp", omi_b3_b3deri
 -- Register B3 B3Derivatives BinaryUmdf Sbe 1.6 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_b3_b3derivatives_binaryumdf_sbe_v1_6)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Brasil, Bolsa, Balcão
---   Version: 1.6
---   Date: Tuesday, June 13, 2023
---   Specification: BinaryUMDF-MessageReference-v.1.6.0-enUS.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

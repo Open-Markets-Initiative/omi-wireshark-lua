@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Cboe CboeEurope TradeReporting Boe v2.0.17 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Chicago Board Options Exchange
+--   Version: 2.0.17
+--   Since: 2.0.16
+--   Date: Wednesday, July 19, 2017
+--   Model: "Cboe.CboeEurope.TradeReporting.Boe.v2.0.17"
+--   Specification: BATS_Europe_TRF_BOE2_Specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Cboe CboeEurope TradeReporting Boe 2.0.17 Protocol
@@ -4341,25 +4370,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.quote_reject_v_2_return_bitfield_14.d
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Leg Strike Price"
   end
-  -- Is Quote Reject V 2 Return Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Reserved 8"
-  end
   -- Is Quote Reject V 2 Return Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Quote Reject V 2 Return Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Reserved 32"
-  end
-  -- Is Quote Reject V 2 Return Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Reserved 64"
-  end
-  -- Is Quote Reject V 2 Return Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -5485,10 +5498,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.quote_reject_v_2_return_bitfield_2.di
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 2 Capacity"
   end
-  -- Is Quote Reject V 2 Return Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Quote Reject V 2 Return Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -5978,25 +5987,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.quote_status_v_2_return_bitfield_14.d
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Leg Strike Price"
   end
-  -- Is Quote Status V 2 Return Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Reserved 8"
-  end
   -- Is Quote Status V 2 Return Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Quote Status V 2 Return Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Reserved 32"
-  end
-  -- Is Quote Status V 2 Return Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Reserved 64"
-  end
-  -- Is Quote Status V 2 Return Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Quote Status V 2 Return Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -7122,10 +7115,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.quote_status_v_2_return_bitfield_2.di
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Quote Status V 2 Return Bitfield 2 Capacity"
   end
-  -- Is Quote Status V 2 Return Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Quote Status V 2 Return Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -7700,25 +7689,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_decline_v_2_retu
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Leg Strike Price"
   end
-  -- Is Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 8"
-  end
   -- Is Trade Capture Report Decline V 2 Return Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 32"
-  end
-  -- Is Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 64"
-  end
-  -- Is Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -8844,10 +8817,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_decline_v_2_retu
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 2 Capacity"
   end
-  -- Is Trade Capture Report Decline V 2 Return Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Decline V 2 Return Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -9523,25 +9492,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_confirm_v_2_bitfield_14
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Leg Strike Price"
   end
-  -- Is Trade Capture Confirm V 2 Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Reserved 8"
-  end
   -- Is Trade Capture Confirm V 2 Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Trade Capture Confirm V 2 Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Reserved 32"
-  end
-  -- Is Trade Capture Confirm V 2 Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Reserved 64"
-  end
-  -- Is Trade Capture Confirm V 2 Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -10667,10 +10620,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_confirm_v_2_bitfield_2.
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 2 Capacity"
   end
-  -- Is Trade Capture Confirm V 2 Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Confirm V 2 Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -11349,25 +11298,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_reject_v_2_retur
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Leg Strike Price"
   end
-  -- Is Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 8"
-  end
   -- Is Trade Capture Report Reject V 2 Return Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 32"
-  end
-  -- Is Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 64"
-  end
-  -- Is Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -12493,10 +12426,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_reject_v_2_retur
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 2 Capacity"
   end
-  -- Is Trade Capture Report Reject V 2 Return Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Reject V 2 Return Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -13140,25 +13069,9 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_acknowledgment_v
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Leg Strike Price"
   end
-  -- Is Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 8"
-  end
   -- Is Trade Capture Report Acknowledgment V 2 Bitfield 14 Secondary Exec Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Secondary Exec Id"
-  end
-  -- Is Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 32"
-  end
-  -- Is Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 64"
-  end
-  -- Is Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 14 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -14296,10 +14209,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_acknowledgment_v
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 2 Capacity"
   end
-  -- Is Trade Capture Report Acknowledgment V 2 Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report Acknowledgment V 2 Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -14940,14 +14849,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.quote_cancel_v_2_bitfield_1.display =
   if bit.band(value, 0x20) ~= 0 then
     flags[#flags + 1] = "Quote Cancel V 2 Bitfield 1 Clearing Firm"
   end
-  -- Is Quote Cancel V 2 Bitfield 1 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Quote Cancel V 2 Bitfield 1 Reserved 64"
-  end
-  -- Is Quote Cancel V 2 Bitfield 1 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Quote Cancel V 2 Bitfield 1 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -15439,18 +15340,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_v_2_bitfield_5.d
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 5 Deferral Reason"
   end
-  -- Is Trade Capture Report V 2 Bitfield 5 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 5 Reserved 32"
-  end
-  -- Is Trade Capture Report V 2 Bitfield 5 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 5 Reserved 64"
-  end
-  -- Is Trade Capture Report V 2 Bitfield 5 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 5 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -15799,10 +15688,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_v_2_bitfield_1.d
   if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 1 Symbol"
   end
-  -- Is Trade Capture Report V 2 Bitfield 1 Reserved 2 flag set?
-  if bit.band(value, 0x02) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 1 Reserved 2"
-  end
   -- Is Trade Capture Report V 2 Bitfield 1 Currency flag set?
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 1 Currency"
@@ -15822,10 +15707,6 @@ cboe_cboeeurope_tradereporting_boe_v2_0_17.trade_capture_report_v_2_bitfield_1.d
   -- Is Trade Capture Report V 2 Bitfield 1 Exec Inst flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 1 Exec Inst"
-  end
-  -- Is Trade Capture Report V 2 Bitfield 1 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Trade Capture Report V 2 Bitfield 1 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -17139,36 +17020,3 @@ omi_cboe_cboeeurope_tradereporting_boe_v2_0_17:register_heuristic("tcp", omi_cbo
 -- Register Cboe CboeEurope TradeReporting Boe 2.0.17 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_cboe_cboeeurope_tradereporting_boe_v2_0_17)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Chicago Board Options Exchange
---   Version: 2.0.17
---   Since: 2.0.16
---   Date: Wednesday, July 19, 2017
---   Specification: BATS_Europe_TRF_BOE2_Specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

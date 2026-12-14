@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Lseg Lse24 Level2Incremental Gtp v2.0 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: London Stock Exchange
+--   Version: 2.0
+--   Date: Tuesday, November 24, 2026
+--   Model: "Lseg.Lse24.Level2Incremental.Gtp.v2.0"
+--   Specification: gtp-002-technical-guide-lse-24-issue-2-0.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Lseg Lse24 Level2Incremental Gtp 2.0 Protocol
@@ -63,8 +91,8 @@ omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_12 = ProtoField.new("R
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_4 = ProtoField.new("Reserved 4", "lseg.lse24.level2incremental.gtp.v2.0.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_7 = ProtoField.new("Reserved 7", "lseg.lse24.level2incremental.gtp.v2.0.reserved7", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_8 = ProtoField.new("Reserved 8", "lseg.lse24.level2incremental.gtp.v2.0.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
-omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_bit_1 = ProtoField.new("Reserved Bit 1", "lseg.lse24.level2incremental.gtp.v2.0.reservedbit1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Trade Correction")
-omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_bit_2 = ProtoField.new("Reserved Bit 2", "lseg.lse24.level2incremental.gtp.v2.0.reservedbit2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Off-book")
+omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_bit_1 = ProtoField.new("Reserved Bit 1", "lseg.lse24.level2incremental.gtp.v2.0.reservedbit1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Reserved for future use")
+omi_lseg_lse24_level2incremental_gtp_v2_0.fields.reserved_bit_2 = ProtoField.new("Reserved Bit 2", "lseg.lse24.level2incremental.gtp.v2.0.reservedbit2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Reserved for future use")
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.rfq_id = ProtoField.new("Rfq Id", "lseg.lse24.level2incremental.gtp.v2.0.rfqid", ftypes.STRING, nil, nil, nil, "Unique ID assigned to a particular RFQ by the system. Only relevant when Order Book Type is 4 = Private RFQ.")
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.second_reserved_8 = ProtoField.new("Second Reserved 8", "lseg.lse24.level2incremental.gtp.v2.0.secondreserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_lseg_lse24_level2incremental_gtp_v2_0.fields.security_exchange = ProtoField.new("Security Exchange", "lseg.lse24.level2incremental.gtp.v2.0.securityexchange", ftypes.STRING, nil, nil, nil, "Not Applicable to LSE")
@@ -3156,10 +3184,6 @@ lseg_lse24_level2incremental_gtp_v2_0.trade_flags.display = function(range, valu
   if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Trade Cancellation"
   end
-  -- Is Reserved Bit 1 flag set?
-  if bit.band(value, 0x02) ~= 0 then
-    flags[#flags + 1] = "Reserved Bit 1"
-  end
 
   return table.concat(flags, "|")
 end
@@ -3735,10 +3759,6 @@ lseg_lse24_level2incremental_gtp_v2_0.allowed_book_types.display = function(rang
   -- Is Indicative Non Executable Quote Book flag set?
   if bit.band(value, 0x02) ~= 0 then
     flags[#flags + 1] = "Indicative Non Executable Quote Book"
-  end
-  -- Is Reserved Bit 2 flag set?
-  if bit.band(value, 0x04) ~= 0 then
-    flags[#flags + 1] = "Reserved Bit 2"
   end
   -- Is Electronic Order Book flag set?
   if bit.band(value, 0x08) ~= 0 then
@@ -4394,35 +4414,3 @@ omi_lseg_lse24_level2incremental_gtp_v2_0:register_heuristic("udp", omi_lseg_lse
 -- Register Lseg Lse24 Level2Incremental Gtp 2.0 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_lseg_lse24_level2incremental_gtp_v2_0)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: London Stock Exchange
---   Version: 2.0
---   Date: Tuesday, November 24, 2026
---   Specification: gtp-002-technical-guide-lse-24-issue-2-0.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Nasdaq NordicDerivatives DepthOfBook Glimpse v2.22.4 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
+--   Version: 2.22.4
+--   Date: Wednesday, August 16, 2017
+--   Model: "Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4"
+--   Specification: Nasdaq Nordic Genium INET GLIMPSE Protocol Specification (a2.22.4).pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4 Protocol
@@ -3752,35 +3780,3 @@ omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4:register_heuristic("tcp
 -- Register Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
---   Version: 2.22.4
---   Date: Wednesday, August 16, 2017
---   Specification: Nasdaq Nordic Genium INET GLIMPSE Protocol Specification (a2.22.4).pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

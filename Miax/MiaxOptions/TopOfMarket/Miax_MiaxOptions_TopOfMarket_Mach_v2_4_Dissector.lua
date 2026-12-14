@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Miax MiaxOptions TopOfMarket Mach v2.4 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Miami International Holdings
+--   Version: 2.4
+--   Date: Thursday, September 17, 2020
+--   Model: "Miax.MiaxOptions.TopOfMarket.Mach.v2.4"
+--   Specification: Top_Of_Market_Feed_ToM_v2.4.pdf
+--   Specification: MIAX_MACH_Protocol_v1_2d_re.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Miax MiaxOptions TopOfMarket Mach 2.4 Protocol
@@ -3517,36 +3546,3 @@ omi_miax_miaxoptions_topofmarket_mach_v2_4:register_heuristic("udp", omi_miax_mi
 -- Register Miax MiaxOptions TopOfMarket Mach 2.4 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_miax_miaxoptions_topofmarket_mach_v2_4)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Miami International Holdings
---   Version: 2.4
---   Date: Thursday, September 17, 2020
---   Specification: Top_Of_Market_Feed_ToM_v2.4.pdf
---   Specification: MIAX_MACH_Protocol_v1_2d_re.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

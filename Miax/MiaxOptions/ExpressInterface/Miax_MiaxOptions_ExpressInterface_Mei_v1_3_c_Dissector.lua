@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Miax MiaxOptions ExpressInterface Mei v1.3.c Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Miami International Holdings
+--   Version: 1.3.c
+--   Date: Tuesday, March 19, 2013
+--   Model: "Miax.MiaxOptions.ExpressInterface.Mei.v1.3.c"
+--   Specification: MIAX_Express_Interface_MEI_v1_3c.pdf
+--   Specification: TcpSessionMgmt_SesM_v1_1a.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Miax MiaxOptions ExpressInterface Mei 1.3.c Protocol
@@ -5647,36 +5676,3 @@ omi_miax_miaxoptions_expressinterface_mei_v1_3_c:register_heuristic("tcp", omi_m
 -- Register Miax MiaxOptions ExpressInterface Mei 1.3.c for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_miax_miaxoptions_expressinterface_mei_v1_3_c)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Miami International Holdings
---   Version: 1.3.c
---   Date: Tuesday, March 19, 2013
---   Specification: MIAX_Express_Interface_MEI_v1_3c.pdf
---   Specification: TcpSessionMgmt_SesM_v1_1a.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

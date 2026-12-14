@@ -1,7 +1,34 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Coinbase CoinbaseDerivatives OrdersApi Sbe v1.6 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Coinbase
+--   Version: 1.6
+--   Date: Friday, October 13, 2023
+--   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.6"
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Coinbase CoinbaseDerivatives OrdersApi Sbe 1.6 Protocol
@@ -5401,7 +5428,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_6.packet.dissect = function(buffer
     local available, size_of_sbe_message = sbe_message_bytes_remaining(buffer, index, end_of_payload)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_sbe_message < 31 then
+    if available > 0 and size_of_sbe_message < 32 then
       parent:add_proto_expert_info(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_6.experts.message_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
@@ -5538,34 +5565,3 @@ omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_6:register_heuristic("tcp", om
 -- Register Coinbase CoinbaseDerivatives OrdersApi Sbe 1.6 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_6)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Coinbase
---   Version: 1.6
---   Date: Friday, October 13, 2023
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

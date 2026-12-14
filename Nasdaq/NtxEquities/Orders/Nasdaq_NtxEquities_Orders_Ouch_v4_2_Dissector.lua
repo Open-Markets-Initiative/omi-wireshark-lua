@@ -1,7 +1,37 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Nasdaq NtxEquities Orders Ouch v4.2 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
+--   Version: 4.2
+--   Since: 4.2.2018
+--   Date: Monday, July 8, 2019
+--   Model: "Nasdaq.NtxEquities.Orders.Ouch.v4.2"
+--   Specification: NTXOUCH42.pdf
+--   Specification: Nasdaq BX OUCH.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Nasdaq NtxEquities Orders Ouch 4.2 Protocol
@@ -3911,37 +3941,3 @@ omi_nasdaq_ntxequities_orders_ouch_v4_2:register_heuristic("tcp", omi_nasdaq_ntx
 -- Register Nasdaq NtxEquities Orders Ouch 4.2 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_nasdaq_ntxequities_orders_ouch_v4_2)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
---   Version: 4.2
---   Since: 4.2.2018
---   Date: Monday, July 8, 2019
---   Specification: NTXOUCH42.pdf
---   Specification: Nasdaq BX OUCH.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

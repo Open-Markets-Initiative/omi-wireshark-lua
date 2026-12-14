@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Currenex CurrenexForex Now Cbp v10 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Currenex
+--   Version: 10
+--   Date: Monday, May 7, 2018
+--   Model: "Currenex.CurrenexForex.Now.Cbp.v10"
+--   Specification: Currenex_NOW_Itch_Specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Currenex CurrenexForex Now Cbp 10 Protocol
@@ -978,13 +1006,15 @@ end
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size = {}
 
 -- Size: Subscribe To Now Paid Given With Bucketed Size
-currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.size = 0
-
--- Parse: Subscribe To Now Paid Given With Bucketed Size
-currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.parse = TvbRange.string
+currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.size = 1
 
 -- Display: Subscribe To Now Paid Given With Bucketed Size
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Subscribe To Now Paid Given With Bucketed Size: No Value"
+  end
+
   return "Subscribe To Now Paid Given With Bucketed Size: "..value
 end
 
@@ -992,7 +1022,15 @@ end
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.size
   local range = buffer(offset, length)
-  local value = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.parse(range)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_paid_given_with_bucketed_size, range, value, display)
@@ -2512,35 +2550,3 @@ omi_currenex_currenexforex_now_cbp_v10:register_heuristic("udp", omi_currenex_cu
 -- Register Currenex CurrenexForex Now Cbp 10 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_currenex_currenexforex_now_cbp_v10)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Currenex
---   Version: 10
---   Date: Monday, May 7, 2018
---   Specification: Currenex_NOW_Itch_Specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

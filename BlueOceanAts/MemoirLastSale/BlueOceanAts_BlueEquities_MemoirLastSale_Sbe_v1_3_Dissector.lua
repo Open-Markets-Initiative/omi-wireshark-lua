@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- BlueOceanAts BlueEquities MemoirLastSale Sbe v1.3 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Blue Ocean Technologies
+--   Version: 1.3
+--   Date: Monday, January 1, 2024
+--   Model: "BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3"
+--   Specification: MEMOIR Last Sale Feed (v1.3).pdf
+--   Specification: Blue Ocean ATS UDP Protocol.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- BlueOceanAts BlueEquities MemoirLastSale Sbe 1.3 Protocol
@@ -2691,36 +2720,3 @@ omi_blueoceanats_blueequities_memoirlastsale_sbe_v1_3:register_heuristic("udp", 
 -- Register BlueOceanAts BlueEquities MemoirLastSale Sbe 1.3 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_blueoceanats_blueequities_memoirlastsale_sbe_v1_3)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Blue Ocean Technologies
---   Version: 1.3
---   Date: Monday, January 1, 2024
---   Specification: MEMOIR Last Sale Feed (v1.3).pdf
---   Specification: Blue Ocean ATS UDP Protocol.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Lseg Millennium Level2 Mitch v11.9 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: London Stock Exchange
+--   Version: 11.9
+--   Date: Tuesday, August 28, 2018
+--   Model: "Lseg.Millennium.Level2.Mitch.v11.9"
+--   Specification: mit303issue119.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Lseg Millennium Level2 Mitch 11.9 Protocol
@@ -84,7 +112,7 @@ omi_lseg_millennium_level2_mitch_v11_9.fields.unused_1 = ProtoField.new("Unused 
 omi_lseg_millennium_level2_mitch_v11_9.fields.unused_2 = ProtoField.new("Unused 2", "lseg.millennium.level2.mitch.v11.9.unused2", ftypes.UINT8, nil, base.DEC, 0xC0, "Unused")
 omi_lseg_millennium_level2_mitch_v11_9.fields.unused_4 = ProtoField.new("Unused 4", "lseg.millennium.level2.mitch.v11.9.unused4", ftypes.UINT8, nil, base.DEC, 0x0F, "Unused")
 omi_lseg_millennium_level2_mitch_v11_9.fields.unused_5 = ProtoField.new("Unused 5", "lseg.millennium.level2.mitch.v11.9.unused5", ftypes.UINT8, nil, base.DEC, 0x1F, "Unused")
-omi_lseg_millennium_level2_mitch_v11_9.fields.unused_6 = ProtoField.new("Unused 6", "lseg.millennium.level2.mitch.v11.9.unused6", ftypes.UINT64, nil, base.DEC, 0xFC, "Unused")
+omi_lseg_millennium_level2_mitch_v11_9.fields.unused_6 = ProtoField.new("Unused 6", "lseg.millennium.level2.mitch.v11.9.unused6", ftypes.UINT8, nil, base.DEC, 0xFC, "Unused")
 omi_lseg_millennium_level2_mitch_v11_9.fields.unused_8 = ProtoField.new("Unused 8", "lseg.millennium.level2.mitch.v11.9.unused8", ftypes.UINT8, nil, base.DEC, 0xFF, "Unused")
 
 -- Lseg Millennium Level2 Mitch 11.9 Framing
@@ -2007,8 +2035,6 @@ lseg_millennium_level2_mitch_v11_9.statistics_reserved.parse = TvbRange.le_uint
 lseg_millennium_level2_mitch_v11_9.statistics_reserved.display = function(range, value, packet, parent)
   local flags = {}
 
-  -- Unused 8: 8 Bits
-  flags[#flags + 1] = "Unused 8: "..bit.rshift(bit.band(value, 0xFF), 0)
 
   return table.concat(flags, "|")
 end
@@ -2016,7 +2042,7 @@ end
 -- Dissect Bit Fields: Statistics Reserved
 lseg_millennium_level2_mitch_v11_9.statistics_reserved.bits = function(range, value, packet, parent)
 
-  -- Unused 8: 8 Bit Unsigned Fixed Width Integer
+  -- Unused 8: 8 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_8, range, value)
 end
 
@@ -2240,7 +2266,7 @@ lseg_millennium_level2_mitch_v11_9.pt_mod_flags.bits = function(range, value, pa
   -- Amnd: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.amnd, range, value)
 
-  -- Unused 6: 6 Bit Unsigned Fixed Width Integer
+  -- Unused 6: 6 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_6, range, value)
 end
 
@@ -2572,10 +2598,6 @@ lseg_millennium_level2_mitch_v11_9.order_book_clear_flags.display = function(ran
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Private Rfq"
   end
-  -- Is Unused 1 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Unused 1"
-  end
 
   return table.concat(flags, "|")
 end
@@ -2583,7 +2605,7 @@ end
 -- Dissect Bit Fields: Order Book Clear Flags
 lseg_millennium_level2_mitch_v11_9.order_book_clear_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
@@ -2711,13 +2733,13 @@ lseg_millennium_level2_mitch_v11_9.order_modified_flags.bits = function(range, v
   -- Priority Flag: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.priority_flag, range, value)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_4, range, value)
 
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -2821,13 +2843,13 @@ end
 -- Dissect Bit Fields: Order Deleted Flags
 lseg_millennium_level2_mitch_v11_9.order_deleted_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -2930,7 +2952,7 @@ end
 -- Dissect Bit Fields: Add Attributed Order Flags
 lseg_millennium_level2_mitch_v11_9.add_attributed_order_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_4, range, value)
 
   -- Named Market Order: 1 Bit
@@ -2939,7 +2961,7 @@ lseg_millennium_level2_mitch_v11_9.add_attributed_order_flags.bits = function(ra
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -3063,17 +3085,9 @@ lseg_millennium_level2_mitch_v11_9.add_order_flags.display = function(range, val
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Market Order"
   end
-  -- Is Unused 1 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Unused 1"
-  end
   -- Is Private Rfq flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Private Rfq"
-  end
-  -- Is Second Unused 1 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Second Unused 1"
   end
 
   return table.concat(flags, "|")
@@ -3082,7 +3096,7 @@ end
 -- Dissect Bit Fields: Add Order Flags
 lseg_millennium_level2_mitch_v11_9.add_order_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_4, range, value)
 
   -- Market Order: 1 Bit
@@ -3230,13 +3244,13 @@ end
 -- Dissect Bit Fields: Symbol Status Flags
 lseg_millennium_level2_mitch_v11_9.symbol_status_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -3996,35 +4010,3 @@ omi_lseg_millennium_level2_mitch_v11_9:register_heuristic("udp", omi_lseg_millen
 -- Register Lseg Millennium Level2 Mitch 11.9 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_lseg_millennium_level2_mitch_v11_9)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: London Stock Exchange
---   Version: 11.9
---   Date: Tuesday, August 28, 2018
---   Specification: mit303issue119.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

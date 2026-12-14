@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Moex Spectra OrdersLogReplay Simba v2.2.0 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Moscow Exchange
+--   Version: 2.2.0
+--   Since: 2.0.0
+--   Date: Friday, October 14, 2022
+--   Model: "Moex.Spectra.OrdersLogReplay.Simba.v2.2.0"
+--   Specification: spectra_simba_en.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Moex Spectra OrdersLogReplay Simba 2.2.0 Protocol
@@ -2509,7 +2538,7 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_packet.dissect = function(buffe
     local available, size_of_server_frame = server_frame_bytes_remaining(buffer, index, end_of_payload)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_server_frame < 14 then
+    if available > 0 and size_of_server_frame < 16 then
       parent:add_proto_expert_info(omi_moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small, "Server Frame of "..size_of_server_frame.." bytes ends inside its Market Data Packet Header")
       return end_of_payload
     end
@@ -2759,7 +2788,7 @@ moex_spectra_orderslogreplay_simba_v2_2_0.client_packet.dissect = function(buffe
     local available, size_of_client_frame = client_frame_bytes_remaining(buffer, index, end_of_payload)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_client_frame < 14 then
+    if available > 0 and size_of_client_frame < 16 then
       parent:add_proto_expert_info(omi_moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small, "Client Frame of "..size_of_client_frame.." bytes ends inside its Market Data Packet Header")
       return end_of_payload
     end
@@ -2932,11 +2961,11 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_packet.fingerprint = function(b
 
   -- Server Session: carries the application messages, which tell this protocol from others sharing the session framing
   if bit.rshift(bit.band(msg_flags, 0x0008), 3) == 0 then
-    if buffer:len() < 18 then
+    if buffer:len() < 20 then
       return false
     end
 
-    local template_id = buffer(16, 2):le_uint()
+    local template_id = buffer(18, 2):le_uint()
 
     -- Heartbeat Message
     if template_id == 1 then
@@ -2958,11 +2987,11 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_packet.fingerprint = function(b
 
   -- Server Replay: carries the application messages, which tell this protocol from others sharing the session framing
   if bit.rshift(bit.band(msg_flags, 0x0008), 3) == 1 then
-    if buffer:len() < 30 then
+    if buffer:len() < 32 then
       return false
     end
 
-    local template_id = buffer(28, 2):le_uint()
+    local template_id = buffer(30, 2):le_uint()
 
     -- Heartbeat Message
     if template_id == 1 then
@@ -3104,36 +3133,3 @@ omi_moex_spectra_orderslogreplay_simba_v2_2_0:register_heuristic("tcp", omi_moex
 -- Register Moex Spectra OrdersLogReplay Simba 2.2.0 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_moex_spectra_orderslogreplay_simba_v2_2_0)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Moscow Exchange
---   Version: 2.2.0
---   Since: 2.0.0
---   Date: Friday, October 14, 2022
---   Specification: spectra_simba_en.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

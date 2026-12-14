@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- NseIndia NseIx OrderEntry NnfTrimmed v1.12 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Stock Exchange of India Ltd
+--   Version: 1.12
+--   Date: Wednesday, October 1, 2025
+--   Model: "NseIndia.NseIx.OrderEntry.NnfTrimmed.v1.12"
+--   Specification: NSEIFSC_Trimmed_NNF_PROTOCOL_20260925143827.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- NseIndia NseIx OrderEntry NnfTrimmed 1.12 Protocol
@@ -3440,7 +3468,7 @@ local message_bytes_remaining = function(buffer, index, available)
   end
 
   -- Each message's size is fixed per dispatch code
-  local sizes = { [20000] = 151, [20040] = 179, [20060] = 179, [20070] = 179, [20012] = 233, [20042] = 233, [20072] = 233, [20073] = 233, [20074] = 233, [20075] = 233, [20231] = 233, [20222] = 223 }
+  local sizes = { [20000] = 158, [20040] = 186, [20060] = 186, [20070] = 186, [20012] = 240, [20042] = 240, [20072] = 240, [20073] = 240, [20074] = 240, [20075] = 240, [20231] = 240, [20222] = 230 }
   local current = sizes[buffer(index + 0, 2):int()]
 
   -- An unknown code cannot be framed: ask for more rather than mis-split the stream
@@ -3617,35 +3645,3 @@ omi_nseindia_nseix_orderentry_nnftrimmed_v1_12:register_heuristic("tcp", omi_nse
 -- Register NseIndia NseIx OrderEntry NnfTrimmed 1.12 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_nseindia_nseix_orderentry_nnftrimmed_v1_12)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Stock Exchange of India Ltd
---   Version: 1.12
---   Date: Wednesday, October 1, 2025
---   Specification: NSEIFSC_Trimmed_NNF_PROTOCOL_20260925143827.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

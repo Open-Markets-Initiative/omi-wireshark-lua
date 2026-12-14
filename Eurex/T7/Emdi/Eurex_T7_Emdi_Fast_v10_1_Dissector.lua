@@ -1,7 +1,34 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Eurex T7 Emdi Fast v10.1 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Eurex Exchange
+--   Version: v10.1
+--   Model: "Eurex.T7.Emdi.Fast.v10.1"
+--   Specification: T7 Market and Reference Data Interfaces Manual
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Eurex T7 Emdi Fast 10.1 Protocol
@@ -60,7 +87,7 @@ omi_eurex_t7_emdi_fast_v10_1.fields.partition_id = ProtoField.new("Partition ID"
 omi_eurex_t7_emdi_fast_v10_1.fields.sender_comp_id = ProtoField.new("Sender Comp ID", "eurex.t7.emdi.fast.v10.1.sendercompid", ftypes.UINT32)
 omi_eurex_t7_emdi_fast_v10_1.fields.packet_seq_num = ProtoField.new("Packet Seq Num", "eurex.t7.emdi.fast.v10.1.packetseqnum", ftypes.UINT32)
 omi_eurex_t7_emdi_fast_v10_1.fields.sending_time = ProtoField.new("Sending Time", "eurex.t7.emdi.fast.v10.1.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.UTC)
-omi_eurex_t7_emdi_fast_v10_1.fields.performance_indicator = ProtoField.new("Performance Indicator", "eurex.t7.emdi.fast.v10.1.performanceindicator", ftypes.UINT32)
+omi_eurex_t7_emdi_fast_v10_1.fields.performance_indicator = ProtoField.new("Performance Indicator", "eurex.t7.emdi.fast.v10.1.performanceindicator", ftypes.INT32)
 omi_eurex_t7_emdi_fast_v10_1.fields.msg_type = ProtoField.new("Msg Type", "eurex.t7.emdi.fast.v10.1.msgtype", ftypes.STRING)
 omi_eurex_t7_emdi_fast_v10_1.fields.sender_sub_id = ProtoField.new("Sender Sub ID", "eurex.t7.emdi.fast.v10.1.sendersubid", ftypes.UINT32)
 omi_eurex_t7_emdi_fast_v10_1.fields.last_msg_seq_num_processed = ProtoField.new("Last Msg Seq Num Processed", "eurex.t7.emdi.fast.v10.1.lastmsgseqnumprocessed", ftypes.UINT32)
@@ -8375,34 +8402,3 @@ end
 -- Register Eurex T7 Emdi Fast 10.1 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_eurex_t7_emdi_fast_v10_1)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Eurex Exchange
---   Version: v10.1
---   Specification: T7 Market and Reference Data Interfaces Manual
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

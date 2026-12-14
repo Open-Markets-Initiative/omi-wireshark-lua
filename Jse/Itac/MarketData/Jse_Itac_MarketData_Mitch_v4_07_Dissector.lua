@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Jse Itac MarketData Mitch v4.07 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: JSE Limited
+--   Version: 4.07
+--   Date: Monday, April 20, 2026
+--   Model: "Jse.Itac.MarketData.Mitch.v4.07"
+--   Specification: JSE Volume 05 - Market Data Gateway MITCH-UDP.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Jse Itac MarketData Mitch 4.07 Protocol
@@ -139,7 +167,7 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2 = ProtoField.new("Unused 2",
 omi_jse_itac_marketdata_mitch_v4_07.fields.unused_3 = ProtoField.new("Unused 3", "jse.itac.marketdata.mitch.v4.07.unused3", ftypes.UINT8, nil, base.DEC, 0x1C, "Unused")
 omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4 = ProtoField.new("Unused 4", "jse.itac.marketdata.mitch.v4.07.unused4", ftypes.UINT8, nil, base.DEC, 0x0F, "Unused")
 omi_jse_itac_marketdata_mitch_v4_07.fields.unused_5 = ProtoField.new("Unused 5", "jse.itac.marketdata.mitch.v4.07.unused5", ftypes.UINT8, nil, base.DEC, 0xF8, "Unused")
-omi_jse_itac_marketdata_mitch_v4_07.fields.unused_6 = ProtoField.new("Unused 6", "jse.itac.marketdata.mitch.v4.07.unused6", ftypes.UINT64, nil, base.DEC, 0xFC, "Unused")
+omi_jse_itac_marketdata_mitch_v4_07.fields.unused_6 = ProtoField.new("Unused 6", "jse.itac.marketdata.mitch.v4.07.unused6", ftypes.UINT8, nil, base.DEC, 0xFC, "Unused")
 omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7 = ProtoField.new("Unused 7", "jse.itac.marketdata.mitch.v4.07.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Unused")
 omi_jse_itac_marketdata_mitch_v4_07.fields.unused_8 = ProtoField.new("Unused 8", "jse.itac.marketdata.mitch.v4.07.unused8", ftypes.UINT8, nil, base.DEC, 0xFF, "Unused")
 omi_jse_itac_marketdata_mitch_v4_07.fields.urgency = ProtoField.new("Urgency", "jse.itac.marketdata.mitch.v4.07.urgency", ftypes.STRING, nil, nil, nil, "Priority of the announcement.")
@@ -4017,7 +4045,7 @@ jse_itac_marketdata_mitch_v4_07.sub_book_flags.bits = function(range, value, pac
   -- Off Book: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.off_book, range, value)
 
-  -- Unused 3: 3 Bit Unsigned Fixed Width Integer
+  -- Unused 3: 3 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_3, range, value)
 
   -- Bulletin Board: 1 Bit
@@ -4523,7 +4551,7 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.bits = function(range, valu
   -- Crossed Order: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.crossed_order, range, value)
 
-  -- Unused 6: 6 Bit Unsigned Fixed Width Integer
+  -- Unused 6: 6 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_6, range, value)
 end
 
@@ -4917,7 +4945,7 @@ jse_itac_marketdata_mitch_v4_07.trade_flags.bits = function(range, value, packet
   -- Fx Auction Trade: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.fx_auction_trade, range, value)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_5, range, value)
 end
 
@@ -5285,7 +5313,7 @@ jse_itac_marketdata_mitch_v4_07.order_modified_flags.bits = function(range, valu
   -- Priority Flag: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.priority_flag, range, value)
 
-  -- Unused 7: 7 Bit Unsigned Fixed Width Integer
+  -- Unused 7: 7 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
 end
 
@@ -5441,13 +5469,13 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.bits = function(range
   -- Regular: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.regular, range, value)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
 
   -- Bulletin Board: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
 end
 
@@ -5567,7 +5595,7 @@ end
 -- Dissect Bit Fields: Add Order Flags
 jse_itac_marketdata_mitch_v4_07.add_order_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_4, range, value)
 
   -- Market Order: 1 Bit
@@ -5576,7 +5604,7 @@ jse_itac_marketdata_mitch_v4_07.add_order_flags.bits = function(range, value, pa
   -- Bulletin Board: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.bulletin_board, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_2, range, value)
 end
 
@@ -5696,8 +5724,6 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_flags.parse = TvbRange.le_uint
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.display = function(range, value, packet, parent)
   local flags = {}
 
-  -- Unused 8: 8 Bits
-  flags[#flags + 1] = "Unused 8: "..bit.rshift(bit.band(value, 0xFF), 0)
 
   return table.concat(flags, "|")
 end
@@ -5705,7 +5731,7 @@ end
 -- Dissect Bit Fields: Symbol Status Flags
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 8: 8 Bit Unsigned Fixed Width Integer
+  -- Unused 8: 8 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_8, range, value)
 end
 
@@ -5839,7 +5865,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.bits = function(range, va
   -- Inverse Order Book: 1 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.inverse_order_book, range, value)
 
-  -- Unused 7: 7 Bit Unsigned Fixed Width Integer
+  -- Unused 7: 7 Bit
   tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.unused_7, range, value)
 end
 
@@ -7201,35 +7227,3 @@ omi_jse_itac_marketdata_mitch_v4_07:register_heuristic("udp", omi_jse_itac_marke
 -- Register Jse Itac MarketData Mitch 4.07 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_jse_itac_marketdata_mitch_v4_07)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: JSE Limited
---   Version: 4.07
---   Date: Monday, April 20, 2026
---   Specification: JSE Volume 05 - Market Data Gateway MITCH-UDP.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

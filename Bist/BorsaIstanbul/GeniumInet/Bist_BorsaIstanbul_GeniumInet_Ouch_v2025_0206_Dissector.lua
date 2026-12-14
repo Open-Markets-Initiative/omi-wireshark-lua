@@ -1,7 +1,36 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Bist BorsaIstanbul GeniumInet Ouch v2025.0206 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Borsa İstanbul A.Ş.
+--   Version: 2025.0206
+--   Date: Thursday, February 6, 2025
+--   Model: "Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206"
+--   Specification: bistech-ouch-protocol-specification.pdf
+--   Specification: soupbintcp-protocol-specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Bist BorsaIstanbul GeniumInet Ouch 2025.0206 Protocol
@@ -4092,36 +4121,3 @@ omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206:register_heuristic("tcp", omi_
 -- Register Bist BorsaIstanbul GeniumInet Ouch 2025.0206 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_bist_borsaistanbul_geniuminet_ouch_v2025_0206)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Borsa İstanbul A.Ş.
---   Version: 2025.0206
---   Date: Thursday, February 6, 2025
---   Specification: bistech-ouch-protocol-specification.pdf
---   Specification: soupbintcp-protocol-specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

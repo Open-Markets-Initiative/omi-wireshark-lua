@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- NseIndia NseFo OrderEntry NnfTrimmed v9.50 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Stock Exchange of India Ltd
+--   Version: 9.50
+--   Date: Monday, July 27, 2026
+--   Model: "NseIndia.NseFo.OrderEntry.NnfTrimmed.v9.50"
+--   Specification: TP_FO_Trimmed_NNF_PROTOCOL_9_50.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- NseIndia NseFo OrderEntry NnfTrimmed 9.50 Protocol
@@ -3340,7 +3368,7 @@ local message_bytes_remaining = function(buffer, index, available)
   end
 
   -- Each message's size is fixed per dispatch code
-  local sizes = { [20000] = 151, [20400] = 151, [20040] = 179, [20060] = 179, [20070] = 179, [20402] = 179, [20404] = 179, [20073] = 233, [20074] = 233, [20075] = 233, [20222] = 223, [20401] = 22, [20403] = 22, [20405] = 22, [20407] = 22, [20409] = 22, [20411] = 22, [20413] = 22, [20415] = 22, [20417] = 22 }
+  local sizes = { [20000] = 158, [20400] = 158, [20040] = 186, [20060] = 186, [20070] = 186, [20402] = 186, [20404] = 186, [20073] = 240, [20074] = 240, [20075] = 240, [20222] = 230, [20401] = 22, [20403] = 22, [20405] = 22, [20407] = 22, [20409] = 22, [20411] = 22, [20413] = 22, [20415] = 22, [20417] = 22 }
   local current = sizes[buffer(index + 0, 2):int()]
 
   -- An unknown code cannot be framed: ask for more rather than mis-split the stream
@@ -3557,35 +3585,3 @@ omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50:register_heuristic("tcp", omi_nse
 -- Register NseIndia NseFo OrderEntry NnfTrimmed 9.50 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Stock Exchange of India Ltd
---   Version: 9.50
---   Date: Monday, July 27, 2026
---   Specification: TP_FO_Trimmed_NNF_PROTOCOL_9_50.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

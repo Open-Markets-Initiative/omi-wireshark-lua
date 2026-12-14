@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Cboe BzxEquities BinaryOrderEntry Boe v2.4.55 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Chicago Board Options Exchange
+--   Version: 2.4.55
+--   Date: Friday, April 24, 2026
+--   Model: "Cboe.BzxEquities.BinaryOrderEntry.Boe.v2.4.55"
+--   Specification: Cboe_US_Equities_BOE_Specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Cboe BzxEquities BinaryOrderEntry Boe 2.4.55 Protocol
@@ -4428,10 +4456,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_19.display = funct
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 19 Step Up Amount"
   end
-  -- Is Return Bitfield 19 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Return Bitfield 19 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -4494,10 +4518,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_18.parse = TvbRang
 cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_18.display = function(range, value, packet, parent)
   local flags = {}
 
-  -- Is Return Bitfield 18 Reserved 1 flag set?
-  if bit.band(value, 0x01) ~= 0 then
-    flags[#flags + 1] = "Return Bitfield 18 Reserved 1"
-  end
   -- Is Return Bitfield 18 Cross Initiator flag set?
   if bit.band(value, 0x02) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 18 Cross Initiator"
@@ -4510,10 +4530,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_18.display = funct
   if bit.band(value, 0x08) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 18 Cross Trade Flag"
   end
-  -- Is Return Bitfield 18 Reserved 16 flag set?
-  if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "Return Bitfield 18 Reserved 16"
-  end
   -- Is Return Bitfield 18 Held flag set?
   if bit.band(value, 0x20) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 18 Held"
@@ -4521,10 +4537,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_18.display = funct
   -- Is Return Bitfield 18 Locate Broker flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 18 Locate Broker"
-  end
-  -- Is Return Bitfield 18 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Return Bitfield 18 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -6119,10 +6131,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.return_bitfield_1.display = functi
   -- Is Return Bitfield 1 Min Qty flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Return Bitfield 1 Min Qty"
-  end
-  -- Is Return Bitfield 1 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Return Bitfield 1 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -11150,22 +11158,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.purge_orders_bitfield_2.display = 
   if bit.band(value, 0x02) ~= 0 then
     flags[#flags + 1] = "Purge Orders Bitfield 2 Symbol Sfx"
   end
-  -- Is Purge Orders Bitfield 2 Reserved 4 flag set?
-  if bit.band(value, 0x04) ~= 0 then
-    flags[#flags + 1] = "Purge Orders Bitfield 2 Reserved 4"
-  end
-  -- Is Purge Orders Bitfield 2 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "Purge Orders Bitfield 2 Reserved 8"
-  end
-  -- Is Purge Orders Bitfield 2 Reserved 16 flag set?
-  if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "Purge Orders Bitfield 2 Reserved 16"
-  end
-  -- Is Purge Orders Bitfield 2 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Purge Orders Bitfield 2 Reserved 32"
-  end
   -- Is Purge Orders Bitfield 2 Send Time flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Purge Orders Bitfield 2 Send Time"
@@ -11498,10 +11490,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.modify_order_bitfield_2.display = 
   if bit.band(value, 0x20) ~= 0 then
     flags[#flags + 1] = "Modify Order Bitfield 2 Frequent Trader Id"
   end
-  -- Is Modify Order Bitfield 2 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Modify Order Bitfield 2 Reserved 64"
-  end
   -- Is Modify Order Bitfield 2 Locate Broker flag set?
   if bit.band(value, 0x80) ~= 0 then
     flags[#flags + 1] = "Modify Order Bitfield 2 Locate Broker"
@@ -11571,10 +11559,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.modify_order_bitfield_1.display = 
   -- Is Modify Order Bitfield 1 Clearing Firm flag set?
   if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Modify Order Bitfield 1 Clearing Firm"
-  end
-  -- Is Modify Order Bitfield 1 Reserved 2 flag set?
-  if bit.band(value, 0x02) ~= 0 then
-    flags[#flags + 1] = "Modify Order Bitfield 1 Reserved 2"
   end
   -- Is Modify Order Bitfield 1 Order Qty flag set?
   if bit.band(value, 0x04) ~= 0 then
@@ -11849,22 +11833,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.cancel_order_bitfield_2.display = 
   if bit.band(value, 0x08) ~= 0 then
     flags[#flags + 1] = "Cancel Order Bitfield 2 Send Time"
   end
-  -- Is Cancel Order Bitfield 2 Reserved 16 flag set?
-  if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "Cancel Order Bitfield 2 Reserved 16"
-  end
-  -- Is Cancel Order Bitfield 2 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Cancel Order Bitfield 2 Reserved 32"
-  end
-  -- Is Cancel Order Bitfield 2 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "Cancel Order Bitfield 2 Reserved 64"
-  end
-  -- Is Cancel Order Bitfield 2 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Cancel Order Bitfield 2 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -12123,22 +12091,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_10.display = fu
   if bit.band(value, 0x08) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 10 Step Up Amount"
   end
-  -- Is New Order Bitfield 10 Reserved 16 flag set?
-  if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 10 Reserved 16"
-  end
-  -- Is New Order Bitfield 10 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 10 Reserved 32"
-  end
-  -- Is New Order Bitfield 10 Reserved 64 flag set?
-  if bit.band(value, 0x40) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 10 Reserved 64"
-  end
-  -- Is New Order Bitfield 10 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 10 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -12213,25 +12165,9 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_9.display = fun
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 9 Price Type"
   end
-  -- Is New Order Bitfield 9 Reserved 8 flag set?
-  if bit.band(value, 0x08) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 9 Reserved 8"
-  end
-  -- Is New Order Bitfield 9 Reserved 16 flag set?
-  if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 9 Reserved 16"
-  end
-  -- Is New Order Bitfield 9 Reserved 32 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 9 Reserved 32"
-  end
   -- Is New Order Bitfield 9 Cross Trade Flag flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 9 Cross Trade Flag"
-  end
-  -- Is New Order Bitfield 9 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 9 Reserved 128"
   end
 
   return table.concat(flags, "|")
@@ -12295,14 +12231,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_8.parse = TvbRa
 cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_8.display = function(range, value, packet, parent)
   local flags = {}
 
-  -- Is New Order Bitfield 8 Reserved 1 flag set?
-  if bit.band(value, 0x01) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 8 Reserved 1"
-  end
-  -- Is New Order Bitfield 8 Reserved 2 flag set?
-  if bit.band(value, 0x02) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 8 Reserved 2"
-  end
   -- Is New Order Bitfield 8 Clearing Optional Data flag set?
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 8 Clearing Optional Data"
@@ -12699,10 +12627,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_4.display = fun
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 4 Target Party Id"
   end
-  -- Is New Order Bitfield 4 Reserved 128 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 4 Reserved 128"
-  end
 
   return table.concat(flags, "|")
 end
@@ -12772,10 +12696,6 @@ cboe_bzxequities_binaryorderentry_boe_v2_4_55.new_order_bitfield_3.display = fun
   -- Is New Order Bitfield 3 Display Indicator flag set?
   if bit.band(value, 0x02) ~= 0 then
     flags[#flags + 1] = "New Order Bitfield 3 Display Indicator"
-  end
-  -- Is New Order Bitfield 3 Reserved 4 flag set?
-  if bit.band(value, 0x04) ~= 0 then
-    flags[#flags + 1] = "New Order Bitfield 3 Reserved 4"
   end
   -- Is New Order Bitfield 3 Discretion Amount flag set?
   if bit.band(value, 0x08) ~= 0 then
@@ -14787,35 +14707,3 @@ omi_cboe_bzxequities_binaryorderentry_boe_v2_4_55:register_heuristic("tcp", omi_
 -- Register Cboe BzxEquities BinaryOrderEntry Boe 2.4.55 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_cboe_bzxequities_binaryorderentry_boe_v2_4_55)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Chicago Board Options Exchange
---   Version: 2.4.55
---   Date: Friday, April 24, 2026
---   Specification: Cboe_US_Equities_BOE_Specification.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

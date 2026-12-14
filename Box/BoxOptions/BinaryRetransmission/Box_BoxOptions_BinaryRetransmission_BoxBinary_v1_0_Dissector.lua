@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Box BoxOptions BinaryRetransmission BoxBinary v1.0 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Box Options Market
+--   Version: 1.0
+--   Date: Thursday, April 23, 2026
+--   Model: "Box.BoxOptions.BinaryRetransmission.BoxBinary.v1.0"
+--   Specification: BOX-Binary-Market-Data-Specifications-v1.0.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Protocol
@@ -7186,7 +7214,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.packet.dissect = function(buf
     local available, size_of_block = block_bytes_remaining(buffer, index, end_of_payload)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_block < 28 then
+    if available > 0 and size_of_block < 32 then
       parent:add_proto_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small, "Block of "..size_of_block.." bytes ends inside its Binary Block Header")
       return end_of_payload
     end
@@ -7447,35 +7475,3 @@ omi_box_boxoptions_binaryretransmission_boxbinary_v1_0:register_heuristic("tcp",
 -- Register Box BoxOptions BinaryRetransmission BoxBinary 1.0 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Box Options Market
---   Version: 1.0
---   Date: Thursday, April 23, 2026
---   Specification: BOX-Binary-Market-Data-Specifications-v1.0.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

@@ -1,7 +1,37 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Tadawul SaudiExchange XStream Tip v1.23 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Saudi Exchange
+--   Version: 1.23
+--   Date: Tuesday, January 9, 2024
+--   Model: "Tadawul.SaudiExchange.XStream.Tip.v1.23"
+--   Specification: Tadawul Specification - X-stream TIP Specification v1-23.pdf
+--   Specification: XMP_Specfication.pdf
+--   Specification: XMP_API_Specfication.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Tadawul SaudiExchange XStream Tip 1.23 Protocol
@@ -12008,37 +12038,3 @@ omi_tadawul_saudiexchange_xstream_tip_v1_23:register_heuristic("tcp", omi_tadawu
 -- Register Tadawul SaudiExchange XStream Tip 1.23 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_tadawul_saudiexchange_xstream_tip_v1_23)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Saudi Exchange
---   Version: 1.23
---   Date: Tuesday, January 9, 2024
---   Specification: Tadawul Specification - X-stream TIP Specification v1-23.pdf
---   Specification: XMP_Specfication.pdf
---   Specification: XMP_API_Specfication.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

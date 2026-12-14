@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Lseg Millennium Level2Recovery Mitch v11.9 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: London Stock Exchange
+--   Version: 11.9
+--   Date: Tuesday, August 28, 2018
+--   Model: "Lseg.Millennium.Level2Recovery.Mitch.v11.9"
+--   Specification: mit303issue119.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Lseg Millennium Level2Recovery Mitch 11.9 Protocol
@@ -1262,7 +1290,7 @@ end
 -- Dissect Bit Fields: Add Attributed Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
 
   -- Named Market Order: 1 Bit
@@ -1271,7 +1299,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.bits = fun
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -1395,17 +1423,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.display = function(ra
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Market Order"
   end
-  -- Is Unused 1 flag set?
-  if bit.band(value, 0x20) ~= 0 then
-    flags[#flags + 1] = "Unused 1"
-  end
   -- Is Private Rfq flag set?
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Private Rfq"
-  end
-  -- Is Second Unused 1 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Second Unused 1"
   end
 
   return table.concat(flags, "|")
@@ -1414,7 +1434,7 @@ end
 -- Dissect Bit Fields: Add Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 4: 4 Bit Unsigned Fixed Width Integer
+  -- Unused 4: 4 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_4, range, value)
 
   -- Market Order: 1 Bit
@@ -1562,13 +1582,13 @@ end
 -- Dissect Bit Fields: Symbol Status Flags
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.firm_quote, range, value)
 
-  -- Unused 2: 2 Bit Unsigned Fixed Width Integer
+  -- Unused 2: 2 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_2, range, value)
 end
 
@@ -1766,10 +1786,6 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.display = fun
   if bit.band(value, 0x40) ~= 0 then
     flags[#flags + 1] = "Rfq Quote"
   end
-  -- Is Unused 1 flag set?
-  if bit.band(value, 0x80) ~= 0 then
-    flags[#flags + 1] = "Unused 1"
-  end
 
   return table.concat(flags, "|")
 end
@@ -1777,7 +1793,7 @@ end
 -- Dissect Bit Fields: Snapshot Complete Flags
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 5: 5 Bit Unsigned Fixed Width Integer
+  -- Unused 5: 5 Bit
   tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unused_5, range, value)
 
   -- Firm Quote: 1 Bit
@@ -2547,35 +2563,3 @@ omi_lseg_millennium_level2recovery_mitch_v11_9:register_heuristic("tcp", omi_lse
 -- Register Lseg Millennium Level2Recovery Mitch 11.9 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_lseg_millennium_level2recovery_mitch_v11_9)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: London Stock Exchange
---   Version: 11.9
---   Date: Tuesday, August 28, 2018
---   Specification: mit303issue119.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

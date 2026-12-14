@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Bse BseIndia Eobi Fbe v1.4 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: BSE Limited
+--   Version: 1.4
+--   Date: Monday, July 14, 2025
+--   Model: "Bse.BseIndia.Eobi.Fbe.v1.4"
+--   Specification: EOBI_Data_Manual_V1.4.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Bse BseIndia Eobi Fbe 1.4 Protocol
@@ -384,7 +412,7 @@ bse_bseindia_eobi_fbe_v1_4.bid_px.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Bid Px
@@ -456,7 +484,7 @@ bse_bseindia_eobi_fbe_v1_4.close_price.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Close Price
@@ -670,7 +698,7 @@ end
 
 -- Translate: Last Px
 bse_bseindia_eobi_fbe_v1_4.last_px.translate = function(raw)
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Last Px
@@ -865,7 +893,7 @@ bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Lower Ckt Limit
@@ -899,7 +927,7 @@ end
 
 -- Translate: Lower Exec Limit
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.translate = function(raw)
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Lower Exec Limit
@@ -971,7 +999,7 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_px.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Md Entry Px
@@ -1206,7 +1234,7 @@ bse_bseindia_eobi_fbe_v1_4.offer_px.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Offer Px
@@ -1446,7 +1474,7 @@ bse_bseindia_eobi_fbe_v1_4.prev_close_price.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Prev Close Price
@@ -1508,7 +1536,7 @@ end
 
 -- Translate: Prev Price
 bse_bseindia_eobi_fbe_v1_4.prev_price.translate = function(raw)
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Prev Price
@@ -1542,7 +1570,7 @@ end
 
 -- Translate: Price
 bse_bseindia_eobi_fbe_v1_4.price.translate = function(raw)
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Price
@@ -2255,7 +2283,7 @@ bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.translate = function(raw)
     return 0/0
   end
 
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Upper Ckt Limit
@@ -2289,7 +2317,7 @@ end
 
 -- Translate: Upper Exec Limit
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.translate = function(raw)
-  return raw:tonumber()/1000000
+  return raw:tonumber()/100000000
 end
 
 -- Dissect: Upper Exec Limit
@@ -4413,35 +4441,3 @@ omi_bse_bseindia_eobi_fbe_v1_4:register_heuristic("udp", omi_bse_bseindia_eobi_f
 -- Register Bse BseIndia Eobi Fbe 1.4 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_bse_bseindia_eobi_fbe_v1_4)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: BSE Limited
---   Version: 1.4
---   Date: Monday, July 14, 2025
---   Specification: EOBI_Data_Manual_V1.4.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

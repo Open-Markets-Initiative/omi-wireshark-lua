@@ -1,7 +1,34 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Databento MarketData Normalized Dbn v3 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Databento
+--   Version: 3
+--   Date: Sunday, October 4, 2026
+--   Model: "Databento.MarketData.Normalized.Dbn.v3"
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Databento MarketData Normalized Dbn 3 Protocol
@@ -6703,10 +6730,6 @@ databento_marketdata_normalized_dbn_v3.flags.parse = TvbRange.le_uint
 databento_marketdata_normalized_dbn_v3.flags.display = function(range, value, packet, parent)
   local flags = {}
 
-  -- Is Reserved Flag flag set?
-  if bit.band(value, 0x01) ~= 0 then
-    flags[#flags + 1] = "Reserved Flag"
-  end
   -- Is Publisher Specific flag set?
   if bit.band(value, 0x02) ~= 0 then
     flags[#flags + 1] = "Publisher Specific"
@@ -9661,34 +9684,3 @@ end
 
 -- Register Databento MarketData Normalized Dbn 3 (Omi) files
 register_filehandler(databento_marketdata_normalized_dbn_v3.file_handler.file.handler)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Databento
---   Version: 3
---   Date: Sunday, October 4, 2026
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

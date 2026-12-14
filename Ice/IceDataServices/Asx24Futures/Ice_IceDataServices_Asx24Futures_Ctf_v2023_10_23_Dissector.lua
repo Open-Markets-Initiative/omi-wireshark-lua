@@ -1,7 +1,37 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- Ice IceDataServices Asx24Futures Ctf v2023.10.23 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: Intercontinental Exchange
+--   Version: 2023.10.23
+--   Date: Monday, October 23, 2023
+--   Model: "Ice.IceDataServices.Asx24Futures.Ctf.v2023.10.23"
+--   Specification: ASX_24_and_New_Zealand_Futures_and_Options_2023-10-23.pdf
+--   Specification: CTF_Wire_Protocol_2017-10-10.pdf
+--   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- Ice IceDataServices Asx24Futures Ctf 2023.10.23 Protocol
@@ -3311,37 +3341,3 @@ end
 
 -- Register the Ice Replay File reader
 register_filehandler(omi_ice_icedataservices_asx24futures_ctf_v2023_10_23_lines_reader)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: Intercontinental Exchange
---   Version: 2023.10.23
---   Date: Monday, October 23, 2023
---   Specification: ASX_24_and_New_Zealand_Futures_and_Options_2023-10-23.pdf
---   Specification: CTF_Wire_Protocol_2017-10-10.pdf
---   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------

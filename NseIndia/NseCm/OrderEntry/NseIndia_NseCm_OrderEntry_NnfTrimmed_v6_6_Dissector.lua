@@ -1,7 +1,35 @@
 -----------------------------------------------------------------------
--- Lua Script Wireshark Dissector
+-- NseIndia NseCm OrderEntry NnfTrimmed v6.6 Lua Wireshark Dissector
 --
--- Please see end of file for rules and regulations
+-- Protocol:
+--   Organization: National Stock Exchange of India Ltd
+--   Version: 6.6
+--   Date: Monday, August 3, 2026
+--   Model: "NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.6"
+--   Specification: TP_CM_Trimmed_NNF_PROTOCOL_6.6_20260803151116.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
 -----------------------------------------------------------------------
 
 -- NseIndia NseCm OrderEntry NnfTrimmed 6.6 Protocol
@@ -90,9 +118,8 @@ omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.total_vol_remaining = Proto
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.traded = ProtoField.new("Traded", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.traded", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0040, "Order has traded at least partly")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.trader_id = ProtoField.new("Trader Id", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.traderid", ftypes.INT32, nil, nil, nil, "User ID of the user entering the order")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.trader_num = ProtoField.new("Trader Num", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.tradernum", ftypes.INT32, nil, nil, nil, "Id of the trader")
-omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transaction_code = ProtoField.new("Transaction Code", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.transactioncode", ftypes.INT16, nil, nil, nil, "The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)")
+omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transaction_code = ProtoField.new("Transaction Code", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.transactioncode", ftypes.INT16, nil, nil, nil, "Type of message, which also fixes its length")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transaction_id = ProtoField.new("Transaction Id", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.transactionid", ftypes.INT32, nil, nil, nil, "Transaction Id of the order")
-omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transcode = ProtoField.new("Transcode", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.transcode", ftypes.INT16, nil, nil, nil, "The transaction code is BOARD_LOT_IN_TR (20000) or TRIMMED_BOARD_LOT_ACK_IN (20400)")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.user_id = ProtoField.new("User Id", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.userid", ftypes.INT32, nil, nil, nil, "Id of the user")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.vol_filled_today = ProtoField.new("Vol Filled Today", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.volfilledtoday", ftypes.INT32, nil, nil, nil, "Quantity filled today")
 omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.volume = ProtoField.new("Volume", "nseindia.nsecm.orderentry.nnftrimmed.v6.6.volume", ftypes.INT32, nil, nil, nil, "Quantity of the order")
@@ -1701,8 +1728,7 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.trader_num.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Transaction Code: The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN
--- (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)
+-- Transaction Code: Type of message, which also fixes its length
 
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code = {}
 
@@ -1773,34 +1799,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_id.dissect = function(buff
   local display = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transaction_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Transcode: The transaction code is BOARD_LOT_IN_TR (20000) or TRIMMED_BOARD_LOT_ACK_IN (20400)
-
-nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode = {}
-
--- Size: Transcode
-nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.size = 2
-
--- Parse: Transcode
-nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.parse = TvbRange.int
-
--- Display: Transcode
-nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.display = function(value)
-  return "Transcode: "..value
-end
-
--- Dissect: Transcode
-nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.dissect = function(buffer, offset, packet, parent)
-  local length = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.size
-  local range = buffer(offset, length)
-  local value = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.parse(range)
-  local display = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6.fields.transcode, range, value, display)
 
   return offset + length, value
 end
@@ -1930,7 +1928,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.quick_acknowledgement_message = {}
 
 -- Size: Quick Acknowledgement Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.quick_acknowledgement_message.size =
-  nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.trader_id.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.timestamp.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.reference.size + 
@@ -1945,9 +1942,6 @@ end
 -- Dissect Fields: Quick Acknowledgement Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.quick_acknowledgement_message.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- Transaction Code: SHORT
-  index, transaction_code = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.dissect(buffer, index, packet, parent)
 
   -- Trader Id: LONG
   index, trader_id = nseindia_nsecm_orderentry_nnftrimmed_v6_6.trader_id.dissect(buffer, index, packet, parent)
@@ -2181,7 +2175,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.trade_confirmation_trimmed_message = {
 
 -- Size: Trade Confirmation Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.trade_confirmation_trimmed_message.size =
-  nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.user_id.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.timestamp.size + 
@@ -2221,9 +2214,6 @@ end
 -- Dissect Fields: Trade Confirmation Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.trade_confirmation_trimmed_message.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- Transaction Code: SHORT
-  index, transaction_code = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.dissect(buffer, index, packet, parent)
 
   -- Log Time: LONG
   index, log_time = nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.dissect(buffer, index, packet, parent)
@@ -2352,7 +2342,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_response_trimmed_m
 
 -- Size: Order Modify Cancel Response Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_response_trimmed_message.size =
-  nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.user_id.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.error_code.size + 
@@ -2398,9 +2387,6 @@ end
 -- Dissect Fields: Order Modify Cancel Response Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_response_trimmed_message.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- Transaction Code: SHORT
-  index, transaction_code = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.dissect(buffer, index, packet, parent)
 
   -- Log Time: LONG
   index, log_time = nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.dissect(buffer, index, packet, parent)
@@ -2548,7 +2534,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_request_trimmed_me
 
 -- Size: Order Modify Cancel Request Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_request_trimmed_message.size =
-  nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.user_id.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.error_code.size + 
@@ -2593,9 +2578,6 @@ end
 -- Dissect Fields: Order Modify Cancel Request Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_modify_cancel_request_trimmed_message.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- Transaction Code: SHORT
-  index, transaction_code = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transaction_code.dissect(buffer, index, packet, parent)
 
   -- Log Time: LONG
   index, log_time = nseindia_nsecm_orderentry_nnftrimmed_v6_6.log_time.dissect(buffer, index, packet, parent)
@@ -2760,7 +2742,6 @@ nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_entry_request_trimmed_message = 
 
 -- Size: Order Entry Request Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_entry_request_trimmed_message.size =
-  nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.trader_id.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.sec_info.size + 
   nseindia_nsecm_orderentry_nnftrimmed_v6_6.account_number.size + 
@@ -2792,9 +2773,6 @@ end
 -- Dissect Fields: Order Entry Request Trimmed Message
 nseindia_nsecm_orderentry_nnftrimmed_v6_6.order_entry_request_trimmed_message.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- Transcode: SHORT
-  index, transcode = nseindia_nsecm_orderentry_nnftrimmed_v6_6.transcode.dissect(buffer, index, packet, parent)
 
   -- Trader Id: LONG
   index, trader_id = nseindia_nsecm_orderentry_nnftrimmed_v6_6.trader_id.dissect(buffer, index, packet, parent)
@@ -2995,7 +2973,7 @@ local message_bytes_remaining = function(buffer, index, available)
   end
 
   -- Each message's size is fixed per dispatch code
-  local sizes = { [20000] = 132, [20400] = 132, [20040] = 180, [20070] = 180, [20402] = 180, [20404] = 180, [20012] = 216, [20042] = 216, [20072] = 216, [20073] = 216, [20074] = 216, [20075] = 216, [20231] = 216, [20222] = 192, [20401] = 24, [20403] = 24, [20405] = 24 }
+  local sizes = { [20000] = 136, [20400] = 136, [20040] = 180, [20070] = 180, [20402] = 180, [20404] = 180, [20012] = 216, [20042] = 216, [20072] = 216, [20073] = 216, [20074] = 216, [20075] = 216, [20231] = 216, [20222] = 192, [20401] = 22, [20403] = 22, [20405] = 22 }
   local current = sizes[buffer(index + 0, 2):int()]
 
   -- An unknown code cannot be framed: ask for more rather than mis-split the stream
@@ -3197,35 +3175,3 @@ omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6:register_heuristic("tcp", omi_nsei
 -- Register NseIndia NseCm OrderEntry NnfTrimmed 6.6 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_nseindia_nsecm_orderentry_nnftrimmed_v6_6)
-
------------------------------------------------------------------------
--- Lua dissectors are an easily edited and modified cross-platform dissection solution.
--- Feel free to modify. Enjoy.
------------------------------------------------------------------------
---
--- Protocol:
---   Organization: National Stock Exchange of India Ltd
---   Version: 6.6
---   Date: Monday, August 3, 2026
---   Specification: TP_CM_Trimmed_NNF_PROTOCOL_6.6_20260803151116.pdf
---
--- Script:
---   Compiler: 2.0
---   License: GPL-2.0-or-later
---   Authors: Omi Developers
---
--- Copyright (c) 2026 Scaled Sources LLC.
---   https://www.scaledsources.com
---
--- This dissector code is contributed to The Open Markets Initiative under
--- the license noted above.
---   https://openmarketsinitiative.com
---
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
------------------------------------------------------------------------
