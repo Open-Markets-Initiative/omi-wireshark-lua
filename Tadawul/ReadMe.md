@@ -7,25 +7,25 @@
 
 | Division | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SaudiExchange][SaudiExchange.Exchange] | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Dissector] | 4/3/2025 | 4693 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Dissector] | 4/3/2025 | 3619 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5524 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 5950 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Dissector] | 4/3/2025 | 4686 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Dissector] | 4/3/2025 | 3612 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5517 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 5943 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 ### Order Entry
 
 | Division | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SaudiExchange][SaudiExchange.Exchange] | [OrderEntry][Tadawul.SaudiExchange.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [0.7][Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Dissector] | 3/6/2026 | 3212 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [OrderEntry][Tadawul.SaudiExchange.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [0.7][Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Dissector] | 3/6/2026 | 3205 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 ### Protocols
 
 | Division | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SaudiExchange][SaudiExchange.Exchange] | [XStream][Tadawul.SaudiExchange.XStream] | [Tip][Omi.Encoding.Tip] | [1.21][Tadawul.SaudiExchange.XStream.Tip.v1.21.Dissector] | 9/15/2022 | 12025 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tadawul.SaudiExchange.XStream.Tip.v1.21.Pdf] |
-| [SaudiExchange][SaudiExchange.Exchange] | [XStream][Tadawul.SaudiExchange.XStream] | [Tip][Omi.Encoding.Tip] | [1.23][Tadawul.SaudiExchange.XStream.Tip.v1.23.Dissector] | 1/9/2024 | 12040 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Tadawul.SaudiExchange.XStream.Tip.v1.23.Pdf] |
+| [SaudiExchange][SaudiExchange.Exchange] | [XStream][Tadawul.SaudiExchange.XStream] | [Tip][Omi.Encoding.Tip] | [1.21][Tadawul.SaudiExchange.XStream.Tip.v1.21.Dissector] | 9/15/2022 | 12018 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Tadawul.SaudiExchange.XStream.Tip.v1.21.Pdf] |
+| [SaudiExchange][SaudiExchange.Exchange] | [XStream][Tadawul.SaudiExchange.XStream] | [Tip][Omi.Encoding.Tip] | [1.23][Tadawul.SaudiExchange.XStream.Tip.v1.23.Dissector] | 1/9/2024 | 12033 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Tadawul.SaudiExchange.XStream.Tip.v1.23.Pdf] |
 
 
 <p align="center"><a href="https://www.saudiexchange.sa" title="Saudi Exchange Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/tadawul" title="Saudi Exchange on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://en.wikipedia.org/wiki/Saudi_Exchange" title="Saudi Exchange on Wikipedia"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Wikipedia.png" alt="Wikipedia" width="32" height="32"></a></p>

@@ -24,13 +24,6 @@
 -- Copyright (c) 2026 Scaled Sources LLC.
 --   https://www.scaledsources.com
 --
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
 -----------------------------------------------------------------------
 
 -- Cboe ByxEquities BinaryOrderEntry Boe3 1.0.18 Protocol

@@ -23,13 +23,6 @@
 -- Copyright (c) 2026 Scaled Sources LLC.
 --   https://www.scaledsources.com
 --
--- Protocol Compiler technologies used to produce this file are
--- the subject of patents owned by Scaled Sources LLC.  Those patent
--- rights are retained and are not transferred by this contribution:
---   https://patents.google.com/patent/US12101388B2/en
---   https://patents.google.com/patent/US20240419416A1/en
---   https://patents.google.com/patent/US20260368281A1/en
---
 -----------------------------------------------------------------------
 
 -- Cboe C1Options ComplexOptionsFutures Pitch 1.0.0 Protocol
@@ -79,6 +72,8 @@ omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.length = ProtoField
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.message_count = ProtoField.new("Message Count", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages to follow this header")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.message_length = ProtoField.new("Message Length", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.messagelength", ftypes.UINT8, nil, nil, nil, "Current Pitch message length")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.message_type = ProtoField.new("Message Type", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.midnight_reference_utc = ProtoField.new("Midnight Reference", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.midnightreference.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Midnight Eastern reference, in seconds since the Epoch (example: 1614056400 = 2021-02-23 00:00:00 Eastern).")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.midnight_reference = ProtoField.new("Midnight Reference", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.midnightreference", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Midnight Eastern reference, in seconds since the Epoch (example: 1614056400 = 2021-02-23 00:00:00 Eastern).")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.opening_condition = ProtoField.new("Opening Condition", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.openingcondition", ftypes.STRING, nil, nil, nil, "Not used for Complex series. Will contain zero value.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.order_id = ProtoField.new("Order Id", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.orderid", ftypes.UINT64, nil, nil, nil, "Day-specific identifier assigned to this order")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.osi_symbol = ProtoField.new("Osi Symbol", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.osisymbol", ftypes.STRING)
@@ -99,10 +94,11 @@ omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.side_indicator = Pr
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.signed_price_long = ProtoField.new("Signed Price Long", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.signedpricelong", ftypes.DOUBLE, nil, nil, nil, "The limit order price. This is the price of the option legs only and does not include the futures leg price.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.signed_price_short = ProtoField.new("Signed Price Short", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.signedpriceshort", ftypes.DOUBLE, nil, nil, nil, "The limit order price. This is the price of the option legs only and does not include the futures leg price.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.symbol_condition = ProtoField.new("Symbol Condition", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.symbolcondition", ftypes.STRING, nil, nil, nil, "N = Normal C = Closing Only")
-omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time = ProtoField.new("Time", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.time", ftypes.UINT32, nil, nil, nil, "Number of whole seconds from midnight Eastern Time")
-omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time_offset = ProtoField.new("Time Offset", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.timeoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last unit timestamp")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time = ProtoField.new("Time", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.time", ftypes.UINT32, nil, nil, nil, "Number of whole seconds from midnight Eastern Time (example: 16:00:00).")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time_offset = ProtoField.new("Time Offset", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.timeoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last unit timestamp.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.total_price = ProtoField.new("Total Price", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.totalprice", ftypes.DOUBLE, nil, nil, nil, "The total execution price of the order. This is the total execution price of the order including all the option legs and the futures leg.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_condition = ProtoField.new("Trade Condition", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradecondition", ftypes.STRING, nil, nil, nil, "N = Future Options auto electronic trade - Electronic execution of a multi leg future/options order traded on the complex book M = Future Options auction trade - Electronic execution of a multi leg future/options order traded in a two sided auction P = Future Options cross - Electronic execution of a multi leg future/options order traded in a two sided crossing mechanism that does not go through an exposure period")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_date = ProtoField.new("Trade Date", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradedate", ftypes.UINT32, nil, nil, nil, "Trade Date (example: 2021-02-23).")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trading_status = ProtoField.new("Trading Status", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradingstatus", ftypes.STRING, nil, nil, nil, "H=Halted L=Curb Trading Q=Quote-Only T=RTH Trading")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.underlying = ProtoField.new("Underlying", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.underlying", ftypes.STRING, nil, nil, nil, "Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.unit = ProtoField.new("Unit", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.unit", ftypes.UINT8, nil, nil, nil, "Unit that applies to messages included in this header")
@@ -133,6 +129,7 @@ omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.reduce_size_long_me
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.reduce_size_short_message = ProtoField.new("Reduce Size Short Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.reducesizeshortmessage", ftypes.STRING, nil, nil, nil, "Reduce Size messages are sent when a complex order on the Cboe complex book is partially reduced.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.symbol_mapping_message = ProtoField.new("Symbol Mapping Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.symbolmappingmessage", ftypes.STRING, nil, nil, nil, "A Symbol Mapping message is used to map the 6 character multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time_message = ProtoField.new("Time Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.timemessage", ftypes.STRING, nil, nil, nil, "A Time message is immediately generated and sent when there is a PITCH event for a given clock second. If there is no PITCH event for a given clock second, then no Time message is sent for that second. The Time field is the number of seconds relative to midnight Eastern Time. All subsequent time offset fields for the same unit will use the new Time value as the base until another Time message is received for the same unit. The Time message will also include the Epoch Time field, which is the current time represented as the number of whole seconds since the Epoch (midnight January 1, 1970). A given trading day may span multiple calendar days. Market data recipients must prepare for a crossing of the midnight ET boundary. At such time, a new Time Reference message will be sent and the Time field in subsequent Time messages will reset to reflect the number of seconds from the most recent midnight ET time.")
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time_reference_message = ProtoField.new("Time Reference Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.timereferencemessage", ftypes.STRING, nil, nil, nil, "Sent when the trading day crosses the midnight ET boundary; the Time field in subsequent Time messages resets to the seconds from the most recent midnight ET. The PDF prints no field table for this message: the layout is read from the Time Reference Message Example (C1 Only), 18 bytes, with types from the Data Types section.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_futures_options_message = ProtoField.new("Trade Futures Options Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradefuturesoptionsmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book. A Trade message can also be sent when an auction executes against a non-displayed order, such as a contra response. Trade messages are necessary to calculate Cboe execution-based data. Trade messages do not alter the complex book and can be ignored if messages are being used solely to build a complex book. No Add Order message is sent for complex auction orders, and thus, no order modification messages may be sent when complex auctions are executed. Instead, a Trade message is sent whenever a complex auction is executed in whole or in part. A complete view of all Cboe complex executions can be built by combining all Order Executed messages and Trade messages.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_long_message = ProtoField.new("Trade Long Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradelongmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book. A Trade message can also be sent when an auction executes against a non-displayed order, such as a contra response. Trade messages are necessary to calculate Cboe execution-based data. Trade messages do not alter the complex book and can be ignored if messages are being used solely to build a complex book. No Add Order message is sent for complex auction orders, and thus, no order modification messages may be sent when complex auctions are executed. Instead, a Trade message is sent whenever a complex auction is executed in whole or in part. A complete view of all Cboe complex executions can be built by combining all Order Executed messages and Trade messages.")
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.c1options.complexoptionsfutures.pitch.v1.0.0.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book. A Trade message can also be sent when an auction executes against a non-displayed order, such as a contra response. Trade messages are necessary to calculate Cboe execution-based data. Trade messages do not alter the complex book and can be ignored if messages are being used solely to build a complex book. No Add Order message is sent for complex auction orders, and thus, no order modification messages may be sent when complex auctions are executed. Instead, a Trade message is sent whenever a complex auction is executed in whole or in part. A complete view of all Cboe complex executions can be built by combining all Order Executed messages and Trade messages.")
@@ -158,11 +155,15 @@ local timestamp_format_enum = {
   { 1, "Raw", 0 },
   { 2, "Time of Day", 1 },
   { 3, "DateTime Local", 2 },
-  { 4, "DateTime Utc", 3 }
+  { 4, "DateTime Utc", 3 },
+  { 5, "DateTime America/New York", 4 }
 }
 
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp_format = 3
+
+-- Offset of the source's zone from utc in seconds, as the reader states it
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset = 0
 
 
 -----------------------------------------------------------------------
@@ -190,6 +191,7 @@ omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.show_indexes = Pref.
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
 
 omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.zone_offset = Pref.string("America/New York Utc Offset", "", "Offset of America/New York from Utc, as +HH:MM. This protocol names that zone and not its offset: stated here, a time kept on its clock reads as an instant, and an instant reads on its clock")
 
 -- Handle changed preferences
 function omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs_changed()
@@ -218,6 +220,17 @@ function omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs_changed()
   end
   if cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp_format ~= omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.timestamp_format then
     cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp_format = omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.timestamp_format
+  end
+  local sign, hours, minutes = string.match(omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.prefs.zone_offset, "^%s*([+-]?)(%d%d?):?(%d?%d?)%s*$")
+
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset = 0
+
+  if hours then
+    cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset = tonumber(hours) * 3600 + (tonumber(minutes) or 0) * 60
+  end
+
+  if sign == "-" then
+    cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset = -cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset
   end
 end
 
@@ -1247,6 +1260,9 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_type.parse = TvbRange.
 
 -- Display: Message Type
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_type.display = function(value)
+  if value == 0xB1 then
+    return "Message Type: Time Reference Message (0xB1)"
+  end
   if value == 0x20 then
     return "Message Type: Time Message (0x20)"
   end
@@ -1337,6 +1353,43 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_type.dissect = functio
   local display = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_type.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Midnight Reference: Midnight Eastern reference, in seconds since the Epoch (example: 1614056400 =
+-- 2021-02-23 00:00:00 Eastern).
+
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference = {}
+
+-- Size: Midnight Reference
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.size = 4
+
+-- Parse: Midnight Reference
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.parse = TvbRange.le_uint
+
+-- Dissect: Midnight Reference
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.size
+  local range = buffer(offset, length)
+  local value = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.parse(range)
+
+  -- The preference picks the field declared in its time base
+  local field = omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.midnight_reference
+  if cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp_format == 3 then field = omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.midnight_reference_utc end
+
+  local seconds = value
+
+  -- Read on America/New York's clock: the instant moved by the offset the reader states for it
+  if cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp_format == 4 and cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset ~= 0 then
+    local clock = seconds + cboe_c1options_complexoptionsfutures_pitch_v1_0_0.zone_offset
+    local item = tree.add(parent, field, range, NSTime.new(seconds, 0))
+    item:set_text("Midnight Reference: "..os.date("!%Y-%m-%d %H:%M:%S", clock).." America/New York")
+    return offset + length, value
+  end
+
+  tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, value
 end
@@ -1944,7 +1997,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.symbol_condition.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Time: Number of whole seconds from midnight Eastern Time
+-- Time: Number of whole seconds from midnight Eastern Time (example: 16:00:00).
 
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time = {}
 
@@ -1982,7 +2035,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Time Offset: Nanosecond offset from last unit timestamp
+-- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_offset = {}
 
@@ -2078,6 +2131,37 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_condition.dissect = func
   local display = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_condition.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Trade Date: Trade Date (example: 2021-02-23).
+
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date = {}
+
+-- Size: Trade Date
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.size = 4
+
+-- Parse: Trade Date
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.parse = TvbRange.le_uint
+
+-- Display: Trade Date
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.display = function(value)
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Trade Date: %04d-%02d-%02d", year, month, day)
+end
+
+-- Dissect: Trade Date
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.size
+  local range = buffer(offset, length)
+  local value = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.parse(range)
+  local display = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.trade_date, range, value, display)
 
   return offset + length, value
 end
@@ -4157,12 +4241,80 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_message.dissect = functio
 end
 
 -----------------------------------------------------------------------
+-- Time Reference Message: Sent when the trading day crosses the midnight ET boundary; the Time
+-- field in subsequent Time messages resets to the seconds from the most recent midnight ET. The PDF
+-- prints no field table for this message: the layout is read from the Time Reference Message
+-- Example (C1 Only), 18 bytes, with types from the Data Types section.
+
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message = {}
+
+-- Size: Time Reference Message
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.size =
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.size + 
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.size + 
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_offset.size + 
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.size
+
+-- Display: Time Reference Message
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Time Reference Message
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Midnight Reference: Binary
+  index, midnight_reference = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.midnight_reference.dissect(buffer, index, packet, parent)
+
+  -- Time: Binary
+  index, time = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.dissect(buffer, index, packet, parent)
+
+  -- Store Time Value
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.current = time
+
+  if not packet.visited then
+    cboe_c1options_complexoptionsfutures_pitch_v1_0_0.conversation.current.time.last = time
+  end
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Trade Date: Binary Date
+  index, trade_date = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.trade_date.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Time Reference Message
+cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_0.fields.time_reference_message, buffer(offset, 0))
+    local index = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.payload = {}
 
 -- Dissect: Payload
 cboe_c1options_complexoptionsfutures_pitch_v1_0_0.payload.dissect = function(buffer, offset, packet, parent, message_type)
+  -- Dissect Time Reference Message
+  if message_type == 0xB1 then
+    return cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_reference_message.dissect(buffer, offset, packet, parent)
+  end
   -- Dissect Time Message
   if message_type == 0x20 then
     return cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time_message.dissect(buffer, offset, packet, parent)
@@ -4293,7 +4445,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_header.fields = functi
   -- Message Length: 1 Byte Unsigned Fixed Width Integer
   index, message_length = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_length.dissect(buffer, index, packet, parent)
 
-  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 27 values
   index, message_type = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -4359,7 +4511,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.message.fields = function(buff
   -- Dependency element: Message Type
   local message_type = buffer(index - 1, 1):uint()
 
-  -- Payload: Runtime Type with 26 branches
+  -- Payload: Runtime Type with 27 branches
   index = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.payload.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -4507,7 +4659,9 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.packet.dissect = function(buff
   local data = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.conversation.data(packet)
   if not packet.visited then
     data.time.frames[packet.number] = data.time.last
+    data.time.frames[packet.number] = data.time.last
   end
+  cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.current = data.time.frames[packet.number]
   cboe_c1options_complexoptionsfutures_pitch_v1_0_0.time.current = data.time.frames[packet.number]
   cboe_c1options_complexoptionsfutures_pitch_v1_0_0.conversation.current = data
 
