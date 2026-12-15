@@ -206,6 +206,11 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.parse = TvbRange.int
 
 -- Display: Bid Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Bid Price Mantissa: No Value"
+  end
+
   return "Bid Price Mantissa: "..value
 end
 
@@ -423,6 +428,11 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.parse = TvbRange.int
 
 -- Display: Offer Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Offer Price Mantissa: No Value"
+  end
+
   return "Offer Price Mantissa: "..value
 end
 
@@ -718,8 +728,12 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price.size =
   tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.size
 
 -- Display: Offer Price
-tmx_tsx_globalfx_gfx_v1_0.offer_price.display = function(packet, parent, length)
-  return ""
+tmx_tsx_globalfx_gfx_v1_0.offer_price.display = function(packet, parent, value, length)
+  if value == nil then
+    return "No Value"
+  end
+
+  return tostring(value)
 end
 
 -- Dissect Fields: Offer Price
@@ -732,7 +746,13 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price.fields = function(buffer, offset, packet, 
   -- Offer Price Exponent: INT8
   index, offer_price_exponent = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.dissect(buffer, index, packet, parent)
 
-  return index
+  -- Composite value
+  local offer_price = offer_price_mantissa * 10 ^ offer_price_exponent
+
+  -- Null check (composite is null when child is null sentinel)
+  if offer_price_mantissa == 0 then offer_price = nil end
+
+  return index, offer_price
 end
 
 -- Dissect: Offer Price
@@ -740,10 +760,10 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price.dissect = function(buffer, offset, packet,
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price, buffer(offset, 0))
-    local index = tmx_tsx_globalfx_gfx_v1_0.offer_price.fields(buffer, offset, packet, parent)
+    local index, value = tmx_tsx_globalfx_gfx_v1_0.offer_price.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = tmx_tsx_globalfx_gfx_v1_0.offer_price.display(packet, parent, length)
+    local display = tmx_tsx_globalfx_gfx_v1_0.offer_price.display(packet, parent, value, length)
     tree.append_text(parent, display)
 
     return index, parent
@@ -764,8 +784,12 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price.size =
   tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.size
 
 -- Display: Bid Price
-tmx_tsx_globalfx_gfx_v1_0.bid_price.display = function(packet, parent, length)
-  return ""
+tmx_tsx_globalfx_gfx_v1_0.bid_price.display = function(packet, parent, value, length)
+  if value == nil then
+    return "No Value"
+  end
+
+  return tostring(value)
 end
 
 -- Dissect Fields: Bid Price
@@ -778,7 +802,13 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price.fields = function(buffer, offset, packet, pa
   -- Bid Price Exponent: INT8
   index, bid_price_exponent = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.dissect(buffer, index, packet, parent)
 
-  return index
+  -- Composite value
+  local bid_price = bid_price_mantissa * 10 ^ bid_price_exponent
+
+  -- Null check (composite is null when child is null sentinel)
+  if bid_price_mantissa == 0 then bid_price = nil end
+
+  return index, bid_price
 end
 
 -- Dissect: Bid Price
@@ -786,10 +816,10 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price.dissect = function(buffer, offset, packet, p
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price, buffer(offset, 0))
-    local index = tmx_tsx_globalfx_gfx_v1_0.bid_price.fields(buffer, offset, packet, parent)
+    local index, value = tmx_tsx_globalfx_gfx_v1_0.bid_price.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = tmx_tsx_globalfx_gfx_v1_0.bid_price.display(packet, parent, length)
+    local display = tmx_tsx_globalfx_gfx_v1_0.bid_price.display(packet, parent, value, length)
     tree.append_text(parent, display)
 
     return index, parent
