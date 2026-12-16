@@ -194,10 +194,6 @@ omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.packet = ProtoField.new("Pa
 -- Lseg Lse24 NativeTradingGateway 1.0 Application Messages
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.business_reject_message = ProtoField.new("Business Reject Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.businessrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an application message could not be processed.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, restated or suspended, or a trade cancel.")
-omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the client and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
-omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_message = ProtoField.new("Logon Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
-omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
-omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logout_message = ProtoField.new("Logout Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.new_order_message = ProtoField.new("New Order Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.newordermessage", ftypes.STRING, nil, nil, nil, "Allows the client to submit a new order.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.new_quote_message = ProtoField.new("New Quote Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.newquotemessage", ftypes.STRING, nil, nil, nil, "Allows the client to submit and update a quote.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.order_cancel_reject_message = ProtoField.new("Order Cancel Reject Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.ordercancelrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an order cancel request or order cancel/replace request has been rejected.")
@@ -210,9 +206,15 @@ omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_request_message = Pro
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_request_reject_message = ProtoField.new("Quote Request Reject Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.quoterequestrejectmessage", ftypes.STRING, nil, nil, nil, "Rejects an RFQ. Sent by the Market Maker to reject, and by the server to reject or to relay a Market Maker rejection.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_response_message = ProtoField.new("Quote Response Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.quoteresponsemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ response. Sent by the Requester to execute or cancel an RFQ Quote, and by the server to report quote and RFQ status.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_status_report_message = ProtoField.new("Quote Status Report Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.quotestatusreportmessage", ftypes.STRING, nil, nil, nil, "Allows the server to communicate the status of the RFQ to the Requester.")
-omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.reject_message = ProtoField.new("Reject Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.rejectmessage", ftypes.STRING, nil, nil, nil, "Used to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.rfq_execution_report_message = ProtoField.new("Rfq Execution Report Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.rfqexecutionreportmessage", ftypes.STRING, nil, nil, nil, "Allows the system to notify the Requester and the Market Maker about a trade or the status of the quote.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.rfq_quote_message = ProtoField.new("Rfq Quote Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.rfqquotemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the server to deliver the quote to the Requester.")
+
+-- Lseg Lse24 NativeTradingGateway 1.0 Session Messages
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the client and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_message = ProtoField.new("Logon Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logout_message = ProtoField.new("Logout Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.reject_message = ProtoField.new("Reject Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.rejectmessage", ftypes.STRING, nil, nil, nil, "Used to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.system_status_message = ProtoField.new("System Status Message", "lseg.lse24.nativetradinggateway.ntgi.v1.0.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
 
 -----------------------------------------------------------------------
@@ -245,12 +247,14 @@ local show = {}
 
 -- Lseg Lse24 NativeTradingGateway Ntgi 1.0 Element Dissection Options
 show.application_messages = true
+show.session_messages = true
 show.structs = true
 show.headers = true
 show.padding = false
 
 -- Register Lseg Lse24 NativeTradingGateway Ntgi 1.0 Show Options
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -269,6 +273,9 @@ function omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs_changed()
   end
   if show.padding ~= omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_padding then
     show.padding = omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_session_messages then
+    show.session_messages = omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_structs then
     show.structs = omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.prefs.show_structs
@@ -6671,7 +6678,7 @@ end
 
 -- Dissect: System Status Message
 lseg_lse24_nativetradinggateway_ntgi_v1_0.system_status_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.system_status_message, buffer(offset, 0))
     local index = lseg_lse24_nativetradinggateway_ntgi_v1_0.system_status_message.fields(buffer, offset, packet, parent)
@@ -6726,7 +6733,7 @@ end
 
 -- Dissect: Reject Message
 lseg_lse24_nativetradinggateway_ntgi_v1_0.reject_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.reject_message, buffer(offset, 0))
     local index = lseg_lse24_nativetradinggateway_ntgi_v1_0.reject_message.fields(buffer, offset, packet, parent)
@@ -6788,7 +6795,7 @@ end
 
 -- Dissect: Logout Message
 lseg_lse24_nativetradinggateway_ntgi_v1_0.logout_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logout_message, buffer(offset, 0))
     local index = lseg_lse24_nativetradinggateway_ntgi_v1_0.logout_message.fields(buffer, offset, packet, parent)
@@ -6834,7 +6841,7 @@ end
 
 -- Dissect: Logon Reply Message
 lseg_lse24_nativetradinggateway_ntgi_v1_0.logon_reply_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_lse24_nativetradinggateway_ntgi_v1_0.logon_reply_message.fields(buffer, offset, packet, parent)
@@ -6888,7 +6895,7 @@ end
 
 -- Dissect: Logon Message
 lseg_lse24_nativetradinggateway_ntgi_v1_0.logon_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.logon_message, buffer(offset, 0))
     local index = lseg_lse24_nativetradinggateway_ntgi_v1_0.logon_message.fields(buffer, offset, packet, parent)

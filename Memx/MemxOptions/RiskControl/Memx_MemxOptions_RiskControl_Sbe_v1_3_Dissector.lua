@@ -56,7 +56,7 @@ omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.max_dup_orders = ProtoField.new
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.max_notional_in_dollars = ProtoField.new("Max Notional In Dollars", "memx.memxoptions.riskcontrol.sbe.v1.3.maxnotionalindollars", ftypes.UINT32, nil, nil, nil, "MaxNotionalInDollars")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.max_order_msgs = ProtoField.new("Max Order Msgs", "memx.memxoptions.riskcontrol.sbe.v1.3.maxordermsgs", ftypes.UINT32, nil, nil, nil, "MaxOrderMsgs")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "memx.memxoptions.riskcontrol.sbe.v1.3.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
-omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.message_count = ProtoField.new("Message Count", "memx.memxoptions.riskcontrol.sbe.v1.3.messagecount", ftypes.UINT64, nil, nil, nil, "The number of messages which were sent in the replay")
+omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.message_count = ProtoField.new("Message Count", "memx.memxoptions.riskcontrol.sbe.v1.3.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.message_length = ProtoField.new("Message Length", "memx.memxoptions.riskcontrol.sbe.v1.3.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.message_type = ProtoField.new("Message Type", "memx.memxoptions.riskcontrol.sbe.v1.3.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "memx.memxoptions.riskcontrol.sbe.v1.3.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "The first requested sequence number")
@@ -158,6 +158,8 @@ omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.single_order_max_notional_chang
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.single_order_max_notional_threshold_state_message = ProtoField.new("Single Order Max Notional Threshold State Message", "memx.memxoptions.riskcontrol.sbe.v1.3.singleordermaxnotionalthresholdstatemessage", ftypes.STRING, nil, nil, nil, "SingleOrderMaxNotionalThresholdStateMessage")
 
 -- Memx MemxOptions RiskControl 1.3 Session Messages
+omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.end_of_session_message = ProtoField.new("End Of Session Message", "memx.memxoptions.riskcontrol.sbe.v1.3.endofsessionmessage", ftypes.BYTES, nil, nil, nil, "No additional messages will be received on the previously active session once this message has been received")
+omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "memx.memxoptions.riskcontrol.sbe.v1.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Heartbeats are sent from the client to the server, and the server to the client periodically")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "memx.memxoptions.riskcontrol.sbe.v1.3.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "memx.memxoptions.riskcontrol.sbe.v1.3.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
 omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.login_request_message = ProtoField.new("Login Request Message", "memx.memxoptions.riskcontrol.sbe.v1.3.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
@@ -886,10 +888,10 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_3.message_count = {}
 
 -- Size: Message Count
-memx_memxoptions_riskcontrol_sbe_v1_3.message_count.size = 8
+memx_memxoptions_riskcontrol_sbe_v1_3.message_count.size = 4
 
 -- Parse: Message Count
-memx_memxoptions_riskcontrol_sbe_v1_3.message_count.parse = TvbRange.uint64
+memx_memxoptions_riskcontrol_sbe_v1_3.message_count.parse = TvbRange.uint
 
 -- Display: Message Count
 memx_memxoptions_riskcontrol_sbe_v1_3.message_count.display = function(value)
@@ -1842,27 +1844,20 @@ end
 
 memx_memxoptions_riskcontrol_sbe_v1_3.token = {}
 
--- Size: Token
-memx_memxoptions_riskcontrol_sbe_v1_3.token.size = 1
-
--- Parse: Token
-memx_memxoptions_riskcontrol_sbe_v1_3.token.parse = TvbRange.string
-
 -- Display: Token
 memx_memxoptions_riskcontrol_sbe_v1_3.token.display = function(value)
   return "Token: "..value
 end
 
--- Dissect: Token
-memx_memxoptions_riskcontrol_sbe_v1_3.token.dissect = function(buffer, offset, packet, parent)
-  local length = memx_memxoptions_riskcontrol_sbe_v1_3.token.size
-  local range = buffer(offset, length)
-  local value = memx_memxoptions_riskcontrol_sbe_v1_3.token.parse(range)
-  local display = memx_memxoptions_riskcontrol_sbe_v1_3.token.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Token
+memx_memxoptions_riskcontrol_sbe_v1_3.token.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = memx_memxoptions_riskcontrol_sbe_v1_3.token.display(value, packet, parent, size)
 
   tree.add(parent, omi_memx_memxoptions_riskcontrol_sbe_v1_3.fields.token, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -4329,7 +4324,7 @@ end
 memx_memxoptions_riskcontrol_sbe_v1_3.replay_complete_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Count: 8 Byte Unsigned Fixed Width Integer
+  -- Message Count: 4 Byte Unsigned Fixed Width Integer
   index, message_count = memx_memxoptions_riskcontrol_sbe_v1_3.message_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -4439,6 +4434,26 @@ memx_memxoptions_riskcontrol_sbe_v1_3.replay_begin_message.dissect = function(bu
     -- Skip element, add fields directly
     return memx_memxoptions_riskcontrol_sbe_v1_3.replay_begin_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-----------------------------------------------------------------------
+-- End Of Session Message: No additional messages will be received on the previously active session
+-- once this message has been received
+
+memx_memxoptions_riskcontrol_sbe_v1_3.end_of_session_message = {}
+
+-- Display: End Of Session Message
+memx_memxoptions_riskcontrol_sbe_v1_3.end_of_session_message.display = function(packet, parent, length)
+  return "End Of Session Message"
+end
+
+
+-- Dissect: End Of Session Message
+memx_memxoptions_riskcontrol_sbe_v1_3.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxoptions_riskcontrol_sbe_v1_3.end_of_session_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -----------------------------------------------------------------------
@@ -4568,15 +4583,37 @@ memx_memxoptions_riskcontrol_sbe_v1_3.login_accepted_message.dissect = function(
 end
 
 -----------------------------------------------------------------------
+-- Heartbeat Message: Heartbeats are sent from the client to the server, and the server to the
+-- client periodically
+
+memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxoptions_riskcontrol_sbe_v1_3.server_data = {}
 
 -- Dispatch: Server Data
 memx_memxoptions_riskcontrol_sbe_v1_3.server_data.dispatch = {
+  [0] = memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message.dissect,
   [1] = memx_memxoptions_riskcontrol_sbe_v1_3.login_accepted_message.dissect,
   [2] = memx_memxoptions_riskcontrol_sbe_v1_3.login_rejected_message.dissect,
   [3] = memx_memxoptions_riskcontrol_sbe_v1_3.start_of_session_message.dissect,
+  [4] = memx_memxoptions_riskcontrol_sbe_v1_3.end_of_session_message.dissect,
   [5] = memx_memxoptions_riskcontrol_sbe_v1_3.replay_begin_message.dissect,
   [6] = memx_memxoptions_riskcontrol_sbe_v1_3.replay_rejected_message.dissect,
   [7] = memx_memxoptions_riskcontrol_sbe_v1_3.replay_complete_message.dissect,
@@ -4662,7 +4699,7 @@ memx_memxoptions_riskcontrol_sbe_v1_3.server_packet.dissect = function(buffer, p
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Server Data: Runtime Type with 10 branches
+  -- Server Data: Runtime Type with 12 branches
   index = memx_memxoptions_riskcontrol_sbe_v1_3.server_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -6107,10 +6144,18 @@ end
 
 memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message = {}
 
--- Size: Login Request Message
-memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message.size =
-  memx_memxoptions_riskcontrol_sbe_v1_3.token_type.size + 
-  memx_memxoptions_riskcontrol_sbe_v1_3.token.size
+-- Calculate size of: Login Request Message
+memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + memx_memxoptions_riskcontrol_sbe_v1_3.token_type.size
+
+  -- Parse runtime size of: Token
+  local message_length = buffer(offset + index - 3, 2):uint()
+  index = index + message_length - 1
+
+  return index
+end
 
 -- Display: Login Request Message
 memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message.display = function(packet, parent, length)
@@ -6124,8 +6169,14 @@ memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message.fields = function(bu
   -- Token Type: 1 Byte Ascii String
   index, token_type = memx_memxoptions_riskcontrol_sbe_v1_3.token_type.dissect(buffer, index, packet, parent)
 
-  -- Token: 1 Byte Ascii String
-  index, token = memx_memxoptions_riskcontrol_sbe_v1_3.token.dissect(buffer, index, packet, parent)
+  -- Dependency element: Message Length
+  local message_length = buffer(offset - 2, 2):uint()
+
+  -- Runtime Size Of: Token
+  local size_of_token = message_length - 1
+
+  -- Token: 0 Byte Ascii String
+  index, token = memx_memxoptions_riskcontrol_sbe_v1_3.token.dissect(buffer, index, packet, parent, size_of_token)
 
   return index
 end
@@ -6155,6 +6206,7 @@ memx_memxoptions_riskcontrol_sbe_v1_3.client_data = {}
 
 -- Dispatch: Client Data
 memx_memxoptions_riskcontrol_sbe_v1_3.client_data.dispatch = {
+  [0] = memx_memxoptions_riskcontrol_sbe_v1_3.heartbeat_message.dissect,
   [100] = memx_memxoptions_riskcontrol_sbe_v1_3.login_request_message.dissect,
   [101] = memx_memxoptions_riskcontrol_sbe_v1_3.replay_request_message.dissect,
   [102] = memx_memxoptions_riskcontrol_sbe_v1_3.replay_all_request_message.dissect,
@@ -6192,7 +6244,7 @@ memx_memxoptions_riskcontrol_sbe_v1_3.client_packet.dissect = function(buffer, p
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Client Data: Runtime Type with 5 branches
+  -- Client Data: Runtime Type with 6 branches
   index = memx_memxoptions_riskcontrol_sbe_v1_3.client_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -6375,6 +6427,11 @@ memx_memxoptions_riskcontrol_sbe_v1_3.client_packet.fingerprint = function(buffe
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Request Message
   if message_type == 100 then
     return true
@@ -6395,115 +6452,9 @@ memx_memxoptions_riskcontrol_sbe_v1_3.client_packet.fingerprint = function(buffe
     return true
   end
 
-  -- Unsequenced Message: carries the application messages, which tell this protocol from others sharing the session framing
+  -- Unsequenced Message
   if message_type == 104 then
-    if buffer:len() < 6 then
-      return false
-    end
-
-    local template_id = buffer(5, 1):uint()
-
-    -- Risk Settings Query Message
-    if template_id == 1 then
-      return true
-    end
-
-    -- Active Risk Threshold Change Req Message
-    if template_id == 2 then
-      return true
-    end
-
-    -- Active Risk Acknowledgement Req Message
-    if template_id == 3 then
-      return true
-    end
-
-    -- Cp Volume Threshold Change Req Message
-    if template_id == 4 then
-      return true
-    end
-
-    -- Cp Executed Notional Threshold Change Req Message
-    if template_id == 5 then
-      return true
-    end
-
-    -- Cp Total Executions Threshold Change Req Message
-    if template_id == 6 then
-      return true
-    end
-
-    -- Cp Percent Outstanding Contracts Threshold Change Req Message
-    if template_id == 7 then
-      return true
-    end
-
-    -- Cp Breach Count Threshold Change Req Message
-    if template_id == 8 then
-      return true
-    end
-
-    -- Manual Cp Breach Trigger Req Message
-    if template_id == 9 then
-      return true
-    end
-
-    -- Cp Clear Breach Req Message
-    if template_id == 10 then
-      return true
-    end
-
-    -- Single Order Allow Iso Orders Change Req Message
-    if template_id == 11 then
-      return true
-    end
-
-    -- Single Order Allow Orders In Crossed Market Change Req Message
-    if template_id == 12 then
-      return true
-    end
-
-    -- Single Order Max Notional Change Req Message
-    if template_id == 13 then
-      return true
-    end
-
-    -- Single Order Max Contracts Change Req Message
-    if template_id == 14 then
-      return true
-    end
-
-    -- Cp Gross Notional Threshold Change Req Message
-    if template_id == 18 then
-      return true
-    end
-
-    -- Cp Market Order Gross Notional Threshold Change Req Message
-    if template_id == 19 then
-      return true
-    end
-
-    -- Cp Net Notional Threshold Change Req Message
-    if template_id == 20 then
-      return true
-    end
-
-    -- Cp Market Order Net Notional Threshold Change Req Message
-    if template_id == 21 then
-      return true
-    end
-
-    -- Cp Duplicate Order Threshold Change Req Message
-    if template_id == 22 then
-      return true
-    end
-
-    -- Cp Order Rate Threshold Change Req Message
-    if template_id == 23 then
-      return true
-    end
-
-    return false
+    return true
   end
 
   return false
@@ -6517,6 +6468,11 @@ memx_memxoptions_riskcontrol_sbe_v1_3.server_packet.fingerprint = function(buffe
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Accepted Message
   if message_type == 1 then
     return true
@@ -6529,6 +6485,11 @@ memx_memxoptions_riskcontrol_sbe_v1_3.server_packet.fingerprint = function(buffe
 
   -- Start Of Session Message
   if message_type == 3 then
+    return true
+  end
+
+  -- End Of Session Message
+  if message_type == 4 then
     return true
   end
 

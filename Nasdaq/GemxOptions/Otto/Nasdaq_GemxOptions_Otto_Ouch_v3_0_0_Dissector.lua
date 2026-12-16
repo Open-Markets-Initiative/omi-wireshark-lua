@@ -7,7 +7,7 @@
 --   Publication: Monday, August 17, 2026
 --   Model: Nasdaq.GemxOptions.Otto.Ouch.v3.0.0
 --   Specification: Options_OTTO.pdf
---   Specification: Options_ETH_OTTO (2026-11-28).pdf
+--   Specification: Options_ETH_OTTO (2026-12-15).pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -82,7 +82,8 @@ omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_low_qty = ProtoField.new(
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_method = ProtoField.new("Display Method", "nasdaq.gemxoptions.otto.ouch.v3.0.0.displaymethod", ftypes.STRING, nil, nil, nil, "I=Initial, R=Random, N=None")
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_qty = ProtoField.new("Display Qty", "nasdaq.gemxoptions.otto.ouch.v3.0.0.displayqty", ftypes.UINT16, nil, nil, nil, "Initial Display Quantity")
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_when = ProtoField.new("Display When", "nasdaq.gemxoptions.otto.ouch.v3.0.0.displaywhen", ftypes.STRING, nil, nil, nil, "I=Immediate, E=Exhaust, N=N/A")
-omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time = ProtoField.new("Effective Time", "nasdaq.gemxoptions.otto.ouch.v3.0.0.effectivetime", ftypes.UINT64, nil, nil, nil, "Agreed upon time for the stopped price. UTC time in milliseconds.")
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time_utc = ProtoField.new("Effective Time", "nasdaq.gemxoptions.otto.ouch.v3.0.0.effectivetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Agreed upon time for the stopped price. UTC time in milliseconds.")
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time = ProtoField.new("Effective Time", "nasdaq.gemxoptions.otto.ouch.v3.0.0.effectivetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Agreed upon time for the stopped price. UTC time in milliseconds.")
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.event_code = ProtoField.new("Event Code", "nasdaq.gemxoptions.otto.ouch.v3.0.0.eventcode", ftypes.STRING, nil, nil, nil, "See System Event Codes")
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.event_source = ProtoField.new("Event Source", "nasdaq.gemxoptions.otto.ouch.v3.0.0.eventsource", ftypes.STRING, nil, nil, nil, "A=Matching Engine, M=Manual Trade Entry, U=Trade Modification (user), C=Trade Modification (contra-side user), E=Trade Modification (exchange), B=Trade Bust (exchange)")
 omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.exec_flag = ProtoField.new("Exec Flag", "nasdaq.gemxoptions.otto.ouch.v3.0.0.execflag", ftypes.STRING, nil, nil, nil, "0=None, 1=AON")
@@ -1867,19 +1868,19 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.size = 8
 -- Parse: Effective Time
 nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.parse = TvbRange.uint64
 
--- Display: Effective Time
-nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.display = function(value)
-  return "Effective Time: "..value
-end
-
 -- Dissect: Effective Time
 nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.size
   local range = buffer(offset, length)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.parse(range)
-  local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time
+  if nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp_format == 3 then field = omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

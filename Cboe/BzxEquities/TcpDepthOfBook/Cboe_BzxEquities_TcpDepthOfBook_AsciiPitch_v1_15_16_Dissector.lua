@@ -7,7 +7,7 @@
 --   Since: 1.15.15
 --   Publication: Wednesday, September 9, 2026
 --   Model: Cboe.BzxEquities.TcpDepthOfBook.AsciiPitch.v1.15.16
---   Specification: technical-specifications-cboe-titanium-us-equities-tcp-depth-of-book-pitch-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-equities-tcp-depth-of-book-pitch-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

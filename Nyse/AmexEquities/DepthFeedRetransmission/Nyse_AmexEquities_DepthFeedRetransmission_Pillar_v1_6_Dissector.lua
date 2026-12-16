@@ -8,6 +8,7 @@
 --   Publication: Thursday, October 23, 2025
 --   Model: Nyse.AmexEquities.DepthFeedRetransmission.Pillar.v1.6
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
+--   Specification: NYSE_Multiple_Markets_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -68,11 +69,11 @@ omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.paired_qty = Pr
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.participant = ProtoField.new("Participant", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.participant", ftypes.STRING, nil, nil, nil, "Exchange-specific information at a price point, repeating Participants times")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.participants = ProtoField.new("Participants", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.participants", ftypes.UINT8, nil, nil, nil, "Indicates the number of times the following fields will be repeated for a given price/side grouping: Market ID, Number of Orders, Volume")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.pkt_size = ProtoField.new("Pkt Size", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.pktsize", ftypes.UINT16, nil, nil, nil, "The size of the packet in bytes, including this 16 byte packet header")
-omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.prev_close_price = ProtoField.new("Prev Close Price", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.prevcloseprice", ftypes.UINT32, nil, nil, nil, "The previous day's closing price for this security.")
+omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.prev_close_price = ProtoField.new("Prev Close Price", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.prevcloseprice", ftypes.INT32, nil, nil, nil, "The previous day's closing price for this security.")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.prev_close_volume = ProtoField.new("Prev Close Volume", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.prevclosevolume", ftypes.UINT32, nil, nil, nil, "The previous day's closing volume for the security.")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price = ProtoField.new("Price", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.price", ftypes.INT32, nil, nil, nil, "The order price. Use with the Price Scale from the symbol-mapping index.")
-omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_1 = ProtoField.new("Price 1", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.price1", ftypes.UINT32, nil, nil, nil, "Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price.")
-omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_2 = ProtoField.new("Price 2", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.price2", ftypes.UINT32, nil, nil, nil, "Default value is 0. If securityStatus = G or I, then this field is the Indication High Price.")
+omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_1 = ProtoField.new("Price 1", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.price1", ftypes.INT32, nil, nil, nil, "Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price.")
+omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_2 = ProtoField.new("Price 2", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.price2", ftypes.INT32, nil, nil, nil, "Default value is 0. If securityStatus = G or I, then this field is the Indication High Price.")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_point = ProtoField.new("Price Point", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.pricepoint", ftypes.STRING, nil, nil, nil, "Price point group repeating UpdateCount times")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_resolution = ProtoField.new("Price Resolution", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.priceresolution", ftypes.UINT8, nil, nil, nil, "Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.")
 omi_nyse_amexequities_depthfeedretransmission_pillar_v1_6.fields.price_scale_code = ProtoField.new("Price Scale Code", "nyse.amexequities.depthfeedretransmission.pillar.v1.6.pricescalecode", ftypes.UINT8, nil, nil, nil, "Specifies placement of the decimal point in price fields for this security.")
@@ -1352,7 +1353,7 @@ nyse_amexequities_depthfeedretransmission_pillar_v1_6.prev_close_price = {}
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.prev_close_price.size = 4
 
 -- Parse: Prev Close Price
-nyse_amexequities_depthfeedretransmission_pillar_v1_6.prev_close_price.parse = TvbRange.le_uint
+nyse_amexequities_depthfeedretransmission_pillar_v1_6.prev_close_price.parse = TvbRange.le_int
 
 -- Display: Prev Close Price
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.prev_close_price.display = function(value)
@@ -1438,7 +1439,7 @@ nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_1 = {}
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_1.size = 4
 
 -- Parse: Price 1
-nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_1.parse = TvbRange.le_uint
+nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_1.parse = TvbRange.le_int
 
 -- Display: Price 1
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_1.display = function(value)
@@ -1467,7 +1468,7 @@ nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_2 = {}
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_2.size = 4
 
 -- Parse: Price 2
-nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_2.parse = TvbRange.le_uint
+nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_2.parse = TvbRange.le_int
 
 -- Display: Price 2
 nyse_amexequities_depthfeedretransmission_pillar_v1_6.price_2.display = function(value)

@@ -8,6 +8,7 @@
 --   Publication: Thursday, July 25, 2024
 --   Model: Nyse.ArcaEquities.DepthFeedRequest.Pillar.v1.1
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
+--   Specification: NYSE_Multiple_Markets_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

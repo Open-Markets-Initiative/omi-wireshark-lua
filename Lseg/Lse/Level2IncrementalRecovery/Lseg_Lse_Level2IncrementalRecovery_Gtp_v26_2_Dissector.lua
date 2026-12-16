@@ -171,15 +171,17 @@ omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.unit_header = ProtoField
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.add_order_incremental_message = ProtoField.new("Add Order Incremental Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.addorderincrementalmessage", ftypes.STRING, nil, nil, nil, "Sent to instruct recipients to add a new displayable order to the retrospective order book.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.instrument_directory_equities_message = ProtoField.new("Instrument Directory Equities Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.instrumentdirectoryequitiesmessage", ftypes.STRING, nil, nil, nil, "Used to disseminate reference data information of equity instruments.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.instrument_status_message = ProtoField.new("Instrument Status Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.instrumentstatusmessage", ftypes.STRING, nil, nil, nil, "Used to communicate scheduled and unscheduled session changes. When sent in the recovery channel, used to indicate the current trading status of an instrument.")
-omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
-omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.order_book_clear_message = ProtoField.new("Order Book Clear Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.orderbookclearmessage", ftypes.STRING, nil, nil, nil, "Sent to instruct recipients to remove all orders from the order book for the specified instrument.")
-omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_request_message = ProtoField.new("Recovery Request Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.recoveryrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request data on the recovery channel.")
-omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_response_message = ProtoField.new("Recovery Response Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.recoveryresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to respond to a snapshot request on the Snapshot channel.")
-omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.replay_and_recovery_complete_message = ProtoField.new("Replay And Recovery Complete Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.replayandrecoverycompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate the successful completion of servicing a message replay or a recovery request.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.statistics_snapshot_message = ProtoField.new("Statistics Snapshot Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.statisticssnapshotmessage", ftypes.STRING, nil, nil, nil, "A snapshot of an instrument's statistics that is used for recovery.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.system_event_message = ProtoField.new("System Event Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.systemeventmessage", ftypes.STRING, nil, nil, nil, "Sent to indicate the start and end of the day.")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.trade_message = ProtoField.new("Trade Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.trademessage", ftypes.STRING, nil, nil, nil, "Sent to indicate trades executed on supported markets.")
+
+-- Lseg Lse Level2IncrementalRecovery 26.2 Session Messages
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_request_message = ProtoField.new("Recovery Request Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.recoveryrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request data on the recovery channel.")
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_response_message = ProtoField.new("Recovery Response Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.recoveryresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to respond to a snapshot request on the Snapshot channel.")
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.replay_and_recovery_complete_message = ProtoField.new("Replay And Recovery Complete Message", "lseg.lse.level2incrementalrecovery.gtp.v26.2.replayandrecoverycompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate the successful completion of servicing a message replay or a recovery request.")
 
 -- Lseg Lse Level2IncrementalRecovery Gtp 26.2 Generated Fields
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.message_index = ProtoField.new("Message Index", "lseg.lse.level2incrementalrecovery.gtp.v26.2.messageindex", ftypes.UINT16)
@@ -217,6 +219,7 @@ local show = {}
 -- Lseg Lse Level2IncrementalRecovery Gtp 26.2 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -224,6 +227,7 @@ show.indexes = true
 -- Register Lseg Lse Level2IncrementalRecovery Gtp 26.2 Show Options
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -242,6 +246,9 @@ function omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs_changed()
   end
   if show.padding ~= omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_padding then
     show.padding = omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_session_messages then
+    show.session_messages = omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_structs then
     show.structs = omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.prefs.show_structs
@@ -5206,7 +5213,7 @@ end
 
 -- Dissect: Replay And Recovery Complete Message
 lseg_lse_level2incrementalrecovery_gtp_v26_2.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_lse_level2incrementalrecovery_gtp_v26_2.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
@@ -5261,7 +5268,7 @@ end
 
 -- Dissect: Recovery Response Message
 lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_response_message, buffer(offset, 0))
     local index = lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_response_message.fields(buffer, offset, packet, parent)
@@ -5304,7 +5311,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_lse_level2incrementalrecovery_gtp_v26_2.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_response_message, buffer(offset, 0))
     local index = lseg_lse_level2incrementalrecovery_gtp_v26_2.login_response_message.fields(buffer, offset, packet, parent)
@@ -5374,7 +5381,7 @@ end
 
 -- Dissect: Recovery Request Message
 lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.recovery_request_message, buffer(offset, 0))
     local index = lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_request_message.fields(buffer, offset, packet, parent)
@@ -5416,7 +5423,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_lse_level2incrementalrecovery_gtp_v26_2.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_level2incrementalrecovery_gtp_v26_2.fields.login_request_message, buffer(offset, 0))
     local index = lseg_lse_level2incrementalrecovery_gtp_v26_2.login_request_message.fields(buffer, offset, packet, parent)

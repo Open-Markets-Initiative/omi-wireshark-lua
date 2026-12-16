@@ -41,7 +41,7 @@ omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.aon = ProtoField.n
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.auction_end_offset = ProtoField.new("Auction End Offset", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.auctionendoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last timestamp")
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.auction_id = ProtoField.new("Auction Id", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.auctionid", ftypes.UINT64, nil, nil, nil, "Day specific identifier assigned to this auction.")
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Uncollared VMIM price computed on the queuing book only.")
-omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.auction_type = ProtoField.new("Auction Type", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.auctiontype", ftypes.STRING)
+omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.auction_type = ProtoField.new("Auction Type", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.auctiontype", ftypes.STRING, nil, nil, nil, "G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening.")
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.buy_contracts = ProtoField.new("Buy Contracts", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.buycontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Buy contracts at the Reference Price and above.")
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.canceled_quantity_long = ProtoField.new("Canceled Quantity Long", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.canceledquantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts canceled")
 omi_cboe_c2options_multicastdepthofbook_pitch_v2_41_64.fields.canceled_quantity_short = ProtoField.new("Canceled Quantity Short", "cboe.c2options.multicastdepthofbook.pitch.v2.41.64.canceledquantityshort", ftypes.UINT16, nil, nil, nil, "Number of shares/contracts canceled")
@@ -366,7 +366,8 @@ cboe_c2options_multicastdepthofbook_pitch_v2_41_64.auction_only_price.dissect = 
 end
 
 -----------------------------------------------------------------------
--- Auction Type
+-- Auction Type: B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation
+-- Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
 
 cboe_c2options_multicastdepthofbook_pitch_v2_41_64.auction_type = {}
 
@@ -378,10 +379,10 @@ cboe_c2options_multicastdepthofbook_pitch_v2_41_64.auction_type.parse = TvbRange
 
 -- Display: Auction Type
 cboe_c2options_multicastdepthofbook_pitch_v2_41_64.auction_type.labels = {
-  ["G"] = "Auction Type: Gth Opening (G)",
-  ["O"] = "Auction Type: Rth Opening (O)",
-  ["H"] = "Auction Type: Halt Re Opening (H)",
-  ["V"] = "Auction Type: Volatility Opening (V)",
+  ["B"] = "Auction Type: Bats Auction Mechanism Bam Edgx Only Or Aim C 1 Only (B)",
+  ["S"] = "Auction Type: Solicitation Auction Mechanism (S)",
+  ["T"] = "Auction Type: Step Up Mechanism Sum (T)",
+  ["A"] = "Auction Type: Sum All Or None (A)",
 }
 
 cboe_c2options_multicastdepthofbook_pitch_v2_41_64.auction_type.display = function(value)

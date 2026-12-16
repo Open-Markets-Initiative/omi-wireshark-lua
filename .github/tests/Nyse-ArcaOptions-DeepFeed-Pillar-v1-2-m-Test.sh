@@ -229,7 +229,7 @@ grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.symbol" Nyse.ArcaOptions.DeepFeed.
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.marketid" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.systemid" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.exchangecode" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
-grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.pricescalecode" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.symbolpricescalecode" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.securitytype" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.lotsize" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.prevcloseprice" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json

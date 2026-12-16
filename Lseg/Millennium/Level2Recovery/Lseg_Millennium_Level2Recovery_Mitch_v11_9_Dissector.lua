@@ -89,14 +89,16 @@ omi_lseg_millennium_level2recovery_mitch_v11_9.fields.unit_header = ProtoField.n
 -- Lseg Millennium Level2Recovery 11.9 Application Messages
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_message = ProtoField.new("Add Attributed Order Message", "lseg.millennium.level2recovery.mitch.v11.9.addattributedordermessage", ftypes.STRING, nil, nil, nil, "Indicates that a named order is added to the order book.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_message = ProtoField.new("Add Order Message", "lseg.millennium.level2recovery.mitch.v11.9.addordermessage", ftypes.STRING, nil, nil, nil, "Sent to indicate that an anonymous limit or market order is added to the order book.")
+omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_message = ProtoField.new("Symbol Status Message", "lseg.millennium.level2recovery.mitch.v11.9.symbolstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates the trading session (pre-opening, regular trading, etc.) that currently applies to an instrument.")
+omi_lseg_millennium_level2recovery_mitch_v11_9.fields.time_message = ProtoField.new("Time Message", "lseg.millennium.level2recovery.mitch.v11.9.timemessage", ftypes.STRING, nil, nil, nil, "Sent by the server for every second for which at least one application message is generated.")
+
+-- Lseg Millennium Level2Recovery 11.9 Session Messages
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.millennium.level2recovery.mitch.v11.9.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the recovery channel.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.millennium.level2recovery.mitch.v11.9.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.logout_request_message = ProtoField.new("Logout Request Message", "lseg.millennium.level2recovery.mitch.v11.9.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "Used by the client to log out of the recovery channel.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_message = ProtoField.new("Snapshot Complete Message", "lseg.millennium.level2recovery.mitch.v11.9.snapshotcompletemessage", ftypes.STRING, nil, nil, nil, "Sent once the details of all active orders of an order book, or of every instrument in a segment, are disseminated.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_request_message = ProtoField.new("Snapshot Request Message", "lseg.millennium.level2recovery.mitch.v11.9.snapshotrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request a snapshot of the order book for a segment or an instrument.")
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_response_message = ProtoField.new("Snapshot Response Message", "lseg.millennium.level2recovery.mitch.v11.9.snapshotresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a snapshot request.")
-omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_message = ProtoField.new("Symbol Status Message", "lseg.millennium.level2recovery.mitch.v11.9.symbolstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates the trading session (pre-opening, regular trading, etc.) that currently applies to an instrument.")
-omi_lseg_millennium_level2recovery_mitch_v11_9.fields.time_message = ProtoField.new("Time Message", "lseg.millennium.level2recovery.mitch.v11.9.timemessage", ftypes.STRING, nil, nil, nil, "Sent by the server for every second for which at least one application message is generated.")
 
 -- Lseg Millennium Level2Recovery Mitch 11.9 Generated Fields
 omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_index = ProtoField.new("Message Index", "lseg.millennium.level2recovery.mitch.v11.9.messageindex", ftypes.UINT16)
@@ -137,6 +139,7 @@ local show = {}
 -- Lseg Millennium Level2Recovery Mitch 11.9 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -144,6 +147,7 @@ show.indexes = true
 -- Register Lseg Millennium Level2Recovery Mitch 11.9 Show Options
 omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -162,6 +166,9 @@ function omi_lseg_millennium_level2recovery_mitch_v11_9.prefs_changed()
   end
   if show.padding ~= omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_padding then
     show.padding = omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_session_messages then
+    show.session_messages = omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_structs then
     show.structs = omi_lseg_millennium_level2recovery_mitch_v11_9.prefs.show_structs
@@ -1853,7 +1860,7 @@ end
 
 -- Dissect: Snapshot Complete Message
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.fields(buffer, offset, packet, parent)
@@ -1903,7 +1910,7 @@ end
 
 -- Dissect: Snapshot Response Message
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.fields(buffer, offset, packet, parent)
@@ -1954,7 +1961,7 @@ end
 
 -- Dissect: Snapshot Request Message
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.fields(buffer, offset, packet, parent)
@@ -1996,7 +2003,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_millennium_level2recovery_mitch_v11_9.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.login_response_message.fields(buffer, offset, packet, parent)
@@ -2042,7 +2049,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_millennium_level2recovery_mitch_v11_9.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2recovery_mitch_v11_9.login_request_message.fields(buffer, offset, packet, parent)

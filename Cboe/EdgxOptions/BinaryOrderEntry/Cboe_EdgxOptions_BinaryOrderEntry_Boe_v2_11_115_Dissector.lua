@@ -6,6 +6,7 @@
 --   Version: 2.11.115
 --   Publication: Monday, September 14, 2026
 --   Model: Cboe.EdgxOptions.BinaryOrderEntry.Boe.v2.11.115
+--   Specification: technical-specifications-cboe-titanium-u-s-options-boe-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

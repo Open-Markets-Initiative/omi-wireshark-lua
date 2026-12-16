@@ -7,7 +7,6 @@
 --   Publication: Friday, February 13, 2026
 --   Model: Nasdaq.NtxEquities.TotalView.Glimpse.v5.0
 --   Specification: NQGlimpse_Spec_2-13-26.pdf
---   Specification: BXGLIMPSESpecification.pdf
 --
 -- Script:
 --   Compiler: 2.0

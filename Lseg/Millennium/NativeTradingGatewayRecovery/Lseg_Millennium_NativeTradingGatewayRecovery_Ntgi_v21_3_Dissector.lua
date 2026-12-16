@@ -170,25 +170,25 @@ omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.packet = Prot
 
 -- Lseg Millennium NativeTradingGatewayRecovery 21.3 Application Messages
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, restated or suspended, or a trade cancel.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_message = ProtoField.new("Logon Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logout_message = ProtoField.new("Logout Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_report_message = ProtoField.new("Missed Message Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagereportmessage", ftypes.STRING, nil, nil, nil, "Allows the server to communicate the result of a Missed Message Request.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_ack_message = ProtoField.new("Missed Message Request Ack Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagerequestackmessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Missed Message Request.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_message = ProtoField.new("Missed Message Request Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagerequestmessage", ftypes.STRING, nil, nil, nil, "Allows the client to subscribe to missed messages through the Recovery Channel.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.order_mass_cancel_report_message = ProtoField.new("Order Mass Cancel Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.ordermasscancelreportmessage", ftypes.STRING, nil, nil, nil, "Indicates that a mass order cancel request was accepted or rejected.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_ack_message = ProtoField.new("Quote Ack Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.quoteackmessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a new or modified RFQ Quote to the Market Maker.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_request_message = ProtoField.new("Quote Request Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.quoterequestmessage", ftypes.STRING, nil, nil, nil, "Carries a Request For Quote. Sent by the Requester to submit an RFQ, and by the server to deliver it to the Market Maker.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_request_reject_message = ProtoField.new("Quote Request Reject Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.quoterequestrejectmessage", ftypes.STRING, nil, nil, nil, "Rejects an RFQ. Sent by the Market Maker to reject, and by the server to reject or to relay a Market Maker rejection.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_response_message = ProtoField.new("Quote Response Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.quoteresponsemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ response. Sent by the Requester to execute or cancel an RFQ Quote, and by the server to report quote and RFQ status.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_status_report_message = ProtoField.new("Quote Status Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.quotestatusreportmessage", ftypes.STRING, nil, nil, nil, "Allows the server to communicate the status of the RFQ to the Requester.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reject_message = ProtoField.new("Reject Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.rejectmessage", ftypes.STRING, nil, nil, nil, "Used to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_execution_report_message = ProtoField.new("Rfq Execution Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.rfqexecutionreportmessage", ftypes.STRING, nil, nil, nil, "Allows the system to notify the Requester and the Market Maker about a trade or the status of the quote.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_quote_message = ProtoField.new("Rfq Quote Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.rfqquotemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the server to deliver the quote to the Requester.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.system_status_message = ProtoField.new("System Status Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
 
 -- Lseg Millennium NativeTradingGatewayRecovery 21.3 Session Messages
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Either side keeps the connection alive")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_message = ProtoField.new("Logon Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logout_message = ProtoField.new("Logout Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_report_message = ProtoField.new("Missed Message Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagereportmessage", ftypes.STRING, nil, nil, nil, "Allows the server to communicate the result of a Missed Message Request.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_ack_message = ProtoField.new("Missed Message Request Ack Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagerequestackmessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Missed Message Request.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_message = ProtoField.new("Missed Message Request Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.missedmessagerequestmessage", ftypes.STRING, nil, nil, nil, "Allows the client to subscribe to missed messages through the Recovery Channel.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reject_message = ProtoField.new("Reject Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.rejectmessage", ftypes.STRING, nil, nil, nil, "Used to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.system_status_message = ProtoField.new("System Status Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -220,12 +220,14 @@ local show = {}
 
 -- Lseg Millennium NativeTradingGatewayRecovery Ntgi 21.3 Element Dissection Options
 show.application_messages = true
+show.session_messages = true
 show.structs = true
 show.headers = true
 show.padding = false
 
 -- Register Lseg Millennium NativeTradingGatewayRecovery Ntgi 21.3 Show Options
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -244,6 +246,9 @@ function omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs_chang
   end
   if show.padding ~= omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_padding then
     show.padding = omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_session_messages then
+    show.session_messages = omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_structs then
     show.structs = omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.prefs.show_structs
@@ -5225,7 +5230,7 @@ end
 
 -- Dissect: System Status Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.system_status_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.system_status_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.system_status_message.fields(buffer, offset, packet, parent)
@@ -5280,7 +5285,7 @@ end
 
 -- Dissect: Reject Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reject_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_message.fields(buffer, offset, packet, parent)
@@ -5323,7 +5328,7 @@ end
 
 -- Dissect: Missed Message Report Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_report_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_message.fields(buffer, offset, packet, parent)
@@ -5366,7 +5371,7 @@ end
 
 -- Dissect: Missed Message Request Ack Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_ack_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_message.fields(buffer, offset, packet, parent)
@@ -5413,7 +5418,7 @@ end
 
 -- Dissect: Missed Message Request Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_message.fields(buffer, offset, packet, parent)
@@ -5474,7 +5479,7 @@ end
 
 -- Dissect: Logout Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logout_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logout_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logout_message.fields(buffer, offset, packet, parent)
@@ -5520,7 +5525,7 @@ end
 
 -- Dissect: Logon Reply Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logon_reply_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logon_reply_message.fields(buffer, offset, packet, parent)
@@ -5574,7 +5579,7 @@ end
 
 -- Dissect: Logon Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logon_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_message, buffer(offset, 0))
     local index = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.logon_message.fields(buffer, offset, packet, parent)

@@ -126,16 +126,11 @@ omi_lseg_millennium_level2replay_mitch_v11_9.fields.add_attributed_order_message
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.add_order_message = ProtoField.new("Add Order Message", "lseg.millennium.level2replay.mitch.v11.9.addordermessage", ftypes.STRING, nil, nil, nil, "Sent to indicate that an anonymous limit or market order is added to the order book.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.auction_info_message = ProtoField.new("Auction Info Message", "lseg.millennium.level2replay.mitch.v11.9.auctioninfomessage", ftypes.STRING, nil, nil, nil, "9 Used to disseminate the indicative auction price and the tradable quantity and imbalance at this price.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.auction_trade_message = ProtoField.new("Auction Trade Message", "lseg.millennium.level2replay.mitch.v11.9.auctiontrademessage", ftypes.STRING, nil, nil, nil, "Sent to report details of an auction")
-omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.millennium.level2replay.mitch.v11.9.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay channel.")
-omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.millennium.level2replay.mitch.v11.9.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request.")
-omi_lseg_millennium_level2replay_mitch_v11_9.fields.logout_request_message = ProtoField.new("Logout Request Message", "lseg.millennium.level2replay.mitch.v11.9.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "Used by the client to log out of the replay channel.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.order_book_clear_message = ProtoField.new("Order Book Clear Message", "lseg.millennium.level2replay.mitch.v11.9.orderbookclearmessage", ftypes.STRING, nil, nil, nil, "Sent to instruct recipients to remove all orders from the order book for the specified instrument.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.order_deleted_message = ProtoField.new("Order Deleted Message", "lseg.millennium.level2replay.mitch.v11.9.orderdeletedmessage", ftypes.STRING, nil, nil, nil, "Sent to indicate that the remainder of a displayed order is cancelled.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.order_executed_message = ProtoField.new("Order Executed Message", "lseg.millennium.level2replay.mitch.v11.9.orderexecutedmessage", ftypes.STRING, nil, nil, nil, "Indicates that the displayed portion of an order is fully or partially filled at its displayed price.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.order_executed_with_price_size_message = ProtoField.new("Order Executed With Price Size Message", "lseg.millennium.level2replay.mitch.v11.9.orderexecutedwithpricesizemessage", ftypes.STRING, nil, nil, nil, "Sent if a displayed order is fully or partially filled at a price that is different from its displayed price.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.order_modified_message = ProtoField.new("Order Modified Message", "lseg.millennium.level2replay.mitch.v11.9.ordermodifiedmessage", ftypes.STRING, nil, nil, nil, "Indicates that the displayed quantity or price of a displayed order has been updated.")
-omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_request_message = ProtoField.new("Replay Request Message", "lseg.millennium.level2replay.mitch.v11.9.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request the retransmission of messages published on the multicast channel.")
-omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_response_message = ProtoField.new("Replay Response Message", "lseg.millennium.level2replay.mitch.v11.9.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a replay request.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.statistics_message = ProtoField.new("Statistics Message", "lseg.millennium.level2replay.mitch.v11.9.statisticsmessage", ftypes.STRING, nil, nil, nil, "Used to disseminate official Opening and Closing prices")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.symbol_directory_message = ProtoField.new("Symbol Directory Message", "lseg.millennium.level2replay.mitch.v11.9.symboldirectorymessage", ftypes.STRING, nil, nil, nil, "Used to disseminate information (symbol, segment, ISIN, underlying, etc.) on each instrument")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.symbol_status_message = ProtoField.new("Symbol Status Message", "lseg.millennium.level2replay.mitch.v11.9.symbolstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates the trading session (pre-opening, regular trading, etc.) that currently applies to an instrument.")
@@ -143,6 +138,13 @@ omi_lseg_millennium_level2replay_mitch_v11_9.fields.system_event_message = Proto
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.time_message = ProtoField.new("Time Message", "lseg.millennium.level2replay.mitch.v11.9.timemessage", ftypes.STRING, nil, nil, nil, "Sent by the server for every second for which at least one application message is generated.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.top_of_book_message = ProtoField.new("Top Of Book Message", "lseg.millennium.level2replay.mitch.v11.9.topofbookmessage", ftypes.STRING, nil, nil, nil, "Used to disseminate top of book changes when the instrument is in a scheduled level 1 only auction.")
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.trade_message = ProtoField.new("Trade Message", "lseg.millennium.level2replay.mitch.v11.9.trademessage", ftypes.STRING, nil, nil, nil, "Sent if a non-display order is fully or partially filled.")
+
+-- Lseg Millennium Level2Replay 11.9 Session Messages
+omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.millennium.level2replay.mitch.v11.9.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay channel.")
+omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.millennium.level2replay.mitch.v11.9.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request.")
+omi_lseg_millennium_level2replay_mitch_v11_9.fields.logout_request_message = ProtoField.new("Logout Request Message", "lseg.millennium.level2replay.mitch.v11.9.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "Used by the client to log out of the replay channel.")
+omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_request_message = ProtoField.new("Replay Request Message", "lseg.millennium.level2replay.mitch.v11.9.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request the retransmission of messages published on the multicast channel.")
+omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_response_message = ProtoField.new("Replay Response Message", "lseg.millennium.level2replay.mitch.v11.9.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a replay request.")
 
 -- Lseg Millennium Level2Replay Mitch 11.9 Generated Fields
 omi_lseg_millennium_level2replay_mitch_v11_9.fields.message_index = ProtoField.new("Message Index", "lseg.millennium.level2replay.mitch.v11.9.messageindex", ftypes.UINT16)
@@ -183,6 +185,7 @@ local show = {}
 -- Lseg Millennium Level2Replay Mitch 11.9 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -190,6 +193,7 @@ show.indexes = true
 -- Register Lseg Millennium Level2Replay Mitch 11.9 Show Options
 omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -208,6 +212,9 @@ function omi_lseg_millennium_level2replay_mitch_v11_9.prefs_changed()
   end
   if show.padding ~= omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_padding then
     show.padding = omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_session_messages then
+    show.session_messages = omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_structs then
     show.structs = omi_lseg_millennium_level2replay_mitch_v11_9.prefs.show_structs
@@ -3819,7 +3826,7 @@ end
 
 -- Dissect: Replay Response Message
 lseg_millennium_level2replay_mitch_v11_9.replay_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2replay_mitch_v11_9.replay_response_message.fields(buffer, offset, packet, parent)
@@ -3870,7 +3877,7 @@ end
 
 -- Dissect: Replay Request Message
 lseg_millennium_level2replay_mitch_v11_9.replay_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2replay_mitch_v11_9.fields.replay_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2replay_mitch_v11_9.replay_request_message.fields(buffer, offset, packet, parent)
@@ -3912,7 +3919,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_millennium_level2replay_mitch_v11_9.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_response_message, buffer(offset, 0))
     local index = lseg_millennium_level2replay_mitch_v11_9.login_response_message.fields(buffer, offset, packet, parent)
@@ -3958,7 +3965,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_millennium_level2replay_mitch_v11_9.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_millennium_level2replay_mitch_v11_9.fields.login_request_message, buffer(offset, 0))
     local index = lseg_millennium_level2replay_mitch_v11_9.login_request_message.fields(buffer, offset, packet, parent)

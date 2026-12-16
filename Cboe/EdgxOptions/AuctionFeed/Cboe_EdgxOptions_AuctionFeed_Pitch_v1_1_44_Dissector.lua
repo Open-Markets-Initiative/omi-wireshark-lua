@@ -7,7 +7,7 @@
 --   Since: 1.1.43
 --   Publication: Thursday, September 17, 2026
 --   Model: Cboe.EdgxOptions.AuctionFeed.Pitch.v1.1.44
---   Specification: technical-specifications-cboe-titanium-us-options-auction-feed-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-options-auction-feed-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

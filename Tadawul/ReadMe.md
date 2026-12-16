@@ -9,8 +9,8 @@
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [SaudiExchange][SaudiExchange.Exchange] | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Dissector] | 4/3/2025 | 4686 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 | [SaudiExchange][SaudiExchange.Exchange] | [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Dissector] | 4/3/2025 | 3612 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5517 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 5943 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5640 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 6066 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 ### Order Entry

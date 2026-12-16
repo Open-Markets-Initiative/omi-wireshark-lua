@@ -4626,7 +4626,7 @@ athex_athexsecurities_realtime_ids_v5_2.administrative_message.size = function(b
   local index = 0
 
   -- Remaining size of: Free Text
-  index = index + (buffer:len() - (offset + index))
+  index = index + ((buffer:len() - (offset + index)) - 2)
 
   return index
 end
@@ -4641,7 +4641,7 @@ athex_athexsecurities_realtime_ids_v5_2.administrative_message.fields = function
   local index = offset
 
   -- Runtime Size Of: Free Text
-  local size_of_free_text = buffer:len() - index
+  local size_of_free_text = buffer:len() - index - 2
 
   -- Free Text: TEXT
   index, free_text = athex_athexsecurities_realtime_ids_v5_2.free_text.dissect(buffer, index, packet, parent, size_of_free_text)

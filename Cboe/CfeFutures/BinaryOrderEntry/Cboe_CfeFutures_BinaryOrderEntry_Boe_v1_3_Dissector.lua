@@ -75,6 +75,7 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.corrected_size = ProtoField
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cti_code = ProtoField.new("Cti Code", "cboe.cfefutures.binaryorderentry.boe.v1.3.cticode", ftypes.STRING)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cum_qty = ProtoField.new("Cum Qty", "cboe.cfefutures.binaryorderentry.boe.v1.3.cumqty", ftypes.UINT32)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.custom_group_id = ProtoField.new("Custom Group Id", "cboe.cfefutures.binaryorderentry.boe.v1.3.customgroupid", ftypes.UINT16)
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.custom_group_id_cnt = ProtoField.new("Custom Group Id Cnt", "cboe.cfefutures.binaryorderentry.boe.v1.3.customgroupidcnt", ftypes.UINT8, nil, nil, nil, "Number of repeating CustomGroupID included in this message.")
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.day_avg_px = ProtoField.new("Day Avg Px", "cboe.cfefutures.binaryorderentry.boe.v1.3.dayavgpx", ftypes.DOUBLE)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.day_cum_qty = ProtoField.new("Day Cum Qty", "cboe.cfefutures.binaryorderentry.boe.v1.3.daycumqty", ftypes.UINT32)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.day_order_qty = ProtoField.new("Day Order Qty", "cboe.cfefutures.binaryorderentry.boe.v1.3.dayorderqty", ftypes.UINT32)
@@ -224,19 +225,19 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_clea
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_manual_order_indicator = ProtoField.new("Purge Order Bitfield 1 Manual Order Indicator", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1manualorderindicator", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_id = ProtoField.new("Purge Order Bitfield 1 Mass Cancel Id", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1masscancelid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_inst = ProtoField.new("Purge Order Bitfield 1 Mass Cancel Inst", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1masscancelinst", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_lockout = ProtoField.new("Purge Order Bitfield 1 Mass Cancel Lockout", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1masscancellockout", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_oeoid = ProtoField.new("Purge Order Bitfield 1 Oeoid", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1oeoid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_product_name = ProtoField.new("Purge Order Bitfield 1 Product Name", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1productname", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_reserved_2 = ProtoField.new("Purge Order Bitfield 1 Reserved 2", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1reserved2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_reserved_32 = ProtoField.new("Purge Order Bitfield 1 Reserved 32", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1reserved32", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_routing_firm_id = ProtoField.new("Purge Order Bitfield 1 Routing Firm Id", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield1routingfirmid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2 = ProtoField.new("Purge Order Bitfield 2", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2", ftypes.STRING, nil, nil, nil, "BitSet PurgeOrder byte 2.")
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_1 = ProtoField.new("Purge Order Bitfield 2 Reserved 1", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_128 = ProtoField.new("Purge Order Bitfield 2 Reserved 128", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved128", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_16 = ProtoField.new("Purge Order Bitfield 2 Reserved 16", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved16", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10)
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_2 = ProtoField.new("Purge Order Bitfield 2 Reserved 2", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_32 = ProtoField.new("Purge Order Bitfield 2 Reserved 32", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved32", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_4 = ProtoField.new("Purge Order Bitfield 2 Reserved 4", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved4", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_64 = ProtoField.new("Purge Order Bitfield 2 Reserved 64", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved64", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_8 = ProtoField.new("Purge Order Bitfield 2 Reserved 8", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2reserved8", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_symbol = ProtoField.new("Purge Order Bitfield 2 Symbol", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2symbol", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_symbol_sfx = ProtoField.new("Purge Order Bitfield 2 Symbol Sfx", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgeorderbitfield2symbolsfx", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_reject_reason = ProtoField.new("Purge Reject Reason", "cboe.cfefutures.binaryorderentry.boe.v1.3.purgerejectreason", ftypes.STRING, nil, nil, nil, "Reason for a purge rejection.")
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_group = ProtoField.new("Quote Group", "cboe.cfefutures.binaryorderentry.boe.v1.3.quotegroup", ftypes.STRING, nil, nil, nil, "Quote Repeating Group")
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_liquidity_indicator = ProtoField.new("Quote Liquidity Indicator", "cboe.cfefutures.binaryorderentry.boe.v1.3.quoteliquidityindicator", ftypes.STRING, nil, nil, nil, "Quote Liquidity Indicator Values")
@@ -468,6 +469,7 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.variance_quote_restatement_
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.variance_restatement_message = ProtoField.new("Variance Restatement Message", "cboe.cfefutures.binaryorderentry.boe.v1.3.variancerestatementmessage", ftypes.STRING, nil, nil, nil, "A Variance Restatement is sent post-settlement time for each VA and VAO execution during the associated business day is used to communicate updated Price, Size and Symbol associated with the cleared execution.")
 
 -- Cboe CfeFutures BinaryOrderEntry Boe 1.3 Generated Fields
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.custom_group_id_index = ProtoField.new("Custom Group Id Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.customgroupidindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.param_group_index = ProtoField.new("Param Group Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.paramgroupindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_group_index = ProtoField.new("Quote Group Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.quotegroupindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_result_group_index = ProtoField.new("Quote Result Group Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.quoteresultgroupindex", ftypes.UINT16)
@@ -1555,6 +1557,34 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id.dissect = function(buf
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.custom_group_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Custom Group Id Cnt: Number of repeating CustomGroupID included in this message.
+
+cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt = {}
+
+-- Size: Custom Group Id Cnt
+cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.size = 1
+
+-- Parse: Custom Group Id Cnt
+cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.parse = TvbRange.uint
+
+-- Display: Custom Group Id Cnt
+cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.display = function(value)
+  return "Custom Group Id Cnt: "..value
+end
+
+-- Dissect: Custom Group Id Cnt
+cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.size
+  local range = buffer(offset, length)
+  local value = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.parse(range)
+  local display = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.custom_group_id_cnt, range, value, display)
 
   return offset + length, value
 end
@@ -11923,6 +11953,14 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_2.parse = TvbRang
 cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_2.display = function(range, value, packet, parent)
   local flags = {}
 
+  -- Is Purge Order Bitfield 2 Symbol flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Purge Order Bitfield 2 Symbol"
+  end
+  -- Is Purge Order Bitfield 2 Symbol Sfx flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Purge Order Bitfield 2 Symbol Sfx"
+  end
 
   return table.concat(flags, "|")
 end
@@ -11930,11 +11968,11 @@ end
 -- Dissect Bit Fields: Purge Order Bitfield 2
 cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_2.bits = function(range, value, packet, parent)
 
-  -- Purge Order Bitfield 2 Reserved 1: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_1, range, value)
+  -- Purge Order Bitfield 2 Symbol: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_symbol, range, value)
 
-  -- Purge Order Bitfield 2 Reserved 2: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_2, range, value)
+  -- Purge Order Bitfield 2 Symbol Sfx: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_symbol_sfx, range, value)
 
   -- Purge Order Bitfield 2 Reserved 4: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_2_reserved_4, range, value)
@@ -11989,6 +12027,10 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_1.display = funct
   if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Purge Order Bitfield 1 Clearing Firm"
   end
+  -- Is Purge Order Bitfield 1 Mass Cancel Lockout flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Purge Order Bitfield 1 Mass Cancel Lockout"
+  end
   -- Is Purge Order Bitfield 1 Mass Cancel Inst flag set?
   if bit.band(value, 0x04) ~= 0 then
     flags[#flags + 1] = "Purge Order Bitfield 1 Mass Cancel Inst"
@@ -12000,6 +12042,10 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_1.display = funct
   -- Is Purge Order Bitfield 1 Mass Cancel Id flag set?
   if bit.band(value, 0x10) ~= 0 then
     flags[#flags + 1] = "Purge Order Bitfield 1 Mass Cancel Id"
+  end
+  -- Is Purge Order Bitfield 1 Routing Firm Id flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Purge Order Bitfield 1 Routing Firm Id"
   end
   -- Is Purge Order Bitfield 1 Manual Order Indicator flag set?
   if bit.band(value, 0x40) ~= 0 then
@@ -12019,8 +12065,8 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_1.bits = function
   -- Purge Order Bitfield 1 Clearing Firm: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_clearing_firm, range, value)
 
-  -- Purge Order Bitfield 1 Reserved 2: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_reserved_2, range, value)
+  -- Purge Order Bitfield 1 Mass Cancel Lockout: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_lockout, range, value)
 
   -- Purge Order Bitfield 1 Mass Cancel Inst: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_inst, range, value)
@@ -12031,8 +12077,8 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_1.bits = function
   -- Purge Order Bitfield 1 Mass Cancel Id: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_mass_cancel_id, range, value)
 
-  -- Purge Order Bitfield 1 Reserved 32: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_reserved_32, range, value)
+  -- Purge Order Bitfield 1 Routing Firm Id: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_routing_firm_id, range, value)
 
   -- Purge Order Bitfield 1 Manual Order Indicator: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_order_bitfield_1_manual_order_indicator, range, value)
@@ -12110,6 +12156,14 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_message.fields = function(
 
     -- Purge Order Bitfield 2: Struct of 8 fields
     index, purge_order_bitfield_2 = cboe_cfefutures_binaryorderentry_boe_v1_3.purge_order_bitfield_2.dissect(buffer, index, packet, parent)
+  end
+
+  -- Custom Group Id Cnt: Binary
+  index, custom_group_id_cnt = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id_cnt.dissect(buffer, index, packet, parent)
+
+  -- Repeating: Custom Group Id
+  for custom_group_id_index = 1, custom_group_id_cnt do
+    index, custom_group_id = cboe_cfefutures_binaryorderentry_boe_v1_3.custom_group_id.dissect(buffer, index, packet, parent, custom_group_id_index)
   end
 
   -- Runtime optional field: Clearing Firm

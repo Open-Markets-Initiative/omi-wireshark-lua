@@ -7,8 +7,8 @@
 
 | Division | [Protocol][Omi.Coinbase.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Coinbase.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [Deribit][Deribit.Exchange] | [MarketDataApi][Coinbase.Deribit.MarketDataApi] | [Sbe][Omi.Encoding.Sbe] | [0.1][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Dissector] | 9/5/2025 | 4110 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Url] - [xml][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Xml] |
-| [Deribit][Deribit.Exchange] | [MarketDataApi][Coinbase.Deribit.MarketDataApi] | [Sbe][Omi.Encoding.Sbe] | [1.0][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Dissector] | 5/6/2026 | 4489 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Url] - [xml][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Xml] |
+| [Deribit][Deribit.Exchange] | [MarketDataApi][Coinbase.Deribit.MarketDataApi] | [Sbe][Omi.Encoding.Sbe] | [0.1][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Dissector] | 9/5/2025 | 4113 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Url] - [xml][Coinbase.Deribit.MarketDataApi.Sbe.v0.1.Xml] |
+| [Deribit][Deribit.Exchange] | [MarketDataApi][Coinbase.Deribit.MarketDataApi] | [Sbe][Omi.Encoding.Sbe] | [1.0][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Dissector] | 5/6/2026 | 4492 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Url] - [xml][Coinbase.Deribit.MarketDataApi.Sbe.v1.0.Xml] |
 
 
 ### Market Data
@@ -34,6 +34,7 @@
 | [Deribit][Deribit.Exchange] | [OrdersApi][Coinbase.Deribit.OrdersApi] | [Sbe][Omi.Encoding.Sbe] | [1.4][Coinbase.Deribit.OrdersApi.Sbe.v1.4.Dissector] | 8/4/2026 | 9328 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.OrdersApi.Sbe.v1.4.Url] - [xml][Coinbase.Deribit.OrdersApi.Sbe.v1.4.Xml] |
 | [Deribit][Deribit.Exchange] | [OrdersApi][Coinbase.Deribit.OrdersApi] | [Sbe][Omi.Encoding.Sbe] | [1.5][Coinbase.Deribit.OrdersApi.Sbe.v1.5.Dissector] | 8/7/2026 | 9631 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.OrdersApi.Sbe.v1.5.Url] - [xml][Coinbase.Deribit.OrdersApi.Sbe.v1.5.Xml] |
 | [Deribit][Deribit.Exchange] | [OrdersApi][Coinbase.Deribit.OrdersApi] | [Sbe][Omi.Encoding.Sbe] | [1.5.23][Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Dissector] | 12/9/2026 | 9656 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Url] - [xml][Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Xml] |
+| [Deribit][Deribit.Exchange] | [OrdersApi][Coinbase.Deribit.OrdersApi] | [Sbe][Omi.Encoding.Sbe] | [1.5.25][Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Dissector] | 12/15/2026 | 10717 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Url] - [xml][Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Xml] |
 
 
 ### Order Entry
@@ -153,3 +154,6 @@
 [Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Coinbase/Deribit/OrdersApi/Coinbase_Deribit_OrdersApi_Sbe_v1_5_23_Dissector.lua "Coinbase Deribit OrdersApi Sbe v1.5.23 Wireshark Dissector"
 [Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Url]: https://docs.cdp.coinbase.com/derivatives/introduction/downloads "Coinbase 1.5.23 Url"
 [Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Coinbase/Specifications/Deribit/OrdersApi/Coinbase.Deribit.OrdersApi.Sbe.v1.5.23.xml "Coinbase 1.5.23 Xml"
+[Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Coinbase/Deribit/OrdersApi/Coinbase_Deribit_OrdersApi_Sbe_v1_5_25_Dissector.lua "Coinbase Deribit OrdersApi Sbe v1.5.25 Wireshark Dissector"
+[Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Url]: https://docs.cdp.coinbase.com/derivatives/introduction/downloads "Coinbase 1.5.25 Url"
+[Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.Xml]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Coinbase/Specifications/Deribit/OrdersApi/Coinbase.Deribit.OrdersApi.Sbe.v1.5.25.xml "Coinbase 1.5.25 Xml"

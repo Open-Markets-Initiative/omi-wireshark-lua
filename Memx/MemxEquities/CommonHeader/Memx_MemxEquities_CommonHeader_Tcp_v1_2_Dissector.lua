@@ -40,7 +40,7 @@ omi_memx_memxequities_commonheader_tcp_v1_2.fields.client_sbe_message = ProtoFie
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.count = ProtoField.new("Count", "memx.memxequities.commonheader.tcp.v1.2.count", ftypes.UINT32, nil, nil, nil, "Total number of messages to include in the replay")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_reject_code = ProtoField.new("Login Reject Code", "memx.memxequities.commonheader.tcp.v1.2.loginrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "memx.memxequities.commonheader.tcp.v1.2.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
-omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_count = ProtoField.new("Message Count", "memx.memxequities.commonheader.tcp.v1.2.messagecount", ftypes.UINT64, nil, nil, nil, "The number of messages which were sent in the replay")
+omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_count = ProtoField.new("Message Count", "memx.memxequities.commonheader.tcp.v1.2.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_length = ProtoField.new("Message Length", "memx.memxequities.commonheader.tcp.v1.2.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.message_type = ProtoField.new("Message Type", "memx.memxequities.commonheader.tcp.v1.2.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "memx.memxequities.commonheader.tcp.v1.2.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "The first requested sequence number")
@@ -60,6 +60,8 @@ omi_memx_memxequities_commonheader_tcp_v1_2.fields.common_header = ProtoField.ne
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.server_packet = ProtoField.new("Server Packet", "memx.memxequities.commonheader.tcp.v1.2.serverpacket", ftypes.STRING, nil, nil, nil, "Memx Tcp packet sent by Memx to the firm")
 
 -- Memx MemxEquities CommonHeader 1.2 Session Messages
+omi_memx_memxequities_commonheader_tcp_v1_2.fields.end_of_session_message = ProtoField.new("End Of Session Message", "memx.memxequities.commonheader.tcp.v1.2.endofsessionmessage", ftypes.BYTES, nil, nil, nil, "No additional messages will be received on the previously active session once this message has been received")
+omi_memx_memxequities_commonheader_tcp_v1_2.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "memx.memxequities.commonheader.tcp.v1.2.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Heartbeats are sent from the client to the server, and the server to the client periodically")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "memx.memxequities.commonheader.tcp.v1.2.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "memx.memxequities.commonheader.tcp.v1.2.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
 omi_memx_memxequities_commonheader_tcp_v1_2.fields.login_request_message = ProtoField.new("Login Request Message", "memx.memxequities.commonheader.tcp.v1.2.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
@@ -259,10 +261,10 @@ end
 memx_memxequities_commonheader_tcp_v1_2.message_count = {}
 
 -- Size: Message Count
-memx_memxequities_commonheader_tcp_v1_2.message_count.size = 8
+memx_memxequities_commonheader_tcp_v1_2.message_count.size = 4
 
 -- Parse: Message Count
-memx_memxequities_commonheader_tcp_v1_2.message_count.parse = TvbRange.uint64
+memx_memxequities_commonheader_tcp_v1_2.message_count.parse = TvbRange.uint
 
 -- Display: Message Count
 memx_memxequities_commonheader_tcp_v1_2.message_count.display = function(value)
@@ -570,27 +572,20 @@ end
 
 memx_memxequities_commonheader_tcp_v1_2.token = {}
 
--- Size: Token
-memx_memxequities_commonheader_tcp_v1_2.token.size = 1
-
--- Parse: Token
-memx_memxequities_commonheader_tcp_v1_2.token.parse = TvbRange.string
-
 -- Display: Token
 memx_memxequities_commonheader_tcp_v1_2.token.display = function(value)
   return "Token: "..value
 end
 
--- Dissect: Token
-memx_memxequities_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, parent)
-  local length = memx_memxequities_commonheader_tcp_v1_2.token.size
-  local range = buffer(offset, length)
-  local value = memx_memxequities_commonheader_tcp_v1_2.token.parse(range)
-  local display = memx_memxequities_commonheader_tcp_v1_2.token.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Token
+memx_memxequities_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = memx_memxequities_commonheader_tcp_v1_2.token.display(value, packet, parent, size)
 
   tree.add(parent, omi_memx_memxequities_commonheader_tcp_v1_2.fields.token, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -857,7 +852,7 @@ end
 memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Count: 8 Byte Unsigned Fixed Width Integer
+  -- Message Count: 4 Byte Unsigned Fixed Width Integer
   index, message_count = memx_memxequities_commonheader_tcp_v1_2.message_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -967,6 +962,26 @@ memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.dissect = function(
     -- Skip element, add fields directly
     return memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-----------------------------------------------------------------------
+-- End Of Session Message: No additional messages will be received on the previously active session
+-- once this message has been received
+
+memx_memxequities_commonheader_tcp_v1_2.end_of_session_message = {}
+
+-- Display: End Of Session Message
+memx_memxequities_commonheader_tcp_v1_2.end_of_session_message.display = function(packet, parent, length)
+  return "End Of Session Message"
+end
+
+
+-- Dissect: End Of Session Message
+memx_memxequities_commonheader_tcp_v1_2.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxequities_commonheader_tcp_v1_2.end_of_session_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -----------------------------------------------------------------------
@@ -1096,15 +1111,37 @@ memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.dissect = functio
 end
 
 -----------------------------------------------------------------------
+-- Heartbeat Message: Heartbeats are sent from the client to the server, and the server to the
+-- client periodically
+
+memx_memxequities_commonheader_tcp_v1_2.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+memx_memxequities_commonheader_tcp_v1_2.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+memx_memxequities_commonheader_tcp_v1_2.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxequities_commonheader_tcp_v1_2.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxequities_commonheader_tcp_v1_2.server_data = {}
 
 -- Dispatch: Server Data
 memx_memxequities_commonheader_tcp_v1_2.server_data.dispatch = {
+  [0] = memx_memxequities_commonheader_tcp_v1_2.heartbeat_message.dissect,
   [1] = memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.dissect,
   [2] = memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.dissect,
   [3] = memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.dissect,
+  [4] = memx_memxequities_commonheader_tcp_v1_2.end_of_session_message.dissect,
   [5] = memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.dissect,
   [6] = memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.dissect,
   [7] = memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.dissect,
@@ -1190,7 +1227,7 @@ memx_memxequities_commonheader_tcp_v1_2.server_packet.dissect = function(buffer,
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Server Data: Runtime Type with 10 branches
+  -- Server Data: Runtime Type with 12 branches
   index = memx_memxequities_commonheader_tcp_v1_2.server_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -1394,10 +1431,18 @@ end
 
 memx_memxequities_commonheader_tcp_v1_2.login_request_message = {}
 
--- Size: Login Request Message
-memx_memxequities_commonheader_tcp_v1_2.login_request_message.size =
-  memx_memxequities_commonheader_tcp_v1_2.token_type.size + 
-  memx_memxequities_commonheader_tcp_v1_2.token.size
+-- Calculate size of: Login Request Message
+memx_memxequities_commonheader_tcp_v1_2.login_request_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + memx_memxequities_commonheader_tcp_v1_2.token_type.size
+
+  -- Parse runtime size of: Token
+  local message_length = buffer(offset + index - 3, 2):uint()
+  index = index + message_length - 1
+
+  return index
+end
 
 -- Display: Login Request Message
 memx_memxequities_commonheader_tcp_v1_2.login_request_message.display = function(packet, parent, length)
@@ -1411,8 +1456,14 @@ memx_memxequities_commonheader_tcp_v1_2.login_request_message.fields = function(
   -- Token Type: 1 Byte Ascii String
   index, token_type = memx_memxequities_commonheader_tcp_v1_2.token_type.dissect(buffer, index, packet, parent)
 
-  -- Token: 1 Byte Ascii String
-  index, token = memx_memxequities_commonheader_tcp_v1_2.token.dissect(buffer, index, packet, parent)
+  -- Dependency element: Message Length
+  local message_length = buffer(offset - 2, 2):uint()
+
+  -- Runtime Size Of: Token
+  local size_of_token = message_length - 1
+
+  -- Token: 0 Byte Ascii String
+  index, token = memx_memxequities_commonheader_tcp_v1_2.token.dissect(buffer, index, packet, parent, size_of_token)
 
   return index
 end
@@ -1442,6 +1493,7 @@ memx_memxequities_commonheader_tcp_v1_2.client_data = {}
 
 -- Dispatch: Client Data
 memx_memxequities_commonheader_tcp_v1_2.client_data.dispatch = {
+  [0] = memx_memxequities_commonheader_tcp_v1_2.heartbeat_message.dissect,
   [100] = memx_memxequities_commonheader_tcp_v1_2.login_request_message.dissect,
   [101] = memx_memxequities_commonheader_tcp_v1_2.replay_request_message.dissect,
   [102] = memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.dissect,
@@ -1479,7 +1531,7 @@ memx_memxequities_commonheader_tcp_v1_2.client_packet.dissect = function(buffer,
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Client Data: Runtime Type with 5 branches
+  -- Client Data: Runtime Type with 6 branches
   index = memx_memxequities_commonheader_tcp_v1_2.client_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -1662,6 +1714,11 @@ memx_memxequities_commonheader_tcp_v1_2.client_packet.fingerprint = function(buf
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Request Message
   if message_type == 100 then
     return true
@@ -1698,6 +1755,11 @@ memx_memxequities_commonheader_tcp_v1_2.server_packet.fingerprint = function(buf
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Accepted Message
   if message_type == 1 then
     return true
@@ -1710,6 +1772,11 @@ memx_memxequities_commonheader_tcp_v1_2.server_packet.fingerprint = function(buf
 
   -- Start Of Session Message
   if message_type == 3 then
+    return true
+  end
+
+  -- End Of Session Message
+  if message_type == 4 then
     return true
   end
 

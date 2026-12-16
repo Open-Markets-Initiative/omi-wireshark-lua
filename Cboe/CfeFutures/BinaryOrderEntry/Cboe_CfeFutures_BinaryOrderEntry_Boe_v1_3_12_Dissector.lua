@@ -239,8 +239,6 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.cum_qty = ProtoField.new
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.cust_order_handling_inst = ProtoField.new("Cust Order Handling Inst", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.custorderhandlinginst", ftypes.STRING)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id = ProtoField.new("Custom Group Id", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.customgroupid", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id_cnt = ProtoField.new("Custom Group Id Cnt", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.customgroupidcnt", ftypes.UINT8, nil, nil, nil, "Number of repeating CustomGroupID included in this message.")
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id_one = ProtoField.new("Custom Group Id One", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.customgroupidone", ftypes.UINT16, nil, nil, nil, "First CustomGroupID. Only present if CustomGroupIDCnt is non-zero.")
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_idn = ProtoField.new("Custom Group Idn", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.customgroupidn", ftypes.UINT16, nil, nil, nil, "Last CustomGroupID.")
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.day_avg_px = ProtoField.new("Day Avg Px", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.dayavgpx", ftypes.DOUBLE)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.day_cum_qty = ProtoField.new("Day Cum Qty", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.daycumqty", ftypes.UINT32)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.day_order_qty = ProtoField.new("Day Order Qty", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.dayorderqty", ftypes.UINT32)
@@ -2116,6 +2114,7 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_quote_restateme
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_restatement_new_order_message_message = ProtoField.new("Variance Restatement New Order Message Message", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.variancerestatementnewordermessagemessage", ftypes.STRING, nil, nil, nil, "Variance Restatement (New Order Message) Message.")
 
 -- Cboe CfeFutures BinaryOrderEntry Boe 1.3.12 Generated Fields
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id_index = ProtoField.new("Custom Group Id Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.customgroupidindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.param_group_index = ProtoField.new("Param Group Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.paramgroupindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.quote_index = ProtoField.new("Quote Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.quoteindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.quote_update_acknowledgment_quote_index = ProtoField.new("Quote Update Acknowledgment Quote Index", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.quoteupdateacknowledgmentquoteindex", ftypes.UINT16)
@@ -3301,62 +3300,6 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_cnt.dissect = funct
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_cnt.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id_cnt, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Custom Group Id One: First CustomGroupID. Only present if CustomGroupIDCnt is non-zero.
-
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one = {}
-
--- Size: Custom Group Id One
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.size = 2
-
--- Parse: Custom Group Id One
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.parse = TvbRange.le_uint
-
--- Display: Custom Group Id One
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.display = function(value)
-  return "Custom Group Id One: "..value
-end
-
--- Dissect: Custom Group Id One
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.size
-  local range = buffer(offset, length)
-  local value = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.parse(range)
-  local display = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_id_one, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Custom Group Idn: Last CustomGroupID.
-
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn = {}
-
--- Size: Custom Group Idn
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.size = 2
-
--- Parse: Custom Group Idn
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.parse = TvbRange.le_uint
-
--- Display: Custom Group Idn
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.display = function(value)
-  return "Custom Group Idn: "..value
-end
-
--- Dissect: Custom Group Idn
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.size
-  local range = buffer(offset, length)
-  local value = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.parse(range)
-  local display = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.custom_group_idn, range, value, display)
 
   return offset + length, value
 end
@@ -31312,11 +31255,10 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_message.fields = funct
   -- Custom Group Id Cnt: Binary
   index, custom_group_id_cnt = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_cnt.dissect(buffer, index, packet, parent)
 
-  -- Custom Group Id One: Binary
-  index, custom_group_id_one = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.dissect(buffer, index, packet, parent)
-
-  -- Custom Group Idn: Binary
-  index, custom_group_idn = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.dissect(buffer, index, packet, parent)
+  -- Repeating: Custom Group Id
+  for custom_group_id_index = 1, custom_group_id_cnt do
+    index, custom_group_id = cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id.dissect(buffer, index, packet, parent, custom_group_id_index)
+  end
 
   -- Runtime optional field: Clearing Firm
   local clearing_firm = nil

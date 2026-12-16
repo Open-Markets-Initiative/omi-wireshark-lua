@@ -71,9 +71,12 @@ omi_ice_icefutures_mdf_impact_v1_1_34.fields.efp_volume = ProtoField.new("Efp Vo
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.efs_volume = ProtoField.new("Efs Volume", "ice.icefutures.mdf.impact.v1.1.34.efsvolume", ftypes.INT32)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_day = ProtoField.new("End Day", "ice.icefutures.mdf.impact.v1.1.34.endday", ftypes.INT16)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_month = ProtoField.new("End Month", "ice.icefutures.mdf.impact.v1.1.34.endmonth", ftypes.INT16, nil, nil, nil, "Month range 1-12")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_settlement_price_with_deal_price_precision = ProtoField.new("End Of Day Settlement Price With Deal Price Precision", "ice.icefutures.mdf.impact.v1.1.34.endofdaysettlementpricewithdealpriceprecision", ftypes.INT64, nil, nil, nil, "DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_volume = ProtoField.new("End Of Day Volume", "ice.icefutures.mdf.impact.v1.1.34.endofdayvolume", ftypes.INT32)
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_vwap = ProtoField.new("End Of Day Vwap", "ice.icefutures.mdf.impact.v1.1.34.endofdayvwap", ftypes.INT64, nil, nil, nil, "DealPriceDenominator for the market should be applied to get the real price.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_year = ProtoField.new("End Year", "ice.icefutures.mdf.impact.v1.1.34.endyear", ftypes.INT16, nil, nil, nil, "4 digit year")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.eur_price = ProtoField.new("Eur Price", "ice.icefutures.mdf.impact.v1.1.34.eurprice", ftypes.INT64, nil, nil, nil, "Obsolete. The price will be published via the Fixing Indicative Price Message.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.event_code = ProtoField.new("Event Code", "ice.icefutures.mdf.impact.v1.1.34.eventcode", ftypes.STRING, nil, nil, nil, "Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.event_code = ProtoField.new("Event Code", "ice.icefutures.mdf.impact.v1.1.34.eventcode", ftypes.STRING, nil, nil, nil, "‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.event_type = ProtoField.new("Event Type", "ice.icefutures.mdf.impact.v1.1.34.eventtype", ftypes.STRING, nil, nil, nil, "‘A’ – Implication Disabled for the Market")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.exchange_silo = ProtoField.new("Exchange Silo", "ice.icefutures.mdf.impact.v1.1.34.exchangesilo", ftypes.STRING, nil, nil, nil, "Exchange silo code for the market.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.extra_data = ProtoField.new("Extra Data", "ice.icefutures.mdf.impact.v1.1.34.extradata", ftypes.BYTES, nil, nil, nil, "Message bytes past the fields this version decodes")
@@ -183,6 +186,18 @@ omi_ice_icefutures_mdf_impact_v1_1_34.fields.off_exchange_increment_qty_denomina
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.off_market_trade_indicator = ProtoField.new("Off Market Trade Indicator", "ice.icefutures.mdf.impact.v1.1.34.offmarkettradeindicator", ftypes.STRING, nil, nil, nil, "Legacy field that supports all single character trade types on ICE. The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier than 2015), ICE anticipates the introduction of 3 character trade types that will only be available in the new field. Trade types that are longer than a single character will be represented with “#” in this field.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.off_market_trade_type = ProtoField.new("Off Market Trade Type", "ice.icefutures.mdf.impact.v1.1.34.offmarkettradetype", ftypes.STRING, nil, nil, nil, "Only for off market trade. The first character is ‘ ‘ when it is a regular trade. One or two null characters (‘\\0’) will be appended to the end of this field when applicable.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_strip_id = ProtoField.new("Old Strip Id", "ice.icefutures.mdf.impact.v1.1.34.oldstripid", ftypes.INT16, nil, nil, nil, "Not used. Kept here for backward compatibility. Client should use the new 4-byte StripID field.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_block_volume = ProtoField.new("Old Style Block Volume", "ice.icefutures.mdf.impact.v1.1.34.oldstyleblockvolume", ftypes.INT32, nil, nil, nil, "N/A if set to -1")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_efp_volume = ProtoField.new("Old Style Efp Volume", "ice.icefutures.mdf.impact.v1.1.34.oldstyleefpvolume", ftypes.INT32, nil, nil, nil, "N/A if set to -1")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_efs_volume = ProtoField.new("Old Style Efs Volume", "ice.icefutures.mdf.impact.v1.1.34.oldstyleefsvolume", ftypes.INT32, nil, nil, nil, "N/A if set to -1")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_high = ProtoField.new("Old Style High", "ice.icefutures.mdf.impact.v1.1.34.oldstylehigh", ftypes.INT64, nil, nil, nil, "NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_low = ProtoField.new("Old Style Low", "ice.icefutures.mdf.impact.v1.1.34.oldstylelow", ftypes.INT64, nil, nil, nil, "NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_off_market_trade_type = ProtoField.new("Old Style Off Market Trade Type", "ice.icefutures.mdf.impact.v1.1.34.oldstyleoffmarkettradetype", ftypes.STRING, nil, nil, nil, "Only for off market trade. The value is ‘ ‘ when it is a regular trade. See Appendix B for the codes and descriptions.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_option_type = ProtoField.new("Old Style Option Type", "ice.icefutures.mdf.impact.v1.1.34.oldstyleoptiontype", ftypes.STRING, nil, nil, nil, "‘1’ – Call, ‘2’ – Put")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_price = ProtoField.new("Old Style Price", "ice.icefutures.mdf.impact.v1.1.34.oldstyleprice", ftypes.INT64, nil, nil, nil, "NumDecimalsOptionsPrice from the underlying market should be applied to get the real price.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_strike_price = ProtoField.new("Old Style Strike Price", "ice.icefutures.mdf.impact.v1.1.34.oldstylestrikeprice", ftypes.INT64, nil, nil, nil, "NumDecimalsStrikePrice from the underlying market should be applied to get the real strike price")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_trade_id = ProtoField.new("Old Style Trade Id", "ice.icefutures.mdf.impact.v1.1.34.oldstyletradeid", ftypes.INT64)
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_underlying_market_id = ProtoField.new("Old Style Underlying Market Id", "ice.icefutures.mdf.impact.v1.1.34.oldstyleunderlyingmarketid", ftypes.INT32, nil, nil, nil, "The underlying market ID of this options market")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_vwap = ProtoField.new("Old Style Vwap", "ice.icefutures.mdf.impact.v1.1.34.oldstylevwap", ftypes.INT64, nil, nil, nil, "NumDecimalsOptionsPrice from the underlying market should be applied to get the real price. N/A if set to -1")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.open_interest = ProtoField.new("Open Interest", "ice.icefutures.mdf.impact.v1.1.34.openinterest", ftypes.INT32)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.open_interest_change = ProtoField.new("Open Interest Change", "ice.icefutures.mdf.impact.v1.1.34.openinterestchange", ftypes.INT32)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.open_interest_date = ProtoField.new("Open Interest Date", "ice.icefutures.mdf.impact.v1.1.34.openinterestdate", ftypes.STRING, nil, nil, nil, "The date Open Interest is effective for")
@@ -282,17 +297,17 @@ omi_ice_icefutures_mdf_impact_v1_1_34.fields.add_or_modify_order_message = Proto
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.add_price_level_message = ProtoField.new("Add Price Level Message", "ice.icefutures.mdf.impact.v1.1.34.addpricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should add/insert a price level at the specified position in the book for the given market, and push down the price levels that were previously at or below that position.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.cancelled_trade_message = ProtoField.new("Cancelled Trade Message", "ice.icefutures.mdf.impact.v1.1.34.cancelledtrademessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is cancelled.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.change_price_level_message = ProtoField.new("Change Price Level Message", "ice.icefutures.mdf.impact.v1.1.34.changepricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should update the price level at the specified position in its book for the given market.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.close_price_message = ProtoField.new("Close Price Message", "ice.icefutures.mdf.impact.v1.1.34.closepricemessage", ftypes.STRING)
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.close_price_message = ProtoField.new("Close Price Message", "ice.icefutures.mdf.impact.v1.1.34.closepricemessage", ftypes.STRING, nil, nil, nil, "Currently IFLX, IFLL and IFLO supports a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.delete_order_message = ProtoField.new("Delete Order Message", "ice.icefutures.mdf.impact.v1.1.34.deleteordermessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should remove the order from its local book.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.delete_price_level_message = ProtoField.new("Delete Price Level Message", "ice.icefutures.mdf.impact.v1.1.34.deletepricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should remove the price level at the specified position in its book for the given market.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_market_summary_message = ProtoField.new("End Of Day Market Summary Message", "ice.icefutures.mdf.impact.v1.1.34.endofdaymarketsummarymessage", ftypes.STRING, nil, nil, nil, "The message is streamed to client when market is closed and settlement price is available for the current trading day.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_market_summary_message = ProtoField.new("End Of Day Market Summary Message", "ice.icefutures.mdf.impact.v1.1.34.endofdaymarketsummarymessage", ftypes.STRING, nil, nil, nil, "The message is streamed to client when market is closed and settlement price is available for the current trading day. This message is supported for both options and non-options markets.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.fixing_indicative_price_message_message = ProtoField.new("Fixing Indicative Price Message Message", "ice.icefutures.mdf.impact.v1.1.34.fixingindicativepricemessagemessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and is disseminated at the end of the final auction when the final price is published")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.fixing_lockdown_message = ProtoField.new("Fixing Lockdown Message", "ice.icefutures.mdf.impact.v1.1.34.fixinglockdownmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.fixing_transition_message = ProtoField.new("Fixing Transition Message", "ice.icefutures.mdf.impact.v1.1.34.fixingtransitionmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.fixing_lockdown_message = ProtoField.new("Fixing Lockdown Message", "ice.icefutures.mdf.impact.v1.1.34.fixinglockdownmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.fixing_transition_message = ProtoField.new("Fixing Transition Message", "ice.icefutures.mdf.impact.v1.1.34.fixingtransitionmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.index_prices_message = ProtoField.new("Index Prices Message", "ice.icefutures.mdf.impact.v1.1.34.indexpricesmessage", ftypes.STRING, nil, nil, nil, "The exchange sends out Marker/Index Prices when there is an update.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.interval_price_limit_notification_message = ProtoField.new("Interval Price Limit Notification Message", "ice.icefutures.mdf.impact.v1.1.34.intervalpricelimitnotificationmessage", ftypes.STRING, nil, nil, nil, "Interval Price Limit (IPL) might be enabled for certain markets. IPL check is to prevent sudden movements (in both directions) in the market during a short period of time.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.investigated_trade_message = ProtoField.new("Investigated Trade Message", "ice.icefutures.mdf.impact.v1.1.34.investigatedtrademessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is put under investigation or the investigation is completed. Client can use the market ID and order ID to find and flag the original trade if needed.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.market_event_message = ProtoField.new("Market Event Message", "ice.icefutures.mdf.impact.v1.1.34.marketeventmessage", ftypes.STRING, nil, nil, nil, "End of Day Market Summary Message")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.market_event_message = ProtoField.new("Market Event Message", "ice.icefutures.mdf.impact.v1.1.34.marketeventmessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.market_snapshot_message = ProtoField.new("Market Snapshot Message", "ice.icefutures.mdf.impact.v1.1.34.marketsnapshotmessage", ftypes.STRING, nil, nil, nil, "The market snapshot message is the same for full order depth and price level snapshot channel.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.market_snapshot_order_message = ProtoField.new("Market Snapshot Order Message", "ice.icefutures.mdf.impact.v1.1.34.marketsnapshotordermessage", ftypes.STRING, nil, nil, nil, "This message is for orders in snapshot only. It is different from the order message for incremental updates.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.market_snapshot_price_level_message = ProtoField.new("Market Snapshot Price Level Message", "ice.icefutures.mdf.impact.v1.1.34.marketsnapshotpricelevelmessage", ftypes.STRING, nil, nil, nil, "This message is for price level in snapshot only.")
@@ -303,7 +318,7 @@ omi_ice_icefutures_mdf_impact_v1_1_34.fields.new_expiry_message = ProtoField.new
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.new_futures_strategy_definition_message = ProtoField.new("New Futures Strategy Definition Message", "ice.icefutures.mdf.impact.v1.1.34.newfuturesstrategydefinitionmessage", ftypes.STRING, nil, nil, nil, "New Futures Strategy Definition messages will be sent out when new UDS markets for futures are created.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.new_options_market_definition_message = ProtoField.new("New Options Market Definition Message", "ice.icefutures.mdf.impact.v1.1.34.newoptionsmarketdefinitionmessage", ftypes.STRING, nil, nil, nil, "New Options Market Definition messages will be sent out when new options markets are created.")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.new_options_strategy_definition_message = ProtoField.new("New Options Strategy Definition Message", "ice.icefutures.mdf.impact.v1.1.34.newoptionsstrategydefinitionmessage", ftypes.STRING, nil, nil, nil, "New Options Strategy Definition messages will be sent out when new UDS markets for options are created.")
-omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_options_trade_and_market_stats_message = ProtoField.new("Old Style Options Trade And Market Stats Message", "ice.icefutures.mdf.impact.v1.1.34.oldstyleoptionstradeandmarketstatsmessage", ftypes.STRING, nil, nil, nil, "Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one.")
+omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_options_trade_and_market_stats_message = ProtoField.new("Old Style Options Trade And Market Stats Message", "ice.icefutures.mdf.impact.v1.1.34.oldstyleoptionstradeandmarketstatsmessage", ftypes.STRING, nil, nil, nil, "Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub).")
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.open_interest_message = ProtoField.new("Open Interest Message", "ice.icefutures.mdf.impact.v1.1.34.openinterestmessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.open_price_message = ProtoField.new("Open Price Message", "ice.icefutures.mdf.impact.v1.1.34.openpricemessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_34.fields.option_open_interest_message = ProtoField.new("Option Open Interest Message", "ice.icefutures.mdf.impact.v1.1.34.optionopeninterestmessage", ftypes.STRING)
@@ -481,7 +496,7 @@ ice_icefutures_mdf_impact_v1_1_34.aggressor_side.display = function(value)
   end
 
   if value == " " then
-    return "Aggressor Side: None (<whitespace>)"
+    return "Aggressor Side: No Aggressor (<whitespace>)"
   end
   if value == "1" then
     return "Aggressor Side: Buy (1)"
@@ -1474,6 +1489,93 @@ ice_icefutures_mdf_impact_v1_1_34.end_month.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
+-- End Of Day Settlement Price With Deal Price Precision: DealPriceDenominator for the market should
+-- be applied to get the real price. This field is kept here for backward compatibility. Client
+-- should use the new SettlementPrice field (added in 1.1.23) for better precision.
+-- DealPriceDenominator and SettlePriceDenominator might be different for some markets.
+
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision = {}
+
+-- Size: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.size = 8
+
+-- Parse: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.parse = TvbRange.int64
+
+-- Display: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.display = function(value)
+  return "End Of Day Settlement Price With Deal Price Precision: "..value
+end
+
+-- Dissect: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_settlement_price_with_deal_price_precision, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- End Of Day Volume
+
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume = {}
+
+-- Size: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.size = 4
+
+-- Parse: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.parse = TvbRange.int
+
+-- Display: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.display = function(value)
+  return "End Of Day Volume: "..value
+end
+
+-- Dissect: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- End Of Day Vwap: DealPriceDenominator for the market should be applied to get the real price.
+
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap = {}
+
+-- Size: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.size = 8
+
+-- Parse: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.parse = TvbRange.int64
+
+-- Display: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.display = function(value)
+  return "End Of Day Vwap: "..value
+end
+
+-- Dissect: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.end_of_day_vwap, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- End Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_34.end_year = {}
@@ -1530,7 +1632,7 @@ ice_icefutures_mdf_impact_v1_1_34.eur_price.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Event Code: Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
+-- Event Code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
 
 ice_icefutures_mdf_impact_v1_1_34.event_code = {}
 
@@ -2252,14 +2354,11 @@ ice_icefutures_mdf_impact_v1_1_34.hedge_side.display = function(value)
     return "Hedge Side: No Value"
   end
 
-  if value == " " then
-    return "Hedge Side: None (<whitespace>)"
-  end
   if value == "1" then
-    return "Hedge Side: Bid (1)"
+    return "Hedge Side: Buy (1)"
   end
   if value == "2" then
-    return "Hedge Side: Offer (2)"
+    return "Hedge Side: Sell (2)"
   end
 
   return "Hedge Side: Unknown("..value..")"
@@ -3740,14 +3839,11 @@ ice_icefutures_mdf_impact_v1_1_34.leg_side.display = function(value)
     return "Leg Side: No Value"
   end
 
-  if value == " " then
-    return "Leg Side: None (<whitespace>)"
-  end
   if value == "1" then
-    return "Leg Side: Bid (1)"
+    return "Leg Side: Buy (1)"
   end
   if value == "2" then
-    return "Leg Side: Offer (2)"
+    return "Leg Side: Sell (2)"
   end
 
   return "Leg Side: Unknown("..value..")"
@@ -5265,6 +5361,403 @@ ice_icefutures_mdf_impact_v1_1_34.old_strip_id.dissect = function(buffer, offset
   local display = ice_icefutures_mdf_impact_v1_1_34.old_strip_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_strip_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Block Volume: N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume = {}
+
+-- Size: Old Style Block Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.size = 4
+
+-- Parse: Old Style Block Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.parse = TvbRange.int
+
+-- Display: Old Style Block Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.display = function(value)
+  return "Old Style Block Volume: "..value
+end
+
+-- Dissect: Old Style Block Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_block_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Efp Volume: N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume = {}
+
+-- Size: Old Style Efp Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.size = 4
+
+-- Parse: Old Style Efp Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.parse = TvbRange.int
+
+-- Display: Old Style Efp Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.display = function(value)
+  return "Old Style Efp Volume: "..value
+end
+
+-- Dissect: Old Style Efp Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_efp_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Efs Volume: N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume = {}
+
+-- Size: Old Style Efs Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.size = 4
+
+-- Parse: Old Style Efs Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.parse = TvbRange.int
+
+-- Display: Old Style Efs Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.display = function(value)
+  return "Old Style Efs Volume: "..value
+end
+
+-- Dissect: Old Style Efs Volume
+ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_efs_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style High: NumDecimalsOptionsPrice from the underlying market should be applied to get the
+-- real price. N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_high = {}
+
+-- Size: Old Style High
+ice_icefutures_mdf_impact_v1_1_34.old_style_high.size = 8
+
+-- Parse: Old Style High
+ice_icefutures_mdf_impact_v1_1_34.old_style_high.parse = TvbRange.int64
+
+-- Display: Old Style High
+ice_icefutures_mdf_impact_v1_1_34.old_style_high.display = function(value)
+  return "Old Style High: "..value
+end
+
+-- Dissect: Old Style High
+ice_icefutures_mdf_impact_v1_1_34.old_style_high.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_high.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_high.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_high.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_high, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Low: NumDecimalsOptionsPrice from the underlying market should be applied to get the
+-- real price. N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_low = {}
+
+-- Size: Old Style Low
+ice_icefutures_mdf_impact_v1_1_34.old_style_low.size = 8
+
+-- Parse: Old Style Low
+ice_icefutures_mdf_impact_v1_1_34.old_style_low.parse = TvbRange.int64
+
+-- Display: Old Style Low
+ice_icefutures_mdf_impact_v1_1_34.old_style_low.display = function(value)
+  return "Old Style Low: "..value
+end
+
+-- Dissect: Old Style Low
+ice_icefutures_mdf_impact_v1_1_34.old_style_low.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_low.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_low.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_low.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_low, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Off Market Trade Type: Only for off market trade. The value is ‘ ‘ when it is a regular
+-- trade. See Appendix B for the codes and descriptions.
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type = {}
+
+-- Size: Old Style Off Market Trade Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.size = 1
+
+-- Display: Old Style Off Market Trade Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Old Style Off Market Trade Type: No Value"
+  end
+
+  if value == " " then
+    return "Old Style Off Market Trade Type: Regular (<whitespace>)"
+  end
+  if value == "K" then
+    return "Old Style Off Market Trade Type: Block (K)"
+  end
+  if value == "S" then
+    return "Old Style Off Market Trade Type: Efs (S)"
+  end
+  if value == "E" then
+    return "Old Style Off Market Trade Type: Efp (E)"
+  end
+  if value == "O" then
+    return "Old Style Off Market Trade Type: Efp Efs (O)"
+  end
+  if value == "Q" then
+    return "Old Style Off Market Trade Type: Eoo (Q)"
+  end
+  if value == "I" then
+    return "Old Style Off Market Trade Type: Efm (I)"
+  end
+  if value == "5" then
+    return "Old Style Off Market Trade Type: Guaranteed Cross (5)"
+  end
+  if value == "4" then
+    return "Old Style Off Market Trade Type: Basis (4)"
+  end
+
+  return "Old Style Off Market Trade Type: Unknown("..value..")"
+end
+
+-- Dissect: Old Style Off Market Trade Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_off_market_trade_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Option Type: ‘1’ – Call, ‘2’ – Put
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_option_type = {}
+
+-- Size: Old Style Option Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.size = 1
+
+-- Display: Old Style Option Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Old Style Option Type: No Value"
+  end
+
+  if value == "1" then
+    return "Old Style Option Type: Call (1)"
+  end
+  if value == "2" then
+    return "Old Style Option Type: Put (2)"
+  end
+
+  return "Old Style Option Type: Unknown("..value..")"
+end
+
+-- Dissect: Old Style Option Type
+ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_option_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Price: NumDecimalsOptionsPrice from the underlying market should be applied to get the
+-- real price.
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_price = {}
+
+-- Size: Old Style Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_price.size = 8
+
+-- Parse: Old Style Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_price.parse = TvbRange.int64
+
+-- Display: Old Style Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_price.display = function(value)
+  return "Old Style Price: "..value
+end
+
+-- Dissect: Old Style Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_price.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_price.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_price.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Strike Price: NumDecimalsStrikePrice from the underlying market should be applied to
+-- get the real strike price
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price = {}
+
+-- Size: Old Style Strike Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.size = 8
+
+-- Parse: Old Style Strike Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.parse = TvbRange.int64
+
+-- Display: Old Style Strike Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.display = function(value)
+  return "Old Style Strike Price: "..value
+end
+
+-- Dissect: Old Style Strike Price
+ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_strike_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Trade Id
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id = {}
+
+-- Size: Old Style Trade Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.size = 8
+
+-- Parse: Old Style Trade Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.parse = TvbRange.int64
+
+-- Display: Old Style Trade Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.display = function(value)
+  return "Old Style Trade Id: "..value
+end
+
+-- Dissect: Old Style Trade Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_trade_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Underlying Market Id: The underlying market ID of this options market
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id = {}
+
+-- Size: Old Style Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.size = 4
+
+-- Parse: Old Style Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.parse = TvbRange.int
+
+-- Display: Old Style Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.display = function(value)
+  return "Old Style Underlying Market Id: "..value
+end
+
+-- Dissect: Old Style Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_underlying_market_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Old Style Vwap: NumDecimalsOptionsPrice from the underlying market should be applied to get the
+-- real price. N/A if set to -1
+
+ice_icefutures_mdf_impact_v1_1_34.old_style_vwap = {}
+
+-- Size: Old Style Vwap
+ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.size = 8
+
+-- Parse: Old Style Vwap
+ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.parse = TvbRange.int64
+
+-- Display: Old Style Vwap
+ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.display = function(value)
+  return "Old Style Vwap: "..value
+end
+
+-- Dissect: Old Style Vwap
+ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_34.fields.old_style_vwap, range, value, display)
 
   return offset + length, value
 end
@@ -7969,30 +8462,31 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Old Style Options Trade And Market Stats Message: Option settlement prices could be official or
--- unofficial. For a given market, the exchange usually sends out unofficial price before the
--- official one.
+-- Old Style Options Trade And Market Stats Message: Old style options markets are not pre-defined
+-- and do not have their own market IDs. Deals and market statistics for old style options will be
+-- sent out via this message type. These messages can be ignored if clients are not interested in
+-- old style options. Currently it is only used for OTC options (except Henry Hub).
 
 ice_icefutures_mdf_impact_v1_1_34.old_style_options_trade_and_market_stats_message = {}
 
 -- Size: Old Style Options Trade And Market Stats Message
 ice_icefutures_mdf_impact_v1_1_34.old_style_options_trade_and_market_stats_message.size =
-  ice_icefutures_mdf_impact_v1_1_34.underlying_market_id.size + 
-  ice_icefutures_mdf_impact_v1_1_34.trade_id.size + 
-  ice_icefutures_mdf_impact_v1_1_34.price.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_price.size + 
   ice_icefutures_mdf_impact_v1_1_34.quantity.size + 
-  ice_icefutures_mdf_impact_v1_1_34.off_market_trade_indicator.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.size + 
   ice_icefutures_mdf_impact_v1_1_34.transact_date_time.size + 
-  ice_icefutures_mdf_impact_v1_1_34.option_type.size + 
-  ice_icefutures_mdf_impact_v1_1_34.strike_price.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.size + 
   ice_icefutures_mdf_impact_v1_1_34.event_code.size + 
   ice_icefutures_mdf_impact_v1_1_34.total_volume.size + 
-  ice_icefutures_mdf_impact_v1_1_34.block_volume.size + 
-  ice_icefutures_mdf_impact_v1_1_34.efs_volume.size + 
-  ice_icefutures_mdf_impact_v1_1_34.efp_volume.size + 
-  ice_icefutures_mdf_impact_v1_1_34.high.size + 
-  ice_icefutures_mdf_impact_v1_1_34.low.size + 
-  ice_icefutures_mdf_impact_v1_1_34.vwap.size
+  ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_high.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_low.size + 
+  ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.size
 
 -- Display: Old Style Options Trade And Market Stats Message
 ice_icefutures_mdf_impact_v1_1_34.old_style_options_trade_and_market_stats_message.display = function(packet, parent, length)
@@ -8003,29 +8497,29 @@ end
 ice_icefutures_mdf_impact_v1_1_34.old_style_options_trade_and_market_stats_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Underlying Market Id: Numeric
-  index, underlying_market_id = ice_icefutures_mdf_impact_v1_1_34.underlying_market_id.dissect(buffer, index, packet, parent)
+  -- Old Style Underlying Market Id: Numeric
+  index, old_style_underlying_market_id = ice_icefutures_mdf_impact_v1_1_34.old_style_underlying_market_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: Numeric
-  index, trade_id = ice_icefutures_mdf_impact_v1_1_34.trade_id.dissect(buffer, index, packet, parent)
+  -- Old Style Trade Id: Numeric
+  index, old_style_trade_id = ice_icefutures_mdf_impact_v1_1_34.old_style_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Price: Numeric
-  index, price = ice_icefutures_mdf_impact_v1_1_34.price.dissect(buffer, index, packet, parent)
+  -- Old Style Price: Numeric
+  index, old_style_price = ice_icefutures_mdf_impact_v1_1_34.old_style_price.dissect(buffer, index, packet, parent)
 
   -- Quantity: Numeric
   index, quantity = ice_icefutures_mdf_impact_v1_1_34.quantity.dissect(buffer, index, packet, parent)
 
-  -- Off Market Trade Indicator: Alpha
-  index, off_market_trade_indicator = ice_icefutures_mdf_impact_v1_1_34.off_market_trade_indicator.dissect(buffer, index, packet, parent)
+  -- Old Style Off Market Trade Type: Alpha
+  index, old_style_off_market_trade_type = ice_icefutures_mdf_impact_v1_1_34.old_style_off_market_trade_type.dissect(buffer, index, packet, parent)
 
   -- Transact Date Time: Numeric
   index, transact_date_time = ice_icefutures_mdf_impact_v1_1_34.transact_date_time.dissect(buffer, index, packet, parent)
 
-  -- Option Type: Alpha
-  index, option_type = ice_icefutures_mdf_impact_v1_1_34.option_type.dissect(buffer, index, packet, parent)
+  -- Old Style Option Type: Alpha
+  index, old_style_option_type = ice_icefutures_mdf_impact_v1_1_34.old_style_option_type.dissect(buffer, index, packet, parent)
 
-  -- Strike Price: Numeric
-  index, strike_price = ice_icefutures_mdf_impact_v1_1_34.strike_price.dissect(buffer, index, packet, parent)
+  -- Old Style Strike Price: Numeric
+  index, old_style_strike_price = ice_icefutures_mdf_impact_v1_1_34.old_style_strike_price.dissect(buffer, index, packet, parent)
 
   -- Event Code: Alpha
   index, event_code = ice_icefutures_mdf_impact_v1_1_34.event_code.dissect(buffer, index, packet, parent)
@@ -8033,23 +8527,23 @@ ice_icefutures_mdf_impact_v1_1_34.old_style_options_trade_and_market_stats_messa
   -- Total Volume: Numeric
   index, total_volume = ice_icefutures_mdf_impact_v1_1_34.total_volume.dissect(buffer, index, packet, parent)
 
-  -- Block Volume: Numeric
-  index, block_volume = ice_icefutures_mdf_impact_v1_1_34.block_volume.dissect(buffer, index, packet, parent)
+  -- Old Style Block Volume: Numeric
+  index, old_style_block_volume = ice_icefutures_mdf_impact_v1_1_34.old_style_block_volume.dissect(buffer, index, packet, parent)
 
-  -- Efs Volume: Numeric
-  index, efs_volume = ice_icefutures_mdf_impact_v1_1_34.efs_volume.dissect(buffer, index, packet, parent)
+  -- Old Style Efs Volume: Numeric
+  index, old_style_efs_volume = ice_icefutures_mdf_impact_v1_1_34.old_style_efs_volume.dissect(buffer, index, packet, parent)
 
-  -- Efp Volume: Numeric
-  index, efp_volume = ice_icefutures_mdf_impact_v1_1_34.efp_volume.dissect(buffer, index, packet, parent)
+  -- Old Style Efp Volume: Numeric
+  index, old_style_efp_volume = ice_icefutures_mdf_impact_v1_1_34.old_style_efp_volume.dissect(buffer, index, packet, parent)
 
-  -- High: Numeric
-  index, high = ice_icefutures_mdf_impact_v1_1_34.high.dissect(buffer, index, packet, parent)
+  -- Old Style High: Numeric
+  index, old_style_high = ice_icefutures_mdf_impact_v1_1_34.old_style_high.dissect(buffer, index, packet, parent)
 
-  -- Low: Numeric
-  index, low = ice_icefutures_mdf_impact_v1_1_34.low.dissect(buffer, index, packet, parent)
+  -- Old Style Low: Numeric
+  index, old_style_low = ice_icefutures_mdf_impact_v1_1_34.old_style_low.dissect(buffer, index, packet, parent)
 
-  -- Vwap: Numeric
-  index, vwap = ice_icefutures_mdf_impact_v1_1_34.vwap.dissect(buffer, index, packet, parent)
+  -- Old Style Vwap: Numeric
+  index, old_style_vwap = ice_icefutures_mdf_impact_v1_1_34.old_style_vwap.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -9171,7 +9665,8 @@ end
 
 -----------------------------------------------------------------------
 -- Fixing Lockdown Message: This message supports ICE Benchmark Administration’s (IBA) electronic
--- Gold Auction and it is disseminated when there is a transition of the fixing market.
+-- Gold and Silver Auction and it is disseminated at the end of each auction round, and again once
+-- the auction end, and the final price is published.
 
 ice_icefutures_mdf_impact_v1_1_34.fixing_lockdown_message = {}
 
@@ -9258,7 +9753,7 @@ end
 
 -----------------------------------------------------------------------
 -- Fixing Transition Message: This message supports ICE Benchmark Administration’s (IBA) electronic
--- Gold Auction and it is disseminated when there is a transition of the fixing market.
+-- Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.
 
 ice_icefutures_mdf_impact_v1_1_34.fixing_transition_message = {}
 
@@ -10509,7 +11004,7 @@ ice_icefutures_mdf_impact_v1_1_34.pre_open_price_indicator_message.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Market Event Message: End of Day Market Summary Message
+-- Market Event Message
 
 ice_icefutures_mdf_impact_v1_1_34.market_event_message = {}
 
@@ -10560,22 +11055,23 @@ end
 
 -----------------------------------------------------------------------
 -- End Of Day Market Summary Message: The message is streamed to client when market is closed and
--- settlement price is available for the current trading day.
+-- settlement price is available for the current trading day. This message is supported for both
+-- options and non-options markets.
 
 ice_icefutures_mdf_impact_v1_1_34.end_of_day_market_summary_message = {}
 
 -- Size: End Of Day Market Summary Message
 ice_icefutures_mdf_impact_v1_1_34.end_of_day_market_summary_message.size =
   ice_icefutures_mdf_impact_v1_1_34.market_id.size + 
-  ice_icefutures_mdf_impact_v1_1_34.volume.size + 
+  ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.size + 
   ice_icefutures_mdf_impact_v1_1_34.block_volume.size + 
   ice_icefutures_mdf_impact_v1_1_34.efs_volume.size + 
   ice_icefutures_mdf_impact_v1_1_34.efp_volume.size + 
   ice_icefutures_mdf_impact_v1_1_34.opening_price.size + 
   ice_icefutures_mdf_impact_v1_1_34.high.size + 
   ice_icefutures_mdf_impact_v1_1_34.low.size + 
-  ice_icefutures_mdf_impact_v1_1_34.vwap.size + 
-  ice_icefutures_mdf_impact_v1_1_34.settlement_price_with_deal_price_precision.size + 
+  ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.size + 
+  ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.size + 
   ice_icefutures_mdf_impact_v1_1_34.open_interest.size + 
   ice_icefutures_mdf_impact_v1_1_34.message_date_time.size + 
   ice_icefutures_mdf_impact_v1_1_34.settlement_price.size
@@ -10592,8 +11088,8 @@ ice_icefutures_mdf_impact_v1_1_34.end_of_day_market_summary_message.fields = fun
   -- Market Id: Numeric
   index, market_id = ice_icefutures_mdf_impact_v1_1_34.market_id.dissect(buffer, index, packet, parent)
 
-  -- Volume: Numeric
-  index, volume = ice_icefutures_mdf_impact_v1_1_34.volume.dissect(buffer, index, packet, parent)
+  -- End Of Day Volume: Numeric
+  index, end_of_day_volume = ice_icefutures_mdf_impact_v1_1_34.end_of_day_volume.dissect(buffer, index, packet, parent)
 
   -- Block Volume: Numeric
   index, block_volume = ice_icefutures_mdf_impact_v1_1_34.block_volume.dissect(buffer, index, packet, parent)
@@ -10613,11 +11109,11 @@ ice_icefutures_mdf_impact_v1_1_34.end_of_day_market_summary_message.fields = fun
   -- Low: Numeric
   index, low = ice_icefutures_mdf_impact_v1_1_34.low.dissect(buffer, index, packet, parent)
 
-  -- Vwap: Numeric
-  index, vwap = ice_icefutures_mdf_impact_v1_1_34.vwap.dissect(buffer, index, packet, parent)
+  -- End Of Day Vwap: Numeric
+  index, end_of_day_vwap = ice_icefutures_mdf_impact_v1_1_34.end_of_day_vwap.dissect(buffer, index, packet, parent)
 
-  -- Settlement Price With Deal Price Precision: Numeric
-  index, settlement_price_with_deal_price_precision = ice_icefutures_mdf_impact_v1_1_34.settlement_price_with_deal_price_precision.dissect(buffer, index, packet, parent)
+  -- End Of Day Settlement Price With Deal Price Precision: Numeric
+  index, end_of_day_settlement_price_with_deal_price_precision = ice_icefutures_mdf_impact_v1_1_34.end_of_day_settlement_price_with_deal_price_precision.dissect(buffer, index, packet, parent)
 
   -- Open Interest: Numeric
   index, open_interest = ice_icefutures_mdf_impact_v1_1_34.open_interest.dissect(buffer, index, packet, parent)
@@ -10779,7 +11275,13 @@ ice_icefutures_mdf_impact_v1_1_34.settlement_price_message.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Close Price Message
+-- Close Price Message: Currently IFLX, IFLL and IFLO supports a close price published thru the
+-- iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an
+-- anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’
+-- settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the
+-- front end systems for IFLX. All exchange web reports will display close price as Last traded
+-- price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it
+-- does today.
 
 ice_icefutures_mdf_impact_v1_1_34.close_price_message = {}
 

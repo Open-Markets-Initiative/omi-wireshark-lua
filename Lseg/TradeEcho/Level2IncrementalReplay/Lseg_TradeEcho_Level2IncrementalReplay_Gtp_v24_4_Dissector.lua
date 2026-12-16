@@ -103,15 +103,17 @@ omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.unit_header = ProtoF
 -- Lseg TradeEcho Level2IncrementalReplay 24.4 Application Messages
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.instrument_directory_message = ProtoField.new("Instrument Directory Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.instrumentdirectorymessage", ftypes.STRING, nil, nil, nil, "Used to disseminate a common and limited set of data for all configured instrument types (except strategy instruments) on the real time channels")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.instrument_status_message = ProtoField.new("Instrument Status Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.instrumentstatusmessage", ftypes.STRING, nil, nil, nil, "A specific instrument be subject to individual status change")
-omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
-omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.order_book_clear_message = ProtoField.new("Order Book Clear Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.orderbookclearmessage", ftypes.STRING, nil, nil, nil, "Sent to instruct recipients to remove all orders from the order book for the specified instrument")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.order_delete_message = ProtoField.new("Order Delete Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.orderdeletemessage", ftypes.STRING, nil, nil, nil, "Sent to instruct recipients to delete an order from the retrospective order book")
+omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.system_event_message = ProtoField.new("System Event Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.systemeventmessage", ftypes.STRING, nil, nil, nil, "Session transition is advertised via one system event message for all instruments allocated to the same multicast channel")
+omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.systematic_internaliser_quotes_message = ProtoField.new("Systematic Internaliser Quotes Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.systematicinternaliserquotesmessage", ftypes.STRING, nil, nil, nil, "Publishing systematic internaliser quotes")
+
+-- Lseg TradeEcho Level2IncrementalReplay 24.4 Session Messages
+omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
+omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_and_recovery_complete_message = ProtoField.new("Replay And Recovery Complete Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.replayandrecoverycompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate the successful completion of servicing a message replay or a recovery request.")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_request_message = ProtoField.new("Replay Request Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request a retransmission of messages on the replay channel.")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_response_message = ProtoField.new("Replay Response Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to respond to a retransmission request on the replay channel.")
-omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.system_event_message = ProtoField.new("System Event Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.systemeventmessage", ftypes.STRING, nil, nil, nil, "Session transition is advertised via one system event message for all instruments allocated to the same multicast channel")
-omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.systematic_internaliser_quotes_message = ProtoField.new("Systematic Internaliser Quotes Message", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.systematicinternaliserquotesmessage", ftypes.STRING, nil, nil, nil, "Publishing systematic internaliser quotes")
 
 -- Lseg TradeEcho Level2IncrementalReplay Gtp 24.4 Generated Fields
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.message_index = ProtoField.new("Message Index", "lseg.tradeecho.level2incrementalreplay.gtp.v24.4.messageindex", ftypes.UINT16)
@@ -149,6 +151,7 @@ local show = {}
 -- Lseg TradeEcho Level2IncrementalReplay Gtp 24.4 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -156,6 +159,7 @@ show.indexes = true
 -- Register Lseg TradeEcho Level2IncrementalReplay Gtp 24.4 Show Options
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -174,6 +178,9 @@ function omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs_changed()
   end
   if show.padding ~= omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_padding then
     show.padding = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_session_messages then
+    show.session_messages = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_structs then
     show.structs = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.prefs.show_structs
@@ -2520,7 +2527,7 @@ end
 
 -- Dissect: Replay And Recovery Complete Message
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
@@ -2575,7 +2582,7 @@ end
 
 -- Dissect: Replay Response Message
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_response_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_response_message.fields(buffer, offset, packet, parent)
@@ -2618,7 +2625,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_response_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_response_message.fields(buffer, offset, packet, parent)
@@ -2669,7 +2676,7 @@ end
 
 -- Dissect: Replay Request Message
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_request_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_request_message.fields(buffer, offset, packet, parent)
@@ -2711,7 +2718,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_request_message, buffer(offset, 0))
     local index = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_request_message.fields(buffer, offset, packet, parent)

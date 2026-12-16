@@ -4212,6 +4212,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message.fields = function(buffer, off
   -- Payload: Runtime Type with 20 branches
   index = coinbase_deribit_marketdataapi_sbe_v1_0.payload.dissect(buffer, index, packet, parent, template_id)
 
+  -- Dependency element: Message Length
+  local message_length = buffer(offset, 2):le_uint()
+
   -- Runtime optional field: Padding
   local padding = nil
 

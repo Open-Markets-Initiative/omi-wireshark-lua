@@ -8,6 +8,7 @@
 --   Publication: Thursday, July 30, 2026
 --   Model: Nyse.TexasEquities.Bqt.Xdp.v2.4.b
 --   Specification: NYSE_BQT_Client_Specification.pdf
+--   Specification: NYSE_Multiple_Markets_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -84,11 +85,11 @@ omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.nyse_group_market_id_of_low_price =
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.nyse_group_market_id_of_the_close = ProtoField.new("Nyse Group Market Id Of The Close", "nyse.texasequities.bqt.xdp.v2.4.b.nysegroupmarketidoftheclose", ftypes.UINT16, nil, nil, nil, "The ID of the Originating Market of the Close Price.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.original_trade_id = ProtoField.new("Original Trade Id", "nyse.texasequities.bqt.xdp.v2.4.b.originaltradeid", ftypes.UINT32, nil, nil, nil, "The original Trade ID of trade being cancelled.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.packet_size = ProtoField.new("Packet Size", "nyse.texasequities.bqt.xdp.v2.4.b.packetsize", ftypes.UINT16, nil, nil, nil, "The size of the packet in bytes, including this 16 byte packet header")
-omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.prev_close_price = ProtoField.new("Prev Close Price", "nyse.texasequities.bqt.xdp.v2.4.b.prevcloseprice", ftypes.UINT32, nil, nil, nil, "The previous day's closing price for this security.")
+omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.prev_close_price = ProtoField.new("Prev Close Price", "nyse.texasequities.bqt.xdp.v2.4.b.prevcloseprice", ftypes.INT32, nil, nil, nil, "The previous day's closing price for this security.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.prev_close_volume = ProtoField.new("Prev Close Volume", "nyse.texasequities.bqt.xdp.v2.4.b.prevclosevolume", ftypes.UINT32, nil, nil, nil, "The previous day's closing volume for the security.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price = ProtoField.new("Price", "nyse.texasequities.bqt.xdp.v2.4.b.price", ftypes.INT32, nil, nil, nil, "The price. Use the PriceScaleCode in the Symbol Mapping message.")
-omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_1 = ProtoField.new("Price 1", "nyse.texasequities.bqt.xdp.v2.4.b.price1", ftypes.UINT32, nil, nil, nil, "Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price.")
-omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_2 = ProtoField.new("Price 2", "nyse.texasequities.bqt.xdp.v2.4.b.price2", ftypes.UINT32, nil, nil, nil, "Default value is 0. If securityStatus = G or I, then this field is the Indication High Price.")
+omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_1 = ProtoField.new("Price 1", "nyse.texasequities.bqt.xdp.v2.4.b.price1", ftypes.INT32, nil, nil, nil, "Default value is 0. If securityStatus = A and this security is listed on this exchange, then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is the Indication Low Price.")
+omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_2 = ProtoField.new("Price 2", "nyse.texasequities.bqt.xdp.v2.4.b.price2", ftypes.INT32, nil, nil, nil, "Default value is 0. If securityStatus = G or I, then this field is the Indication High Price.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_resolution = ProtoField.new("Price Resolution", "nyse.texasequities.bqt.xdp.v2.4.b.priceresolution", ftypes.UINT8, nil, nil, nil, "Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.price_scale_code = ProtoField.new("Price Scale Code", "nyse.texasequities.bqt.xdp.v2.4.b.pricescalecode", ftypes.UINT8, nil, nil, nil, "Specifies placement of the decimal point in price fields for this security.")
 omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_close_price = ProtoField.new("Primary Listing Market Official Close Price", "nyse.texasequities.bqt.xdp.v2.4.b.primarylistingmarketofficialcloseprice", ftypes.INT32, nil, nil, nil, "The Official Close Price of the stock for the originating market captured in the preceding Market ID field.")
@@ -1873,7 +1874,7 @@ nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price = {}
 nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price.size = 4
 
 -- Parse: Prev Close Price
-nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price.parse = TvbRange.le_uint
+nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price.parse = TvbRange.le_int
 
 -- Display: Prev Close Price
 nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price.display = function(value)
@@ -1959,7 +1960,7 @@ nyse_texasequities_bqt_xdp_v2_4_b.price_1 = {}
 nyse_texasequities_bqt_xdp_v2_4_b.price_1.size = 4
 
 -- Parse: Price 1
-nyse_texasequities_bqt_xdp_v2_4_b.price_1.parse = TvbRange.le_uint
+nyse_texasequities_bqt_xdp_v2_4_b.price_1.parse = TvbRange.le_int
 
 -- Display: Price 1
 nyse_texasequities_bqt_xdp_v2_4_b.price_1.display = function(value)
@@ -1988,7 +1989,7 @@ nyse_texasequities_bqt_xdp_v2_4_b.price_2 = {}
 nyse_texasequities_bqt_xdp_v2_4_b.price_2.size = 4
 
 -- Parse: Price 2
-nyse_texasequities_bqt_xdp_v2_4_b.price_2.parse = TvbRange.le_uint
+nyse_texasequities_bqt_xdp_v2_4_b.price_2.parse = TvbRange.le_int
 
 -- Display: Price 2
 nyse_texasequities_bqt_xdp_v2_4_b.price_2.display = function(value)
@@ -4285,7 +4286,7 @@ end
 nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
   local length = nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price.size
   local range = buffer(offset, length)
-  local mantissa = range:le_uint()
+  local mantissa = range:le_int()
   local value = mantissa / (10 ^ stored_price_scale_code)
   local display = nyse_texasequities_bqt_xdp_v2_4_b.prev_close_price_calculate.display(value)
   local field_tree = tree.add(parent, omi_nyse_texasequities_bqt_xdp_v2_4_b.fields.prev_close_price_calculate, range, value, display)

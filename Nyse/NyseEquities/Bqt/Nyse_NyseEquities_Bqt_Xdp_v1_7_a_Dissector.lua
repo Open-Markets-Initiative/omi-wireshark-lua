@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.7.a
---   Publication: Monday, July 24, 2017
+--   Publication: Wednesday, June 1, 2016
 --   Model: Nyse.NyseEquities.Bqt.Xdp.v1.7.a
 --   Specification: NYSE_BQT_Client_Specification.pdf
 --
@@ -36,15 +36,16 @@ local nyse_nyseequities_bqt_xdp_v1_7_a = {}
 -----------------------------------------------------------------------
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Fields
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_price = ProtoField.new("Ask Price", "nyse.nyseequities.bqt.xdp.v1.7.a.askprice", ftypes.UINT32, nil, nil, nil, "The Ask price")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_price = ProtoField.new("Ask Price", "nyse.nyseequities.bqt.xdp.v1.7.a.askprice", ftypes.UINT32, nil, nil, nil, "The Ask price. Use the Price scale from the symbol mapping index.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_quote_condition = ProtoField.new("Ask Quote Condition", "nyse.nyseequities.bqt.xdp.v1.7.a.askquotecondition", ftypes.STRING)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_volume = ProtoField.new("Ask Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.askvolume", ftypes.UINT32, nil, nil, nil, "The Ask size")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.begin_seq_num = ProtoField.new("Begin Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.beginseqnum", ftypes.UINT32, nil, nil, nil, "The beginning sequence number of the range of messages to be retransmitted.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_price = ProtoField.new("Bid Price", "nyse.nyseequities.bqt.xdp.v1.7.a.bidprice", ftypes.UINT32, nil, nil, nil, "The Bid price")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_price = ProtoField.new("Bid Price", "nyse.nyseequities.bqt.xdp.v1.7.a.bidprice", ftypes.UINT32, nil, nil, nil, "The Bid price. Use the Price scale from the symbol mapping index.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_quote_condition = ProtoField.new("Bid Quote Condition", "nyse.nyseequities.bqt.xdp.v1.7.a.bidquotecondition", ftypes.STRING)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_volume = ProtoField.new("Bid Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.bidvolume", ftypes.UINT32, nil, nil, nil, "The Bid size")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.channel_id = ProtoField.new("Channel Id", "nyse.nyseequities.bqt.xdp.v1.7.a.channelid", ftypes.UINT8, nil, nil, nil, "The ID of the multicast channel over which the packet was sent.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close = ProtoField.new("Close", "nyse.nyseequities.bqt.xdp.v1.7.a.close", ftypes.UINT32, nil, nil, nil, "The Closing price of the stock for the day.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close = ProtoField.new("Close", "nyse.nyseequities.bqt.xdp.v1.7.a.close", ftypes.UINT32, nil, nil, nil, "The Closing price of the stock for the day. Use the Price scale from the symbol mapping index.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close_price = ProtoField.new("Close Price", "nyse.nyseequities.bqt.xdp.v1.7.a.closeprice", ftypes.STRING, nil, nil, nil, "Market ID/Closing Price pairs")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.complete = ProtoField.new("Complete", "nyse.nyseequities.bqt.xdp.v1.7.a.complete", ftypes.UINT8, nil, nil, nil, "Completion indicator")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.current_refresh_pkt = ProtoField.new("Current Refresh Pkt", "nyse.nyseequities.bqt.xdp.v1.7.a.currentrefreshpkt", ftypes.UINT16, nil, nil, nil, "The current refresh packet in the update")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.delivery_flag = ProtoField.new("Delivery Flag", "nyse.nyseequities.bqt.xdp.v1.7.a.deliveryflag", ftypes.UINT8, nil, nil, nil, "A flag that indicates whether this is an original, retransmitted, or ‘replayed’ message.")
@@ -55,6 +56,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.halt_condition = ProtoField.new("Hal
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.high_price = ProtoField.new("High Price", "nyse.nyseequities.bqt.xdp.v1.7.a.highprice", ftypes.UINT32, nil, nil, nil, "The High price of the stock for the day. Use the Price scale from the symbol mapping index.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.last_seq_num = ProtoField.new("Last Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.lastseqnum", ftypes.UINT32, nil, nil, nil, "The last sequence number sent on the channel for any symbol. The refresh is the state of the order book as of this sequence number.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.last_symbol_seq_num = ProtoField.new("Last Symbol Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.lastsymbolseqnum", ftypes.UINT32, nil, nil, nil, "The last symbol sequence number sent for this symbol. The refresh is the symbol state of this symbol as of this symbol sequence number.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.liquidity_flag = ProtoField.new("Liquidity Flag", "nyse.nyseequities.bqt.xdp.v1.7.a.liquidityflag", ftypes.UINT8, nil, nil, nil, "This field indicates which side added liquidity to the trade. Bit Shift values: 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or ' ' denotes information not available from source system.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.lot_size = ProtoField.new("Lot Size", "nyse.nyseequities.bqt.xdp.v1.7.a.lotsize", ftypes.UINT16, nil, nil, nil, "Round lot size in shares.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.low_price = ProtoField.new("Low Price", "nyse.nyseequities.bqt.xdp.v1.7.a.lowprice", ftypes.UINT32, nil, nil, nil, "The Low price of the stock for the day. Use the Price scale from the symbol mapping index.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.market_id = ProtoField.new("Market Id", "nyse.nyseequities.bqt.xdp.v1.7.a.marketid", ftypes.UINT16, nil, nil, nil, "ID of the Originating Market")
@@ -70,7 +72,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_size = ProtoField.new("Messa
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_type = ProtoField.new("Message Type", "nyse.nyseequities.bqt.xdp.v1.7.a.messagetype", ftypes.UINT16, nil, nil, nil, "The type of this message")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.mpv = ProtoField.new("Mpv", "nyse.nyseequities.bqt.xdp.v1.7.a.mpv", ftypes.UINT16, nil, nil, nil, "The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.nanoseconds = ProtoField.new("Nanoseconds", "nyse.nyseequities.bqt.xdp.v1.7.a.nanoseconds", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Send Time")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.next_source_seq_num = ProtoField.new("Next Source Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.nextsourceseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number in the next message for this symbol")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.next_source_seq_number = ProtoField.new("Next Source Seq Number", "nyse.nyseequities.bqt.xdp.v1.7.a.nextsourceseqnumber", ftypes.UINT32, nil, nil, nil, "The source sequence number value that the recipient should expect in the immediately succeeding data packet for the specified symbol.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.num_close_prices = ProtoField.new("Num Close Prices", "nyse.nyseequities.bqt.xdp.v1.7.a.numcloseprices", ftypes.UINT8, nil, nil, nil, "The number of Market ID/Closing Price pairs. Values can be 0-3")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_late_hours = ProtoField.new("Ok For Late Hours", "nyse.nyseequities.bqt.xdp.v1.7.a.okforlatehours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_morning_hours = ProtoField.new("Ok For Morning Hours", "nyse.nyseequities.bqt.xdp.v1.7.a.okformorninghours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
@@ -80,7 +82,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.original_trade_id = ProtoField.new("
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.packet_size = ProtoField.new("Packet Size", "nyse.nyseequities.bqt.xdp.v1.7.a.packetsize", ftypes.UINT16, nil, nil, nil, "The size of the packet in bytes, including this 16 byte packet header")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_price = ProtoField.new("Prev Close Price", "nyse.nyseequities.bqt.xdp.v1.7.a.prevcloseprice", ftypes.UINT32, nil, nil, nil, "The previous day’s closing price for this security.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_volume = ProtoField.new("Prev Close Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.prevclosevolume", ftypes.UINT32, nil, nil, nil, "The previous day’s closing volume for the security.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price = ProtoField.new("Price", "nyse.nyseequities.bqt.xdp.v1.7.a.price", ftypes.UINT32, nil, nil, nil, "The price")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price = ProtoField.new("Price", "nyse.nyseequities.bqt.xdp.v1.7.a.price", ftypes.UINT32, nil, nil, nil, "The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client Specification.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_1 = ProtoField.new("Price 1", "nyse.nyseequities.bqt.xdp.v1.7.a.price1", ftypes.UINT32, nil, nil, nil, "Default value is 0")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_2 = ProtoField.new("Price 2", "nyse.nyseequities.bqt.xdp.v1.7.a.price2", ftypes.UINT32, nil, nil, nil, "Default value is 0")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_resolution = ProtoField.new("Price Resolution", "nyse.nyseequities.bqt.xdp.v1.7.a.priceresolution", ftypes.UINT8, nil, nil, nil, "All Penny, Penny/Nickel, Nickel/Dime")
@@ -89,13 +91,15 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.product_id = ProtoField.new("Product
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.quote_condition = ProtoField.new("Quote Condition", "nyse.nyseequities.bqt.xdp.v1.7.a.quotecondition", ftypes.STRING, nil, nil, nil, "Quote Condition value")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reason = ProtoField.new("Reason", "nyse.nyseequities.bqt.xdp.v1.7.a.reason", ftypes.UINT8, nil, nil, nil, "Reason for this update")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.request_seq_num = ProtoField.new("Request Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.requestseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number of the request message sent by the client. This can be used by the client to couple this response with the original request message.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved = ProtoField.new("Reserved", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved", ftypes.UINT8, nil, base.DEC, 0xF8)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_1 = ProtoField.new("Reserved 1", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved1", ftypes.BYTES, nil, nil, nil, "This field is reserved for future use")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_2 = ProtoField.new("Reserved 2", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved for future use. Disregard any content.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_pricing_indicator = ProtoField.new("Retail Pricing Indicator", "nyse.nyseequities.bqt.xdp.v1.7.a.retailpricingindicator", ftypes.UINT8)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_5 = ProtoField.new("Reserved 5", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved5", ftypes.UINT8, nil, base.DEC, 0xF8, "Reserved")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_6 = ProtoField.new("Reserved 6", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved6", ftypes.UINT8, nil, base.DEC, 0xFC, "Reserved")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_interest_on_the_ask_side = ProtoField.new("Retail Interest On The Ask Side", "nyse.nyseequities.bqt.xdp.v1.7.a.retailinterestontheaskside", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_interest_on_the_bid_side = ProtoField.new("Retail Interest On The Bid Side", "nyse.nyseequities.bqt.xdp.v1.7.a.retailinterestonthebidside", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_pricing_indicator = ProtoField.new("Retail Pricing Indicator", "nyse.nyseequities.bqt.xdp.v1.7.a.retailpricingindicator", ftypes.STRING)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retransmit_method = ProtoField.new("Retransmit Method", "nyse.nyseequities.bqt.xdp.v1.7.a.retransmitmethod", ftypes.UINT8, nil, nil, nil, "The delivery method for the requested symbol index mapping information.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.round_lot = ProtoField.new("Round Lot", "nyse.nyseequities.bqt.xdp.v1.7.a.roundlot", ftypes.STRING, nil, nil, nil, "Round Lots Accepted")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.rpi_indicator = ProtoField.new("Rpi Indicator", "nyse.nyseequities.bqt.xdp.v1.7.a.rpiindicator", ftypes.STRING, nil, nil, nil, "Retail Pricing Indicator value")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.seconds_utc = ProtoField.new("Seconds", "nyse.nyseequities.bqt.xdp.v1.7.a.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time when this packet was published to the multicast channel, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.seconds = ProtoField.new("Seconds", "nyse.nyseequities.bqt.xdp.v1.7.a.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time when this packet was published to the multicast channel, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.security_status = ProtoField.new("Security Status", "nyse.nyseequities.bqt.xdp.v1.7.a.securitystatus", ftypes.STRING, nil, nil, nil, "The new status that this security is transitioning to.")
@@ -103,19 +107,18 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.security_type = ProtoField.new("Secu
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.send_time_utc = ProtoField.new("Send Time", "nyse.nyseequities.bqt.xdp.v1.7.a.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time when this packet was published to the multicast channel")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.send_time = ProtoField.new("Send Time", "nyse.nyseequities.bqt.xdp.v1.7.a.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time when this packet was published to the multicast channel")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.sequence_number = ProtoField.new("Sequence Number", "nyse.nyseequities.bqt.xdp.v1.7.a.sequencenumber", ftypes.UINT32, nil, nil, nil, "The message sequence number of the first message in this packet")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.session_state = ProtoField.new("Session State", "nyse.nyseequities.bqt.xdp.v1.7.a.sessionstate", ftypes.STRING, nil, nil, nil, "Unused. Defaulted to 0x00.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.session_state = ProtoField.new("Session State", "nyse.nyseequities.bqt.xdp.v1.7.a.sessionstate", ftypes.STRING, nil, nil, nil, "The current Session State.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.side = ProtoField.new("Side", "nyse.nyseequities.bqt.xdp.v1.7.a.side", ftypes.STRING, nil, nil, nil, "The side of the order")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.source_id = ProtoField.new("Source Id", "nyse.nyseequities.bqt.xdp.v1.7.a.sourceid", ftypes.STRING, nil, nil, nil, "The ID of the client requesting this retransmission . This field is up to 9 characters, null terminated.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.source_time_utc = ProtoField.new("Source Time", "nyse.nyseequities.bqt.xdp.v1.7.a.sourcetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.source_time = ProtoField.new("Source Time", "nyse.nyseequities.bqt.xdp.v1.7.a.sourcetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time when this msg was generated in the order book, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.source_time_ns = ProtoField.new("Source Time Ns", "nyse.nyseequities.bqt.xdp.v1.7.a.sourcetimens", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the SourceTime")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_state = ProtoField.new("Ssr State", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrstate", ftypes.STRING, nil, nil, nil, "The current SSR state, which this msg updates if the Security Status field contains an SSR Code. Valid")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_triggering_exchange_id = ProtoField.new("Ssr Triggering Exchange Id", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrtriggeringexchangeid", ftypes.STRING, nil, nil, nil, "This field is only populated when securityStatus = A and this security is listed on this exchange. Otherwise it is defaulted to 0x20.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_triggering_volume = ProtoField.new("Ssr Triggering Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrtriggeringvolume", ftypes.UINT32, nil, nil, nil, "This field is only populated when securityStatus = A and this security is listed on this exchange")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_state = ProtoField.new("Ssr State", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrstate", ftypes.STRING, nil, nil, nil, "The current SSR state, which this msg updates if the Security Status field contains an SSR Code.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_triggering_exchange_id = ProtoField.new("Ssr Triggering Exchange Id", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrtriggeringexchangeid", ftypes.STRING, nil, nil, nil, "This field is only populated when securityStatus = ‘A’, and otherwise is defaulted to ‘0x20’.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_triggering_volume = ProtoField.new("Ssr Triggering Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.ssrtriggeringvolume", ftypes.UINT32, nil, nil, nil, "Default value is 0. This field is only populated when securityStatus = ‘A’")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.status = ProtoField.new("Status", "nyse.nyseequities.bqt.xdp.v1.7.a.status", ftypes.STRING, nil, nil, nil, "The reason why the request was rejected.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol = ProtoField.new("Symbol", "nyse.nyseequities.bqt.xdp.v1.7.a.symbol", ftypes.STRING, nil, nil, nil, "Null-terminated ASCII symbol in NYSE Symbology.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index = ProtoField.new("Symbol Index", "nyse.nyseequities.bqt.xdp.v1.7.a.symbolindex", ftypes.UINT32, nil, nil, nil, "The unique ID of this symbol for all products within this market. This ID cannot be used to cross reference a security between markets.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_seq_num = ProtoField.new("Symbol Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.symbolseqnum", ftypes.UINT32, nil, nil, nil, "The unique ID of this message in the sequence of messages published for this specific symbol.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_seq_number = ProtoField.new("Symbol Seq Number", "nyse.nyseequities.bqt.xdp.v1.7.a.symbolseqnumber", ftypes.UINT32, nil, nil, nil, "The unique ID of this message in the sequence of messages published for this specific symbol.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.system_id = ProtoField.new("System Id", "nyse.nyseequities.bqt.xdp.v1.7.a.systemid", ftypes.UINT8, nil, nil, nil, "ID of the Originating matching engine server.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.time = ProtoField.new("Time", "nyse.nyseequities.bqt.xdp.v1.7.a.time", ftypes.UINT32, nil, nil, nil, "Format : HHMMSSmmm (mmm = milliseconds)")
@@ -126,7 +129,8 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_2 = ProtoField.new("
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_3 = ProtoField.new("Trade Condition 3", "nyse.nyseequities.bqt.xdp.v1.7.a.tradecondition3", ftypes.STRING, nil, nil, nil, "Extended hours/sequencing related conditions")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_4 = ProtoField.new("Trade Condition 4", "nyse.nyseequities.bqt.xdp.v1.7.a.tradecondition4", ftypes.STRING, nil, nil, nil, "SRO Required Detail")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_id = ProtoField.new("Trade Id", "nyse.nyseequities.bqt.xdp.v1.7.a.tradeid", ftypes.UINT32, nil, nil, nil, "The unique Trade ID assigned by the source system")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session = ProtoField.new("Trade Session", "nyse.nyseequities.bqt.xdp.v1.7.a.tradesession", ftypes.STRING, nil, nil, nil, "A trading session value")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session = ProtoField.new("Trade Session", "nyse.nyseequities.bqt.xdp.v1.7.a.tradesession", ftypes.STRING, nil, nil, nil, "A Trading Session can be a combination of the three-bit values")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_through_exempt = ProtoField.new("Trade Through Exempt", "nyse.nyseequities.bqt.xdp.v1.7.a.tradethroughexempt", ftypes.STRING)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.unit_of_trade = ProtoField.new("Unit Of Trade", "nyse.nyseequities.bqt.xdp.v1.7.a.unitoftrade", ftypes.UINT16, nil, nil, nil, "This field specifies the security Unit of Trade in shares. Valid values are 1, 10, 50 and 100")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.volume = ProtoField.new("Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.volume", ftypes.UINT32, nil, nil, nil, "The order quantity in shares.")
 
@@ -138,14 +142,14 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.packet_header = ProtoField.new("Pack
 
 -- Nyse NyseEquities Bqt 1.7.a Application Messages
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bqt_message = ProtoField.new("Bqt Message", "nyse.nyseequities.bqt.xdp.v1.7.a.bqtmessage", ftypes.STRING, nil, nil, nil, "This message is sent when an event causes a change in one or both sides of the BBO.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_security_status_message = ProtoField.new("Consolidated Security Status Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedsecuritystatusmessage", ftypes.STRING, nil, nil, nil, "This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_security_status_message = ProtoField.new("Consolidated Security Status Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedsecuritystatusmessage", ftypes.STRING, nil, nil, nil, "This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_single_sided_quote_message = ProtoField.new("Consolidated Single Sided Quote Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedsinglesidedquotemessage", ftypes.STRING, nil, nil, nil, "This message is sent when an event causes a change in only one side of a BBO.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_stock_summary_message = ProtoField.new("Consolidated Stock Summary Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedstocksummarymessage", ftypes.STRING, nil, nil, nil, "The stock summary message is sent every 1 minute regardless of whether there is a change to a particular value or not. In the event that there is no volume on the stock, the stock summary message will not be disseminated.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_symbol_clear_message = ProtoField.new("Consolidated Symbol Clear Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedsymbolclearmessage", ftypes.STRING, nil, nil, nil, "In case of a failure and recovery of a Matching Engine or an XDP Publisher, the publisher may send a full state refresh for every symbol affected. This kind of unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol Clear message by clearing all state information for the specified symbol in anticipation of receiving a full state refresh.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_cancel_message = ProtoField.new("Consolidated Trade Cancel Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtradecancelmessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is cancelled")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_cancel_bust_message = ProtoField.new("Consolidated Trade Cancel Bust Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtradecancelbustmessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is cancelled")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_correction_message = ProtoField.new("Consolidated Trade Correction Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtradecorrectionmessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is corrected")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_message = ProtoField.new("Consolidated Trade Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtrademessage", ftypes.STRING, nil, nil, nil, "The Trade messages provided on the Trades feed are the same Trade messages provided to the Cta. All Trades are passed through and marked with the originating Market ID.")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trading_session_change_message = ProtoField.new("Consolidated Trading Session Change Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtradingsessionchangemessage", ftypes.STRING, nil, nil, nil, "This message is sent on both the BBO feed and the Trades feed from the Arca market only.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trading_session_change_message = ProtoField.new("Consolidated Trading Session Change Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedtradingsessionchangemessage", ftypes.STRING, nil, nil, nil, "This message is sent on both the BBO feed and the Trades feed.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_volume_message = ProtoField.new("Consolidated Volume Message", "nyse.nyseequities.bqt.xdp.v1.7.a.consolidatedvolumemessage", ftypes.STRING, nil, nil, nil, "Published on consolidated volume channels")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.heartbeat_response_message = ProtoField.new("Heartbeat Response Message", "nyse.nyseequities.bqt.xdp.v1.7.a.heartbeatresponsemessage", ftypes.STRING, nil, nil, nil, "Clients who remain connected to the Retransmission Server intraday must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely client response is received, the connection will be closed.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_unavailable_message = ProtoField.new("Message Unavailable Message", "nyse.nyseequities.bqt.xdp.v1.7.a.messageunavailablemessage", ftypes.STRING, nil, nil, nil, "This message will be sent over the Retransmission multicast channels to inform clients of unavailability of a range of messages (or part of a range) for which they may have requested a retransmission.")
@@ -158,6 +162,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index_mapping_message = Proto
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index_mapping_request_message = ProtoField.new("Symbol Index Mapping Request Message", "nyse.nyseequities.bqt.xdp.v1.7.a.symbolindexmappingrequestmessage", ftypes.STRING, nil, nil, nil, "This message is sent by clients via TCP/IP requesting the Symbol Index Mapping messages for one or all symbols in a specified channel.")
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Generated Fields
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close_price_index = ProtoField.new("Close Price Index", "nyse.nyseequities.bqt.xdp.v1.7.a.closepriceindex", ftypes.UINT16)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_index = ProtoField.new("Message Index", "nyse.nyseequities.bqt.xdp.v1.7.a.messageindex", ftypes.UINT16)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.nyseequities.bqt.xdp.v1.7.a.timestamp", ftypes.UINT64)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.prevclosepricecalculate", ftypes.DOUBLE)
@@ -197,6 +202,7 @@ local show = {}
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Element Dissection Options
 show.application_messages = true
+show.repeating_groups = true
 show.structs = true
 show.headers = true
 show.padding = false
@@ -204,6 +210,7 @@ show.indexes = true
 
 -- Register Nyse NyseEquities Bqt Xdp 1.7.a Show Options
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -224,6 +231,9 @@ function omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs_changed()
   end
   if show.padding ~= omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_padding then
     show.padding = omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_padding
+  end
+  if show.repeating_groups ~= omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_repeating_groups then
+    show.repeating_groups = omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_repeating_groups
   end
   if show.structs ~= omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_structs then
     show.structs = omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_structs
@@ -302,7 +312,7 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Ask Price: The Ask price
+-- Ask Price: The Ask price. Use the Price scale from the symbol mapping index.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.ask_price = {}
 
@@ -437,7 +447,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.begin_seq_num.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Bid Price: The Bid price
+-- Bid Price: The Bid price. Use the Price scale from the symbol mapping index.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.bid_price = {}
 
@@ -572,7 +582,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.channel_id.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Close: The Closing price of the stock for the day.
+-- Close: The Closing price of the stock for the day. Use the Price scale from the symbol mapping
+-- index.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.close = {}
 
@@ -954,6 +965,36 @@ nyse_nyseequities_bqt_xdp_v1_7_a.last_symbol_seq_num.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
+-- Liquidity Flag: This field indicates which side added liquidity to the trade. Bit Shift values:
+-- 0x01 Buy Side, 0x02 Sell Side, 0x04 No Liquidity added. A value of 32 or ' ' denotes information
+-- not available from source system.
+
+nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag = {}
+
+-- Size: Liquidity Flag
+nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.size = 1
+
+-- Parse: Liquidity Flag
+nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.parse = TvbRange.uint
+
+-- Display: Liquidity Flag
+nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.display = function(value)
+  return "Liquidity Flag: "..value
+end
+
+-- Dissect: Liquidity Flag
+nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.size
+  local range = buffer(offset, length)
+  local value = nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.parse(range)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.liquidity_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.lot_size = {}
@@ -1024,14 +1065,9 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id.parse = TvbRange.le_uint
 -- Display: Market Id
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id.labels = {
   [0] = "Market Id: Nyse Group Bqt (0)",
-  [1] = "Market Id: Nyse Cash (1)",
-  [3] = "Market Id: Nyse Arca Cash (3)",
-  [4] = "Market Id: Nyse Arca Options (4)",
-  [5] = "Market Id: Nyse Bonds (5)",
-  [6] = "Market Id: Global Otc (6)",
-  [8] = "Market Id: Nyse Amex Options (8)",
-  [9] = "Market Id: Nyse American Equities (9)",
-  [10] = "Market Id: Nyse National Equities (10)",
+  [1] = "Market Id: Nyse (1)",
+  [3] = "Market Id: Nyse Arca (3)",
+  [9] = "Market Id: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id.display = function(value)
@@ -1066,7 +1102,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_best_ask.labels = {
   [0] = "Market Id Of Best Ask: Nyse Group Bqt (0)",
   [1] = "Market Id Of Best Ask: Nyse (1)",
   [3] = "Market Id Of Best Ask: Nyse Arca (3)",
-  [9] = "Market Id Of Best Ask: Nyse American (9)",
+  [9] = "Market Id Of Best Ask: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_best_ask.display = function(value)
@@ -1101,7 +1137,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_best_bid.labels = {
   [0] = "Market Id Of Best Bid: Nyse Group Bqt (0)",
   [1] = "Market Id Of Best Bid: Nyse (1)",
   [3] = "Market Id Of Best Bid: Nyse Arca (3)",
-  [9] = "Market Id Of Best Bid: Nyse American (9)",
+  [9] = "Market Id Of Best Bid: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_best_bid.display = function(value)
@@ -1136,7 +1172,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_high_price.labels = {
   [0] = "Market Id Of High Price: Nyse Group Bqt (0)",
   [1] = "Market Id Of High Price: Nyse (1)",
   [3] = "Market Id Of High Price: Nyse Arca (3)",
-  [9] = "Market Id Of High Price: Nyse American (9)",
+  [9] = "Market Id Of High Price: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_high_price.display = function(value)
@@ -1171,7 +1207,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_low_price.labels = {
   [0] = "Market Id Of Low Price: Nyse Group Bqt (0)",
   [1] = "Market Id Of Low Price: Nyse (1)",
   [3] = "Market Id Of Low Price: Nyse Arca (3)",
-  [9] = "Market Id Of Low Price: Nyse American (9)",
+  [9] = "Market Id Of Low Price: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_low_price.display = function(value)
@@ -1206,7 +1242,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_open_price.labels = {
   [0] = "Market Id Of Open Price: Nyse Group Bqt (0)",
   [1] = "Market Id Of Open Price: Nyse (1)",
   [3] = "Market Id Of Open Price: Nyse Arca (3)",
-  [9] = "Market Id Of Open Price: Nyse American (9)",
+  [9] = "Market Id Of Open Price: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_open_price.display = function(value)
@@ -1241,7 +1277,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.labels = {
   [0] = "Market Id Of The Close: Nyse Group Bqt (0)",
   [1] = "Market Id Of The Close: Nyse (1)",
   [3] = "Market Id Of The Close: Nyse Arca (3)",
-  [9] = "Market Id Of The Close: Nyse American (9)",
+  [9] = "Market Id Of The Close: Nyse Mkt (9)",
 }
 
 nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.display = function(value)
@@ -1280,7 +1316,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_state.display = function(value)
     return "Market State: Pre Opening (P)"
   end
   if value == "O" then
-    return "Market State: Core Session (O)"
+    return "Market State: Opened (O)"
   end
   if value == "X" then
     return "Market State: Closed (X)"
@@ -1401,7 +1437,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.message_type.labels = {
   [142] = "Message Type: Bqt Message (142)",
   [143] = "Message Type: Consolidated Single Sided Quote Message (143)",
   [220] = "Message Type: Consolidated Trade Message (220)",
-  [221] = "Message Type: Consolidated Trade Cancel Message (221)",
+  [221] = "Message Type: Consolidated Trade Cancel Bust Message (221)",
   [222] = "Message Type: Consolidated Trade Correction Message (222)",
   [229] = "Message Type: Consolidated Stock Summary Message (229)",
   [240] = "Message Type: Consolidated Volume Message (240)",
@@ -1481,29 +1517,30 @@ nyse_nyseequities_bqt_xdp_v1_7_a.nanoseconds.dissect = function(buffer, offset, 
 end
 
 -----------------------------------------------------------------------
--- Next Source Seq Num: The sequence number in the next message for this symbol
+-- Next Source Seq Number: The source sequence number value that the recipient should expect in the
+-- immediately succeeding data packet for the specified symbol.
 
-nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num = {}
+nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number = {}
 
--- Size: Next Source Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.size = 4
+-- Size: Next Source Seq Number
+nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.size = 4
 
--- Parse: Next Source Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.parse = TvbRange.le_uint
+-- Parse: Next Source Seq Number
+nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.parse = TvbRange.le_uint
 
--- Display: Next Source Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.display = function(value)
-  return "Next Source Seq Num: "..value
+-- Display: Next Source Seq Number
+nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.display = function(value)
+  return "Next Source Seq Number: "..value
 end
 
--- Dissect: Next Source Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.size
+-- Dissect: Next Source Seq Number
+nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.size
   local range = buffer(offset, length)
-  local value = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.parse(range)
-  local display = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.display(value, buffer, offset, packet, parent)
+  local value = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.parse(range)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.next_source_seq_num, range, value, display)
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.next_source_seq_number, range, value, display)
 
   return offset + length, value
 end
@@ -1678,7 +1715,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.prev_close_volume.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Price: The price
+-- Price: The price. Use the PriceScaleCode in the Symbol Mapping msg). See the XDP Common Client
+-- Specification.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.price = {}
 
@@ -2042,47 +2080,6 @@ nyse_nyseequities_bqt_xdp_v1_7_a.reserved_2.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Retail Pricing Indicator
-
-nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator = {}
-
--- Size: Retail Pricing Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.size = 1
-
--- Parse: Retail Pricing Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.parse = TvbRange.uint
-
--- Display: Retail Pricing Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.display = function(value)
-  if value == 0x00 then
-    return "Retail Pricing Indicator: No Retail Interest (0x00)"
-  end
-  if value == 0x01 then
-    return "Retail Pricing Indicator: Retail Interest On The Bid Side (0x01)"
-  end
-  if value == 0x02 then
-    return "Retail Pricing Indicator: Retail Interest On The Ask Side (0x02)"
-  end
-  if value == 0x03 then
-    return "Retail Pricing Indicator: Combination of Retail Interest on Bid and Ask side (0x03)"
-  end
-
-  return "Retail Pricing Indicator: Unknown("..string.format("0x%02X", value)..")"
-end
-
--- Dissect: Retail Pricing Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.size
-  local range = buffer(offset, length)
-  local value = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.parse(range)
-  local display = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_pricing_indicator, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.retransmit_method = {}
@@ -2160,57 +2157,6 @@ nyse_nyseequities_bqt_xdp_v1_7_a.round_lot.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Rpi Indicator: Retail Pricing Indicator value
-
-nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator = {}
-
--- Size: Rpi Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.size = 1
-
--- Display: Rpi Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 then
-    return "Rpi Indicator: No Value"
-  end
-
-  if value == " " then
-    return "Rpi Indicator: No Retail Interest (<whitespace>)"
-  end
-  if value == "A" then
-    return "Rpi Indicator: Interest On Bid (A)"
-  end
-  if value == "B" then
-    return "Rpi Indicator: Interest On Offer (B)"
-  end
-  if value == "C" then
-    return "Rpi Indicator: Interest On Bid And Offer (C)"
-  end
-
-  return "Rpi Indicator: Unknown("..value..")"
-end
-
--- Dissect: Rpi Indicator
-nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.size
-  local range = buffer(offset, length)
-
-  -- parse as byte
-  local value = range:uint()
-
-  -- check if value is non zero
-  if value ~= 0 then
-    value = range:string()
-  end
-
-  local display = nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.rpi_indicator, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -2279,13 +2225,13 @@ nyse_nyseequities_bqt_xdp_v1_7_a.security_status.display = function(value)
     return "Security Status: Pre Opening (P)"
   end
   if value == "O" then
-    return "Security Status: Core Session (O)"
+    return "Security Status: Opened (O)"
   end
   if value == "X" then
     return "Security Status: Closed (X)"
   end
   if value == "T" then
-    return "Security Status: Time (T)"
+    return "Security Status: T Time (T)"
   end
   if value == "I" then
     return "Security Status: Price Indication (I)"
@@ -2436,7 +2382,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.sequence_number.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Session State: Unused. Defaulted to 0x00.
+-- Session State: The current Session State.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.session_state = {}
 
@@ -2649,7 +2595,7 @@ end
 
 -----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
--- SSR Code. Valid
+-- SSR Code.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.ssr_state = {}
 
@@ -2702,8 +2648,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.ssr_state.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
--- security is listed on this exchange. Otherwise it is defaulted to 0x20.
+-- Ssr Triggering Exchange Id: This field is only populated when securityStatus = ‘A’, and otherwise
+-- is defaulted to ‘0x20’.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_exchange_id = {}
 
@@ -2718,13 +2664,13 @@ nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_exchange_id.display = function(v
   end
 
   if value == "A" then
-    return "Ssr Triggering Exchange Id: Nyse American (A)"
+    return "Ssr Triggering Exchange Id: Nyse Mkt (A)"
   end
   if value == "B" then
     return "Ssr Triggering Exchange Id: Nasdaq Omx Bx (B)"
   end
   if value == "C" then
-    return "Ssr Triggering Exchange Id: Nyse National (C)"
+    return "Ssr Triggering Exchange Id: Nsx (C)"
   end
   if value == "D" then
     return "Ssr Triggering Exchange Id: Finra (D)"
@@ -2755,9 +2701,6 @@ nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_exchange_id.display = function(v
   end
   if value == "T" then
     return "Ssr Triggering Exchange Id: Nasdaq Omx (T)"
-  end
-  if value == "V" then
-    return "Ssr Triggering Exchange Id: Iex (V)"
   end
   if value == "W" then
     return "Ssr Triggering Exchange Id: Cbsx (W)"
@@ -2799,8 +2742,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_exchange_id.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
--- listed on this exchange
+-- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = ‘A’
 
 nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_volume = {}
 
@@ -2962,35 +2904,6 @@ nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect = function(buffer, offset,
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Symbol Seq Num: The unique ID of this message in the sequence of messages published for this
--- specific symbol.
-
-nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num = {}
-
--- Size: Symbol Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.size = 4
-
--- Parse: Symbol Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.parse = TvbRange.le_uint
-
--- Display: Symbol Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.display = function(value)
-  return "Symbol Seq Num: "..value
-end
-
--- Dissect: Symbol Seq Num
-nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.size
-  local range = buffer(offset, length)
-  local value = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.parse(range)
-  local display = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_seq_num, range, value, display)
 
   return offset + length, value
 end
@@ -3345,7 +3258,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.display = function(value)
     return "Trade Condition 4: Odd Lot Trade (I)"
   end
   if value == "K" then
-    return "Trade Condition 4: Rule 127 Nyse Only Or Rule 155 Nyse American Only (K)"
+    return "Trade Condition 4: Rule 127 Nyse Only Or Rule 155 Nyse Mkt Only (K)"
   end
   if value == "M" then
     return "Trade Condition 4: Official Closing Price (M)"
@@ -3387,7 +3300,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Trade Id: The unique Trade ID assigned by the source system
+-- Trade Id: The Trade ID identifies a unique Trade execution.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.trade_id = {}
 
@@ -3410,6 +3323,51 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.dissect = function(buffer, offset, pac
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Trade Through Exempt
+
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt = {}
+
+-- Size: Trade Through Exempt
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.size = 1
+
+-- Display: Trade Through Exempt
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Trade Through Exempt: No Value"
+  end
+
+  if value == "X" then
+    return "Trade Through Exempt: 611 Trade Through Exempt (X)"
+  end
+  if value == " " then
+    return "Trade Through Exempt: Na (<whitespace>)"
+  end
+
+  return "Trade Through Exempt: Unknown("..value..")"
+end
+
+-- Dissect: Trade Through Exempt
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_through_exempt, range, value, display)
 
   return offset + length, value
 end
@@ -3626,27 +3584,96 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_volume_message.dissect = function(
 end
 
 -----------------------------------------------------------------------
+-- Close Price: Market ID/Closing Price pairs
+
+nyse_nyseequities_bqt_xdp_v1_7_a.close_price = {}
+
+-- Size: Close Price
+nyse_nyseequities_bqt_xdp_v1_7_a.close_price.size =
+  nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.close.size
+
+-- Display: Close Price
+nyse_nyseequities_bqt_xdp_v1_7_a.close_price.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Close Price
+nyse_nyseequities_bqt_xdp_v1_7_a.close_price.fields = function(buffer, offset, packet, parent, close_price_index)
+  local index = offset
+
+  -- Implicit Close Price Index
+  if close_price_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close_price_index, close_price_index)
+    tree.set_generated(iteration)
+  end
+
+  -- Market Id Of The Close: Binary
+  index, market_id_of_the_close = nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.dissect(buffer, index, packet, parent)
+
+  -- Close: Binary
+  index, close = nyse_nyseequities_bqt_xdp_v1_7_a.close.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Close Price
+nyse_nyseequities_bqt_xdp_v1_7_a.close_price.dissect = function(buffer, offset, packet, parent, close_price_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close_price, buffer(offset, 0))
+    local index = nyse_nyseequities_bqt_xdp_v1_7_a.close_price.fields(buffer, offset, packet, parent, close_price_index)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = nyse_nyseequities_bqt_xdp_v1_7_a.close_price.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nyse_nyseequities_bqt_xdp_v1_7_a.close_price.fields(buffer, offset, packet, parent, close_price_index)
+  end
+end
+
+-----------------------------------------------------------------------
 -- Consolidated Stock Summary Message: The stock summary message is sent every 1 minute regardless
 -- of whether there is a change to a particular value or not. In the event that there is no volume
 -- on the stock, the stock summary message will not be disseminated.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message = {}
 
--- Size: Consolidated Stock Summary Message
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.size =
-  nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.high_price.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.low_price.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.open.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.total_volume.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_high_price.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_low_price.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_open_price.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.num_close_prices.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.close.size
+-- Calculate size of: Consolidated Stock Summary Message
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.high_price.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.low_price.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.open.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.total_volume.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_high_price.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_low_price.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_open_price.size
+
+  index = index + nyse_nyseequities_bqt_xdp_v1_7_a.num_close_prices.size
+
+  -- Calculate field size from count
+  local close_price_count = buffer(offset + index - 1, 1):uint()
+  index = index + close_price_count * 6
+
+  return index
+end
 
 -- Display: Consolidated Stock Summary Message
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.display = function(packet, parent, length)
@@ -3697,11 +3724,10 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.fields = fun
   -- Num Close Prices: Binary
   index, num_close_prices = nyse_nyseequities_bqt_xdp_v1_7_a.num_close_prices.dissect(buffer, index, packet, parent)
 
-  -- Market Id Of The Close: Binary
-  index, market_id_of_the_close = nyse_nyseequities_bqt_xdp_v1_7_a.market_id_of_the_close.dissect(buffer, index, packet, parent)
-
-  -- Close: Binary
-  index, close = nyse_nyseequities_bqt_xdp_v1_7_a.close.dissect(buffer, index, packet, parent)
+  -- Repeating: Close Price
+  for close_price_index = 1, num_close_prices do
+    index, close_price = nyse_nyseequities_bqt_xdp_v1_7_a.close_price.dissect(buffer, index, packet, parent, close_price_index)
+  end
 
   return index
 end
@@ -3743,6 +3769,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_2.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_3.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
 -- Display: Consolidated Trade Correction Message
@@ -3797,6 +3824,9 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.fields = 
   -- Trade Condition 4: ASCII
   index, trade_condition_4 = nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.dissect(buffer, index, packet, parent)
 
+  -- Trade Through Exempt: ASCII
+  index, trade_through_exempt = nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.dissect(buffer, index, packet, parent)
+
   -- Market Id: Binary
   index, market_id = nyse_nyseequities_bqt_xdp_v1_7_a.market_id.dissect(buffer, index, packet, parent)
 
@@ -3822,12 +3852,12 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.dissect =
 end
 
 -----------------------------------------------------------------------
--- Consolidated Trade Cancel Message: This message is sent when a trade is cancelled
+-- Consolidated Trade Cancel Bust Message: This message is sent when a trade is cancelled
 
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message = {}
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message = {}
 
--- Size: Consolidated Trade Cancel Message
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.size =
+-- Size: Consolidated Trade Cancel Bust Message
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
@@ -3835,13 +3865,13 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
--- Display: Consolidated Trade Cancel Message
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.display = function(packet, parent, length)
+-- Display: Consolidated Trade Cancel Bust Message
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Consolidated Trade Cancel Message
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Consolidated Trade Cancel Bust Message
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Source Time: Binary
@@ -3872,21 +3902,21 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.fields = func
   return index
 end
 
--- Dissect: Consolidated Trade Cancel Message
-nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Consolidated Trade Cancel Bust Message
+nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_cancel_message, buffer(offset, 0))
-    local index = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.consolidated_trade_cancel_bust_message, buffer(offset, 0))
+    local index = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.display(packet, parent, length)
+    local display = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.fields(buffer, offset, packet, parent)
+    return nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3902,7 +3932,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.price.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.volume.size + 
@@ -3910,6 +3940,12 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_2.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_3.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.ask_volume.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.bid_volume.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
 -- Display: Consolidated Trade Message
@@ -3937,8 +3973,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.fields = function(bu
   -- Symbol Index: Binary
   index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
 
-  -- Symbol Seq Num: Binary
-  index, symbol_seq_num = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.dissect(buffer, index, packet, parent)
+  -- Symbol Seq Number: Binary
+  index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
 
   -- Trade Id: Binary
   index, trade_id = nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.dissect(buffer, index, packet, parent)
@@ -3960,6 +3996,24 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.fields = function(bu
 
   -- Trade Condition 4: ASCII
   index, trade_condition_4 = nyse_nyseequities_bqt_xdp_v1_7_a.trade_condition_4.dissect(buffer, index, packet, parent)
+
+  -- Trade Through Exempt: ASCII
+  index, trade_through_exempt = nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.dissect(buffer, index, packet, parent)
+
+  -- Liquidity Flag: Binary
+  index, liquidity_flag = nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.dissect(buffer, index, packet, parent)
+
+  -- Ask Price: Binary
+  index, ask_price = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.dissect(buffer, index, packet, parent)
+
+  -- Ask Volume: Binary
+  index, ask_volume = nyse_nyseequities_bqt_xdp_v1_7_a.ask_volume.dissect(buffer, index, packet, parent)
+
+  -- Bid Price: Binary
+  index, bid_price = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.dissect(buffer, index, packet, parent)
+
+  -- Bid Volume: Binary
+  index, bid_volume = nyse_nyseequities_bqt_xdp_v1_7_a.bid_volume.dissect(buffer, index, packet, parent)
 
   -- Market Id: Binary
   index, market_id = nyse_nyseequities_bqt_xdp_v1_7_a.market_id.dissect(buffer, index, packet, parent)
@@ -3986,6 +4040,61 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.dissect = function(b
 end
 
 -----------------------------------------------------------------------
+-- Retail Pricing Indicator
+
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator = {}
+
+-- Size: Retail Pricing Indicator
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.size = 1
+
+-- Parse: Retail Pricing Indicator
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.parse = TvbRange.le_uint
+
+-- Display: Retail Pricing Indicator
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Retail Interest On The Bid Side flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Retail Interest On The Bid Side"
+  end
+  -- Is Retail Interest On The Ask Side flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Retail Interest On The Ask Side"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Retail Pricing Indicator
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.bits = function(range, value, packet, parent)
+
+  -- Retail Interest On The Bid Side: 1 Bit
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_interest_on_the_bid_side, range, value)
+
+  -- Retail Interest On The Ask Side: 1 Bit
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_interest_on_the_ask_side, range, value)
+
+  -- Reserved 6: 6 Bit
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_6, range, value)
+end
+
+-- Dissect: Retail Pricing Indicator
+nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.dissect = function(buffer, offset, packet, parent)
+  local size = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.size
+  local range = buffer(offset, size)
+  local value = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.parse(range)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.display(range, value, packet, parent)
+  local element = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_pricing_indicator, range, display)
+
+  if show.structs then
+    nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-----------------------------------------------------------------------
 -- Consolidated Single Sided Quote Message: This message is sent when an event causes a change in
 -- only one side of a BBO.
 
@@ -3999,7 +4108,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_single_sided_quote_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.price.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.volume.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.quote_condition.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
 -- Display: Consolidated Single Sided Quote Message
@@ -4029,8 +4138,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_single_sided_quote_message.fields 
   -- Quote Condition: ASCII
   index, quote_condition = nyse_nyseequities_bqt_xdp_v1_7_a.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Rpi Indicator: ASCII
-  index, rpi_indicator = nyse_nyseequities_bqt_xdp_v1_7_a.rpi_indicator.dissect(buffer, index, packet, parent)
+  -- Retail Pricing Indicator: Struct of 3 fields
+  index, retail_pricing_indicator = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.dissect(buffer, index, packet, parent)
 
   -- Market Id: Binary
   index, market_id = nyse_nyseequities_bqt_xdp_v1_7_a.market_id.dissect(buffer, index, packet, parent)
@@ -4108,7 +4217,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.bqt_message.fields = function(buffer, offset, p
   -- Bid Quote Condition: ASCII
   index, bid_quote_condition = nyse_nyseequities_bqt_xdp_v1_7_a.bid_quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Retail Pricing Indicator: Binary
+  -- Retail Pricing Indicator: Struct of 3 fields
   index, retail_pricing_indicator = nyse_nyseequities_bqt_xdp_v1_7_a.retail_pricing_indicator.dissect(buffer, index, packet, parent)
 
   -- Market Id Of Best Ask: Binary
@@ -4254,8 +4363,9 @@ nyse_nyseequities_bqt_xdp_v1_7_a.refresh_header_message.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Consolidated Security Status Message: This message informs clients of changes in the status of a
--- specific security, such as Trading Halts, Short Sale Restriction state changes, etc.
+-- Consolidated Security Status Message: This message is sent on both the BBO feed and the Trades
+-- feed. This message will be sent to inform the subscribers of Trading Halts on the securities
+-- traded. The Market ID allows clients to know which exchange is involved.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message = {}
 
@@ -4264,7 +4374,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.security_status.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.halt_condition.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size + 
@@ -4303,8 +4413,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.fields = f
   -- Symbol Index: Binary
   index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
 
-  -- Symbol Seq Num: Binary
-  index, symbol_seq_num = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.dissect(buffer, index, packet, parent)
+  -- Symbol Seq Number: Binary
+  index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
 
   -- Security Status: ASCII
   index, security_status = nyse_nyseequities_bqt_xdp_v1_7_a.security_status.dissect(buffer, index, packet, parent)
@@ -4368,7 +4478,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.dissect = 
 end
 
 -----------------------------------------------------------------------
--- Trade Session: A trading session value
+-- Trade Session: A Trading Session can be a combination of the three-bit values
 
 nyse_nyseequities_bqt_xdp_v1_7_a.trade_session = {}
 
@@ -4410,8 +4520,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.bits = function(range, value, pac
   -- Ok For Late Hours: 1 Bit
   tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_late_hours, range, value)
 
-  -- Reserved: 5 Bit
-  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved, range, value)
+  -- Reserved 5: 5 Bit
+  tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_5, range, value)
 end
 
 -- Dissect: Trade Session
@@ -4431,7 +4541,7 @@ end
 
 -----------------------------------------------------------------------
 -- Consolidated Trading Session Change Message: This message is sent on both the BBO feed and the
--- Trades feed from the Arca market only.
+-- Trades feed.
 
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message = {}
 
@@ -4440,7 +4550,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message.siz
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
@@ -4469,8 +4579,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message.fie
   -- Symbol Index: Binary
   index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
 
-  -- Symbol Seq Num: Binary
-  index, symbol_seq_num = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.dissect(buffer, index, packet, parent)
+  -- Symbol Seq Number: Binary
+  index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
 
   -- Trade Session: Struct of 4 fields
   index, trade_session = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.dissect(buffer, index, packet, parent)
@@ -4513,7 +4623,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_symbol_clear_message.size =
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.source_time_ns.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size + 
-  nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.size + 
+  nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.size + 
   nyse_nyseequities_bqt_xdp_v1_7_a.market_id.size
 
 -- Display: Consolidated Symbol Clear Message
@@ -4541,8 +4651,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_symbol_clear_message.fields = func
   -- Symbol Index: Binary
   index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
 
-  -- Next Source Seq Num: Binary
-  index, next_source_seq_num = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_num.dissect(buffer, index, packet, parent)
+  -- Next Source Seq Number: Binary
+  index, next_source_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.dissect(buffer, index, packet, parent)
 
   -- Market Id: Binary
   index, market_id = nyse_nyseequities_bqt_xdp_v1_7_a.market_id.dissect(buffer, index, packet, parent)
@@ -5117,7 +5227,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.payload.dispatch = {
   [142] = nyse_nyseequities_bqt_xdp_v1_7_a.bqt_message.dissect,
   [143] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_single_sided_quote_message.dissect,
   [220] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.dissect,
-  [221] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_message.dissect,
+  [221] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.dissect,
   [222] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.dissect,
   [229] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.dissect,
   [240] = nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_volume_message.dissect,
@@ -5559,7 +5669,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Consolidated Trade Cancel Message
+  -- Consolidated Trade Cancel Bust Message
   if message_type == 221 then
     return true
   end

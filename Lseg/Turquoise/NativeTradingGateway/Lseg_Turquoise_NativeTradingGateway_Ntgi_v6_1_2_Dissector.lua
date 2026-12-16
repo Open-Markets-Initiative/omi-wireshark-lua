@@ -168,10 +168,6 @@ omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.packet = ProtoField.n
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.business_reject_message = ProtoField.new("Business Reject Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.businessrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an application message could not be processed.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.cross_btf_cancel_request_message = ProtoField.new("Cross Btf Cancel Request Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.crossbtfcancelrequestmessage", ftypes.STRING, nil, nil, nil, "Allows the client to cancel a Committed BTF pre-arranged Trade.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, trade cancel, BI triggered or pending cancel.")
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the Participant and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_message = ProtoField.new("Logon Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant and server to establish a session.")
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a Participant's Logon.")
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logout_message = ProtoField.new("Logout Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant and server to terminate a session.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.new_cross_btf_message = ProtoField.new("New Cross Btf Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.newcrossbtfmessage", ftypes.STRING, nil, nil, nil, "Allows the client to submit a BTF pre-arranged Trade.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.new_order_message = ProtoField.new("New Order Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.newordermessage", ftypes.STRING, nil, nil, nil, "Allows the Participant to submit a new order.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_cancel_reject_message = ProtoField.new("Order Cancel Reject Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.ordercancelrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an Order Cancel Request or Order Cancel/Replace Request has been rejected.")
@@ -179,6 +175,12 @@ omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_cancel_replace_
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_cancel_request_message = ProtoField.new("Order Cancel Request Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.ordercancelrequestmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant to cancel a live order.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_mass_cancel_report_message = ProtoField.new("Order Mass Cancel Report Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.ordermasscancelreportmessage", ftypes.STRING, nil, nil, nil, "Indicates a mass order cancel request was accepted or rejected.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_mass_cancel_request_message = ProtoField.new("Order Mass Cancel Request Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.ordermasscancelrequestmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant to mass cancel all live orders, those for an instrument or those for a segment.")
+
+-- Lseg Turquoise NativeTradingGateway 6.1.2 Session Messages
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the Participant and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_message = ProtoField.new("Logon Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant and server to establish a session.")
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a Participant's Logon.")
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logout_message = ProtoField.new("Logout Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant and server to terminate a session.")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reject_message = ProtoField.new("Reject Message", "lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.rejectmessage", ftypes.STRING, nil, nil, nil, "Allows the Server to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
 
 -----------------------------------------------------------------------
@@ -212,12 +214,14 @@ local show = {}
 -- Lseg Turquoise NativeTradingGateway Ntgi 6.1.2 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 
 -- Register Lseg Turquoise NativeTradingGateway Ntgi 6.1.2 Show Options
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
@@ -235,6 +239,9 @@ function omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs_changed()
   end
   if show.padding ~= omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_padding then
     show.padding = omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_session_messages then
+    show.session_messages = omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_structs then
     show.structs = omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.prefs.show_structs
@@ -5432,7 +5439,7 @@ end
 
 -- Dissect: Reject Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reject_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_message.fields(buffer, offset, packet, parent)
@@ -5494,7 +5501,7 @@ end
 
 -- Dissect: Logout Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logout_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_message.fields(buffer, offset, packet, parent)
@@ -5540,7 +5547,7 @@ end
 
 -- Dissect: Logon Reply Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_reply_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_reply_message.fields(buffer, offset, packet, parent)
@@ -5594,7 +5601,7 @@ end
 
 -- Dissect: Logon Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.logon_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_message.fields(buffer, offset, packet, parent)

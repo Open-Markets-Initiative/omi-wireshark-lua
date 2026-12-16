@@ -38,21 +38,20 @@ local cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29 = {}
 -- Cboe BzxOptions MulticastDepthOfBook Pitch 2.41.29 Fields
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.add_flags = ProtoField.new("Add Flags", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.addflags", ftypes.STRING)
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.aon = ProtoField.new("Aon", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.aon", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "All or none")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Uncollared VMIM price computed on the queuing book only")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_summary_type = ProtoField.new("Auction Summary Type", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctionsummarytype", ftypes.STRING, nil, nil, nil, "Auction Opening Type")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_type = ProtoField.new("Auction Type", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctiontype", ftypes.STRING)
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.buy_contracts = ProtoField.new("Buy Contracts", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.buycontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Buy contracts at the Reference Price and above")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Uncollared VMIM price computed on the queuing book only.")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_type = ProtoField.new("Auction Type", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctiontype", ftypes.STRING, nil, nil, nil, "G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V = Volatility Opening")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.buy_contracts = ProtoField.new("Buy Contracts", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.buycontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Buy contracts at the Reference Price and above.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.canceled_quantity = ProtoField.new("Canceled Quantity", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.canceledquantity", ftypes.UINT32, nil, nil, nil, "Instrument quantity canceled")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.canceled_quantity_short = ProtoField.new("Canceled Quantity Short", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.canceledquantityshort", ftypes.UINT16, nil, nil, nil, "Instrument quantity canceled")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.client_id = ProtoField.new("Client Id", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.clientid", ftypes.STRING, nil, nil, nil, "Optional user specified value attributed to this quote. Space filled otherwise.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.composite_market_bid_price = ProtoField.new("Composite Market Bid Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.compositemarketbidprice", ftypes.DOUBLE, nil, nil, nil, "Bid Price of the prevailing Composite Market")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.composite_market_offer_price = ProtoField.new("Composite Market Offer Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.compositemarketofferprice", ftypes.DOUBLE, nil, nil, nil, "Offer Price of the prevailing Composite Market")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.composite_market_offer_price = ProtoField.new("Composite Market Offer Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.compositemarketofferprice", ftypes.DOUBLE, nil, nil, nil, "Offer Price of the prevailing Composite Market.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.customer_indicator = ProtoField.new("Customer Indicator", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.customerindicator", ftypes.STRING)
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.display = ProtoField.new("Display", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.display", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Order is displayed in the Cboe SIP quote")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.executed_quantity = ProtoField.new("Executed Quantity", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.executedquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts executed")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.execution_id = ProtoField.new("Execution Id", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.executionid", ftypes.UINT64, nil, nil, nil, "Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break message")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.feed_symbol = ProtoField.new("Feed Symbol", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.feedsymbol", ftypes.STRING, nil, nil, nil, "Symbol right padded with spaces")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "Collared VMIM price computed on the combined queueing book and the continuous book. Equal to Reference Price for options that do not have a GTH trading session")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "Collared VMIM price computed on the combined queueing book and the continuous book. Equal to Reference Price for options that do not have a GTH trading session.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.length = ProtoField.new("Length", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.length", ftypes.UINT16, nil, nil, nil, "Length of entire block of messages. Includes this header and Message Count messages to follow")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.message_count = ProtoField.new("Message Count", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages to follow this header")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.message_length = ProtoField.new("Message Length", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.messagelength", ftypes.UINT8, nil, nil, nil, "Current Pitch message length")
@@ -60,7 +59,7 @@ omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.message_type = Pr
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.modify_flags = ProtoField.new("Modify Flags", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.modifyflags", ftypes.STRING)
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.modify_reserved_flags = ProtoField.new("Modify Reserved Flags", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.modifyreservedflags", ftypes.UINT8, nil, base.DEC, 0xFC, "Reserved 2-7 Bits")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.multiplier = ProtoField.new("Multiplier", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.multiplier", ftypes.DOUBLE, nil, nil, nil, "Width multiplier")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.opening_condition = ProtoField.new("Opening Condition", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.openingcondition", ftypes.STRING, nil, nil, nil, "Opening Condition Values")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.opening_condition = ProtoField.new("Opening Condition", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.openingcondition", ftypes.STRING, nil, nil, nil, "O = Would open, Q = Need quote to open, B = Need more buyers (C1 Only), S = Need more sellers (C1 Only), C = Crossed Composite Market")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.order_id = ProtoField.new("Order Id", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.orderid", ftypes.UINT64, nil, nil, nil, "Day-specific identifier assigned to this order")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.osi_symbol = ProtoField.new("Osi Symbol", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.osisymbol", ftypes.STRING)
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.participant_id = ProtoField.new("Participant Id", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.participantid", ftypes.STRING, nil, nil, nil, "Optionally specified. If specified the Executing Broker of firm attributed to this quote.")
@@ -69,14 +68,14 @@ omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.price_short = Pro
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.priority = ProtoField.new("Priority", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Maintain Priority")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.quantity = ProtoField.new("Quantity", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.quantity", ftypes.UINT32, nil, nil, nil, "Instrument quantity added to the complex book (may be less than the number entered).")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.quantity_short = ProtoField.new("Quantity Short", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.quantityshort", ftypes.UINT16, nil, nil, nil, "Instrument quantity being added to the complex book (may be less than the number entered).")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reference_price = ProtoField.new("Reference Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.referenceprice", ftypes.UINT64, nil, nil, nil, "Collared price at which the periodic auction would trade")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reference_price = ProtoField.new("Reference Price", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.referenceprice", ftypes.DOUBLE, nil, nil, nil, "Collared VMIM price computed on the queuing book only.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.remaining_quantity = ProtoField.new("Remaining Quantity", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.remainingquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts remaining after the execution")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reserved_2 = ProtoField.new("Reserved 2", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reserved_3 = ProtoField.new("Reserved 3", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reserved3", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reserved_bit_1 = ProtoField.new("Reserved Bit 1", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reservedbit1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Reserved 1 Bit")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reserved_bit_2 = ProtoField.new("Reserved Bit 2", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reservedbit2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Reserved 1 Bit")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reserved_flags = ProtoField.new("Reserved Flags", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reservedflags", ftypes.UINT8, nil, base.DEC, 0xF0, "Reserved 4-7 Bits")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.sell_contracts = ProtoField.new("Sell Contracts", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.sellcontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Sell contracts at the Reference Price and below")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.sell_contracts = ProtoField.new("Sell Contracts", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.sellcontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Sell contracts at the Reference Price and below.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.sequence = ProtoField.new("Sequence", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.sequence", ftypes.UINT32, nil, nil, nil, "Sequence Number of the first message to follow this header")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.shares_contracts = ProtoField.new("Shares Contracts", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.sharescontracts", ftypes.UINT32, nil, nil, nil, "Cumulative number of shares/contracts executed during the auction or CMC match")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.side_indicator = ProtoField.new("Side Indicator", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.sideindicator", ftypes.STRING, nil, nil, nil, "Order Side")
@@ -102,11 +101,11 @@ omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.add_order_expande
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.add_order_long_message = ProtoField.new("Add Order Long Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.addorderlongmessage", ftypes.STRING, nil, nil, nil, "An Add Order message represents a newly accepted visible order on the Cboe book")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.add_order_short_message = ProtoField.new("Add Order Short Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.addordershortmessage", ftypes.STRING, nil, nil, nil, "An Add Order message represents a newly accepted visible order on the Cboe book.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_summary_message = ProtoField.new("Auction Summary Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctionsummarymessage", ftypes.STRING, nil, nil, nil, "Auction Summary messages are used to disseminate the results of an auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents Cboe opening price.")
-omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_update_message = ProtoField.new("Auction Update Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.auctionupdatemessage", ftypes.STRING, nil, nil, nil, "On the BYX Exchange, Auction Update messages will be sent out at a randomized time between the start of an auction period and the end of the auction period minus 1 millisecond to inform participants that a Periodic Auction is taking place")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.delete_order_message = ProtoField.new("Delete Order Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.deleteordermessage", ftypes.STRING, nil, nil, nil, "The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.end_of_session = ProtoField.new("End Of Session", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.endofsession", ftypes.STRING, nil, nil, nil, "The End of Session message is sent for each unit when the unit shuts down")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.modify_order_long_message = ProtoField.new("Modify Order Long Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.modifyorderlongmessage", ftypes.STRING, nil, nil, nil, "The Modify Order message is sent whenever an open order is visibly modified. The Order Id refers to the Order Id of the original Add Order message.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.modify_order_short_message = ProtoField.new("Modify Order Short Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.modifyordershortmessage", ftypes.STRING, nil, nil, nil, "The Modify Order message is sent whenever an open order is visibly modified. The Order Id refers to the Order Id of the original Add Order message.")
+omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.options_auction_update_message = ProtoField.new("Options Auction Update Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.optionsauctionupdatemessage", ftypes.STRING, nil, nil, nil, "Options Auction Update messages are used to disseminate price and size information and Composite Market bid and offer prices during Opening and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five seconds during an opening period provided that one of the field values has changed. When no values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening Process specification for more information.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.order_executed_at_price_size_message = ProtoField.new("Order Executed At Price Size Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.orderexecutedatpricesizemessage", ftypes.STRING, nil, nil, nil, "Order Executed at Price/Size messages are sent when a visible order on the Cboe book is executed in whole or in part at a different price than the limit price on the original Add Order message or the limit order price in the latest Modify Order message referencing the Order Id.")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.order_executed_message = ProtoField.new("Order Executed Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.orderexecutedmessage", ftypes.STRING, nil, nil, nil, "Order Executed messages are sent when a visible order on the Cboe book is executed in whole or in part")
 omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reduce_size_long_message = ProtoField.new("Reduce Size Long Message", "cboe.bzxoptions.multicastdepthofbook.pitch.v2.41.29.reducesizelongmessage", ftypes.STRING, nil, nil, nil, "Reduce Size messages are sent when a visible order on the Cboe book is partially reduced.")
@@ -261,7 +260,7 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Auction Only Price: Uncollared VMIM price computed on the queuing book only
+-- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_only_price = {}
 
@@ -295,35 +294,9 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_only_price.dissect =
 end
 
 -----------------------------------------------------------------------
--- Auction Summary Type: Auction Opening Type
-
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type = {}
-
--- Size: Auction Summary Type
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.size = 1
-
--- Parse: Auction Summary Type
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.parse = TvbRange.string
-
--- Display: Auction Summary Type
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.display = function(value)
-  return "Auction Summary Type: "..value
-end
-
--- Dissect: Auction Summary Type
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.size
-  local range = buffer(offset, length)
-  local value = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.parse(range)
-  local display = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_summary_type, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Auction Type
+-- Auction Type: O = Opening Auction (C1 Only), C = Closing Auction, G = GTH Opening (C1 Only), H =
+-- Halt Auction, I = IPO Auction, M = Cboe Market Close, V = Volitility Auction, P = Periodic
+-- Auction (BYX Only).
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type = {}
 
@@ -335,11 +308,14 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.parse = TvbRang
 
 -- Display: Auction Type
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.labels = {
-  ["H"] = "Auction Type: Halt Re Opening (H)",
-  ["V"] = "Auction Type: Volatility Opening (V)",
+  ["O"] = "Auction Type: Opening Auction (O)",
   ["C"] = "Auction Type: Closing Auction (C)",
+  ["G"] = "Auction Type: Gth Opening (G)",
+  ["H"] = "Auction Type: Halt Auction (H)",
   ["I"] = "Auction Type: Ipo Auction (I)",
   ["M"] = "Auction Type: Cboe Market Close (M)",
+  ["V"] = "Auction Type: Volitility Auction (V)",
+  ["P"] = "Auction Type: Periodic Auction (P)",
 }
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.display = function(value)
@@ -359,7 +335,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Buy Contracts: Cumulative Buy contracts at the Reference Price and above
+-- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.buy_contracts = {}
 
@@ -512,7 +488,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.composite_market_bid_price.d
 end
 
 -----------------------------------------------------------------------
--- Composite Market Offer Price: Offer Price of the prevailing Composite Market
+-- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.composite_market_offer_price = {}
 
@@ -672,7 +648,7 @@ end
 
 -----------------------------------------------------------------------
 -- Indicative Price: Collared VMIM price computed on the combined queueing book and the continuous
--- book. Equal to Reference Price for options that do not have a GTH trading session
+-- book. Equal to Reference Price for options that do not have a GTH trading session.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.indicative_price = {}
 
@@ -870,7 +846,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.message_type.display = funct
     return "Message Type: Width Update (0xD2)"
   end
   if value == 0xD1 then
-    return "Message Type: Auction Update Message (0xD1)"
+    return "Message Type: Options Auction Update Message (0xD1)"
   end
   if value == 0x96 then
     return "Message Type: Auction Summary Message (0x96)"
@@ -926,7 +902,8 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.multiplier.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Opening Condition: Opening Condition Values
+-- Opening Condition: O = Would open, Q = Need quote to open, B = Need more buyers (C1 Only), S =
+-- Need more sellers (C1 Only), C = Crossed Composite Market
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition = {}
 
@@ -937,8 +914,16 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition.size = 1
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition.parse = TvbRange.string
 
 -- Display: Opening Condition
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition.labels = {
+  ["O"] = "Opening Condition: Would Open (O)",
+  ["Q"] = "Opening Condition: Need Quote To Open (Q)",
+  ["B"] = "Opening Condition: Need More Buyers (B)",
+  ["S"] = "Opening Condition: Need More Sellers (S)",
+  ["C"] = "Opening Condition: Crossed Composite Market (C)",
+}
+
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition.display = function(value)
-  return "Opening Condition: "..value
+  return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.opening_condition.labels[value] or "Opening Condition: Unknown("..value..")"
 end
 
 -- Dissect: Opening Condition
@@ -1168,7 +1153,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.quantity_short.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Reference Price: Collared price at which the periodic auction would trade
+-- Reference Price: Collared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price = {}
 
@@ -1183,11 +1168,17 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.display = fu
   return "Reference Price: "..value
 end
 
+-- Translate: Reference Price
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Reference Price
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.size
   local range = buffer(offset, length)
-  local value = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.parse(range)
+  local raw = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.parse(range)
+  local value = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.translate(raw)
   local display = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.reference_price, range, value, display)
@@ -1280,7 +1271,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reserved_3.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Sell Contracts: Cumulative Sell contracts at the Reference Price and below
+-- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.sell_contracts = {}
 
@@ -1800,7 +1791,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_message = {}
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_message.size =
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.time_offset.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.symbol_extended.size + 
-  cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.size + 
+  cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.price.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.shares_contracts.size
 
@@ -1819,8 +1810,8 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_message.fiel
   -- Symbol Extended: Printable ASCII
   index, symbol_extended = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.symbol_extended.dissect(buffer, index, packet, parent)
 
-  -- Auction Summary Type: Alphanumeric
-  index, auction_summary_type = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_type.dissect(buffer, index, packet, parent)
+  -- Auction Type: Alphanumeric
+  index, auction_type = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.dissect(buffer, index, packet, parent)
 
   -- Price: Binary Long Price
   index, price = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.price.dissect(buffer, index, packet, parent)
@@ -1850,14 +1841,17 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_summary_message.diss
 end
 
 -----------------------------------------------------------------------
--- Auction Update Message: On the BYX Exchange, Auction Update messages will be sent out at a
--- randomized time between the start of an auction period and the end of the auction period minus 1
--- millisecond to inform participants that a Periodic Auction is taking place
+-- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
+-- size information and Composite Market bid and offer prices during Opening and Re-Opening (halt)
+-- auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five
+-- seconds during an opening period provided that one of the field values has changed. When no
+-- values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening
+-- Process specification for more information.
 
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message = {}
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message = {}
 
--- Size: Auction Update Message
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.size =
+-- Size: Options Auction Update Message
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.size =
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.time_offset.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.symbol_extended.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.size + 
@@ -1870,13 +1864,13 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.size 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.composite_market_bid_price.size + 
   cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.composite_market_offer_price.size
 
--- Display: Auction Update Message
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.display = function(packet, parent, length)
+-- Display: Options Auction Update Message
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Auction Update Message
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Options Auction Update Message
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Time Offset: Binary
@@ -1888,7 +1882,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.field
   -- Auction Type: Alphanumeric
   index, auction_type = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_type.dissect(buffer, index, packet, parent)
 
-  -- Reference Price: Binary
+  -- Reference Price: Binary Long Price
   index, reference_price = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.reference_price.dissect(buffer, index, packet, parent)
 
   -- Buy Contracts: Binary
@@ -1915,21 +1909,21 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.field
   return index
 end
 
--- Dissect: Auction Update Message
-cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Options Auction Update Message
+cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.auction_update_message, buffer(offset, 0))
-    local index = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.fields.options_auction_update_message, buffer(offset, 0))
+    local index = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.display(packet, parent, length)
+    local display = cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.fields(buffer, offset, packet, parent)
+    return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3408,9 +3402,9 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.payload.dissect = function(b
   if message_type == 0xD2 then
     return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.width_update.dissect(buffer, offset, packet, parent)
   end
-  -- Dissect Auction Update Message
+  -- Dissect Options Auction Update Message
   if message_type == 0xD1 then
-    return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.auction_update_message.dissect(buffer, offset, packet, parent)
+    return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_29.options_auction_update_message.dissect(buffer, offset, packet, parent)
   end
   -- Dissect Auction Summary Message
   if message_type == 0x96 then

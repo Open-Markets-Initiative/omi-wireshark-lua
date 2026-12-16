@@ -203,7 +203,7 @@ show.session_messages = true
 show.sequences = true
 
 -- Register Tadawul SaudiExchange TotalView Itch 1.9 Show Options
-omi_tadawul_saudiexchange_totalview_itch_v1_9.prefs.resolve_records = Pref.bool("Orderbook Directory Message", show.records, "Cache records and resolve cross-packet lookups")
+omi_tadawul_saudiexchange_totalview_itch_v1_9.prefs.resolve_records = Pref.bool("Store Records", show.records, "Cache records and resolve cross-packet lookups")
 omi_tadawul_saudiexchange_totalview_itch_v1_9.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
 omi_tadawul_saudiexchange_totalview_itch_v1_9.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_tadawul_saudiexchange_totalview_itch_v1_9.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
@@ -285,7 +285,7 @@ tadawul_saudiexchange_totalview_itch_v1_9.conversation.data = function(packet)
   local key = tadawul_saudiexchange_totalview_itch_v1_9.conversation.key(packet)
   local data = tadawul_saudiexchange_totalview_itch_v1_9.conversation.flows[key]
   if data == nil then
-    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, orderbook_directory_message = {}, sequence = { next = nil, frames = {} } }
+    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, orderbook_directory_message = {}, add_order_message = {}, sequence = { next = nil, frames = {} } }
     tadawul_saudiexchange_totalview_itch_v1_9.conversation.flows[key] = data
   end
   return data
@@ -1324,6 +1324,57 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_number.size = 8
 -- Parse: Order Number
 tadawul_saudiexchange_totalview_itch_v1_9.order_number.parse = TvbRange.uint64
 
+-- Lookup: Order Number
+tadawul_saudiexchange_totalview_itch_v1_9.order_number.lookup = function(buffer, offset, packet, parent)
+  local length = tadawul_saudiexchange_totalview_itch_v1_9.order_number.size
+  local range = buffer(offset, length)
+  local value = tadawul_saudiexchange_totalview_itch_v1_9.order_number.parse(range)
+  local display = tadawul_saudiexchange_totalview_itch_v1_9.order_number.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.current = nil
+    tadawul_saudiexchange_totalview_itch_v1_9.orderbook_directory_message.current = nil
+    tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.order_number, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Add Order Message record
+  local record = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(value)]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.current = record
+
+  -- Reach Orderbook Directory Message record through the Orderbook it keeps
+  local through = nil
+  if record ~= nil then
+    through = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.orderbook_directory_message[record.orderbook]
+  end
+  while through ~= nil and through.record_frame > packet.number do
+    through = through.record_previous
+  end
+  tadawul_saudiexchange_totalview_itch_v1_9.orderbook_directory_message.current = through
+  if record ~= nil and record.orderbook ~= nil then
+    display = "Order Number: " .. tostring(record.orderbook) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.order_number, range, value, display)
+
+  if record ~= nil then
+    if record.orderbook ~= nil then
+      local entry_orderbook = tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.orderbook, record.orderbook)
+      tree.set_generated(entry_orderbook)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Order Number
 tadawul_saudiexchange_totalview_itch_v1_9.order_number.display = function(value)
   return "Order Number: "..value
@@ -1661,6 +1712,57 @@ tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.size = 8
 
 -- Parse: Original Order Number
 tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.parse = TvbRange.uint64
+
+-- Lookup: Original Order Number
+tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.lookup = function(buffer, offset, packet, parent)
+  local length = tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.size
+  local range = buffer(offset, length)
+  local value = tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.parse(range)
+  local display = tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.current = nil
+    tadawul_saudiexchange_totalview_itch_v1_9.orderbook_directory_message.current = nil
+    tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.original_order_number, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Add Order Message record
+  local record = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(value)]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.current = record
+
+  -- Reach Orderbook Directory Message record through the Orderbook it keeps
+  local through = nil
+  if record ~= nil then
+    through = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.orderbook_directory_message[record.orderbook]
+  end
+  while through ~= nil and through.record_frame > packet.number do
+    through = through.record_previous
+  end
+  tadawul_saudiexchange_totalview_itch_v1_9.orderbook_directory_message.current = through
+  if record ~= nil and record.orderbook ~= nil then
+    display = "Original Order Number: " .. tostring(record.orderbook) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.original_order_number, range, value, display)
+
+  if record ~= nil then
+    if record.orderbook ~= nil then
+      local entry_orderbook = tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.orderbook, record.orderbook)
+      tree.set_generated(entry_orderbook)
+    end
+  end
+
+  return offset + length, value, record
+end
 
 -- Display: Original Order Number
 tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.display = function(value)
@@ -3649,8 +3751,8 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_replace_message.fields = functio
   -- Nanoseconds: Integer
   index, nanoseconds = tadawul_saudiexchange_totalview_itch_v1_9.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Original Order Number: Integer
-  index, original_order_number = tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.dissect(buffer, index, packet, parent)
+  -- Original Order Number: Integer (record lookup)
+  index, original_order_number, original_order_number_record = tadawul_saudiexchange_totalview_itch_v1_9.original_order_number.lookup(buffer, index, packet, parent)
 
   -- New Order Number: Integer
   index, new_order_number = tadawul_saudiexchange_totalview_itch_v1_9.new_order_number.dissect(buffer, index, packet, parent)
@@ -3663,6 +3765,18 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_replace_message.fields = functio
 
   -- Yield: Integer
   index, yield = tadawul_saudiexchange_totalview_itch_v1_9.scaled_yield.dissect(buffer, index, packet, parent)
+
+  -- File Add Order Message record again by new_order_number
+  if show.records and not packet.visited then
+    local rekeyed = tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.current
+    if rekeyed ~= nil then
+      tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(new_order_number)] = {
+        record_frame = packet.number,
+        record_previous = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(new_order_number)],
+        orderbook = rekeyed.orderbook,
+      }
+    end
+  end
 
   return index
 end
@@ -3707,8 +3821,8 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_delete_message.fields = function
   -- Nanoseconds: Integer
   index, nanoseconds = tadawul_saudiexchange_totalview_itch_v1_9.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Number: Integer
-  index, order_number = tadawul_saudiexchange_totalview_itch_v1_9.order_number.dissect(buffer, index, packet, parent)
+  -- Order Number: Integer (record lookup)
+  index, order_number, order_number_record = tadawul_saudiexchange_totalview_itch_v1_9.order_number.lookup(buffer, index, packet, parent)
 
   return index
 end
@@ -3829,8 +3943,8 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_executed_with_price_message.fiel
   -- Nanoseconds: Integer
   index, nanoseconds = tadawul_saudiexchange_totalview_itch_v1_9.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Number: Integer
-  index, order_number = tadawul_saudiexchange_totalview_itch_v1_9.order_number.dissect(buffer, index, packet, parent)
+  -- Order Number: Integer (record lookup)
+  index, order_number, order_number_record = tadawul_saudiexchange_totalview_itch_v1_9.order_number.lookup(buffer, index, packet, parent)
 
   -- Executed Quantity: Integer
   index, executed_quantity = tadawul_saudiexchange_totalview_itch_v1_9.executed_quantity.dissect(buffer, index, packet, parent)
@@ -3896,8 +4010,8 @@ tadawul_saudiexchange_totalview_itch_v1_9.order_executed_message.fields = functi
   -- Nanoseconds: Integer
   index, nanoseconds = tadawul_saudiexchange_totalview_itch_v1_9.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Number: Integer
-  index, order_number = tadawul_saudiexchange_totalview_itch_v1_9.order_number.dissect(buffer, index, packet, parent)
+  -- Order Number: Integer (record lookup)
+  index, order_number, order_number_record = tadawul_saudiexchange_totalview_itch_v1_9.order_number.lookup(buffer, index, packet, parent)
 
   -- Executed Quantity: Integer
   index, executed_quantity = tadawul_saudiexchange_totalview_itch_v1_9.executed_quantity.dissect(buffer, index, packet, parent)
@@ -3973,6 +4087,15 @@ tadawul_saudiexchange_totalview_itch_v1_9.add_order_message.fields = function(bu
 
   -- Yield: Integer
   index, yield = tadawul_saudiexchange_totalview_itch_v1_9.scaled_yield.dissect(buffer, index, packet, parent)
+
+  -- Cache Add Order Message record by order_number
+  if show.records and not packet.visited then
+    tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(order_number)] = {
+      record_frame = packet.number,
+      record_previous = tadawul_saudiexchange_totalview_itch_v1_9.conversation.current.add_order_message[tostring(order_number)],
+      orderbook = orderbook,
+    }
+  end
 
   return index
 end

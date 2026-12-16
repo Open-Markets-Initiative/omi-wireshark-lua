@@ -8,6 +8,7 @@
 --   Publication: Thursday, July 30, 2026
 --   Model: Nyse.AmexEquities.DepthFeedRequest.Pillar.v1.7
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
+--   Specification: NYSE_Multiple_Markets_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

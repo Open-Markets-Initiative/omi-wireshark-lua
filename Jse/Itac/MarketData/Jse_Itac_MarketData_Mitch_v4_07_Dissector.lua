@@ -184,9 +184,6 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.auction_info_message = ProtoField.new
 omi_jse_itac_marketdata_mitch_v4_07.fields.auction_trade_message = ProtoField.new("Auction Trade Message", "jse.itac.marketdata.mitch.v4.07.auctiontrademessage", ftypes.STRING, nil, nil, nil, "Sent for a trade that results from an auction uncrossing.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.extended_statistics_message = ProtoField.new("Extended Statistics Message", "jse.itac.marketdata.mitch.v4.07.extendedstatisticsmessage", ftypes.STRING, nil, nil, nil, "Disseminates the intraday statistics of an instrument. Values that are not set or have been withdrawn are negative, except Volume and Number of Trades which are zero.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.indicative_quote_info_message = ProtoField.new("Indicative Quote Info Message", "jse.itac.marketdata.mitch.v4.07.indicativequoteinfomessage", ftypes.STRING, nil, nil, nil, "Disseminates the indicative bid and offer of a request for quote.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.login_request_message = ProtoField.new("Login Request Message", "jse.itac.marketdata.mitch.v4.07.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client to log in to the market data gateway.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.login_response_message = ProtoField.new("Login Response Message", "jse.itac.marketdata.mitch.v4.07.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Login Request.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.logout_request_message = ProtoField.new("Logout Request Message", "jse.itac.marketdata.mitch.v4.07.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "Sent by the client to log out of the market data gateway. Carries no fields beyond the message header.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.news_message = ProtoField.new("News Message", "jse.itac.marketdata.mitch.v4.07.newsmessage", ftypes.STRING, nil, nil, nil, "Carries an exchange announcement and the instruments it relates to.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_trade_message = ProtoField.new("Off Book Trade Message", "jse.itac.marketdata.mitch.v4.07.offbooktrademessage", ftypes.STRING, nil, nil, nil, "Sent for a trade agreed away from the order book and reported to the exchange.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.order_book_clear_message = ProtoField.new("Order Book Clear Message", "jse.itac.marketdata.mitch.v4.07.orderbookclearmessage", ftypes.STRING, nil, nil, nil, "Sent to instruct the recipient to discard every order held for an instrument on the named book.")
@@ -195,11 +192,6 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_message = ProtoField.n
 omi_jse_itac_marketdata_mitch_v4_07.fields.order_executed_with_price_size_message = ProtoField.new("Order Executed With Price Size Message", "jse.itac.marketdata.mitch.v4.07.orderexecutedwithpricesizemessage", ftypes.STRING, nil, nil, nil, "Sent when an order on the book executes at a price other than its display price, or when the execution is not printable.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_message = ProtoField.new("Order Modified Message", "jse.itac.marketdata.mitch.v4.07.ordermodifiedmessage", ftypes.STRING, nil, nil, nil, "Sent when the quantity or price of an order on the book changes.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_message = ProtoField.new("Recovery Trade Message", "jse.itac.marketdata.mitch.v4.07.recoverytrademessage", ftypes.STRING, nil, nil, nil, "Sent on the recovery channel in place of the individual trade messages, carrying every trade shape in one layout.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.replay_request_message = ProtoField.new("Replay Request Message", "jse.itac.marketdata.mitch.v4.07.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client on the replay channel to request retransmission of a range of messages.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.replay_response_message = ProtoField.new("Replay Response Message", "jse.itac.marketdata.mitch.v4.07.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Replay Request.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_complete_message = ProtoField.new("Snapshot Complete Message", "jse.itac.marketdata.mitch.v4.07.snapshotcompletemessage", ftypes.STRING, nil, nil, nil, "Sent by the server to mark the end of a snapshot.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_request_message = ProtoField.new("Snapshot Request Message", "jse.itac.marketdata.mitch.v4.07.snapshotrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client on the recovery channel to request a snapshot of current state.")
-omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_response_message = ProtoField.new("Snapshot Response Message", "jse.itac.marketdata.mitch.v4.07.snapshotresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Snapshot Request.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.statistics_message = ProtoField.new("Statistics Message", "jse.itac.marketdata.mitch.v4.07.statisticsmessage", ftypes.STRING, nil, nil, nil, "Disseminates the opening or closing price of an instrument.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_message = ProtoField.new("Symbol Directory Message", "jse.itac.marketdata.mitch.v4.07.symboldirectorymessage", ftypes.STRING, nil, nil, nil, "Disseminates the reference data of each instrument carried on the feed. The six fields from Leg 1 Symbol onward are published only on the derivative market data groups; on the equity market data groups the message ends after Corporate Action.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_message = ProtoField.new("Symbol Status Message", "jse.itac.marketdata.mitch.v4.07.symbolstatusmessage", ftypes.STRING, nil, nil, nil, "Disseminates a change in the trading status of an instrument.")
@@ -207,6 +199,16 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.system_event_message = ProtoField.new
 omi_jse_itac_marketdata_mitch_v4_07.fields.time_message = ProtoField.new("Time Message", "jse.itac.marketdata.mitch.v4.07.timemessage", ftypes.STRING, nil, nil, nil, "Sent for every second in which at least one application message is generated. All subsequent messages carry a nanosecond offset from this time.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.top_of_book_message = ProtoField.new("Top Of Book Message", "jse.itac.marketdata.mitch.v4.07.topofbookmessage", ftypes.STRING, nil, nil, nil, "Disseminates the best price on one side of an instrument for recipients that do not maintain an order by order book.")
 omi_jse_itac_marketdata_mitch_v4_07.fields.trade_message = ProtoField.new("Trade Message", "jse.itac.marketdata.mitch.v4.07.trademessage", ftypes.STRING, nil, nil, nil, "Sent for a trade that does not result from an order resting on a displayed order book.")
+
+-- Jse Itac MarketData 4.07 Session Messages
+omi_jse_itac_marketdata_mitch_v4_07.fields.login_request_message = ProtoField.new("Login Request Message", "jse.itac.marketdata.mitch.v4.07.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client to log in to the market data gateway.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.login_response_message = ProtoField.new("Login Response Message", "jse.itac.marketdata.mitch.v4.07.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Login Request.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.logout_request_message = ProtoField.new("Logout Request Message", "jse.itac.marketdata.mitch.v4.07.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "Sent by the client to log out of the market data gateway. Carries no fields beyond the message header.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.replay_request_message = ProtoField.new("Replay Request Message", "jse.itac.marketdata.mitch.v4.07.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client on the replay channel to request retransmission of a range of messages.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.replay_response_message = ProtoField.new("Replay Response Message", "jse.itac.marketdata.mitch.v4.07.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Replay Request.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_complete_message = ProtoField.new("Snapshot Complete Message", "jse.itac.marketdata.mitch.v4.07.snapshotcompletemessage", ftypes.STRING, nil, nil, nil, "Sent by the server to mark the end of a snapshot.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_request_message = ProtoField.new("Snapshot Request Message", "jse.itac.marketdata.mitch.v4.07.snapshotrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the client on the recovery channel to request a snapshot of current state.")
+omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_response_message = ProtoField.new("Snapshot Response Message", "jse.itac.marketdata.mitch.v4.07.snapshotresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by the server in response to a Snapshot Request.")
 
 -- Jse Itac MarketData Mitch 4.07 Generated Fields
 omi_jse_itac_marketdata_mitch_v4_07.fields.message_index = ProtoField.new("Message Index", "jse.itac.marketdata.mitch.v4.07.messageindex", ftypes.UINT16)
@@ -246,6 +248,7 @@ local show = {}
 -- Jse Itac MarketData Mitch 4.07 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -253,6 +256,7 @@ show.indexes = true
 -- Register Jse Itac MarketData Mitch 4.07 Show Options
 omi_jse_itac_marketdata_mitch_v4_07.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_jse_itac_marketdata_mitch_v4_07.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_jse_itac_marketdata_mitch_v4_07.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_jse_itac_marketdata_mitch_v4_07.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_jse_itac_marketdata_mitch_v4_07.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_jse_itac_marketdata_mitch_v4_07.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -271,6 +275,9 @@ function omi_jse_itac_marketdata_mitch_v4_07.prefs_changed()
   end
   if show.padding ~= omi_jse_itac_marketdata_mitch_v4_07.prefs.show_padding then
     show.padding = omi_jse_itac_marketdata_mitch_v4_07.prefs.show_padding
+  end
+  if show.session_messages ~= omi_jse_itac_marketdata_mitch_v4_07.prefs.show_session_messages then
+    show.session_messages = omi_jse_itac_marketdata_mitch_v4_07.prefs.show_session_messages
   end
   if show.structs ~= omi_jse_itac_marketdata_mitch_v4_07.prefs.show_structs then
     show.structs = omi_jse_itac_marketdata_mitch_v4_07.prefs.show_structs
@@ -6282,7 +6289,7 @@ end
 
 -- Dissect: Snapshot Complete Message
 jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_complete_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.fields(buffer, offset, packet, parent)
@@ -6340,7 +6347,7 @@ end
 
 -- Dissect: Snapshot Response Message
 jse_itac_marketdata_mitch_v4_07.snapshot_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_response_message.fields(buffer, offset, packet, parent)
@@ -6394,7 +6401,7 @@ end
 
 -- Dissect: Replay Response Message
 jse_itac_marketdata_mitch_v4_07.replay_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.replay_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.replay_response_message.fields(buffer, offset, packet, parent)
@@ -6436,7 +6443,7 @@ end
 
 -- Dissect: Login Response Message
 jse_itac_marketdata_mitch_v4_07.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.login_response_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.login_response_message.fields(buffer, offset, packet, parent)
@@ -6539,7 +6546,7 @@ end
 
 -- Dissect: Snapshot Request Message
 jse_itac_marketdata_mitch_v4_07.snapshot_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.snapshot_request_message.fields(buffer, offset, packet, parent)
@@ -6590,7 +6597,7 @@ end
 
 -- Dissect: Replay Request Message
 jse_itac_marketdata_mitch_v4_07.replay_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.replay_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.replay_request_message.fields(buffer, offset, packet, parent)
@@ -6636,7 +6643,7 @@ end
 
 -- Dissect: Login Request Message
 jse_itac_marketdata_mitch_v4_07.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_jse_itac_marketdata_mitch_v4_07.fields.login_request_message, buffer(offset, 0))
     local index = jse_itac_marketdata_mitch_v4_07.login_request_message.fields(buffer, offset, packet, parent)

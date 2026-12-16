@@ -182,14 +182,16 @@ omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.unit_header = ProtoF
 -- Lseg TradeEcho Mifid2PostTradeReplay 29.2.1 Application Messages
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.instrument_directory_message = ProtoField.new("Instrument Directory Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.instrumentdirectorymessage", ftypes.STRING, nil, nil, nil, "Used to disseminate a limited set of data for all configured instrument types on the real-time channels")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.instrument_status_message = ProtoField.new("Instrument Status Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.instrumentstatusmessage", ftypes.STRING, nil, nil, nil, "Should a specific instrument be subject to individual status change, such as suspension or halt, this will be communicated by the instrument status message")
+omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.mifid_ii_trade_report_message = ProtoField.new("Mifid Ii Trade Report Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.mifidiitradereportmessage", ftypes.STRING, nil, nil, nil, "Sent to report the MiFID compliant details of a privately negotiated trade")
+omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.statistics_message = ProtoField.new("Statistics Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.statisticsmessage", ftypes.STRING, nil, nil, nil, "Contains a set of statistics that are updated frequently, usually as a result of executions")
+omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.system_event_message = ProtoField.new("System Event Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.systemeventmessage", ftypes.STRING, nil, nil, nil, "Broadcast at the start and end of day on TRADEcho. Session transition is advertised via one system event message for all instruments allocated to the same multicast channel")
+
+-- Lseg TradeEcho Mifid2PostTradeReplay 29.2.1 Session Messages
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
-omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.mifid_ii_trade_report_message = ProtoField.new("Mifid Ii Trade Report Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.mifidiitradereportmessage", ftypes.STRING, nil, nil, nil, "Sent to report the MiFID compliant details of a privately negotiated trade")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_and_recovery_complete_message = ProtoField.new("Replay And Recovery Complete Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.replayandrecoverycompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate the successful completion of servicing a message replay or a recovery request.")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_request_message = ProtoField.new("Replay Request Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request a retransmission of messages on the replay channel.")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_response_message = ProtoField.new("Replay Response Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to respond to a retransmission request on the replay channel.")
-omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.statistics_message = ProtoField.new("Statistics Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.statisticsmessage", ftypes.STRING, nil, nil, nil, "Contains a set of statistics that are updated frequently, usually as a result of executions")
-omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.system_event_message = ProtoField.new("System Event Message", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.systemeventmessage", ftypes.STRING, nil, nil, nil, "Broadcast at the start and end of day on TRADEcho. Session transition is advertised via one system event message for all instruments allocated to the same multicast channel")
 
 -- Lseg TradeEcho Mifid2PostTradeReplay Gtp 29.2.1 Generated Fields
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.message_index = ProtoField.new("Message Index", "lseg.tradeecho.mifid2posttradereplay.gtp.v29.2.1.messageindex", ftypes.UINT16)
@@ -228,6 +230,7 @@ local show = {}
 -- Lseg TradeEcho Mifid2PostTradeReplay Gtp 29.2.1 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -235,6 +238,7 @@ show.indexes = true
 -- Register Lseg TradeEcho Mifid2PostTradeReplay Gtp 29.2.1 Show Options
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -253,6 +257,9 @@ function omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs_changed()
   end
   if show.padding ~= omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_padding then
     show.padding = omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_session_messages then
+    show.session_messages = omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_structs then
     show.structs = omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.prefs.show_structs
@@ -6460,7 +6467,7 @@ end
 
 -- Dissect: Replay And Recovery Complete Message
 lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
@@ -6515,7 +6522,7 @@ end
 
 -- Dissect: Replay Response Message
 lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_response_message, buffer(offset, 0))
     local index = lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_response_message.fields(buffer, offset, packet, parent)
@@ -6558,7 +6565,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.login_response_message, buffer(offset, 0))
     local index = lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.login_response_message.fields(buffer, offset, packet, parent)
@@ -6609,7 +6616,7 @@ end
 
 -- Dissect: Replay Request Message
 lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.replay_request_message, buffer(offset, 0))
     local index = lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.replay_request_message.fields(buffer, offset, packet, parent)
@@ -6651,7 +6658,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.fields.login_request_message, buffer(offset, 0))
     local index = lseg_tradeecho_mifid2posttradereplay_gtp_v29_2_1.login_request_message.fields(buffer, offset, packet, parent)

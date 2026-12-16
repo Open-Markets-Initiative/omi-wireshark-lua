@@ -75,6 +75,9 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.efp_volume = ProtoField.new("Efp Vo
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.efs_volume = ProtoField.new("Efs Volume", "ice.icefutures.mdf.impact.v1.1.51.efsvolume", ftypes.INT32)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_day = ProtoField.new("End Day", "ice.icefutures.mdf.impact.v1.1.51.endday", ftypes.INT16)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_month = ProtoField.new("End Month", "ice.icefutures.mdf.impact.v1.1.51.endmonth", ftypes.INT16, nil, nil, nil, "Month range 1-12")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_settlement_price_with_deal_price_precision = ProtoField.new("End Of Day Settlement Price With Deal Price Precision", "ice.icefutures.mdf.impact.v1.1.51.endofdaysettlementpricewithdealpriceprecision", ftypes.INT64, nil, nil, nil, "DealPriceDenominator for the market should be applied to get the real price. This field is kept here for backward compatibility. Client should use the new SettlementPrice field (added in 1.1.23) for better precision. DealPriceDenominator and SettlePriceDenominator might be different for some markets.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_volume = ProtoField.new("End Of Day Volume", "ice.icefutures.mdf.impact.v1.1.51.endofdayvolume", ftypes.INT32)
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_vwap = ProtoField.new("End Of Day Vwap", "ice.icefutures.mdf.impact.v1.1.51.endofdayvwap", ftypes.INT64, nil, nil, nil, "DealPriceDenominator for the market should be applied to get the real price.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_year = ProtoField.new("End Year", "ice.icefutures.mdf.impact.v1.1.51.endyear", ftypes.INT16, nil, nil, nil, "4 digit year")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.endex_status = ProtoField.new("Endex Status", "ice.icefutures.mdf.impact.v1.1.51.endexstatus", ftypes.STRING, nil, nil, nil, "Endex Only Values")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.eur_price = ProtoField.new("Eur Price", "ice.icefutures.mdf.impact.v1.1.51.eurprice", ftypes.INT64, nil, nil, nil, "Obsolete. The price will be published via the Fixing Indicative Price Message.")
@@ -314,18 +317,18 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.add_or_modify_order_message = Proto
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.add_price_level_message = ProtoField.new("Add Price Level Message", "ice.icefutures.mdf.impact.v1.1.51.addpricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should add/insert a price level at the specified position in the book for the given market, and push down the price levels that were previously at or below that position.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.cancelled_trade_message = ProtoField.new("Cancelled Trade Message", "ice.icefutures.mdf.impact.v1.1.51.cancelledtrademessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is cancelled.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.change_price_level_message = ProtoField.new("Change Price Level Message", "ice.icefutures.mdf.impact.v1.1.51.changepricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should update the price level at the specified position in its book for the given market.")
-omi_ice_icefutures_mdf_impact_v1_1_51.fields.close_price_message = ProtoField.new("Close Price Message", "ice.icefutures.mdf.impact.v1.1.51.closepricemessage", ftypes.STRING)
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.close_price_message = ProtoField.new("Close Price Message", "ice.icefutures.mdf.impact.v1.1.51.closepricemessage", ftypes.STRING, nil, nil, nil, "Currently IFLX, IFLL and IFLO support a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.delete_order_message = ProtoField.new("Delete Order Message", "ice.icefutures.mdf.impact.v1.1.51.deleteordermessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should remove the order from its local book.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.delete_price_level_message = ProtoField.new("Delete Price Level Message", "ice.icefutures.mdf.impact.v1.1.51.deletepricelevelmessage", ftypes.STRING, nil, nil, nil, "Upon receipt of this message, client should remove the price level at the specified position in its book for the given market.")
-omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_market_summary_message = ProtoField.new("End Of Day Market Summary Message", "ice.icefutures.mdf.impact.v1.1.51.endofdaymarketsummarymessage", ftypes.STRING, nil, nil, nil, "The message is streamed to client when market is closed and settlement price is available for the current trading day.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_market_summary_message = ProtoField.new("End Of Day Market Summary Message", "ice.icefutures.mdf.impact.v1.1.51.endofdaymarketsummarymessage", ftypes.STRING, nil, nil, nil, "The message is streamed to client when market is closed, and settlement price is available for the current trading day. This message is supported for both options and non-options markets.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.fixing_indicative_price_message = ProtoField.new("Fixing Indicative Price Message", "ice.icefutures.mdf.impact.v1.1.51.fixingindicativepricemessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and is disseminated at the end of the final auction when the final price is published")
-omi_ice_icefutures_mdf_impact_v1_1_51.fields.fixing_lockdown_message = ProtoField.new("Fixing Lockdown Message", "ice.icefutures.mdf.impact.v1.1.51.fixinglockdownmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.")
-omi_ice_icefutures_mdf_impact_v1_1_51.fields.fixing_transition_message = ProtoField.new("Fixing Transition Message", "ice.icefutures.mdf.impact.v1.1.51.fixingtransitionmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.fixing_lockdown_message = ProtoField.new("Fixing Lockdown Message", "ice.icefutures.mdf.impact.v1.1.51.fixinglockdownmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.fixing_transition_message = ProtoField.new("Fixing Transition Message", "ice.icefutures.mdf.impact.v1.1.51.fixingtransitionmessage", ftypes.STRING, nil, nil, nil, "This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.fragment_wrapper_message = ProtoField.new("Fragment Wrapper Message", "ice.icefutures.mdf.impact.v1.1.51.fragmentwrappermessage", ftypes.STRING, nil, nil, nil, "When multicast messages become too large to fit within a single packet, their serialized content will be split into byte fragments and sent within this Fragment Wrapper Message")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.index_prices_message = ProtoField.new("Index Prices Message", "ice.icefutures.mdf.impact.v1.1.51.indexpricesmessage", ftypes.STRING, nil, nil, nil, "The exchange sends out Marker/Index Prices when there is an update")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.interval_price_limit_notification_message = ProtoField.new("Interval Price Limit Notification Message", "ice.icefutures.mdf.impact.v1.1.51.intervalpricelimitnotificationmessage", ftypes.STRING, nil, nil, nil, "Interval Price Limit (IPL) might be enabled for certain markets. IPL check is to prevent sudden movements (in both directions) in the market during a short period of time.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.investigated_trade_message = ProtoField.new("Investigated Trade Message", "ice.icefutures.mdf.impact.v1.1.51.investigatedtrademessage", ftypes.STRING, nil, nil, nil, "This message is sent when a trade is put under investigation or the investigation is completed. Client can use the market ID and order ID to find and flag the original trade if needed.")
-omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_event_message = ProtoField.new("Market Event Message", "ice.icefutures.mdf.impact.v1.1.51.marketeventmessage", ftypes.STRING, nil, nil, nil, "End of Day Market Summary Message")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_event_message = ProtoField.new("Market Event Message", "ice.icefutures.mdf.impact.v1.1.51.marketeventmessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_snapshot_message = ProtoField.new("Market Snapshot Message", "ice.icefutures.mdf.impact.v1.1.51.marketsnapshotmessage", ftypes.STRING, nil, nil, nil, "The market snapshot message is the same for full order depth and price level snapshot channel.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_snapshot_order_message = ProtoField.new("Market Snapshot Order Message", "ice.icefutures.mdf.impact.v1.1.51.marketsnapshotordermessage", ftypes.STRING, nil, nil, nil, "This message is for orders in snapshot only. It is different from the order message for incremental updates.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_snapshot_price_level_message = ProtoField.new("Market Snapshot Price Level Message", "ice.icefutures.mdf.impact.v1.1.51.marketsnapshotpricelevelmessage", ftypes.STRING, nil, nil, nil, "This message is for price level in snapshot only.")
@@ -607,7 +610,7 @@ ice_icefutures_mdf_impact_v1_1_51.aggressor_side.display = function(value)
   end
 
   if value == " " then
-    return "Aggressor Side: None (<whitespace>)"
+    return "Aggressor Side: No Aggressor (<whitespace>)"
   end
   if value == "1" then
     return "Aggressor Side: Buy (1)"
@@ -1656,6 +1659,93 @@ ice_icefutures_mdf_impact_v1_1_51.end_month.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
+-- End Of Day Settlement Price With Deal Price Precision: DealPriceDenominator for the market should
+-- be applied to get the real price. This field is kept here for backward compatibility. Client
+-- should use the new SettlementPrice field (added in 1.1.23) for better precision.
+-- DealPriceDenominator and SettlePriceDenominator might be different for some markets.
+
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision = {}
+
+-- Size: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.size = 8
+
+-- Parse: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.parse = TvbRange.int64
+
+-- Display: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.display = function(value)
+  return "End Of Day Settlement Price With Deal Price Precision: "..value
+end
+
+-- Dissect: End Of Day Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_settlement_price_with_deal_price_precision, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- End Of Day Volume
+
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume = {}
+
+-- Size: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.size = 4
+
+-- Parse: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.parse = TvbRange.int
+
+-- Display: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.display = function(value)
+  return "End Of Day Volume: "..value
+end
+
+-- Dissect: End Of Day Volume
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- End Of Day Vwap: DealPriceDenominator for the market should be applied to get the real price.
+
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap = {}
+
+-- Size: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.size = 8
+
+-- Parse: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.parse = TvbRange.int64
+
+-- Display: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.display = function(value)
+  return "End Of Day Vwap: "..value
+end
+
+-- Dissect: End Of Day Vwap
+ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.parse(range)
+  local display = ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_of_day_vwap, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- End Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_51.end_year = {}
@@ -2597,14 +2687,11 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_side.display = function(value)
     return "Hedge Side: No Value"
   end
 
-  if value == " " then
-    return "Hedge Side: None (<whitespace>)"
-  end
   if value == "1" then
-    return "Hedge Side: Bid (1)"
+    return "Hedge Side: Buy (1)"
   end
   if value == "2" then
-    return "Hedge Side: Offer (2)"
+    return "Hedge Side: Sell (2)"
   end
 
   return "Hedge Side: Unknown("..value..")"
@@ -4138,14 +4225,11 @@ ice_icefutures_mdf_impact_v1_1_51.leg_side.display = function(value)
     return "Leg Side: No Value"
   end
 
-  if value == " " then
-    return "Leg Side: None (<whitespace>)"
-  end
   if value == "1" then
-    return "Leg Side: Bid (1)"
+    return "Leg Side: Buy (1)"
   end
   if value == "2" then
-    return "Leg Side: Offer (2)"
+    return "Leg Side: Sell (2)"
   end
 
   return "Leg Side: Unknown("..value..")"
@@ -8971,7 +9055,8 @@ end
 
 -----------------------------------------------------------------------
 -- Fixing Lockdown Message: This message supports ICE Benchmark Administration’s (IBA) electronic
--- Gold Auction and it is disseminated when there is a transition of the fixing market.
+-- Gold and Silver Auction and it is disseminated at the end of each auction round, and again once
+-- the auction end, and the final price is published.
 
 ice_icefutures_mdf_impact_v1_1_51.fixing_lockdown_message = {}
 
@@ -9062,7 +9147,7 @@ end
 
 -----------------------------------------------------------------------
 -- Fixing Transition Message: This message supports ICE Benchmark Administration’s (IBA) electronic
--- Gold Auction and it is disseminated when there is a transition of the fixing market.
+-- Gold and Silver Auction and it is disseminated when there is a transition of the fixing market.
 
 ice_icefutures_mdf_impact_v1_1_51.fixing_transition_message = {}
 
@@ -11393,7 +11478,7 @@ ice_icefutures_mdf_impact_v1_1_51.pre_open_price_indicator_message.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Market Event Message: End of Day Market Summary Message
+-- Market Event Message
 
 ice_icefutures_mdf_impact_v1_1_51.market_event_message = {}
 
@@ -11443,23 +11528,24 @@ ice_icefutures_mdf_impact_v1_1_51.market_event_message.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- End Of Day Market Summary Message: The message is streamed to client when market is closed and
--- settlement price is available for the current trading day.
+-- End Of Day Market Summary Message: The message is streamed to client when market is closed, and
+-- settlement price is available for the current trading day. This message is supported for both
+-- options and non-options markets.
 
 ice_icefutures_mdf_impact_v1_1_51.end_of_day_market_summary_message = {}
 
 -- Size: End Of Day Market Summary Message
 ice_icefutures_mdf_impact_v1_1_51.end_of_day_market_summary_message.size =
   ice_icefutures_mdf_impact_v1_1_51.market_id.size + 
-  ice_icefutures_mdf_impact_v1_1_51.volume.size + 
+  ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.size + 
   ice_icefutures_mdf_impact_v1_1_51.block_volume.size + 
   ice_icefutures_mdf_impact_v1_1_51.efs_volume.size + 
   ice_icefutures_mdf_impact_v1_1_51.efp_volume.size + 
   ice_icefutures_mdf_impact_v1_1_51.opening_price.size + 
   ice_icefutures_mdf_impact_v1_1_51.high.size + 
   ice_icefutures_mdf_impact_v1_1_51.low.size + 
-  ice_icefutures_mdf_impact_v1_1_51.vwap.size + 
-  ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.size + 
+  ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.size + 
+  ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.size + 
   ice_icefutures_mdf_impact_v1_1_51.open_interest.size + 
   ice_icefutures_mdf_impact_v1_1_51.message_date_time.size + 
   ice_icefutures_mdf_impact_v1_1_51.settlement_price.size
@@ -11476,8 +11562,8 @@ ice_icefutures_mdf_impact_v1_1_51.end_of_day_market_summary_message.fields = fun
   -- Market Id: Numeric
   index, market_id = ice_icefutures_mdf_impact_v1_1_51.market_id.dissect(buffer, index, packet, parent)
 
-  -- Volume: Numeric
-  index, volume = ice_icefutures_mdf_impact_v1_1_51.volume.dissect(buffer, index, packet, parent)
+  -- End Of Day Volume: Numeric
+  index, end_of_day_volume = ice_icefutures_mdf_impact_v1_1_51.end_of_day_volume.dissect(buffer, index, packet, parent)
 
   -- Block Volume: Numeric
   index, block_volume = ice_icefutures_mdf_impact_v1_1_51.block_volume.dissect(buffer, index, packet, parent)
@@ -11497,11 +11583,11 @@ ice_icefutures_mdf_impact_v1_1_51.end_of_day_market_summary_message.fields = fun
   -- Low: Numeric
   index, low = ice_icefutures_mdf_impact_v1_1_51.low.dissect(buffer, index, packet, parent)
 
-  -- Vwap: Numeric
-  index, vwap = ice_icefutures_mdf_impact_v1_1_51.vwap.dissect(buffer, index, packet, parent)
+  -- End Of Day Vwap: Numeric
+  index, end_of_day_vwap = ice_icefutures_mdf_impact_v1_1_51.end_of_day_vwap.dissect(buffer, index, packet, parent)
 
-  -- Settlement Price With Deal Price Precision: Numeric
-  index, settlement_price_with_deal_price_precision = ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.dissect(buffer, index, packet, parent)
+  -- End Of Day Settlement Price With Deal Price Precision: Numeric
+  index, end_of_day_settlement_price_with_deal_price_precision = ice_icefutures_mdf_impact_v1_1_51.end_of_day_settlement_price_with_deal_price_precision.dissect(buffer, index, packet, parent)
 
   -- Open Interest: Numeric
   index, open_interest = ice_icefutures_mdf_impact_v1_1_51.open_interest.dissect(buffer, index, packet, parent)
@@ -11667,7 +11753,13 @@ ice_icefutures_mdf_impact_v1_1_51.settlement_price_message.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Close Price Message
+-- Close Price Message: Currently IFLX, IFLL and IFLO support a close price published thru the
+-- iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an
+-- anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’
+-- settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the
+-- front end systems for IFLX. All exchange web reports will display close price as Last traded
+-- price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it
+-- does today.
 
 ice_icefutures_mdf_impact_v1_1_51.close_price_message = {}
 

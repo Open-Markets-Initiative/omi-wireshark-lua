@@ -188,14 +188,16 @@ omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.unit_header = ProtoField.n
 -- Lseg Lse Mifid2PostTradeRecovery 27.3 Application Messages
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_directory_extended_message = ProtoField.new("Instrument Directory Extended Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.instrumentdirectoryextendedmessage", ftypes.STRING, nil, nil, nil, "Used to disseminate reference data information of equity instruments.")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.instrument_status_message = ProtoField.new("Instrument Status Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.instrumentstatusmessage", ftypes.STRING, nil, nil, nil, "Used to communicate scheduled and unscheduled session changes. When sent in the recovery channel, used to indicate the current trading status of an instrument.")
+omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_ii_trade_message = ProtoField.new("Mifid Ii Trade Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.mifidiitrademessage", ftypes.STRING, nil, nil, nil, "Sent to represent different types of MiFID compliant trades published by markets.")
+omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.statistics_snapshot_message = ProtoField.new("Statistics Snapshot Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.statisticssnapshotmessage", ftypes.STRING, nil, nil, nil, "A snapshot of an instrument's statistics that is used for recovery.")
+omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.system_event_message = ProtoField.new("System Event Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.systemeventmessage", ftypes.STRING, nil, nil, nil, "Sent to indicate the start and end of the day.")
+
+-- Lseg Lse Mifid2PostTradeRecovery 27.3 Session Messages
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_request_message = ProtoField.new("Login Request Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to log in to the replay or recovery channel.")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_response_message = ProtoField.new("Login Response Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.loginresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to accept or reject a login request to the replay or recovery channel.")
-omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.mifid_ii_trade_message = ProtoField.new("Mifid Ii Trade Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.mifidiitrademessage", ftypes.STRING, nil, nil, nil, "Sent to represent different types of MiFID compliant trades published by markets.")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_request_message = ProtoField.new("Recovery Request Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.recoveryrequestmessage", ftypes.STRING, nil, nil, nil, "Used by the client to request data on the recovery channel.")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_response_message = ProtoField.new("Recovery Response Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.recoveryresponsemessage", ftypes.STRING, nil, nil, nil, "Used by the server to respond to a snapshot request on the Snapshot channel.")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.replay_and_recovery_complete_message = ProtoField.new("Replay And Recovery Complete Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.replayandrecoverycompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate the successful completion of servicing a message replay or a recovery request.")
-omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.statistics_snapshot_message = ProtoField.new("Statistics Snapshot Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.statisticssnapshotmessage", ftypes.STRING, nil, nil, nil, "A snapshot of an instrument's statistics that is used for recovery.")
-omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.system_event_message = ProtoField.new("System Event Message", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.systemeventmessage", ftypes.STRING, nil, nil, nil, "Sent to indicate the start and end of the day.")
 
 -- Lseg Lse Mifid2PostTradeRecovery Gtp 27.3 Generated Fields
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.message_index = ProtoField.new("Message Index", "lseg.lse.mifid2posttraderecovery.gtp.v27.3.messageindex", ftypes.UINT16)
@@ -234,6 +236,7 @@ local show = {}
 -- Lseg Lse Mifid2PostTradeRecovery Gtp 27.3 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
@@ -241,6 +244,7 @@ show.indexes = true
 -- Register Lseg Lse Mifid2PostTradeRecovery Gtp 27.3 Show Options
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -259,6 +263,9 @@ function omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs_changed()
   end
   if show.padding ~= omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_padding then
     show.padding = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_session_messages then
+    show.session_messages = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_structs then
     show.structs = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.prefs.show_structs
@@ -6295,7 +6302,7 @@ end
 
 -- Dissect: Replay And Recovery Complete Message
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.replay_and_recovery_complete_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.replay_and_recovery_complete_message.fields(buffer, offset, packet, parent)
@@ -6350,7 +6357,7 @@ end
 
 -- Dissect: Recovery Response Message
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_response_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_response_message.fields(buffer, offset, packet, parent)
@@ -6393,7 +6400,7 @@ end
 
 -- Dissect: Login Response Message
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_response_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_response_message.fields(buffer, offset, packet, parent)
@@ -6463,7 +6470,7 @@ end
 
 -- Dissect: Recovery Request Message
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.recovery_request_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.recovery_request_message.fields(buffer, offset, packet, parent)
@@ -6505,7 +6512,7 @@ end
 
 -- Dissect: Login Request Message
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.login_request_message, buffer(offset, 0))
     local index = lseg_lse_mifid2posttraderecovery_gtp_v27_3.login_request_message.fields(buffer, offset, packet, parent)

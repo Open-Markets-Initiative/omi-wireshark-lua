@@ -119,7 +119,7 @@ grep "nyse.amexoptions.topfeed.pillar.v1.2.k.symbol" Nyse.AmexOptions.TopFeed.Pi
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.marketid" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.systemid" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.exchangecode" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
-grep "nyse.amexoptions.topfeed.pillar.v1.2.k.pricescalecode" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.symbolpricescalecode" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.securitytype" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.lotsize" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.prevcloseprice" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json

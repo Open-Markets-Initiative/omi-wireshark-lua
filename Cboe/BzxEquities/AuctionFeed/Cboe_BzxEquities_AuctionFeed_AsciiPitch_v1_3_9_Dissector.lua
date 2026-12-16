@@ -37,21 +37,21 @@ local cboe_bzxequities_auctionfeed_asciipitch_v1_3_9 = {}
 
 -- Cboe BzxEquities AuctionFeed AsciiPitch 1.3.9 Fields
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_only_price_long = ProtoField.new("Auction Only Price Long", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.auctiononlypricelong", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders.")
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_only_price_short = ProtoField.new("Auction Only Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.auctiononlypriceshort", ftypes.UINT64, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders.")
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_only_price_short = ProtoField.new("Auction Only Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.auctiononlypriceshort", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_type = ProtoField.new("Auction Type", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.auctiontype", ftypes.STRING)
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.buy_shares = ProtoField.new("Buy Shares", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.buyshares", ftypes.UINT64, nil, nil, nil, "Number of shares on buy side at the Reference Price. Shares matched for Cboe Market Close session.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.debug_packet = ProtoField.new("Debug Packet", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.debugpacket", ftypes.STRING, nil, nil, nil, "Debug packets are intended to provide human readable text that may aid in debugging problems.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.indicative_price_long = ProtoField.new("Indicative Price Long", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.indicativepricelong", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book and the continuous book would match.")
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.indicative_price_short = ProtoField.new("Indicative Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.indicativepriceshort", ftypes.UINT64, nil, nil, nil, "Price at which the auction book and the continuous book would match.")
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.indicative_price_short = ProtoField.new("Indicative Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.indicativepriceshort", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book and the continuous book would match.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.login_accepted_packet = ProtoField.new("Login Accepted Packet", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.loginacceptedpacket", ftypes.STRING, nil, nil, nil, "The Soup 2.0 server sends a Login Accepted Packet in response to receiving a valid Login Request from the client.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.login_rejected_packet = ProtoField.new("Login Rejected Packet", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.loginrejectedpacket", ftypes.STRING, nil, nil, nil, "The Soup 2.0 server sends this packet in response to an invalid Login Request Packet from the client.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.login_request_packet = ProtoField.new("Login Request Packet", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.loginrequestpacket", ftypes.STRING, nil, nil, nil, "The Soup 2.0 client must send a Login Request Packet immediately upon establishing a new TCP/IP socket connection to the server.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.packet_type = ProtoField.new("Packet Type", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.packettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.password = ProtoField.new("Password", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.price_long = ProtoField.new("Price Long", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.pricelong", ftypes.DOUBLE, nil, nil, nil, "Auction price. Price of the CMC match.")
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.price_short = ProtoField.new("Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.priceshort", ftypes.UINT64, nil, nil, nil, "Auction price or CMC match price.")
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.price_short = ProtoField.new("Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.priceshort", ftypes.DOUBLE, nil, nil, nil, "Auction price or CMC match price.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reference_price_long = ProtoField.new("Reference Price Long", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.referencepricelong", ftypes.DOUBLE, nil, nil, nil, "BBO Collared auction price.")
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reference_price_short = ProtoField.new("Reference Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.referencepriceshort", ftypes.UINT64, nil, nil, nil, "BBO Collared auction price.")
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reference_price_short = ProtoField.new("Reference Price Short", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.referencepriceshort", ftypes.DOUBLE, nil, nil, nil, "BBO Collared auction price.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.requestedsequencenumber", ftypes.STRING, nil, nil, nil, "Specifies the next sequence number in ASCII the client wants to receive upon connection, or 0 to start receiving the most recently generated message.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.requested_session = ProtoField.new("Requested Session", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.9.requestedsession", ftypes.STRING, nil, nil, nil, "Specifies the session the client would like to log into, or all blanks to log into the currently active session.")
@@ -319,29 +319,36 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short = {}
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.size = 10
 
 -- Display: Auction Only Price Short
-cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.display = function(value)
-  return "Auction Only Price Short: "..value
+cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.size):string(), 4)
+
+  if text == nil then
+    return "Auction Only Price Short: "..tostring(value)
+  end
+
+  return "Auction Only Price Short: "..text
 end
 
 -- Dissect: Auction Only Price Short
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
+    value = 0
     tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_only_price_short, range, value, "Auction Only Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.auction_only_price_short, range, value, "Auction Only Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.experts.not_a_number, "Auction Only Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.auction_only_price_short.display(value, buffer, offset, packet, parent)
 
@@ -483,29 +490,36 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short = {}
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.size = 10
 
 -- Display: Indicative Price Short
-cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.display = function(value)
-  return "Indicative Price Short: "..value
+cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.size):string(), 4)
+
+  if text == nil then
+    return "Indicative Price Short: "..tostring(value)
+  end
+
+  return "Indicative Price Short: "..text
 end
 
 -- Dissect: Indicative Price Short
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
+    value = 0
     tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.indicative_price_short, range, value, "Indicative Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.indicative_price_short, range, value, "Indicative Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.experts.not_a_number, "Indicative Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.indicative_price_short.display(value, buffer, offset, packet, parent)
 
@@ -635,29 +649,36 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short = {}
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.size = 10
 
 -- Display: Price Short
-cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.display = function(value)
-  return "Price Short: "..value
+cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.size):string(), 4)
+
+  if text == nil then
+    return "Price Short: "..tostring(value)
+  end
+
+  return "Price Short: "..text
 end
 
 -- Dissect: Price Short
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
+    value = 0
     tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.price_short, range, value, "Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.price_short, range, value, "Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.price_short.display(value, buffer, offset, packet, parent)
 
@@ -722,29 +743,36 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short = {}
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.size = 10
 
 -- Display: Reference Price Short
-cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.display = function(value)
-  return "Reference Price Short: "..value
+cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.size):string(), 4)
+
+  if text == nil then
+    return "Reference Price Short: "..tostring(value)
+  end
+
+  return "Reference Price Short: "..text
 end
 
 -- Dissect: Reference Price Short
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
+    value = 0
     tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reference_price_short, range, value, "Reference Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.fields.reference_price_short, range, value, "Reference Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.experts.not_a_number, "Reference Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_9.reference_price_short.display(value, buffer, offset, packet, parent)
 

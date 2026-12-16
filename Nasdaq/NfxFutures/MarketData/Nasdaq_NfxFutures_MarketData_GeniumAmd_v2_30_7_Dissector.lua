@@ -6,7 +6,7 @@
 --   Version: 2.30.7
 --   Publication: Friday, November 17, 2017
 --   Model: Nasdaq.NfxFutures.MarketData.GeniumAmd.v2.30.7
---   Specification: Nasdaq AMD Market Data (2017-11).pdf
+--   Specification: NFX Genium INET AMD Protocol (a2.30.7).pdf
 --
 -- Script:
 --   Compiler: 2.0

@@ -7,6 +7,7 @@
 --   Publication: Monday, September 1, 2025
 --   Model: 24X.24XEquities.Memo.Sbe.v1.13
 --   Specification: MEMO SBE (US Equities)-v1.13a.pdf
+--   Specification: MEMX-TCP-v1_2.pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -79,7 +80,7 @@ omi_n24x_24xequities_memo_sbe_v1_13.fields.login_request_message = ProtoField.ne
 omi_n24x_24xequities_memo_sbe_v1_13.fields.lower_than_price = ProtoField.new("Lower Than Price", "24x.24xequities.memo.sbe.v1.13.lowerthanprice", ftypes.DOUBLE, nil, nil, nil, "LowerThanPrice")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "24x.24xequities.memo.sbe.v1.13.masscancelrejectreason", ftypes.UINT8, nil, nil, nil, "RejectReason")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "24x.24xequities.memo.sbe.v1.13.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
-omi_n24x_24xequities_memo_sbe_v1_13.fields.message_count = ProtoField.new("Message Count", "24x.24xequities.memo.sbe.v1.13.messagecount", ftypes.UINT64, nil, nil, nil, "The number of messages which were sent in the replay")
+omi_n24x_24xequities_memo_sbe_v1_13.fields.message_count = ProtoField.new("Message Count", "24x.24xequities.memo.sbe.v1.13.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.message_length = ProtoField.new("Message Length", "24x.24xequities.memo.sbe.v1.13.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.message_type = ProtoField.new("Message Type", "24x.24xequities.memo.sbe.v1.13.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.min_qty = ProtoField.new("Min Qty", "24x.24xequities.memo.sbe.v1.13.minqty", ftypes.UINT32, nil, nil, nil, "MinQty")
@@ -154,6 +155,10 @@ omi_n24x_24xequities_memo_sbe_v1_13.fields.client_packet = ProtoField.new("Clien
 omi_n24x_24xequities_memo_sbe_v1_13.fields.common_header = ProtoField.new("Common Header", "24x.24xequities.memo.sbe.v1.13.commonheader", ftypes.STRING, nil, nil, nil, "Tcp Common Header")
 omi_n24x_24xequities_memo_sbe_v1_13.fields.sbe_header = ProtoField.new("Sbe Header", "24x.24xequities.memo.sbe.v1.13.sbeheader", ftypes.STRING)
 omi_n24x_24xequities_memo_sbe_v1_13.fields.server_packet = ProtoField.new("Server Packet", "24x.24xequities.memo.sbe.v1.13.serverpacket", ftypes.STRING, nil, nil, nil, "24X Tcp packet sent by 24X to the firm")
+
+-- 24X 24XEquities Memo 1.13 Session Messages
+omi_n24x_24xequities_memo_sbe_v1_13.fields.end_of_session_message = ProtoField.new("End Of Session Message", "24x.24xequities.memo.sbe.v1.13.endofsessionmessage", ftypes.BYTES, nil, nil, nil, "No additional messages will be received on the previously active session once this message has been received")
+omi_n24x_24xequities_memo_sbe_v1_13.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "24x.24xequities.memo.sbe.v1.13.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Heartbeats are sent from the client to the server, and the server to the client periodically")
 
 -- 24X 24XEquities Memo 1.13 Application Messages
 omi_n24x_24xequities_memo_sbe_v1_13.fields.execution_report_canceled_message = ProtoField.new("Execution Report Canceled Message", "24x.24xequities.memo.sbe.v1.13.executionreportcanceledmessage", ftypes.STRING, nil, nil, nil, "ExecutionReport_CanceledMessage")
@@ -1675,10 +1680,10 @@ end
 n24x_24xequities_memo_sbe_v1_13.message_count = {}
 
 -- Size: Message Count
-n24x_24xequities_memo_sbe_v1_13.message_count.size = 8
+n24x_24xequities_memo_sbe_v1_13.message_count.size = 4
 
 -- Parse: Message Count
-n24x_24xequities_memo_sbe_v1_13.message_count.parse = TvbRange.uint64
+n24x_24xequities_memo_sbe_v1_13.message_count.parse = TvbRange.uint
 
 -- Display: Message Count
 n24x_24xequities_memo_sbe_v1_13.message_count.display = function(value)
@@ -3399,27 +3404,20 @@ end
 
 n24x_24xequities_memo_sbe_v1_13.token = {}
 
--- Size: Token
-n24x_24xequities_memo_sbe_v1_13.token.size = 1
-
--- Parse: Token
-n24x_24xequities_memo_sbe_v1_13.token.parse = TvbRange.string
-
 -- Display: Token
 n24x_24xequities_memo_sbe_v1_13.token.display = function(value)
   return "Token: "..value
 end
 
--- Dissect: Token
-n24x_24xequities_memo_sbe_v1_13.token.dissect = function(buffer, offset, packet, parent)
-  local length = n24x_24xequities_memo_sbe_v1_13.token.size
-  local range = buffer(offset, length)
-  local value = n24x_24xequities_memo_sbe_v1_13.token.parse(range)
-  local display = n24x_24xequities_memo_sbe_v1_13.token.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Token
+n24x_24xequities_memo_sbe_v1_13.token.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = n24x_24xequities_memo_sbe_v1_13.token.display(value, packet, parent, size)
 
   tree.add(parent, omi_n24x_24xequities_memo_sbe_v1_13.fields.token, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -5882,7 +5880,7 @@ end
 n24x_24xequities_memo_sbe_v1_13.replay_complete_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Count: 8 Byte Unsigned Fixed Width Integer
+  -- Message Count: 4 Byte Unsigned Fixed Width Integer
   index, message_count = n24x_24xequities_memo_sbe_v1_13.message_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -5992,6 +5990,26 @@ n24x_24xequities_memo_sbe_v1_13.replay_begin_message.dissect = function(buffer, 
     -- Skip element, add fields directly
     return n24x_24xequities_memo_sbe_v1_13.replay_begin_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-----------------------------------------------------------------------
+-- End Of Session Message: No additional messages will be received on the previously active session
+-- once this message has been received
+
+n24x_24xequities_memo_sbe_v1_13.end_of_session_message = {}
+
+-- Display: End Of Session Message
+n24x_24xequities_memo_sbe_v1_13.end_of_session_message.display = function(packet, parent, length)
+  return "End Of Session Message"
+end
+
+
+-- Dissect: End Of Session Message
+n24x_24xequities_memo_sbe_v1_13.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  local display = n24x_24xequities_memo_sbe_v1_13.end_of_session_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -----------------------------------------------------------------------
@@ -6121,15 +6139,37 @@ n24x_24xequities_memo_sbe_v1_13.login_accepted_message.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
+-- Heartbeat Message: Heartbeats are sent from the client to the server, and the server to the
+-- client periodically
+
+n24x_24xequities_memo_sbe_v1_13.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+n24x_24xequities_memo_sbe_v1_13.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+n24x_24xequities_memo_sbe_v1_13.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = n24x_24xequities_memo_sbe_v1_13.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by 24X to the firm, dispatched on the message type
 
 n24x_24xequities_memo_sbe_v1_13.server_data = {}
 
 -- Dispatch: Server Data
 n24x_24xequities_memo_sbe_v1_13.server_data.dispatch = {
+  [0] = n24x_24xequities_memo_sbe_v1_13.heartbeat_message.dissect,
   [1] = n24x_24xequities_memo_sbe_v1_13.login_accepted_message.dissect,
   [2] = n24x_24xequities_memo_sbe_v1_13.login_rejected_message.dissect,
   [3] = n24x_24xequities_memo_sbe_v1_13.start_of_session_message.dissect,
+  [4] = n24x_24xequities_memo_sbe_v1_13.end_of_session_message.dissect,
   [5] = n24x_24xequities_memo_sbe_v1_13.replay_begin_message.dissect,
   [6] = n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.dissect,
   [7] = n24x_24xequities_memo_sbe_v1_13.replay_complete_message.dissect,
@@ -6215,7 +6255,7 @@ n24x_24xequities_memo_sbe_v1_13.server_packet.dissect = function(buffer, packet,
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Server Data: Runtime Type with 10 branches
+  -- Server Data: Runtime Type with 12 branches
   index = n24x_24xequities_memo_sbe_v1_13.server_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -6889,10 +6929,18 @@ end
 
 n24x_24xequities_memo_sbe_v1_13.login_request_message = {}
 
--- Size: Login Request Message
-n24x_24xequities_memo_sbe_v1_13.login_request_message.size =
-  n24x_24xequities_memo_sbe_v1_13.token_type.size + 
-  n24x_24xequities_memo_sbe_v1_13.token.size
+-- Calculate size of: Login Request Message
+n24x_24xequities_memo_sbe_v1_13.login_request_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + n24x_24xequities_memo_sbe_v1_13.token_type.size
+
+  -- Parse runtime size of: Token
+  local message_length = buffer(offset + index - 3, 2):uint()
+  index = index + message_length - 1
+
+  return index
+end
 
 -- Display: Login Request Message
 n24x_24xequities_memo_sbe_v1_13.login_request_message.display = function(packet, parent, length)
@@ -6906,8 +6954,14 @@ n24x_24xequities_memo_sbe_v1_13.login_request_message.fields = function(buffer, 
   -- Token Type: 1 Byte Ascii String
   index, token_type = n24x_24xequities_memo_sbe_v1_13.token_type.dissect(buffer, index, packet, parent)
 
-  -- Token: 1 Byte Ascii String
-  index, token = n24x_24xequities_memo_sbe_v1_13.token.dissect(buffer, index, packet, parent)
+  -- Dependency element: Message Length
+  local message_length = buffer(offset - 2, 2):uint()
+
+  -- Runtime Size Of: Token
+  local size_of_token = message_length - 1
+
+  -- Token: 0 Byte Ascii String
+  index, token = n24x_24xequities_memo_sbe_v1_13.token.dissect(buffer, index, packet, parent, size_of_token)
 
   return index
 end
@@ -6937,6 +6991,7 @@ n24x_24xequities_memo_sbe_v1_13.client_data = {}
 
 -- Dispatch: Client Data
 n24x_24xequities_memo_sbe_v1_13.client_data.dispatch = {
+  [0] = n24x_24xequities_memo_sbe_v1_13.heartbeat_message.dissect,
   [100] = n24x_24xequities_memo_sbe_v1_13.login_request_message.dissect,
   [101] = n24x_24xequities_memo_sbe_v1_13.replay_request_message.dissect,
   [102] = n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.dissect,
@@ -6974,7 +7029,7 @@ n24x_24xequities_memo_sbe_v1_13.client_packet.dissect = function(buffer, packet,
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Client Data: Runtime Type with 5 branches
+  -- Client Data: Runtime Type with 6 branches
   index = n24x_24xequities_memo_sbe_v1_13.client_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -7157,6 +7212,11 @@ n24x_24xequities_memo_sbe_v1_13.client_packet.fingerprint = function(buffer)
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Request Message
   if message_type == 100 then
     return true
@@ -7177,35 +7237,9 @@ n24x_24xequities_memo_sbe_v1_13.client_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Unsequenced Message: carries the application messages, which tell this protocol from others sharing the session framing
+  -- Unsequenced Message
   if message_type == 104 then
-    if buffer:len() < 6 then
-      return false
-    end
-
-    local template_id = buffer(5, 1):uint()
-
-    -- New Order Single Message
-    if template_id == 1 then
-      return true
-    end
-
-    -- Order Cancel Replace Request Message
-    if template_id == 2 then
-      return true
-    end
-
-    -- Order Cancel Request Message
-    if template_id == 3 then
-      return true
-    end
-
-    -- Mass Cancel Request Message
-    if template_id == 4 then
-      return true
-    end
-
-    return false
+    return true
   end
 
   return false
@@ -7219,6 +7253,11 @@ n24x_24xequities_memo_sbe_v1_13.server_packet.fingerprint = function(buffer)
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Accepted Message
   if message_type == 1 then
     return true
@@ -7231,6 +7270,11 @@ n24x_24xequities_memo_sbe_v1_13.server_packet.fingerprint = function(buffer)
 
   -- Start Of Session Message
   if message_type == 3 then
+    return true
+  end
+
+  -- End Of Session Message
+  if message_type == 4 then
     return true
   end
 

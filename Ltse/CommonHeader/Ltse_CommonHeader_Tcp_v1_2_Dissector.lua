@@ -39,7 +39,7 @@ omi_ltse_commonheader_tcp_v1_2.fields.block_length = ProtoField.new("Block Lengt
 omi_ltse_commonheader_tcp_v1_2.fields.count = ProtoField.new("Count", "ltse.commonheader.tcp.v1.2.count", ftypes.UINT32, nil, nil, nil, "Total number of messages to include in the replay")
 omi_ltse_commonheader_tcp_v1_2.fields.login_reject_code = ProtoField.new("Login Reject Code", "ltse.commonheader.tcp.v1.2.loginrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
 omi_ltse_commonheader_tcp_v1_2.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "ltse.commonheader.tcp.v1.2.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
-omi_ltse_commonheader_tcp_v1_2.fields.message_count = ProtoField.new("Message Count", "ltse.commonheader.tcp.v1.2.messagecount", ftypes.UINT64, nil, nil, nil, "The number of messages which were sent in the replay")
+omi_ltse_commonheader_tcp_v1_2.fields.message_count = ProtoField.new("Message Count", "ltse.commonheader.tcp.v1.2.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_ltse_commonheader_tcp_v1_2.fields.message_length = ProtoField.new("Message Length", "ltse.commonheader.tcp.v1.2.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
 omi_ltse_commonheader_tcp_v1_2.fields.message_type = ProtoField.new("Message Type", "ltse.commonheader.tcp.v1.2.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_ltse_commonheader_tcp_v1_2.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "ltse.commonheader.tcp.v1.2.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "The first requested sequence number")
@@ -63,6 +63,8 @@ omi_ltse_commonheader_tcp_v1_2.fields.sbe_header = ProtoField.new("Sbe Header", 
 omi_ltse_commonheader_tcp_v1_2.fields.sbe_message = ProtoField.new("Sbe Message", "ltse.commonheader.tcp.v1.2.sbemessage", ftypes.STRING)
 
 -- Ltse CommonHeader 1.2 Session Messages
+omi_ltse_commonheader_tcp_v1_2.fields.end_of_session_message = ProtoField.new("End Of Session Message", "ltse.commonheader.tcp.v1.2.endofsessionmessage", ftypes.BYTES, nil, nil, nil, "No additional messages will be received on the previously active session once this message has been received")
+omi_ltse_commonheader_tcp_v1_2.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "ltse.commonheader.tcp.v1.2.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Heartbeats are sent from the client to the server, and the server to the client periodically")
 omi_ltse_commonheader_tcp_v1_2.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "ltse.commonheader.tcp.v1.2.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
 omi_ltse_commonheader_tcp_v1_2.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "ltse.commonheader.tcp.v1.2.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
 omi_ltse_commonheader_tcp_v1_2.fields.login_request_message = ProtoField.new("Login Request Message", "ltse.commonheader.tcp.v1.2.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
@@ -274,10 +276,10 @@ end
 ltse_commonheader_tcp_v1_2.message_count = {}
 
 -- Size: Message Count
-ltse_commonheader_tcp_v1_2.message_count.size = 8
+ltse_commonheader_tcp_v1_2.message_count.size = 4
 
 -- Parse: Message Count
-ltse_commonheader_tcp_v1_2.message_count.parse = TvbRange.uint64
+ltse_commonheader_tcp_v1_2.message_count.parse = TvbRange.uint
 
 -- Display: Message Count
 ltse_commonheader_tcp_v1_2.message_count.display = function(value)
@@ -337,6 +339,7 @@ ltse_commonheader_tcp_v1_2.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 ltse_commonheader_tcp_v1_2.message_type.labels = {
+  [0] = "Message Type: Heartbeat (0)",
   [100] = "Message Type: Login Request (100)",
   [101] = "Message Type: Replay Request (101)",
   [102] = "Message Type: Replay All Request (102)",
@@ -640,27 +643,20 @@ end
 
 ltse_commonheader_tcp_v1_2.token = {}
 
--- Size: Token
-ltse_commonheader_tcp_v1_2.token.size = 1
-
--- Parse: Token
-ltse_commonheader_tcp_v1_2.token.parse = TvbRange.string
-
 -- Display: Token
 ltse_commonheader_tcp_v1_2.token.display = function(value)
   return "Token: "..value
 end
 
--- Dissect: Token
-ltse_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, parent)
-  local length = ltse_commonheader_tcp_v1_2.token.size
-  local range = buffer(offset, length)
-  local value = ltse_commonheader_tcp_v1_2.token.parse(range)
-  local display = ltse_commonheader_tcp_v1_2.token.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Token
+ltse_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = ltse_commonheader_tcp_v1_2.token.display(value, packet, parent, size)
 
   tree.add(parent, omi_ltse_commonheader_tcp_v1_2.fields.token, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -1069,7 +1065,7 @@ end
 ltse_commonheader_tcp_v1_2.replay_complete_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Count: 8 Byte Unsigned Fixed Width Integer
+  -- Message Count: 4 Byte Unsigned Fixed Width Integer
   index, message_count = ltse_commonheader_tcp_v1_2.message_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -1179,6 +1175,26 @@ ltse_commonheader_tcp_v1_2.replay_begin_message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     return ltse_commonheader_tcp_v1_2.replay_begin_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-----------------------------------------------------------------------
+-- End Of Session Message: No additional messages will be received on the previously active session
+-- once this message has been received
+
+ltse_commonheader_tcp_v1_2.end_of_session_message = {}
+
+-- Display: End Of Session Message
+ltse_commonheader_tcp_v1_2.end_of_session_message.display = function(packet, parent, length)
+  return "End Of Session Message"
+end
+
+
+-- Dissect: End Of Session Message
+ltse_commonheader_tcp_v1_2.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  local display = ltse_commonheader_tcp_v1_2.end_of_session_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -----------------------------------------------------------------------
@@ -1505,10 +1521,18 @@ end
 
 ltse_commonheader_tcp_v1_2.login_request_message = {}
 
--- Size: Login Request Message
-ltse_commonheader_tcp_v1_2.login_request_message.size =
-  ltse_commonheader_tcp_v1_2.token_type.size + 
-  ltse_commonheader_tcp_v1_2.token.size
+-- Calculate size of: Login Request Message
+ltse_commonheader_tcp_v1_2.login_request_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + ltse_commonheader_tcp_v1_2.token_type.size
+
+  -- Parse runtime size of: Token
+  local message_length = buffer(offset + index - 3, 2):uint()
+  index = index + message_length - 1
+
+  return index
+end
 
 -- Display: Login Request Message
 ltse_commonheader_tcp_v1_2.login_request_message.display = function(packet, parent, length)
@@ -1522,8 +1546,14 @@ ltse_commonheader_tcp_v1_2.login_request_message.fields = function(buffer, offse
   -- Token Type: 1 Byte Ascii String
   index, token_type = ltse_commonheader_tcp_v1_2.token_type.dissect(buffer, index, packet, parent)
 
-  -- Token: 1 Byte Ascii String
-  index, token = ltse_commonheader_tcp_v1_2.token.dissect(buffer, index, packet, parent)
+  -- Dependency element: Message Length
+  local message_length = buffer(offset - 2, 2):uint()
+
+  -- Runtime Size Of: Token
+  local size_of_token = message_length - 1
+
+  -- Token: 0 Byte Ascii String
+  index, token = ltse_commonheader_tcp_v1_2.token.dissect(buffer, index, packet, parent, size_of_token)
 
   return index
 end
@@ -1547,12 +1577,33 @@ ltse_commonheader_tcp_v1_2.login_request_message.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
+-- Heartbeat Message: Heartbeats are sent from the client to the server, and the server to the
+-- client periodically
+
+ltse_commonheader_tcp_v1_2.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+ltse_commonheader_tcp_v1_2.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+ltse_commonheader_tcp_v1_2.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = ltse_commonheader_tcp_v1_2.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
 -- Data: Branch
 
 ltse_commonheader_tcp_v1_2.data = {}
 
 -- Dispatch: Data
 ltse_commonheader_tcp_v1_2.data.dispatch = {
+  [0] = ltse_commonheader_tcp_v1_2.heartbeat_message.dissect,
   [100] = ltse_commonheader_tcp_v1_2.login_request_message.dissect,
   [101] = ltse_commonheader_tcp_v1_2.replay_request_message.dissect,
   [102] = ltse_commonheader_tcp_v1_2.replay_all_request_message.dissect,
@@ -1561,6 +1612,7 @@ ltse_commonheader_tcp_v1_2.data.dispatch = {
   [1] = ltse_commonheader_tcp_v1_2.login_accepted_message.dissect,
   [2] = ltse_commonheader_tcp_v1_2.login_rejected_message.dissect,
   [3] = ltse_commonheader_tcp_v1_2.start_of_session_message.dissect,
+  [4] = ltse_commonheader_tcp_v1_2.end_of_session_message.dissect,
   [5] = ltse_commonheader_tcp_v1_2.replay_begin_message.dissect,
   [6] = ltse_commonheader_tcp_v1_2.replay_rejected_message.dissect,
   [7] = ltse_commonheader_tcp_v1_2.replay_complete_message.dissect,
@@ -1599,7 +1651,7 @@ end
 ltse_commonheader_tcp_v1_2.common_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 16 values
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
   index, message_type = ltse_commonheader_tcp_v1_2.message_type.dissect(buffer, index, packet, parent)
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -1646,7 +1698,7 @@ ltse_commonheader_tcp_v1_2.packet.dissect = function(buffer, packet, parent)
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Data: Runtime Type with 15 branches
+  -- Data: Runtime Type with 17 branches
   index = ltse_commonheader_tcp_v1_2.data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -1711,6 +1763,11 @@ ltse_commonheader_tcp_v1_2.packet.fingerprint = function(buffer)
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Request Message
   if message_type == 100 then
     return true
@@ -1748,6 +1805,11 @@ ltse_commonheader_tcp_v1_2.packet.fingerprint = function(buffer)
 
   -- Start Of Session Message
   if message_type == 3 then
+    return true
+  end
+
+  -- End Of Session Message
+  if message_type == 4 then
     return true
   end
 

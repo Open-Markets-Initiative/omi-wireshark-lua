@@ -7,7 +7,7 @@
 --   Since: 2.41.79
 --   Publication: Thursday, September 17, 2026
 --   Model: Cboe.C2Options.MulticastDepthOfBook.Pitch.v2.41.80
---   Specification: technical-specifications-cboe-titanium-us-equitiesoptions-multicast-pitch-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -367,8 +367,8 @@ cboe_c2options_multicastdepthofbook_pitch_v2_41_80.auction_only_price.dissect = 
 end
 
 -----------------------------------------------------------------------
--- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V =
--- Volatility Opening.
+-- Auction Type: B = Bats Auction Mechanism (BAM) (EDGX Only) or AIM (C1 Only), S = Solicitation
+-- Auction Mechanism (C1 Only), T = Step Up Mechanism (SUM), A = SUM All or None.
 
 cboe_c2options_multicastdepthofbook_pitch_v2_41_80.auction_type = {}
 
@@ -380,14 +380,10 @@ cboe_c2options_multicastdepthofbook_pitch_v2_41_80.auction_type.parse = TvbRange
 
 -- Display: Auction Type
 cboe_c2options_multicastdepthofbook_pitch_v2_41_80.auction_type.labels = {
-  ["O"] = "Auction Type: Opening Auction (O)",
-  ["C"] = "Auction Type: Closing Auction (C)",
-  ["G"] = "Auction Type: Gth Opening (G)",
-  ["H"] = "Auction Type: Halt Auction (H)",
-  ["I"] = "Auction Type: Ipo Auction (I)",
-  ["M"] = "Auction Type: Cboe Market Close (M)",
-  ["V"] = "Auction Type: Volitility Auction (V)",
-  ["P"] = "Auction Type: Periodic Auction (P)",
+  ["B"] = "Auction Type: Bats Auction Mechanism Bam Edgx Only Or Aim C 1 Only (B)",
+  ["S"] = "Auction Type: Solicitation Auction Mechanism (S)",
+  ["T"] = "Auction Type: Step Up Mechanism Sum (T)",
+  ["A"] = "Auction Type: Sum All Or None (A)",
 }
 
 cboe_c2options_multicastdepthofbook_pitch_v2_41_80.auction_type.display = function(value)

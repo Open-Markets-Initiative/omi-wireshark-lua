@@ -41,12 +41,12 @@ omi_siac_opra_output_obi_v6_3_a.fields.administrative_message_type = ProtoField.
 omi_siac_opra_output_obi_v6_3_a.fields.bbo_indicator = ProtoField.new("Bbo Indicator", "siac.opra.output.obi.v6.3.a.bboindicator", ftypes.STRING, nil, nil, nil, "Indicates the effect the new quote has on the Best Bid and/or the Best Offer.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_bid_and_offer_appendage = ProtoField.new("Best Bid And Offer Appendage", "siac.opra.output.obi.v6.3.a.bestbidandofferappendage", ftypes.STRING)
 omi_siac_opra_output_obi_v6_3_a.fields.best_bid_appendage = ProtoField.new("Best Bid Appendage", "siac.opra.output.obi.v6.3.a.bestbidappendage", ftypes.STRING)
-omi_siac_opra_output_obi_v6_3_a.fields.best_bid_denominator_code = ProtoField.new("Best Bid Denominator Code", "siac.opra.output.obi.v6.3.a.bestbiddenominatorcode", ftypes.STRING, nil, nil, nil, "The Bed Bid Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.")
+omi_siac_opra_output_obi_v6_3_a.fields.best_bid_denominator_code = ProtoField.new("Best Bid Denominator Code", "siac.opra.output.obi.v6.3.a.bestbiddenominatorcode", ftypes.STRING, nil, nil, nil, "The Best Bid Price Denominator Code field indicates the position of the floating decimal point within the Best Bid Price field.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_bid_participant_id = ProtoField.new("Best Bid Participant Id", "siac.opra.output.obi.v6.3.a.bestbidparticipantid", ftypes.STRING, nil, nil, nil, "Identifies the participant that entered the Best Bid.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_bid_price = ProtoField.new("Best Bid Price", "siac.opra.output.obi.v6.3.a.bestbidprice", ftypes.INT32, nil, nil, nil, "Represents the best price at which a buyer is willing to buy an option.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_bid_size = ProtoField.new("Best Bid Size", "siac.opra.output.obi.v6.3.a.bestbidsize", ftypes.UINT32, nil, nil, nil, "The Best Bid Size identifies the number of contracts being bought for an option at the Best Bid price.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_offer_appendage = ProtoField.new("Best Offer Appendage", "siac.opra.output.obi.v6.3.a.bestofferappendage", ftypes.STRING)
-omi_siac_opra_output_obi_v6_3_a.fields.best_offer_denominator_code = ProtoField.new("Best Offer Denominator Code", "siac.opra.output.obi.v6.3.a.bestofferdenominatorcode", ftypes.STRING, nil, nil, nil, "The Bed OFFER Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.")
+omi_siac_opra_output_obi_v6_3_a.fields.best_offer_denominator_code = ProtoField.new("Best Offer Denominator Code", "siac.opra.output.obi.v6.3.a.bestofferdenominatorcode", ftypes.STRING, nil, nil, nil, "The Best Offer Price Denominator Code field indicates the position of the floating decimal point within the Best Offer Price field.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_offer_participant_id = ProtoField.new("Best Offer Participant Id", "siac.opra.output.obi.v6.3.a.bestofferparticipantid", ftypes.STRING, nil, nil, nil, "Identifies the participant that entered the Best Bid.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_offer_price = ProtoField.new("Best Offer Price", "siac.opra.output.obi.v6.3.a.bestofferprice", ftypes.INT32, nil, nil, nil, "Represents the best price at which a seller is offering to sell an option.")
 omi_siac_opra_output_obi_v6_3_a.fields.best_offer_size = ProtoField.new("Best Offer Size", "siac.opra.output.obi.v6.3.a.bestoffersize", ftypes.UINT32, nil, nil, nil, "The Best Offer Size identifies the number of contracts being bought for an option at the Best Offer price.")
@@ -74,7 +74,7 @@ omi_siac_opra_output_obi_v6_3_a.fields.expiration_month = ProtoField.new("Expira
 omi_siac_opra_output_obi_v6_3_a.fields.expiration_year = ProtoField.new("Expiration Year", "siac.opra.output.obi.v6.3.a.expirationyear", ftypes.UINT8, nil, nil, nil, "Contains Hex 0x00 to 0x63 (decimal 0 to 99). Represents the year, starting with year 2000.")
 omi_siac_opra_output_obi_v6_3_a.fields.high_price = ProtoField.new("High Price", "siac.opra.output.obi.v6.3.a.highprice", ftypes.INT32, nil, nil, nil, "Represents the highest price paid for an option during the trading day.")
 omi_siac_opra_output_obi_v6_3_a.fields.index_value = ProtoField.new("Index Value", "siac.opra.output.obi.v6.3.a.indexvalue", ftypes.INT32, nil, nil, nil, "Contains the index value using last sale values of index components.")
-omi_siac_opra_output_obi_v6_3_a.fields.index_value_denominator_code = ProtoField.new("Index Value Denominator Code", "siac.opra.output.obi.v6.3.a.indexvaluedenominatorcode", ftypes.STRING, nil, nil, nil, "Contains the index value using last sale values of index components.")
+omi_siac_opra_output_obi_v6_3_a.fields.index_value_denominator_code = ProtoField.new("Index Value Denominator Code", "siac.opra.output.obi.v6.3.a.indexvaluedenominatorcode", ftypes.STRING, nil, nil, nil, "The Index Value Denominator Code field indicates the position of the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value fields.")
 omi_siac_opra_output_obi_v6_3_a.fields.last_price = ProtoField.new("Last Price", "siac.opra.output.obi.v6.3.a.lastprice", ftypes.INT32, nil, nil, nil, "Represents the last price paid for an option during the trading day.")
 omi_siac_opra_output_obi_v6_3_a.fields.long_equity_and_index_quote_category = ProtoField.new("Long Equity And Index Quote Category", "siac.opra.output.obi.v6.3.a.longequityandindexquotecategory", ftypes.STRING, nil, nil, nil, "Long Equity And Index Quote Message")
 omi_siac_opra_output_obi_v6_3_a.fields.long_equity_and_index_quote_message_type = ProtoField.new("Long Equity And Index Quote Message Type", "siac.opra.output.obi.v6.3.a.longequityandindexquotemessagetype", ftypes.STRING)
@@ -409,8 +409,8 @@ siac_opra_output_obi_v6_3_a.bbo_indicator.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Best Bid Denominator Code: The Bed Bid Denominator Code field indicates the position of the
--- floating decimal point within the Best Bid Price field.
+-- Best Bid Denominator Code: The Best Bid Price Denominator Code field indicates the position of
+-- the floating decimal point within the Best Bid Price field.
 
 siac_opra_output_obi_v6_3_a.best_bid_denominator_code = {}
 
@@ -559,8 +559,8 @@ siac_opra_output_obi_v6_3_a.best_bid_size.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Best Offer Denominator Code: The Bed OFFER Denominator Code field indicates the position of the
--- floating decimal point within the Best Offer Price field.
+-- Best Offer Denominator Code: The Best Offer Price Denominator Code field indicates the position
+-- of the floating decimal point within the Best Offer Price field.
 
 siac_opra_output_obi_v6_3_a.best_offer_denominator_code = {}
 
@@ -1325,8 +1325,9 @@ siac_opra_output_obi_v6_3_a.index_value.dissect = function(buffer, offset, packe
 end
 
 -----------------------------------------------------------------------
--- Index Value Denominator Code: Contains the index value using last sale values of index
--- components.
+-- Index Value Denominator Code: The Index Value Denominator Code field indicates the position of
+-- the floating decimal point within either the Index Value, Bid Index Value, or Offer Index Value
+-- fields.
 
 siac_opra_output_obi_v6_3_a.index_value_denominator_code = {}
 

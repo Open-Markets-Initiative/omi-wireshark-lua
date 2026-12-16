@@ -151,7 +151,7 @@ grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.symbol" Nyse.AmexOptions.DeepFeed.
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.marketid" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.systemid" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.exchangecode" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
-grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.pricescalecode" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.symbolpricescalecode" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.securitytype" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.lotsize" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.prevcloseprice" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json

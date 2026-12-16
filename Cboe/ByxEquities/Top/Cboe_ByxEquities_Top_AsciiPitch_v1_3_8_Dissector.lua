@@ -7,7 +7,7 @@
 --   Publication: Wednesday, January 15, 2025
 --   Model: Cboe.ByxEquities.Top.AsciiPitch.v1.3.8
 --   Specification: Cboe US Equities TOP Specification.pdf
---   Specification: technical-specifications-cboe-titanium-us-equities-top-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-equities-top-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

@@ -1,0 +1,4218 @@
+-----------------------------------------------------------------------
+-- Cboe C2Options Complex Pitch v2.1.75 Lua Wireshark Dissector
+--
+-- Protocol:
+--   Organization: Chicago Board Options Exchange
+--   Version: 2.1.75
+--   Publication: Monday, December 14, 2026
+--   Model: Cboe.C2Options.Complex.Pitch.v2.1.75
+--   Specification: technical-specifications-cboe-titanium-u-s-options-complex-multicast-pitch-specification.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-----------------------------------------------------------------------
+
+-- Cboe C2Options Complex Pitch 2.1.75 Protocol
+local omi_cboe_c2options_complex_pitch_v2_1_75 = Proto("Omi.Cboe.C2Options.Complex.Pitch.v2.1.75", "Cboe C2Options Complex Pitch 2.1.75")
+
+-- Protocol table
+local cboe_c2options_complex_pitch_v2_1_75 = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- Cboe C2Options Complex Pitch 2.1.75 Fields
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_end_offset = ProtoField.new("Auction End Offset", "cboe.c2options.complex.pitch.v2.1.75.auctionendoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last timestamp.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_id = ProtoField.new("Auction Id", "cboe.c2options.complex.pitch.v2.1.75.auctionid", ftypes.UINT64, nil, nil, nil, "Day specific identifier assigned to this auction.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.c2options.complex.pitch.v2.1.75.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Not used for complex series. Will contain zero value.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_type = ProtoField.new("Auction Type", "cboe.c2options.complex.pitch.v2.1.75.auctiontype", ftypes.STRING, nil, nil, nil, "G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.buy_contracts = ProtoField.new("Buy Contracts", "cboe.c2options.complex.pitch.v2.1.75.buycontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Buy interest at the Indicative Price.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.canceled_quantity_long = ProtoField.new("Canceled Quantity Long", "cboe.c2options.complex.pitch.v2.1.75.canceledquantitylong", ftypes.UINT32, nil, nil, nil, "Instrument quantity canceled.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.canceled_quantity_short = ProtoField.new("Canceled Quantity Short", "cboe.c2options.complex.pitch.v2.1.75.canceledquantityshort", ftypes.UINT16, nil, nil, nil, "Instrument quantity canceled.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.client_id = ProtoField.new("Client Id", "cboe.c2options.complex.pitch.v2.1.75.clientid", ftypes.STRING, nil, nil, nil, "Optional user specified value attributed to this quote. Space filled otherwise.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_id_long = ProtoField.new("Complex Instrument Id Long", "cboe.c2options.complex.pitch.v2.1.75.complexinstrumentidlong", ftypes.STRING, nil, nil, nil, "Complex Instrument Id right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_id_short = ProtoField.new("Complex Instrument Id Short", "cboe.c2options.complex.pitch.v2.1.75.complexinstrumentidshort", ftypes.STRING, nil, nil, nil, "Complex Instrument Id right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_type = ProtoField.new("Complex Instrument Type", "cboe.c2options.complex.pitch.v2.1.75.complexinstrumenttype", ftypes.STRING, nil, nil, nil, "4 character field; each field describes a characteristic. Character 1: Complex Option Type. O = All legs are options, E = One leg is an equity leg. Characters 2-4: Reserved.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_underlying = ProtoField.new("Complex Instrument Underlying", "cboe.c2options.complex.pitch.v2.1.75.complexinstrumentunderlying", ftypes.STRING, nil, nil, nil, "Complex Instrument Underlying right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_leg = ProtoField.new("Complex Leg", "cboe.c2options.complex.pitch.v2.1.75.complexleg", ftypes.STRING, nil, nil, nil, "Repeating leg definition group inside the Complex Instrument Definition Expanded message. Repeats Leg Count times.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_symbol_id = ProtoField.new("Complex Symbol Id", "cboe.c2options.complex.pitch.v2.1.75.complexsymbolid", ftypes.STRING, nil, nil, nil, "Complex Symbol right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.composite_market_bid_price = ProtoField.new("Composite Market Bid Price", "cboe.c2options.complex.pitch.v2.1.75.compositemarketbidprice", ftypes.DOUBLE, nil, nil, nil, "Not used for Complex series. Will contain zero value.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.composite_market_offer_price = ProtoField.new("Composite Market Offer Price", "cboe.c2options.complex.pitch.v2.1.75.compositemarketofferprice", ftypes.DOUBLE, nil, nil, nil, "Not used for Complex series. Will contain zero value.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.customer_indicator = ProtoField.new("Customer Indicator", "cboe.c2options.complex.pitch.v2.1.75.customerindicator", ftypes.STRING, nil, nil, nil, "N = Non-Customer, C = Customer.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.executed_quantity = ProtoField.new("Executed Quantity", "cboe.c2options.complex.pitch.v2.1.75.executedquantity", ftypes.UINT32, nil, nil, nil, "Instrument quantity executed.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.execution_id = ProtoField.new("Execution Id", "cboe.c2options.complex.pitch.v2.1.75.executionid", ftypes.UINT64, nil, nil, nil, "Cboe generated day-unique execution identifier of this execution.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.feed_symbol = ProtoField.new("Feed Symbol", "cboe.c2options.complex.pitch.v2.1.75.feedsymbol", ftypes.STRING, nil, nil, nil, "Symbol right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.gth_trading_status = ProtoField.new("Gth Trading Status", "cboe.c2options.complex.pitch.v2.1.75.gthtradingstatus", ftypes.STRING, nil, nil, nil, "C1 Only. H = Halted, Q = Quote-Only, T = Trading.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.c2options.complex.pitch.v2.1.75.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "SNBBO Collared Volume Maximizing Imbalance Minimizing Price computed on combined Auction-Only and Continuous Book (if any).")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_count = ProtoField.new("Leg Count", "cboe.c2options.complex.pitch.v2.1.75.legcount", ftypes.UINT8, nil, nil, nil, "The number of legs in the complex instrument. The maximum number of legs is 16.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_ratio = ProtoField.new("Leg Ratio", "cboe.c2options.complex.pitch.v2.1.75.legratio", ftypes.INT32, nil, nil, nil, "Leg ratio (positive for buy-side, negative for sell-side). For options this is the number of contracts, for equities this is the number of shares.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_security_type = ProtoField.new("Leg Security Type", "cboe.c2options.complex.pitch.v2.1.75.legsecuritytype", ftypes.STRING, nil, nil, nil, "O = Leg is an Option instrument, E = Leg is an Equity instrument.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_symbol = ProtoField.new("Leg Symbol", "cboe.c2options.complex.pitch.v2.1.75.legsymbol", ftypes.STRING, nil, nil, nil, "Option or Equity Symbol of leg, right padded with spaces.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.length = ProtoField.new("Length", "cboe.c2options.complex.pitch.v2.1.75.length", ftypes.UINT16, nil, nil, nil, "Length of entire block of messages. Includes this header and Message Count messages to follow")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_count = ProtoField.new("Message Count", "cboe.c2options.complex.pitch.v2.1.75.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages to follow this header")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_length = ProtoField.new("Message Length", "cboe.c2options.complex.pitch.v2.1.75.messagelength", ftypes.UINT8, nil, nil, nil, "Current Pitch message length")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_type = ProtoField.new("Message Type", "cboe.c2options.complex.pitch.v2.1.75.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.notification_auction_type = ProtoField.new("Notification Auction Type", "cboe.c2options.complex.pitch.v2.1.75.notificationauctiontype", ftypes.STRING, nil, nil, nil, "C = Complex Order Auction (COA) (or Stop Complex Order Auction (SCOA) effective 01/25/27), S = Complex Solicitation Auction Mechanism, B = Complex AIM, O = COA All or None.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.opening_condition = ProtoField.new("Opening Condition", "cboe.c2options.complex.pitch.v2.1.75.openingcondition", ftypes.STRING, nil, nil, nil, "Not used for Complex series. Will contain zero value.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_id = ProtoField.new("Order Id", "cboe.c2options.complex.pitch.v2.1.75.orderid", ftypes.UINT64, nil, nil, nil, "Day-specific identifier assigned to this order.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.osi_symbol = ProtoField.new("Osi Symbol", "cboe.c2options.complex.pitch.v2.1.75.osisymbol", ftypes.STRING, nil, nil, nil, "OSI Symbol.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.participant_id = ProtoField.new("Participant Id", "cboe.c2options.complex.pitch.v2.1.75.participantid", ftypes.STRING, nil, nil, nil, "Optionally specified. If specified the Executing Broker of firm attributed to this quote. Space filled otherwise.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.quantity_long = ProtoField.new("Quantity Long", "cboe.c2options.complex.pitch.v2.1.75.quantitylong", ftypes.UINT32, nil, nil, nil, "Instrument quantity added to the complex book (may be less than the number entered).")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.quantity_short = ProtoField.new("Quantity Short", "cboe.c2options.complex.pitch.v2.1.75.quantityshort", ftypes.UINT16, nil, nil, nil, "Instrument quantity being added to the complex book (may be less than the number entered).")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reference_price = ProtoField.new("Reference Price", "cboe.c2options.complex.pitch.v2.1.75.referenceprice", ftypes.DOUBLE, nil, nil, nil, "Not used for complex series. Will contain zero value.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.remaining_quantity = ProtoField.new("Remaining Quantity", "cboe.c2options.complex.pitch.v2.1.75.remainingquantity", ftypes.UINT32, nil, nil, nil, "Number of contracts remaining after the execution.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_1 = ProtoField.new("Reserved 1", "cboe.c2options.complex.pitch.v2.1.75.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_2 = ProtoField.new("Reserved 2", "cboe.c2options.complex.pitch.v2.1.75.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_5 = ProtoField.new("Reserved 5", "cboe.c2options.complex.pitch.v2.1.75.reserved5", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.second_reserved_1 = ProtoField.new("Second Reserved 1", "cboe.c2options.complex.pitch.v2.1.75.secondreserved1", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.sell_contracts = ProtoField.new("Sell Contracts", "cboe.c2options.complex.pitch.v2.1.75.sellcontracts", ftypes.UINT32, nil, nil, nil, "Cumulative Sell interest at the Indicative Price.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.sequence = ProtoField.new("Sequence", "cboe.c2options.complex.pitch.v2.1.75.sequence", ftypes.UINT32, nil, nil, nil, "Sequence Number of the first message to follow this header")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.side = ProtoField.new("Side", "cboe.c2options.complex.pitch.v2.1.75.side", ftypes.STRING, nil, nil, nil, "B = Buy, S = Sell.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.side_indicator = ProtoField.new("Side Indicator", "cboe.c2options.complex.pitch.v2.1.75.sideindicator", ftypes.STRING, nil, nil, nil, "B = Buy Order, S = Sell Order.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.signed_price_long = ProtoField.new("Signed Price Long", "cboe.c2options.complex.pitch.v2.1.75.signedpricelong", ftypes.DOUBLE, nil, nil, nil, "The limit order price.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.signed_price_short = ProtoField.new("Signed Price Short", "cboe.c2options.complex.pitch.v2.1.75.signedpriceshort", ftypes.DOUBLE, nil, nil, nil, "The limit order price.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.symbol_condition = ProtoField.new("Symbol Condition", "cboe.c2options.complex.pitch.v2.1.75.symbolcondition", ftypes.STRING, nil, nil, nil, "N = Normal, C = Closing Only.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.time = ProtoField.new("Time", "cboe.c2options.complex.pitch.v2.1.75.time", ftypes.UINT32, nil, nil, nil, "Number of whole seconds elapsed since the start of the current Eastern Time calendar day, derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.time_offset = ProtoField.new("Time Offset", "cboe.c2options.complex.pitch.v2.1.75.timeoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last unit timestamp.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_condition = ProtoField.new("Trade Condition", "cboe.c2options.complex.pitch.v2.1.75.tradecondition", ftypes.STRING, nil, nil, nil, "See Options Trade Condition Codes for details.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.trading_status = ProtoField.new("Trading Status", "cboe.c2options.complex.pitch.v2.1.75.tradingstatus", ftypes.STRING, nil, nil, nil, "H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, T = RTH Trading.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.underlying = ProtoField.new("Underlying", "cboe.c2options.complex.pitch.v2.1.75.underlying", ftypes.STRING, nil, nil, nil, "Symbol of underlying equity right padded with spaces. All spaces if not available or not applicable.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.unit = ProtoField.new("Unit", "cboe.c2options.complex.pitch.v2.1.75.unit", ftypes.UINT8, nil, nil, nil, "Unit that applies to messages included in this header")
+
+-- Cboe C2Options Complex Pitch 2.1.75 Framing
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message = ProtoField.new("Message", "cboe.c2options.complex.pitch.v2.1.75.message", ftypes.STRING)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_header = ProtoField.new("Message Header", "cboe.c2options.complex.pitch.v2.1.75.messageheader", ftypes.STRING)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.packet = ProtoField.new("Packet", "cboe.c2options.complex.pitch.v2.1.75.packet", ftypes.STRING, nil, nil, nil, "Pitch Udp Packet")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.packet_header = ProtoField.new("Packet Header", "cboe.c2options.complex.pitch.v2.1.75.packetheader", ftypes.STRING)
+
+-- Cboe C2Options Complex 2.1.75 Application Messages
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_expanded_message = ProtoField.new("Add Order Expanded Message", "cboe.c2options.complex.pitch.v2.1.75.addorderexpandedmessage", ftypes.STRING, nil, nil, nil, "An Add Order Expanded message represents a newly accepted visible order on the Cboe complex book and carries additional attribution fields (Participant ID, Customer Indicator, Client ID).")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_long_message = ProtoField.new("Add Order Long Message", "cboe.c2options.complex.pitch.v2.1.75.addorderlongmessage", ftypes.STRING, nil, nil, nil, "An Add Order message represents a newly accepted visible order on the Cboe complex book. It includes a day-specific Order Id assigned by Cboe to the complex order.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_short_message = ProtoField.new("Add Order Short Message", "cboe.c2options.complex.pitch.v2.1.75.addordershortmessage", ftypes.STRING, nil, nil, nil, "An Add Order Short message represents a newly accepted visible order on the Cboe complex book whose Price fits in a Binary Signed Short Price and Quantity fits in an unsigned 16-bit integer.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_cancel_message = ProtoField.new("Auction Cancel Message", "cboe.c2options.complex.pitch.v2.1.75.auctioncancelmessage", ftypes.STRING, nil, nil, nil, "Auction Cancel messages are used to disseminate the cancelation of an earlier Auction Notification message as a result of a user cancelation of the original complex auction, a user modification request to change the complex auction price or increase the original complex auction quantity, a fading of the NBBO or to cancel any remaining complex auction quantity from the original Auction Notification following the complex auction termination. A user request to modify the complex auction price or to increase the original complex auction quantity will result in a cancelation of the complex auction followed by a new Auction Notification message. Auction Cancel messages will not be issued for complex auction quantity decrements.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_notification_message = ProtoField.new("Auction Notification Message", "cboe.c2options.complex.pitch.v2.1.75.auctionnotificationmessage", ftypes.STRING, nil, nil, nil, "Auction Notification messages are used to disseminate order details of a complex auction. Auctions will be available for a defined period of time known as the exposure period.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_summary_message = ProtoField.new("Auction Summary Message", "cboe.c2options.complex.pitch.v2.1.75.auctionsummarymessage", ftypes.STRING, nil, nil, nil, "Auction Summary messages are used to disseminate the results of an auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents Cboe opening price.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_trade_message = ProtoField.new("Auction Trade Message", "cboe.c2options.complex.pitch.v2.1.75.auctiontrademessage", ftypes.STRING, nil, nil, nil, "Auction Trade messages are used to disseminate executions resulting from a complex auction.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_definition_expanded_message = ProtoField.new("Complex Instrument Definition Expanded Message", "cboe.c2options.complex.pitch.v2.1.75.complexinstrumentdefinitionexpandedmessage", ftypes.STRING, nil, nil, nil, "A Complex Instrument Definition Expanded message represents a complex instrument that is available to place orders. It is sent as a sequenced message the first time a Complex Instrument Definition Expanded message is sent for a symbol. These messages will also be sent continuously through the day as an unsequenced message (sequence = 0) at variable rates as bandwidth allows. The Time offset field should be ignored on an unsequenced Complex Instrument Definition Expanded message. The Complex Instrument Definition Expanded message will contain two or more repeating groups of leg definitions. There is a limit of 16 leg definitions, one of which may be an equity leg.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.delete_order_message = ProtoField.new("Delete Order Message", "cboe.c2options.complex.pitch.v2.1.75.deleteordermessage", ftypes.STRING, nil, nil, nil, "The Delete Order message is sent whenever a booked order is cancelled or leaves the order book. The Order Id refers to the Order Id of the original Add Order message. An order that is deleted from the book may return to the book later under certain circumstances. Therefore, a Delete Order message does not indicate that a given Order Id will not be sent again on a subsequent Add Order message.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.end_of_session_message = ProtoField.new("End Of Session Message", "cboe.c2options.complex.pitch.v2.1.75.endofsessionmessage", ftypes.STRING, nil, nil, nil, "The End of Session message is sent for each unit when the unit shuts down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit may be received.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.modify_order_long_message = ProtoField.new("Modify Order Long Message", "cboe.c2options.complex.pitch.v2.1.75.modifyorderlongmessage", ftypes.STRING, nil, nil, nil, "The Modify Order message is sent whenever an open complex order is visibly modified. The Order Id refers to the Order Id of the original Add Order message. Note that Modify Order messages that appear to be \"no ops\" (i.e. they do not appear to modify any relevant fields) will still lose priority.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.modify_order_short_message = ProtoField.new("Modify Order Short Message", "cboe.c2options.complex.pitch.v2.1.75.modifyordershortmessage", ftypes.STRING, nil, nil, nil, "The Modify Order Short message is sent whenever an open complex order is visibly modified and both the new price and quantity fit in short fields.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.options_auction_update_message = ProtoField.new("Options Auction Update Message", "cboe.c2options.complex.pitch.v2.1.75.optionsauctionupdatemessage", ftypes.STRING, nil, nil, nil, "Options Auction Update messages are used to disseminate price and size information during the Opening and Re-Opening (halt) process for complex instruments. The Options Auction Update messages are sent every 5 seconds during an opening period.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_executed_at_price_size_message = ProtoField.new("Order Executed At Price Size Message", "cboe.c2options.complex.pitch.v2.1.75.orderexecutedatpricesizemessage", ftypes.STRING, nil, nil, nil, "Order Execution at Price/Size messages are sent when a complex order on the Cboe complex book is executed in whole or in part at a different price than the limit price on the original Add Order message or the limit order price in the latest Modify Order message referencing the Order Id. If the Remaining Quantity field contains a 0 the complex order should be completely removed from the complex book. Order Execution at Price/Size messages may also be sent in the event the existing size for Order Id is not equal to Executed Quantity + Remaining Quantity. In this case the complex order should be prioritized the same as a new complex order.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_executed_message = ProtoField.new("Order Executed Message", "cboe.c2options.complex.pitch.v2.1.75.orderexecutedmessage", ftypes.STRING, nil, nil, nil, "Order Executed messages are sent when a visible complex order on the Cboe complex book is executed in whole or in part. The execution price equals the limit order price found in the original Add Order message or the limit order price in the latest Modify Order message referencing the Order Id.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reduce_size_long_message = ProtoField.new("Reduce Size Long Message", "cboe.c2options.complex.pitch.v2.1.75.reducesizelongmessage", ftypes.STRING, nil, nil, nil, "Reduce Size messages are sent when a complex order on the Cboe complex book is partially reduced.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.reduce_size_short_message = ProtoField.new("Reduce Size Short Message", "cboe.c2options.complex.pitch.v2.1.75.reducesizeshortmessage", ftypes.STRING, nil, nil, nil, "Reduce Size Short messages are sent when a complex order on the Cboe complex book is partially reduced and the canceled quantity fits in an unsigned 16-bit integer.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.symbol_mapping_message = ProtoField.new("Symbol Mapping Message", "cboe.c2options.complex.pitch.v2.1.75.symbolmappingmessage", ftypes.STRING, nil, nil, nil, "A Symbol Mapping message is used to map the 6 character multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.time_message = ProtoField.new("Time Message", "cboe.c2options.complex.pitch.v2.1.75.timemessage", ftypes.STRING, nil, nil, nil, "A Time message is immediately generated and sent when there is a PITCH event for a given clock second. If there is no PITCH event for a given clock second, then no Time message is sent for that second. All subsequent time offset fields for the same unit will use the new Time value as the base until another Time message is received for the same unit.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_long_message = ProtoField.new("Trade Long Message", "cboe.c2options.complex.pitch.v2.1.75.tradelongmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book. A Trade message can also be sent when an auction executes against a non-displayed order, such as a contra response. Trade messages are necessary to calculate Cboe execution-based data. Trade messages do not alter the complex book and can be ignored if messages are being used solely to build a complex book. No Add Order message is sent for complex auction orders, and thus, no order modification messages may be sent when complex auctions are executed. Instead, a Trade message is sent whenever a complex auction is executed in whole or in part.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.c2options.complex.pitch.v2.1.75.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade Short message is the short-price/short-quantity variant of the Trade message, used when both the execution price and quantity fit in short fields.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.c2options.complex.pitch.v2.1.75.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status message is used to indicate the current trading status of a complex instrument. A Trading Status message will be sent whenever a complex instrument trading status changes. The Trading Status field will be used to represent the status of the RTH and Curb sessions. RTH and Curb times vary by product and trading day. The GTH Trading Status field will be used to represent the status of series that trade during the GTH session (C1 Only).")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.transaction_begin_message = ProtoField.new("Transaction Begin Message", "cboe.c2options.complex.pitch.v2.1.75.transactionbeginmessage", ftypes.STRING, nil, nil, nil, "The Transaction Begin message indicates any subsequent messages, up to the accompanying Transaction End message, are all part of the same transaction block. All PITCH messages corresponding to such an event would be included between a Transaction Begin and Transaction End. Any PITCH Message Type may be included in a transaction block and there is no guarantee that the messages apply to the same price level or even the same Symbol. Transaction Begin messages do not alter the book and can be ignored if messages are being used solely to build a book.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.transaction_end_message = ProtoField.new("Transaction End Message", "cboe.c2options.complex.pitch.v2.1.75.transactionendmessage", ftypes.STRING, nil, nil, nil, "The Transaction End message indicates that a transaction indicated by a previous Transaction Begin message has completed. Transaction End messages do not alter the book and can be ignored if messages are being used solely to build a book.")
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.unit_clear_message = ProtoField.new("Unit Clear Message", "cboe.c2options.complex.pitch.v2.1.75.unitclearmessage", ftypes.STRING, nil, nil, nil, "The Unit Clear message instructs feed recipients to clear all orders for the Cboe complex book in the unit specified in the Sequenced Unit Header. For Equities only, this message will be sent at startup each day. It would also be distributed in certain recovery events such as a data center fail-over.")
+
+-- Cboe C2Options Complex Pitch 2.1.75 Generated Fields
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_leg_index = ProtoField.new("Complex Leg Index", "cboe.c2options.complex.pitch.v2.1.75.complexlegindex", ftypes.UINT16)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_index = ProtoField.new("Message Index", "cboe.c2options.complex.pitch.v2.1.75.messageindex", ftypes.UINT16)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "cboe.c2options.complex.pitch.v2.1.75.messagesequencenumber", ftypes.UINT64)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_end_time = ProtoField.new("Auction End Time", "cboe.c2options.complex.pitch.v2.1.75.auctionendtime", ftypes.UINT64)
+omi_cboe_c2options_complex_pitch_v2_1_75.fields.timestamp = ProtoField.new("Timestamp", "cboe.c2options.complex.pitch.v2.1.75.timestamp", ftypes.UINT64)
+
+-----------------------------------------------------------------------
+-- Cboe C2Options Complex Pitch 2.1.75 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "Raw", 0 },
+  { 2, "Time of Day", 1 },
+  { 3, "DateTime Local", 2 },
+  { 4, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+cboe_c2options_complex_pitch_v2_1_75.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- Cboe C2Options Complex Pitch 2.1.75 Element Dissection Options
+show.application_messages = true
+show.repeating_groups = true
+show.structs = true
+show.headers = true
+show.padding = false
+show.indexes = true
+show.sequences = true
+
+-- Register Cboe C2Options Complex Pitch 2.1.75 Show Options
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+
+omi_cboe_c2options_complex_pitch_v2_1_75.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_cboe_c2options_complex_pitch_v2_1_75.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_application_messages then
+    show.application_messages = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_application_messages
+  end
+  if show.headers ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_headers then
+    show.headers = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_headers
+  end
+  if show.padding ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_padding then
+    show.padding = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_padding
+  end
+  if show.repeating_groups ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_repeating_groups then
+    show.repeating_groups = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_repeating_groups
+  end
+  if show.structs ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_structs then
+    show.structs = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_structs
+  end
+  if show.indexes ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_indexes then
+    show.indexes = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_indexes
+  end
+  if show.sequences ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_sequences then
+    show.sequences = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.show_sequences
+  end
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format ~= omi_cboe_c2options_complex_pitch_v2_1_75.prefs.timestamp_format then
+    cboe_c2options_complex_pitch_v2_1_75.timestamp_format = omi_cboe_c2options_complex_pitch_v2_1_75.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
+-- Protocol Conversation State
+-----------------------------------------------------------------------
+
+-- State, keyed by src/dst tuple
+cboe_c2options_complex_pitch_v2_1_75.conversation = {}
+cboe_c2options_complex_pitch_v2_1_75.conversation.flows = {}
+
+-- Conversation key for the current packet (src/dst tuple)
+cboe_c2options_complex_pitch_v2_1_75.conversation.key = function(packet)
+  return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
+end
+
+
+-- Get/create our protocol's data record for the current packet's flow
+cboe_c2options_complex_pitch_v2_1_75.conversation.data = function(packet)
+  local key = cboe_c2options_complex_pitch_v2_1_75.conversation.key(packet)
+  local data = cboe_c2options_complex_pitch_v2_1_75.conversation.flows[key]
+  if data == nil then
+    data = { time = { last = nil, frames = {} } }
+    cboe_c2options_complex_pitch_v2_1_75.conversation.flows[key] = data
+  end
+  return data
+end
+
+
+-- Handle to the current packet's conversation data
+cboe_c2options_complex_pitch_v2_1_75.conversation.current = nil
+
+
+-----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+-- trim trailing spaces
+trim_right_spaces = function(str)
+  local finish = str:len()
+
+  while finish > 0 and str:byte(finish) == 0x20 do
+    finish = finish - 1
+  end
+
+  return str:sub(1, finish)
+end
+
+
+-----------------------------------------------------------------------
+-- Cboe C2Options Complex Pitch 2.1.75 Fields
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- Auction End Offset: Nanosecond offset from last timestamp.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_end_offset = {}
+
+-- Size: Auction End Offset
+cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.size = 4
+
+-- Parse: Auction End Offset
+cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.parse = TvbRange.le_uint
+
+-- Display: Auction End Offset
+cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.display = function(value)
+  return "Auction End Offset: "..value
+end
+
+-- Dissect: Auction End Offset
+cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_end_offset, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Auction Id: Day specific identifier assigned to this auction.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_id = {}
+
+-- Size: Auction Id
+cboe_c2options_complex_pitch_v2_1_75.auction_id.size = 8
+
+-- Parse: Auction Id
+cboe_c2options_complex_pitch_v2_1_75.auction_id.parse = TvbRange.le_uint64
+
+-- Display: Auction Id
+cboe_c2options_complex_pitch_v2_1_75.auction_id.display = function(value)
+  return "Auction Id: "..value
+end
+
+-- Dissect: Auction Id
+cboe_c2options_complex_pitch_v2_1_75.auction_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.auction_id.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.auction_id.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.auction_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Auction Only Price: Not used for complex series. Will contain zero value.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price = {}
+
+-- Size: Auction Only Price
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price.size = 8
+
+-- Parse: Auction Only Price
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price.parse = TvbRange.le_int64
+
+-- Display: Auction Only Price
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price.display = function(value)
+  return "Auction Only Price: "..value
+end
+
+-- Translate: Auction Only Price
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Auction Only Price
+cboe_c2options_complex_pitch_v2_1_75.auction_only_price.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.auction_only_price.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.auction_only_price.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.auction_only_price.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.auction_only_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_only_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_type = {}
+
+-- Size: Auction Type
+cboe_c2options_complex_pitch_v2_1_75.auction_type.size = 1
+
+-- Parse: Auction Type
+cboe_c2options_complex_pitch_v2_1_75.auction_type.parse = TvbRange.string
+
+-- Display: Auction Type
+cboe_c2options_complex_pitch_v2_1_75.auction_type.labels = {
+  ["G"] = "Auction Type: Gth Opening (G)",
+  ["O"] = "Auction Type: Rth Opening (O)",
+  ["H"] = "Auction Type: Halt Re Opening (H)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.auction_type.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.auction_type.labels[value] or "Auction Type: Unknown("..value..")"
+end
+
+-- Dissect: Auction Type
+cboe_c2options_complex_pitch_v2_1_75.auction_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.auction_type.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.auction_type.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.auction_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Buy Contracts: Cumulative Buy interest at the Indicative Price.
+
+cboe_c2options_complex_pitch_v2_1_75.buy_contracts = {}
+
+-- Size: Buy Contracts
+cboe_c2options_complex_pitch_v2_1_75.buy_contracts.size = 4
+
+-- Parse: Buy Contracts
+cboe_c2options_complex_pitch_v2_1_75.buy_contracts.parse = TvbRange.le_uint
+
+-- Display: Buy Contracts
+cboe_c2options_complex_pitch_v2_1_75.buy_contracts.display = function(value)
+  return "Buy Contracts: "..value
+end
+
+-- Dissect: Buy Contracts
+cboe_c2options_complex_pitch_v2_1_75.buy_contracts.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.buy_contracts.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.buy_contracts.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.buy_contracts.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.buy_contracts, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Canceled Quantity Long: Instrument quantity canceled.
+
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long = {}
+
+-- Size: Canceled Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.size = 4
+
+-- Parse: Canceled Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.parse = TvbRange.le_uint
+
+-- Display: Canceled Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.display = function(value)
+  return "Canceled Quantity Long: "..value
+end
+
+-- Dissect: Canceled Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.canceled_quantity_long, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Canceled Quantity Short: Instrument quantity canceled.
+
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short = {}
+
+-- Size: Canceled Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.size = 2
+
+-- Parse: Canceled Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.parse = TvbRange.le_uint
+
+-- Display: Canceled Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.display = function(value)
+  return "Canceled Quantity Short: "..value
+end
+
+-- Dissect: Canceled Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.canceled_quantity_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Client Id: Optional user specified value attributed to this quote. Space filled otherwise.
+
+cboe_c2options_complex_pitch_v2_1_75.client_id = {}
+
+-- Size: Client Id
+cboe_c2options_complex_pitch_v2_1_75.client_id.size = 4
+
+-- Display: Client Id
+cboe_c2options_complex_pitch_v2_1_75.client_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Client Id: No Value"
+  end
+
+  return "Client Id: "..value
+end
+
+-- Dissect: Client Id
+cboe_c2options_complex_pitch_v2_1_75.client_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.client_id.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.client_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Client Id: No Value"
+  end
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.client_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Complex Instrument Id Long: Complex Instrument Id right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long = {}
+
+-- Size: Complex Instrument Id Long
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.size = 8
+
+-- Display: Complex Instrument Id Long
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.display = function(value)
+  return "Complex Instrument Id Long: "..value
+end
+
+-- Dissect: Complex Instrument Id Long
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_id_long, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Complex Instrument Id Short: Complex Instrument Id right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short = {}
+
+-- Size: Complex Instrument Id Short
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size = 6
+
+-- Display: Complex Instrument Id Short
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.display = function(value)
+  return "Complex Instrument Id Short: "..value
+end
+
+-- Dissect: Complex Instrument Id Short
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_id_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Complex Instrument Type: 4 character field; each field describes a characteristic. Character 1:
+-- Complex Option Type. O = All legs are options, E = One leg is an equity leg. Characters 2-4:
+-- Reserved.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type = {}
+
+-- Size: Complex Instrument Type
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.size = 4
+
+-- Display: Complex Instrument Type
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.display = function(value)
+  return "Complex Instrument Type: "..value
+end
+
+-- Dissect: Complex Instrument Type
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Complex Instrument Underlying: Complex Instrument Underlying right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying = {}
+
+-- Size: Complex Instrument Underlying
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.size = 8
+
+-- Display: Complex Instrument Underlying
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.display = function(value)
+  return "Complex Instrument Underlying: "..value
+end
+
+-- Dissect: Complex Instrument Underlying
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_underlying, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Complex Symbol Id: Complex Symbol right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id = {}
+
+-- Size: Complex Symbol Id
+cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.size = 6
+
+-- Display: Complex Symbol Id
+cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.display = function(value)
+  return "Complex Symbol Id: "..value
+end
+
+-- Dissect: Complex Symbol Id
+cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_symbol_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Composite Market Bid Price: Not used for Complex series. Will contain zero value.
+
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price = {}
+
+-- Size: Composite Market Bid Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.size = 8
+
+-- Parse: Composite Market Bid Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.parse = TvbRange.le_int64
+
+-- Display: Composite Market Bid Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.display = function(value)
+  return "Composite Market Bid Price: "..value
+end
+
+-- Translate: Composite Market Bid Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Composite Market Bid Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.composite_market_bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Composite Market Offer Price: Not used for Complex series. Will contain zero value.
+
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price = {}
+
+-- Size: Composite Market Offer Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.size = 8
+
+-- Parse: Composite Market Offer Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.parse = TvbRange.le_int64
+
+-- Display: Composite Market Offer Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.display = function(value)
+  return "Composite Market Offer Price: "..value
+end
+
+-- Translate: Composite Market Offer Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Composite Market Offer Price
+cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.composite_market_offer_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Customer Indicator: N = Non-Customer, C = Customer.
+
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator = {}
+
+-- Size: Customer Indicator
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator.size = 1
+
+-- Parse: Customer Indicator
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator.parse = TvbRange.string
+
+-- Display: Customer Indicator
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator.labels = {
+  ["N"] = "Customer Indicator: Non Customer (N)",
+  ["C"] = "Customer Indicator: Customer (C)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.customer_indicator.labels[value] or "Customer Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Customer Indicator
+cboe_c2options_complex_pitch_v2_1_75.customer_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.customer_indicator.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.customer_indicator.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.customer_indicator.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.customer_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Executed Quantity: Instrument quantity executed.
+
+cboe_c2options_complex_pitch_v2_1_75.executed_quantity = {}
+
+-- Size: Executed Quantity
+cboe_c2options_complex_pitch_v2_1_75.executed_quantity.size = 4
+
+-- Parse: Executed Quantity
+cboe_c2options_complex_pitch_v2_1_75.executed_quantity.parse = TvbRange.le_uint
+
+-- Display: Executed Quantity
+cboe_c2options_complex_pitch_v2_1_75.executed_quantity.display = function(value)
+  return "Executed Quantity: "..value
+end
+
+-- Dissect: Executed Quantity
+cboe_c2options_complex_pitch_v2_1_75.executed_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.executed_quantity.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.executed_quantity.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.executed_quantity.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.executed_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Execution Id: Cboe generated day-unique execution identifier of this execution.
+
+cboe_c2options_complex_pitch_v2_1_75.execution_id = {}
+
+-- Size: Execution Id
+cboe_c2options_complex_pitch_v2_1_75.execution_id.size = 8
+
+-- Parse: Execution Id
+cboe_c2options_complex_pitch_v2_1_75.execution_id.parse = TvbRange.le_uint64
+
+-- Display: Execution Id
+cboe_c2options_complex_pitch_v2_1_75.execution_id.display = function(value)
+  return "Execution Id: "..value
+end
+
+-- Dissect: Execution Id
+cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.execution_id.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.execution_id.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.execution_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.execution_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Feed Symbol: Symbol right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.feed_symbol = {}
+
+-- Size: Feed Symbol
+cboe_c2options_complex_pitch_v2_1_75.feed_symbol.size = 6
+
+-- Display: Feed Symbol
+cboe_c2options_complex_pitch_v2_1_75.feed_symbol.display = function(value)
+  return "Feed Symbol: "..value
+end
+
+-- Dissect: Feed Symbol
+cboe_c2options_complex_pitch_v2_1_75.feed_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.feed_symbol.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.feed_symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.feed_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, T = Trading.
+
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status = {}
+
+-- Size: Gth Trading Status
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.size = 1
+
+-- Parse: Gth Trading Status
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.parse = TvbRange.string
+
+-- Display: Gth Trading Status
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.labels = {
+  ["H"] = "Gth Trading Status: Halted (H)",
+  ["Q"] = "Gth Trading Status: Quote Only (Q)",
+  ["T"] = "Gth Trading Status: Trading (T)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.labels[value] or "Gth Trading Status: Unknown("..value..")"
+end
+
+-- Dissect: Gth Trading Status
+cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.gth_trading_status, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Indicative Price: SNBBO Collared Volume Maximizing Imbalance Minimizing Price computed on
+-- combined Auction-Only and Continuous Book (if any).
+
+cboe_c2options_complex_pitch_v2_1_75.indicative_price = {}
+
+-- Size: Indicative Price
+cboe_c2options_complex_pitch_v2_1_75.indicative_price.size = 8
+
+-- Parse: Indicative Price
+cboe_c2options_complex_pitch_v2_1_75.indicative_price.parse = TvbRange.le_int64
+
+-- Display: Indicative Price
+cboe_c2options_complex_pitch_v2_1_75.indicative_price.display = function(value)
+  return "Indicative Price: "..value
+end
+
+-- Translate: Indicative Price
+cboe_c2options_complex_pitch_v2_1_75.indicative_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Indicative Price
+cboe_c2options_complex_pitch_v2_1_75.indicative_price.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.indicative_price.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.indicative_price.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.indicative_price.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.indicative_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.indicative_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 16.
+
+cboe_c2options_complex_pitch_v2_1_75.leg_count = {}
+
+-- Size: Leg Count
+cboe_c2options_complex_pitch_v2_1_75.leg_count.size = 1
+
+-- Parse: Leg Count
+cboe_c2options_complex_pitch_v2_1_75.leg_count.parse = TvbRange.uint
+
+-- Display: Leg Count
+cboe_c2options_complex_pitch_v2_1_75.leg_count.display = function(value)
+  return "Leg Count: "..value
+end
+
+-- Dissect: Leg Count
+cboe_c2options_complex_pitch_v2_1_75.leg_count.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.leg_count.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.leg_count.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.leg_count.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_count, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side). For options this is the
+-- number of contracts, for equities this is the number of shares.
+
+cboe_c2options_complex_pitch_v2_1_75.leg_ratio = {}
+
+-- Size: Leg Ratio
+cboe_c2options_complex_pitch_v2_1_75.leg_ratio.size = 4
+
+-- Parse: Leg Ratio
+cboe_c2options_complex_pitch_v2_1_75.leg_ratio.parse = TvbRange.le_int
+
+-- Display: Leg Ratio
+cboe_c2options_complex_pitch_v2_1_75.leg_ratio.display = function(value)
+  return "Leg Ratio: "..value
+end
+
+-- Dissect: Leg Ratio
+cboe_c2options_complex_pitch_v2_1_75.leg_ratio.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.leg_ratio.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.leg_ratio.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.leg_ratio.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_ratio, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Leg Security Type: O = Leg is an Option instrument, E = Leg is an Equity instrument.
+
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type = {}
+
+-- Size: Leg Security Type
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type.parse = TvbRange.string
+
+-- Display: Leg Security Type
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type.labels = {
+  ["O"] = "Leg Security Type: Leg Is An Option Instrument (O)",
+  ["E"] = "Leg Security Type: Leg Is An Equity Instrument (E)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.leg_security_type.labels[value] or "Leg Security Type: Unknown("..value..")"
+end
+
+-- Dissect: Leg Security Type
+cboe_c2options_complex_pitch_v2_1_75.leg_security_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.leg_security_type.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.leg_security_type.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.leg_security_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_security_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Leg Symbol: Option or Equity Symbol of leg, right padded with spaces.
+
+cboe_c2options_complex_pitch_v2_1_75.leg_symbol = {}
+
+-- Size: Leg Symbol
+cboe_c2options_complex_pitch_v2_1_75.leg_symbol.size = 8
+
+-- Display: Leg Symbol
+cboe_c2options_complex_pitch_v2_1_75.leg_symbol.display = function(value)
+  return "Leg Symbol: "..value
+end
+
+-- Dissect: Leg Symbol
+cboe_c2options_complex_pitch_v2_1_75.leg_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.leg_symbol.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.leg_symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.leg_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Length: Length of entire block of messages. Includes this header and Message Count messages to
+-- follow
+
+cboe_c2options_complex_pitch_v2_1_75.length = {}
+
+-- Size: Length
+cboe_c2options_complex_pitch_v2_1_75.length.size = 2
+
+-- Parse: Length
+cboe_c2options_complex_pitch_v2_1_75.length.parse = TvbRange.le_uint
+
+-- Display: Length
+cboe_c2options_complex_pitch_v2_1_75.length.display = function(value)
+  return "Length: "..value
+end
+
+-- Dissect: Length
+cboe_c2options_complex_pitch_v2_1_75.length.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.length.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.length.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Count: Number of messages to follow this header
+
+cboe_c2options_complex_pitch_v2_1_75.message_count = {}
+
+-- Size: Message Count
+cboe_c2options_complex_pitch_v2_1_75.message_count.size = 1
+
+-- Parse: Message Count
+cboe_c2options_complex_pitch_v2_1_75.message_count.parse = TvbRange.uint
+
+-- Display: Message Count
+cboe_c2options_complex_pitch_v2_1_75.message_count.display = function(value)
+  return "Message Count: "..value
+end
+
+-- Dissect: Message Count
+cboe_c2options_complex_pitch_v2_1_75.message_count.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.message_count.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.message_count.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.message_count.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_count, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Length: Current Pitch message length
+
+cboe_c2options_complex_pitch_v2_1_75.message_length = {}
+
+-- Size: Message Length
+cboe_c2options_complex_pitch_v2_1_75.message_length.size = 1
+
+-- Parse: Message Length
+cboe_c2options_complex_pitch_v2_1_75.message_length.parse = TvbRange.uint
+
+-- Display: Message Length
+cboe_c2options_complex_pitch_v2_1_75.message_length.display = function(value)
+  return "Message Length: "..value
+end
+
+-- Dissect: Message Length
+cboe_c2options_complex_pitch_v2_1_75.message_length.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.message_length.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.message_length.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.message_length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Type: Code identifying this message type
+
+cboe_c2options_complex_pitch_v2_1_75.message_type = {}
+
+-- Size: Message Type
+cboe_c2options_complex_pitch_v2_1_75.message_type.size = 1
+
+-- Parse: Message Type
+cboe_c2options_complex_pitch_v2_1_75.message_type.parse = TvbRange.uint
+
+-- Display: Message Type
+cboe_c2options_complex_pitch_v2_1_75.message_type.display = function(value)
+  if value == 0x20 then
+    return "Message Type: Time Message (0x20)"
+  end
+  if value == 0x97 then
+    return "Message Type: Unit Clear Message (0x97)"
+  end
+  if value == 0xBC then
+    return "Message Type: Transaction Begin Message (0xBC)"
+  end
+  if value == 0xBD then
+    return "Message Type: Transaction End Message (0xBD)"
+  end
+  if value == 0x9A then
+    return "Message Type: Complex Instrument Definition Expanded Message (0x9A)"
+  end
+  if value == 0x2E then
+    return "Message Type: Symbol Mapping Message (0x2E)"
+  end
+  if value == 0x21 then
+    return "Message Type: Add Order Long Message (0x21)"
+  end
+  if value == 0x22 then
+    return "Message Type: Add Order Short Message (0x22)"
+  end
+  if value == 0x2F then
+    return "Message Type: Add Order Expanded Message (0x2F)"
+  end
+  if value == 0x23 then
+    return "Message Type: Order Executed Message (0x23)"
+  end
+  if value == 0x24 then
+    return "Message Type: Order Executed At Price Size Message (0x24)"
+  end
+  if value == 0x25 then
+    return "Message Type: Reduce Size Long Message (0x25)"
+  end
+  if value == 0x26 then
+    return "Message Type: Reduce Size Short Message (0x26)"
+  end
+  if value == 0x27 then
+    return "Message Type: Modify Order Long Message (0x27)"
+  end
+  if value == 0x28 then
+    return "Message Type: Modify Order Short Message (0x28)"
+  end
+  if value == 0x29 then
+    return "Message Type: Delete Order Message (0x29)"
+  end
+  if value == 0x2A then
+    return "Message Type: Trade Long Message (0x2A)"
+  end
+  if value == 0x2B then
+    return "Message Type: Trade Short Message (0x2B)"
+  end
+  if value == 0xAD then
+    return "Message Type: Auction Notification Message (0xAD)"
+  end
+  if value == 0xAE then
+    return "Message Type: Auction Cancel Message (0xAE)"
+  end
+  if value == 0xAF then
+    return "Message Type: Auction Trade Message (0xAF)"
+  end
+  if value == 0x31 then
+    return "Message Type: Trading Status Message (0x31)"
+  end
+  if value == 0xD1 then
+    return "Message Type: Options Auction Update Message (0xD1)"
+  end
+  if value == 0x96 then
+    return "Message Type: Auction Summary Message (0x96)"
+  end
+  if value == 0x2D then
+    return "Message Type: End Of Session Message (0x2D)"
+  end
+
+  return "Message Type: Unknown("..string.format("0x%02X", value)..")"
+end
+
+-- Dissect: Message Type
+cboe_c2options_complex_pitch_v2_1_75.message_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.message_type.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.message_type.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.message_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Notification Auction Type: C = Complex Order Auction (COA) (or Stop Complex Order Auction (SCOA)
+-- effective 01/25/27), S = Complex Solicitation Auction Mechanism, B = Complex AIM, O = COA All or
+-- None.
+
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type = {}
+
+-- Size: Notification Auction Type
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.size = 1
+
+-- Parse: Notification Auction Type
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.parse = TvbRange.string
+
+-- Display: Notification Auction Type
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.labels = {
+  ["C"] = "Notification Auction Type: Complex Order Auction Coa Or Stop Complex Order Auction Scoa Effective 012527 (C)",
+  ["S"] = "Notification Auction Type: Complex Solicitation Auction Mechanism (S)",
+  ["B"] = "Notification Auction Type: Complex Aim (B)",
+  ["O"] = "Notification Auction Type: Coa All Or None (O)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.labels[value] or "Notification Auction Type: Unknown("..value..")"
+end
+
+-- Dissect: Notification Auction Type
+cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.notification_auction_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Opening Condition: Not used for Complex series. Will contain zero value.
+
+cboe_c2options_complex_pitch_v2_1_75.opening_condition = {}
+
+-- Size: Opening Condition
+cboe_c2options_complex_pitch_v2_1_75.opening_condition.size = 1
+
+-- Parse: Opening Condition
+cboe_c2options_complex_pitch_v2_1_75.opening_condition.parse = TvbRange.string
+
+-- Display: Opening Condition
+cboe_c2options_complex_pitch_v2_1_75.opening_condition.display = function(value)
+  return "Opening Condition: "..value
+end
+
+-- Dissect: Opening Condition
+cboe_c2options_complex_pitch_v2_1_75.opening_condition.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.opening_condition.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.opening_condition.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.opening_condition.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.opening_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Order Id: Day-specific identifier assigned to this order.
+
+cboe_c2options_complex_pitch_v2_1_75.order_id = {}
+
+-- Size: Order Id
+cboe_c2options_complex_pitch_v2_1_75.order_id.size = 8
+
+-- Parse: Order Id
+cboe_c2options_complex_pitch_v2_1_75.order_id.parse = TvbRange.le_uint64
+
+-- Display: Order Id
+cboe_c2options_complex_pitch_v2_1_75.order_id.display = function(value)
+  return "Order Id: "..value
+end
+
+-- Dissect: Order Id
+cboe_c2options_complex_pitch_v2_1_75.order_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.order_id.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.order_id.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.order_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Osi Symbol: OSI Symbol.
+
+cboe_c2options_complex_pitch_v2_1_75.osi_symbol = {}
+
+-- Size: Osi Symbol
+cboe_c2options_complex_pitch_v2_1_75.osi_symbol.size = 21
+
+-- Display: Osi Symbol
+cboe_c2options_complex_pitch_v2_1_75.osi_symbol.display = function(value)
+  return "Osi Symbol: "..value
+end
+
+-- Dissect: Osi Symbol
+cboe_c2options_complex_pitch_v2_1_75.osi_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.osi_symbol.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.osi_symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.osi_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Participant Id: Optionally specified. If specified the Executing Broker of firm attributed to
+-- this quote. Space filled otherwise.
+
+cboe_c2options_complex_pitch_v2_1_75.participant_id = {}
+
+-- Size: Participant Id
+cboe_c2options_complex_pitch_v2_1_75.participant_id.size = 4
+
+-- Display: Participant Id
+cboe_c2options_complex_pitch_v2_1_75.participant_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id: No Value"
+  end
+
+  return "Participant Id: "..value
+end
+
+-- Dissect: Participant Id
+cboe_c2options_complex_pitch_v2_1_75.participant_id.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.participant_id.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id: No Value"
+  end
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.participant_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Quantity Long: Instrument quantity added to the complex book (may be less than the number
+-- entered).
+
+cboe_c2options_complex_pitch_v2_1_75.quantity_long = {}
+
+-- Size: Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.quantity_long.size = 4
+
+-- Parse: Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.quantity_long.parse = TvbRange.le_uint
+
+-- Display: Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.quantity_long.display = function(value)
+  return "Quantity Long: "..value
+end
+
+-- Dissect: Quantity Long
+cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.quantity_long.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.quantity_long.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.quantity_long.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.quantity_long, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Quantity Short: Instrument quantity being added to the complex book (may be less than the number
+-- entered).
+
+cboe_c2options_complex_pitch_v2_1_75.quantity_short = {}
+
+-- Size: Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.quantity_short.size = 2
+
+-- Parse: Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.quantity_short.parse = TvbRange.le_uint
+
+-- Display: Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.quantity_short.display = function(value)
+  return "Quantity Short: "..value
+end
+
+-- Dissect: Quantity Short
+cboe_c2options_complex_pitch_v2_1_75.quantity_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.quantity_short.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.quantity_short.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.quantity_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.quantity_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reference Price: Not used for complex series. Will contain zero value.
+
+cboe_c2options_complex_pitch_v2_1_75.reference_price = {}
+
+-- Size: Reference Price
+cboe_c2options_complex_pitch_v2_1_75.reference_price.size = 8
+
+-- Parse: Reference Price
+cboe_c2options_complex_pitch_v2_1_75.reference_price.parse = TvbRange.le_uint64
+
+-- Display: Reference Price
+cboe_c2options_complex_pitch_v2_1_75.reference_price.display = function(value)
+  return "Reference Price: "..value
+end
+
+-- Translate: Reference Price
+cboe_c2options_complex_pitch_v2_1_75.reference_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Reference Price
+cboe_c2options_complex_pitch_v2_1_75.reference_price.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.reference_price.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.reference_price.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.reference_price.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.reference_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reference_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Remaining Quantity: Number of contracts remaining after the execution.
+
+cboe_c2options_complex_pitch_v2_1_75.remaining_quantity = {}
+
+-- Size: Remaining Quantity
+cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.size = 4
+
+-- Parse: Remaining Quantity
+cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.parse = TvbRange.le_uint
+
+-- Display: Remaining Quantity
+cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.display = function(value)
+  return "Remaining Quantity: "..value
+end
+
+-- Dissect: Remaining Quantity
+cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.remaining_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 1: Reserved.
+
+cboe_c2options_complex_pitch_v2_1_75.reserved_1 = {}
+
+-- Size: Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.reserved_1.size = 1
+
+-- Parse: Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.reserved_1.parse = TvbRange.bytes
+
+-- Display: Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.reserved_1.display = function(value)
+  return "Reserved 1: "..value
+end
+
+-- Dissect: Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.reserved_1.parse(range):tohex(false, " ")
+  local display = cboe_c2options_complex_pitch_v2_1_75.reserved_1.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_1, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 2: Reserved.
+
+cboe_c2options_complex_pitch_v2_1_75.reserved_2 = {}
+
+-- Size: Reserved 2
+cboe_c2options_complex_pitch_v2_1_75.reserved_2.size = 2
+
+-- Parse: Reserved 2
+cboe_c2options_complex_pitch_v2_1_75.reserved_2.parse = TvbRange.bytes
+
+-- Display: Reserved 2
+cboe_c2options_complex_pitch_v2_1_75.reserved_2.display = function(value)
+  return "Reserved 2: "..value
+end
+
+-- Dissect: Reserved 2
+cboe_c2options_complex_pitch_v2_1_75.reserved_2.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.reserved_2.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.reserved_2.parse(range):tohex(false, " ")
+  local display = cboe_c2options_complex_pitch_v2_1_75.reserved_2.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_2, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 5: Reserved.
+
+cboe_c2options_complex_pitch_v2_1_75.reserved_5 = {}
+
+-- Size: Reserved 5
+cboe_c2options_complex_pitch_v2_1_75.reserved_5.size = 5
+
+-- Parse: Reserved 5
+cboe_c2options_complex_pitch_v2_1_75.reserved_5.parse = TvbRange.bytes
+
+-- Display: Reserved 5
+cboe_c2options_complex_pitch_v2_1_75.reserved_5.display = function(value)
+  return "Reserved 5: "..value
+end
+
+-- Dissect: Reserved 5
+cboe_c2options_complex_pitch_v2_1_75.reserved_5.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.reserved_5.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.reserved_5.parse(range):tohex(false, " ")
+  local display = cboe_c2options_complex_pitch_v2_1_75.reserved_5.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reserved_5, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Second Reserved 1: Reserved.
+
+cboe_c2options_complex_pitch_v2_1_75.second_reserved_1 = {}
+
+-- Size: Second Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.size = 1
+
+-- Parse: Second Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.parse = TvbRange.bytes
+
+-- Display: Second Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.display = function(value)
+  return "Second Reserved 1: "..value
+end
+
+-- Dissect: Second Reserved 1
+cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.parse(range):tohex(false, " ")
+  local display = cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.second_reserved_1, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sell Contracts: Cumulative Sell interest at the Indicative Price.
+
+cboe_c2options_complex_pitch_v2_1_75.sell_contracts = {}
+
+-- Size: Sell Contracts
+cboe_c2options_complex_pitch_v2_1_75.sell_contracts.size = 4
+
+-- Parse: Sell Contracts
+cboe_c2options_complex_pitch_v2_1_75.sell_contracts.parse = TvbRange.le_uint
+
+-- Display: Sell Contracts
+cboe_c2options_complex_pitch_v2_1_75.sell_contracts.display = function(value)
+  return "Sell Contracts: "..value
+end
+
+-- Dissect: Sell Contracts
+cboe_c2options_complex_pitch_v2_1_75.sell_contracts.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.sell_contracts.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.sell_contracts.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.sell_contracts.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.sell_contracts, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sequence: Sequence Number of the first message to follow this header
+
+cboe_c2options_complex_pitch_v2_1_75.sequence = {}
+
+-- Size: Sequence
+cboe_c2options_complex_pitch_v2_1_75.sequence.size = 4
+
+-- Parse: Sequence
+cboe_c2options_complex_pitch_v2_1_75.sequence.parse = TvbRange.le_uint
+
+-- Display: Sequence
+cboe_c2options_complex_pitch_v2_1_75.sequence.display = function(value)
+  return "Sequence: "..value
+end
+
+-- Dissect: Sequence
+cboe_c2options_complex_pitch_v2_1_75.sequence.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.sequence.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.sequence.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.sequence.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.sequence, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Side: B = Buy, S = Sell.
+
+cboe_c2options_complex_pitch_v2_1_75.side = {}
+
+-- Size: Side
+cboe_c2options_complex_pitch_v2_1_75.side.size = 1
+
+-- Parse: Side
+cboe_c2options_complex_pitch_v2_1_75.side.parse = TvbRange.string
+
+-- Display: Side
+cboe_c2options_complex_pitch_v2_1_75.side.labels = {
+  ["B"] = "Side: Buy (B)",
+  ["S"] = "Side: Sell (S)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.side.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.side.labels[value] or "Side: Unknown("..value..")"
+end
+
+-- Dissect: Side
+cboe_c2options_complex_pitch_v2_1_75.side.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.side.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.side.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.side.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.side, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Side Indicator: B = Buy Order, S = Sell Order.
+
+cboe_c2options_complex_pitch_v2_1_75.side_indicator = {}
+
+-- Size: Side Indicator
+cboe_c2options_complex_pitch_v2_1_75.side_indicator.size = 1
+
+-- Parse: Side Indicator
+cboe_c2options_complex_pitch_v2_1_75.side_indicator.parse = TvbRange.string
+
+-- Display: Side Indicator
+cboe_c2options_complex_pitch_v2_1_75.side_indicator.labels = {
+  ["B"] = "Side Indicator: Buy Order (B)",
+  ["S"] = "Side Indicator: Sell Order (S)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.side_indicator.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.side_indicator.labels[value] or "Side Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Side Indicator
+cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.side_indicator.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.side_indicator.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.side_indicator.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.side_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Signed Price Long: The limit order price.
+
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long = {}
+
+-- Size: Signed Price Long
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size = 8
+
+-- Parse: Signed Price Long
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long.parse = TvbRange.le_int64
+
+-- Display: Signed Price Long
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long.display = function(value)
+  return "Signed Price Long: "..value
+end
+
+-- Translate: Signed Price Long
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Signed Price Long
+cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.signed_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Signed Price Short: The limit order price.
+
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short = {}
+
+-- Size: Signed Price Short
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short.size = 2
+
+-- Parse: Signed Price Short
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short.parse = TvbRange.le_int
+
+-- Display: Signed Price Short
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short.display = function(value)
+  return "Signed Price Short: "..value
+end
+
+-- Translate: Signed Price Short
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Signed Price Short
+cboe_c2options_complex_pitch_v2_1_75.signed_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.size
+  local range = buffer(offset, length)
+  local raw = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.parse(range)
+  local value = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.translate(raw)
+  local display = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.signed_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Symbol Condition: N = Normal, C = Closing Only.
+
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition = {}
+
+-- Size: Symbol Condition
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition.size = 1
+
+-- Parse: Symbol Condition
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition.parse = TvbRange.string
+
+-- Display: Symbol Condition
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition.labels = {
+  ["N"] = "Symbol Condition: Normal (N)",
+  ["C"] = "Symbol Condition: Closing Only (C)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.symbol_condition.labels[value] or "Symbol Condition: Unknown("..value..")"
+end
+
+-- Dissect: Symbol Condition
+cboe_c2options_complex_pitch_v2_1_75.symbol_condition.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.symbol_condition.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.symbol_condition.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.symbol_condition.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.symbol_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
+-- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
+
+cboe_c2options_complex_pitch_v2_1_75.time = {}
+
+-- Size: Time
+cboe_c2options_complex_pitch_v2_1_75.time.size = 4
+
+-- Parse: Time
+cboe_c2options_complex_pitch_v2_1_75.time.parse = TvbRange.le_uint
+
+-- Store: Time
+cboe_c2options_complex_pitch_v2_1_75.time.current = nil
+
+-- Generated: Time
+cboe_c2options_complex_pitch_v2_1_75.time.generated = function(value, range, packet, parent)
+  local display = cboe_c2options_complex_pitch_v2_1_75.time.display(value)
+  local time = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.time, range, value, display)
+  tree.set_generated(time)
+end
+
+-- Display: Time
+cboe_c2options_complex_pitch_v2_1_75.time.display = function(value)
+  return "Time: "..value
+end
+
+-- Dissect: Time
+cboe_c2options_complex_pitch_v2_1_75.time.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.time.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.time.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.time.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.time, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Time Offset: Nanosecond offset from last unit timestamp.
+
+cboe_c2options_complex_pitch_v2_1_75.time_offset = {}
+
+-- Size: Time Offset
+cboe_c2options_complex_pitch_v2_1_75.time_offset.size = 4
+
+-- Parse: Time Offset
+cboe_c2options_complex_pitch_v2_1_75.time_offset.parse = TvbRange.le_uint
+
+-- Display: Time Offset
+cboe_c2options_complex_pitch_v2_1_75.time_offset.display = function(value)
+  return "Time Offset: "..value
+end
+
+-- Dissect: Time Offset
+cboe_c2options_complex_pitch_v2_1_75.time_offset.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.time_offset.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.time_offset.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.time_offset, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Trade Condition: See Options Trade Condition Codes for details.
+
+cboe_c2options_complex_pitch_v2_1_75.trade_condition = {}
+
+-- Size: Trade Condition
+cboe_c2options_complex_pitch_v2_1_75.trade_condition.size = 1
+
+-- Parse: Trade Condition
+cboe_c2options_complex_pitch_v2_1_75.trade_condition.parse = TvbRange.string
+
+-- Display: Trade Condition
+cboe_c2options_complex_pitch_v2_1_75.trade_condition.labels = {
+  ["f"] = "Trade Condition: Complex To Complex Electronic Trade Cboe Auction Type Is Coa (f)",
+  ["g"] = "Trade Condition: Complex Auction Trade Cboe Order Types Include C Aim C Sam (g)",
+  ["h"] = "Trade Condition: Complex Cross Cboe Auction Types Include Cust To Cust C Aim C Qcc (h)",
+  ["j"] = "Trade Condition: Complex Electronic Trade Against Single Legs (j)",
+  ["k"] = "Trade Condition: Complex With Stock Options Auction Trade Cboe Auction Types Include C Aim W Stock C Sam W Stock (k)",
+  ["m"] = "Trade Condition: Complex Floor Trade Against Single Legs All Complex Floor Executions Are Reported As Condition M (m)",
+  ["n"] = "Trade Condition: Complex With Stock Electronic Trade Includes Coa Auctions Done Electronically (n)",
+  ["o"] = "Trade Condition: Complex With Stock Cross Cboe Auction Types Include C Qcc W Stock (o)",
+  ["p"] = "Trade Condition: Complex With Stock Floor Trade (p)",
+  ["t"] = "Trade Condition: Complex Floor Trade Of Proprietary Products Marked As Combo Order (t)",
+  ["v"] = "Trade Condition: Extended Hours Trade Transaction Represents A Trade Executed During The Curb Session (v)",
+  ["I"] = "Trade Condition: Electronic Trade (I)",
+  ["O"] = "Trade Condition: Opening Trade (O)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.trade_condition.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.trade_condition.labels[value] or "Trade Condition: Unknown("..value..")"
+end
+
+-- Dissect: Trade Condition
+cboe_c2options_complex_pitch_v2_1_75.trade_condition.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.trade_condition.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.trade_condition.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.trade_condition.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, T = RTH Trading.
+
+cboe_c2options_complex_pitch_v2_1_75.trading_status = {}
+
+-- Size: Trading Status
+cboe_c2options_complex_pitch_v2_1_75.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_c2options_complex_pitch_v2_1_75.trading_status.parse = TvbRange.string
+
+-- Display: Trading Status
+cboe_c2options_complex_pitch_v2_1_75.trading_status.labels = {
+  ["H"] = "Trading Status: Halted (H)",
+  ["L"] = "Trading Status: Curb Trading (L)",
+  ["Q"] = "Trading Status: Quote Only (Q)",
+  ["T"] = "Trading Status: Rth Trading (T)",
+}
+
+cboe_c2options_complex_pitch_v2_1_75.trading_status.display = function(value)
+  return cboe_c2options_complex_pitch_v2_1_75.trading_status.labels[value] or "Trading Status: Unknown("..value..")"
+end
+
+-- Dissect: Trading Status
+cboe_c2options_complex_pitch_v2_1_75.trading_status.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.trading_status.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.trading_status.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.trading_status.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.trading_status, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
+-- not applicable.
+
+cboe_c2options_complex_pitch_v2_1_75.underlying = {}
+
+-- Size: Underlying
+cboe_c2options_complex_pitch_v2_1_75.underlying.size = 8
+
+-- Display: Underlying
+cboe_c2options_complex_pitch_v2_1_75.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
+  return "Underlying: "..value
+end
+
+-- Dissect: Underlying
+cboe_c2options_complex_pitch_v2_1_75.underlying.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.underlying.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = cboe_c2options_complex_pitch_v2_1_75.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.underlying, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Unit: Unit that applies to messages included in this header
+
+cboe_c2options_complex_pitch_v2_1_75.unit = {}
+
+-- Size: Unit
+cboe_c2options_complex_pitch_v2_1_75.unit.size = 1
+
+-- Parse: Unit
+cboe_c2options_complex_pitch_v2_1_75.unit.parse = TvbRange.uint
+
+-- Display: Unit
+cboe_c2options_complex_pitch_v2_1_75.unit.display = function(value)
+  return "Unit: "..value
+end
+
+-- Dissect: Unit
+cboe_c2options_complex_pitch_v2_1_75.unit.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.unit.size
+  local range = buffer(offset, length)
+  local value = cboe_c2options_complex_pitch_v2_1_75.unit.parse(range)
+  local display = cboe_c2options_complex_pitch_v2_1_75.unit.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.unit, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Auction End Time
+
+cboe_c2options_complex_pitch_v2_1_75.auction_end_time = {}
+
+-- Translate: Auction End Time
+cboe_c2options_complex_pitch_v2_1_75.auction_end_time.translate = function(auction_end_offset, stored_time)
+  return UInt64.new(stored_time) * 1000000000 + auction_end_offset
+end
+
+-- Display: Auction End Time
+cboe_c2options_complex_pitch_v2_1_75.auction_end_time.display = function(auction_end_offset, stored_time, packet)
+  -- Raw display mode
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format == 0 then
+    return "Auction End Time: "..(stored_time * 1000000000 + auction_end_offset)
+  end
+
+  -- An offset the Field epoch leaves unbounded carries whole seconds of its own
+  local seconds = stored_time + math.floor(auction_end_offset / 1000000000)
+  local fraction = auction_end_offset % 1000000000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      local format = cboe_c2options_complex_pitch_v2_1_75.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Auction End Time: "..os.date(format, settled + seconds)..string.format("%09d", fraction)
+    end
+  end
+
+  -- Time of day mode
+  return "Auction End Time: "..os.date("!%H:%M:%S.", seconds)..string.format("%09d", fraction)
+end
+
+-- Composite: Auction End Time
+cboe_c2options_complex_pitch_v2_1_75.auction_end_time.composite = function(buffer, offset, stored_time, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.size
+  local range = buffer(offset, length)
+  local auction_end_offset = range:le_uint()
+  local value = cboe_c2options_complex_pitch_v2_1_75.auction_end_time.translate(auction_end_offset, stored_time)
+  local display = cboe_c2options_complex_pitch_v2_1_75.auction_end_time.display(auction_end_offset, stored_time, packet)
+  parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_end_time, range, value, display)
+
+  cboe_c2options_complex_pitch_v2_1_75.time.generated(stored_time, range, packet, parent)
+
+  display = cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.display(auction_end_offset)
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_end_offset, range, auction_end_offset, display)
+
+  return offset + length, value
+end
+
+-- Dissect: Auction End Time
+cboe_c2options_complex_pitch_v2_1_75.auction_end_time.dissect = function(buffer, offset, packet, parent)
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format ~= 0 then
+    local stored_time = cboe_c2options_complex_pitch_v2_1_75.time.current
+
+    if stored_time ~= nil then
+      return cboe_c2options_complex_pitch_v2_1_75.auction_end_time.composite(buffer, offset, stored_time, packet, parent)
+    end
+  end
+
+  return cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Timestamp
+
+cboe_c2options_complex_pitch_v2_1_75.timestamp = {}
+
+-- Translate: Timestamp
+cboe_c2options_complex_pitch_v2_1_75.timestamp.translate = function(time_offset, stored_time)
+  return UInt64.new(stored_time) * 1000000000 + time_offset
+end
+
+-- Display: Timestamp
+cboe_c2options_complex_pitch_v2_1_75.timestamp.display = function(time_offset, stored_time, packet)
+  -- Raw display mode
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format == 0 then
+    return "Timestamp: "..(stored_time * 1000000000 + time_offset)
+  end
+
+  -- An offset the Field epoch leaves unbounded carries whole seconds of its own
+  local seconds = stored_time + math.floor(time_offset / 1000000000)
+  local fraction = time_offset % 1000000000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      local format = cboe_c2options_complex_pitch_v2_1_75.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Timestamp: "..os.date(format, settled + seconds)..string.format("%09d", fraction)
+    end
+  end
+
+  -- Time of day mode
+  return "Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%09d", fraction)
+end
+
+-- Composite: Timestamp
+cboe_c2options_complex_pitch_v2_1_75.timestamp.composite = function(buffer, offset, stored_time, packet, parent)
+  local length = cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+  local range = buffer(offset, length)
+  local time_offset = range:le_uint()
+  local value = cboe_c2options_complex_pitch_v2_1_75.timestamp.translate(time_offset, stored_time)
+  local display = cboe_c2options_complex_pitch_v2_1_75.timestamp.display(time_offset, stored_time, packet)
+  parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.timestamp, range, value, display)
+
+  cboe_c2options_complex_pitch_v2_1_75.time.generated(stored_time, range, packet, parent)
+
+  display = cboe_c2options_complex_pitch_v2_1_75.time_offset.display(time_offset)
+  tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.time_offset, range, time_offset, display)
+
+  return offset + length, value
+end
+
+-- Dissect: Timestamp
+cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect = function(buffer, offset, packet, parent)
+  if cboe_c2options_complex_pitch_v2_1_75.timestamp_format ~= 0 then
+    local stored_time = cboe_c2options_complex_pitch_v2_1_75.time.current
+
+    if stored_time ~= nil then
+      return cboe_c2options_complex_pitch_v2_1_75.timestamp.composite(buffer, offset, stored_time, packet, parent)
+    end
+  end
+
+  return cboe_c2options_complex_pitch_v2_1_75.time_offset.dissect(buffer, offset, packet, parent)
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect Cboe C2Options Complex Pitch 2.1.75
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
+-- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
+-- may be received.
+
+cboe_c2options_complex_pitch_v2_1_75.end_of_session_message = {}
+
+-- Size: End Of Session Message
+cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+
+-- Display: End Of Session Message
+cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Session Message
+cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Session Message
+cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.end_of_session_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
+-- auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each
+-- complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents
+-- Cboe opening price.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_summary_message = {}
+
+-- Size: Auction Summary Message
+cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_type.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size
+
+-- Display: Auction Summary Message
+cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Summary Message
+cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Long: Printable ASCII
+  index, complex_instrument_id_long = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.dissect(buffer, index, packet, parent)
+
+  -- Auction Type: Alphanumeric
+  index, auction_type = cboe_c2options_complex_pitch_v2_1_75.auction_type.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Summary Message
+cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_summary_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
+-- size information during the Opening and Re-Opening (halt) process for complex instruments. The
+-- Options Auction Update messages are sent every 5 seconds during an opening period.
+
+cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message = {}
+
+-- Size: Options Auction Update Message
+cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_type.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reference_price.size + 
+  cboe_c2options_complex_pitch_v2_1_75.buy_contracts.size + 
+  cboe_c2options_complex_pitch_v2_1_75.sell_contracts.size + 
+  cboe_c2options_complex_pitch_v2_1_75.indicative_price.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_only_price.size + 
+  cboe_c2options_complex_pitch_v2_1_75.opening_condition.size + 
+  cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.size + 
+  cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.size
+
+-- Display: Options Auction Update Message
+cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Options Auction Update Message
+cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Long: Printable ASCII
+  index, complex_instrument_id_long = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.dissect(buffer, index, packet, parent)
+
+  -- Auction Type: Alphanumeric
+  index, auction_type = cboe_c2options_complex_pitch_v2_1_75.auction_type.dissect(buffer, index, packet, parent)
+
+  -- Reference Price: Binary Long Price
+  index, reference_price = cboe_c2options_complex_pitch_v2_1_75.reference_price.dissect(buffer, index, packet, parent)
+
+  -- Buy Contracts: Binary
+  index, buy_contracts = cboe_c2options_complex_pitch_v2_1_75.buy_contracts.dissect(buffer, index, packet, parent)
+
+  -- Sell Contracts: Binary
+  index, sell_contracts = cboe_c2options_complex_pitch_v2_1_75.sell_contracts.dissect(buffer, index, packet, parent)
+
+  -- Indicative Price: Binary Signed Long Price
+  index, indicative_price = cboe_c2options_complex_pitch_v2_1_75.indicative_price.dissect(buffer, index, packet, parent)
+
+  -- Auction Only Price: Binary Signed Long Price
+  index, auction_only_price = cboe_c2options_complex_pitch_v2_1_75.auction_only_price.dissect(buffer, index, packet, parent)
+
+  -- Opening Condition: Alphanumeric
+  index, opening_condition = cboe_c2options_complex_pitch_v2_1_75.opening_condition.dissect(buffer, index, packet, parent)
+
+  -- Composite Market Bid Price: Binary Signed Long Price
+  index, composite_market_bid_price = cboe_c2options_complex_pitch_v2_1_75.composite_market_bid_price.dissect(buffer, index, packet, parent)
+
+  -- Composite Market Offer Price: Binary Signed Long Price
+  index, composite_market_offer_price = cboe_c2options_complex_pitch_v2_1_75.composite_market_offer_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Options Auction Update Message
+cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.options_auction_update_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Trading Status Message: The Trading Status message is used to indicate the current trading status
+-- of a complex instrument. A Trading Status message will be sent whenever a complex instrument
+-- trading status changes. The Trading Status field will be used to represent the status of the RTH
+-- and Curb sessions. RTH and Curb times vary by product and trading day. The GTH Trading Status
+-- field will be used to represent the status of series that trade during the GTH session (C1 Only).
+
+cboe_c2options_complex_pitch_v2_1_75.trading_status_message = {}
+
+-- Size: Trading Status Message
+cboe_c2options_complex_pitch_v2_1_75.trading_status_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_2.size + 
+  cboe_c2options_complex_pitch_v2_1_75.trading_status.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size + 
+  cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.size + 
+  cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.size
+
+-- Display: Trading Status Message
+cboe_c2options_complex_pitch_v2_1_75.trading_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trading Status Message
+cboe_c2options_complex_pitch_v2_1_75.trading_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Complex Symbol Id: Printable ASCII
+  index, complex_symbol_id = cboe_c2options_complex_pitch_v2_1_75.complex_symbol_id.dissect(buffer, index, packet, parent)
+
+  -- Reserved 2: Reserved
+  if show.padding then
+    index, reserved_2 = cboe_c2options_complex_pitch_v2_1_75.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_2.size
+  end
+
+  -- Trading Status: Alpha
+  index, trading_status = cboe_c2options_complex_pitch_v2_1_75.trading_status.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  -- Gth Trading Status: Alpha
+  index, gth_trading_status = cboe_c2options_complex_pitch_v2_1_75.gth_trading_status.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 1: Reserved
+  if show.padding then
+    index, second_reserved_1 = cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.second_reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Trading Status Message
+cboe_c2options_complex_pitch_v2_1_75.trading_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.trading_status_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.trading_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.trading_status_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.trading_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auction Trade Message: Auction Trade messages are used to disseminate executions resulting from a
+-- complex auction.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_trade_message = {}
+
+-- Size: Auction Trade Message
+cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.execution_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size
+
+-- Display: Auction Trade Message
+cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Trade Message
+cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: Binary
+  index, auction_id = cboe_c2options_complex_pitch_v2_1_75.auction_id.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Trade Message
+cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_trade_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancelation of an
+-- earlier Auction Notification message as a result of a user cancelation of the original complex
+-- auction, a user modification request to change the complex auction price or increase the original
+-- complex auction quantity, a fading of the NBBO or to cancel any remaining complex auction
+-- quantity from the original Auction Notification following the complex auction termination. A user
+-- request to modify the complex auction price or to increase the original complex auction quantity
+-- will result in a cancelation of the complex auction followed by a new Auction Notification
+-- message. Auction Cancel messages will not be issued for complex auction quantity decrements.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message = {}
+
+-- Size: Auction Cancel Message
+cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_id.size
+
+-- Display: Auction Cancel Message
+cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Cancel Message
+cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: Binary
+  index, auction_id = cboe_c2options_complex_pitch_v2_1_75.auction_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Cancel Message
+cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_cancel_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auction Notification Message: Auction Notification messages are used to disseminate order details
+-- of a complex auction. Auctions will be available for a defined period of time known as the
+-- exposure period.
+
+cboe_c2options_complex_pitch_v2_1_75.auction_notification_message = {}
+
+-- Size: Auction Notification Message
+cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.customer_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.participant_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.auction_end_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.client_id.size
+
+-- Display: Auction Notification Message
+cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Notification Message
+cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: Binary
+  index, auction_id = cboe_c2options_complex_pitch_v2_1_75.auction_id.dissect(buffer, index, packet, parent)
+
+  -- Notification Auction Type: Alphanumeric
+  index, notification_auction_type = cboe_c2options_complex_pitch_v2_1_75.notification_auction_type.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = cboe_c2options_complex_pitch_v2_1_75.side.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  -- Customer Indicator: Alphanumeric
+  index, customer_indicator = cboe_c2options_complex_pitch_v2_1_75.customer_indicator.dissect(buffer, index, packet, parent)
+
+  -- Participant Id: Alphanumeric
+  index, participant_id = cboe_c2options_complex_pitch_v2_1_75.participant_id.dissect(buffer, index, packet, parent)
+
+  -- Auction End Offset: Binary
+  index, auction_end_offset = cboe_c2options_complex_pitch_v2_1_75.auction_end_time.dissect(buffer, index, packet, parent)
+
+  -- Client Id: Alphanumeric
+  index, client_id = cboe_c2options_complex_pitch_v2_1_75.client_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Notification Message
+cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.auction_notification_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Trade Short Message: The Trade Short message is the short-price/short-quantity variant of the
+-- Trade message, used when both the execution price and quantity fit in short fields.
+
+cboe_c2options_complex_pitch_v2_1_75.trade_short_message = {}
+
+-- Size: Trade Short Message
+cboe_c2options_complex_pitch_v2_1_75.trade_short_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.execution_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.trade_condition.size
+
+-- Display: Trade Short Message
+cboe_c2options_complex_pitch_v2_1_75.trade_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Short Message
+cboe_c2options_complex_pitch_v2_1_75.trade_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Side Indicator: Alphanumeric
+  index, side_indicator = cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect(buffer, index, packet, parent)
+
+  -- Quantity Short: Binary
+  index, quantity_short = cboe_c2options_complex_pitch_v2_1_75.quantity_short.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Short: Binary Signed Short Price
+  index, signed_price_short = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Condition: Alphanumeric
+  index, trade_condition = cboe_c2options_complex_pitch_v2_1_75.trade_condition.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Short Message
+cboe_c2options_complex_pitch_v2_1_75.trade_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_short_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.trade_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.trade_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.trade_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Trade Long Message: The Trade message provides information about executions of complex order
+-- auctions on the Cboe complex book. A Trade message can also be sent when an auction executes
+-- against a non-displayed order, such as a contra response. Trade messages are necessary to
+-- calculate Cboe execution-based data. Trade messages do not alter the complex book and can be
+-- ignored if messages are being used solely to build a complex book. No Add Order message is sent
+-- for complex auction orders, and thus, no order modification messages may be sent when complex
+-- auctions are executed. Instead, a Trade message is sent whenever a complex auction is executed in
+-- whole or in part.
+
+cboe_c2options_complex_pitch_v2_1_75.trade_long_message = {}
+
+-- Size: Trade Long Message
+cboe_c2options_complex_pitch_v2_1_75.trade_long_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.execution_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.trade_condition.size
+
+-- Display: Trade Long Message
+cboe_c2options_complex_pitch_v2_1_75.trade_long_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Long Message
+cboe_c2options_complex_pitch_v2_1_75.trade_long_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Side Indicator: Alphanumeric
+  index, side_indicator = cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Condition: Alphanumeric
+  index, trade_condition = cboe_c2options_complex_pitch_v2_1_75.trade_condition.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Long Message
+cboe_c2options_complex_pitch_v2_1_75.trade_long_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.trade_long_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.trade_long_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.trade_long_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.trade_long_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
+-- leaves the order book. The Order Id refers to the Order Id of the original Add Order message. An
+-- order that is deleted from the book may return to the book later under certain circumstances.
+-- Therefore, a Delete Order message does not indicate that a given Order Id will not be sent again
+-- on a subsequent Add Order message.
+
+cboe_c2options_complex_pitch_v2_1_75.delete_order_message = {}
+
+-- Size: Delete Order Message
+cboe_c2options_complex_pitch_v2_1_75.delete_order_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size
+
+-- Display: Delete Order Message
+cboe_c2options_complex_pitch_v2_1_75.delete_order_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Delete Order Message
+cboe_c2options_complex_pitch_v2_1_75.delete_order_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Delete Order Message
+cboe_c2options_complex_pitch_v2_1_75.delete_order_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.delete_order_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.delete_order_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.delete_order_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.delete_order_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Modify Order Short Message: The Modify Order Short message is sent whenever an open complex order
+-- is visibly modified and both the new price and quantity fit in short fields.
+
+cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message = {}
+
+-- Size: Modify Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+
+-- Display: Modify Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Modify Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Quantity Short: Binary
+  index, quantity_short = cboe_c2options_complex_pitch_v2_1_75.quantity_short.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Short: Binary Signed Short Price
+  index, signed_price_short = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Modify Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.modify_order_short_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Modify Order Long Message: The Modify Order message is sent whenever an open complex order is
+-- visibly modified. The Order Id refers to the Order Id of the original Add Order message. Note
+-- that Modify Order messages that appear to be "no ops" (i.e. they do not appear to modify any
+-- relevant fields) will still lose priority.
+
+cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message = {}
+
+-- Size: Modify Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+
+-- Display: Modify Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Modify Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Modify Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.modify_order_long_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Reduce Size Short Message: Reduce Size Short messages are sent when a complex order on the Cboe
+-- complex book is partially reduced and the canceled quantity fits in an unsigned 16-bit integer.
+
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message = {}
+
+-- Size: Reduce Size Short Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.size
+
+-- Display: Reduce Size Short Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reduce Size Short Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Canceled Quantity Short: Binary
+  index, canceled_quantity_short = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_short.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reduce Size Short Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reduce_size_short_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Reduce Size Long Message: Reduce Size messages are sent when a complex order on the Cboe complex
+-- book is partially reduced.
+
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message = {}
+
+-- Size: Reduce Size Long Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.size
+
+-- Display: Reduce Size Long Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reduce Size Long Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Canceled Quantity Long: Binary
+  index, canceled_quantity_long = cboe_c2options_complex_pitch_v2_1_75.canceled_quantity_long.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reduce Size Long Message
+cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.reduce_size_long_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Order Executed At Price Size Message: Order Execution at Price/Size messages are sent when a
+-- complex order on the Cboe complex book is executed in whole or in part at a different price than
+-- the limit price on the original Add Order message or the limit order price in the latest Modify
+-- Order message referencing the Order Id. If the Remaining Quantity field contains a 0 the complex
+-- order should be completely removed from the complex book. Order Execution at Price/Size messages
+-- may also be sent in the event the existing size for Order Id is not equal to Executed Quantity +
+-- Remaining Quantity. In this case the complex order should be prioritized the same as a new
+-- complex order.
+
+cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message = {}
+
+-- Size: Order Executed At Price Size Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.executed_quantity.size + 
+  cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.size + 
+  cboe_c2options_complex_pitch_v2_1_75.execution_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.trade_condition.size
+
+-- Display: Order Executed At Price Size Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Executed At Price Size Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Executed Quantity: Binary
+  index, executed_quantity = cboe_c2options_complex_pitch_v2_1_75.executed_quantity.dissect(buffer, index, packet, parent)
+
+  -- Remaining Quantity: Binary
+  index, remaining_quantity = cboe_c2options_complex_pitch_v2_1_75.remaining_quantity.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Trade Condition: Alphanumeric
+  index, trade_condition = cboe_c2options_complex_pitch_v2_1_75.trade_condition.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Executed At Price Size Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_executed_at_price_size_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Order Executed Message: Order Executed messages are sent when a visible complex order on the Cboe
+-- complex book is executed in whole or in part. The execution price equals the limit order price
+-- found in the original Add Order message or the limit order price in the latest Modify Order
+-- message referencing the Order Id.
+
+cboe_c2options_complex_pitch_v2_1_75.order_executed_message = {}
+
+-- Size: Order Executed Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.executed_quantity.size + 
+  cboe_c2options_complex_pitch_v2_1_75.execution_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.trade_condition.size
+
+-- Display: Order Executed Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Executed Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Executed Quantity: Binary
+  index, executed_quantity = cboe_c2options_complex_pitch_v2_1_75.executed_quantity.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_c2options_complex_pitch_v2_1_75.execution_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Condition: Alphanumeric
+  index, trade_condition = cboe_c2options_complex_pitch_v2_1_75.trade_condition.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Executed Message
+cboe_c2options_complex_pitch_v2_1_75.order_executed_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.order_executed_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.order_executed_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.order_executed_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.order_executed_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Add Order Expanded Message: An Add Order Expanded message represents a newly accepted visible
+-- order on the Cboe complex book and carries additional attribution fields (Participant ID,
+-- Customer Indicator, Client ID).
+
+cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message = {}
+
+-- Size: Add Order Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size + 
+  cboe_c2options_complex_pitch_v2_1_75.participant_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.customer_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.client_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_5.size
+
+-- Display: Add Order Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Add Order Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Side Indicator: Alphanumeric
+  index, side_indicator = cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Long: Printable ASCII
+  index, complex_instrument_id_long = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_long.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  -- Participant Id: Alphanumeric
+  index, participant_id = cboe_c2options_complex_pitch_v2_1_75.participant_id.dissect(buffer, index, packet, parent)
+
+  -- Customer Indicator: Alphanumeric
+  index, customer_indicator = cboe_c2options_complex_pitch_v2_1_75.customer_indicator.dissect(buffer, index, packet, parent)
+
+  -- Client Id: Alphanumeric
+  index, client_id = cboe_c2options_complex_pitch_v2_1_75.client_id.dissect(buffer, index, packet, parent)
+
+  -- Reserved 5: Reserved
+  if show.padding then
+    index, reserved_5 = cboe_c2options_complex_pitch_v2_1_75.reserved_5.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_5.size
+  end
+
+  return index
+end
+
+-- Dissect: Add Order Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_expanded_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Add Order Short Message: An Add Order Short message represents a newly accepted visible order on
+-- the Cboe complex book whose Price fits in a Binary Signed Short Price and Quantity fits in an
+-- unsigned 16-bit integer.
+
+cboe_c2options_complex_pitch_v2_1_75.add_order_short_message = {}
+
+-- Size: Add Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+
+-- Display: Add Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Add Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Side Indicator: Alphanumeric
+  index, side_indicator = cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect(buffer, index, packet, parent)
+
+  -- Quantity Short: Binary
+  index, quantity_short = cboe_c2options_complex_pitch_v2_1_75.quantity_short.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Short: Binary Signed Short Price
+  index, signed_price_short = cboe_c2options_complex_pitch_v2_1_75.signed_price_short.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Add Order Short Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_short_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
+-- Cboe complex book. It includes a day-specific Order Id assigned by Cboe to the complex order.
+
+cboe_c2options_complex_pitch_v2_1_75.add_order_long_message = {}
+
+-- Size: Add Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size + 
+  cboe_c2options_complex_pitch_v2_1_75.order_id.size + 
+  cboe_c2options_complex_pitch_v2_1_75.side_indicator.size + 
+  cboe_c2options_complex_pitch_v2_1_75.quantity_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size + 
+  cboe_c2options_complex_pitch_v2_1_75.signed_price_long.size + 
+  cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+
+-- Display: Add Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Add Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Id: Binary
+  index, order_id = cboe_c2options_complex_pitch_v2_1_75.order_id.dissect(buffer, index, packet, parent)
+
+  -- Side Indicator: Alphanumeric
+  index, side_indicator = cboe_c2options_complex_pitch_v2_1_75.side_indicator.dissect(buffer, index, packet, parent)
+
+  -- Quantity Long: Binary
+  index, quantity_long = cboe_c2options_complex_pitch_v2_1_75.quantity_long.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Signed Price Long: Binary Signed Long Price
+  index, signed_price_long = cboe_c2options_complex_pitch_v2_1_75.signed_price_long.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: Reserved
+  if show.padding then
+    index, reserved_1 = cboe_c2options_complex_pitch_v2_1_75.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + cboe_c2options_complex_pitch_v2_1_75.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Add Order Long Message
+cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.add_order_long_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
+-- symbol field to an OSI symbol and Underlying. These messages are not sequenced (sequence = 0) and
+-- are sent continuously through the day at variable rates as bandwidth allows.
+
+cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message = {}
+
+-- Size: Symbol Mapping Message
+cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.feed_symbol.size + 
+  cboe_c2options_complex_pitch_v2_1_75.osi_symbol.size + 
+  cboe_c2options_complex_pitch_v2_1_75.symbol_condition.size + 
+  cboe_c2options_complex_pitch_v2_1_75.underlying.size
+
+-- Display: Symbol Mapping Message
+cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Symbol Mapping Message
+cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Feed Symbol: Printable ASCII
+  index, feed_symbol = cboe_c2options_complex_pitch_v2_1_75.feed_symbol.dissect(buffer, index, packet, parent)
+
+  -- Osi Symbol: Printable ASCII
+  index, osi_symbol = cboe_c2options_complex_pitch_v2_1_75.osi_symbol.dissect(buffer, index, packet, parent)
+
+  -- Symbol Condition: Alphanumeric
+  index, symbol_condition = cboe_c2options_complex_pitch_v2_1_75.symbol_condition.dissect(buffer, index, packet, parent)
+
+  -- Underlying: Alphanumeric
+  index, underlying = cboe_c2options_complex_pitch_v2_1_75.underlying.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Symbol Mapping Message
+cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.symbol_mapping_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Complex Leg: Repeating leg definition group inside the Complex Instrument Definition Expanded
+-- message. Repeats Leg Count times.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_leg = {}
+
+-- Size: Complex Leg
+cboe_c2options_complex_pitch_v2_1_75.complex_leg.size =
+  cboe_c2options_complex_pitch_v2_1_75.leg_symbol.size + 
+  cboe_c2options_complex_pitch_v2_1_75.leg_ratio.size + 
+  cboe_c2options_complex_pitch_v2_1_75.leg_security_type.size
+
+-- Display: Complex Leg
+cboe_c2options_complex_pitch_v2_1_75.complex_leg.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Complex Leg
+cboe_c2options_complex_pitch_v2_1_75.complex_leg.fields = function(buffer, offset, packet, parent, complex_leg_index)
+  local index = offset
+
+  -- Implicit Complex Leg Index
+  if complex_leg_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_leg_index, complex_leg_index)
+    tree.set_generated(iteration)
+  end
+
+  -- Leg Symbol: Printable ASCII
+  index, leg_symbol = cboe_c2options_complex_pitch_v2_1_75.leg_symbol.dissect(buffer, index, packet, parent)
+
+  -- Leg Ratio: Signed Binary
+  index, leg_ratio = cboe_c2options_complex_pitch_v2_1_75.leg_ratio.dissect(buffer, index, packet, parent)
+
+  -- Leg Security Type: Alphanumeric
+  index, leg_security_type = cboe_c2options_complex_pitch_v2_1_75.leg_security_type.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Complex Leg
+cboe_c2options_complex_pitch_v2_1_75.complex_leg.dissect = function(buffer, offset, packet, parent, complex_leg_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_leg, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.complex_leg.fields(buffer, offset, packet, parent, complex_leg_index)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.complex_leg.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.complex_leg.fields(buffer, offset, packet, parent, complex_leg_index)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Complex Instrument Definition Expanded Message: A Complex Instrument Definition Expanded message
+-- represents a complex instrument that is available to place orders. It is sent as a sequenced
+-- message the first time a Complex Instrument Definition Expanded message is sent for a symbol.
+-- These messages will also be sent continuously through the day as an unsequenced message (sequence
+-- = 0) at variable rates as bandwidth allows. The Time offset field should be ignored on an
+-- unsequenced Complex Instrument Definition Expanded message. The Complex Instrument Definition
+-- Expanded message will contain two or more repeating groups of leg definitions. There is a limit
+-- of 16 leg definitions, one of which may be an equity leg.
+
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message = {}
+
+-- Calculate size of: Complex Instrument Definition Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+
+  index = index + cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.size
+
+  index = index + cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.size
+
+  index = index + cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.size
+
+  index = index + cboe_c2options_complex_pitch_v2_1_75.leg_count.size
+
+  -- Calculate field size from count
+  local complex_leg_count = buffer(offset + index - 1, 1):uint()
+  index = index + complex_leg_count * 13
+
+  return index
+end
+
+-- Display: Complex Instrument Definition Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Complex Instrument Definition Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Id Short: Printable ASCII
+  index, complex_instrument_id_short = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_id_short.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Underlying: Printable ASCII
+  index, complex_instrument_underlying = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_underlying.dissect(buffer, index, packet, parent)
+
+  -- Complex Instrument Type: Alphanumeric
+  index, complex_instrument_type = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_type.dissect(buffer, index, packet, parent)
+
+  -- Leg Count: Binary
+  index, leg_count = cboe_c2options_complex_pitch_v2_1_75.leg_count.dissect(buffer, index, packet, parent)
+
+  -- Repeating: Complex Leg
+  for complex_leg_index = 1, leg_count do
+    index, complex_leg = cboe_c2options_complex_pitch_v2_1_75.complex_leg.dissect(buffer, index, packet, parent, complex_leg_index)
+  end
+
+  return index
+end
+
+-- Dissect: Complex Instrument Definition Expanded Message
+cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.complex_instrument_definition_expanded_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
+-- previous Transaction Begin message has completed. Transaction End messages do not alter the book
+-- and can be ignored if messages are being used solely to build a book.
+
+cboe_c2options_complex_pitch_v2_1_75.transaction_end_message = {}
+
+-- Size: Transaction End Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+
+-- Display: Transaction End Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Transaction End Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Transaction End Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.transaction_end_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
+-- the accompanying Transaction End message, are all part of the same transaction block. All PITCH
+-- messages corresponding to such an event would be included between a Transaction Begin and
+-- Transaction End. Any PITCH Message Type may be included in a transaction block and there is no
+-- guarantee that the messages apply to the same price level or even the same Symbol. Transaction
+-- Begin messages do not alter the book and can be ignored if messages are being used solely to
+-- build a book.
+
+cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message = {}
+
+-- Size: Transaction Begin Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+
+-- Display: Transaction Begin Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Transaction Begin Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Transaction Begin Message
+cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.transaction_begin_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
+-- Cboe complex book in the unit specified in the Sequenced Unit Header. For Equities only, this
+-- message will be sent at startup each day. It would also be distributed in certain recovery events
+-- such as a data center fail-over.
+
+cboe_c2options_complex_pitch_v2_1_75.unit_clear_message = {}
+
+-- Size: Unit Clear Message
+cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time_offset.size
+
+-- Display: Unit Clear Message
+cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Unit Clear Message
+cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Time Offset
+  index, time_offset = cboe_c2options_complex_pitch_v2_1_75.timestamp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Unit Clear Message
+cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.unit_clear_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
+-- given clock second. If there is no PITCH event for a given clock second, then no Time message is
+-- sent for that second. All subsequent time offset fields for the same unit will use the new Time
+-- value as the base until another Time message is received for the same unit.
+
+cboe_c2options_complex_pitch_v2_1_75.time_message = {}
+
+-- Size: Time Message
+cboe_c2options_complex_pitch_v2_1_75.time_message.size =
+  cboe_c2options_complex_pitch_v2_1_75.time.size
+
+-- Display: Time Message
+cboe_c2options_complex_pitch_v2_1_75.time_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Time Message
+cboe_c2options_complex_pitch_v2_1_75.time_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time: Binary
+  index, time = cboe_c2options_complex_pitch_v2_1_75.time.dissect(buffer, index, packet, parent)
+
+  -- Store Time Value
+  cboe_c2options_complex_pitch_v2_1_75.time.current = time
+
+  if not packet.visited then
+    cboe_c2options_complex_pitch_v2_1_75.conversation.current.time.last = time
+  end
+
+  return index
+end
+
+-- Dissect: Time Message
+cboe_c2options_complex_pitch_v2_1_75.time_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.time_message, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.time_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.time_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.time_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Payload: Branch
+
+cboe_c2options_complex_pitch_v2_1_75.payload = {}
+
+-- Dissect: Payload
+cboe_c2options_complex_pitch_v2_1_75.payload.dissect = function(buffer, offset, packet, parent, message_type)
+  -- Dissect Time Message
+  if message_type == 0x20 then
+    return cboe_c2options_complex_pitch_v2_1_75.time_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Unit Clear Message
+  if message_type == 0x97 then
+    return cboe_c2options_complex_pitch_v2_1_75.unit_clear_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Transaction Begin Message
+  if message_type == 0xBC then
+    return cboe_c2options_complex_pitch_v2_1_75.transaction_begin_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Transaction End Message
+  if message_type == 0xBD then
+    return cboe_c2options_complex_pitch_v2_1_75.transaction_end_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Complex Instrument Definition Expanded Message
+  if message_type == 0x9A then
+    return cboe_c2options_complex_pitch_v2_1_75.complex_instrument_definition_expanded_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Symbol Mapping Message
+  if message_type == 0x2E then
+    return cboe_c2options_complex_pitch_v2_1_75.symbol_mapping_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Add Order Long Message
+  if message_type == 0x21 then
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_long_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Add Order Short Message
+  if message_type == 0x22 then
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_short_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Add Order Expanded Message
+  if message_type == 0x2F then
+    return cboe_c2options_complex_pitch_v2_1_75.add_order_expanded_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Order Executed Message
+  if message_type == 0x23 then
+    return cboe_c2options_complex_pitch_v2_1_75.order_executed_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Order Executed At Price Size Message
+  if message_type == 0x24 then
+    return cboe_c2options_complex_pitch_v2_1_75.order_executed_at_price_size_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Reduce Size Long Message
+  if message_type == 0x25 then
+    return cboe_c2options_complex_pitch_v2_1_75.reduce_size_long_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Reduce Size Short Message
+  if message_type == 0x26 then
+    return cboe_c2options_complex_pitch_v2_1_75.reduce_size_short_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Modify Order Long Message
+  if message_type == 0x27 then
+    return cboe_c2options_complex_pitch_v2_1_75.modify_order_long_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Modify Order Short Message
+  if message_type == 0x28 then
+    return cboe_c2options_complex_pitch_v2_1_75.modify_order_short_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Delete Order Message
+  if message_type == 0x29 then
+    return cboe_c2options_complex_pitch_v2_1_75.delete_order_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Trade Long Message
+  if message_type == 0x2A then
+    return cboe_c2options_complex_pitch_v2_1_75.trade_long_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Trade Short Message
+  if message_type == 0x2B then
+    return cboe_c2options_complex_pitch_v2_1_75.trade_short_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Auction Notification Message
+  if message_type == 0xAD then
+    return cboe_c2options_complex_pitch_v2_1_75.auction_notification_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Auction Cancel Message
+  if message_type == 0xAE then
+    return cboe_c2options_complex_pitch_v2_1_75.auction_cancel_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Auction Trade Message
+  if message_type == 0xAF then
+    return cboe_c2options_complex_pitch_v2_1_75.auction_trade_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Trading Status Message
+  if message_type == 0x31 then
+    return cboe_c2options_complex_pitch_v2_1_75.trading_status_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Options Auction Update Message
+  if message_type == 0xD1 then
+    return cboe_c2options_complex_pitch_v2_1_75.options_auction_update_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Auction Summary Message
+  if message_type == 0x96 then
+    return cboe_c2options_complex_pitch_v2_1_75.auction_summary_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect End Of Session Message
+  if message_type == 0x2D then
+    return cboe_c2options_complex_pitch_v2_1_75.end_of_session_message.dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Message Header
+
+cboe_c2options_complex_pitch_v2_1_75.message_header = {}
+
+-- Size: Message Header
+cboe_c2options_complex_pitch_v2_1_75.message_header.size =
+  cboe_c2options_complex_pitch_v2_1_75.message_length.size + 
+  cboe_c2options_complex_pitch_v2_1_75.message_type.size
+
+-- Display: Message Header
+cboe_c2options_complex_pitch_v2_1_75.message_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message Header
+cboe_c2options_complex_pitch_v2_1_75.message_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Length: 1 Byte Unsigned Fixed Width Integer
+  index, message_length = cboe_c2options_complex_pitch_v2_1_75.message_length.dissect(buffer, index, packet, parent)
+
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 25 values
+  index, message_type = cboe_c2options_complex_pitch_v2_1_75.message_type.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Message Header
+cboe_c2options_complex_pitch_v2_1_75.message_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_header, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.message_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.message_header.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.message_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Message
+
+cboe_c2options_complex_pitch_v2_1_75.message = {}
+
+-- Read runtime size of: Message
+cboe_c2options_complex_pitch_v2_1_75.message.size = function(buffer, offset)
+  local index = offset
+
+  -- Dependency element: Message Length
+  local message_length = buffer(offset, 1):uint()
+
+  return message_length
+end
+
+-- Display: Message
+cboe_c2options_complex_pitch_v2_1_75.message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message
+cboe_c2options_complex_pitch_v2_1_75.message.fields = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset
+
+  -- Implicit Message Index
+  if message_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_index, message_index)
+    tree.set_generated(iteration)
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and cboe_c2options_complex_pitch_v2_1_75.packet_sequence ~= nil then
+    local sequence = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message_sequence_number, UInt64.new(cboe_c2options_complex_pitch_v2_1_75.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
+  end
+
+  -- Message Header: Struct of 2 fields
+  index, message_header = cboe_c2options_complex_pitch_v2_1_75.message_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Type
+  local message_type = buffer(index - 1, 1):uint()
+
+  -- Payload: Runtime Type with 25 branches
+  index = cboe_c2options_complex_pitch_v2_1_75.payload.dissect(buffer, index, packet, parent, message_type)
+
+  return index
+end
+
+-- Dissect: Message
+cboe_c2options_complex_pitch_v2_1_75.message.dissect = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local size_of_message = cboe_c2options_complex_pitch_v2_1_75.message.size(buffer, offset)
+  local index = offset + size_of_message
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.message, buffer(offset, 0))
+    local current = cboe_c2options_complex_pitch_v2_1_75.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
+    tree.set_len(parent, size_of_message)
+    local display = cboe_c2options_complex_pitch_v2_1_75.message.display(buffer, packet, parent)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    cboe_c2options_complex_pitch_v2_1_75.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
+
+    return index
+  end
+end
+
+-----------------------------------------------------------------------
+-- Heartbeat: Cboe Pitch heartbeat packet
+
+cboe_c2options_complex_pitch_v2_1_75.heartbeat = {}
+
+-- Display: Heartbeat
+cboe_c2options_complex_pitch_v2_1_75.heartbeat.display = function(packet, parent, length)
+  return "Heartbeat"
+end
+
+
+-- Dissect: Heartbeat
+cboe_c2options_complex_pitch_v2_1_75.heartbeat.dissect = function(buffer, offset, packet, parent)
+  local display = cboe_c2options_complex_pitch_v2_1_75.heartbeat.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Messages: Branch
+
+cboe_c2options_complex_pitch_v2_1_75.messages = {}
+
+-- Dispatch: Messages
+cboe_c2options_complex_pitch_v2_1_75.messages.dispatch = {
+  [0] = cboe_c2options_complex_pitch_v2_1_75.heartbeat.dissect,
+}
+
+-- Dissect: Messages
+cboe_c2options_complex_pitch_v2_1_75.messages.dissect = function(buffer, offset, packet, parent, message_count)
+  local dissect = cboe_c2options_complex_pitch_v2_1_75.messages.dispatch[message_count]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Repeating: Message
+  for message_index = 1, message_count do
+
+    -- Dependency element: Message Length
+    local message_length = buffer(offset, 1):uint()
+
+    -- Message: Struct of 2 fields
+    offset = cboe_c2options_complex_pitch_v2_1_75.message.dissect(buffer, offset, packet, parent, size_of_message, message_index)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Packet Header
+
+cboe_c2options_complex_pitch_v2_1_75.packet_header = {}
+
+-- Size: Packet Header
+cboe_c2options_complex_pitch_v2_1_75.packet_header.size =
+  cboe_c2options_complex_pitch_v2_1_75.length.size + 
+  cboe_c2options_complex_pitch_v2_1_75.message_count.size + 
+  cboe_c2options_complex_pitch_v2_1_75.unit.size + 
+  cboe_c2options_complex_pitch_v2_1_75.sequence.size
+
+-- Display: Packet Header
+cboe_c2options_complex_pitch_v2_1_75.packet_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Packet Header
+cboe_c2options_complex_pitch_v2_1_75.packet_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Length: 2 Byte Unsigned Fixed Width Integer
+  index, length = cboe_c2options_complex_pitch_v2_1_75.length.dissect(buffer, index, packet, parent)
+
+  -- Message Count: 1 Byte Unsigned Fixed Width Integer
+  index, message_count = cboe_c2options_complex_pitch_v2_1_75.message_count.dissect(buffer, index, packet, parent)
+
+  -- Unit: 1 Byte Unsigned Fixed Width Integer
+  index, unit = cboe_c2options_complex_pitch_v2_1_75.unit.dissect(buffer, index, packet, parent)
+
+  -- Sequence: 4 Byte Unsigned Fixed Width Integer
+  index, sequence = cboe_c2options_complex_pitch_v2_1_75.sequence.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  cboe_c2options_complex_pitch_v2_1_75.packet_sequence = sequence
+
+  return index
+end
+
+-- Dissect: Packet Header
+cboe_c2options_complex_pitch_v2_1_75.packet_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75.fields.packet_header, buffer(offset, 0))
+    local index = cboe_c2options_complex_pitch_v2_1_75.packet_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_c2options_complex_pitch_v2_1_75.packet_header.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_c2options_complex_pitch_v2_1_75.packet_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Packet: Pitch Udp Packet
+
+cboe_c2options_complex_pitch_v2_1_75.packet = {}
+
+-- Verify required size of Udp packet
+cboe_c2options_complex_pitch_v2_1_75.packet.requiredsize = function(buffer)
+  return buffer:len() >= cboe_c2options_complex_pitch_v2_1_75.packet_header.size
+end
+
+-- Dissect Packet
+cboe_c2options_complex_pitch_v2_1_75.packet.dissect = function(buffer, packet, parent)
+  -- establish frame context from the conversation's stored values
+  local data = cboe_c2options_complex_pitch_v2_1_75.conversation.data(packet)
+  if not packet.visited then
+    data.time.frames[packet.number] = data.time.last
+  end
+  cboe_c2options_complex_pitch_v2_1_75.time.current = data.time.frames[packet.number]
+  cboe_c2options_complex_pitch_v2_1_75.conversation.current = data
+
+  local index = 0
+
+  -- Packet Header: Struct of 4 fields
+  index, packet_header = cboe_c2options_complex_pitch_v2_1_75.packet_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Count
+  local message_count = buffer(index - 6, 1):uint()
+
+  -- Messages: Runtime Type with 2 branches
+  index = cboe_c2options_complex_pitch_v2_1_75.messages.dissect(buffer, index, packet, parent, message_count)
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_cboe_c2options_complex_pitch_v2_1_75.init()
+  cboe_c2options_complex_pitch_v2_1_75.time.current = nil
+  cboe_c2options_complex_pitch_v2_1_75.conversation.current = nil
+  cboe_c2options_complex_pitch_v2_1_75.conversation.flows = {}
+end
+
+-- Dissector for Cboe C2Options Complex Pitch 2.1.75
+function omi_cboe_c2options_complex_pitch_v2_1_75.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_cboe_c2options_complex_pitch_v2_1_75.name
+
+  -- Dissect protocol
+  local protocol = tree.add(parent, omi_cboe_c2options_complex_pitch_v2_1_75, buffer(), omi_cboe_c2options_complex_pitch_v2_1_75.description, "("..buffer:len().." Bytes)")
+  return cboe_c2options_complex_pitch_v2_1_75.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Dissector Heuristic for Cboe C2Options Complex Pitch 2.1.75 (Udp)
+local function omi_cboe_c2options_complex_pitch_v2_1_75_udp_heuristic(buffer, packet, parent)
+  -- Verify packet length
+  if not cboe_c2options_complex_pitch_v2_1_75.packet.requiredsize(buffer) then return false end
+
+  -- Protocol is valid, set conversation and dissect this packet
+  packet.conversation = omi_cboe_c2options_complex_pitch_v2_1_75
+  omi_cboe_c2options_complex_pitch_v2_1_75.dissector(buffer, packet, parent)
+
+  return true
+end
+
+-- Register Heuristic for Cboe C2Options Complex Pitch 2.1.75
+omi_cboe_c2options_complex_pitch_v2_1_75:register_heuristic("udp", omi_cboe_c2options_complex_pitch_v2_1_75_udp_heuristic)
+
+-- Register Cboe C2Options Complex Pitch 2.1.75 for Decode As
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add_for_decode_as(omi_cboe_c2options_complex_pitch_v2_1_75)

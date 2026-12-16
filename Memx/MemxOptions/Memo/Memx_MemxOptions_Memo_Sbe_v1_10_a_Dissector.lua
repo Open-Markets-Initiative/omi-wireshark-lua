@@ -88,7 +88,7 @@ omi_memx_memxoptions_memo_sbe_v1_10_a.fields.mass_cancel_inst = ProtoField.new("
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "memx.memxoptions.memo.sbe.v1.10.a.masscancelrejectreason", ftypes.UINT16, nil, nil, nil, "Reason code for order rejection.")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.match_trade_prevention = ProtoField.new("Match Trade Prevention", "memx.memxoptions.memo.sbe.v1.10.a.matchtradeprevention", ftypes.UINT8, nil, nil, nil, "Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "memx.memxoptions.memo.sbe.v1.10.a.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
-omi_memx_memxoptions_memo_sbe_v1_10_a.fields.message_count = ProtoField.new("Message Count", "memx.memxoptions.memo.sbe.v1.10.a.messagecount", ftypes.UINT64, nil, nil, nil, "The number of messages which were sent in the replay")
+omi_memx_memxoptions_memo_sbe_v1_10_a.fields.message_count = ProtoField.new("Message Count", "memx.memxoptions.memo.sbe.v1.10.a.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.message_length = ProtoField.new("Message Length", "memx.memxoptions.memo.sbe.v1.10.a.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.message_type = ProtoField.new("Message Type", "memx.memxoptions.memo.sbe.v1.10.a.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.mtp_group_id = ProtoField.new("Mtp Group Id", "memx.memxoptions.memo.sbe.v1.10.a.mtpgroupid", ftypes.UINT16, nil, nil, nil, "Unique identifier of custom match-trade prevention group.")
@@ -225,6 +225,8 @@ omi_memx_memxoptions_memo_sbe_v1_10_a.fields.short_two_sided_bulk_quote_message 
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.user_notification_message = ProtoField.new("User Notification Message", "memx.memxoptions.memo.sbe.v1.10.a.usernotificationmessage", ftypes.STRING, nil, nil, nil, "UserNotificationMessage")
 
 -- Memx MemxOptions Memo 1.10.a Session Messages
+omi_memx_memxoptions_memo_sbe_v1_10_a.fields.end_of_session_message = ProtoField.new("End Of Session Message", "memx.memxoptions.memo.sbe.v1.10.a.endofsessionmessage", ftypes.BYTES, nil, nil, nil, "No additional messages will be received on the previously active session once this message has been received")
+omi_memx_memxoptions_memo_sbe_v1_10_a.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "memx.memxoptions.memo.sbe.v1.10.a.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Heartbeats are sent from the client to the server, and the server to the client periodically")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "memx.memxoptions.memo.sbe.v1.10.a.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "memx.memxoptions.memo.sbe.v1.10.a.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
 omi_memx_memxoptions_memo_sbe_v1_10_a.fields.login_request_message = ProtoField.new("Login Request Message", "memx.memxoptions.memo.sbe.v1.10.a.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
@@ -1946,10 +1948,10 @@ end
 memx_memxoptions_memo_sbe_v1_10_a.message_count = {}
 
 -- Size: Message Count
-memx_memxoptions_memo_sbe_v1_10_a.message_count.size = 8
+memx_memxoptions_memo_sbe_v1_10_a.message_count.size = 4
 
 -- Parse: Message Count
-memx_memxoptions_memo_sbe_v1_10_a.message_count.parse = TvbRange.uint64
+memx_memxoptions_memo_sbe_v1_10_a.message_count.parse = TvbRange.uint
 
 -- Display: Message Count
 memx_memxoptions_memo_sbe_v1_10_a.message_count.display = function(value)
@@ -4257,27 +4259,20 @@ end
 
 memx_memxoptions_memo_sbe_v1_10_a.token = {}
 
--- Size: Token
-memx_memxoptions_memo_sbe_v1_10_a.token.size = 1
-
--- Parse: Token
-memx_memxoptions_memo_sbe_v1_10_a.token.parse = TvbRange.string
-
 -- Display: Token
 memx_memxoptions_memo_sbe_v1_10_a.token.display = function(value)
   return "Token: "..value
 end
 
--- Dissect: Token
-memx_memxoptions_memo_sbe_v1_10_a.token.dissect = function(buffer, offset, packet, parent)
-  local length = memx_memxoptions_memo_sbe_v1_10_a.token.size
-  local range = buffer(offset, length)
-  local value = memx_memxoptions_memo_sbe_v1_10_a.token.parse(range)
-  local display = memx_memxoptions_memo_sbe_v1_10_a.token.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: Token
+memx_memxoptions_memo_sbe_v1_10_a.token.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = memx_memxoptions_memo_sbe_v1_10_a.token.display(value, packet, parent, size)
 
   tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_10_a.fields.token, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -7781,7 +7776,7 @@ end
 memx_memxoptions_memo_sbe_v1_10_a.replay_complete_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Count: 8 Byte Unsigned Fixed Width Integer
+  -- Message Count: 4 Byte Unsigned Fixed Width Integer
   index, message_count = memx_memxoptions_memo_sbe_v1_10_a.message_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -7891,6 +7886,26 @@ memx_memxoptions_memo_sbe_v1_10_a.replay_begin_message.dissect = function(buffer
     -- Skip element, add fields directly
     return memx_memxoptions_memo_sbe_v1_10_a.replay_begin_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-----------------------------------------------------------------------
+-- End Of Session Message: No additional messages will be received on the previously active session
+-- once this message has been received
+
+memx_memxoptions_memo_sbe_v1_10_a.end_of_session_message = {}
+
+-- Display: End Of Session Message
+memx_memxoptions_memo_sbe_v1_10_a.end_of_session_message.display = function(packet, parent, length)
+  return "End Of Session Message"
+end
+
+
+-- Dissect: End Of Session Message
+memx_memxoptions_memo_sbe_v1_10_a.end_of_session_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxoptions_memo_sbe_v1_10_a.end_of_session_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -----------------------------------------------------------------------
@@ -8020,15 +8035,37 @@ memx_memxoptions_memo_sbe_v1_10_a.login_accepted_message.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
+-- Heartbeat Message: Heartbeats are sent from the client to the server, and the server to the
+-- client periodically
+
+memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxoptions_memo_sbe_v1_10_a.server_data = {}
 
 -- Dispatch: Server Data
 memx_memxoptions_memo_sbe_v1_10_a.server_data.dispatch = {
+  [0] = memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message.dissect,
   [1] = memx_memxoptions_memo_sbe_v1_10_a.login_accepted_message.dissect,
   [2] = memx_memxoptions_memo_sbe_v1_10_a.login_rejected_message.dissect,
   [3] = memx_memxoptions_memo_sbe_v1_10_a.start_of_session_message.dissect,
+  [4] = memx_memxoptions_memo_sbe_v1_10_a.end_of_session_message.dissect,
   [5] = memx_memxoptions_memo_sbe_v1_10_a.replay_begin_message.dissect,
   [6] = memx_memxoptions_memo_sbe_v1_10_a.replay_rejected_message.dissect,
   [7] = memx_memxoptions_memo_sbe_v1_10_a.replay_complete_message.dissect,
@@ -8114,7 +8151,7 @@ memx_memxoptions_memo_sbe_v1_10_a.server_packet.dissect = function(buffer, packe
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Server Data: Runtime Type with 10 branches
+  -- Server Data: Runtime Type with 12 branches
   index = memx_memxoptions_memo_sbe_v1_10_a.server_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -10002,10 +10039,18 @@ end
 
 memx_memxoptions_memo_sbe_v1_10_a.login_request_message = {}
 
--- Size: Login Request Message
-memx_memxoptions_memo_sbe_v1_10_a.login_request_message.size =
-  memx_memxoptions_memo_sbe_v1_10_a.token_type.size + 
-  memx_memxoptions_memo_sbe_v1_10_a.token.size
+-- Calculate size of: Login Request Message
+memx_memxoptions_memo_sbe_v1_10_a.login_request_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + memx_memxoptions_memo_sbe_v1_10_a.token_type.size
+
+  -- Parse runtime size of: Token
+  local message_length = buffer(offset + index - 3, 2):uint()
+  index = index + message_length - 1
+
+  return index
+end
 
 -- Display: Login Request Message
 memx_memxoptions_memo_sbe_v1_10_a.login_request_message.display = function(packet, parent, length)
@@ -10019,8 +10064,14 @@ memx_memxoptions_memo_sbe_v1_10_a.login_request_message.fields = function(buffer
   -- Token Type: 1 Byte Ascii String
   index, token_type = memx_memxoptions_memo_sbe_v1_10_a.token_type.dissect(buffer, index, packet, parent)
 
-  -- Token: 1 Byte Ascii String
-  index, token = memx_memxoptions_memo_sbe_v1_10_a.token.dissect(buffer, index, packet, parent)
+  -- Dependency element: Message Length
+  local message_length = buffer(offset - 2, 2):uint()
+
+  -- Runtime Size Of: Token
+  local size_of_token = message_length - 1
+
+  -- Token: 0 Byte Ascii String
+  index, token = memx_memxoptions_memo_sbe_v1_10_a.token.dissect(buffer, index, packet, parent, size_of_token)
 
   return index
 end
@@ -10050,6 +10101,7 @@ memx_memxoptions_memo_sbe_v1_10_a.client_data = {}
 
 -- Dispatch: Client Data
 memx_memxoptions_memo_sbe_v1_10_a.client_data.dispatch = {
+  [0] = memx_memxoptions_memo_sbe_v1_10_a.heartbeat_message.dissect,
   [100] = memx_memxoptions_memo_sbe_v1_10_a.login_request_message.dissect,
   [101] = memx_memxoptions_memo_sbe_v1_10_a.replay_request_message.dissect,
   [102] = memx_memxoptions_memo_sbe_v1_10_a.replay_all_request_message.dissect,
@@ -10087,7 +10139,7 @@ memx_memxoptions_memo_sbe_v1_10_a.client_packet.dissect = function(buffer, packe
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):uint()
 
-  -- Client Data: Runtime Type with 5 branches
+  -- Client Data: Runtime Type with 6 branches
   index = memx_memxoptions_memo_sbe_v1_10_a.client_data.dissect(buffer, index, packet, parent, message_type)
 
   return index
@@ -10270,6 +10322,11 @@ memx_memxoptions_memo_sbe_v1_10_a.client_packet.fingerprint = function(buffer)
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Request Message
   if message_type == 100 then
     return true
@@ -10290,75 +10347,9 @@ memx_memxoptions_memo_sbe_v1_10_a.client_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Unsequenced Message: carries the application messages, which tell this protocol from others sharing the session framing
+  -- Unsequenced Message
   if message_type == 104 then
-    if buffer:len() < 6 then
-      return false
-    end
-
-    local template_id = buffer(5, 1):uint()
-
-    -- New Order Single Message
-    if template_id == 1 then
-      return true
-    end
-
-    -- Short Two Sided Bulk Quote Message
-    if template_id == 2 then
-      return true
-    end
-
-    -- Long Two Sided Bulk Quote Message
-    if template_id == 3 then
-      return true
-    end
-
-    -- Short One Sided Bulk Quote Message
-    if template_id == 4 then
-      return true
-    end
-
-    -- Long One Sided Bulk Quote Message
-    if template_id == 5 then
-      return true
-    end
-
-    -- Order Cancel Replace Request Message
-    if template_id == 6 then
-      return true
-    end
-
-    -- Order Cancel Request Message
-    if template_id == 7 then
-      return true
-    end
-
-    -- Mass Cancel Request Message
-    if template_id == 8 then
-      return true
-    end
-
-    -- Mass Cancel Clear Lockout Request Message
-    if template_id == 9 then
-      return true
-    end
-
-    -- Mass Cancel Bulk Clear All Lockouts Request Message
-    if template_id == 32 then
-      return true
-    end
-
-    -- Mass Cancel Bulk Clear Lockouts By Efid Or Underlier Request Message
-    if template_id == 33 then
-      return true
-    end
-
-    -- Allocation Instruction Message
-    if template_id == 10 then
-      return true
-    end
-
-    return false
+    return true
   end
 
   return false
@@ -10372,6 +10363,11 @@ memx_memxoptions_memo_sbe_v1_10_a.server_packet.fingerprint = function(buffer)
 
   local message_type = buffer(0, 1):uint()
 
+  -- Heartbeat Message
+  if message_type == 0 then
+    return true
+  end
+
   -- Login Accepted Message
   if message_type == 1 then
     return true
@@ -10384,6 +10380,11 @@ memx_memxoptions_memo_sbe_v1_10_a.server_packet.fingerprint = function(buffer)
 
   -- Start Of Session Message
   if message_type == 3 then
+    return true
+  end
+
+  -- End Of Session Message
+  if message_type == 4 then
     return true
   end
 

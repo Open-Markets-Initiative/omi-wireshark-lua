@@ -1607,7 +1607,7 @@ cboe_c1options_complex_pitch_v2_1_37.reference_price = {}
 cboe_c1options_complex_pitch_v2_1_37.reference_price.size = 8
 
 -- Parse: Reference Price
-cboe_c1options_complex_pitch_v2_1_37.reference_price.parse = TvbRange.le_int64
+cboe_c1options_complex_pitch_v2_1_37.reference_price.parse = TvbRange.le_uint64
 
 -- Display: Reference Price
 cboe_c1options_complex_pitch_v2_1_37.reference_price.display = function(value)
@@ -2324,7 +2324,7 @@ cboe_c1options_complex_pitch_v2_1_37.auction_update_message.fields = function(bu
   -- Auction Opening Type: Alphanumeric
   index, auction_opening_type = cboe_c1options_complex_pitch_v2_1_37.auction_opening_type.dissect(buffer, index, packet, parent)
 
-  -- Reference Price: Binary Signed Long Price
+  -- Reference Price: Binary Long Price
   index, reference_price = cboe_c1options_complex_pitch_v2_1_37.reference_price.dissect(buffer, index, packet, parent)
 
   -- Buy Contracts: Binary

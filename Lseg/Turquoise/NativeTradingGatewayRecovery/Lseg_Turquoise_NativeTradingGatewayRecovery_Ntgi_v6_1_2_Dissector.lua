@@ -106,6 +106,10 @@ omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.packet = Prot
 -- Lseg Turquoise NativeTradingGatewayRecovery 6.1.2 Application Messages
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.business_reject_message = ProtoField.new("Business Reject Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.businessrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an application message could not be processed.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, trade cancel, BI triggered or pending cancel.")
+omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_cancel_reject_message = ProtoField.new("Order Cancel Reject Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.ordercancelrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an Order Cancel Request or Order Cancel/Replace Request has been rejected.")
+omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_mass_cancel_report_message = ProtoField.new("Order Mass Cancel Report Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.ordermasscancelreportmessage", ftypes.STRING, nil, nil, nil, "Indicates a mass order cancel request was accepted or rejected.")
+
+-- Lseg Turquoise NativeTradingGatewayRecovery 6.1.2 Session Messages
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the Participant and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_message = ProtoField.new("Logon Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant and server to establish a session.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a Participant's Logon.")
@@ -113,8 +117,6 @@ omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_messag
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_message = ProtoField.new("Missed Message Report Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.missedmessagereportmessage", ftypes.STRING, nil, nil, nil, "Allows the Server to communicate the result of a Missed Message Request.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_message = ProtoField.new("Missed Message Request Ack Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.missedmessagerequestackmessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a Participant's Missed Message Request.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_message = ProtoField.new("Missed Message Request Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.missedmessagerequestmessage", ftypes.STRING, nil, nil, nil, "Allows the Participant to subscribe to missed messages through the Recovery Channel.")
-omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_cancel_reject_message = ProtoField.new("Order Cancel Reject Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.ordercancelrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an Order Cancel Request or Order Cancel/Replace Request has been rejected.")
-omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_mass_cancel_report_message = ProtoField.new("Order Mass Cancel Report Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.ordermasscancelreportmessage", ftypes.STRING, nil, nil, nil, "Indicates a mass order cancel request was accepted or rejected.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_message = ProtoField.new("Reject Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.rejectmessage", ftypes.STRING, nil, nil, nil, "Allows the Server to reject a message that does not comply with the Native Trading Gateway messaging protocol.")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.system_status_message = ProtoField.new("System Status Message", "lseg.turquoise.nativetradinggatewayrecovery.ntgi.v6.1.2.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Sent to All Native Recovery Channel Participants on the event of Order Cache Outage.")
 
@@ -148,12 +150,14 @@ local show = {}
 
 -- Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2 Element Dissection Options
 show.application_messages = true
+show.session_messages = true
 show.structs = true
 show.headers = true
 show.padding = false
 
 -- Register Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2 Show Options
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -172,6 +176,9 @@ function omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs_chang
   end
   if show.padding ~= omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_padding then
     show.padding = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_padding
+  end
+  if show.session_messages ~= omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_session_messages then
+    show.session_messages = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_session_messages
   end
   if show.structs ~= omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_structs then
     show.structs = omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.prefs.show_structs
@@ -2630,7 +2637,7 @@ end
 
 -- Dissect: System Status Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.system_status_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.fields(buffer, offset, packet, parent)
@@ -2685,7 +2692,7 @@ end
 
 -- Dissect: Reject Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.fields(buffer, offset, packet, parent)
@@ -2728,7 +2735,7 @@ end
 
 -- Dissect: Missed Message Report Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_report_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_message.fields(buffer, offset, packet, parent)
@@ -2771,7 +2778,7 @@ end
 
 -- Dissect: Missed Message Request Ack Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_ack_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_message.fields(buffer, offset, packet, parent)
@@ -2818,7 +2825,7 @@ end
 
 -- Dissect: Missed Message Request Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.missed_message_request_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_message.fields(buffer, offset, packet, parent)
@@ -2880,7 +2887,7 @@ end
 
 -- Dissect: Logout Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.fields(buffer, offset, packet, parent)
@@ -2926,7 +2933,7 @@ end
 
 -- Dissect: Logon Reply Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_reply_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.fields(buffer, offset, packet, parent)
@@ -2980,7 +2987,7 @@ end
 
 -- Dissect: Logon Message
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logon_message, buffer(offset, 0))
     local index = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.fields(buffer, offset, packet, parent)

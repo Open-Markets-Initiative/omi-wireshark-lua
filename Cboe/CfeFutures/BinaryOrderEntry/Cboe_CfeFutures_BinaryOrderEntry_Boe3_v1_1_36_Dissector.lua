@@ -206,6 +206,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.replay_complete = Proto
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "cboe.cfefutures.binaryorderentry.boe3.v1.1.36.serverheartbeat", ftypes.BYTES, nil, nil, nil, "Boe3 server sends a heartbeat to indicate the connection is alive; carries no payload")
 
 -- Cboe CfeFutures BinaryOrderEntry Boe3 1.1.36 Generated Fields
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.custom_group_id_index = ProtoField.new("Custom Group Id Index", "cboe.cfefutures.binaryorderentry.boe3.v1.1.36.customgroupidindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.leg_position_effect_index = ProtoField.new("Leg Position Effect Index", "cboe.cfefutures.binaryorderentry.boe3.v1.1.36.legpositioneffectindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.option_leg_index = ProtoField.new("Option Leg Index", "cboe.cfefutures.binaryorderentry.boe3.v1.1.36.optionlegindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_36.fields.quote_update_acknowledgement_group_index = ProtoField.new("Quote Update Acknowledgement Group Index", "cboe.cfefutures.binaryorderentry.boe3.v1.1.36.quoteupdateacknowledgementgroupindex", ftypes.UINT16)
@@ -8363,16 +8364,30 @@ end
 
 cboe_cfefutures_binaryorderentry_boe3_v1_1_36.purge_orders = {}
 
--- Size: Purge Orders
-cboe_cfefutures_binaryorderentry_boe3_v1_1_36.purge_orders.size =
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.mass_cancel_id.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.clearing_firm.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.product_name.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.mass_cancel_inst.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.manual_order_indicator.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.oeo_id.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id_cnt.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id.size
+-- Calculate size of: Purge Orders
+cboe_cfefutures_binaryorderentry_boe3_v1_1_36.purge_orders.size = function(buffer, offset)
+  local index = 0
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.mass_cancel_id.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.clearing_firm.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.product_name.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.mass_cancel_inst.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.manual_order_indicator.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.oeo_id.size
+
+  index = index + cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id_cnt.size
+
+  -- Calculate field size from count
+  local custom_group_id_count = buffer(offset + index - 1, 1):uint()
+  index = index + custom_group_id_count * 2
+
+  return index
+end
 
 -- Display: Purge Orders
 cboe_cfefutures_binaryorderentry_boe3_v1_1_36.purge_orders.display = function(packet, parent, length)
@@ -8404,8 +8419,10 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_36.purge_orders.fields = function(buf
   -- Custom Group Id Cnt: Binary
   index, custom_group_id_cnt = cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id_cnt.dissect(buffer, index, packet, parent)
 
-  -- Custom Group Id: Binary
-  index, custom_group_id = cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id.dissect(buffer, index, packet, parent)
+  -- Repeating: Custom Group Id
+  for custom_group_id_index = 1, custom_group_id_cnt do
+    index, custom_group_id = cboe_cfefutures_binaryorderentry_boe3_v1_1_36.custom_group_id.dissect(buffer, index, packet, parent, custom_group_id_index)
+  end
 
   return index
 end

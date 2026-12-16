@@ -8,6 +8,7 @@
 --   Publication: Thursday, October 23, 2025
 --   Model: Nyse.AmexEquities.DepthFeedRequest.Pillar.v1.6
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
+--   Specification: NYSE_Multiple_Markets_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

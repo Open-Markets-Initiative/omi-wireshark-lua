@@ -45,7 +45,7 @@ omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.login_request_packet = Pr
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.packet_type = ProtoField.new("Packet Type", "cboe.byxequities.lastsale.asciipitch.v1.2.4.packettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.password = ProtoField.new("Password", "cboe.byxequities.lastsale.asciipitch.v1.2.4.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_long = ProtoField.new("Price Long", "cboe.byxequities.lastsale.asciipitch.v1.2.4.pricelong", ftypes.DOUBLE, nil, nil, nil, "The execution price of the order")
-omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_short = ProtoField.new("Price Short", "cboe.byxequities.lastsale.asciipitch.v1.2.4.priceshort", ftypes.UINT64, nil, nil, nil, "The execution price of the order")
+omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_short = ProtoField.new("Price Short", "cboe.byxequities.lastsale.asciipitch.v1.2.4.priceshort", ftypes.DOUBLE, nil, nil, nil, "The execution price of the order")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "cboe.byxequities.lastsale.asciipitch.v1.2.4.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "cboe.byxequities.lastsale.asciipitch.v1.2.4.requestedsequencenumber", ftypes.STRING, nil, nil, nil, "Specifies the next sequence number in ASCII the client wants to receive upon connection, or 0 to start receiving the most recently generated message.")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.requested_session = ProtoField.new("Requested Session", "cboe.byxequities.lastsale.asciipitch.v1.2.4.requestedsession", ftypes.STRING, nil, nil, nil, "Specifies the session the client would like to log into, or all blanks to log into the currently active session.")
@@ -218,25 +218,6 @@ format_implied_decimal_text = function(str, places)
   end
 
   return sign..digits:sub(1, digits:len() - places).."."..digits:sub(-places)
-end
-
--- ascii digits as an unsigned 64 bit value, nil when the run is no number
-ascii_to_uint64 = function(str)
-  -- UInt64.new reads a leading zero as octal, so "0045296" would read as 298
-  local significant = str:match("^%s*0*(%d+)%s*$")
-
-  if significant == nil then
-    return nil
-  end
-
-  local value = UInt64.new(significant)
-
-  -- UInt64.new stops at its maximum rather than failing, so a wider run is read back
-  if #significant > 19 and tostring(value) ~= significant then
-    return nil
-  end
-
-  return value
 end
 
 
@@ -442,29 +423,36 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short = {}
 cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.size = 10
 
 -- Display: Price Short
-cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.display = function(value)
-  return "Price Short: "..value
+cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.size):string(), 4)
+
+  if text == nil then
+    return "Price Short: "..tostring(value)
+  end
+
+  return "Price Short: "..text
 end
 
 -- Dissect: Price Short
 cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
+    value = 0
     tree.add(parent, omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: No Value")
     return offset + length, value
   end
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: Not Applicable")
     item:add_proto_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.display(value, buffer, offset, packet, parent)
 

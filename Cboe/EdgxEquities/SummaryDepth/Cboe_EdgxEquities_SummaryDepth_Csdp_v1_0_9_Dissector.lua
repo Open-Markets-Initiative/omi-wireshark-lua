@@ -6,6 +6,7 @@
 --   Version: 1.0.9
 --   Publication: Tuesday, June 30, 2026
 --   Model: Cboe.EdgxEquities.SummaryDepth.Csdp.v1.0.9
+--   Specification: technical-specifications-cboe-titanium-u-s-equities-summary-depth-feed-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0
