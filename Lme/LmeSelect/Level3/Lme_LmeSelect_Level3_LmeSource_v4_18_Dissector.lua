@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The London Metal Exchange
 --   Version: 4.18
---   Date: Tuesday, August 18, 2026
---   Model: "Lme.LmeSelect.Level3.LmeSource.v4.18"
+--   Publication: Tuesday, August 18, 2026
+--   Model: Lme.LmeSelect.Level3.LmeSource.v4.18
 --   Specification: lmesource-client-interface-specification-v4-18.pdf
 --
 -- Script:

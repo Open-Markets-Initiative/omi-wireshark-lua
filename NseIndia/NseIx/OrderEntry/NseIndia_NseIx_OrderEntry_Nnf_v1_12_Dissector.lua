@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.12
---   Date: Wednesday, October 1, 2025
---   Model: "NseIndia.NseIx.OrderEntry.Nnf.v1.12"
+--   Publication: Wednesday, October 1, 2025
+--   Model: NseIndia.NseIx.OrderEntry.Nnf.v1.12
 --   Specification: NSEIFSC_Trimmed_NNF_PROTOCOL_20260925143827.pdf
 --
 -- Script:

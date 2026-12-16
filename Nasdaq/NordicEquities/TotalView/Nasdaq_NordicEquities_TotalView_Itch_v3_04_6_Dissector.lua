@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.04.6
---   Date: Tuesday, June 2, 2026
---   Model: "Nasdaq.NordicEquities.TotalView.Itch.v3.04.6"
+--   Publication: Tuesday, June 2, 2026
+--   Model: Nasdaq.NordicEquities.TotalView.Itch.v3.04.6
 --   Specification: Nordic-Equity-TotalView-ITCH 3.04.6.pdf
 --
 -- Script:

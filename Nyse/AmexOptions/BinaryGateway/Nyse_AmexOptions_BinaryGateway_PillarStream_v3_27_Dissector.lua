@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 3.27
 --   Since: 3.24
---   Date: Tuesday, July 21, 2026
---   Model: "Nyse.AmexOptions.BinaryGateway.PillarStream.v3.27"
+--   Publication: Tuesday, July 21, 2026
+--   Model: Nyse.AmexOptions.BinaryGateway.PillarStream.v3.27
 --   Specification: NYSE_Pillar_Options_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

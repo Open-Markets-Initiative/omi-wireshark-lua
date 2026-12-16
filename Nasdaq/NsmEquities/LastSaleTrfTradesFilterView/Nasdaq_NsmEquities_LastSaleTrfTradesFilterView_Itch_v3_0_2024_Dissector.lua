@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.2024
 --   Since: 2.1
---   Date: Tuesday, May 28, 2024
---   Model: "Nasdaq.NsmEquities.LastSaleTrfTradesFilterView.Itch.v3.0.2024"
+--   Publication: Tuesday, May 28, 2024
+--   Model: Nasdaq.NsmEquities.LastSaleTrfTradesFilterView.Itch.v3.0.2024
 --   Specification: NLSTRFFilterview3.0.pdf
 --   Specification: NLSTRFFilterview3.0.pdf
 --   Specification: NLSSpecification2.1.pdf

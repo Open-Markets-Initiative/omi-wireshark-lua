@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.1.d
---   Date: Thursday, February 22, 2024
---   Model: "Nyse.AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d"
+--   Publication: Thursday, February 22, 2024
+--   Model: Nyse.AmexEquities.OpenBook.Aggregated.Xdp.v2.1.d
 --   Specification: OpenBook_Aggregated_Client_Specification.pdf
 --
 -- Script:

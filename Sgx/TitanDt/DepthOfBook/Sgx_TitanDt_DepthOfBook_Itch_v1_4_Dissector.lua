@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Singapore Exchange
 --   Version: 1.4
---   Date: Tuesday, May 10, 2016
---   Model: "Sgx.TitanDt.DepthOfBook.Itch.v1.4"
+--   Publication: Tuesday, May 10, 2016
+--   Model: Sgx.TitanDt.DepthOfBook.Itch.v1.4
 --   Specification: Titan_ITCH_and_GLIMPSE_Protocol_Specifications.pdf
 --
 -- Script:

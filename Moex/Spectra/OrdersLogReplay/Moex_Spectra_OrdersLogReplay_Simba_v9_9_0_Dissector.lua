@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 9.9.0
---   Date: Thursday, July 16, 2026
---   Model: "Moex.Spectra.OrdersLogReplay.Simba.v9.9.0"
+--   Publication: Thursday, July 16, 2026
+--   Model: Moex.Spectra.OrdersLogReplay.Simba.v9.9.0
 --   Specification: MOEX Spectra SIMBA Market Data (SBE).pdf
 --
 -- Script:

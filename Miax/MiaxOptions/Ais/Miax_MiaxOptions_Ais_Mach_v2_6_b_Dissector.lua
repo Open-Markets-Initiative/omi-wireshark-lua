@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.6.b
---   Date: Wednesday, October 14, 2026
---   Model: "Miax.MiaxOptions.Ais.Mach.v2.6.b"
+--   Publication: Wednesday, October 14, 2026
+--   Model: Miax.MiaxOptions.Ais.Mach.v2.6.b
 --   Specification: Administrative_Information_Subscriber_Feed_AIS_v2.6b.pdf
 --
 -- Script:

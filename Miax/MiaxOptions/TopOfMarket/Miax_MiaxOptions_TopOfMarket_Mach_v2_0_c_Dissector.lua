@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.0.c
---   Date: Monday, March 13, 2017
---   Model: "Miax.MiaxOptions.TopOfMarket.Mach.v2.0.c"
+--   Publication: Monday, March 13, 2017
+--   Model: Miax.MiaxOptions.TopOfMarket.Mach.v2.0.c
 --   Specification: Top_Of_Market_Feed_ToM_v2.0c.pdf
 --   Specification: MIAX_MACH_Protocol_v1_2a.pdf
 --

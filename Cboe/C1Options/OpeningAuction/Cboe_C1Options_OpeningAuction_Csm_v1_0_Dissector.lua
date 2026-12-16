@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0
---   Date: Wednesday, July 18, 2018
---   Model: "Cboe.C1Options.OpeningAuction.Csm.v1.0"
+--   Publication: Wednesday, July 18, 2018
+--   Model: Cboe.C1Options.OpeningAuction.Csm.v1.0
 --   Specification: Cboe Streaming Opening Auction v1.0.pdf
 --
 -- Script:

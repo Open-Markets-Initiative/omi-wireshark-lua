@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 1.0
---   Date: Sunday, March 1, 2026
---   Model: "Asx.AsxSecurities.Mdf.Itch.v1.0"
+--   Publication: Sunday, March 1, 2026
+--   Model: Asx.AsxSecurities.Mdf.Itch.v1.0
 --   Specification: asx-trade-mdf-message-specification.pdf
 --
 -- Script:

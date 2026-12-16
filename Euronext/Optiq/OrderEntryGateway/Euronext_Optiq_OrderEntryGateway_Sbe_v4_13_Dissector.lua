@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 4.13
---   Date: Monday, March 7, 2022
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v4.13"
+--   Publication: Monday, March 7, 2022
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v4.13
 --   Specification: Euronext Derivatives Markets – Optiq Kinematics Specifications - v4.13.0 +TC.pdf
 --
 -- Script:

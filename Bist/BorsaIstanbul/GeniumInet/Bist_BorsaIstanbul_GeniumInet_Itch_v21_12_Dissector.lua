@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Borsa İstanbul A.Ş.
 --   Version: 21.12
---   Date: Friday, February 28, 2025
---   Model: "Bist.BorsaIstanbul.GeniumInet.Itch.v21.12"
+--   Publication: Friday, February 28, 2025
+--   Model: Bist.BorsaIstanbul.GeniumInet.Itch.v21.12
 --   Specification: bistech-itch-protocol-specification.pdf
 --   Specification: moldudp64-protocol-specification.pdf
 --

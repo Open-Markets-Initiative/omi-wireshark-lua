@@ -5,8 +5,8 @@
 --   Organization: Moscow Exchange
 --   Version: 6.0.0
 --   Since: 6.0.0
---   Date: Friday, April 11, 2025
---   Model: "Moex.Spectra.OptInfoReplay.Simba.v6.0.0"
+--   Publication: Friday, April 11, 2025
+--   Model: Moex.Spectra.OptInfoReplay.Simba.v6.0.0
 --
 -- Script:
 --   Compiler: 2.0

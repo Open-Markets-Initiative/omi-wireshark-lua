@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 4.3
---   Date: Tuesday, March 3, 2026
---   Model: "Nyse.NyseConsolidated.DailyTaqQuotes.Csv.v4.3"
+--   Publication: Tuesday, March 3, 2026
+--   Model: Nyse.NyseConsolidated.DailyTaqQuotes.Csv.v4.3
 --   Specification: Daily_TAQ_Client_Spec_v4.3.pdf
 --
 -- Script:

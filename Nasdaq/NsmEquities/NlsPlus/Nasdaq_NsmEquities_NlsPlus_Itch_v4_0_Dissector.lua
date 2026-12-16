@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0
---   Date: Thursday, February 19, 2026
---   Model: "Nasdaq.NsmEquities.NlsPlus.Itch.v4.0"
+--   Publication: Thursday, February 19, 2026
+--   Model: Nasdaq.NsmEquities.NlsPlus.Itch.v4.0
 --   Specification: NLS4.0_02132026.pdf
 --
 -- Script:

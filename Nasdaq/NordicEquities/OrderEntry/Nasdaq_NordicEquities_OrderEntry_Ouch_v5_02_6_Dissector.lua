@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.02.6
---   Date: Wednesday, November 12, 2025
---   Model: "Nasdaq.NordicEquities.OrderEntry.Ouch.v5.02.6"
+--   Publication: Wednesday, November 12, 2025
+--   Model: Nasdaq.NordicEquities.OrderEntry.Ouch.v5.02.6
 --   Specification: OUCH5-for-Nasdaq-Nordic-5.02.6.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: European Energy Exchange
 --   Version: 14.1
---   Date: Friday, March 20, 2026
---   Model: "Eex.EexDerivatives.Eobi.Fbe.v14.1"
+--   Publication: Friday, March 20, 2026
+--   Model: Eex.EexDerivatives.Eobi.Fbe.v14.1
 --   Specification: 20260323_EEX_Customer_Information_-_T7_14.1_Final_Release_Notes.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.a
---   Date: Friday, July 31, 2026
---   Model: "Miax.OnyxFutures.ExpressInterface.Fei.v1.3.a"
+--   Publication: Friday, July 31, 2026
+--   Model: Miax.OnyxFutures.ExpressInterface.Fei.v1.3.a
 --   Specification: Onyx Futures Express Interface FEI v1.3a.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Tradelogiq Markets Inc.
 --   Version: 1.01
---   Date: Sunday, January 30, 2022
---   Model: "Tradelogiq.LynxAts.TcpLevel1.Itch.v1.01"
+--   Publication: Sunday, January 30, 2022
+--   Model: Tradelogiq.LynxAts.TcpLevel1.Itch.v1.01
 --   Specification: TradelogiQ-Level-1-ITCH-5.0-Specification-v1.01.pdf
 --
 -- Script:

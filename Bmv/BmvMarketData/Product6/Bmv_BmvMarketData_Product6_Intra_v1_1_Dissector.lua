@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Bolsa Mexicana de Valores
 --   Version: 1.1
---   Model: "Bmv.BmvMarketData.Product6.Intra.v1.1"
+--   Model: Bmv.BmvMarketData.Product6.Intra.v1.1
 --   Specification: Market Data Multicast_P6_1_ENG.pdf
 --   Specification: Connection_Appendix_6.pdf
 --   Specification: Conexion_anexos_es_6.pdf

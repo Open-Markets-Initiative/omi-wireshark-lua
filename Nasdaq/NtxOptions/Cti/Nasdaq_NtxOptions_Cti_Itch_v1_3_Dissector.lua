@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.3
---   Date: Monday, November 19, 2018
---   Model: "Nasdaq.NtxOptions.Cti.Itch.v1.3"
+--   Publication: Monday, November 19, 2018
+--   Model: Nasdaq.NtxOptions.Cti.Itch.v1.3
 --   Specification: Options_CTI.pdf
 --   Specification: ClearingTradeInterface.pdf
 --   Specification: soupbintcp.pdf

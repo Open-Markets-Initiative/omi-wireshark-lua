@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 3.3
---   Date: Wednesday, July 1, 2026
---   Model: "Siac.Cqs.Snapshot.Cta.v3.3"
+--   Publication: Wednesday, July 1, 2026
+--   Model: Siac.Cqs.Snapshot.Cta.v3.3
 --   Specification: CQS_Pillar_Snapshot_Specification_ETH.pdf
 --
 -- Script:

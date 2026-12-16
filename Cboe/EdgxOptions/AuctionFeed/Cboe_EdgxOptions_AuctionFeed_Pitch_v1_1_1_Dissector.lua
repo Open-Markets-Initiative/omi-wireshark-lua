@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.1
---   Date: Thursday, December 6, 2018
---   Model: "Cboe.EdgxOptions.AuctionFeed.Pitch.v1.1.1"
+--   Publication: Thursday, December 6, 2018
+--   Model: Cboe.EdgxOptions.AuctionFeed.Pitch.v1.1.1
 --   Specification: US Options Auction Feed Specification v1.1.1.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 1.2.3
---   Date: Tuesday, April 23, 2024
---   Model: "Aquis.AquisStockExchange.Replay.Amd.v1.2.3"
+--   Publication: Tuesday, April 23, 2024
+--   Model: Aquis.AquisStockExchange.Replay.Amd.v1.2.3
 --   Specification: Aquis Stock Exchange Multicast Market Data Specification v1.2.3.pdf
 --
 -- Script:

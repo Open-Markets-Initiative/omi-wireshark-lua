@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Long-Term Stock Exchange
 --   Version: 1.12
---   Date: Wednesday, December 13, 2023
---   Model: "Ltse.LtseEquities.Memo.Sbe.v1.12"
+--   Publication: Wednesday, December 13, 2023
+--   Model: Ltse.LtseEquities.Memo.Sbe.v1.12
 --   Specification: (v1.12) LTSE MEMO SBE.pdf
 --
 -- Script:

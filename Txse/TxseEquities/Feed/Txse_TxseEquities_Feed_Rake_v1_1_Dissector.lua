@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Texas Stock Exchange
 --   Version: 1.1
---   Date: Sunday, October 25, 2026
---   Model: "Txse.TxseEquities.Feed.Rake.v1.1"
+--   Publication: Sunday, October 25, 2026
+--   Model: Txse.TxseEquities.Feed.Rake.v1.1
 --   Specification: FEED.pdf
 --
 -- Script:

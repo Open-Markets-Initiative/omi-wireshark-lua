@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Borsa İstanbul A.Ş.
 --   Version: 2.7
---   Date: Friday, January 17, 2025
---   Model: "Bist.BorsaIstanbul.GeniumInet.Glimpse.v2.7"
+--   Publication: Friday, January 17, 2025
+--   Model: Bist.BorsaIstanbul.GeniumInet.Glimpse.v2.7
 --   Specification: bistech-glimpse-protocol-specification.pdf
 --   Specification: soupbintcp-protocol-specification.pdf
 --

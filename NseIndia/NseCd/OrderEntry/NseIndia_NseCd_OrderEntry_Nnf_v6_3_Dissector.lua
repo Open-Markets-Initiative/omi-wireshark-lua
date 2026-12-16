@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.3
---   Date: Monday, September 1, 2025
---   Model: "NseIndia.NseCd.OrderEntry.Nnf.v6.3"
+--   Publication: Monday, September 1, 2025
+--   Model: NseIndia.NseCd.OrderEntry.Nnf.v6.3
 --   Specification: TP_CUR_Trimmed_NNF_PROTOCOL_6.3.pdf
 --
 -- Script:

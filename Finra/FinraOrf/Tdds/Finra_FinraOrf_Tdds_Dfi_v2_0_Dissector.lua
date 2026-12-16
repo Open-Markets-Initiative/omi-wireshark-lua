@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.0
---   Date: Monday, September 24, 2018
---   Model: "Finra.FinraOrf.Tdds.Dfi.v2.0"
+--   Publication: Monday, September 24, 2018
+--   Model: Finra.FinraOrf.Tdds.Dfi.v2.0
 --   Specification: FINRA TDDS 2.0 Data Feed Interface Specification.pdf
 --
 -- Script:

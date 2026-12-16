@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.4
---   Date: Wednesday, January 28, 2026
---   Model: "NseIndia.NseIx.Snapshot.Tbt.v1.4"
+--   Publication: Wednesday, January 28, 2026
+--   Model: NseIndia.NseIx.Snapshot.Tbt.v1.4
 --   Specification: NSEIFSCMTBTAPIv1_4_2_20260324142815.pdf
 --
 -- Script:

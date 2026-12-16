@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0.b
---   Date: Thursday, October 15, 2026
---   Model: "Miax.SapphireOptions.LiquidityFeed.Mach.v1.0.b"
+--   Publication: Thursday, October 15, 2026
+--   Model: Miax.SapphireOptions.LiquidityFeed.Mach.v1.0.b
 --   Specification: Sapphire_Liquidity_Feed_SLF_v1.0b.pdf
 --   Specification: Sapphire MIAX Mach Protocol v1.2e.pdf
 --

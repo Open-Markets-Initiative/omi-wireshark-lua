@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 3.0
---   Date: Tuesday, September 3, 2019
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v3.0"
+--   Publication: Tuesday, September 3, 2019
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v3.0
 --
 -- Script:
 --   Compiler: 2.0

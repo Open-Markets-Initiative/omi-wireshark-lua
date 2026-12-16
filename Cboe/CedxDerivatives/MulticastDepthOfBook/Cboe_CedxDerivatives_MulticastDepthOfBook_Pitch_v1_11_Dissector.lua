@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.11
---   Date: Monday, February 27, 2023
---   Model: "Cboe.CedxDerivatives.MulticastDepthOfBook.Pitch.v1.11"
+--   Publication: Monday, February 27, 2023
+--   Model: Cboe.CedxDerivatives.MulticastDepthOfBook.Pitch.v1.11
 --   Specification: Cboe Europe CEDX MCP Specification.pdf
 --
 -- Script:

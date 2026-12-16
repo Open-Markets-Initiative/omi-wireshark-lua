@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Osaka Digital Exchange
 --   Version: 2.2
---   Date: Monday, April 6, 2026
---   Model: "Odx.OdxEquities.Pts.Itch.v2.2"
+--   Publication: Monday, April 6, 2026
+--   Model: Odx.OdxEquities.Pts.Itch.v2.2
 --   Specification: ODX_PTS_ITCH_Equities_v2.2.pdf
 --
 -- Script:

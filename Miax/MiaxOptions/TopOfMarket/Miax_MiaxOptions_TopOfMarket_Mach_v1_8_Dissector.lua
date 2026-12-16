@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.8
---   Date: Monday, June 29, 2015
---   Model: "Miax.MiaxOptions.TopOfMarket.Mach.v1.8"
+--   Publication: Monday, June 29, 2015
+--   Model: Miax.MiaxOptions.TopOfMarket.Mach.v1.8
 --   Specification: Top_Of_Market_Feed_ToM_v1_8.pdf
 --   Specification: MIAX_MACH_Protocol_v1_2a.pdf
 --

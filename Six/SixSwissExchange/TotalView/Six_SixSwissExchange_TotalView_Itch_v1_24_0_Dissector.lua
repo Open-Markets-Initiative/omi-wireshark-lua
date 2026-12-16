@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: SIX Swiss Exchange
 --   Version: 1.24.0
---   Date: Tuesday, January 21, 2025
---   Model: "Six.SixSwissExchange.TotalView.Itch.v1.24.0"
+--   Publication: Tuesday, January 21, 2025
+--   Model: Six.SixSwissExchange.TotalView.Itch.v1.24.0
 --   Specification: SSX-IMI-TRD-SPEC-1.24.0E.pdf
 --
 -- Script:

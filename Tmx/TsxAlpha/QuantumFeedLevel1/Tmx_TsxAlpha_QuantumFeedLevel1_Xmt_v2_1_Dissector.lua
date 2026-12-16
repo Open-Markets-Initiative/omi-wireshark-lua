@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.1
---   Date: Tuesday, October 20, 2020
---   Model: "Tmx.TsxAlpha.QuantumFeedLevel1.Xmt.v2.1"
+--   Publication: Tuesday, October 20, 2020
+--   Model: Tmx.TsxAlpha.QuantumFeedLevel1.Xmt.v2.1
 --   Specification: Alpha Level 1 QuantumFeed Business Message Specification.pdf
 --
 -- Script:

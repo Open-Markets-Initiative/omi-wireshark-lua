@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.b
---   Date: Monday, September 25, 2023
---   Model: "Miax.PearlEquities.DepthOfMarket.Mach.v1.3.b"
+--   Publication: Monday, September 25, 2023
+--   Model: Miax.PearlEquities.DepthOfMarket.Mach.v1.3.b
 --   Specification: PEARL_Equities_DoM_Feed_v1.3.b.pdf
 --   Specification: miax_mach_protocol.pdf
 --   Specification: tcp_session_mgmt_esesm.pdf

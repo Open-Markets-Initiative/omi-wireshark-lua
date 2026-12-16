@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 2.02
---   Date: Thursday, July 2, 2026
---   Model: "Jnx.JnxEquities.Pts.Itch.v2.02"
+--   Publication: Thursday, July 2, 2026
+--   Model: Jnx.JnxEquities.Pts.Itch.v2.02
 --   Specification: JNX_ITCH_Market_Data_Specification_Equities_2.02.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.7
 --   Since: 1.5
---   Date: Thursday, July 30, 2026
---   Model: "Nyse.ArcaEquities.DepthFeedRetransmission.Pillar.v1.7"
+--   Publication: Thursday, July 30, 2026
+--   Model: Nyse.ArcaEquities.DepthFeedRetransmission.Pillar.v1.7
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.20
---   Date: Monday, January 5, 2026
---   Model: "Cboe.CfeFutures.MulticastTop.Spin.v1.2.20"
+--   Publication: Monday, January 5, 2026
+--   Model: Cboe.CfeFutures.MulticastTop.Spin.v1.2.20
 --   Specification: CBOE_FUTURES_EXCHANGE_MULTICAST_TOP_SPECIFICATION.pdf
 --
 -- Script:

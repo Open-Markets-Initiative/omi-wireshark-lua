@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.21
---   Date: Thursday, June 18, 2020
---   Model: "Tmx.Mx.SolaOrderEntry.Sail.v1.21"
+--   Publication: Thursday, June 18, 2020
+--   Model: Tmx.Mx.SolaOrderEntry.Sail.v1.21
 --   Specification: MX SAIL Specifications Guide.pdf
 --
 -- Script:

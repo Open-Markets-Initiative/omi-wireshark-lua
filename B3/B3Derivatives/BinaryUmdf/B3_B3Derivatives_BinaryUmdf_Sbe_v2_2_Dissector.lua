@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Brasil, Bolsa, Balcão
 --   Version: 2.2
---   Date: Friday, July 18, 2025
---   Model: "B3.B3Derivatives.BinaryUmdf.Sbe.v2.2"
+--   Publication: Friday, July 18, 2025
+--   Model: B3.B3Derivatives.BinaryUmdf.Sbe.v2.2
 --   Specification: BinaryUMDF-MessageReference-v.2.2.0-enUS.pdf
 --
 -- Script:

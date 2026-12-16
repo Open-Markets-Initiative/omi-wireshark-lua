@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.6
 --   Since: 1.0.3
---   Date: Tuesday, February 25, 2025
---   Model: "Cboe.CxjEquities.MulticastDepthOfBook.Spin.v1.0.6"
+--   Publication: Tuesday, February 25, 2025
+--   Model: Cboe.CxjEquities.MulticastDepthOfBook.Spin.v1.0.6
 --   Specification: CXJ Multicast PITCH Specification.pdf
 --
 -- Script:

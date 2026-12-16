@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.1.18
---   Date: Friday, January 31, 2020
---   Model: "Cboe.C1Options.Complex.Spin.v2.1.18"
+--   Publication: Friday, January 31, 2020
+--   Model: Cboe.C1Options.Complex.Spin.v2.1.18
 --   Specification: US Options Complex Multicast PITCH Specification v2.1.18.pdf
 --
 -- Script:

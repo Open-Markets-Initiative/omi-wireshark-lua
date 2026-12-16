@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 2.5
---   Date: Monday, November 13, 2023
---   Model: "Aquis.AquisEquities.RealTime.Amd.v2.5"
+--   Publication: Monday, November 13, 2023
+--   Model: Aquis.AquisEquities.RealTime.Amd.v2.5
 --   Specification: Aquis Market Data Technical Specification v2.5.pdf
 --
 -- Script:

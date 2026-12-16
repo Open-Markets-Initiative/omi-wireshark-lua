@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.4.c
 --   Since: 2.4.a
---   Date: Wednesday, October 14, 2026
---   Model: "Nyse.NyseEquities.Bqt.Xdp.v2.4.c"
+--   Publication: Wednesday, October 14, 2026
+--   Model: Nyse.NyseEquities.Bqt.Xdp.v2.4.c
 --   Specification: NYSE_BQT_Client_Specification.pdf
 --
 -- Script:

@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: European Energy Exchange
 --   Version: v14.1
---   Model: "Eex.EexDerivatives.Mdi.Fast.v14.1"
+--   Model: Eex.EexDerivatives.Mdi.Fast.v14.1
 --   Specification: 20260323_EEX_Customer_Information_-_T7_14.1_Final_Release_Notes.pdf
 --
 -- Script:

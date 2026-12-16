@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Equities Exchange and Quotations
 --   Version: 1.1
---   Date: Wednesday, December 31, 2025
---   Model: "Neeq.NeeqSecurities.MulticastMarketData.BjseBinary.v1.1"
+--   Publication: Wednesday, December 31, 2025
+--   Model: Neeq.NeeqSecurities.MulticastMarketData.BjseBinary.v1.1
 --   Specification: 20250812182320_fau0f6i7bk.pdf
 --   Specification: 20251231194517_82kitaljxu.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 9.0
---   Date: Monday, August 10, 2020
---   Model: "Eurex.T7.Xti.Fbe.v9.0"
+--   Publication: Monday, August 10, 2020
+--   Model: Eurex.T7.Xti.Fbe.v9.0
 --   Specification: T7_Enhanced_Trading_Interface_-_Derivatives_Message_Reference_v.9.0-D0001.pdf
 --
 -- Script:

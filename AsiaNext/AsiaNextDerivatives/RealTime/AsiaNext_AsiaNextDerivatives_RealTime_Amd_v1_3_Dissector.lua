@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: AsiaNext
 --   Version: 1.3
---   Date: Friday, November 6, 2026
---   Model: "AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3"
+--   Publication: Friday, November 6, 2026
+--   Model: AsiaNext.AsiaNextDerivatives.RealTime.Amd.v1.3
 --   Specification: AsiaNext-Market-Data-Technical-Specification-v1.3.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2017
 --   Since: 2.1.2015
---   Date: Tuesday, September 12, 2017
---   Model: "Nasdaq.PsxEquities.Bbo.Itch.v2.1.2017"
+--   Publication: Tuesday, September 12, 2017
+--   Model: Nasdaq.PsxEquities.Bbo.Itch.v2.1.2017
 --   Specification: PSXbboSpecification2.1.pdf
 --
 -- Script:

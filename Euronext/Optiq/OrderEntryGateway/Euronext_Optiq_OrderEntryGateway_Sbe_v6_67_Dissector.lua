@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 6.67
---   Date: Wednesday, February 25, 2026
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v6.67"
+--   Publication: Wednesday, February 25, 2026
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v6.67
 --
 -- Script:
 --   Compiler: 2.0

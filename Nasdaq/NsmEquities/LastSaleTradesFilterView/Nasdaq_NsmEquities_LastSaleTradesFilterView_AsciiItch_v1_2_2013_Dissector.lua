@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.2.2013
 --   Since: 1.1
---   Date: Friday, November 1, 2013
---   Model: "Nasdaq.NsmEquities.LastSaleTradesFilterView.AsciiItch.v1.2.2013"
+--   Publication: Friday, November 1, 2013
+--   Model: Nasdaq.NsmEquities.LastSaleTradesFilterView.AsciiItch.v1.2.2013
 --   Specification: NQLastSale-V1_1.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 12.1
---   Date: Monday, March 11, 2024
---   Model: "Eurex.T7.Eobi.Fbe.v12.1"
+--   Publication: Monday, March 11, 2024
+--   Model: Eurex.T7.Eobi.Fbe.v12.1
 --   Specification: T7_R.12.1_ EOBI_Manual_Version_1.pdf
 --
 -- Script:

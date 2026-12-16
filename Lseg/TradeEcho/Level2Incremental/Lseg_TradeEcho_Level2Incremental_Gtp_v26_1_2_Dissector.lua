@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 26.1.2
---   Date: Tuesday, January 27, 2026
---   Model: "Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2"
+--   Publication: Tuesday, January 27, 2026
+--   Model: Lseg.TradeEcho.Level2Incremental.Gtp.v26.1.2
 --   Specification: gtp-002-technical-guide-tradecho-pre-trade-si-quote-issue-26-1-2_0.pdf
 --
 -- Script:

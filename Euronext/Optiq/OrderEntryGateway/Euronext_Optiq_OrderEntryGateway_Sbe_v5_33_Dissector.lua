@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.33
---   Date: Monday, February 26, 2024
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v5.33"
+--   Publication: Monday, February 26, 2024
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v5.33
 --   Specification: Optiq OEG FIX 5.0 Messages - Interface Specification - Euronext Cash and Derivatives Markets - External - v5.33.0 +TC.pdf
 --
 -- Script:

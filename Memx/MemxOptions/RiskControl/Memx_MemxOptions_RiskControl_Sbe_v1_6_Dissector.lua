@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.6
---   Date: Wednesday, November 15, 2023
---   Model: "Memx.MemxOptions.RiskControl.Sbe.v1.6"
+--   Publication: Wednesday, November 15, 2023
+--   Model: Memx.MemxOptions.RiskControl.Sbe.v1.6
 --   Specification: Risk Control for US Options SBE-v1_6.pdf
 --
 -- Script:

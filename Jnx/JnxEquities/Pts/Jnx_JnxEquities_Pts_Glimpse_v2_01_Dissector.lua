@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 2.01
---   Date: Friday, January 16, 2026
---   Model: "Jnx.JnxEquities.Pts.Glimpse.v2.01"
+--   Publication: Friday, January 16, 2026
+--   Model: Jnx.JnxEquities.Pts.Glimpse.v2.01
 --   Specification: JNX_GLIMPSE_Market_Data_Specification_Equities_2.01.pdf
 --
 -- Script:

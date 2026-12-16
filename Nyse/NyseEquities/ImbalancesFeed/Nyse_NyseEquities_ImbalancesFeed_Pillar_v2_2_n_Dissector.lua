@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.2.n
 --   Since: 2.2.l
---   Date: Thursday, October 23, 2025
---   Model: "Nyse.NyseEquities.ImbalancesFeed.Pillar.v2.2.n"
+--   Publication: Thursday, October 23, 2025
+--   Model: Nyse.NyseEquities.ImbalancesFeed.Pillar.v2.2.n
 --   Specification: NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
 --
 -- Script:

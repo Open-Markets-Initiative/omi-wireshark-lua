@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.44
---   Date: Monday, July 21, 2025
---   Model: "Hkex.HkexSecurities.IndexRefresh.Omd.v1.44"
+--   Publication: Monday, July 21, 2025
+--   Model: Hkex.HkexSecurities.IndexRefresh.Omd.v1.44
 --   Specification: HKEX_OMD-C_Binary_Interface_Specifications_v1.44.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.5
---   Date: Thursday, April 14, 2022
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.5"
+--   Publication: Thursday, April 14, 2022
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.5
 --   Specification: Coinbase Derivatives-SBE-API V1.5.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 12.0
---   Date: Friday, April 8, 2022
---   Model: "Cme.Ebs.Spectrum.Sbe.v12.0"
+--   Publication: Friday, April 8, 2022
+--   Model: Cme.Ebs.Spectrum.Sbe.v12.0
 --
 -- Script:
 --   Compiler: 2.0

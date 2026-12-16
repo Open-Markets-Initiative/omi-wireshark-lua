@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Astana International Exchange
 --   Version: 1.0
---   Date: Friday, September 26, 2025
---   Model: "Aix.AixMarket.GeniumInet.Glimpse.v1.0"
+--   Publication: Friday, September 26, 2025
+--   Model: Aix.AixMarket.GeniumInet.Glimpse.v1.0
 --   Specification: new_GLIMPSE_ProtSpec_AIX_v1.docx.pdf
 --
 -- Script:

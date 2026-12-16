@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.41.29
---   Date: Wednesday, April 20, 2022
---   Model: "Cboe.EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29"
+--   Publication: Wednesday, April 20, 2022
+--   Model: Cboe.EdgaEquities.MulticastDepthOfBook.Pitch.v2.41.29
 --   Specification: US Equities Options Multicast PITCH Specification.pdf
 --
 -- Script:

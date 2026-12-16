@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.4
---   Date: Friday, April 25, 2025
---   Model: "Nasdaq.PhlxOptions.TopOfMarket.Itch.v3.4"
+--   Publication: Friday, April 25, 2025
+--   Model: Nasdaq.PhlxOptions.TopOfMarket.Itch.v3.4
 --   Specification: Top of PHLX - TCP Update.pdf
 --   Specification: Top of PHLX Options.pdf
 --

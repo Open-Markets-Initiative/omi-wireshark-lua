@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1.a
 --   Since: 1.7.a
---   Date: Wednesday, April 4, 2018
---   Model: "Nyse.NyseEquities.Bqt.Xdp.v2.1.a"
+--   Publication: Wednesday, April 4, 2018
+--   Model: Nyse.NyseEquities.Bqt.Xdp.v2.1.a
 --   Specification: NYSE_BQT_Client_Specification_v2.1a.pdf
 --
 -- Script:

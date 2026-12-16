@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CIX Trading Inc.
 --   Version: 1.1
---   Date: Monday, September 15, 2025
---   Model: "CixAts.CixAspen.Snapshot.TcpOut.v1.1"
+--   Publication: Monday, September 15, 2025
+--   Model: CixAts.CixAspen.Snapshot.TcpOut.v1.1
 --   Specification: Market Data Recovery Feed Specification-1.1.pdf
 --
 -- Script:

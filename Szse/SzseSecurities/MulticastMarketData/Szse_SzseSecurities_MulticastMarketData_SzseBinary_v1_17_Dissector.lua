@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Shenzhen Stock Exchange
 --   Version: 1.17
---   Date: Tuesday, April 1, 2025
---   Model: "Szse.SzseSecurities.MulticastMarketData.SzseBinary.v1.17"
+--   Publication: Tuesday, April 1, 2025
+--   Model: Szse.SzseSecurities.MulticastMarketData.SzseBinary.v1.17
 --   Specification: SZSE Multicast Market Data Distribution Protocol.pdf
 --   Specification: SZSE Interface Specification of BINARY Market Data Feed (Ver1.17).pdf
 --

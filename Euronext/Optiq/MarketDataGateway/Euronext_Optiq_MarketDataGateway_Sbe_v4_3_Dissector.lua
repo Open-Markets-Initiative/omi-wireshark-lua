@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 4.3
---   Date: Friday, September 25, 2020
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v4.3"
+--   Publication: Friday, September 25, 2020
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v4.3
 --   Specification: Euronext Markets - Optiq MDG Client Specifications - v4.3.0 +TC.pdf
 --
 -- Script:

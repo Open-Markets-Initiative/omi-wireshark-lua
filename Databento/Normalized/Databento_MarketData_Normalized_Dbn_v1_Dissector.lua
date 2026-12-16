@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Databento
 --   Version: 1
---   Date: Sunday, October 4, 2026
---   Model: "Databento.MarketData.Normalized.Dbn.v1"
+--   Publication: Sunday, October 4, 2026
+--   Model: Databento.MarketData.Normalized.Dbn.v1
 --
 -- Script:
 --   Compiler: 2.0

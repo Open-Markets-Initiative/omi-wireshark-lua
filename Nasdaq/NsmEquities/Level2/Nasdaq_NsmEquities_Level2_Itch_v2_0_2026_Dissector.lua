@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.0.2026
 --   Since: 2.0
---   Date: Thursday, June 11, 2026
---   Model: "Nasdaq.NsmEquities.Level2.Itch.v2.0.2026"
+--   Publication: Thursday, June 11, 2026
+--   Model: Nasdaq.NsmEquities.Level2.Itch.v2.0.2026
 --   Specification: Level 2 Specification.pdf
 --   Specification: 6-11-26_Level_2_Specification_1.pdf
 --   Specification: Level2Specification.pdf

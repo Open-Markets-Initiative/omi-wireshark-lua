@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.6
 --   Since: 1.5
---   Date: Thursday, October 23, 2025
---   Model: "Nyse.AmexEquities.DepthFeedRefresh.Pillar.v1.6"
+--   Publication: Thursday, October 23, 2025
+--   Model: Nyse.AmexEquities.DepthFeedRefresh.Pillar.v1.6
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
 --
 -- Script:

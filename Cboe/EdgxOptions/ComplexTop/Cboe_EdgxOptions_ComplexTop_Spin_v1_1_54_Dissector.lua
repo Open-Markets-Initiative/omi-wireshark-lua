@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.54
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.EdgxOptions.ComplexTop.Spin.v1.1.54"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.EdgxOptions.ComplexTop.Spin.v1.1.54
 --   Specification: US_OPTIONS_COMPLEX_MULTICAST_TOP_SPECIFICATION.pdf
 --
 -- Script:

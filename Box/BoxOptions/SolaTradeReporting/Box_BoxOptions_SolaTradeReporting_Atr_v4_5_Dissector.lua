@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 4.5
---   Date: Tuesday, November 5, 2024
---   Model: "Box.BoxOptions.SolaTradeReporting.Atr.v4.5"
+--   Publication: Tuesday, November 5, 2024
+--   Model: Box.BoxOptions.SolaTradeReporting.Atr.v4.5
 --   Specification: ATR-BX-001E-BOX-SOLA-ATR-Specifications-v4.5.pdf
 --
 -- Script:

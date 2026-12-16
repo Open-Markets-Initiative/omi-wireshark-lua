@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bruce ATS
 --   Version: 3.3
---   Date: Tuesday, August 11, 2026
---   Model: "BruceAts.BruceEquities.LastSale.Itch.v3.3"
+--   Publication: Tuesday, August 11, 2026
+--   Model: BruceAts.BruceEquities.LastSale.Itch.v3.3
 --   Specification: Bruce ATS BLS Specification v3.3.pdf
 --
 -- Script:

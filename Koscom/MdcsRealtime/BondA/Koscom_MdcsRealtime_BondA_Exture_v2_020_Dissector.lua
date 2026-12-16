@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Koscom Co., Ltd.
 --   Version: 2.020
---   Date: Wednesday, September 23, 2026
---   Model: "Koscom.MdcsRealtime.BondA.Exture.v2.020"
+--   Publication: Wednesday, September 23, 2026
+--   Model: Koscom.MdcsRealtime.BondA.Exture.v2.020
 --
 -- Script:
 --   Compiler: 2.0

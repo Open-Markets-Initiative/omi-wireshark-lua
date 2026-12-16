@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 1.91
---   Date: Thursday, January 2, 2020
---   Model: "Siac.Cqs.Output.Cta.v1.91"
+--   Publication: Thursday, January 2, 2020
+--   Model: Siac.Cqs.Output.Cta.v1.91
 --   Specification: CQS_Binary_Output_Specification_legacy.pdf
 --
 -- Script:

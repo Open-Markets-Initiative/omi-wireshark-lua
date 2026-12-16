@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.3
---   Date: Saturday, August 1, 2026
---   Model: "NseIndia.NseEgr.OrderEntry.NnfDirect.v1.3"
+--   Publication: Saturday, August 1, 2026
+--   Model: NseIndia.NseEgr.OrderEntry.NnfDirect.v1.3
 --   Specification: TP_EGR_Trimmed_NNF_PROTOCOL_1.3_20260918174550.pdf
 --
 -- Script:

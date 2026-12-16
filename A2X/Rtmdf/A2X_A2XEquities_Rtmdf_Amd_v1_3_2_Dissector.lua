@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 1.3.2
---   Date: Monday, August 15, 2022
---   Model: "A2X.A2XEquities.Rtmdf.Amd.v1.3.2"
+--   Publication: Monday, August 15, 2022
+--   Model: A2X.A2XEquities.Rtmdf.Amd.v1.3.2
 --   Specification: A2X712-Market-Data-Techincal-Specification-v1.3.2.pdf
 --
 -- Script:

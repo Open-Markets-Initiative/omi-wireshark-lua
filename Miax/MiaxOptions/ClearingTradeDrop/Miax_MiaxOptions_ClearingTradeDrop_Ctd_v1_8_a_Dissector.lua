@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.8.a
---   Date: Monday, June 15, 2015
---   Model: "Miax.MiaxOptions.ClearingTradeDrop.Ctd.v1.8.a"
+--   Publication: Monday, June 15, 2015
+--   Model: Miax.MiaxOptions.ClearingTradeDrop.Ctd.v1.8.a
 --   Specification: Clearing_Trade_Drop_CTD_v1_8a.pdf
 --   Specification: TcpSessionMgmt_SesM_v1_1d.pdf
 --

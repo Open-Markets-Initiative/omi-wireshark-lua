@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2025.10.08
---   Date: Wednesday, October 8, 2025
---   Model: "Ice.IceDataServices.ZhengzhouCommodityLevel1.Ctf.v2025.10.08"
+--   Publication: Wednesday, October 8, 2025
+--   Model: Ice.IceDataServices.ZhengzhouCommodityLevel1.Ctf.v2025.10.08
 --   Specification: Zhengzhou_Commodity_Exchange_2025-10-08.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

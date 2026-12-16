@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 5.1.a
---   Date: Tuesday, August 25, 2026
---   Model: "Siac.Opra.Input.Obi.v5.1.a"
+--   Publication: Tuesday, August 25, 2026
+--   Model: Siac.Opra.Input.Obi.v5.1.a
 --   Specification: OPRA_Pillar_Input_Specification.pdf
 --
 -- Script:

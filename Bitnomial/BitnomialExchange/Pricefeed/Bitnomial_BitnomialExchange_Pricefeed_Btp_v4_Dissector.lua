@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bitnomial
 --   Version: 4
---   Date: Friday, December 11, 2026
---   Model: "Bitnomial.BitnomialExchange.Pricefeed.Btp.v4"
+--   Publication: Friday, December 11, 2026
+--   Model: Bitnomial.BitnomialExchange.Pricefeed.Btp.v4
 --
 -- Script:
 --   Compiler: 2.0

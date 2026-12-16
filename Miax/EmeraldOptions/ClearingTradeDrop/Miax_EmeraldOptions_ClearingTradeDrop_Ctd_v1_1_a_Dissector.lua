@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.a
---   Date: Thursday, July 25, 2019
---   Model: "Miax.EmeraldOptions.ClearingTradeDrop.Ctd.v1.1.a"
+--   Publication: Thursday, July 25, 2019
+--   Model: Miax.EmeraldOptions.ClearingTradeDrop.Ctd.v1.1.a
 --   Specification: MIAX_Emerald_Clearing_Trade_Drop_CTD_v1.1a_re.pdf
 --   Specification: MIAX Emerald TcpSessionMgmt SesM v1.1e_re.pdf
 --

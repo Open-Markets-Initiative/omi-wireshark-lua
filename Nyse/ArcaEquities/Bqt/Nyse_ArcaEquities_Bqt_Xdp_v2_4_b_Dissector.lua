@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.4.b
 --   Since: 2.4.a
---   Date: Thursday, July 30, 2026
---   Model: "Nyse.ArcaEquities.Bqt.Xdp.v2.4.b"
+--   Publication: Thursday, July 30, 2026
+--   Model: Nyse.ArcaEquities.Bqt.Xdp.v2.4.b
 --   Specification: NYSE_BQT_Client_Specification.pdf
 --
 -- Script:

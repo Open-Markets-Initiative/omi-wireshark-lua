@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 1.13
---   Date: Tuesday, February 28, 2023
---   Model: "Moex.Asts.OrderListSnapshot.Simba.v1.13"
+--   Publication: Tuesday, February 28, 2023
+--   Model: Moex.Asts.OrderListSnapshot.Simba.v1.13
 --   Specification: sbe_asts_marketdata_user_guide_eng_v_1.13.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Tradelogiq Markets Inc.
 --   Version: 1.09
---   Date: Thursday, June 5, 2025
---   Model: "Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09"
+--   Publication: Thursday, June 5, 2025
+--   Model: Tradelogiq.LynxAts.SnapshotRecovery.Itch.v1.09
 --   Specification: Tradelogiq-SnapshotRecovery-Specifications-v1.09.pdf
 --
 -- Script:

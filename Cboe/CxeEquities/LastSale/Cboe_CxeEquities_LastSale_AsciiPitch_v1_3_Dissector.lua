@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3
---   Date: Monday, October 2, 2023
---   Model: "Cboe.CxeEquities.LastSale.AsciiPitch.v1.3"
+--   Publication: Monday, October 2, 2023
+--   Model: Cboe.CxeEquities.LastSale.AsciiPitch.v1.3
 --   Specification: BATS_Europe_Last_Sale_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 29.2.1
---   Date: Tuesday, December 1, 2026
---   Model: "Lseg.TradeEcho.Mifid2PostTradeReplay.Gtp.v29.2.1"
+--   Publication: Tuesday, December 1, 2026
+--   Model: Lseg.TradeEcho.Mifid2PostTradeReplay.Gtp.v29.2.1
 --   Specification: gtp-002-technical-guide-tradecho-mifid-ii-post-trade-reporting-issue-29-2-1.pdf
 --
 -- Script:

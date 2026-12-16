@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.b
---   Date: Friday, October 16, 2026
---   Model: "Miax.EmeraldOptions.OrderFeed.Mach.v1.1.b"
+--   Publication: Friday, October 16, 2026
+--   Model: Miax.EmeraldOptions.OrderFeed.Mach.v1.1.b
 --   Specification: MIAX_Options_Order_Feed_MOR_v1.1b.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 1.3
---   Date: Friday, May 1, 2026
---   Model: "OtcMarkets.MoonAts.DepthOfBook.Link.v1.3"
+--   Publication: Friday, May 1, 2026
+--   Model: OtcMarkets.MoonAts.DepthOfBook.Link.v1.3
 --   Specification: MOON-ATS-MD-Specification.pdf
 --
 -- Script:

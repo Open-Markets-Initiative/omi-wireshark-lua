@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: AsiaNext
 --   Version: 1.2
---   Date: Friday, November 6, 2026
---   Model: "AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2"
+--   Publication: Friday, November 6, 2026
+--   Model: AsiaNext.AsiaNextDerivatives.TradingProtocol.Atp.v1.2
 --   Specification: 251015-AsiaNext-ATP-Technical-Specification-v1.2.pdf
 --
 -- Script:

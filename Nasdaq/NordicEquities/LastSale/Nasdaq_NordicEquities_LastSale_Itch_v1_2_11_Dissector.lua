@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.2.11
---   Date: Tuesday, June 2, 2026
---   Model: "Nasdaq.NordicEquities.LastSale.Itch.v1.2.11"
+--   Publication: Tuesday, June 2, 2026
+--   Model: Nasdaq.NordicEquities.LastSale.Itch.v1.2.11
 --   Specification: Nordic-Equity-Last-Sale-1.2.11.pdf
 --
 -- Script:

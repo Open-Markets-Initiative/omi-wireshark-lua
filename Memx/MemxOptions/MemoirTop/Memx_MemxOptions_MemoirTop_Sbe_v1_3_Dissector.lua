@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.3
---   Date: Thursday, June 29, 2023
---   Model: "Memx.MemxOptions.MemoirTop.Sbe.v1.3"
+--   Publication: Thursday, June 29, 2023
+--   Model: Memx.MemxOptions.MemoirTop.Sbe.v1.3
 --   Specification: MEMOIR Top for US Options-v1_3.pdf
 --
 -- Script:

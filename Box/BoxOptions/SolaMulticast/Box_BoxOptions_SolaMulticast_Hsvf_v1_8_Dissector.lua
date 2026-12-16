@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 1.8
---   Date: Tuesday, October 17, 2023
---   Model: "Box.BoxOptions.SolaMulticast.Hsvf.v1.8"
+--   Publication: Tuesday, October 17, 2023
+--   Model: Box.BoxOptions.SolaMulticast.Hsvf.v1.8
 --   Specification: HSVF-BX-002E-BOX-SOLA-HSVF-Multicast-Specifications-Guide-v1.8-.pdf
 --
 -- Script:

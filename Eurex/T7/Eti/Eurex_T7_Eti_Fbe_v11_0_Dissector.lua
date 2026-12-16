@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 11.0
---   Date: Monday, October 31, 2022
---   Model: "Eurex.T7.Eti.Fbe.v11.0"
+--   Publication: Monday, October 31, 2022
+--   Model: Eurex.T7.Eti.Fbe.v11.0
 --
 -- Script:
 --   Compiler: 2.0

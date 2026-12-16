@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.1
---   Date: Monday, July 27, 2020
---   Model: "Memx.MemxEquities.MemoirTopOfBook.Sbe.v1.1"
+--   Publication: Monday, July 27, 2020
+--   Model: Memx.MemxEquities.MemoirTopOfBook.Sbe.v1.1
 --   Specification: MEMOIR Last Sale Feed-v1_1.pdf
 --
 -- Script:

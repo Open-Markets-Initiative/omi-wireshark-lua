@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 1.6
---   Date: Thursday, March 9, 2023
---   Model: "Jnx.JnxEquities.Pts.Itch.v1.6"
+--   Publication: Thursday, March 9, 2023
+--   Model: Jnx.JnxEquities.Pts.Itch.v1.6
 --   Specification: Japannext_PTS_ITCH_Equities_v1.6.pdf
 --
 -- Script:

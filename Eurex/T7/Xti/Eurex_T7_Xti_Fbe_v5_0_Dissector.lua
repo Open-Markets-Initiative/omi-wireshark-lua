@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 5.0
---   Date: Monday, May 22, 2017
---   Model: "Eurex.T7.Xti.Fbe.v5.0"
+--   Publication: Monday, May 22, 2017
+--   Model: Eurex.T7.Xti.Fbe.v5.0
 --   Specification: T7-Enhanced-Trading-Interface-Manual.v5.pdf
 --
 -- Script:

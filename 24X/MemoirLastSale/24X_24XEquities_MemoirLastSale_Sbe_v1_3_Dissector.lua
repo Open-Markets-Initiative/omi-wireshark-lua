@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: 24 National Exchange
 --   Version: 1.3
---   Date: Monday, September 1, 2025
---   Model: "24X.24XEquities.MemoirLastSale.Sbe.v1.3"
+--   Publication: Monday, September 1, 2025
+--   Model: 24X.24XEquities.MemoirLastSale.Sbe.v1.3
 --   Specification: MEMOIR Last Sale Feed-v1_3.pdf
 --
 -- Script:

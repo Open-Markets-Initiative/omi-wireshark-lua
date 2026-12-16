@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.10
---   Date: Thursday, January 23, 2025
---   Model: "Cboe.C1Options.BinaryOrderEntry.Boe3.v1.0.10"
+--   Publication: Thursday, January 23, 2025
+--   Model: Cboe.C1Options.BinaryOrderEntry.Boe3.v1.0.10
 --   Specification: US Options BOE3 Specification.pdf
 --
 -- Script:

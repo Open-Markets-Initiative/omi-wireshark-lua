@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: v13.0
---   Model: "Eurex.T7.Mdi.Fast.v13.0"
+--   Model: Eurex.T7.Mdi.Fast.v13.0
 --   Specification: T7_R.13.0_ EMDI_MDI_RDI_Manual_Version_2.pdf
 --
 -- Script:

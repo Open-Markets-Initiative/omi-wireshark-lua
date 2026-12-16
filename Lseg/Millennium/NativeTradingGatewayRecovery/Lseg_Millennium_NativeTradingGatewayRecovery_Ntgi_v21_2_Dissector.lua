@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 21.2
---   Date: Friday, January 5, 2024
---   Model: "Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2"
+--   Publication: Friday, January 5, 2024
+--   Model: Lseg.Millennium.NativeTradingGatewayRecovery.Ntgi.v21.2
 --   Specification: mit203-native-trading-gateway-specification-issue-21-2.pdf
 --
 -- Script:

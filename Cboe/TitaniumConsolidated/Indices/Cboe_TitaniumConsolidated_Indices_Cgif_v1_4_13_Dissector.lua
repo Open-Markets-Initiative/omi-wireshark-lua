@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4.13
---   Date: Friday, May 16, 2025
---   Model: "Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.13"
+--   Publication: Friday, May 16, 2025
+--   Model: Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.13
 --   Specification: Cboe Titanium Cboe Global Indices Feed Specification _ Cboe.pdf
 --
 -- Script:

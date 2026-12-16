@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.GapRequestProxy.Pitch.v1"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.GapRequestProxy.Pitch.v1
 --
 -- Script:
 --   Compiler: 2.0

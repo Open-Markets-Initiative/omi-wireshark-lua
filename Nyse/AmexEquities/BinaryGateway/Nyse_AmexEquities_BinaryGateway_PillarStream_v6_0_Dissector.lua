@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 6.0
---   Date: Friday, August 14, 2026
---   Model: "Nyse.AmexEquities.BinaryGateway.PillarStream.v6.0"
+--   Publication: Friday, August 14, 2026
+--   Model: Nyse.AmexEquities.BinaryGateway.PillarStream.v6.0
 --   Specification: NYSE_Pillar_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

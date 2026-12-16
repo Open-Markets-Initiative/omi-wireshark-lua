@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.4
---   Date: Monday, August 10, 2020
---   Model: "Miax.PearlEquities.ExpressOrders.Meo.v1.4"
+--   Publication: Monday, August 10, 2020
+--   Model: Miax.PearlEquities.ExpressOrders.Meo.v1.4
 --   Specification: MIAX PEARL Equities Express Orders MEO v1.4.pdf
 --   Specification: tcp_session_mgmt_esesm.pdf
 --

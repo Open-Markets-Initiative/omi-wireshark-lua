@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.10
---   Date: Tuesday, December 3, 2019
---   Model: "Cboe.C1Options.BinaryOrderEntry.Boe.v2.10"
+--   Publication: Tuesday, December 3, 2019
+--   Model: Cboe.C1Options.BinaryOrderEntry.Boe.v2.10
 --   Specification: BATS_US_Options_BOE2_Specification.pdf
 --
 -- Script:

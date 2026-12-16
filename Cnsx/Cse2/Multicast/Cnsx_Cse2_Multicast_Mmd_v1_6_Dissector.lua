@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Canadian Securities Exchange
 --   Version: 1.6
---   Date: Friday, November 7, 2025
---   Model: "Cnsx.Cse2.Multicast.Mmd.v1.6"
+--   Publication: Friday, November 7, 2025
+--   Model: Cnsx.Cse2.Multicast.Mmd.v1.6
 --   Specification: CSE2_Multicast_Market_Data_Programmers_Guide_1.6.pdf
 --
 -- Script:

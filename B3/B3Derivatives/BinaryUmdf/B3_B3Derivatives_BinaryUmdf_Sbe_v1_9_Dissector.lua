@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Brasil, Bolsa, Balcão
 --   Version: 1.9
---   Date: Saturday, August 10, 2024
---   Model: "B3.B3Derivatives.BinaryUmdf.Sbe.v1.9"
+--   Publication: Saturday, August 10, 2024
+--   Model: B3.B3Derivatives.BinaryUmdf.Sbe.v1.9
 --   Specification: BinaryUMDF-MessageReference-v.1.9.0-enUS.pdf
 --
 -- Script:

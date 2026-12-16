@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.4
---   Date: Wednesday, January 15, 2025
---   Model: "Cboe.BzxEquities.LastSale.AsciiPitch.v1.2.4"
+--   Publication: Wednesday, January 15, 2025
+--   Model: Cboe.BzxEquities.LastSale.AsciiPitch.v1.2.4
 --   Specification: Cboe_US_Equities_Last_Sale_Specification.pdf
 --
 -- Script:

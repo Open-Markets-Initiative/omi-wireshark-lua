@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.3.a
 --   Since: 2.2
---   Date: Friday, October 25, 2019
---   Model: "Nyse.NyseEquities.IntegratedFeed.Xdp.v2.3.a"
+--   Publication: Friday, October 25, 2019
+--   Model: Nyse.NyseEquities.IntegratedFeed.Xdp.v2.3.a
 --   Specification: XDP_Integrated_Feed_Client_Specification_v2.3a.pdf
 --
 -- Script:

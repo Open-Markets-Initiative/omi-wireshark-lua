@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.30
 --   Since: 2.0.26
---   Date: Tuesday, June 6, 2017
---   Model: "Cboe.CxeEquities.BinaryOrderEntry.Boe.v2.0.30"
+--   Publication: Tuesday, June 6, 2017
+--   Model: Cboe.CxeEquities.BinaryOrderEntry.Boe.v2.0.30
 --   Specification: BATS_Europe_BOE2_Specification_Effective.pdf
 --
 -- Script:

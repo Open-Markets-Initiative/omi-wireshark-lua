@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.5.d
 --   Since: 2.5
---   Date: Friday, March 28, 2025
---   Model: "Nyse.AmexEquities.Bbo.Pillar.v2.5.d"
+--   Publication: Friday, March 28, 2025
+--   Model: Nyse.AmexEquities.Bbo.Pillar.v2.5.d
 --   Specification: NYSE_Pillar_BBO_Client_Specification.pdf
 --
 -- Script:

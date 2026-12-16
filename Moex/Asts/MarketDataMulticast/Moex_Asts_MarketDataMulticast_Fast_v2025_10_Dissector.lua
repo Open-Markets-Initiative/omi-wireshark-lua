@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: v2025.10
---   Model: "Moex.Asts.MarketDataMulticast.Fast.v2025.10"
+--   Model: Moex.Asts.MarketDataMulticast.Fast.v2025.10
 --   Specification: ENG_Market_Data_Multicast_User_Guide_Ver_5_1.pdf
 --
 -- Script:

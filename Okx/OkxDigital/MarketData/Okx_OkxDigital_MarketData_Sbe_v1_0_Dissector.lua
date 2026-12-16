@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OKX
 --   Version: 1.0
---   Date: Thursday, November 6, 2025
---   Model: "Okx.OkxDigital.MarketData.Sbe.v1.0"
+--   Publication: Thursday, November 6, 2025
+--   Model: Okx.OkxDigital.MarketData.Sbe.v1.0
 --
 -- Script:
 --   Compiler: 2.0

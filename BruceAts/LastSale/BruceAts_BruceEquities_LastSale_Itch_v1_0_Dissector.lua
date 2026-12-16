@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bruce ATS
 --   Version: 1.0
---   Date: Saturday, March 1, 2025
---   Model: "BruceAts.BruceEquities.LastSale.Itch.v1.0"
+--   Publication: Saturday, March 1, 2025
+--   Model: BruceAts.BruceEquities.LastSale.Itch.v1.0
 --   Specification: Bruce Last Sale.pdf
 --
 -- Script:

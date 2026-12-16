@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.9
---   Date: Friday, December 16, 2022
---   Model: "Siac.Cts.Output.Cta.v2.9"
+--   Publication: Friday, December 16, 2022
+--   Model: Siac.Cts.Output.Cta.v2.9
 --   Specification: Siac.Cts.Output.Cta.v2.9.f.pdf
 --
 -- Script:

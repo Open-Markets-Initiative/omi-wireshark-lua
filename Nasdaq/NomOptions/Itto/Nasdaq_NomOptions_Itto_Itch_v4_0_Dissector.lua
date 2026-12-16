@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0
---   Date: Monday, January 9, 2023
---   Model: "Nasdaq.NomOptions.Itto.Itch.v4.0"
+--   Publication: Monday, January 9, 2023
+--   Model: Nasdaq.NomOptions.Itto.Itch.v4.0
 --   Specification: NOM_ITTO_Specification.pdf
 --   Specification: Nasdaq ITTO.pdf
 --

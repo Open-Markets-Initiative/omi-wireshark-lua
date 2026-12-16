@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0
---   Date: Friday, January 22, 2010
---   Model: "Nasdaq.NsmEquities.TotalView.Glimpse.v4.0"
+--   Publication: Friday, January 22, 2010
+--   Model: Nasdaq.NsmEquities.TotalView.Glimpse.v4.0
 --   Specification: Nasdaq Glimpse.pdf
 --
 -- Script:

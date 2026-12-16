@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OKX
 --   Version: 1.0
---   Date: Wednesday, September 30, 2026
---   Model: "Okx.OkxDigital.Trade.Sbe.v1.0"
+--   Publication: Wednesday, September 30, 2026
+--   Model: Okx.OkxDigital.Trade.Sbe.v1.0
 --
 -- Script:
 --   Compiler: 2.0

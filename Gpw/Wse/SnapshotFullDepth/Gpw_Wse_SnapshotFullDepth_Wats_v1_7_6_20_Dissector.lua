@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Giełda Papierów Wartościowych w Warszawie
 --   Version: 1.7.6.20
---   Date: Monday, October 5, 2026
---   Model: "Gpw.Wse.SnapshotFullDepth.Wats.v1.7.6.20"
+--   Publication: Monday, October 5, 2026
+--   Model: Gpw.Wse.SnapshotFullDepth.Wats.v1.7.6.20
 --   Specification: GPW_WATS_3.01_Market_Data_Protocol_v1.7.6.20.pdf
 --
 -- Script:

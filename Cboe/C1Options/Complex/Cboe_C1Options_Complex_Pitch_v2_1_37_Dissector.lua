@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.1.37
---   Date: Tuesday, March 1, 2022
---   Model: "Cboe.C1Options.Complex.Pitch.v2.1.37"
+--   Publication: Tuesday, March 1, 2022
+--   Model: Cboe.C1Options.Complex.Pitch.v2.1.37
 --   Specification: US_OPTIONS_COMPLEX_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

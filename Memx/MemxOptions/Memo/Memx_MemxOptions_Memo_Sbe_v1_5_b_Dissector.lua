@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.5.b
---   Date: Friday, February 2, 2024
---   Model: "Memx.MemxOptions.Memo.Sbe.v1.5.b"
+--   Publication: Friday, February 2, 2024
+--   Model: Memx.MemxOptions.Memo.Sbe.v1.5.b
 --   Specification: MEMO SBE for Options-v1_5b.pdf
 --
 -- Script:

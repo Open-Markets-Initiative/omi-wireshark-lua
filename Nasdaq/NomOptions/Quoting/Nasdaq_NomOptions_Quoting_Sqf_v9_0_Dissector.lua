@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 9.0
---   Date: Tuesday, September 22, 2026
---   Model: "Nasdaq.NomOptions.Quoting.Sqf.v9.0"
+--   Publication: Tuesday, September 22, 2026
+--   Model: Nasdaq.NomOptions.Quoting.Sqf.v9.0
 --   Specification: Options_SQF.pdf
 --   Specification: Options_ETH_SQF (2026-11-28).pdf
 --   Specification: SoupBinTCP41.pdf

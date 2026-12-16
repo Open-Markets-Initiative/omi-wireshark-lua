@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.12
 --   Since: 1.0.7
---   Date: Monday, June 9, 2025
---   Model: "Cboe.CxjEquities.BinaryOrderEntry.Boe3.v1.0.12"
+--   Publication: Monday, June 9, 2025
+--   Model: Cboe.CxjEquities.BinaryOrderEntry.Boe3.v1.0.12
 --   Specification: CXJ Equities BOEv3 Specification.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 3.25
 --   Since: 3.24
---   Date: Friday, October 17, 2025
---   Model: "Nyse.AmexOptions.BinaryGateway.PillarStream.v3.25"
+--   Publication: Friday, October 17, 2025
+--   Model: Nyse.AmexOptions.BinaryGateway.PillarStream.v3.25
 --   Specification: NYSE_Pillar_Options_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

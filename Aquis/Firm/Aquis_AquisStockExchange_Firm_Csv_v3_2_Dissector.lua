@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 3.2
---   Date: Tuesday, July 1, 2025
---   Model: "Aquis.AquisStockExchange.Firm.Csv.v3.2"
+--   Publication: Tuesday, July 1, 2025
+--   Model: Aquis.AquisStockExchange.Firm.Csv.v3.2
 --   Specification: Aquis Stock Exchange Reference Data Specification v3.2.pdf
 --
 -- Script:

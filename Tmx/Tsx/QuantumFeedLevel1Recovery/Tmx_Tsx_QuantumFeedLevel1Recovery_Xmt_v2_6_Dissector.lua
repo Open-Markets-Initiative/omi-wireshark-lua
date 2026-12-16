@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.6
---   Date: Tuesday, August 10, 2021
---   Model: "Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6"
+--   Publication: Tuesday, August 10, 2021
+--   Model: Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.6
 --   Specification: TSX TSXV Level 1 QuantumFeed Business Message Specification.pdf
 --   Specification: tmx-xmt-protocol-spec-v1-2-0.pdf
 --   Specification: TSX QuantumFeed Service Access Guide.pdf

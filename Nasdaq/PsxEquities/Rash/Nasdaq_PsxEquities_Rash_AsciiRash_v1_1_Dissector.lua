@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Friday, March 13, 2026
---   Model: "Nasdaq.PsxEquities.Rash.AsciiRash.v1.1"
+--   Publication: Friday, March 13, 2026
+--   Model: Nasdaq.PsxEquities.Rash.AsciiRash.v1.1
 --   Specification: psxrashsb.pdf
 --
 -- Script:

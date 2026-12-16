@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Tuesday, January 23, 2024
---   Model: "Nasdaq.NtxOptions.Cti.Itch.v2.1"
+--   Publication: Tuesday, January 23, 2024
+--   Model: Nasdaq.NtxOptions.Cti.Itch.v2.1
 --   Specification: 0299-Q24_BX-Options-Clearing-Trade-Interface-V2.1.pdf
 --   Specification: soupbintcp.pdf
 --   Specification: soupbintcp.pdf

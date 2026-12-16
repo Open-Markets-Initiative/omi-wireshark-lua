@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.c
---   Date: Sunday, February 1, 2026
---   Model: "Nasdaq.Uqdf.Output.Utp.v3.0.c"
+--   Publication: Sunday, February 1, 2026
+--   Model: Nasdaq.Uqdf.Output.Utp.v3.0.c
 --   Specification: UTP Data Feed Services (3.0c).pdf
 --
 -- Script:

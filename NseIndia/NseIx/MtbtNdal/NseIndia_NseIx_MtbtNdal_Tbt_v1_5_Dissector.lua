@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.5
---   Date: Monday, October 13, 2025
---   Model: "NseIndia.NseIx.MtbtNdal.Tbt.v1.5"
+--   Publication: Monday, October 13, 2025
+--   Model: NseIndia.NseIx.MtbtNdal.Tbt.v1.5
 --   Specification: NDAL_NSEIXMTBTAPIv1_20260324142257.pdf
 --
 -- Script:

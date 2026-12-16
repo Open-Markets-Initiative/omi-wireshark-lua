@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.30
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.C1Options.OpeningProcess.Pitch.v1.0.30"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.C1Options.OpeningProcess.Pitch.v1.0.30
 --   Specification: US_Options_Opening_Process_Feed_Specification.pdf
 --
 -- Script:

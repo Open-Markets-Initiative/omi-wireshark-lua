@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bolsa Institucional de Valores
 --   Version: 1.12
---   Date: Saturday, January 1, 2022
---   Model: "Biva.BivaEquities.News.Itch.v1.12"
+--   Publication: Saturday, January 1, 2022
+--   Model: Biva.BivaEquities.News.Itch.v1.12
 --   Specification: BIVA_X-Stream_External_ITCH_Specification_v1.12.0.pdf
 --
 -- Script:

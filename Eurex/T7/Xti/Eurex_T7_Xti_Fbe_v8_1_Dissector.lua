@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 8.1
---   Date: Wednesday, March 25, 2020
---   Model: "Eurex.T7.Xti.Fbe.v8.1"
+--   Publication: Wednesday, March 25, 2020
+--   Model: Eurex.T7.Xti.Fbe.v8.1
 --   Specification: T7_R.8.1_Enhanced_Trading_Interface_-_Manual_v.1.0.pdf
 --
 -- Script:

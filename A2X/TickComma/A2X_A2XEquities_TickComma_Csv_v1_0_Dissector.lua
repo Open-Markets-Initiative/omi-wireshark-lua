@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 1.0
---   Date: Friday, November 25, 2022
---   Model: "A2X.A2XEquities.TickComma.Csv.v1.0"
+--   Publication: Friday, November 25, 2022
+--   Model: A2X.A2XEquities.TickComma.Csv.v1.0
 --   Specification: A2X Reference Data Specification v1.0.pdf
 --
 -- Script:

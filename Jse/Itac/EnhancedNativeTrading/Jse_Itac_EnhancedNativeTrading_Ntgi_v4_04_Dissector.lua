@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: JSE Limited
 --   Version: 4.04
---   Date: Thursday, March 28, 2024
---   Model: "Jse.Itac.EnhancedNativeTrading.Ntgi.v4.04"
+--   Publication: Thursday, March 28, 2024
+--   Model: Jse.Itac.EnhancedNativeTrading.Ntgi.v4.04
 --   Specification: JSE Volume 01D - Enhanced Native Trading Gateway.pdf
 --
 -- Script:

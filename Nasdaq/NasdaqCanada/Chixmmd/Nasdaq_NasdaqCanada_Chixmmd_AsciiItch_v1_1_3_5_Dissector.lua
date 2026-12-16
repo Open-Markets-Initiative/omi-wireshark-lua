@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1.3.5
---   Date: Monday, February 24, 2025
---   Model: "Nasdaq.NasdaqCanada.Chixmmd.AsciiItch.v1.1.3.5"
+--   Publication: Monday, February 24, 2025
+--   Model: Nasdaq.NasdaqCanada.Chixmmd.AsciiItch.v1.1.3.5
 --   Specification: Nasdaq-Canada-Multicast-Market-Data-Specification-CHIXMMD-1.1-V3.5.pdf
 --   Specification: Nasdaq Canada Multicast Market Data Specification CHIXMMD 1.1 V3.6_French.pdf
 --

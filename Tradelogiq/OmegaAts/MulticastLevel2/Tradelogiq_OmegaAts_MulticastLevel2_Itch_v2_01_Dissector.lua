@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Tradelogiq Markets Inc.
 --   Version: 2.01
---   Date: Tuesday, January 13, 2026
---   Model: "Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01"
+--   Publication: Tuesday, January 13, 2026
+--   Model: Tradelogiq.OmegaAts.MulticastLevel2.Itch.v2.01
 --   Specification: Tradelogiq-Level-2-ITCH-5.0-Specification-v2.01.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 12.1
---   Date: Monday, March 11, 2024
---   Model: "Eurex.T7.Xti.Fbe.v12.1"
+--   Publication: Monday, March 11, 2024
+--   Model: Eurex.T7.Xti.Fbe.v12.1
 --   Specification: T7_R.12.1_Enhanced_Trading_Interface_-_Cash_Message_Reference_Version_2.pdf
 --
 -- Script:

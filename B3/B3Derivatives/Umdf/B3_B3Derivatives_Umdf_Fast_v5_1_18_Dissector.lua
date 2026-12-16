@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Brasil, Bolsa, Balcão
 --   Version: v5.1.18
---   Model: "B3.B3Derivatives.Umdf.Fast.v5.1.18"
+--   Model: B3.B3Derivatives.Umdf.Fast.v5.1.18
 --   Specification: UMDF_FIX-FAST_MarketDataSpecification_v2.1.7.pdf
 --   Specification: UMDF_MessageReference.pdf
 --   Specification: Market Data Channels Definition - UMDF Derivatives 2.0.pdf

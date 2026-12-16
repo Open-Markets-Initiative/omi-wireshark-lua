@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.2
---   Date: Thursday, November 2, 2017
---   Model: "Nasdaq.NtxOptions.TopOfMarket.Itch.v1.2"
+--   Publication: Thursday, November 2, 2017
+--   Model: Nasdaq.NtxOptions.TopOfMarket.Itch.v1.2
 --   Specification: BXOptions_TopofMarket.pdf
 --   Specification: BXOptions_TopofMarket (alt).pdf
 --

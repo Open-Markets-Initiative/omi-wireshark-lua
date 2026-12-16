@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Monday, January 9, 2023
---   Model: "Nasdaq.NtxOptions.DepthOfMarket.Glimpse.v2.1"
+--   Publication: Monday, January 9, 2023
+--   Model: Nasdaq.NtxOptions.DepthOfMarket.Glimpse.v2.1
 --   Specification: Nasdaq_Texas_Options_Glimpse_Depth_of_Market.pdf
 --
 -- Script:

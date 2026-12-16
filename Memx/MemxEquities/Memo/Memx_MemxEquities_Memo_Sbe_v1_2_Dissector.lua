@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.2
---   Date: Wednesday, September 23, 2020
---   Model: "Memx.MemxEquities.Memo.Sbe.v1.2"
+--   Publication: Wednesday, September 23, 2020
+--   Model: Memx.MemxEquities.Memo.Sbe.v1.2
 --   Specification: MEMO SBE-v1_1.pdf
 --
 -- Script:

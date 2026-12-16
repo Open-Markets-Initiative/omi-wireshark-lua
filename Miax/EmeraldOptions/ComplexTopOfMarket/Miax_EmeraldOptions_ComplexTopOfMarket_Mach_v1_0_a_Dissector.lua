@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0.a
---   Date: Sunday, July 26, 2020
---   Model: "Miax.EmeraldOptions.ComplexTopOfMarket.Mach.v1.0.a"
+--   Publication: Sunday, July 26, 2020
+--   Model: Miax.EmeraldOptions.ComplexTopOfMarket.Mach.v1.0.a
 --   Specification: MIAX Emerald Complex Top Of Market Feed cToM v1.0a_re.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

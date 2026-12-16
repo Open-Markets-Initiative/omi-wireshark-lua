@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 1
---   Date: Wednesday, December 11, 2019
---   Model: "OtcMarkets.LinkAts.Headers.Link.v1"
+--   Publication: Wednesday, December 11, 2019
+--   Model: OtcMarkets.LinkAts.Headers.Link.v1
 --   Specification: OTC Markets Multicast Data Feeds -v4.3.pdf
 --
 -- Script:

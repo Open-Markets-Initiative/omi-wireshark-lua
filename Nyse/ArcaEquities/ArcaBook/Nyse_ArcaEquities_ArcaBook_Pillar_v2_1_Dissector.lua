@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1
 --   Since: 1.10
---   Date: Thursday, October 23, 2025
---   Model: "Nyse.ArcaEquities.ArcaBook.Pillar.v2.1"
+--   Publication: Thursday, October 23, 2025
+--   Model: Nyse.ArcaEquities.ArcaBook.Pillar.v2.1
 --   Specification: ArcaBook_Client_Specification.pdf
 --
 -- Script:

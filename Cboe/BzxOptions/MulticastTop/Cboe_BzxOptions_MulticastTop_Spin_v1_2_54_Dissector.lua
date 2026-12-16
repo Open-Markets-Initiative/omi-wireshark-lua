@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.54
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.BzxOptions.MulticastTop.Spin.v1.2.54"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.BzxOptions.MulticastTop.Spin.v1.2.54
 --   Specification: US_OPTIONS_MULTICAST_TOP_SPECIFICATION.pdf
 --
 -- Script:

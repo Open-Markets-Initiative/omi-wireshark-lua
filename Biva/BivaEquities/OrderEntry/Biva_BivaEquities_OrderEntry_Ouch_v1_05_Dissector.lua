@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bolsa Institucional de Valores
 --   Version: 1.05
---   Date: Friday, January 1, 2016
---   Model: "Biva.BivaEquities.OrderEntry.Ouch.v1.05"
+--   Publication: Friday, January 1, 2016
+--   Model: Biva.BivaEquities.OrderEntry.Ouch.v1.05
 --   Specification: BIVA_External_OUCH_Specification_v1.05.pdf
 --
 -- Script:

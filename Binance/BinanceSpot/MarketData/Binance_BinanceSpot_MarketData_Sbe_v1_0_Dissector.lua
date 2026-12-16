@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Binance
 --   Version: 1.0
---   Date: Friday, September 18, 2026
---   Model: "Binance.BinanceSpot.MarketData.Sbe.v1.0"
+--   Publication: Friday, September 18, 2026
+--   Model: Binance.BinanceSpot.MarketData.Sbe.v1.0
 --
 -- Script:
 --   Compiler: 2.0

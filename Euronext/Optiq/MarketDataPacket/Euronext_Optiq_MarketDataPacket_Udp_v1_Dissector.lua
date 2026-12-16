@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 1
---   Date: Tuesday, May 16, 2023
---   Model: "Euronext.Optiq.MarketDataPacket.Udp.v1"
+--   Publication: Tuesday, May 16, 2023
+--   Model: Euronext.Optiq.MarketDataPacket.Udp.v1
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: v12.0
---   Model: "Eurex.T7.Emdi.Fast.v12.0"
+--   Model: Eurex.T7.Emdi.Fast.v12.0
 --   Specification: T7 Market and Reference Data Interfaces Manual
 --
 -- Script:

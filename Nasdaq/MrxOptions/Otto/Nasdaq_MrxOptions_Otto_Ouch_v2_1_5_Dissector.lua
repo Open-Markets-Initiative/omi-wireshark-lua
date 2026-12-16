@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.5
---   Date: Wednesday, June 21, 2023
---   Model: "Nasdaq.MrxOptions.Otto.Ouch.v2.1.5"
+--   Publication: Wednesday, June 21, 2023
+--   Model: Nasdaq.MrxOptions.Otto.Ouch.v2.1.5
 --   Specification: MRX_OTTO.pdf
 --
 -- Script:

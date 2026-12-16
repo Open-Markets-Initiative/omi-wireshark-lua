@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.0.d
 --   Since: 1.0.b
---   Date: Monday, March 21, 2022
---   Model: "Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.d"
+--   Publication: Monday, March 21, 2022
+--   Model: Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.d
 --   Specification: PILLAR_COMPLEX_Client_Specification.pdf
 --
 -- Script:

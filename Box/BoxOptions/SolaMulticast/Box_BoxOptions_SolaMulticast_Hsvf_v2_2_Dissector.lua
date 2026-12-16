@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 2.2
---   Date: Wednesday, August 26, 2026
---   Model: "Box.BoxOptions.SolaMulticast.Hsvf.v2.2"
+--   Publication: Wednesday, August 26, 2026
+--   Model: Box.BoxOptions.SolaMulticast.Hsvf.v2.2
 --   Specification: BOX-SOLA-HSVF-Multicast-Specifications-v2.2.pdf
 --
 -- Script:

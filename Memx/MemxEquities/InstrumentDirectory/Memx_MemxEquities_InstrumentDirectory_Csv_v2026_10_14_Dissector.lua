@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 2026.10.14
---   Date: Wednesday, October 14, 2026
---   Model: "Memx.MemxEquities.InstrumentDirectory.Csv.v2026.10.14"
+--   Publication: Wednesday, October 14, 2026
+--   Model: Memx.MemxEquities.InstrumentDirectory.Csv.v2026.10.14
 --
 -- Script:
 --   Compiler: 2.0

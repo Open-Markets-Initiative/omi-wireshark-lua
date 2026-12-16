@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.8
---   Date: Tuesday, August 10, 2021
---   Model: "Tmx.Tsx.Level1.Qrtmd.v2.8"
+--   Publication: Tuesday, August 10, 2021
+--   Model: Tmx.Tsx.Level1.Qrtmd.v2.8
 --   Specification: QRTMD TSX Level 1 CL1.pdf
 --   Specification: QRTMD PSSAG.pdf
 --

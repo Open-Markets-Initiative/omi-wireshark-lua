@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.6.a
 --   Since: 2.6
---   Date: Wednesday, May 13, 2026
---   Model: "Nyse.TexasEquities.Trades.Pillar.v2.6.a"
+--   Publication: Wednesday, May 13, 2026
+--   Model: Nyse.TexasEquities.Trades.Pillar.v2.6.a
 --   Specification: NYSE_Pillar_Trades_Client_Specification.pdf
 --
 -- Script:

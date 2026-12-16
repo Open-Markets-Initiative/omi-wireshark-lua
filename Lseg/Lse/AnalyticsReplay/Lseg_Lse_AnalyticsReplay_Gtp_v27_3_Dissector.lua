@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 27.3
---   Date: Monday, May 18, 2026
---   Model: "Lseg.Lse.AnalyticsReplay.Gtp.v27.3"
+--   Publication: Monday, May 18, 2026
+--   Model: Lseg.Lse.AnalyticsReplay.Gtp.v27.3
 --   Specification: gtp-002-technical-guide-london-stock-exchange-issue-27-3.pdf
 --
 -- Script:

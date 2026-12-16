@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0
---   Date: Tuesday, October 1, 2013
---   Model: "Nasdaq.PsxEquities.TotalView.Glimpse.v5.0"
+--   Publication: Tuesday, October 1, 2013
+--   Model: Nasdaq.PsxEquities.TotalView.Glimpse.v5.0
 --   Specification: PSXGLIMPSESpecification_5.0.pdf
 --
 -- Script:

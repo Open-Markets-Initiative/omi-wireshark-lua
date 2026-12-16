@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Brasil, Bolsa, Balcão
 --   Version: 8.2
---   Date: Friday, August 30, 2024
---   Model: "B3.B3Derivatives.BinaryEntryPoint.Sbe.v8.2"
+--   Publication: Friday, August 30, 2024
+--   Model: B3.B3Derivatives.BinaryEntryPoint.Sbe.v8.2
 --   Specification: BinaryEntryPoint-MessageReference-8.2.1-enUS - Implied.pdf
 --
 -- Script:

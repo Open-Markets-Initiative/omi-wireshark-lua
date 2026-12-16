@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.19
 --   Since: 1.1.18
---   Date: Thursday, September 17, 2026
---   Model: "Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.1.19"
+--   Publication: Thursday, September 17, 2026
+--   Model: Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.1.19
 --   Specification: technical-specifications-cboe-titanium-cboe-one-options-feed-specification.pdf
 --
 -- Script:

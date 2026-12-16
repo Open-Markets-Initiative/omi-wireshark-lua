@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Monday, January 9, 2023
---   Model: "Nasdaq.NtxOptions.TopOfMarket.Glimpse.v1.1"
+--   Publication: Monday, January 9, 2023
+--   Model: Nasdaq.NtxOptions.TopOfMarket.Glimpse.v1.1
 --   Specification: Nasdaq_Texas_Options_Glimpse_Top_of_Market.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Moscow Exchange
 --   Version: 4.3.0
 --   Since: 4.0.0
---   Date: Monday, January 29, 2024
---   Model: "Moex.Spectra.OrdersLogReplay.Simba.v4.3.0"
+--   Publication: Monday, January 29, 2024
+--   Model: Moex.Spectra.OrdersLogReplay.Simba.v4.3.0
 --   Specification: spectra_simba_en.pdf
 --
 -- Script:

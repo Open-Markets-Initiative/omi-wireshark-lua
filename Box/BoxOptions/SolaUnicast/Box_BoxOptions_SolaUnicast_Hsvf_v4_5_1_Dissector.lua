@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 4.5.1
---   Date: Monday, March 15, 2021
---   Model: "Box.BoxOptions.SolaUnicast.Hsvf.v4.5.1"
+--   Publication: Monday, March 15, 2021
+--   Model: Box.BoxOptions.SolaUnicast.Hsvf.v4.5.1
 --   Specification: HSVF-BX-001E-BOX-SOLA-HSVF-Unicast-Specifications-Guide-v4.51.pdf
 --
 -- Script:

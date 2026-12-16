@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0
---   Date: Tuesday, July 25, 2023
---   Model: "Miax.SapphireOptions.ClearingTradeDrop.Ctd.v1.0"
+--   Publication: Tuesday, July 25, 2023
+--   Model: Miax.SapphireOptions.ClearingTradeDrop.Ctd.v1.0
 --   Specification: Sapphire_Clearing_Trade_Drop_CTD_v1.0_0.pdf
 --   Specification: Sapphire TcpSessionMgmt SesM v1.1e.pdf
 --

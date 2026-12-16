@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.01
---   Date: Monday, September 30, 2024
---   Model: "Iex.IexEquities.DeepPlus.IexTp.v1.01"
+--   Publication: Monday, September 30, 2024
+--   Model: Iex.IexEquities.DeepPlus.IexTp.v1.01
 --   Specification: IEX DEEP+ Specification (archived).pdf
 --
 -- Script:

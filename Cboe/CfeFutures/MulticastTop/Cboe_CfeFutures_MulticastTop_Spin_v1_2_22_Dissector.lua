@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.22
 --   Since: 1.2.21
---   Date: Monday, September 28, 2026
---   Model: "Cboe.CfeFutures.MulticastTop.Spin.v1.2.22"
+--   Publication: Monday, September 28, 2026
+--   Model: Cboe.CfeFutures.MulticastTop.Spin.v1.2.22
 --   Specification: technical-specifications-cboe-titanium-cboe-futures-exchange-multicast-top-specification.pdf
 --
 -- Script:

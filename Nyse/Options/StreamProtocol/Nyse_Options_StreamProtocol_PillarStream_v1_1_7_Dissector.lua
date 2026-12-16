@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.1.7
---   Date: Friday, March 28, 2025
---   Model: "Nyse.Options.StreamProtocol.PillarStream.v1.1.7"
+--   Publication: Friday, March 28, 2025
+--   Model: Nyse.Options.StreamProtocol.PillarStream.v1.1.7
 --   Specification: NYSE_Pillar_Stream_Protocol_Specification.pdf
 --
 -- Script:

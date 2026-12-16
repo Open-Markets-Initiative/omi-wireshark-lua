@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 7.0
---   Date: Monday, December 3, 2018
---   Model: "Cme.Globex.Settlements.Sbe.v7.0"
+--   Publication: Monday, December 3, 2018
+--   Model: Cme.Globex.Settlements.Sbe.v7.0
 --
 -- Script:
 --   Compiler: 2.0

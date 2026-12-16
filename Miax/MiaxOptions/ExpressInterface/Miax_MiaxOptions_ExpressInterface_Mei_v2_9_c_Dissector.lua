@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.9.c
---   Date: Monday, August 1, 2022
---   Model: "Miax.MiaxOptions.ExpressInterface.Mei.v2.9.c"
+--   Publication: Monday, August 1, 2022
+--   Model: Miax.MiaxOptions.ExpressInterface.Mei.v2.9.c
 --   Specification: MIAX_Express_Interface_MEI_v2.9c.pdf
 --   Specification: MIAX Options TcpSessionMgmt SesM v1_1e.pdf
 --

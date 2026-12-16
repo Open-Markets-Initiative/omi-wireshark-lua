@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.1
---   Date: Friday, July 2, 2010
---   Model: "Nasdaq.NsmEquities.TotalView.Glimpse.v3.1"
+--   Publication: Friday, July 2, 2010
+--   Model: Nasdaq.NsmEquities.TotalView.Glimpse.v3.1
 --   Specification: Nasdaq Glimpse.pdf
 --
 -- Script:

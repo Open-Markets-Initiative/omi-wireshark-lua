@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.91
---   Date: Monday, October 29, 2018
---   Model: "Nasdaq.PhlxOptions.Orders.Itch.v1.91"
+--   Publication: Monday, October 29, 2018
+--   Model: Nasdaq.PhlxOptions.Orders.Itch.v1.91
 --   Specification: PHLX Orders Interface Specifications.pdf
 --
 -- Script:

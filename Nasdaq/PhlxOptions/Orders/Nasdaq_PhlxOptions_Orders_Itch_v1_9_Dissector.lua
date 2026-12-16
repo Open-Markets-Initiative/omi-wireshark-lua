@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.9
---   Date: Monday, August 10, 2015
---   Model: "Nasdaq.PhlxOptions.Orders.Itch.v1.9"
+--   Publication: Monday, August 10, 2015
+--   Model: Nasdaq.PhlxOptions.Orders.Itch.v1.9
 --   Specification: topoplusorders.pdf
 --
 -- Script:

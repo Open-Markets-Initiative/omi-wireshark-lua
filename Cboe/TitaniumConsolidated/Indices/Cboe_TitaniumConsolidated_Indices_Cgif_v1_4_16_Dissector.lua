@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4.16
---   Date: Friday, November 20, 2026
---   Model: "Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.16"
+--   Publication: Friday, November 20, 2026
+--   Model: Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.16
 --   Specification: technical-specifications-cboe-titanium-cboe-global-indices-feed-specification.pdf
 --
 -- Script:

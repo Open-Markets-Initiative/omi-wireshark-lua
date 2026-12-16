@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 1.05
---   Date: Friday, December 1, 2017
---   Model: "Asx.AsxDerivatives.Ntp.Itch.v1.05"
+--   Publication: Friday, December 1, 2017
+--   Model: Asx.AsxDerivatives.Ntp.Itch.v1.05
 --   Specification: asx-market-data-protocol-specification.pdf
 --
 -- Script:

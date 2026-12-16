@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.5
---   Date: Friday, May 1, 2020
---   Model: "Nasdaq.Utdf.Output.Utp.v1.5"
+--   Publication: Friday, May 1, 2020
+--   Model: Nasdaq.Utdf.Output.Utp.v1.5
 --   Specification: UtpBinaryOutputSpec.pdf
 --
 -- Script:

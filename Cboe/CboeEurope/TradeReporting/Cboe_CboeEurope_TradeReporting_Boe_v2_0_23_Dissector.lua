@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.23
 --   Since: 2.0.20
---   Date: Thursday, November 15, 2018
---   Model: "Cboe.CboeEurope.TradeReporting.Boe.v2.0.23"
+--   Publication: Thursday, November 15, 2018
+--   Model: Cboe.CboeEurope.TradeReporting.Boe.v2.0.23
 --   Specification: BATS_Europe_TRF_BOE2_Specification.pdf
 --
 -- Script:

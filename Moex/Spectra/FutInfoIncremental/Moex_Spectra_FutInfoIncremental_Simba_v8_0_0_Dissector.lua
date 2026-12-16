@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 8.0.0
---   Date: Thursday, September 4, 2025
---   Model: "Moex.Spectra.FutInfoIncremental.Simba.v8.0.0"
+--   Publication: Thursday, September 4, 2025
+--   Model: Moex.Spectra.FutInfoIncremental.Simba.v8.0.0
 --   Specification: spectra_simba_en.pdf
 --
 -- Script:

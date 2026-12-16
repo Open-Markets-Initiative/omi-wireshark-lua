@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 10.1
---   Date: Wednesday, June 22, 2022
---   Model: "Eurex.T7.Eobi.Fbe.v10.1"
+--   Publication: Wednesday, June 22, 2022
+--   Model: Eurex.T7.Eobi.Fbe.v10.1
 --   Specification: T7_EOBI_Manual_v.10.1.1.pdf
 --
 -- Script:

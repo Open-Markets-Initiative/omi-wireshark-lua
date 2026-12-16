@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0
---   Date: Thursday, October 31, 2024
---   Model: "Miax.OnyxFutures.HeaderOnly.Mach.v1.0"
+--   Publication: Thursday, October 31, 2024
+--   Model: Miax.OnyxFutures.HeaderOnly.Mach.v1.0
 --   Specification: onyx_miax_mach_protocol_v1.0.pdf
 --
 -- Script:

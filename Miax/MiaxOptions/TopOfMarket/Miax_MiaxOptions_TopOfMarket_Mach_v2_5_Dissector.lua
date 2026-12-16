@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.5
---   Date: Monday, June 26, 2023
---   Model: "Miax.MiaxOptions.TopOfMarket.Mach.v2.5"
+--   Publication: Monday, June 26, 2023
+--   Model: Miax.MiaxOptions.TopOfMarket.Mach.v2.5
 --   Specification: Top_Of_Market_Feed_ToM_v2.5-2.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.8.b
---   Date: Wednesday, July 1, 2026
---   Model: "Siac.Cts.Input.Cta.v2.8.b"
+--   Publication: Wednesday, July 1, 2026
+--   Model: Siac.Cts.Input.Cta.v2.8.b
 --   Specification: CTS_Pillar_Input_Specification_ETH.pdf
 --
 -- Script:

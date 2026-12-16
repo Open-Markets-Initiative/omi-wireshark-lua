@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.23
---   Date: Tuesday, March 7, 2023
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v5.23"
+--   Publication: Tuesday, March 7, 2023
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v5.23
 --   Specification: Optiq MDG Messages - Interface Specification - Euronext Cash and Derivatives Markets - External - v5.23.0 +TC.pdf
 --
 -- Script:

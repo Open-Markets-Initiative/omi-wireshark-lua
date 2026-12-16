@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: v5.0
---   Model: "Eurex.T7.Emdi.Fast.v5.0"
+--   Model: Eurex.T7.Emdi.Fast.v5.0
 --
 -- Script:
 --   Compiler: 2.0

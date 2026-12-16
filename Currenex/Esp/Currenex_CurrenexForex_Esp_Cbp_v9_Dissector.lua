@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Currenex
 --   Version: 9
---   Date: Wednesday, March 24, 2021
---   Model: "Currenex.CurrenexForex.Esp.Cbp.v9"
+--   Publication: Wednesday, March 24, 2021
+--   Model: Currenex.CurrenexForex.Esp.Cbp.v9
 --   Specification: ITCH-Spec.pdf
 --
 -- Script:

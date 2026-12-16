@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.2.e
---   Date: Tuesday, August 4, 2026
---   Model: "Miax.PearlOptions.ClearingTradeDrop.Ctd.v1.2.e"
+--   Publication: Tuesday, August 4, 2026
+--   Model: Miax.PearlOptions.ClearingTradeDrop.Ctd.v1.2.e
 --   Specification: Pearl_Clearing_Trade_Drop_CTD_v1.2e.pdf
 --   Specification: MIAX_PEARL_TcpSessionMgmt_SesM_v1_1e_0.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.10.a
---   Date: Friday, June 6, 2025
---   Model: "Siac.Cqs.Output.Cta.v2.10.a"
+--   Publication: Friday, June 6, 2025
+--   Model: Siac.Cqs.Output.Cta.v2.10.a
 --   Specification: CQS_Pillar_Output_Specification.pdf
 --
 -- Script:

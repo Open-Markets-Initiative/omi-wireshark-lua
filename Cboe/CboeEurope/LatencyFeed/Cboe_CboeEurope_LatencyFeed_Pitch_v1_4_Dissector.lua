@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4
---   Date: Friday, February 19, 2016
---   Model: "Cboe.CboeEurope.LatencyFeed.Pitch.v1.4"
+--   Publication: Friday, February 19, 2016
+--   Model: Cboe.CboeEurope.LatencyFeed.Pitch.v1.4
 --   Specification: BATS_Europe_Multicast_Latency_Feed_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.04.X
---   Date: Wednesday, November 12, 2025
---   Model: "Nasdaq.NordicEquities.TotalView.Itch.v3.04.X"
+--   Publication: Wednesday, November 12, 2025
+--   Model: Nasdaq.NordicEquities.TotalView.Itch.v3.04.X
 --   Specification: Nasdaq Nordic INET Equity TotalView-ITCH PureStream (3.04.X).pdf
 --
 -- Script:

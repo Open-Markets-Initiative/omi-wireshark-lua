@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Wednesday, May 7, 2025
---   Model: "Nasdaq.PhlxOptions.SpreadTopOfMarket.Glimpse.v2.1"
+--   Publication: Wednesday, May 7, 2025
+--   Model: Nasdaq.PhlxOptions.SpreadTopOfMarket.Glimpse.v2.1
 --   Specification: Options_Spread_Top_of_Market_Glimpse_Feed.pdf
 --
 -- Script:

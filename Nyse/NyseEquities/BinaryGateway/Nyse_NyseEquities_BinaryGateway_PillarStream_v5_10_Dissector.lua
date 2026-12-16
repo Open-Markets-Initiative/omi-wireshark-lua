@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 5.10
---   Date: Monday, March 11, 2024
---   Model: "Nyse.NyseEquities.BinaryGateway.PillarStream.v5.10"
+--   Publication: Monday, March 11, 2024
+--   Model: Nyse.NyseEquities.BinaryGateway.PillarStream.v5.10
 --   Specification: NYSE_Pillar_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

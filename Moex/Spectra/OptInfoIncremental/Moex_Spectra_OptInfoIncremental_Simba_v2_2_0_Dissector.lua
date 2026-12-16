@@ -5,8 +5,8 @@
 --   Organization: Moscow Exchange
 --   Version: 2.2.0
 --   Since: 2.0.0
---   Date: Friday, October 14, 2022
---   Model: "Moex.Spectra.OptInfoIncremental.Simba.v2.2.0"
+--   Publication: Friday, October 14, 2022
+--   Model: Moex.Spectra.OptInfoIncremental.Simba.v2.2.0
 --   Specification: spectra_simba_en.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 1.18
---   Date: Friday, May 1, 2026
---   Model: "OtcMarkets.LinkNqb.DepthOfBook.Link.v1.18"
+--   Publication: Friday, May 1, 2026
+--   Model: OtcMarkets.LinkNqb.DepthOfBook.Link.v1.18
 --   Specification: OTC-Link-NQB-MD-Specification.pdf
 --
 -- Script:

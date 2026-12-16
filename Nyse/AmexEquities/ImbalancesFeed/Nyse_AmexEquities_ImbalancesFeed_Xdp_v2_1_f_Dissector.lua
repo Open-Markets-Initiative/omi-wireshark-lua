@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1.f
 --   Since: 2.1.b
---   Date: Thursday, February 1, 2018
---   Model: "Nyse.AmexEquities.ImbalancesFeed.Xdp.v2.1.f"
+--   Publication: Thursday, February 1, 2018
+--   Model: Nyse.AmexEquities.ImbalancesFeed.Xdp.v2.1.f
 --   Specification: XDP_Imbalances_Feed_Client_Specification_v2.1f.pdf
 --
 -- Script:

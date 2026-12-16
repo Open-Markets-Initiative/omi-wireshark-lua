@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.2.2018
---   Date: Friday, December 7, 2018
---   Model: "Nasdaq.NsmEquities.Orders.Ouch.v4.2.2018"
+--   Publication: Friday, December 7, 2018
+--   Model: Nasdaq.NsmEquities.Orders.Ouch.v4.2.2018
 --   Specification: OUCH4.2.pdf
 --
 -- Script:

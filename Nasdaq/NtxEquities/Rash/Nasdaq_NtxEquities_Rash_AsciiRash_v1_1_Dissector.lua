@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Monday, June 1, 2026
---   Model: "Nasdaq.NtxEquities.Rash.AsciiRash.v1.1"
+--   Publication: Monday, June 1, 2026
+--   Model: Nasdaq.NtxEquities.Rash.AsciiRash.v1.1
 --   Specification: NQBXRASHsb.pdf
 --
 -- Script:

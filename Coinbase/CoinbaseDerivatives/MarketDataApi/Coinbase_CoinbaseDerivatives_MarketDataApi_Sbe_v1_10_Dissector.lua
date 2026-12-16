@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.10
---   Date: Friday, October 2, 2026
---   Model: "Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.10"
+--   Publication: Friday, October 2, 2026
+--   Model: Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.10
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 1.12
---   Date: Tuesday, June 30, 2026
---   Model: "Lseg.FxMatching.MarketData.Sbe.v1.12"
+--   Publication: Tuesday, June 30, 2026
+--   Model: Lseg.FxMatching.MarketData.Sbe.v1.12
 --   Specification: LSEG SBE Market Data Interface Spec 1.12.pdf
 --
 -- Script:

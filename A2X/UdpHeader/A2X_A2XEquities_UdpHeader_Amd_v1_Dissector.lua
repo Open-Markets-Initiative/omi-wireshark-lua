@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 1
---   Date: Friday, September 1, 2017
---   Model: "A2X.A2XEquities.UdpHeader.Amd.v1"
+--   Publication: Friday, September 1, 2017
+--   Model: A2X.A2XEquities.UdpHeader.Amd.v1
 --
 -- Script:
 --   Compiler: 2.0

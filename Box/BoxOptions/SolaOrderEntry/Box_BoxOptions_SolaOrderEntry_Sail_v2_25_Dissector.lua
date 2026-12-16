@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 2.25
---   Date: Monday, January 20, 2025
---   Model: "Box.BoxOptions.SolaOrderEntry.Sail.v2.25"
+--   Publication: Monday, January 20, 2025
+--   Model: Box.BoxOptions.SolaOrderEntry.Sail.v2.25
 --   Specification: BOX-SAIL-Specifications-Guide-v2.25.pdf
 --
 -- Script:

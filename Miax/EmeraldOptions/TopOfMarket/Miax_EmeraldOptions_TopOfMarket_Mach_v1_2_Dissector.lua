@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.2
---   Date: Wednesday, June 1, 2022
---   Model: "Miax.EmeraldOptions.TopOfMarket.Mach.v1.2"
+--   Publication: Wednesday, June 1, 2022
+--   Model: Miax.EmeraldOptions.TopOfMarket.Mach.v1.2
 --   Specification: MIAX_Emerald_Top_Of_Market_Feed_ToM_v1.2.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

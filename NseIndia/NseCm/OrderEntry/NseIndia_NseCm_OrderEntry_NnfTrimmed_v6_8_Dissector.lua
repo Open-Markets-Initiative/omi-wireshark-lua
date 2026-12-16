@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.8
---   Date: Monday, October 19, 2026
---   Model: "NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.8"
+--   Publication: Monday, October 19, 2026
+--   Model: NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.8
 --   Specification: TP_CM_Trimmed_NNF_PROTOCOL_6.8_20261019211100.pdf
 --
 -- Script:

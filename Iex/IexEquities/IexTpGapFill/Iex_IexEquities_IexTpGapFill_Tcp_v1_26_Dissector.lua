@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.26
---   Date: Tuesday, June 2, 2026
---   Model: "Iex.IexEquities.IexTpGapFill.Tcp.v1.26"
+--   Publication: Tuesday, June 2, 2026
+--   Model: Iex.IexEquities.IexTpGapFill.Tcp.v1.26
 --   Specification: IEX Transport Specification v1.26.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Investors Exchange
 --   Version: 1.06
 --   Since: 1.00
---   Date: Friday, August 21, 2026
---   Model: "Iex.IexEquities.DeepPlus.Snap.v1.06"
+--   Publication: Friday, August 21, 2026
+--   Model: Iex.IexEquities.DeepPlus.Snap.v1.06
 --   Specification: IEX DEEP+ SNAP Specification v1.06 (PDF).pdf
 --
 -- Script:

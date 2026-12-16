@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 6.1.2
---   Date: Wednesday, October 7, 2026
---   Model: "Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2"
+--   Publication: Wednesday, October 7, 2026
+--   Model: Lseg.Turquoise.NativeTradingGateway.Ntgi.v6.1.2
 --   Specification: tq301-trading-gateway-native-issue-6-1-2.pdf
 --
 -- Script:

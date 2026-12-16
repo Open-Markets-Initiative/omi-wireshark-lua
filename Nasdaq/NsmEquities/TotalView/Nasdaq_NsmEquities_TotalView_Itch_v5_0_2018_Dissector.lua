@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0.2018
---   Date: Saturday, March 3, 2018
---   Model: "Nasdaq.NsmEquities.TotalView.Itch.v5.0.2018"
+--   Publication: Saturday, March 3, 2018
+--   Model: Nasdaq.NsmEquities.TotalView.Itch.v5.0.2018
 --   Specification: NQTVITCHSpecification.pdf
 --
 -- Script:

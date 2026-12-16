@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 11.9
---   Date: Tuesday, August 28, 2018
---   Model: "Lseg.Millennium.Level2.Mitch.v11.9"
+--   Publication: Tuesday, August 28, 2018
+--   Model: Lseg.Millennium.Level2.Mitch.v11.9
 --   Specification: mit303issue119.pdf
 --
 -- Script:

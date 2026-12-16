@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Koscom Co., Ltd.
 --   Version: 1.20
---   Date: Thursday, May 26, 2022
---   Model: "Koscom.MdcsRealtime.Koscom.Exture.v1.20"
+--   Publication: Thursday, May 26, 2022
+--   Model: Koscom.MdcsRealtime.Koscom.Exture.v1.20
 --
 -- Script:
 --   Compiler: 2.0

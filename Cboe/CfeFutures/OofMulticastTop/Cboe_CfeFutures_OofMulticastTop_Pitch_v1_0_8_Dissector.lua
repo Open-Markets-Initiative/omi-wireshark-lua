@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.8
---   Date: Monday, January 5, 2026
---   Model: "Cboe.CfeFutures.OofMulticastTop.Pitch.v1.0.8"
+--   Publication: Monday, January 5, 2026
+--   Model: Cboe.CfeFutures.OofMulticastTop.Pitch.v1.0.8
 --   Specification: technical-specifications-cboe-titanium-cboe-futures-exchange-oof-multicast-top-specification.pdf
 --
 -- Script:

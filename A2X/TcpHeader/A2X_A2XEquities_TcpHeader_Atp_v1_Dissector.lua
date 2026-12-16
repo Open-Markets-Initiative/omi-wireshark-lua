@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 1
---   Date: Tuesday, August 1, 2017
---   Model: "A2X.A2XEquities.TcpHeader.Atp.v1"
+--   Publication: Tuesday, August 1, 2017
+--   Model: A2X.A2XEquities.TcpHeader.Atp.v1
 --
 -- Script:
 --   Compiler: 2.0

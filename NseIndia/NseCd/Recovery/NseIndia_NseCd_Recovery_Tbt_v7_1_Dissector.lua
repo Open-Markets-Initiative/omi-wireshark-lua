@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 7.1
---   Date: Tuesday, September 1, 2026
---   Model: "NseIndia.NseCd.Recovery.Tbt.v7.1"
+--   Publication: Tuesday, September 1, 2026
+--   Model: NseIndia.NseCd.Recovery.Tbt.v7.1
 --   Specification: MTBT_FO_NNF_PROTOCOL_7.1_20260902170959.pdf
 --
 -- Script:

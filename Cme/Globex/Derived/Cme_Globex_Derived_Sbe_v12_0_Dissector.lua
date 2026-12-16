@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 12.0
---   Date: Saturday, January 4, 2020
---   Model: "Cme.Globex.Derived.Sbe.v12.0"
+--   Publication: Saturday, January 4, 2020
+--   Model: Cme.Globex.Derived.Sbe.v12.0
 --
 -- Script:
 --   Compiler: 2.0

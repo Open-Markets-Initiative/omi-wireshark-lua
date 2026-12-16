@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 24.4
---   Date: Wednesday, April 24, 2024
---   Model: "Lseg.TradeEcho.Mifid2PostTrade.Gtp.v24.4"
+--   Publication: Wednesday, April 24, 2024
+--   Model: Lseg.TradeEcho.Mifid2PostTrade.Gtp.v24.4
 --   Specification: gtp-002-technical-guide-tradecho-issue-24-4.pdf
 --
 -- Script:

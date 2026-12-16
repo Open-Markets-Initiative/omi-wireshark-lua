@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.0
---   Date: Tuesday, October 29, 2019
---   Model: "Miax.EmeraldOptions.ExpressInterface.Mei.v2.0"
+--   Publication: Tuesday, October 29, 2019
+--   Model: Miax.EmeraldOptions.ExpressInterface.Mei.v2.0
 --   Specification: MIAX_Emerald_MIAX_Express_Interface_MEI_v2.0.pdf
 --   Specification: MIAX Emerald TcpSessionMgmt SesM v1.1e_re.pdf
 --

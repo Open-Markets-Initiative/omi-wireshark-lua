@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 4.3
---   Date: Wednesday, December 11, 2019
---   Model: "OtcMarkets.LinkAts.Multicast.Link.v4.3"
+--   Publication: Wednesday, December 11, 2019
+--   Model: OtcMarkets.LinkAts.Multicast.Link.v4.3
 --   Specification: OTC Markets Multicast Data Feeds -v4.3.pdf
 --
 -- Script:

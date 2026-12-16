@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 2.0
---   Date: Wednesday, April 1, 2015
---   Model: "Asx.AsxSecurities.Trade.Itch.v2.0"
+--   Publication: Wednesday, April 1, 2015
+--   Model: Asx.AsxSecurities.Trade.Itch.v2.0
 --   Specification: asx_041177.pdf
 --
 -- Script:

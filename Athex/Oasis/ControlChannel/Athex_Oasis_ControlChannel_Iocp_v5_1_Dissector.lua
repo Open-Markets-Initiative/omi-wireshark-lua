@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Athens Exchange Group
 --   Version: 5.1
---   Date: Sunday, July 1, 2018
---   Model: "Athex.Oasis.ControlChannel.Iocp.v5.1"
+--   Publication: Sunday, July 1, 2018
+--   Model: Athex.Oasis.ControlChannel.Iocp.v5.1
 --   Specification: OASIS IDS Interface Technical Specification-IOCP v5.1.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.9
---   Date: Wednesday, September 9, 2026
---   Model: "Cboe.BzxEquities.AuctionFeed.AsciiPitch.v1.3.9"
+--   Publication: Wednesday, September 9, 2026
+--   Model: Cboe.BzxEquities.AuctionFeed.AsciiPitch.v1.3.9
 --   Specification: technical-specifications-cboe-titanium-bzx-equities-auction-feed-specification.pdf
 --
 -- Script:

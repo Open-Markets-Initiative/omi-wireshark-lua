@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.41.80
 --   Since: 2.41.79
---   Date: Thursday, September 17, 2026
---   Model: "Cboe.C2Options.MulticastDepthOfBook.Pitch.v2.41.80"
+--   Publication: Thursday, September 17, 2026
+--   Model: Cboe.C2Options.MulticastDepthOfBook.Pitch.v2.41.80
 --   Specification: technical-specifications-cboe-titanium-us-equitiesoptions-multicast-pitch-specification.pdf
 --
 -- Script:

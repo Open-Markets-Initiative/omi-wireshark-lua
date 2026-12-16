@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.2
 --   Since: 4.2.2018
---   Date: Monday, July 8, 2019
---   Model: "Nasdaq.NtxEquities.Orders.Ouch.v4.2"
+--   Publication: Monday, July 8, 2019
+--   Model: Nasdaq.NtxEquities.Orders.Ouch.v4.2
 --   Specification: NTXOUCH42.pdf
 --   Specification: Nasdaq BX OUCH.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.3
---   Date: Monday, April 5, 2021
---   Model: "Memx.MemxEquities.MemoirLastSale.Sbe.v1.3"
+--   Publication: Monday, April 5, 2021
+--   Model: Memx.MemxEquities.MemoirLastSale.Sbe.v1.3
 --   Specification: MEMOIR Last Sale Feed-v1_3.pdf
 --
 -- Script:

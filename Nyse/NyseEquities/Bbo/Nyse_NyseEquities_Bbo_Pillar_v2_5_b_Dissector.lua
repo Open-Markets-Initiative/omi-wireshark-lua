@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.5.b
 --   Since: 2.5
---   Date: Monday, March 21, 2022
---   Model: "Nyse.NyseEquities.Bbo.Pillar.v2.5.b"
+--   Publication: Monday, March 21, 2022
+--   Model: Nyse.NyseEquities.Bbo.Pillar.v2.5.b
 --   Specification: NYSE_Pillar_BBO_Client_Specification.pdf
 --
 -- Script:

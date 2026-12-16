@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.3
---   Date: Thursday, November 2, 2017
---   Model: "Nasdaq.PhlxOptions.TopOfMarket.Itch.v3.3"
+--   Publication: Thursday, November 2, 2017
+--   Model: Nasdaq.PhlxOptions.TopOfMarket.Itch.v3.3
 --   Specification: topofphlx.pdf
 --
 -- Script:

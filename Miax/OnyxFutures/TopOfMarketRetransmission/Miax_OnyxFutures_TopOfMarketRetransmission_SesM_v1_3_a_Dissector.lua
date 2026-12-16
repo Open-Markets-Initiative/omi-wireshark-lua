@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.a
---   Date: Friday, July 31, 2026
---   Model: "Miax.OnyxFutures.TopOfMarketRetransmission.SesM.v1.3.a"
+--   Publication: Friday, July 31, 2026
+--   Model: Miax.OnyxFutures.TopOfMarketRetransmission.SesM.v1.3.a
 --   Specification: ONYX_ToM_Feed_v1.3a.pdf
 --   Specification: onyx_tcp_session_mgmt_sesm_v1.0a.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.1.6
---   Date: Monday, August 26, 2019
---   Model: "Nyse.Options.StreamProtocol.PillarStream.v1.1.6"
+--   Publication: Monday, August 26, 2019
+--   Model: Nyse.Options.StreamProtocol.PillarStream.v1.1.6
 --   Specification: NYSE_Pillar_Stream_Protocol_Specification.pdf
 --
 -- Script:

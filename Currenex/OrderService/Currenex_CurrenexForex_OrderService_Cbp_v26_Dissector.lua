@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Currenex
 --   Version: 26
---   Date: Saturday, April 6, 2024
---   Model: "Currenex.CurrenexForex.OrderService.Cbp.v26"
+--   Publication: Saturday, April 6, 2024
+--   Model: Currenex.CurrenexForex.OrderService.Cbp.v26
 --   Specification: OUCH-Spec.pdf
 --
 -- Script:

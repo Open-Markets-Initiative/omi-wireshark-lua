@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 3.0
---   Date: Monday, August 3, 2015
---   Model: "Eurex.T7.Eobi.Fbe.v3.0"
+--   Publication: Monday, August 3, 2015
+--   Model: Eurex.T7.Eobi.Fbe.v3.0
 --   Specification: eurex_enhanced_order_book_interfaces_V30.pdf
 --
 -- Script:

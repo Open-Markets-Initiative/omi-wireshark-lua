@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 8.0
---   Date: Tuesday, October 15, 2019
---   Model: "Eurex.T7.Xti.Fbe.v8.0"
+--   Publication: Tuesday, October 15, 2019
+--   Model: Eurex.T7.Xti.Fbe.v8.0
 --   Specification: T7_Enhanced_Trading_Interface_-_Manual_v.1.2.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 9.50
---   Date: Monday, July 27, 2026
---   Model: "NseIndia.NseFo.OrderEntry.Nnf.v9.50"
+--   Publication: Monday, July 27, 2026
+--   Model: NseIndia.NseFo.OrderEntry.Nnf.v9.50
 --   Specification: TP_FO_Trimmed_NNF_PROTOCOL_9_50.pdf
 --
 -- Script:

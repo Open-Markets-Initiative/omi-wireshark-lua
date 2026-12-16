@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Athens Exchange Group
 --   Version: 5.2
---   Date: Friday, November 1, 2019
---   Model: "Athex.AthexDerivatives.Relaxed.Ids.v5.2"
+--   Publication: Friday, November 1, 2019
+--   Model: Athex.AthexDerivatives.Relaxed.Ids.v5.2
 --   Specification: ATHEX OASIS IDS Market Data Feed Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.30
---   Date: Friday, November 20, 2026
---   Model: "Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.30"
+--   Publication: Friday, November 20, 2026
+--   Model: Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.30
 --   Specification: technical-specifications-cboe-titanium-u-s-options-boev3-specification.pdf
 --
 -- Script:

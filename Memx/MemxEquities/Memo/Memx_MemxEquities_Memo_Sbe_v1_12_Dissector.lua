@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.12
---   Date: Tuesday, December 12, 2023
---   Model: "Memx.MemxEquities.Memo.Sbe.v1.12"
+--   Publication: Tuesday, December 12, 2023
+--   Model: Memx.MemxEquities.Memo.Sbe.v1.12
 --   Specification: MEMO SBE-v1_12.pdf
 --
 -- Script:

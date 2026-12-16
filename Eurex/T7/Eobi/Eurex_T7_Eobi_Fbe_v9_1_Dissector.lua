@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 9.1
---   Date: Thursday, April 8, 2021
---   Model: "Eurex.T7.Eobi.Fbe.v9.1"
+--   Publication: Thursday, April 8, 2021
+--   Model: Eurex.T7.Eobi.Fbe.v9.1
 --   Specification: T7_EOBI_Manual_v.9.1.1.pdf
 --
 -- Script:

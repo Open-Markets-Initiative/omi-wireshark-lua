@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1.g
 --   Since: 2.1.b
---   Date: Monday, January 29, 2018
---   Model: "Nyse.AmexEquities.IntegratedFeed.Xdp.v2.1.g"
+--   Publication: Monday, January 29, 2018
+--   Model: Nyse.AmexEquities.IntegratedFeed.Xdp.v2.1.g
 --   Specification: XDP_Integrated_Feed_Client_Specification_v2.1g.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.0.2016
---   Date: Friday, February 5, 2016
---   Model: "Nasdaq.NsmEquities.Rash.AsciiRash.v1.0.2016"
+--   Publication: Friday, February 5, 2016
+--   Model: Nasdaq.NsmEquities.Rash.AsciiRash.v1.0.2016
 --   Specification: rash_sb_NextShares.pdf
 --   Specification: rash_sb_ETMF.pdf
 --

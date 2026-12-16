@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.1
---   Date: Thursday, March 21, 2024
---   Model: "Finra.Trace.Atds.Dfi.v2.1"
+--   Publication: Thursday, March 21, 2024
+--   Model: Finra.Trace.Atds.Dfi.v2.1
 --   Specification: FINRA ATDS Specification (MOLD 2.1).pdf
 --
 -- Script:

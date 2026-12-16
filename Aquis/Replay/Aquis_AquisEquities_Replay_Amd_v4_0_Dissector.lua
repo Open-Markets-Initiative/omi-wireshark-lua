@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 4.0
---   Date: Friday, August 15, 2025
---   Model: "Aquis.AquisEquities.Replay.Amd.v4.0"
+--   Publication: Friday, August 15, 2025
+--   Model: Aquis.AquisEquities.Replay.Amd.v4.0
 --   Specification: Aquis Market Data Technical Specification v4.0.pdf
 --
 -- Script:

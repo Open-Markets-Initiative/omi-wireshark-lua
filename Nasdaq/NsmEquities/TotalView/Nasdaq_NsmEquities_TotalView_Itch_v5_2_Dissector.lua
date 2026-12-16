@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.2
---   Date: Sunday, February 1, 2026
---   Model: "Nasdaq.NsmEquities.TotalView.Itch.v5.2"
+--   Publication: Sunday, February 1, 2026
+--   Model: Nasdaq.NsmEquities.TotalView.Itch.v5.2
 --   Specification: 0059-26_Updated_Totalview_ITCH_24H_Specs-V2.pdf
 --
 -- Script:

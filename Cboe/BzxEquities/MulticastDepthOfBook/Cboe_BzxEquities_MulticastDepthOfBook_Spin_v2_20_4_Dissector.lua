@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.20.4
 --   Since: 2.20.0
---   Date: Wednesday, January 29, 2014
---   Model: "Cboe.BzxEquities.MulticastDepthOfBook.Spin.v2.20.4"
+--   Publication: Wednesday, January 29, 2014
+--   Model: Cboe.BzxEquities.MulticastDepthOfBook.Spin.v2.20.4
 --   Specification: BATS_MC_PITCH_Specification.pdf
 --
 -- Script:

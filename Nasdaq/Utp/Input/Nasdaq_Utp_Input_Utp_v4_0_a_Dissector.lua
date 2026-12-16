@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0.a
---   Date: Wednesday, July 8, 2026
---   Model: "Nasdaq.Utp.Input.Utp.v4.0.a"
+--   Publication: Wednesday, July 8, 2026
+--   Model: Nasdaq.Utp.Input.Utp.v4.0.a
 --   Specification: UtpBinaryInputSpec-v4.0a.pdf
 --
 -- Script:

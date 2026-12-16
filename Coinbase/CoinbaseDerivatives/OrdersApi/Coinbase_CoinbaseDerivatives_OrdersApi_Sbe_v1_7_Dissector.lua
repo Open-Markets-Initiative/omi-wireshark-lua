@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.7
---   Date: Tuesday, July 1, 2025
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.7"
+--   Publication: Tuesday, July 1, 2025
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.7
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.2.h
---   Date: Wednesday, November 30, 2022
---   Model: "Nyse.NyseEquities.ImbalancesFeed.Pillar.v2.2.h"
+--   Publication: Wednesday, November 30, 2022
+--   Model: Nyse.NyseEquities.ImbalancesFeed.Pillar.v2.2.h
 --   Specification: NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
 --
 -- Script:

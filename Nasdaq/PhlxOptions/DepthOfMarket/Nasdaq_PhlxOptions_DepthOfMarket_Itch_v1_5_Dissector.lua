@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.5
---   Date: Wednesday, September 30, 2015
---   Model: "Nasdaq.PhlxOptions.DepthOfMarket.Itch.v1.5"
+--   Publication: Wednesday, September 30, 2015
+--   Model: Nasdaq.PhlxOptions.DepthOfMarket.Itch.v1.5
 --   Specification: phlxdepth.pdf
 --
 -- Script:

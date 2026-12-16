@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Borsa İstanbul A.Ş.
 --   Version: 2026.0917
---   Date: Thursday, September 17, 2026
---   Model: "Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917"
+--   Publication: Thursday, September 17, 2026
+--   Model: Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917
 --   Specification: bistech-ouch-protocol-specification.pdf
 --   Specification: soupbintcp-protocol-specification.pdf
 --

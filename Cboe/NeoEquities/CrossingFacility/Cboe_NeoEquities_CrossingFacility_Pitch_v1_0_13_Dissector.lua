@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.13
---   Date: Monday, October 27, 2025
---   Model: "Cboe.NeoEquities.CrossingFacility.Pitch.v1.0.13"
+--   Publication: Monday, October 27, 2025
+--   Model: Cboe.NeoEquities.CrossingFacility.Pitch.v1.0.13
 --   Specification: Cboe Canada Equities Multicast PITCH Specification.pdf
 --
 -- Script:

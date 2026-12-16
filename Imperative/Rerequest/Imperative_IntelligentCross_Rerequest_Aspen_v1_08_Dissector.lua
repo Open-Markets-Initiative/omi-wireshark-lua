@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Imperative Execution
 --   Version: 1.08
---   Date: Tuesday, December 14, 2021
---   Model: "Imperative.IntelligentCross.Rerequest.Aspen.v1.08"
+--   Publication: Tuesday, December 14, 2021
+--   Model: Imperative.IntelligentCross.Rerequest.Aspen.v1.08
 --   Specification: IntelligentCross IQX Market Data Rerequest Specification v1.08.pdf
 --
 -- Script:

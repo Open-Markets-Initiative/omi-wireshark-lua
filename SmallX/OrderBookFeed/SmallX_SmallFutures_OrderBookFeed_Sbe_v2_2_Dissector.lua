@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Small Exchange
 --   Version: 2.2
---   Date: Tuesday, October 12, 2021
---   Model: "SmallX.SmallFutures.OrderBookFeed.Sbe.v2.2"
+--   Publication: Tuesday, October 12, 2021
+--   Model: SmallX.SmallFutures.OrderBookFeed.Sbe.v2.2
 --   Specification: Small Exchange Market Data Feed 2.2.pdf
 --
 -- Script:

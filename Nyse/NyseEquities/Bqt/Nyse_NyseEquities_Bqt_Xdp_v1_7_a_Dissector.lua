@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.7.a
---   Date: Monday, July 24, 2017
---   Model: "Nyse.NyseEquities.Bqt.Xdp.v1.7.a"
+--   Publication: Monday, July 24, 2017
+--   Model: Nyse.NyseEquities.Bqt.Xdp.v1.7.a
 --   Specification: NYSE_BQT_Client_Specification.pdf
 --
 -- Script:

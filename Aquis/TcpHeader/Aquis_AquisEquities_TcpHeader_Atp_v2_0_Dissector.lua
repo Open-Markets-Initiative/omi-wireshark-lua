@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 2.0
---   Date: Friday, August 1, 2025
---   Model: "Aquis.AquisEquities.TcpHeader.Atp.v2.0"
+--   Publication: Friday, August 1, 2025
+--   Model: Aquis.AquisEquities.TcpHeader.Atp.v2.0
 --
 -- Script:
 --   Compiler: 2.0

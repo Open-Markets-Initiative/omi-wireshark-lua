@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.a
---   Date: Friday, October 16, 2026
---   Model: "Miax.EmeraldOptions.TopOfMarket.Mach.v1.3.a"
+--   Publication: Friday, October 16, 2026
+--   Model: Miax.EmeraldOptions.TopOfMarket.Mach.v1.3.a
 --   Specification: Top_Of_Market_Feed_ToM_v1.3a.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

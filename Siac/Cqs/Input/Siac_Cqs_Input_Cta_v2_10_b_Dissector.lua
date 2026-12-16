@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.10.b
---   Date: Wednesday, July 1, 2026
---   Model: "Siac.Cqs.Input.Cta.v2.10.b"
+--   Publication: Wednesday, July 1, 2026
+--   Model: Siac.Cqs.Input.Cta.v2.10.b
 --   Specification: CQS_Pillar_Input_Specification_ETH.pdf
 --
 -- Script:

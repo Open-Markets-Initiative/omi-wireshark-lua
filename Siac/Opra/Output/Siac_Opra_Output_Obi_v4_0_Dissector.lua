@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 4.0
---   Date: Friday, January 17, 2020
---   Model: "Siac.Opra.Output.Obi.v4.0"
+--   Publication: Friday, January 17, 2020
+--   Model: Siac.Opra.Output.Obi.v4.0
 --   Specification: OPRA_Binary_DR_Spec.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.10
---   Date: Thursday, June 26, 2014
---   Model: "Tmx.Tsx.QuantumFeedLevel2.Xmt.v2.10"
+--   Publication: Thursday, June 26, 2014
+--   Model: Tmx.Tsx.QuantumFeedLevel2.Xmt.v2.10
 --
 -- Script:
 --   Compiler: 2.0

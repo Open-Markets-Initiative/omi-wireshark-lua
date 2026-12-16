@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 1.6
---   Date: Wednesday, February 5, 2025
---   Model: "Lseg.NdfMatching.MarketData.Sbe.v1.6"
+--   Publication: Wednesday, February 5, 2025
+--   Model: Lseg.NdfMatching.MarketData.Sbe.v1.6
 --   Specification: LSEG-NDF-Matching-Market-Data-API-Spec-v1.6.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.0.2026
---   Date: Thursday, June 11, 2026
---   Model: "Nasdaq.NsmEquities.Aggregated.Itch.v2.0.2026"
+--   Publication: Thursday, June 11, 2026
+--   Model: Nasdaq.NsmEquities.Aggregated.Itch.v2.0.2026
 --   Specification: 9-14-26 TVAggSpecification.pdf
 --   Specification: 6-11-26_TVAggSpecification_1.pdf
 --   Specification: Nasdaq TotalView Aggregated (2.0 - 2017).pdf

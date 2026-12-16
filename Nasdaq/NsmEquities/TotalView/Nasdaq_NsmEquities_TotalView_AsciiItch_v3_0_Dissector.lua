@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0
---   Date: Tuesday, September 16, 2008
---   Model: "Nasdaq.NsmEquities.TotalView.AsciiItch.v3.0"
+--   Publication: Tuesday, September 16, 2008
+--   Model: Nasdaq.NsmEquities.TotalView.AsciiItch.v3.0
 --   Specification: Nasdaq TotalView ITCH.pdf
 --
 -- Script:

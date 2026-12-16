@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.2
---   Date: Tuesday, July 25, 2023
---   Model: "Miax.PearlOptions.TopOfMarket.Mach.v1.2"
+--   Publication: Tuesday, July 25, 2023
+--   Model: Miax.PearlOptions.TopOfMarket.Mach.v1.2
 --   Specification: Pearl_Top_of_Market_Feed_ToM_v1.2.pdf
 --   Specification: MIAX_PEARL_MIAX_MACH_Protocol_v1_2e.pdf
 --

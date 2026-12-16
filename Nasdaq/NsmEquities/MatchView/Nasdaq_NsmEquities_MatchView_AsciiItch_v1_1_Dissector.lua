@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
 --   Since: 1.1
---   Date: Wednesday, August 10, 2011
---   Model: "Nasdaq.NsmEquities.MatchView.AsciiItch.v1.1"
+--   Publication: Wednesday, August 10, 2011
+--   Model: Nasdaq.NsmEquities.MatchView.AsciiItch.v1.1
 --   Specification: NQMatchView-V1_1.pdf
 --   Specification: NQOUCH-V1_1.pdf
 --

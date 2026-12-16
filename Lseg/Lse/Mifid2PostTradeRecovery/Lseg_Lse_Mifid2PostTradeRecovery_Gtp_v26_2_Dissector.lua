@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 26.2
---   Date: Wednesday, October 15, 2025
---   Model: "Lseg.Lse.Mifid2PostTradeRecovery.Gtp.v26.2"
+--   Publication: Wednesday, October 15, 2025
+--   Model: Lseg.Lse.Mifid2PostTradeRecovery.Gtp.v26.2
 --   Specification: gtp-002-technical-guide-london-stock-exchange-issue-26.2.pdf
 --
 -- Script:

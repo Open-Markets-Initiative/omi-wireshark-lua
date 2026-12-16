@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 6.70
 --   Since: 6.70
---   Date: Monday, November 9, 2026
---   Model: "Cboe.CboeEurope.MulticastTradeReporting.Pitch.v6.70"
+--   Publication: Monday, November 9, 2026
+--   Model: Cboe.CboeEurope.MulticastTradeReporting.Pitch.v6.70
 --   Specification: BATS_Europe_MC_PITCH_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Brasil, Bolsa, Balcão
 --   Version: 1.6
---   Date: Tuesday, June 13, 2023
---   Model: "B3.B3Derivatives.BinaryUmdf.Sbe.v1.6"
+--   Publication: Tuesday, June 13, 2023
+--   Model: B3.B3Derivatives.BinaryUmdf.Sbe.v1.6
 --   Specification: BinaryUMDF-MessageReference-v.1.6.0-enUS.pdf
 --
 -- Script:

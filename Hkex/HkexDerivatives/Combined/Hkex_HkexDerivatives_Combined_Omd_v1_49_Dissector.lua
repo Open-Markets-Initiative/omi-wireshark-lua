@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.49
---   Date: Thursday, June 18, 2026
---   Model: "Hkex.HkexDerivatives.Combined.Omd.v1.49"
+--   Publication: Thursday, June 18, 2026
+--   Model: Hkex.HkexDerivatives.Combined.Omd.v1.49
 --   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v1-49.pdf
 --
 -- Script:

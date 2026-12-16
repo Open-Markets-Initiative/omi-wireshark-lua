@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 4.1
---   Date: Thursday, January 1, 2026
---   Model: "Aquis.AquisEquities.Snapshot.Amd.v4.1"
+--   Publication: Thursday, January 1, 2026
+--   Model: Aquis.AquisEquities.Snapshot.Amd.v4.1
 --   Specification: Aquis Market Data Technical Specification v4.1.pdf
 --
 -- Script:

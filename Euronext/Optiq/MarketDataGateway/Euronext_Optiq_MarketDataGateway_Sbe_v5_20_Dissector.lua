@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.20
---   Date: Wednesday, November 16, 2022
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v5.20"
+--   Publication: Wednesday, November 16, 2022
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v5.20
 --
 -- Script:
 --   Compiler: 2.0

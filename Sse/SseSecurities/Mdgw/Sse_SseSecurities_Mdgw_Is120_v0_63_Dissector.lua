@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Shanghai Stock Exchange
 --   Version: 0.63
---   Date: Friday, September 18, 2026
---   Model: "Sse.SseSecurities.Mdgw.Is120.v0.63"
+--   Publication: Friday, September 18, 2026
+--   Model: Sse.SseSecurities.Mdgw.Is120.v0.63
 --   Specification: 03ec823b9825422ba4c74e2f5cb3c42e.pdf
 --
 -- Script:

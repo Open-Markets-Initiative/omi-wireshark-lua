@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2026
---   Date: Wednesday, July 8, 2026
---   Model: "Nasdaq.IseOptions.DepthOfMarket.Itch.v2.1.2026"
+--   Publication: Wednesday, July 8, 2026
+--   Model: Nasdaq.IseOptions.DepthOfMarket.Itch.v2.1.2026
 --   Specification: Options_Depth_of_Market_Feed_2.1.pdf
 --
 -- Script:

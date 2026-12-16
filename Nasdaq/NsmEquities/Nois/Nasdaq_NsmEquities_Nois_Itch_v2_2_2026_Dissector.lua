@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.2.2026
---   Date: Tuesday, June 16, 2026
---   Model: "Nasdaq.NsmEquities.Nois.Itch.v2.2.2026"
+--   Publication: Tuesday, June 16, 2026
+--   Model: Nasdaq.NsmEquities.Nois.Itch.v2.2.2026
 --   Specification: 6-11-26_NOIS_v2.2_1.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.41.66
 --   Since: 2.41.46
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.C2Options.MulticastDepthOfBook.Pitch.v2.41.66"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.C2Options.MulticastDepthOfBook.Pitch.v2.41.66
 --   Specification: US_EQUITIES_OPTIONS_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

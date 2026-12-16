@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.a
---   Date: Friday, September 19, 2025
---   Model: "Miax.OnyxFutures.TopOfMarket.Mach.v1.1.a"
+--   Publication: Friday, September 19, 2025
+--   Model: Miax.OnyxFutures.TopOfMarket.Mach.v1.1.a
 --   Specification: ONYX ToM Feed v1.1a.pdf
 --   Specification: onyx_miax_mach_protocol_v1.0.pdf
 --

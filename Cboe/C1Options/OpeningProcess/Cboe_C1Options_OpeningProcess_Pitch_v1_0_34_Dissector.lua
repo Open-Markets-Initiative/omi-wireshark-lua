@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.34
---   Date: Friday, September 4, 2026
---   Model: "Cboe.C1Options.OpeningProcess.Pitch.v1.0.34"
+--   Publication: Friday, September 4, 2026
+--   Model: Cboe.C1Options.OpeningProcess.Pitch.v1.0.34
 --   Specification: technical-specifications-cboe-titanium-u-s-options-opening-process-feed-specification.pdf
 --
 -- Script:

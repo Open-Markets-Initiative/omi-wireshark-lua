@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.48
---   Date: Thursday, December 10, 2026
---   Model: "Hkex.HkexSecurities.IndexRetrans.Omd.v1.48"
+--   Publication: Thursday, December 10, 2026
+--   Model: Hkex.HkexSecurities.IndexRetrans.Omd.v1.48
 --   Specification: HKEX_OMDC_Binary_Interface_Specifications_v1.48.pdf
 --
 -- Script:

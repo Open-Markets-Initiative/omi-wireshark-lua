@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.0.2013.1
---   Date: Friday, August 2, 2013
---   Model: "Nasdaq.PsxEquities.Bbo.AsciiItch.v2.0.2013.1"
+--   Publication: Friday, August 2, 2013
+--   Model: Nasdaq.PsxEquities.Bbo.AsciiItch.v2.0.2013.1
 --   Specification: PSXbboSpecification.pdf
 --
 -- Script:

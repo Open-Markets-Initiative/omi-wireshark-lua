@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0
---   Date: Monday, August 3, 2026
---   Model: "Nasdaq.IseOptions.Cti.Itch.v3.0"
+--   Publication: Monday, August 3, 2026
+--   Model: Nasdaq.IseOptions.Cti.Itch.v3.0
 --   Specification: Options_CTI.pdf
 --   Specification: Options_ETH_CTI (2026-11-28).pdf
 --   Specification: soupbintcp.pdf

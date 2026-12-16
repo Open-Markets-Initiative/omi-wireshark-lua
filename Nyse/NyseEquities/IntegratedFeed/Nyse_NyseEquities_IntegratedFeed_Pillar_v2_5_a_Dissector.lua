@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.5.a
---   Date: Wednesday, November 30, 2022
---   Model: "Nyse.NyseEquities.IntegratedFeed.Pillar.v2.5.a"
+--   Publication: Wednesday, November 30, 2022
+--   Model: Nyse.NyseEquities.IntegratedFeed.Pillar.v2.5.a
 --
 -- Script:
 --   Compiler: 2.0

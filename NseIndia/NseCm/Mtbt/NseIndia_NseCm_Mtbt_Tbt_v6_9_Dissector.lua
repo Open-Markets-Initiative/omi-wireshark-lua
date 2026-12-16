@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.9
---   Date: Wednesday, April 1, 2026
---   Model: "NseIndia.NseCm.Mtbt.Tbt.v6.9"
+--   Publication: Wednesday, April 1, 2026
+--   Model: NseIndia.NseCm.Mtbt.Tbt.v6.9
 --   Specification: MTBT_FO_NNF_PROTOCOL_6_9_20260717161139.pdf
 --
 -- Script:

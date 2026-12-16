@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: 24 National Exchange
 --   Version: 1.13
---   Date: Monday, September 1, 2025
---   Model: "24X.24XEquities.Memo.Sbe.v1.13"
+--   Publication: Monday, September 1, 2025
+--   Model: 24X.24XEquities.Memo.Sbe.v1.13
 --   Specification: MEMO SBE (US Equities)-v1.13a.pdf
 --
 -- Script:

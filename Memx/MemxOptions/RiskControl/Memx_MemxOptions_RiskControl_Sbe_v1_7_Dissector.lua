@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.7
---   Date: Wednesday, April 17, 2024
---   Model: "Memx.MemxOptions.RiskControl.Sbe.v1.7"
+--   Publication: Wednesday, April 17, 2024
+--   Model: Memx.MemxOptions.RiskControl.Sbe.v1.7
 --   Specification: Risk Control for US Options SBE-v1_7a.pdf
 --
 -- Script:

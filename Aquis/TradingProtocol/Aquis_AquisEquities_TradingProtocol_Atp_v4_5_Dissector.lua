@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 4.5
---   Date: Saturday, August 1, 2026
---   Model: "Aquis.AquisEquities.TradingProtocol.Atp.v4.5"
+--   Publication: Saturday, August 1, 2026
+--   Model: Aquis.AquisEquities.TradingProtocol.Atp.v4.5
 --   Specification: Aquis ATP Technical Specification v4.5.pdf
 --
 -- Script:

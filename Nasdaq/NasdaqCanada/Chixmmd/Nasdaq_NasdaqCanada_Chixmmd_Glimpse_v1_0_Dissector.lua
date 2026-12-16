@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.0
---   Date: Monday, September 1, 2025
---   Model: "Nasdaq.NasdaqCanada.Chixmmd.Glimpse.v1.0"
+--   Publication: Monday, September 1, 2025
+--   Model: Nasdaq.NasdaqCanada.Chixmmd.Glimpse.v1.0
 --   Specification: NasdaqCanadaGlimpse1.0Specification.pdf
 --
 -- Script:

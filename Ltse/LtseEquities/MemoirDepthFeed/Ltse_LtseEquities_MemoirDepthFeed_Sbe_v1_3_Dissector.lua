@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Long-Term Stock Exchange
 --   Version: 1.3
---   Date: Wednesday, December 13, 2023
---   Model: "Ltse.LtseEquities.MemoirDepthFeed.Sbe.v1.3"
+--   Publication: Wednesday, December 13, 2023
+--   Model: Ltse.LtseEquities.MemoirDepthFeed.Sbe.v1.3
 --   Specification: (v1.3) LTSE MEMOIR Depth Feed.pdf
 --
 -- Script:

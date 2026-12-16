@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 1.2
---   Date: Wednesday, April 1, 2020
---   Model: "Jnx.JnxBonds.Pts.Itch.v1.2"
+--   Publication: Wednesday, April 1, 2020
+--   Model: Jnx.JnxBonds.Pts.Itch.v1.2
 --   Specification: Japannext_PTS_ITCH_Bonds_v1.2.pdf
 --
 -- Script:

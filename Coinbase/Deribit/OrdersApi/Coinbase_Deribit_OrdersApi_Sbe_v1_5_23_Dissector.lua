@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.5.23
---   Date: Wednesday, December 9, 2026
---   Model: "Coinbase.Deribit.OrdersApi.Sbe.v1.5.23"
+--   Publication: Wednesday, December 9, 2026
+--   Model: Coinbase.Deribit.OrdersApi.Sbe.v1.5.23
 --
 -- Script:
 --   Compiler: 2.0

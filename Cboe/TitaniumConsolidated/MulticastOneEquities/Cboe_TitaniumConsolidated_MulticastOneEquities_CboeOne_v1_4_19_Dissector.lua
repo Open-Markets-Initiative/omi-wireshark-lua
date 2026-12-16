@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4.19
---   Date: Tuesday, November 10, 2026
---   Model: "Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.19"
+--   Publication: Tuesday, November 10, 2026
+--   Model: Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.19
 --   Specification: technical-specifications-cboe-titanium-cboe-one-equities-feed-specification.pdf
 --
 -- Script:

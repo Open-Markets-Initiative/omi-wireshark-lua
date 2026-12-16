@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2025.01.21
---   Date: Tuesday, January 21, 2025
---   Model: "Ice.IceDataServices.Asx24Futures.Ctf.v2025.01.21"
+--   Publication: Tuesday, January 21, 2025
+--   Model: Ice.IceDataServices.Asx24Futures.Ctf.v2025.01.21
 --   Specification: ASX_24_and_New_Zealand_Futures_and_Options_2025-01-21.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

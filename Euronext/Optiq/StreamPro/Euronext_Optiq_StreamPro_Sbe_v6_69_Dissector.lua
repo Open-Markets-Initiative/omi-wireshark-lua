@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 6.69
---   Date: Friday, February 6, 2026
---   Model: "Euronext.Optiq.StreamPro.Sbe.v6.69"
+--   Publication: Friday, February 6, 2026
+--   Model: Euronext.Optiq.StreamPro.Sbe.v6.69
 --   Specification: euronext-stream-pro-interface-specifications-v-63620.pdf
 --
 -- Script:

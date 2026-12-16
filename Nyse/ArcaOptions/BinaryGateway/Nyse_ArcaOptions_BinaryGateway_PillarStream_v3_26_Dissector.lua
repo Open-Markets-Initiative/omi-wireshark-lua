@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 3.26
 --   Since: 3.24
---   Date: Monday, March 9, 2026
---   Model: "Nyse.ArcaOptions.BinaryGateway.PillarStream.v3.26"
+--   Publication: Monday, March 9, 2026
+--   Model: Nyse.ArcaOptions.BinaryGateway.PillarStream.v3.26
 --   Specification: NYSE_Pillar_Options_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

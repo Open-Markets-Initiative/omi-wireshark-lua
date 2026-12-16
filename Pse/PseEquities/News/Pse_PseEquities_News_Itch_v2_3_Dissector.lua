@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Philippine Stock Exchange
 --   Version: 2.3
---   Date: Friday, October 5, 2018
---   Model: "Pse.PseEquities.News.Itch.v2.3"
+--   Publication: Friday, October 5, 2018
+--   Model: Pse.PseEquities.News.Itch.v2.3
 --   Specification: PSE_Equities_Feed_Specification_v2.3.pdf
 --
 -- Script:

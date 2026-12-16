@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.4
---   Date: Monday, August 27, 2018
---   Model: "Nasdaq.MrxOptions.Otto.Ouch.v2.1.4"
+--   Publication: Monday, August 27, 2018
+--   Model: Nasdaq.MrxOptions.Otto.Ouch.v2.1.4
 --   Specification: Nasdaq OTTO.pdf
 --   Specification: OUCHtoTradeOptions_OTTO_0.pdf
 --   Specification: OTTO 2.1.4 Technical Specification 4.7.2020.pdf

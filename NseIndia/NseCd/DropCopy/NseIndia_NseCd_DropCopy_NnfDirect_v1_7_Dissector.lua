@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.7
---   Date: Thursday, September 1, 2022
---   Model: "NseIndia.NseCd.DropCopy.NnfDirect.v1.7"
+--   Publication: Thursday, September 1, 2022
+--   Model: NseIndia.NseCd.DropCopy.NnfDirect.v1.7
 --   Specification: DC_CUR_Normal_DROPCOPY_PROTOCOL_1.7_1.pdf
 --
 -- Script:

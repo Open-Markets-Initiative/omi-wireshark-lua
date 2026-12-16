@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Wednesday, February 25, 2026
---   Model: "Nasdaq.NomOptions.TopOfMarket.Glimpse.v2.1"
+--   Publication: Wednesday, February 25, 2026
+--   Model: Nasdaq.NomOptions.TopOfMarket.Glimpse.v2.1
 --   Specification: 0340-26_Options_Top_of_Market_Glimpse_Feed.pdf
 --
 -- Script:

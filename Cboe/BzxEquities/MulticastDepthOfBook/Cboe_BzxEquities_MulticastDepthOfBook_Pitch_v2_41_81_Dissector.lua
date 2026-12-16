@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.41.81
---   Date: Wednesday, September 23, 2026
---   Model: "Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.81"
+--   Publication: Wednesday, September 23, 2026
+--   Model: Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.81
 --   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification.pdf
 --
 -- Script:

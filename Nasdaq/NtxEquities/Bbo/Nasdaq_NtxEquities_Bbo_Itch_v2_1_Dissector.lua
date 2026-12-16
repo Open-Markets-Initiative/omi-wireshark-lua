@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Friday, August 2, 2024
---   Model: "Nasdaq.NtxEquities.Bbo.Itch.v2.1"
+--   Publication: Friday, August 2, 2024
+--   Model: Nasdaq.NtxEquities.Bbo.Itch.v2.1
 --   Specification: NQ_QBBO_Specification__1_.pdf
 --   Specification: BXbbospecification2.1.pdf
 --

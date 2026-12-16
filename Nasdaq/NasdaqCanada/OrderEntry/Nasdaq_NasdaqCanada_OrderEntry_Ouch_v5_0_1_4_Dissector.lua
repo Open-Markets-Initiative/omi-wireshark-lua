@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0.1.4
---   Date: Wednesday, September 2, 2026
---   Model: "Nasdaq.NasdaqCanada.OrderEntry.Ouch.v5.0.1.4"
+--   Publication: Wednesday, September 2, 2026
+--   Model: Nasdaq.NasdaqCanada.OrderEntry.Ouch.v5.0.1.4
 --   Specification: nasdaq-canada-ouch.pdf
 --
 -- Script:

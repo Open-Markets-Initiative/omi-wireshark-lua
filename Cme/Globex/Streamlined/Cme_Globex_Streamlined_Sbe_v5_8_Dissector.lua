@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 5.8
---   Date: Friday, June 2, 2017
---   Model: "Cme.Globex.Streamlined.Sbe.v5.8"
+--   Publication: Friday, June 2, 2017
+--   Model: Cme.Globex.Streamlined.Sbe.v5.8
 --
 -- Script:
 --   Compiler: 2.0

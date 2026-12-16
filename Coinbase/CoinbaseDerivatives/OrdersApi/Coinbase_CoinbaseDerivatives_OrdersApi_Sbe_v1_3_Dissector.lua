@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.3
---   Date: Monday, July 27, 2020
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.3"
+--   Publication: Monday, July 27, 2020
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.3
 --   Specification: FairX_SBE_API_V1.3.pdf
 --
 -- Script:

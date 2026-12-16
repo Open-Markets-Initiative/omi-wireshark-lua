@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.6
---   Date: Wednesday, August 20, 2025
---   Model: "Nyse.NyseEquities.Trades.Pillar.v2.6"
+--   Publication: Wednesday, August 20, 2025
+--   Model: Nyse.NyseEquities.Trades.Pillar.v2.6
 --   Specification: NYSE_Pillar_Trades_Client_Specification.pdf
 --
 -- Script:

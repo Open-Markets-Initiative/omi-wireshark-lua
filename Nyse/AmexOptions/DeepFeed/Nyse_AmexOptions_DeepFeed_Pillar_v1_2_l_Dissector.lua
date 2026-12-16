@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.2.l
 --   Since: 1.2.f
---   Date: Tuesday, November 18, 2025
---   Model: "Nyse.AmexOptions.DeepFeed.Pillar.v1.2.l"
+--   Publication: Tuesday, November 18, 2025
+--   Model: Nyse.AmexOptions.DeepFeed.Pillar.v1.2.l
 --   Specification: PILLAR_DEEP_Client_Specification.pdf
 --
 -- Script:

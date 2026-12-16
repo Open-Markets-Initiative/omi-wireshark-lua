@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.2.j
 --   Since: 1.2.i
---   Date: Tuesday, November 18, 2025
---   Model: "Nyse.ArcaOptions.TopFeed.Pillar.v1.2.j"
+--   Publication: Tuesday, November 18, 2025
+--   Model: Nyse.ArcaOptions.TopFeed.Pillar.v1.2.j
 --   Specification: PILLAR_TOP_Client_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bolsas y Mercados Españoles
 --   Version: 1.6
---   Date: Friday, June 13, 2025
---   Model: "Bme.BmeEquities.Replay.BmeGate.v1.6"
+--   Publication: Friday, June 13, 2025
+--   Model: Bme.BmeEquities.Replay.BmeGate.v1.6
 --   Specification: BMEGate binary protocol B1.6.pdf
 --   Specification: BMEGate Codification Tables.pdf
 --

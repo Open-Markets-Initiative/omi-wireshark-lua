@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.8
---   Date: Monday, April 21, 2025
---   Model: "Cboe.BzxEquities.AuctionFeed.AsciiPitch.v1.3.8"
+--   Publication: Monday, April 21, 2025
+--   Model: Cboe.BzxEquities.AuctionFeed.AsciiPitch.v1.3.8
 --   Specification: Cboe US Equities Auction Feed Specification.pdf
 --
 -- Script:

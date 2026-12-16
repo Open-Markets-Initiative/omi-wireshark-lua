@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.4
---   Date: Tuesday, May 8, 2018
---   Model: "Cboe.C1Options.MarketLevel2.Csm.v1.0.4"
+--   Publication: Tuesday, May 8, 2018
+--   Model: Cboe.C1Options.MarketLevel2.Csm.v1.0.4
 --   Specification: Cboe Streaming Book Depth v1.0.pdf
 --
 -- Script:

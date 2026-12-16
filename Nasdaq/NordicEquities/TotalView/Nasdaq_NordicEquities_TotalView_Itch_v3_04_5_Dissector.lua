@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.04.5
---   Date: Wednesday, November 12, 2025
---   Model: "Nasdaq.NordicEquities.TotalView.Itch.v3.04.5"
+--   Publication: Wednesday, November 12, 2025
+--   Model: Nasdaq.NordicEquities.TotalView.Itch.v3.04.5
 --   Specification: Nordic_Equity_TotalView-ITCH-3.04.5.pdf
 --
 -- Script:

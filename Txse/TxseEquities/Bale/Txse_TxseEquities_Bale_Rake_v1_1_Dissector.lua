@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Texas Stock Exchange
 --   Version: 1.1
---   Date: Sunday, October 25, 2026
---   Model: "Txse.TxseEquities.Bale.Rake.v1.1"
+--   Publication: Sunday, October 25, 2026
+--   Model: Txse.TxseEquities.Bale.Rake.v1.1
 --   Specification: BALE.pdf
 --
 -- Script:

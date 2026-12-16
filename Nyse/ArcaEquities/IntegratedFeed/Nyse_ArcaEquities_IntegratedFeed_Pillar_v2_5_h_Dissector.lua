@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.5.h
 --   Since: 2.5.d
---   Date: Thursday, July 30, 2026
---   Model: "Nyse.ArcaEquities.IntegratedFeed.Pillar.v2.5.h"
+--   Publication: Thursday, July 30, 2026
+--   Model: Nyse.ArcaEquities.IntegratedFeed.Pillar.v2.5.h
 --   Specification: NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
 --
 -- Script:

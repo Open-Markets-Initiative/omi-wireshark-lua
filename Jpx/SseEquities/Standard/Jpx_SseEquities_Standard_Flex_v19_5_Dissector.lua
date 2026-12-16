@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 19.5
---   Date: Friday, September 25, 2026
---   Model: "Jpx.SseEquities.Standard.Flex.v19.5"
+--   Publication: Friday, September 25, 2026
+--   Model: Jpx.SseEquities.Standard.Flex.v19.5
 --   Specification: 02_FLEX Connection Specification Realtime Message (Standard) DS.19.3.pdf
 --   Specification: 01_FLEX Connection Specification Common Items DS.19.5.pdf
 --

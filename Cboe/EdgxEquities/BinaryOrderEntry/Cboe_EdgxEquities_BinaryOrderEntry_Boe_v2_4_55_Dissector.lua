@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.4.55
---   Date: Friday, April 24, 2026
---   Model: "Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.4.55"
+--   Publication: Friday, April 24, 2026
+--   Model: Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.4.55
 --   Specification: Cboe_US_Equities_BOE_Specification.pdf
 --
 -- Script:

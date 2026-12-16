@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.6
---   Date: Monday, March 11, 2024
---   Model: "Nasdaq.IseOptions.Otto.Ouch.v2.1.6"
+--   Publication: Monday, March 11, 2024
+--   Model: Nasdaq.IseOptions.Otto.Ouch.v2.1.6
 --   Specification: GEMX_OTTO.pdf
 --   Specification: ISE_GEMX_MRX_OTTO_2.1.6.pdf
 --

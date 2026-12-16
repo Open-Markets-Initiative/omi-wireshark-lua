@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Taiwan Futures Exchange
 --   Version: 2.18.7
---   Date: Monday, August 18, 2025
---   Model: "Taifex.TaifexDerivatives.DropCopy.Tmp.v2.18.7"
+--   Publication: Monday, August 18, 2025
+--   Model: Taifex.TaifexDerivatives.DropCopy.Tmp.v2.18.7
 --   Specification: Taifex_TCPIP_TMP_v2.18.7.pdf
 --
 -- Script:

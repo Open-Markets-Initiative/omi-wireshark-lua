@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.0.a
---   Date: Thursday, October 15, 2026
---   Model: "Miax.SapphireOptions.TopOfMarket.Mach.v2.0.a"
+--   Publication: Thursday, October 15, 2026
+--   Model: Miax.SapphireOptions.TopOfMarket.Mach.v2.0.a
 --   Specification: Sapphire_Top_of_Market_Feed_ToM_v2.0a.pdf
 --   Specification: Sapphire MIAX Mach Protocol v1.2e.pdf
 --

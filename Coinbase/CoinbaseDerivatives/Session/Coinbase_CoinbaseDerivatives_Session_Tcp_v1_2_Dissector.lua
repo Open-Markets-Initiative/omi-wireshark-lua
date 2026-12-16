@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.2
---   Date: Monday, July 27, 2020
---   Model: "Coinbase.CoinbaseDerivatives.Session.Tcp.v1.2"
+--   Publication: Monday, July 27, 2020
+--   Model: Coinbase.CoinbaseDerivatives.Session.Tcp.v1.2
 --
 -- Script:
 --   Compiler: 2.0

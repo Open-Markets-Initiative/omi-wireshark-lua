@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0.2015
---   Date: Thursday, March 19, 2015
---   Model: "Nasdaq.NsmEquities.TotalView.Glimpse.v5.0.2015"
+--   Publication: Thursday, March 19, 2015
+--   Model: Nasdaq.NsmEquities.TotalView.Glimpse.v5.0.2015
 --   Specification: Nasdaq Glimpse (5.0 - 2015).pdf
 --
 -- Script:

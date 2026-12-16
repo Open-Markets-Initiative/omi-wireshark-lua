@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Texas Stock Exchange
 --   Version: 1.0
---   Date: Friday, June 12, 2026
---   Model: "Txse.TxseEquities.Framing.Udp.v1.0"
+--   Publication: Friday, June 12, 2026
+--   Model: Txse.TxseEquities.Framing.Udp.v1.0
 --   Specification: TXSE RAKE TCP and UDP.pdf
 --
 -- Script:

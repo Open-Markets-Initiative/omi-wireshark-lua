@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.2
---   Date: Monday, July 8, 2019
---   Model: "Nasdaq.PsxEquities.Orders.Ouch.v4.2"
+--   Publication: Monday, July 8, 2019
+--   Model: Nasdaq.PsxEquities.Orders.Ouch.v4.2
 --   Specification: psxouch42.pdf
 --   Specification: PSX OUCH (4.2 - 2016).pdf
 --

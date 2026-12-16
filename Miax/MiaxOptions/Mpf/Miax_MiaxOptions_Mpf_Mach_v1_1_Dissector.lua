@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1
---   Date: Wednesday, February 20, 2019
---   Model: "Miax.MiaxOptions.Mpf.Mach.v1.1"
+--   Publication: Wednesday, February 20, 2019
+--   Model: Miax.MiaxOptions.Mpf.Mach.v1.1
 --   Specification: MIAX_Product_Feed_v1.1_re.pdf
 --
 -- Script:

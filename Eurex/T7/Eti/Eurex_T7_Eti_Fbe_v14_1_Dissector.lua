@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 14.1
---   Date: Friday, March 20, 2026
---   Model: "Eurex.T7.Eti.Fbe.v14.1"
+--   Publication: Friday, March 20, 2026
+--   Model: Eurex.T7.Eti.Fbe.v14.1
 --   Specification: T7_R.14.1_Enhanced_Trading_Interface_-_Derivatives_Message_Reference_Version_1.pdf
 --
 -- Script:

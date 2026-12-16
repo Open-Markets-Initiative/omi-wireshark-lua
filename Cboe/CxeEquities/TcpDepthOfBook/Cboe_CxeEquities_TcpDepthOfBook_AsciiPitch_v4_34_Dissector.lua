@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 4.34
 --   Since: 4.17
---   Date: Friday, January 30, 2026
---   Model: "Cboe.CxeEquities.TcpDepthOfBook.AsciiPitch.v4.34"
+--   Publication: Friday, January 30, 2026
+--   Model: Cboe.CxeEquities.TcpDepthOfBook.AsciiPitch.v4.34
 --   Specification: BATS_Europe_PITCH_Specification.pdf
 --
 -- Script:

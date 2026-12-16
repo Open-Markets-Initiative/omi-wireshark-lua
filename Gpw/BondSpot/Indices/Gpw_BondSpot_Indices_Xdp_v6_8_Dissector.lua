@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Giełda Papierów Wartościowych w Warszawie
 --   Version: 6.8
---   Date: Tuesday, February 11, 2020
---   Model: "Gpw.BondSpot.Indices.Xdp.v6.8"
+--   Publication: Tuesday, February 11, 2020
+--   Model: Gpw.BondSpot.Indices.Xdp.v6.8
 --   Specification: WSE_CDE_XDP_Message_Specifications_v_68.pdf
 --
 -- Script:

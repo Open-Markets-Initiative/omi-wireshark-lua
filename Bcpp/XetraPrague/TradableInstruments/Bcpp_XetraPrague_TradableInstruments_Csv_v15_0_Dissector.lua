@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Prague Stock Exchange
 --   Version: 15.0
---   Date: Monday, August 31, 2026
---   Model: "Bcpp.XetraPrague.TradableInstruments.Csv.v15.0"
+--   Publication: Monday, August 31, 2026
+--   Model: Bcpp.XetraPrague.TradableInstruments.Csv.v15.0
 --   Specification: interface-description-xetra-reference-data-file.pdf
 --
 -- Script:

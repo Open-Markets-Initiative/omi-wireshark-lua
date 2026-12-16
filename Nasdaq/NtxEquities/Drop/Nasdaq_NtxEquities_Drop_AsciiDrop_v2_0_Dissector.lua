@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.0
---   Date: Thursday, April 19, 2012
---   Model: "Nasdaq.NtxEquities.Drop.AsciiDrop.v2.0"
+--   Publication: Thursday, April 19, 2012
+--   Model: Nasdaq.NtxEquities.Drop.AsciiDrop.v2.0
 --   Specification: NQBX_DROP20.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2015
 --   Since: 2.1
---   Date: Tuesday, June 30, 2015
---   Model: "Nasdaq.NsmEquities.LastSale.Itch.v2.1.2015"
+--   Publication: Tuesday, June 30, 2015
+--   Model: Nasdaq.NsmEquities.LastSale.Itch.v2.1.2015
 --   Specification: NLSSpecification2.1.pdf
 --
 -- Script:

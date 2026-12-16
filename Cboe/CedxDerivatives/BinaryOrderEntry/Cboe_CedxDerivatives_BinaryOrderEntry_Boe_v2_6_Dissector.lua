@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.6
 --   Since: 2.3
---   Date: Tuesday, May 4, 2021
---   Model: "Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.6"
+--   Publication: Tuesday, May 4, 2021
+--   Model: Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.6
 --   Specification: Cboe_Europe_CEDX_BOE2_Specification.pdf
 --
 -- Script:

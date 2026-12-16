@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.1.61
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.BzxOptions.Complex.Pitch.v2.1.61"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.BzxOptions.Complex.Pitch.v2.1.61
 --   Specification: US_OPTIONS_COMPLEX_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

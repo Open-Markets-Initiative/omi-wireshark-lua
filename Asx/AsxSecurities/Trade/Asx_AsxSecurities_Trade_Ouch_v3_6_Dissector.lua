@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 3.6
---   Date: Wednesday, February 1, 2023
---   Model: "Asx.AsxSecurities.Trade.Ouch.v3.6"
+--   Publication: Wednesday, February 1, 2023
+--   Model: Asx.AsxSecurities.Trade.Ouch.v3.6
 --   Specification: asx-trade-ouch-message-specification.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 4.16
 --   Since: 4.11
---   Date: Friday, August 31, 2018
---   Model: "Cboe.CxeEquities.TcpDepthOfBook.AsciiPitch.v4.16"
+--   Publication: Friday, August 31, 2018
+--   Model: Cboe.CxeEquities.TcpDepthOfBook.AsciiPitch.v4.16
 --   Specification: BATS_Europe_PITCH_Specification.pdf
 --
 -- Script:

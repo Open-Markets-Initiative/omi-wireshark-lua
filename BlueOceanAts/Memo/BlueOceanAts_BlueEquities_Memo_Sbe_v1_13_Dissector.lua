@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Blue Ocean Technologies
 --   Version: 1.13
---   Date: Monday, January 1, 2024
---   Model: "BlueOceanAts.BlueEquities.Memo.Sbe.v1.13"
+--   Publication: Monday, January 1, 2024
+--   Model: BlueOceanAts.BlueEquities.Memo.Sbe.v1.13
 --   Specification: MEMO SBE v1.13 BOATS.pdf
 --   Specification: Blue Ocean ATS TCP Protocol.pdf
 --

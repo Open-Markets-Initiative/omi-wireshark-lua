@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.3
---   Date: Thursday, November 2, 2017
---   Model: "Nasdaq.NtxOptions.DepthOfMarket.Itch.v1.3"
+--   Publication: Thursday, November 2, 2017
+--   Model: Nasdaq.NtxOptions.DepthOfMarket.Itch.v1.3
 --   Specification: BXOptions_DepthofMarket.pdf
 --   Specification: BXOptions_DepthofMarket (alt).pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.0.i
---   Date: Friday, April 8, 2022
---   Model: "Nasdaq.Index.Gids.Itch.v1.0.i"
+--   Publication: Friday, April 8, 2022
+--   Model: Nasdaq.Index.Gids.Itch.v1.0.i
 --   Specification: globalindex2-0.pdf
 --
 -- Script:

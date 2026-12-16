@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.1
---   Date: Thursday, October 23, 2025
---   Model: "Memx.MemxEquities.CommonHeader.Udp.v1.1"
+--   Publication: Thursday, October 23, 2025
+--   Model: Memx.MemxEquities.CommonHeader.Udp.v1.1
 --   Specification: MEMX-UDP-v1_1.pdf
 --
 -- Script:

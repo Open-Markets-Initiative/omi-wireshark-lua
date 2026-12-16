@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 8.1
---   Date: Monday, March 23, 2020
---   Model: "Eurex.T7.Eobi.Fbe.v8.1"
+--   Publication: Monday, March 23, 2020
+--   Model: Eurex.T7.Eobi.Fbe.v8.1
 --   Specification: T7_EOBI_Manual_v.8.1.0.pdf
 --
 -- Script:

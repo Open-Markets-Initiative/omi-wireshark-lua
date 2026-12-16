@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4
 --   Since: 1.0
---   Date: Thursday, February 6, 2025
---   Model: "Cboe.BxeEquities.AuctionFeed.AsciiPitch.v1.4"
+--   Publication: Thursday, February 6, 2025
+--   Model: Cboe.BxeEquities.AuctionFeed.AsciiPitch.v1.4
 --   Specification: BATS_Europe_Auction_Feed_Specification.pdf
 --
 -- Script:

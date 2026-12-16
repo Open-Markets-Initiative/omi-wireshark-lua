@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 5.17
 --   Since: 5.13
---   Date: Friday, October 17, 2025
---   Model: "Nyse.TexasEquities.BinaryGateway.PillarStream.v5.17"
+--   Publication: Friday, October 17, 2025
+--   Model: Nyse.TexasEquities.BinaryGateway.PillarStream.v5.17
 --   Specification: NYSE_Pillar_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

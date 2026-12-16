@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.b
---   Date: Thursday, August 22, 2024
---   Model: "Miax.PearlEquities.TopOfMarket.Mach.v1.1.b"
+--   Publication: Thursday, August 22, 2024
+--   Model: Miax.PearlEquities.TopOfMarket.Mach.v1.1.b
 --   Specification: PEARL_Equities_ToM_Feed_v1.1.b.pdf
 --   Specification: miax_mach_protocol.pdf
 --   Specification: tcp_session_mgmt_esesm.pdf

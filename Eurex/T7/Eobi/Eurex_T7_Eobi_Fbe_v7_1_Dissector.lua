@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 7.1
---   Date: Thursday, March 14, 2019
---   Model: "Eurex.T7.Eobi.Fbe.v7.1"
+--   Publication: Thursday, March 14, 2019
+--   Model: Eurex.T7.Eobi.Fbe.v7.1
 --   Specification: T7_EOBI_Manual_v.7.1.pdf
 --
 -- Script:

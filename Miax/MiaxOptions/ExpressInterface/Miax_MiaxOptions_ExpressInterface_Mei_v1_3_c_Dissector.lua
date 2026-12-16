@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.c
---   Date: Tuesday, March 19, 2013
---   Model: "Miax.MiaxOptions.ExpressInterface.Mei.v1.3.c"
+--   Publication: Tuesday, March 19, 2013
+--   Model: Miax.MiaxOptions.ExpressInterface.Mei.v1.3.c
 --   Specification: MIAX_Express_Interface_MEI_v1_3c.pdf
 --   Specification: TcpSessionMgmt_SesM_v1_1a.pdf
 --

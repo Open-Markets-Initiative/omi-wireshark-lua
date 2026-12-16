@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.1
---   Date: Tuesday, May 10, 2022
---   Model: "Finra.FinraOrf.Tdds.Dfi.v2.1"
+--   Publication: Tuesday, May 10, 2022
+--   Model: Finra.FinraOrf.Tdds.Dfi.v2.1
 --   Specification: FINRA TDDS 2.1 Specification.pdf
 --   Specification: FINRA TDDS 2.1 MOLD-UDP64.pdf
 --

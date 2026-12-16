@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.2022
---   Date: Thursday, July 14, 2022
---   Model: "Nasdaq.NsmEquities.NoiView.Itch.v3.0.2022"
+--   Publication: Thursday, July 14, 2022
+--   Model: Nasdaq.NsmEquities.NoiView.Itch.v3.0.2022
 --   Specification: NOIViewSpecification.pdf
 --
 -- Script:

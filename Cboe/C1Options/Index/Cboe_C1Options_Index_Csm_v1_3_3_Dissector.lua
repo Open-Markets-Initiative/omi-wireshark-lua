@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.3
---   Date: Tuesday, February 6, 2018
---   Model: "Cboe.C1Options.Index.Csm.v1.3.3"
+--   Publication: Tuesday, February 6, 2018
+--   Model: Cboe.C1Options.Index.Csm.v1.3.3
 --   Specification: Cboe Streaming Index v1.3.3.pdf
 --   Specification: Cboe Streaming Index MSCI v1.0.pdf
 --

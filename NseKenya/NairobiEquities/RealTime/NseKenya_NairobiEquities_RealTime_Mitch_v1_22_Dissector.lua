@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Nairobi Securities Exchange
 --   Version: 1.22
---   Date: Tuesday, November 24, 2020
---   Model: "NseKenya.NairobiEquities.RealTime.Mitch.v1.22"
+--   Publication: Tuesday, November 24, 2020
+--   Model: NseKenya.NairobiEquities.RealTime.Mitch.v1.22
 --   Specification: Equities-Market-Data-Feed-MITCH-UDP_v1.22.pdf
 --
 -- Script:

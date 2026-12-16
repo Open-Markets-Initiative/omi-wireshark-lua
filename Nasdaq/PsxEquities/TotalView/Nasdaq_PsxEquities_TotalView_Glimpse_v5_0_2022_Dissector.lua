@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0.2022
---   Date: Friday, July 15, 2022
---   Model: "Nasdaq.PsxEquities.TotalView.Glimpse.v5.0.2022"
+--   Publication: Friday, July 15, 2022
+--   Model: Nasdaq.PsxEquities.TotalView.Glimpse.v5.0.2022
 --   Specification: PSXGLIMPSESpecification.pdf
 --
 -- Script:

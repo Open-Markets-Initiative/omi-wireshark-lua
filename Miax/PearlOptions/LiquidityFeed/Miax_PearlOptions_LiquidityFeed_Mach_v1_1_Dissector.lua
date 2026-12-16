@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1
---   Date: Tuesday, April 24, 2018
---   Model: "Miax.PearlOptions.LiquidityFeed.Mach.v1.1"
+--   Publication: Tuesday, April 24, 2018
+--   Model: Miax.PearlOptions.LiquidityFeed.Mach.v1.1
 --   Specification: PEARL Liquidity Feed PLF v1.1.pdf
 --   Specification: MIAX_PEARL_MIAX_MACH_Protocol_v1_2e.pdf
 --

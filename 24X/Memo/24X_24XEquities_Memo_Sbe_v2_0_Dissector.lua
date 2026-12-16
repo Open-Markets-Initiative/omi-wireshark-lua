@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: 24 National Exchange
 --   Version: 2.0
---   Date: Friday, September 25, 2026
---   Model: "24X.24XEquities.Memo.Sbe.v2.0"
+--   Publication: Friday, September 25, 2026
+--   Model: 24X.24XEquities.Memo.Sbe.v2.0
 --   Specification: MEMO SBE-v2.0.pdf
 --
 -- Script:

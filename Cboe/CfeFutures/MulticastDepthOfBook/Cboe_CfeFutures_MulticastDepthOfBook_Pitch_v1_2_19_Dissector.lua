@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.19
---   Date: Monday, January 5, 2026
---   Model: "Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.19"
+--   Publication: Monday, January 5, 2026
+--   Model: Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.19
 --   Specification: CBOE_FUTURES_EXCHANGE_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

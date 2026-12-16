@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.01
---   Date: Wednesday, April 7, 2021
---   Model: "Cboe.CedxDerivatives.MulticastDepthOfBook.Pitch.v1.01"
+--   Publication: Wednesday, April 7, 2021
+--   Model: Cboe.CedxDerivatives.MulticastDepthOfBook.Pitch.v1.01
 --   Specification: Cboe_Europe_CEDX_MCP_Specification.pdf
 --
 -- Script:

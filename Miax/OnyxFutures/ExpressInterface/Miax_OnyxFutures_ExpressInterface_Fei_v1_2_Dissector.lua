@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.2
---   Date: Friday, November 7, 2025
---   Model: "Miax.OnyxFutures.ExpressInterface.Fei.v1.2"
+--   Publication: Friday, November 7, 2025
+--   Model: Miax.OnyxFutures.ExpressInterface.Fei.v1.2
 --   Specification: Onyx Futures Express Interface FEI v1.2.pdf
 --
 -- Script:

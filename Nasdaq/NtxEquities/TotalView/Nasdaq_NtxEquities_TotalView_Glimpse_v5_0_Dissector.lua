@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.NtxEquities.TotalView.Glimpse.v5.0"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.NtxEquities.TotalView.Glimpse.v5.0
 --   Specification: NQGlimpse_Spec_2-13-26.pdf
 --   Specification: BXGLIMPSESpecification.pdf
 --

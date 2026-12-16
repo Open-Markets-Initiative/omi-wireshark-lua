@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Nation Stock Exchange of Australia
 --   Version: 4.2.55
---   Date: Monday, April 6, 2026
---   Model: "NsxAustralia.Nets.MarketDataFeed.Itch.v4.2.55"
+--   Publication: Monday, April 6, 2026
+--   Model: NsxAustralia.Nets.MarketDataFeed.Itch.v4.2.55
 --
 -- Script:
 --   Compiler: 2.0

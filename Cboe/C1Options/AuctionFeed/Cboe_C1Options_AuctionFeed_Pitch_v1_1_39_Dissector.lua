@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.39
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.C1Options.AuctionFeed.Pitch.v1.1.39"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.C1Options.AuctionFeed.Pitch.v1.1.39
 --   Specification: US_Options_Auction_Feed_Specification.pdf
 --
 -- Script:

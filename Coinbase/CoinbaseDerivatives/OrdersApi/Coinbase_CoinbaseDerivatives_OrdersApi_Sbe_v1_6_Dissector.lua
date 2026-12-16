@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.6
---   Date: Friday, October 13, 2023
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.6"
+--   Publication: Friday, October 13, 2023
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.6
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.5.e
---   Date: Monday, December 30, 2019
---   Model: "Nyse.AmexEquities.Trades.Xdp.v2.5.e"
+--   Publication: Monday, December 30, 2019
+--   Model: Nyse.AmexEquities.Trades.Xdp.v2.5.e
 --   Specification: XDP_Trades_Client_Specification_v2.5e.pdf
 --
 -- Script:

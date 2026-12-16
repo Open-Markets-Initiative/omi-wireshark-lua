@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 3.4
---   Date: Friday, May 1, 2026
---   Model: "Asx.AsxSecurities.Trade.Itch.v3.4"
+--   Publication: Friday, May 1, 2026
+--   Model: Asx.AsxSecurities.Trade.Itch.v3.4
 --   Specification: asx-trade-itch-message-specification.pdf
 --
 -- Script:

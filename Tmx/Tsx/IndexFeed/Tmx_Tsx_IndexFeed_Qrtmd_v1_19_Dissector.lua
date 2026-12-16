@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.19
---   Date: Tuesday, October 12, 2021
---   Model: "Tmx.Tsx.IndexFeed.Qrtmd.v1.19"
+--   Publication: Tuesday, October 12, 2021
+--   Model: Tmx.Tsx.IndexFeed.Qrtmd.v1.19
 --   Specification: QRTMD TX1.pdf
 --   Specification: QRTMD PSSAG.pdf
 --

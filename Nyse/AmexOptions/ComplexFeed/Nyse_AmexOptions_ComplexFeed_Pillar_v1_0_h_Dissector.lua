@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.0.h
 --   Since: 1.0.b
---   Date: Tuesday, November 18, 2025
---   Model: "Nyse.AmexOptions.ComplexFeed.Pillar.v1.0.h"
+--   Publication: Tuesday, November 18, 2025
+--   Model: Nyse.AmexOptions.ComplexFeed.Pillar.v1.0.h
 --   Specification: PILLAR_COMPLEX_Client_Specification.pdf
 --
 -- Script:

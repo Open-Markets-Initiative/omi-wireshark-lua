@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2019.08.21
---   Date: Wednesday, August 21, 2019
---   Model: "Ice.IceDataServices.ZhengzhouCommodityLevel1.Ctf.v2019.08.21"
+--   Publication: Wednesday, August 21, 2019
+--   Model: Ice.IceDataServices.ZhengzhouCommodityLevel1.Ctf.v2019.08.21
 --   Specification: Zhengzhou_Commodity_Exchange_2019-08-21.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 2.0
---   Date: Tuesday, November 24, 2026
---   Model: "Lseg.Lse24.Level2MboRecovery.Gtp.v2.0"
+--   Publication: Tuesday, November 24, 2026
+--   Model: Lseg.Lse24.Level2MboRecovery.Gtp.v2.0
 --   Specification: gtp-002-technical-guide-lse-24-issue-2-0.pdf
 --
 -- Script:

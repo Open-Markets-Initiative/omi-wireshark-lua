@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Monday, September 15, 2025
---   Model: "Nasdaq.IseOptions.SpreadOrders.Itch.v2.1"
+--   Publication: Monday, September 15, 2025
+--   Model: Nasdaq.IseOptions.SpreadOrders.Itch.v2.1
 --   Specification: Options_Spread_Feed_2.1.pdf
 --
 -- Script:

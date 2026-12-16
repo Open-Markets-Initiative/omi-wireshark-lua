@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 1.14
---   Date: Friday, October 14, 2016
---   Model: "Asx.AsxDerivatives.T24.Itch.v1.14"
+--   Publication: Friday, October 14, 2016
+--   Model: Asx.AsxDerivatives.T24.Itch.v1.14
 --   Specification: t24itch-external-message-specification-v1.14.pdf
 --
 -- Script:

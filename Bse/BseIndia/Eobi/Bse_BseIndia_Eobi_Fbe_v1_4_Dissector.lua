@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: BSE Limited
 --   Version: 1.4
---   Date: Monday, July 14, 2025
---   Model: "Bse.BseIndia.Eobi.Fbe.v1.4"
+--   Publication: Monday, July 14, 2025
+--   Model: Bse.BseIndia.Eobi.Fbe.v1.4
 --   Specification: EOBI_Data_Manual_V1.4.pdf
 --
 -- Script:

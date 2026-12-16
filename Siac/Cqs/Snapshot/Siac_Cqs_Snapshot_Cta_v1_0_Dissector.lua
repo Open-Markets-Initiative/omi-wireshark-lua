@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 1.0
---   Date: Monday, January 24, 2022
---   Model: "Siac.Cqs.Snapshot.Cta.v1.0"
+--   Publication: Monday, January 24, 2022
+--   Model: Siac.Cqs.Snapshot.Cta.v1.0
 --   Specification: CQS_Pillar_Snapshot_Specification.pdf
 --
 -- Script:

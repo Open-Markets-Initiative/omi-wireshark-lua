@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 5.0
---   Date: Wednesday, September 16, 2020
---   Model: "Jpx.OseDerivatives.GeniumInet.Ouch.v5.0"
+--   Publication: Wednesday, September 16, 2020
+--   Model: Jpx.OseDerivatives.GeniumInet.Ouch.v5.0
 --   Specification: OUCH_ProtSpec_OSE_va2656.pdf
 --
 -- Script:

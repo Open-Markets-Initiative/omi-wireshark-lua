@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.56
---   Date: Wednesday, June 4, 2025
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v5.56"
+--   Publication: Wednesday, June 4, 2025
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v5.56
 --   Specification: optiq-mdg-messages-interface-specification-euronext-cash-and-derivatives-markets-external-v53561-tc.pdf
 --
 -- Script:

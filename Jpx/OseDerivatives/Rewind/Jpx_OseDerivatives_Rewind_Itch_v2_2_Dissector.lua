@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 2.2
---   Date: Friday, October 31, 2025
---   Model: "Jpx.OseDerivatives.Rewind.Itch.v2.2"
+--   Publication: Friday, October 31, 2025
+--   Model: Jpx.OseDerivatives.Rewind.Itch.v2.2
 --   Specification: J-GATE3.0_ITCH_Connectivity_Manual_V2.2.pdf
 --
 -- Script:

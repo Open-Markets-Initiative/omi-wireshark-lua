@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.18
 --   Since: 1.0.13
---   Date: Friday, November 20, 2026
---   Model: "Cboe.ByxEquities.BinaryOrderEntry.Boe3.v1.0.18"
+--   Publication: Friday, November 20, 2026
+--   Model: Cboe.ByxEquities.BinaryOrderEntry.Boe3.v1.0.18
 --   Specification: technical-specifications-cboe-titanium-u-s-equities-boev3-specification.pdf
 --
 -- Script:

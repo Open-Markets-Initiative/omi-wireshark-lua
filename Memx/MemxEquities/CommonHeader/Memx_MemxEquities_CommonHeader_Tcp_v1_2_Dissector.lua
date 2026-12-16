@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.2
---   Date: Thursday, October 23, 2025
---   Model: "Memx.MemxEquities.CommonHeader.Tcp.v1.2"
+--   Publication: Thursday, October 23, 2025
+--   Model: Memx.MemxEquities.CommonHeader.Tcp.v1.2
 --   Specification: MEMX-TCP-v1_2.pdf
 --
 -- Script:

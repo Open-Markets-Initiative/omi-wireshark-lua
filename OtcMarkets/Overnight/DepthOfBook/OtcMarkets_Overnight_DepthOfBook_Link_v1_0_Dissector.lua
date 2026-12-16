@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 1.0
---   Date: Wednesday, April 1, 2026
---   Model: "OtcMarkets.Overnight.DepthOfBook.Link.v1.0"
+--   Publication: Wednesday, April 1, 2026
+--   Model: OtcMarkets.Overnight.DepthOfBook.Link.v1.0
 --   Specification: OTC-Link-Overnight-OTC-MD-Specification.pdf
 --
 -- Script:

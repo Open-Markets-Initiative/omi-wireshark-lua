@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.1
---   Date: Tuesday, November 19, 2024
---   Model: "Finra.Trace.Spds.Dfi.v2.1"
+--   Publication: Tuesday, November 19, 2024
+--   Model: Finra.Trace.Spds.Dfi.v2.1
 --   Specification: FINRA SPDS Specification (MOLD 1.0).pdf
 --
 -- Script:

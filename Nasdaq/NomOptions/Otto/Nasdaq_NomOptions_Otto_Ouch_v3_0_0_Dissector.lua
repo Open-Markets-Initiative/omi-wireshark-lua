@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.0
---   Date: Monday, August 17, 2026
---   Model: "Nasdaq.NomOptions.Otto.Ouch.v3.0.0"
+--   Publication: Monday, August 17, 2026
+--   Model: Nasdaq.NomOptions.Otto.Ouch.v3.0.0
 --   Specification: Options_OTTO.pdf
 --   Specification: Options_ETH_OTTO (2026-11-28).pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 1.4
---   Date: Wednesday, April 1, 2020
---   Model: "Jnx.JnxBonds.Pts.Ouch.v1.4"
+--   Publication: Wednesday, April 1, 2020
+--   Model: Jnx.JnxBonds.Pts.Ouch.v1.4
 --   Specification: Japannext_PTS_OUCH_Bonds_v1.4.pdf
 --
 -- Script:

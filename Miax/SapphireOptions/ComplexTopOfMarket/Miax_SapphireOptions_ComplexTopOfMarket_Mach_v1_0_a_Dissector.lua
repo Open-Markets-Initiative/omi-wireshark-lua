@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0.a
---   Date: Thursday, January 25, 2024
---   Model: "Miax.SapphireOptions.ComplexTopOfMarket.Mach.v1.0.a"
+--   Publication: Thursday, January 25, 2024
+--   Model: Miax.SapphireOptions.ComplexTopOfMarket.Mach.v1.0.a
 --   Specification: Sapphire Complex Top Of Market Feed cToM v1.0a.pdf
 --   Specification: Sapphire MIAX Mach Protocol v1.2e.pdf
 --

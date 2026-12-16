@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Long-Term Stock Exchange
 --   Version: 2.0
---   Date: Thursday, July 30, 2026
---   Model: "Ltse.LtseEquities.MemoirDepthFeed.Sbe.v2.0"
+--   Publication: Thursday, July 30, 2026
+--   Model: Ltse.LtseEquities.MemoirDepthFeed.Sbe.v2.0
 --   Specification: MEMOIR Depth Feed for LTSE-v2.0.pdf
 --
 -- Script:

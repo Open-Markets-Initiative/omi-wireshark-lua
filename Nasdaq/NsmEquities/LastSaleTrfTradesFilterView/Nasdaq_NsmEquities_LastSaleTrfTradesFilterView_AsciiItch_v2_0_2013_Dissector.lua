@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.0.2013
 --   Since: 1.1
---   Date: Friday, August 2, 2013
---   Model: "Nasdaq.NsmEquities.LastSaleTrfTradesFilterView.AsciiItch.v2.0.2013"
+--   Publication: Friday, August 2, 2013
+--   Model: Nasdaq.NsmEquities.LastSaleTrfTradesFilterView.AsciiItch.v2.0.2013
 --   Specification: NLSSpecification.pdf
 --   Specification: NQLastSale-V1_1.pdf
 --

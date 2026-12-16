@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.4
---   Date: Monday, July 27, 2020
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.4"
+--   Publication: Monday, July 27, 2020
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.4
 --
 -- Script:
 --   Compiler: 2.0

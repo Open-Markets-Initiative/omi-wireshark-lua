@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.44
 --   Since: 1.1.43
---   Date: Thursday, September 17, 2026
---   Model: "Cboe.EdgxOptions.AuctionFeed.Pitch.v1.1.44"
+--   Publication: Thursday, September 17, 2026
+--   Model: Cboe.EdgxOptions.AuctionFeed.Pitch.v1.1.44
 --   Specification: technical-specifications-cboe-titanium-us-options-auction-feed-specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.0.a
---   Date: Friday, July 10, 2020
---   Model: "Miax.PearlOptions.ExpressOrders.Meo.v2.0.a"
+--   Publication: Friday, July 10, 2020
+--   Model: Miax.PearlOptions.ExpressOrders.Meo.v2.0.a
 --   Specification: MIAX Express Orders MEO v2.0a.pdf
 --   Specification: MIAX_PEARL_TcpSessionMgmt_SesM_v1_1e_0.pdf
 --

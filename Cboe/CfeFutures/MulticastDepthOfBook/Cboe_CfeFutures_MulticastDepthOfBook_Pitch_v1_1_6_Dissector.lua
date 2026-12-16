@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.6
---   Date: Monday, April 8, 2019
---   Model: "Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.1.6"
+--   Publication: Monday, April 8, 2019
+--   Model: Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.1.6
 --   Specification: Cboe Futures Exchange Multicast PITCH Specification.pdf
 --
 -- Script:

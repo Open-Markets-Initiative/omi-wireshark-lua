@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.5
---   Date: Monday, August 3, 2026
---   Model: "NseIndia.NseCm.MtbtNdal.Tbt.v6.5"
+--   Publication: Monday, August 3, 2026
+--   Model: NseIndia.NseCm.MtbtNdal.Tbt.v6.5
 --   Specification: Realtime_CM_CD_TBT_ver_6.5.pdf
 --
 -- Script:

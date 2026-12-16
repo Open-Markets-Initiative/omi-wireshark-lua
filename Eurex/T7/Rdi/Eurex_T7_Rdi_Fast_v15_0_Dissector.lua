@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: v15.0
---   Model: "Eurex.T7.Rdi.Fast.v15.0"
+--   Model: Eurex.T7.Rdi.Fast.v15.0
 --   Specification: T7 Market and Reference Data Interfaces Manual
 --
 -- Script:

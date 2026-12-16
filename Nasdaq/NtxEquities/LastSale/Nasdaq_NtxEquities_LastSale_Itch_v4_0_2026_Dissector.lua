@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0.2026
 --   Since: 4.0
---   Date: Wednesday, June 17, 2026
---   Model: "Nasdaq.NtxEquities.LastSale.Itch.v4.0.2026"
+--   Publication: Wednesday, June 17, 2026
+--   Model: Nasdaq.NtxEquities.LastSale.Itch.v4.0.2026
 --   Specification: NLS4.0_06172026.pdf
 --   Specification: NLS4.0_02132026.pdf
 --

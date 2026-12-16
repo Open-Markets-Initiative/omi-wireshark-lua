@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.0
---   Date: Monday, May 18, 2026
---   Model: "Nasdaq.NsmEquities.TotalViewPlus.Itch.v1.0"
+--   Publication: Monday, May 18, 2026
+--   Model: Nasdaq.NsmEquities.TotalViewPlus.Itch.v1.0
 --   Specification: Nasdaq_TotalView_Plus1.0_vF.pdf
 --
 -- Script:

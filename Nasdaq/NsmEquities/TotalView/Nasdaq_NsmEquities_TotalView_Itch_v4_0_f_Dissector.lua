@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.0.f
---   Date: Friday, May 29, 2009
---   Model: "Nasdaq.NsmEquities.TotalView.Itch.v4.0.f"
+--   Publication: Friday, May 29, 2009
+--   Model: Nasdaq.NsmEquities.TotalView.Itch.v4.0.f
 --   Specification: tvitch_v4f.pdf
 --
 -- Script:

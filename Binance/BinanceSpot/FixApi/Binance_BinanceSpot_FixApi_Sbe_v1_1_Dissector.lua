@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Binance
 --   Version: 1.1
---   Date: Wednesday, March 25, 2026
---   Model: "Binance.BinanceSpot.FixApi.Sbe.v1.1"
+--   Publication: Wednesday, March 25, 2026
+--   Model: Binance.BinanceSpot.FixApi.Sbe.v1.1
 --
 -- Script:
 --   Compiler: 2.0

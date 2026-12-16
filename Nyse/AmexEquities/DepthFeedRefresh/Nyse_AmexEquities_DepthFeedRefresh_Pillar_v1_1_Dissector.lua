@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.1
 --   Since: 1.0
---   Date: Thursday, July 25, 2024
---   Model: "Nyse.AmexEquities.DepthFeedRefresh.Pillar.v1.1"
+--   Publication: Thursday, July 25, 2024
+--   Model: Nyse.AmexEquities.DepthFeedRefresh.Pillar.v1.1
 --   Specification: NYSE_Pillar_Depth_Client_Specification.pdf
 --
 -- Script:

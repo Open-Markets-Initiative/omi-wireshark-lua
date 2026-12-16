@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.MrxOptions.DepthOfMarket.Glimpse.v2.1"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.MrxOptions.DepthOfMarket.Glimpse.v2.1
 --   Specification: Options_Depth_of_Market_Glimpse.pdf
 --
 -- Script:

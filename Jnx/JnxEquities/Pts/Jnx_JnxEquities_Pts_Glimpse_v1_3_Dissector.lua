@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 1.3
---   Date: Wednesday, November 1, 2023
---   Model: "Jnx.JnxEquities.Pts.Glimpse.v1.3"
+--   Publication: Wednesday, November 1, 2023
+--   Model: Jnx.JnxEquities.Pts.Glimpse.v1.3
 --
 -- Script:
 --   Compiler: 2.0

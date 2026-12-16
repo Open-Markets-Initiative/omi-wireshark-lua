@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.12.c
---   Date: Friday, October 23, 2026
---   Model: "Siac.Cqs.Output.Cta.v2.12.c"
+--   Publication: Friday, October 23, 2026
+--   Model: Siac.Cqs.Output.Cta.v2.12.c
 --   Specification: CQS_Pillar_Output_Specification_ETH.pdf
 --
 -- Script:

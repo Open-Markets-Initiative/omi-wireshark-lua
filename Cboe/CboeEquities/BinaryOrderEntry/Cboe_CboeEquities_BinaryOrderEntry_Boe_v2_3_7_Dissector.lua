@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.3.7
---   Date: Wednesday, August 7, 2019
---   Model: "Cboe.CboeEquities.BinaryOrderEntry.Boe.v2.3.7"
+--   Publication: Wednesday, August 7, 2019
+--   Model: Cboe.CboeEquities.BinaryOrderEntry.Boe.v2.3.7
 --   Specification: Cboe US Equities BOE Specification.pdf
 --
 -- Script:

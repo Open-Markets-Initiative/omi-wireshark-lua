@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3
---   Date: Monday, April 24, 2023
---   Model: "Miax.EmeraldOptions.TopOfMarket.Mach.v1.3"
+--   Publication: Monday, April 24, 2023
+--   Model: Miax.EmeraldOptions.TopOfMarket.Mach.v1.3
 --   Specification: Top Of Market Feed ToM v1.3.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

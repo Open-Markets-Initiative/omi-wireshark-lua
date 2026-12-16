@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 1.2
---   Date: Thursday, September 5, 2024
---   Model: "A2X.A2XEquities.Tick.Csv.v1.2"
+--   Publication: Thursday, September 5, 2024
+--   Model: A2X.A2XEquities.Tick.Csv.v1.2
 --   Specification: A2X Reference Data Specification v1.2.pdf
 --
 -- Script:

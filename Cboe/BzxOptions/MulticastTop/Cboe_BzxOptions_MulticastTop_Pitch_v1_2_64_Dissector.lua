@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.64
 --   Since: 1.2.63
---   Date: Thursday, September 17, 2026
---   Model: "Cboe.BzxOptions.MulticastTop.Pitch.v1.2.64"
+--   Publication: Thursday, September 17, 2026
+--   Model: Cboe.BzxOptions.MulticastTop.Pitch.v1.2.64
 --   Specification: technical-specifications-cboe-titanium-u-s-options-multicast-top-specification.pdf
 --
 -- Script:

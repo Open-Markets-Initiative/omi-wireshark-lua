@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.8
---   Date: Monday, December 1, 2025
---   Model: "NseIndia.NseCm.Snapshot.Tbt.v6.8"
+--   Publication: Monday, December 1, 2025
+--   Model: NseIndia.NseCm.Snapshot.Tbt.v6.8
 --   Specification: MTBT_FO_NNF_PROTOCOL_6_8_20260401172252.pdf
 --
 -- Script:

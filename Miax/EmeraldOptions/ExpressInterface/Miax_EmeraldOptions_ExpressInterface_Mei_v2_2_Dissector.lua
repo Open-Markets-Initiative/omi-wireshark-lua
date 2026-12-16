@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.2
---   Date: Friday, July 28, 2023
---   Model: "Miax.EmeraldOptions.ExpressInterface.Mei.v2.2"
+--   Publication: Friday, July 28, 2023
+--   Model: Miax.EmeraldOptions.ExpressInterface.Mei.v2.2
 --   Specification: MIAX_Express_Interface_MEI_v2.2-1.pdf
 --   Specification: MIAX Emerald TcpSessionMgmt SesM v1.1e_re.pdf
 --

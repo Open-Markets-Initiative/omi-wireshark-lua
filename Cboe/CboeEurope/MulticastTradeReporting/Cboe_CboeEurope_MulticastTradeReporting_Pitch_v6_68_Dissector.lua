@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 6.68
 --   Since: 6.34
---   Date: Wednesday, July 8, 2026
---   Model: "Cboe.CboeEurope.MulticastTradeReporting.Pitch.v6.68"
+--   Publication: Wednesday, July 8, 2026
+--   Model: Cboe.CboeEurope.MulticastTradeReporting.Pitch.v6.68
 --   Specification: BATS_Europe_MC_PITCH_Specification.pdf
 --
 -- Script:

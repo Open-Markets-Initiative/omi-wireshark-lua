@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.0
---   Date: Wednesday, September 16, 2026
---   Model: "Cboe.C1Options.ComplexOptionsFutures.Spin.v1.0.0"
+--   Publication: Wednesday, September 16, 2026
+--   Model: Cboe.C1Options.ComplexOptionsFutures.Spin.v1.0.0
 --   Specification: technical-specifications-cboe-titanium-u-s-options-complex-multicast-futures-options-order-type-pitch-specification.pdf
 --
 -- Script:

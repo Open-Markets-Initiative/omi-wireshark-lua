@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.9.a
---   Date: Monday, March 24, 2014
---   Model: "Nyse.AmexEquities.OpenBook.Xdp.v1.9.a"
+--   Publication: Monday, March 24, 2014
+--   Model: Nyse.AmexEquities.OpenBook.Xdp.v1.9.a
 --   Specification: XDP_Depth_of_Book_Client_Spec.pdf
 --
 -- Script:

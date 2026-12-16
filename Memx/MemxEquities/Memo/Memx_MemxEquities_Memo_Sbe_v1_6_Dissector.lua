@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.6
---   Date: Monday, July 12, 2021
---   Model: "Memx.MemxEquities.Memo.Sbe.v1.6"
+--   Publication: Monday, July 12, 2021
+--   Model: Memx.MemxEquities.Memo.Sbe.v1.6
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.10
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.0.10"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.0.10
 --   Specification: Cboe_Options_One_Feed_Specification.pdf
 --
 -- Script:

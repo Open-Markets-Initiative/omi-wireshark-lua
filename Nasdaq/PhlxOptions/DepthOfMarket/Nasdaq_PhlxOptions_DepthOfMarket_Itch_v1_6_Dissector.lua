@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.6
---   Date: Thursday, March 8, 2018
---   Model: "Nasdaq.PhlxOptions.DepthOfMarket.Itch.v1.6"
+--   Publication: Thursday, March 8, 2018
+--   Model: Nasdaq.PhlxOptions.DepthOfMarket.Itch.v1.6
 --   Specification: phlxdepth.pdf
 --
 -- Script:

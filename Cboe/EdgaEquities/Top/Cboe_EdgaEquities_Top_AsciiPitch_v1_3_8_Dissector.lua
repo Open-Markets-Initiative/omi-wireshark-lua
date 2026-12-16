@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.8
---   Date: Wednesday, January 15, 2025
---   Model: "Cboe.EdgaEquities.Top.AsciiPitch.v1.3.8"
+--   Publication: Wednesday, January 15, 2025
+--   Model: Cboe.EdgaEquities.Top.AsciiPitch.v1.3.8
 --   Specification: Cboe US Equities TOP Specification.pdf
 --   Specification: technical-specifications-cboe-titanium-us-equities-top-specification.pdf
 --

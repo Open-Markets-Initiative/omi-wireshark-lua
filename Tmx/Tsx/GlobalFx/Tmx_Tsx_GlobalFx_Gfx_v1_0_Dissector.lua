@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.0
---   Date: Friday, May 20, 2016
---   Model: "Tmx.Tsx.GlobalFx.Gfx.v1.0"
+--   Publication: Friday, May 20, 2016
+--   Model: Tmx.Tsx.GlobalFx.Gfx.v1.0
 --   Specification: TMX Global FX.pdf
 --
 -- Script:

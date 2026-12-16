@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Koscom Co., Ltd.
 --   Version: 1.39
---   Date: Monday, May 18, 2026
---   Model: "Koscom.MdcsRealtime.IndexProduct1.Exture.v1.39"
+--   Publication: Monday, May 18, 2026
+--   Model: Koscom.MdcsRealtime.IndexProduct1.Exture.v1.39
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.6
---   Date: Wednesday, October 1, 2025
---   Model: "NseIndia.NseIx.DropCopy.NnfDirect.v1.6"
+--   Publication: Wednesday, October 1, 2025
+--   Model: NseIndia.NseIx.DropCopy.NnfDirect.v1.6
 --   Specification: NSEIFSC_DROP_COPY_PROTOCOL_v1_6_20260324141958.pdf
 --
 -- Script:

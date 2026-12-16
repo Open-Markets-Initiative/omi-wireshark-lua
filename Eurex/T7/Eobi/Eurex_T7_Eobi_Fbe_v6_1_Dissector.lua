@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 6.1
---   Date: Tuesday, March 20, 2018
---   Model: "Eurex.T7.Eobi.Fbe.v6.1"
+--   Publication: Tuesday, March 20, 2018
+--   Model: Eurex.T7.Eobi.Fbe.v6.1
 --   Specification: T7-Enhanced-Order-Book-Interface---Manual.6.1.pdf
 --
 -- Script:

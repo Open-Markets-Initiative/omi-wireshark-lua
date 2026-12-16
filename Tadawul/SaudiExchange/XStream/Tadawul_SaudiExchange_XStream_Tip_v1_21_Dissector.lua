@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Saudi Exchange
 --   Version: 1.21
---   Date: Thursday, September 15, 2022
---   Model: "Tadawul.SaudiExchange.XStream.Tip.v1.21"
+--   Publication: Thursday, September 15, 2022
+--   Model: Tadawul.SaudiExchange.XStream.Tip.v1.21
 --   Specification: Tadawul X-stream TIP Specification v1-21.pdf
 --   Specification: XMP_Specfication.pdf
 --   Specification: XMP_API_Specfication.pdf

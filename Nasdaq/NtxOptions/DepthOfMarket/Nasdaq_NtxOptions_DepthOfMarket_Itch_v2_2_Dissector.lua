@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.2
---   Date: Thursday, December 18, 2025
---   Model: "Nasdaq.NtxOptions.DepthOfMarket.Itch.v2.2"
+--   Publication: Thursday, December 18, 2025
+--   Model: Nasdaq.NtxOptions.DepthOfMarket.Itch.v2.2
 --   Specification: Nasdaq_Texas_Options_Depth_of_Market.pdf
 --
 -- Script:

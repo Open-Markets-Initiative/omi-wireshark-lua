@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: BSE Limited
 --   Version: 1.6.14
---   Date: Monday, March 30, 2026
---   Model: "Bse.BseIndia.Eti.Fbe.v1.6.14"
+--   Publication: Monday, March 30, 2026
+--   Model: Bse.BseIndia.Eti.Fbe.v1.6.14
 --   Specification: BSE_ETI_Manual_V1.6.14.pdf
 --
 -- Script:

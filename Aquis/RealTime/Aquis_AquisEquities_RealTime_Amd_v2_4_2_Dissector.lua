@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 2.4.2
---   Date: Monday, May 30, 2022
---   Model: "Aquis.AquisEquities.RealTime.Amd.v2.4.2"
+--   Publication: Monday, May 30, 2022
+--   Model: Aquis.AquisEquities.RealTime.Amd.v2.4.2
 --   Specification: Aquis Market Data Technical Specification v2.4.2.pdf
 --
 -- Script:

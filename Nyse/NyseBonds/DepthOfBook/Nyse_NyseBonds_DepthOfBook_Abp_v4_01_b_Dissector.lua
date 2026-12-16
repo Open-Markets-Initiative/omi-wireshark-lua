@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 4.01.b
---   Date: Tuesday, October 13, 2015
---   Model: "Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b"
+--   Publication: Tuesday, October 13, 2015
+--   Model: Nyse.NyseBonds.DepthOfBook.Abp.v4.01.b
 --   Specification: NYSE_Bonds_Depth_of_Book_Client_Spec.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Bruce ATS
 --   Version: 1.0
---   Date: Saturday, March 1, 2025
---   Model: "BruceAts.BruceEquities.BestBidAndOffer.Itch.v1.0"
+--   Publication: Saturday, March 1, 2025
+--   Model: BruceAts.BruceEquities.BestBidAndOffer.Itch.v1.0
 --   Specification: Bruce_Best_Bid_and_Offer.pdf
 --
 -- Script:

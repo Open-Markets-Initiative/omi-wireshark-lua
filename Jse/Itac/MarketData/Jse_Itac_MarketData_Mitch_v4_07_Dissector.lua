@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: JSE Limited
 --   Version: 4.07
---   Date: Monday, April 20, 2026
---   Model: "Jse.Itac.MarketData.Mitch.v4.07"
+--   Publication: Monday, April 20, 2026
+--   Model: Jse.Itac.MarketData.Mitch.v4.07
 --   Specification: JSE Volume 05 - Market Data Gateway MITCH-UDP.pdf
 --
 -- Script:

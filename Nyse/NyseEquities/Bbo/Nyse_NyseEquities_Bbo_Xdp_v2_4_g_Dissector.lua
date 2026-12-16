@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.4.g
 --   Since: 2.4.d
---   Date: Monday, January 29, 2018
---   Model: "Nyse.NyseEquities.Bbo.Xdp.v2.4.g"
+--   Publication: Monday, January 29, 2018
+--   Model: Nyse.NyseEquities.Bbo.Xdp.v2.4.g
 --   Specification: XDP_BBO_Client_Specification.pdf
 --
 -- Script:

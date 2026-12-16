@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Osaka Digital Exchange
 --   Version: 1.0
---   Date: Monday, May 2, 2022
---   Model: "Odx.OdxEquities.Pts.Glimpse.v1.0"
+--   Publication: Monday, May 2, 2022
+--   Model: Odx.OdxEquities.Pts.Glimpse.v1.0
 --   Specification: ODX PTS GLIMPSE Equities.pdf
 --
 -- Script:

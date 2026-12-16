@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 1.0
---   Date: Monday, October 19, 2026
---   Model: "Lseg.Lse24.Level2Mbp.Gtp.v1.0"
+--   Publication: Monday, October 19, 2026
+--   Model: Lseg.Lse24.Level2Mbp.Gtp.v1.0
 --   Specification: gtp-002-technical-guide-lse-24-issue-1-0.pdf
 --
 -- Script:

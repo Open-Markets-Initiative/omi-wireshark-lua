@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.4
---   Date: Friday, April 22, 2022
---   Model: "Hkex.Sse.ChinaConnect.Omd.v1.4"
+--   Publication: Friday, April 22, 2022
+--   Model: Hkex.Sse.ChinaConnect.Omd.v1.4
 --   Specification: OMD_Interface_Specification_China_Connect_Securities (v1.4).pdf
 --
 -- Script:

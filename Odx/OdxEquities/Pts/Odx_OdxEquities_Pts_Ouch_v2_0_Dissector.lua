@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Osaka Digital Exchange
 --   Version: 2.0
---   Date: Friday, March 31, 2023
---   Model: "Odx.OdxEquities.Pts.Ouch.v2.0"
+--   Publication: Friday, March 31, 2023
+--   Model: Odx.OdxEquities.Pts.Ouch.v2.0
 --   Specification: ODX_PTS_OUCH_Specification(Equities)_v2.0.pdf
 --
 -- Script:

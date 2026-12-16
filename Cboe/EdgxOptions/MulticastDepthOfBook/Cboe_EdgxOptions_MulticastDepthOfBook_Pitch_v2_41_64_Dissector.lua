@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.41.64
---   Date: Monday, January 12, 2026
---   Model: "Cboe.EdgxOptions.MulticastDepthOfBook.Pitch.v2.41.64"
+--   Publication: Monday, January 12, 2026
+--   Model: Cboe.EdgxOptions.MulticastDepthOfBook.Pitch.v2.41.64
 --   Specification: US_EQUITIES_OPTIONS_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

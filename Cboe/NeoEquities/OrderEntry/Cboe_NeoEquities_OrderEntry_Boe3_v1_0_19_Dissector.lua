@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.19
---   Date: Wednesday, December 3, 2025
---   Model: "Cboe.NeoEquities.OrderEntry.Boe3.v1.0.19"
+--   Publication: Wednesday, December 3, 2025
+--   Model: Cboe.NeoEquities.OrderEntry.Boe3.v1.0.19
 --   Specification: Cboe Canada Equities BOE Specification.pdf
 --
 -- Script:

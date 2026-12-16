@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.2.a
---   Date: Thursday, March 12, 2015
---   Model: "Nyse.NyseBonds.Quote.Pdp.v1.2.a"
+--   Publication: Thursday, March 12, 2015
+--   Model: Nyse.NyseBonds.Quote.Pdp.v1.2.a
 --   Specification: NYSE_Bonds_Quote_Client_Spec.pdf
 --
 -- Script:

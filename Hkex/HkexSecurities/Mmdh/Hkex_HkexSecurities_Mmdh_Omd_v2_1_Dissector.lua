@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 2.1
---   Date: Friday, January 9, 2026
---   Model: "Hkex.HkexSecurities.Mmdh.Omd.v2.1"
+--   Publication: Friday, January 9, 2026
+--   Model: Hkex.HkexSecurities.Mmdh.Omd.v2.1
 --   Specification: HKEX_OMDC_MMDH_Binary_Interface_Specifications_v2.1.pdf
 --
 -- Script:

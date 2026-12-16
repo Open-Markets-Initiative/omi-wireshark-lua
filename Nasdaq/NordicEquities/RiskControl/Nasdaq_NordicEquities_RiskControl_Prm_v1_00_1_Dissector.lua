@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.00.1
---   Date: Tuesday, February 10, 2026
---   Model: "Nasdaq.NordicEquities.RiskControl.Prm.v1.00.1"
+--   Publication: Tuesday, February 10, 2026
+--   Model: Nasdaq.NordicEquities.RiskControl.Prm.v1.00.1
 --   Specification: Nasdaq-Nordic---PRM-v.1.00.1.pdf
 --   Specification: SoupBinTCP-for-Nasdaq-Nordic-v.3.00.4.pdf
 --

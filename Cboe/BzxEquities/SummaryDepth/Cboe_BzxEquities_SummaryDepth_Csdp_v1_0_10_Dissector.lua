@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.10
---   Date: Monday, November 2, 2026
---   Model: "Cboe.BzxEquities.SummaryDepth.Csdp.v1.0.10"
+--   Publication: Monday, November 2, 2026
+--   Model: Cboe.BzxEquities.SummaryDepth.Csdp.v1.0.10
 --   Specification: technical-specifications-cboe-titanium-u-s-equities-summary-depth-feed-specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Thursday, July 21, 2022
---   Model: "Nasdaq.NtxEquities.LastSale.Itch.v2.1"
+--   Publication: Thursday, July 21, 2022
+--   Model: Nasdaq.NtxEquities.LastSale.Itch.v2.1
 --   Specification: BLSSpecification2.1.pdf
 --
 -- Script:

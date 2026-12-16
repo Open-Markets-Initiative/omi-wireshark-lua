@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.29
---   Date: Thursday, October 26, 2023
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v5.29"
+--   Publication: Thursday, October 26, 2023
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v5.29
 --   Specification: Optiq OEG SBE Messages - Interface Specification - Euronext Cash and Derivatives Markets - External - v5.29.0 +TC.pdf
 --
 -- Script:

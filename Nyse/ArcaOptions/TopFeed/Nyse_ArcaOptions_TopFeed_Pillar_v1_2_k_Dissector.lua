@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.2.k
 --   Since: 1.2.i
---   Date: Friday, June 5, 2026
---   Model: "Nyse.ArcaOptions.TopFeed.Pillar.v1.2.k"
+--   Publication: Friday, June 5, 2026
+--   Model: Nyse.ArcaOptions.TopFeed.Pillar.v1.2.k
 --   Specification: PILLAR_TOP_Client_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 2.0
---   Date: Wednesday, September 17, 2025
---   Model: "Jnx.JnxEquities.Pts.Itch.v2.0"
+--   Publication: Wednesday, September 17, 2025
+--   Model: Jnx.JnxEquities.Pts.Itch.v2.0
 --   Specification: Jnx.JnxEquities.Pts.Itch.v2.0.pdf
 --
 -- Script:

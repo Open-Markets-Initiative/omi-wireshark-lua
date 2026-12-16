@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.1.74
---   Date: Friday, November 6, 2026
---   Model: "Cboe.BzxOptions.Complex.Spin.v2.1.74"
+--   Publication: Friday, November 6, 2026
+--   Model: Cboe.BzxOptions.Complex.Spin.v2.1.74
 --   Specification: technical-specifications-cboe-titanium-u-s-options-complex-multicast-pitch-specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.2
---   Date: Friday, August 30, 2024
---   Model: "Nasdaq.NtxOptions.TopOfMarket.Itch.v2.2"
+--   Publication: Friday, August 30, 2024
+--   Model: Nasdaq.NtxOptions.TopOfMarket.Itch.v2.2
 --   Specification: Nasdaq_Texas_Options_Top_of_Market.pdf
 --
 -- Script:

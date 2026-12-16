@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.3
---   Date: Wednesday, March 11, 2020
---   Model: "Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.3"
+--   Publication: Wednesday, March 11, 2020
+--   Model: Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.3
 --   Specification: Cboe US Equities BOE Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.10
---   Date: Thursday, November 17, 2022
---   Model: "Memx.MemxEquities.Memo.Sbe.v1.10"
+--   Publication: Thursday, November 17, 2022
+--   Model: Memx.MemxEquities.Memo.Sbe.v1.10
 --   Specification: MEMO SBE-v1_10-revD.pdf
 --
 -- Script:

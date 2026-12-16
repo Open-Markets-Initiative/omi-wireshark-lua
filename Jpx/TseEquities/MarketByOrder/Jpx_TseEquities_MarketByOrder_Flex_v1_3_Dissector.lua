@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 1.3
---   Date: Monday, September 29, 2025
---   Model: "Jpx.TseEquities.MarketByOrder.Flex.v1.3"
+--   Publication: Monday, September 29, 2025
+--   Model: Jpx.TseEquities.MarketByOrder.Flex.v1.3
 --   Specification: TSEarrowhead_FLEX_MarketbyOrderSpecifications_ver.1.3.pdf
 --
 -- Script:

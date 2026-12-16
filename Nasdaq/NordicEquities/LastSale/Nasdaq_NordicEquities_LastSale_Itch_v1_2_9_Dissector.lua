@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.2.9
---   Date: Friday, July 18, 2025
---   Model: "Nasdaq.NordicEquities.LastSale.Itch.v1.2.9"
+--   Publication: Friday, July 18, 2025
+--   Model: Nasdaq.NordicEquities.LastSale.Itch.v1.2.9
 --   Specification: Nasdaq Nordic INET Equity Last Sale NLS (1.2.9).pdf
 --
 -- Script:

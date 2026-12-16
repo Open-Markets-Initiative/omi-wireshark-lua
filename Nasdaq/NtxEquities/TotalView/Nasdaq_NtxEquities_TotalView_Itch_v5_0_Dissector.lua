@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0
 --   Since: 5.0.20220715
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.NtxEquities.TotalView.Itch.v5.0"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.NtxEquities.TotalView.Itch.v5.0
 --   Specification: 2-13_NasdaqTexasTVITCHSpecification.pdf
 --   Specification: BXTVITCHSpecification.pdf
 --

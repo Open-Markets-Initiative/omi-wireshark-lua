@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.28.7
---   Date: Tuesday, October 31, 2017
---   Model: "Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7"
+--   Publication: Tuesday, October 31, 2017
+--   Model: Nasdaq.NordicDerivatives.MarketData.GeniumAmd.v2.28.7
 --   Specification: Nasdaq Nordic Genium INET AMD Protocol Specification (a2.28.7).pdf
 --
 -- Script:

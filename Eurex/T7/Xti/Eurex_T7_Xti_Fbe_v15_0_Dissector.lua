@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 15.0
---   Date: Wednesday, August 26, 2026
---   Model: "Eurex.T7.Xti.Fbe.v15.0"
+--   Publication: Wednesday, August 26, 2026
+--   Model: Eurex.T7.Xti.Fbe.v15.0
 --   Specification: T7_R.15.0_Enhanced_Trading_Interface_-_Cash_Message_Reference_Version 2.pdf
 --
 -- Script:

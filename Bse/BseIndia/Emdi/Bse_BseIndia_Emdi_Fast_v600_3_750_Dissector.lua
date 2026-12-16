@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: BSE Limited
 --   Version: v600.3.750
---   Model: "Bse.BseIndia.Emdi.Fast.v600.3.750"
+--   Model: Bse.BseIndia.Emdi.Fast.v600.3.750
 --   Specification: BSE_market data_manual_v 1.4.5.pdf
 --
 -- Script:

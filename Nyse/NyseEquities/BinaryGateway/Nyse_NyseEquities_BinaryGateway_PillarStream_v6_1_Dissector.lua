@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 6.1
 --   Since: 6.0
---   Date: Tuesday, September 22, 2026
---   Model: "Nyse.NyseEquities.BinaryGateway.PillarStream.v6.1"
+--   Publication: Tuesday, September 22, 2026
+--   Model: Nyse.NyseEquities.BinaryGateway.PillarStream.v6.1
 --   Specification: NYSE_Pillar_Gateway_Binary_Protocol_Specification.pdf
 --
 -- Script:

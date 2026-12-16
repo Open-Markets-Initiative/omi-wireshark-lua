@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Members Exchange
 --   Version: 1.10.a
---   Date: Wednesday, February 25, 2026
---   Model: "Memx.MemxOptions.Memo.Sbe.v1.10.a"
+--   Publication: Wednesday, February 25, 2026
+--   Model: Memx.MemxOptions.Memo.Sbe.v1.10.a
 --
 -- Script:
 --   Compiler: 2.0

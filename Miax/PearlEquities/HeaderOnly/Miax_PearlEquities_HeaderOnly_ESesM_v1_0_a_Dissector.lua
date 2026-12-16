@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0.a
---   Date: Friday, June 26, 2020
---   Model: "Miax.PearlEquities.HeaderOnly.ESesM.v1.0.a"
+--   Publication: Friday, June 26, 2020
+--   Model: Miax.PearlEquities.HeaderOnly.ESesM.v1.0.a
 --   Specification: tcp_session_mgmt_esesm.pdf
 --
 -- Script:

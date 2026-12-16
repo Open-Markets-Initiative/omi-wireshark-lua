@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Nextrade
 --   Version: 2.12
---   Date: Thursday, August 13, 2026
---   Model: "Nextrade.Nextrade.Etp10Level.NxtAscii.v2.12"
+--   Publication: Thursday, August 13, 2026
+--   Model: Nextrade.Nextrade.Etp10Level.NxtAscii.v2.12
 --
 -- Script:
 --   Compiler: 2.0

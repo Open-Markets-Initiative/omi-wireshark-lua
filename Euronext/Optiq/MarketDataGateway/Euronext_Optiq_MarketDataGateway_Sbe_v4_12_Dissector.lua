@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 4.12
---   Date: Friday, January 21, 2022
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v4.12"
+--   Publication: Friday, January 21, 2022
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v4.12
 --   Specification: Euronext Markets - Optiq MDG Client Specifications - v4.12.0 +TC.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.2026
---   Date: Monday, January 12, 2026
---   Model: "Nasdaq.NsmEquities.NoiView.Itch.v3.0.2026"
+--   Publication: Monday, January 12, 2026
+--   Model: Nasdaq.NsmEquities.NoiView.Itch.v3.0.2026
 --   Specification: NOIViewSpecification.pdf
 --
 -- Script:

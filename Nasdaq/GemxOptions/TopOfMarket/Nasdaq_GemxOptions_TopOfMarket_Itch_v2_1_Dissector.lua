@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.GemxOptions.TopOfMarket.Itch.v2.1"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.GemxOptions.TopOfMarket.Itch.v2.1
 --   Specification: Options_Top_of_Market_Feed_2.1.pdf
 --   Specification: 0538-Q24_ISE_GEMX_MRX_Top_of_Market_Feed.pdf
 --

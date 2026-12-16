@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.6
---   Date: Friday, August 16, 2024
---   Model: "Nasdaq.NasdaqCanada.Basic.Itch.v1.6"
+--   Publication: Friday, August 16, 2024
+--   Model: Nasdaq.NasdaqCanada.Basic.Itch.v1.6
 --   Specification: Nasdaq_Basic_Canada_Specification_1.6.pdf
 --
 -- Script:

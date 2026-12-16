@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 6.7
---   Date: Monday, June 8, 2015
---   Model: "Cboe.BxeEquities.MulticastDepthOfBook.Pitch.v6.7"
+--   Publication: Monday, June 8, 2015
+--   Model: Cboe.BxeEquities.MulticastDepthOfBook.Pitch.v6.7
 --   Specification: BATS_Europe_Q3_MC_PITCH_Specification.pdf
 --
 -- Script:

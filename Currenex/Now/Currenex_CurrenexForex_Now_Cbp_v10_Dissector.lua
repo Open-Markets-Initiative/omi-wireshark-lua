@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Currenex
 --   Version: 10
---   Date: Monday, May 7, 2018
---   Model: "Currenex.CurrenexForex.Now.Cbp.v10"
+--   Publication: Monday, May 7, 2018
+--   Model: Currenex.CurrenexForex.Now.Cbp.v10
 --   Specification: Currenex_NOW_Itch_Specification.pdf
 --
 -- Script:

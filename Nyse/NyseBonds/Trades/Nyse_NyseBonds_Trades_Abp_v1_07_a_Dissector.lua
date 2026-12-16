@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.07.a
---   Date: Tuesday, September 4, 2012
---   Model: "Nyse.NyseBonds.Trades.Abp.v1.07.a"
+--   Publication: Tuesday, September 4, 2012
+--   Model: Nyse.NyseBonds.Trades.Abp.v1.07.a
 --   Specification: NYSE_Bonds_Trades_Client_Specification_v1.07a.pdf
 --
 -- Script:

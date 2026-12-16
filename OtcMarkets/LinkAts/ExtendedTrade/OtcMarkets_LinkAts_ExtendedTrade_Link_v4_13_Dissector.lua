@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 4.13
---   Date: Tuesday, September 22, 2026
---   Model: "OtcMarkets.LinkAts.ExtendedTrade.Link.v4.13"
+--   Publication: Tuesday, September 22, 2026
+--   Model: OtcMarkets.LinkAts.ExtendedTrade.Link.v4.13
 --   Specification: OTC Markets Multicast Data Feeds v4.13.pdf
 --
 -- Script:

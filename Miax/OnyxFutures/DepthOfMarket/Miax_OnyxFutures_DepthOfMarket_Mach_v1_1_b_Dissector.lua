@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.b
---   Date: Thursday, January 15, 2026
---   Model: "Miax.OnyxFutures.DepthOfMarket.Mach.v1.1.b"
+--   Publication: Thursday, January 15, 2026
+--   Model: Miax.OnyxFutures.DepthOfMarket.Mach.v1.1.b
 --   Specification: ONYX DoM Feed v1.1b_0.pdf
 --   Specification: onyx_miax_mach_protocol_v1.0.pdf
 --

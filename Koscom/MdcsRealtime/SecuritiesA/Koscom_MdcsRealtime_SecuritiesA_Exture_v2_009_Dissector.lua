@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Koscom Co., Ltd.
 --   Version: 2.009
---   Date: Monday, February 9, 2026
---   Model: "Koscom.MdcsRealtime.SecuritiesA.Exture.v2.009"
+--   Publication: Monday, February 9, 2026
+--   Model: Koscom.MdcsRealtime.SecuritiesA.Exture.v2.009
 --
 -- Script:
 --   Compiler: 2.0

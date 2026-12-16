@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Giełda Papierów Wartościowych w Warszawie
 --   Version: 1.7.6.20
---   Date: Monday, October 5, 2026
---   Model: "Gpw.Wse.OrderEntry.Wats.v1.7.6.20"
+--   Publication: Monday, October 5, 2026
+--   Model: Gpw.Wse.OrderEntry.Wats.v1.7.6.20
 --   Specification: GPW_WATS_2.01_Native_Order_Gateway_Specification_v1.7.6.20.pdf
 --
 -- Script:

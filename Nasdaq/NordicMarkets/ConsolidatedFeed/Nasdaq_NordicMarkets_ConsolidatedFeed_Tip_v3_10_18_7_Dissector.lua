@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.10.18.7
---   Date: Tuesday, June 16, 2026
---   Model: "Nasdaq.NordicMarkets.ConsolidatedFeed.Tip.v3.10.18.7"
+--   Publication: Tuesday, June 16, 2026
+--   Model: Nasdaq.NordicMarkets.ConsolidatedFeed.Tip.v3.10.18.7
 --   Specification: soupbintcp-for-nasdaq-nordic-v.3.00.2.pdf
 --
 -- Script:

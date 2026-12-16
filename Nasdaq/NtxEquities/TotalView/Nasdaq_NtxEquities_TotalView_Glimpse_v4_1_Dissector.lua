@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 4.1
---   Date: Tuesday, January 8, 2013
---   Model: "Nasdaq.NtxEquities.TotalView.Glimpse.v4.1"
+--   Publication: Tuesday, January 8, 2013
+--   Model: Nasdaq.NtxEquities.TotalView.Glimpse.v4.1
 --   Specification: BXGLIMPSE-V4_1.pdf
 --
 -- Script:

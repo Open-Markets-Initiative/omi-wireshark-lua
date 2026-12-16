@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.4.a
---   Date: Thursday, March 5, 2026
---   Model: "Nyse.NyseEquities.Bqt.Xdp.v2.4.a"
+--   Publication: Thursday, March 5, 2026
+--   Model: Nyse.NyseEquities.Bqt.Xdp.v2.4.a
 --   Specification: NYSE_BQT_Client_Specification.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.20
 --   Since: 1.0.20
---   Date: Friday, May 22, 2026
---   Model: "Cboe.CxaEquities.BinaryOrderEntry.Boe3.v1.0.20"
+--   Publication: Friday, May 22, 2026
+--   Model: Cboe.CxaEquities.BinaryOrderEntry.Boe3.v1.0.20
 --   Specification: CXA Equities BOEv3 Specification.pdf
 --
 -- Script:

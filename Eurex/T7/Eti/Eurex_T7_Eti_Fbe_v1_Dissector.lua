@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 1
---   Date: Thursday, January 1, 2015
---   Model: "Eurex.T7.Eti.Fbe.v1"
+--   Publication: Thursday, January 1, 2015
+--   Model: Eurex.T7.Eti.Fbe.v1
 --
 -- Script:
 --   Compiler: 2.0

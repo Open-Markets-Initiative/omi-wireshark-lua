@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.33
---   Date: Wednesday, September 20, 2017
---   Model: "Cboe.CxeEquities.BinaryOrderEntry.Boe.v2.0.33"
+--   Publication: Wednesday, September 20, 2017
+--   Model: Cboe.CxeEquities.BinaryOrderEntry.Boe.v2.0.33
 --   Specification: BATS_Europe_BOE2_Specification.pdf
 --
 -- Script:

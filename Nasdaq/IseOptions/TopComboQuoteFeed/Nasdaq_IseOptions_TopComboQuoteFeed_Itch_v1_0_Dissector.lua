@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.0
---   Date: Wednesday, August 23, 2017
---   Model: "Nasdaq.IseOptions.TopComboQuoteFeed.Itch.v1.0"
+--   Publication: Wednesday, August 23, 2017
+--   Model: Nasdaq.IseOptions.TopComboQuoteFeed.Itch.v1.0
 --   Specification: ISE GEMX MRX Top Combo Quote Feed.pdf
 --
 -- Script:

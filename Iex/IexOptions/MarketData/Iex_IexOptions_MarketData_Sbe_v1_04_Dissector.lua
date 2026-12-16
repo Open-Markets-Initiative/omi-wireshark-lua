@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.04
---   Date: Friday, August 14, 2026
---   Model: "Iex.IexOptions.MarketData.Sbe.v1.04"
+--   Publication: Friday, August 14, 2026
+--   Model: Iex.IexOptions.MarketData.Sbe.v1.04
 --   Specification: IEX Options Market Data Transport Protocol Specification.pdf
 --
 -- Script:

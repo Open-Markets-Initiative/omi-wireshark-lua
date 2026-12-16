@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.3.b
---   Date: Wednesday, October 14, 2026
---   Model: "Miax.MiaxOptions.ComplexTopOfMarket.Mach.v1.3.b"
+--   Publication: Wednesday, October 14, 2026
+--   Model: Miax.MiaxOptions.ComplexTopOfMarket.Mach.v1.3.b
 --   Specification: Complex_Top_Of_Market_Feed_cToM_v1.3b.pdf
 --
 -- Script:

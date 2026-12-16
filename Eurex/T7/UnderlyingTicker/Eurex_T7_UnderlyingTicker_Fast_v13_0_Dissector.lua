@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: v13.0
---   Model: "Eurex.T7.UnderlyingTicker.Fast.v13.0"
+--   Model: Eurex.T7.UnderlyingTicker.Fast.v13.0
 --   Specification: T7 EMDS Underlying Ticker Manual
 --
 -- Script:

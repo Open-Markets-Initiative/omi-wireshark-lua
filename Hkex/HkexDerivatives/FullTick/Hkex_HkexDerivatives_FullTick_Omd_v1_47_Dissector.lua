@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.47
---   Date: Tuesday, October 14, 2025
---   Model: "Hkex.HkexDerivatives.FullTick.Omd.v1.47"
+--   Publication: Tuesday, October 14, 2025
+--   Model: Hkex.HkexDerivatives.FullTick.Omd.v1.47
 --   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v1-47.pdf
 --
 -- Script:

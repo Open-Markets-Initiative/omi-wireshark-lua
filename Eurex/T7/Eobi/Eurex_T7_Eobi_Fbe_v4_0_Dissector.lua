@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 4.0
---   Date: Friday, November 11, 2016
---   Model: "Eurex.T7.Eobi.Fbe.v4.0"
+--   Publication: Friday, November 11, 2016
+--   Model: Eurex.T7.Eobi.Fbe.v4.0
 --   Specification: eurex_enhanced_order_book_interfaces.pdf
 --
 -- Script:

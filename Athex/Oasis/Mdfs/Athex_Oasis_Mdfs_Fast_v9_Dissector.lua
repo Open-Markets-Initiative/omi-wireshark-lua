@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Athens Exchange Group
 --   Version: v9
---   Model: "Athex.Oasis.Mdfs.Fast.v9"
+--   Model: Athex.Oasis.Mdfs.Fast.v9
 --   Specification: OASIS MDFS - Specification v2.2.pdf
 --   Specification: OASIS MDFS - Message Reference v2.2.pdf
 --

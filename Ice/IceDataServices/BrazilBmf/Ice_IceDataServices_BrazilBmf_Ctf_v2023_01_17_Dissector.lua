@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2023.01.17
---   Date: Tuesday, January 17, 2023
---   Model: "Ice.IceDataServices.BrazilBmf.Ctf.v2023.01.17"
+--   Publication: Tuesday, January 17, 2023
+--   Model: Ice.IceDataServices.BrazilBmf.Ctf.v2023.01.17
 --   Specification: Brazil_BMnF_Futures_and_Options_2023-01-17.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

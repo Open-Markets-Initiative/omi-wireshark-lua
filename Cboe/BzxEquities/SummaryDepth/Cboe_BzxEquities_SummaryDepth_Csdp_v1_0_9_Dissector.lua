@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.9
---   Date: Tuesday, June 30, 2026
---   Model: "Cboe.BzxEquities.SummaryDepth.Csdp.v1.0.9"
+--   Publication: Tuesday, June 30, 2026
+--   Model: Cboe.BzxEquities.SummaryDepth.Csdp.v1.0.9
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.11
---   Date: Wednesday, January 23, 2019
---   Model: "Tmx.Mx.SolaMulticast.Hsvf.v1.11"
+--   Publication: Wednesday, January 23, 2019
+--   Model: Tmx.Mx.SolaMulticast.Hsvf.v1.11
 --   Specification: MX SOLA HSVF Multicast Specifications Guide.pdf
 --
 -- Script:

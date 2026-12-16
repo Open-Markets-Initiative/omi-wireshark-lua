@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Blue Ocean Technologies
 --   Version: 1.3
---   Date: Monday, January 1, 2024
---   Model: "BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3"
+--   Publication: Monday, January 1, 2024
+--   Model: BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3
 --   Specification: MEMOIR Top of Book Feed (v1.3).pdf
 --   Specification: Blue Ocean ATS UDP Protocol.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 3.0
---   Date: Monday, September 1, 2025
---   Model: "NseIndia.NseCm.DropCopy.NnfDc.v3.0"
+--   Publication: Monday, September 1, 2025
+--   Model: NseIndia.NseCm.DropCopy.NnfDc.v3.0
 --   Specification: DC_CM_Normal_DROPCOPY_PROTOCOL_3.0_0.pdf
 --
 -- Script:

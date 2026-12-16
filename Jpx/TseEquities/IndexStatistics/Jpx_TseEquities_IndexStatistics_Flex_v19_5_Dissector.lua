@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 19.5
---   Date: Friday, September 25, 2026
---   Model: "Jpx.TseEquities.IndexStatistics.Flex.v19.5"
+--   Publication: Friday, September 25, 2026
+--   Model: Jpx.TseEquities.IndexStatistics.Flex.v19.5
 --   Specification: 03_FLEX Connection Specification Index Statistics group DS.19.0.pdf
 --   Specification: 03_Attachment_01_List of Index Type_20260309.pdf
 --   Specification: 01_FLEX Connection Specification Common Items DS.19.5.pdf

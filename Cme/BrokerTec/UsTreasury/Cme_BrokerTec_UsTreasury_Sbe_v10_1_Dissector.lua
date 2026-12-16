@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 10.1
---   Date: Thursday, April 13, 2023
---   Model: "Cme.BrokerTec.UsTreasury.Sbe.v10.1"
+--   Publication: Thursday, April 13, 2023
+--   Model: Cme.BrokerTec.UsTreasury.Sbe.v10.1
 --
 -- Script:
 --   Compiler: 2.0

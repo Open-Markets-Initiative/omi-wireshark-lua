@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.18
---   Date: Monday, November 4, 2024
---   Model: "Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.18"
+--   Publication: Monday, November 4, 2024
+--   Model: Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.18
 --   Specification: CBOE_FUTURES_EXCHANGE_BOE3_SPECIFICATION.pdf
 --
 -- Script:

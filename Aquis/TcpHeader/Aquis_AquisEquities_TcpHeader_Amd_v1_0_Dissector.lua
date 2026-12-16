@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 1.0
---   Date: Friday, August 1, 2025
---   Model: "Aquis.AquisEquities.TcpHeader.Amd.v1.0"
+--   Publication: Friday, August 1, 2025
+--   Model: Aquis.AquisEquities.TcpHeader.Amd.v1.0
 --
 -- Script:
 --   Compiler: 2.0

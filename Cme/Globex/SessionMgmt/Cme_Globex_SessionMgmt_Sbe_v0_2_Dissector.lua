@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 0.2
---   Date: Wednesday, March 10, 2021
---   Model: "Cme.Globex.SessionMgmt.Sbe.v0.2"
+--   Publication: Wednesday, March 10, 2021
+--   Model: Cme.Globex.SessionMgmt.Sbe.v0.2
 --
 -- Script:
 --   Compiler: 2.0

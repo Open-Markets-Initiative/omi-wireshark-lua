@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Tuesday, June 13, 2017
---   Model: "Nasdaq.IseOptions.OrderComboFeed.Itch.v1.1"
+--   Publication: Tuesday, June 13, 2017
+--   Model: Nasdaq.IseOptions.OrderComboFeed.Itch.v1.1
 --   Specification: ISEOrderComboFeedSpecification_tcm5044-41354.pdf
 --
 -- Script:

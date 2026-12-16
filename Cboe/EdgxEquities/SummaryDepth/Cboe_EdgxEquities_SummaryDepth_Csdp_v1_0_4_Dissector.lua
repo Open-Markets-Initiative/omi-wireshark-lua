@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.4
---   Date: Monday, July 26, 2021
---   Model: "Cboe.EdgxEquities.SummaryDepth.Csdp.v1.0.4"
+--   Publication: Monday, July 26, 2021
+--   Model: Cboe.EdgxEquities.SummaryDepth.Csdp.v1.0.4
 --   Specification: Cboe_US_Equities_Summary_Depth_Feed_Specification.pdf
 --
 -- Script:

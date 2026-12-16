@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 5.0.6
---   Date: Wednesday, May 8, 2024
---   Model: "Jpx.OseDerivatives.GeniumInet.Itch.v5.0.6"
+--   Publication: Wednesday, May 8, 2024
+--   Model: Jpx.OseDerivatives.GeniumInet.Itch.v5.0.6
 --   Specification: ITCH_ProtSpec_OSE_va70.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 8.2
---   Date: Tuesday, November 5, 2019
---   Model: "Cme.Globex.iLink3.Sbe.v8.2"
+--   Publication: Tuesday, November 5, 2019
+--   Model: Cme.Globex.iLink3.Sbe.v8.2
 --
 -- Script:
 --   Compiler: 2.0

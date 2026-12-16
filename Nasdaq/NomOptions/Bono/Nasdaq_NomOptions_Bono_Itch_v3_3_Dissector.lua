@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.3
---   Date: Tuesday, April 22, 2025
---   Model: "Nasdaq.NomOptions.Bono.Itch.v3.3"
+--   Publication: Tuesday, April 22, 2025
+--   Model: Nasdaq.NomOptions.Bono.Itch.v3.3
 --   Specification: BONO_Spec_.pdf
 --
 -- Script:

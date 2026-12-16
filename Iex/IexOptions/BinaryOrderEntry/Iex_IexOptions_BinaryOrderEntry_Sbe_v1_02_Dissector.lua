@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.02
---   Date: Monday, June 1, 2026
---   Model: "Iex.IexOptions.BinaryOrderEntry.Sbe.v1.02"
+--   Publication: Monday, June 1, 2026
+--   Model: Iex.IexOptions.BinaryOrderEntry.Sbe.v1.02
 --   Specification: IEX Binary Options Protocol Specification.pdf
 --
 -- Script:

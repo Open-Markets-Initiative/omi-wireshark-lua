@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 13.0
---   Date: Friday, September 20, 2024
---   Model: "Eurex.T7.Eti.Fbe.v13.0"
+--   Publication: Friday, September 20, 2024
+--   Model: Eurex.T7.Eti.Fbe.v13.0
 --   Specification: T7_R.13.0_Enhanced_Trading_Interface_-_Derivatives_Message_Reference_Version_3.pdf
 --
 -- Script:

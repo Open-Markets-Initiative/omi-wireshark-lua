@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.9
---   Date: Friday, October 2, 2026
---   Model: "Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.9"
+--   Publication: Friday, October 2, 2026
+--   Model: Coinbase.CoinbaseDerivatives.OrdersApi.Sbe.v1.9
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.4.2
---   Date: Tuesday, May 8, 2018
---   Model: "Cboe.C1Options.MarketDataFeed.Csm.v1.4.2"
+--   Publication: Tuesday, May 8, 2018
+--   Model: Cboe.C1Options.MarketDataFeed.Csm.v1.4.2
 --   Specification: Cboe Streaming Current Market v1.4.pdf
 --   Specification: Cboe Streaming Current Market v1.4.4.pdf
 --

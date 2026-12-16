@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CIX Trading Inc.
 --   Version: 1.4
---   Date: Thursday, April 9, 2026
---   Model: "CixAts.CixAspen.MarketDataFeed.Aspen.v1.4"
+--   Publication: Thursday, April 9, 2026
+--   Model: CixAts.CixAspen.MarketDataFeed.Aspen.v1.4
 --   Specification: Market Data Feed Specification-1.4.pdf
 --
 -- Script:

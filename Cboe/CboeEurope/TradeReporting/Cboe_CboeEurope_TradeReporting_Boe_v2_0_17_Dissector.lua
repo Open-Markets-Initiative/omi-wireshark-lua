@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.17
 --   Since: 2.0.16
---   Date: Wednesday, July 19, 2017
---   Model: "Cboe.CboeEurope.TradeReporting.Boe.v2.0.17"
+--   Publication: Wednesday, July 19, 2017
+--   Model: Cboe.CboeEurope.TradeReporting.Boe.v2.0.17
 --   Specification: BATS_Europe_TRF_BOE2_Specification.pdf
 --
 -- Script:

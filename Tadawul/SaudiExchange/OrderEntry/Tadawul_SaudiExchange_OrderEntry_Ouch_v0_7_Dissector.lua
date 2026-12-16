@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Saudi Exchange
 --   Version: 0.7
---   Date: Friday, March 6, 2026
---   Model: "Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7"
+--   Publication: Friday, March 6, 2026
+--   Model: Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7
 --   Specification: Tadawul - X-stream OUCH Specification v0-7.pdf
 --
 -- Script:

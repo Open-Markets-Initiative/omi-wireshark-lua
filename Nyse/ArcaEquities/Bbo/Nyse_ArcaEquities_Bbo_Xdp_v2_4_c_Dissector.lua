@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.4.c
---   Date: Wednesday, July 13, 2016
---   Model: "Nyse.ArcaEquities.Bbo.Xdp.v2.4.c"
+--   Publication: Wednesday, July 13, 2016
+--   Model: Nyse.ArcaEquities.Bbo.Xdp.v2.4.c
 --   Specification: XDP_BBO_Client_Specification.pdf
 --
 -- Script:

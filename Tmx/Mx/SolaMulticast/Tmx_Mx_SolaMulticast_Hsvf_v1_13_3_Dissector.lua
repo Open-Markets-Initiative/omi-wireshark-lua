@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.13.3
---   Date: Wednesday, October 5, 2022
---   Model: "Tmx.Mx.SolaMulticast.Hsvf.v1.13.3"
+--   Publication: Wednesday, October 5, 2022
+--   Model: Tmx.Mx.SolaMulticast.Hsvf.v1.13.3
 --   Specification: MX SOLA HSVF Multicast Specifications Guide.pdf
 --
 -- Script:

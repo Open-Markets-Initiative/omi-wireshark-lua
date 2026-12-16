@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Long-Term Stock Exchange
 --   Version: 1.1
---   Date: Wednesday, December 13, 2023
---   Model: "Ltse.CommonHeader.Udp.v1.1"
+--   Publication: Wednesday, December 13, 2023
+--   Model: Ltse.CommonHeader.Udp.v1.1
 --
 -- Script:
 --   Compiler: 2.0

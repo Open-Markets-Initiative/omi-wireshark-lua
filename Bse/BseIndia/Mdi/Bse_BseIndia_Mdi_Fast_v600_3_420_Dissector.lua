@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: BSE Limited
 --   Version: v600.3.420
---   Model: "Bse.BseIndia.Mdi.Fast.v600.3.420"
+--   Model: Bse.BseIndia.Mdi.Fast.v600.3.420
 --
 -- Script:
 --   Compiler: 2.0

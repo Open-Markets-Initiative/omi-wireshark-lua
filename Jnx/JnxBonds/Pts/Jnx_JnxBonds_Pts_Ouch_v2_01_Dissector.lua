@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 2.01
---   Date: Friday, January 16, 2026
---   Model: "Jnx.JnxBonds.Pts.Ouch.v2.01"
+--   Publication: Friday, January 16, 2026
+--   Model: Jnx.JnxBonds.Pts.Ouch.v2.01
 --   Specification: JNX_OUCH_Trading_Specification_Bonds_2.01.pdf
 --
 -- Script:

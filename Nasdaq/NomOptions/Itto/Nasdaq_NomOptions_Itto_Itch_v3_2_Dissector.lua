@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.2
---   Date: Thursday, November 2, 2017
---   Model: "Nasdaq.NomOptions.Itto.Itch.v3.2"
+--   Publication: Thursday, November 2, 2017
+--   Model: Nasdaq.NomOptions.Itto.Itch.v3.2
 --   Specification: Nasdaq ITTO.pdf
 --
 -- Script:

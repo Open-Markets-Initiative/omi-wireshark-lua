@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.0
---   Date: Sunday, September 20, 2015
---   Model: "Iex.IexEquities.IexTpHeader.Udp.v1.0"
+--   Publication: Sunday, September 20, 2015
+--   Model: Iex.IexEquities.IexTpHeader.Udp.v1.0
 --   Specification: IEX Transport Specification v1.26.pdf
 --
 -- Script:

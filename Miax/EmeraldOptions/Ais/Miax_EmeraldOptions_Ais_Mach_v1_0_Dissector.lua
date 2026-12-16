@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0
---   Date: Tuesday, October 9, 2018
---   Model: "Miax.EmeraldOptions.Ais.Mach.v1.0"
+--   Publication: Tuesday, October 9, 2018
+--   Model: Miax.EmeraldOptions.Ais.Mach.v1.0
 --   Specification: MIAX Emerald Administrative Information Subscriber Feed AIS v1.0.pdf
 --   Specification: MIAX Emerald MIAX MACH Protocol v1_2e_re.pdf
 --

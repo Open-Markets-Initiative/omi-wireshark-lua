@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.0.b
---   Date: Monday, February 27, 2017
---   Model: "Miax.PearlOptions.TopOfMarket.Mach.v1.0.b"
+--   Publication: Monday, February 27, 2017
+--   Model: Miax.PearlOptions.TopOfMarket.Mach.v1.0.b
 --   Specification: PEARL Top Of Market Feed ToM v1.0b.pdf
 --   Specification: MIAX_PEARL_MIAX_MACH_Protocol_v1_2d.pdf
 --

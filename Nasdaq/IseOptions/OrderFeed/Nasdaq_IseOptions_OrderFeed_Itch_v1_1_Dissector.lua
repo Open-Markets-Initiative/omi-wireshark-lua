@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Wednesday, August 23, 2017
---   Model: "Nasdaq.IseOptions.OrderFeed.Itch.v1.1"
+--   Publication: Wednesday, August 23, 2017
+--   Model: Nasdaq.IseOptions.OrderFeed.Itch.v1.1
 --   Specification: ISE-GEMX-MRX-Order-Feed-Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 2.5
---   Date: Saturday, August 1, 2026
---   Model: "A2X.A2XEquities.Rtmdf.Amd.v2.5"
+--   Publication: Saturday, August 1, 2026
+--   Model: A2X.A2XEquities.Rtmdf.Amd.v2.5
 --   Specification: A2X Market Data Technical Specification v2.5.pdf
 --
 -- Script:

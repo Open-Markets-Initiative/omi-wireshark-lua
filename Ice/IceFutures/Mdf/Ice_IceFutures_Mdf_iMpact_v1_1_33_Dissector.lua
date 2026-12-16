@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 1.1.33
---   Date: Monday, August 6, 2018
---   Model: "Ice.IceFutures.Mdf.iMpact.v1.1.33"
+--   Publication: Monday, August 6, 2018
+--   Model: Ice.IceFutures.Mdf.iMpact.v1.1.33
 --   Specification: ICE_iMpact_Multicast_Feed_Message_Spec_1.1.33.1.pdf
 --
 -- Script:

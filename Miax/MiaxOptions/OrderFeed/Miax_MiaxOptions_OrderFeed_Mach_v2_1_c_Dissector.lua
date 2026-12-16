@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.1.c
---   Date: Monday, April 3, 2017
---   Model: "Miax.MiaxOptions.OrderFeed.Mach.v2.1.c"
+--   Publication: Monday, April 3, 2017
+--   Model: Miax.MiaxOptions.OrderFeed.Mach.v2.1.c
 --   Specification: MIAX Options Order Feed_MOR_v2_1c.pdf
 --   Specification: MIAX_MACH_Protocol_v1_2a.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 8.9
---   Date: Saturday, May 31, 2025
---   Model: "Cme.Ebs.iLink3.Sbe.v8.9"
+--   Publication: Saturday, May 31, 2025
+--   Model: Cme.Ebs.iLink3.Sbe.v8.9
 --
 -- Script:
 --   Compiler: 2.0

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2013.2
---   Date: Saturday, March 9, 2013
---   Model: "Nasdaq.NsmEquities.NoiView.AsciiItch.v2.1.2013.2"
+--   Publication: Saturday, March 9, 2013
+--   Model: Nasdaq.NsmEquities.NoiView.AsciiItch.v2.1.2013.2
 --   Specification: NQNoiview-v2_1.pdf
 --
 -- Script:

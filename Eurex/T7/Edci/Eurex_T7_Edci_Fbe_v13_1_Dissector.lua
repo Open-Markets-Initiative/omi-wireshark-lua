@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 13.1
---   Date: Thursday, March 6, 2025
---   Model: "Eurex.T7.Edci.Fbe.v13.1"
+--   Publication: Thursday, March 6, 2025
+--   Model: Eurex.T7.Edci.Fbe.v13.1
 --   Specification: T7_R.13.1_Enhanced_Drop_Copy_Interface_-_Derivatives_Message_Reference_Version_1.pdf
 --
 -- Script:

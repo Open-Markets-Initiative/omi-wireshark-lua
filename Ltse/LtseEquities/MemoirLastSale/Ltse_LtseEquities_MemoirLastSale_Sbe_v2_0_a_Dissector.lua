@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Long-Term Stock Exchange
 --   Version: 2.0.a
---   Date: Tuesday, August 4, 2026
---   Model: "Ltse.LtseEquities.MemoirLastSale.Sbe.v2.0.a"
+--   Publication: Tuesday, August 4, 2026
+--   Model: Ltse.LtseEquities.MemoirLastSale.Sbe.v2.0.a
 --   Specification: MEMOIR Last Sale Feed for LTSE-v2.0a.pdf
 --
 -- Script:

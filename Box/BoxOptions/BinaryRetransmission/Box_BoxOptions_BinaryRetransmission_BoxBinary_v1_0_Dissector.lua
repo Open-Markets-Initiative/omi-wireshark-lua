@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Box Options Market
 --   Version: 1.0
---   Date: Thursday, April 23, 2026
---   Model: "Box.BoxOptions.BinaryRetransmission.BoxBinary.v1.0"
+--   Publication: Thursday, April 23, 2026
+--   Model: Box.BoxOptions.BinaryRetransmission.BoxBinary.v1.0
 --   Specification: BOX-Binary-Market-Data-Specifications-v1.0.pdf
 --
 -- Script:

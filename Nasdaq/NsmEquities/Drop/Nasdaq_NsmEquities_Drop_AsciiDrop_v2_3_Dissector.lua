@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.3
---   Date: Tuesday, July 14, 2015
---   Model: "Nasdaq.NsmEquities.Drop.AsciiDrop.v2.3"
+--   Publication: Tuesday, July 14, 2015
+--   Model: Nasdaq.NsmEquities.Drop.AsciiDrop.v2.3
 --   Specification: DROP_2.3_NextShares.pdf
 --   Specification: DROPETMF.pdf
 --

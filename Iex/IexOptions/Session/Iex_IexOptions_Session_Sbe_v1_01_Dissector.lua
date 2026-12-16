@@ -5,8 +5,8 @@
 --   Organization: Investors Exchange
 --   Version: 1.01
 --   Since: 1.00
---   Date: Friday, July 17, 2026
---   Model: "Iex.IexOptions.Session.Sbe.v1.01"
+--   Publication: Friday, July 17, 2026
+--   Model: Iex.IexOptions.Session.Sbe.v1.01
 --   Specification: IEX Options Binary Session Protocol Specification.pdf
 --
 -- Script:

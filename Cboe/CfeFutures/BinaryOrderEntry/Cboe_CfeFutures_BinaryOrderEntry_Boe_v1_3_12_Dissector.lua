@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.12
---   Date: Thursday, March 11, 2021
---   Model: "Cboe.CfeFutures.BinaryOrderEntry.Boe.v1.3.12"
+--   Publication: Thursday, March 11, 2021
+--   Model: Cboe.CfeFutures.BinaryOrderEntry.Boe.v1.3.12
 --   Specification: Cboe Futures Exchange BOE Specification.pdf
 --
 -- Script:

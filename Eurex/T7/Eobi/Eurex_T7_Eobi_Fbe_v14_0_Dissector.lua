@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 14.0
---   Date: Monday, August 18, 2025
---   Model: "Eurex.T7.Eobi.Fbe.v14.0"
+--   Publication: Monday, August 18, 2025
+--   Model: Eurex.T7.Eobi.Fbe.v14.0
 --   Specification: T7_R.14.0_ EOBI_Manual_Version_2.pdf
 --
 -- Script:

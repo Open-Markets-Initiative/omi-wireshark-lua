@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.41
 --   Since: 2.0.38
---   Date: Friday, September 28, 2018
---   Model: "Cboe.BxeEquities.BinaryOrderEntry.Boe.v2.0.41"
+--   Publication: Friday, September 28, 2018
+--   Model: Cboe.BxeEquities.BinaryOrderEntry.Boe.v2.0.41
 --   Specification: BATS_Europe_BOE2_Specification.pdf
 --
 -- Script:

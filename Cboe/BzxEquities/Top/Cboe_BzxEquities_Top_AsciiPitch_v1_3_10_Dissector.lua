@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.10
---   Date: Wednesday, September 23, 2026
---   Model: "Cboe.BzxEquities.Top.AsciiPitch.v1.3.10"
+--   Publication: Wednesday, September 23, 2026
+--   Model: Cboe.BzxEquities.Top.AsciiPitch.v1.3.10
 --   Specification: technical-specifications-cboe-titanium-u-s-equities-top-specification.pdf
 --
 -- Script:

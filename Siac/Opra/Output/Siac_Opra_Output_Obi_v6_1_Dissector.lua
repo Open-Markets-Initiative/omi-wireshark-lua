@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 6.1
---   Date: Friday, March 25, 2022
---   Model: "Siac.Opra.Output.Obi.v6.1"
+--   Publication: Friday, March 25, 2022
+--   Model: Siac.Opra.Output.Obi.v6.1
 --   Specification: OPRA_Pillar_Output_Specification (6.1c).pdf
 --
 -- Script:

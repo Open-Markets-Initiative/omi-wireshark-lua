@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.22.4
---   Date: Wednesday, August 16, 2017
---   Model: "Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4"
+--   Publication: Wednesday, August 16, 2017
+--   Model: Nasdaq.NordicDerivatives.DepthOfBook.Glimpse.v2.22.4
 --   Specification: Nasdaq Nordic Genium INET GLIMPSE Protocol Specification (a2.22.4).pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.5.g
---   Date: Thursday, October 23, 2025
---   Model: "Nyse.AmexEquities.IntegratedFeedStockSummary.Pillar.v2.5.g"
+--   Publication: Thursday, October 23, 2025
+--   Model: Nyse.AmexEquities.IntegratedFeedStockSummary.Pillar.v2.5.g
 --   Specification: NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
 --
 -- Script:

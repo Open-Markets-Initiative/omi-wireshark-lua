@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Osaka Digital Exchange
 --   Version: 1.0
---   Date: Wednesday, November 15, 2023
---   Model: "Odx.OdxSecurityToken.Pts.Itch.v1.0"
+--   Publication: Wednesday, November 15, 2023
+--   Model: Odx.OdxSecurityToken.Pts.Itch.v1.0
 --   Specification: ODX_PTS_ITCH (Security Token)_v1.0.pdf
 --
 -- Script:

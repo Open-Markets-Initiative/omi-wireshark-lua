@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japannext Securities
 --   Version: 1.11
---   Date: Thursday, March 9, 2023
---   Model: "Jnx.JnxEquities.Pts.Ouch.v1.11"
+--   Publication: Thursday, March 9, 2023
+--   Model: Jnx.JnxEquities.Pts.Ouch.v1.11
 --   Specification: Japannext_PTS_OUCH_Equities_v1.11.pdf
 --
 -- Script:

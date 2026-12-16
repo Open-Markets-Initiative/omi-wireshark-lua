@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: v9.9.0
---   Model: "Moex.Spectra.FastGate.Fast.v9.9.0"
+--   Model: Moex.Spectra.FastGate.Fast.v9.9.0
 --   Specification: spectra_fastgate_en.pdf
 --
 -- Script:

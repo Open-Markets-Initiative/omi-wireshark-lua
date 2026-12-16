@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2019.12.02
---   Date: Monday, December 2, 2019
---   Model: "Ice.IceDataServices.BrazilBmf.Ctf.v2019.12.02"
+--   Publication: Monday, December 2, 2019
+--   Model: Ice.IceDataServices.BrazilBmf.Ctf.v2019.12.02
 --   Specification: Brazil_BMnF_Futures_and_Options_2019-12-02.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

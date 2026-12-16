@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 9.12.0
---   Date: Monday, October 19, 2026
---   Model: "Moex.Spectra.OrdersLogSnapshot.Simba.v9.12.0"
+--   Publication: Monday, October 19, 2026
+--   Model: Moex.Spectra.OrdersLogSnapshot.Simba.v9.12.0
 --   Specification: MOEX Spectra SIMBA Market Data (SBE).pdf
 --
 -- Script:

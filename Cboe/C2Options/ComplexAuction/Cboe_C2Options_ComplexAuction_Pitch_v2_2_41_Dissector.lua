@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.2.41
---   Date: Wednesday, April 1, 2026
---   Model: "Cboe.C2Options.ComplexAuction.Pitch.v2.2.41"
+--   Publication: Wednesday, April 1, 2026
+--   Model: Cboe.C2Options.ComplexAuction.Pitch.v2.2.41
 --   Specification: US_OPTIONS_COMPLEX_AUCTION_MULTICAST_PITCH_SPECIFICATION.pdf
 --
 -- Script:

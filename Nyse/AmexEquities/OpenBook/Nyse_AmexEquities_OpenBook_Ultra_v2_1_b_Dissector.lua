@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1.b
 --   Since: 2.1
---   Date: Friday, March 9, 2018
---   Model: "Nyse.AmexEquities.OpenBook.Ultra.v2.1.b"
+--   Publication: Friday, March 9, 2018
+--   Model: Nyse.AmexEquities.OpenBook.Ultra.v2.1.b
 --   Specification: OpenBook_Ultra_Client_Spec_v2.1b.pdf
 --
 -- Script:

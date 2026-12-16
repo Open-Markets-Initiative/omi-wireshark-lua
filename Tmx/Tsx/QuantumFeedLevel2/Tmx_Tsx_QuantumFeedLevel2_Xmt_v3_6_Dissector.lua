@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 3.6
---   Date: Tuesday, August 10, 2021
---   Model: "Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6"
+--   Publication: Tuesday, August 10, 2021
+--   Model: Tmx.Tsx.QuantumFeedLevel2.Xmt.v3.6
 --   Specification: TSX TSXV Level 2 QuantumFeed Business Message Specification.pdf
 --
 -- Script:

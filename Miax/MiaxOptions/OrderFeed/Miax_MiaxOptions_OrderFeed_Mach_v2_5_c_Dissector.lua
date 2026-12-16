@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.5.c
---   Date: Wednesday, October 14, 2026
---   Model: "Miax.MiaxOptions.OrderFeed.Mach.v2.5.c"
+--   Publication: Wednesday, October 14, 2026
+--   Model: Miax.MiaxOptions.OrderFeed.Mach.v2.5.c
 --   Specification: MIAX_Options_Order_Feed_MOR_v2.5c.pdf
 --
 -- Script:

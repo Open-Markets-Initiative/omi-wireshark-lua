@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 4.2
---   Date: Tuesday, July 7, 2020
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v4.2"
+--   Publication: Tuesday, July 7, 2020
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v4.2
 --   Specification: Euronext Markets - Optiq OEG Client Specifications - SBE Interface - v4.2.2.pdf
 --
 -- Script:

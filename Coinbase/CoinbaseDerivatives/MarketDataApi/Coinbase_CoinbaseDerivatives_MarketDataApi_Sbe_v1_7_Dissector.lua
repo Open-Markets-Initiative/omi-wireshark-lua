@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.7
---   Date: Thursday, April 14, 2022
---   Model: "Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.7"
+--   Publication: Thursday, April 14, 2022
+--   Model: Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.7
 --   Specification: Coinbase Derivatives-Multicast-UDP-Market-Data-API V1.7.pdf
 --
 -- Script:

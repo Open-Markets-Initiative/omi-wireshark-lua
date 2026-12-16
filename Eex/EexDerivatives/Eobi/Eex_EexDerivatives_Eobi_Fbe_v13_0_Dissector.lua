@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: European Energy Exchange
 --   Version: 13.0
---   Date: Tuesday, August 27, 2024
---   Model: "Eex.EexDerivatives.Eobi.Fbe.v13.0"
+--   Publication: Tuesday, August 27, 2024
+--   Model: Eex.EexDerivatives.Eobi.Fbe.v13.0
 --   Specification: 20240827_EEX_Customer_Information_-_Introduction_of_T7_Release_13.0_and_Disaster_Recovery_Test.pdf
 --
 -- Script:

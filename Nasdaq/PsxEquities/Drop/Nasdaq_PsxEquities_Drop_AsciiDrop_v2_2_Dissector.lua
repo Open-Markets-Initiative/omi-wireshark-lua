@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.2
---   Date: Monday, November 7, 2011
---   Model: "Nasdaq.PsxEquities.Drop.AsciiDrop.v2.2"
+--   Publication: Monday, November 7, 2011
+--   Model: Nasdaq.PsxEquities.Drop.AsciiDrop.v2.2
 --   Specification: psxdrop.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.1
---   Date: Thursday, March 21, 2024
---   Model: "Finra.Trace.Btds.Dfi.v2.1"
+--   Publication: Thursday, March 21, 2024
+--   Model: Finra.Trace.Btds.Dfi.v2.1
 --   Specification: FINRA BTDS Specification (MOLD 2.1).pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.6.c
---   Date: Tuesday, July 25, 2023
---   Model: "Miax.MiaxOptions.ClearingTradeDrop.Ctd.v2.6.c"
+--   Publication: Tuesday, July 25, 2023
+--   Model: Miax.MiaxOptions.ClearingTradeDrop.Ctd.v2.6.c
 --   Specification: Clearing_Trade_Drop_CTD_v2.6c.pdf
 --   Specification: MIAX Options TcpSessionMgmt SesM v1_1e.pdf
 --

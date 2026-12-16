@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2020.03.05
---   Date: Thursday, March 5, 2020
---   Model: "Ice.IceDataServices.BrazilBmf.Ctf.v2020.03.05"
+--   Publication: Thursday, March 5, 2020
+--   Model: Ice.IceDataServices.BrazilBmf.Ctf.v2020.03.05
 --   Specification: Brazil_BMnF_Futures_and_Options_2020-03-05.pdf
 --   Specification: CTF_Wire_Protocol_2017-10-10.pdf
 --   Specification: CTF_Command_Reference_for_the_CSP_v.6.10-6.14_2019-05-28.pdf

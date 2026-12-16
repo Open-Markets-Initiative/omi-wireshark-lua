@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.1
---   Date: Tuesday, October 20, 2020
---   Model: "Tmx.TsxAlpha.Level1.Qrtmd.v2.1"
+--   Publication: Tuesday, October 20, 2020
+--   Model: Tmx.TsxAlpha.Level1.Qrtmd.v2.1
 --   Specification: QRTMD Alpha Level 1.pdf
 --   Specification: QRTMD PSSAG.pdf
 --

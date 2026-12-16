@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.08
---   Date: Tuesday, February 27, 2018
---   Model: "Iex.IexEquities.Deep.IexTp.v1.08"
+--   Publication: Tuesday, February 27, 2018
+--   Model: Iex.IexEquities.Deep.IexTp.v1.08
 --   Specification: IEX DEEP Specification v1.08.pdf
 --
 -- Script:

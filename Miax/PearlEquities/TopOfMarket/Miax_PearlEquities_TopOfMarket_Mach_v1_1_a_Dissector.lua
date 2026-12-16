@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.a
---   Date: Thursday, November 5, 2020
---   Model: "Miax.PearlEquities.TopOfMarket.Mach.v1.1.a"
+--   Publication: Thursday, November 5, 2020
+--   Model: Miax.PearlEquities.TopOfMarket.Mach.v1.1.a
 --   Specification: PEARL_Equities_ToM_Feed_v1.1.a.updated.pdf
 --   Specification: MIAX PEARL Equities MACH Protocol v1_2d.pdf
 --

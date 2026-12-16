@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 1.14.1
---   Date: Monday, February 5, 2024
---   Model: "Tmx.Mx.SolaTcpRetransmission.Hsvf.v1.14.1"
+--   Publication: Monday, February 5, 2024
+--   Model: Tmx.Mx.SolaTcpRetransmission.Hsvf.v1.14.1
 --   Specification: MX SOLA HSVF Multicast Specifications Guide.pdf
 --
 -- Script:

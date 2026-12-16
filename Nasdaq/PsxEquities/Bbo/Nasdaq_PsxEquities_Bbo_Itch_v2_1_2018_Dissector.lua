@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2018
---   Date: Thursday, May 3, 2018
---   Model: "Nasdaq.PsxEquities.Bbo.Itch.v2.1.2018"
+--   Publication: Thursday, May 3, 2018
+--   Model: Nasdaq.PsxEquities.Bbo.Itch.v2.1.2018
 --   Specification: PSXbboSpecification2.1.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 13.0
---   Date: Thursday, October 10, 2024
---   Model: "Eurex.T7.Edci.Fbe.v13.0"
+--   Publication: Thursday, October 10, 2024
+--   Model: Eurex.T7.Edci.Fbe.v13.0
 --   Specification: T7_R.13.0_Enhanced_Drop_Copy_Interface_-_Derivatives_Message_Reference_Version_1.pdf
 --
 -- Script:

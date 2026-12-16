@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.2
---   Date: Monday, July 27, 2020
---   Model: "Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.2"
+--   Publication: Monday, July 27, 2020
+--   Model: Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.2
 --   Specification: FairX_UDP_MarketData_API_V1.2.pdf
 --
 -- Script:

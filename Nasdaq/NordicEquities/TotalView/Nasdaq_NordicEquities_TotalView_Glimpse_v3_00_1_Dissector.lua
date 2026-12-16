@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.00.1
---   Date: Tuesday, December 1, 2015
---   Model: "Nasdaq.NordicEquities.TotalView.Glimpse.v3.00.1"
+--   Publication: Tuesday, December 1, 2015
+--   Model: Nasdaq.NordicEquities.TotalView.Glimpse.v3.00.1
 --   Specification: Nordic-Equity---Glimpse-3.00.1.pdf
 --
 -- Script:

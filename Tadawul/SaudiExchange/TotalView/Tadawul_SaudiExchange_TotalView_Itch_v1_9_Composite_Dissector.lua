@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Saudi Exchange
 --   Version: 1.9.Composite
---   Date: Thursday, April 3, 2025
---   Model: "Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite"
+--   Publication: Thursday, April 3, 2025
+--   Model: Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite
 --   Specification: Tadawul Specification - X-stream ITCH Specification v1-9_released.pdf
 --
 -- Script:

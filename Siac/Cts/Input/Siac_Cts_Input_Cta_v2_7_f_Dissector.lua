@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.7.f
---   Date: Thursday, January 29, 2026
---   Model: "Siac.Cts.Input.Cta.v2.7.f"
+--   Publication: Thursday, January 29, 2026
+--   Model: Siac.Cts.Input.Cta.v2.7.f
 --   Specification: CTS_Pillar_Input_Specification.pdf
 --
 -- Script:

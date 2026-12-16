@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Astana International Exchange
 --   Version: 3.0
---   Date: Thursday, June 4, 2026
---   Model: "Aix.AixMarket.GeniumInet.Itch.v3.0"
+--   Publication: Thursday, June 4, 2026
+--   Model: Aix.AixMarket.GeniumInet.Itch.v3.0
 --   Specification: new_ITCH_ProtSpec_AIX_v3.pdf
 --
 -- Script:

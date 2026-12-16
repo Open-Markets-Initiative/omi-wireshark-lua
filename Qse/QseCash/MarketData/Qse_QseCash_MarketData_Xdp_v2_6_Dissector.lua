@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Qatar Stock Exchange
 --   Version: 2.6
---   Date: Monday, March 1, 2010
---   Model: "Qse.QseCash.MarketData.Xdp.v2.6"
+--   Publication: Monday, March 1, 2010
+--   Model: Qse.QseCash.MarketData.Xdp.v2.6
 --   Specification: XDP for UTP Cash Version 2.6.pdf
 --
 -- Script:

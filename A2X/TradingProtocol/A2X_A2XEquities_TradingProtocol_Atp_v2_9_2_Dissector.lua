@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: A2X Markets
 --   Version: 2.9.2
---   Date: Wednesday, February 7, 2024
---   Model: "A2X.A2XEquities.TradingProtocol.Atp.v2.9.2"
+--   Publication: Wednesday, February 7, 2024
+--   Model: A2X.A2XEquities.TradingProtocol.Atp.v2.9.2
 --   Specification: A2X ATP Binary Protocol Specification v2.9.2.pdf
 --
 -- Script:

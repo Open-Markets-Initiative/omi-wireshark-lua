@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.0
---   Date: Thursday, March 6, 2025
---   Model: "Miax.SapphireOptions.TopOfMarket.Mach.v2.0"
+--   Publication: Thursday, March 6, 2025
+--   Model: Miax.SapphireOptions.TopOfMarket.Mach.v2.0
 --   Specification: Sapphire Top Of Market Feed ToM v2.0.pdf
 --   Specification: Sapphire MIAX Mach Protocol v1.2e.pdf
 --

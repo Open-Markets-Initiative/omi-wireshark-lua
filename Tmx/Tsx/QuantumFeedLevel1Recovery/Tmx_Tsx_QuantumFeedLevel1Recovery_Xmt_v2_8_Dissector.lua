@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.8
---   Date: Wednesday, February 22, 2023
---   Model: "Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8"
+--   Publication: Wednesday, February 22, 2023
+--   Model: Tmx.Tsx.QuantumFeedLevel1Recovery.Xmt.v2.8
 --   Specification: tsx_tsxv_level_1_quantumfeed_business_message_specification-v2-8-0.pdf
 --   Specification: tmx-xmt-protocol-spec-v1-2-0.pdf
 --   Specification: TSX QuantumFeed Service Access Guide.pdf

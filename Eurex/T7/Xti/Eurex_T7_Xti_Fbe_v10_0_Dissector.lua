@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 10.0
---   Date: Monday, September 20, 2021
---   Model: "Eurex.T7.Xti.Fbe.v10.0"
+--   Publication: Monday, September 20, 2021
+--   Model: Eurex.T7.Xti.Fbe.v10.0
 --
 -- Script:
 --   Compiler: 2.0

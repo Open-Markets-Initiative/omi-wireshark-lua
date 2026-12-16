@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Nairobi Securities Exchange
 --   Version: 2.14
---   Date: Wednesday, August 21, 2019
---   Model: "NseKenya.NairobiDerivatives.MarketData.Mits.v2.14"
+--   Publication: Wednesday, August 21, 2019
+--   Model: NseKenya.NairobiDerivatives.MarketData.Mits.v2.14
 --   Specification: Bonds-and-Derrivatives-MITS-Market-Data-API.pdf
 --
 -- Script:

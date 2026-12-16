@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Borsa İstanbul A.Ş.
 --   Version: 2.2.8
---   Date: Monday, June 22, 2026
---   Model: "Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8"
+--   Publication: Monday, June 22, 2026
+--   Model: Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8
 --   Specification: soupbintcp-protocol-specification.pdf
 --
 -- Script:

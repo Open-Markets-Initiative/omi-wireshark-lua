@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1
---   Date: Thursday, October 2, 2025
---   Model: "Nasdaq.IseOptions.SpreadDepthOfMarket.Glimpse.v2.1"
+--   Publication: Thursday, October 2, 2025
+--   Model: Nasdaq.IseOptions.SpreadDepthOfMarket.Glimpse.v2.1
 --   Specification: Options_Spread_Depth_of_Market_Glimpse_Feed.pdf
 --   Specification: ISE_MRX_Depth_of_Market_Spread_Glimpse_Feed.pdf
 --

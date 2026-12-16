@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 1.13
---   Date: Tuesday, April 11, 2023
---   Model: "Cme.Globex.Mdp3.Sbe.v1.13"
+--   Publication: Tuesday, April 11, 2023
+--   Model: Cme.Globex.Mdp3.Sbe.v1.13
 --
 -- Script:
 --   Compiler: 2.0

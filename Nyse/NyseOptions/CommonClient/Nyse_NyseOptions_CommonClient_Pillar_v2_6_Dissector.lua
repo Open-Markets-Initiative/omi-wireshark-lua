@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.6
---   Date: Wednesday, August 3, 2022
---   Model: "Nyse.NyseOptions.CommonClient.Pillar.v2.6"
+--   Publication: Wednesday, August 3, 2022
+--   Model: Nyse.NyseOptions.CommonClient.Pillar.v2.6
 --   Specification: Pillar_Options_Common_Client_Specification.pdf
 --
 -- Script:

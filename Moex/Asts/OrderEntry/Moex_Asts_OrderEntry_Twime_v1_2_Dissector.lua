@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 1.2
---   Date: Monday, January 22, 2024
---   Model: "Moex.Asts.OrderEntry.Twime.v1.2"
+--   Publication: Monday, January 22, 2024
+--   Model: Moex.Asts.OrderEntry.Twime.v1.2
 --   Specification: asts_twime_eng_v1.2.pdf
 --
 -- Script:

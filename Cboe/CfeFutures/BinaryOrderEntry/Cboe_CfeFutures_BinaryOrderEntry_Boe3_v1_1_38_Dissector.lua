@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.1.38
---   Date: Tuesday, September 29, 2026
---   Model: "Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.38"
+--   Publication: Tuesday, September 29, 2026
+--   Model: Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.38
 --   Specification: technical-specifications-cboe-titanium-cboe-futures-exchange-boev3-specification.pdf
 --
 -- Script:

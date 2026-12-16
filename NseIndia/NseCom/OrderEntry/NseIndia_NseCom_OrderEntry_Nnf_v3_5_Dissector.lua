@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 3.5
---   Date: Monday, December 29, 2025
---   Model: "NseIndia.NseCom.OrderEntry.Nnf.v3.5"
+--   Publication: Monday, December 29, 2025
+--   Model: NseIndia.NseCom.OrderEntry.Nnf.v3.5
 --   Specification: TP_COM_Trimmed_NNF_Protocol_3_5_20251229105314.pdf
 --
 -- Script:

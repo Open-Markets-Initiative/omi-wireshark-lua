@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.1
---   Date: Tuesday, July 25, 2023
---   Model: "Miax.PearlOptions.ExpressOrders.Meo.v2.1"
+--   Publication: Tuesday, July 25, 2023
+--   Model: Miax.PearlOptions.ExpressOrders.Meo.v2.1
 --   Specification: MIAX_Express_Orders_MEO_v2.1.pdf
 --   Specification: MIAX_PEARL_TcpSessionMgmt_SesM_v1_1e_0.pdf
 --

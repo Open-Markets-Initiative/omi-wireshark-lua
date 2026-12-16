@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.06
---   Date: Tuesday, February 14, 2012
---   Model: "Nasdaq.NordicDerivatives.DepthOfBook.Itch.v1.06"
+--   Publication: Tuesday, February 14, 2012
+--   Model: Nasdaq.NordicDerivatives.DepthOfBook.Itch.v1.06
 --   Specification: Nasdaq Nordic Genium INET ITCH Protocol Specification.pdf
 --
 -- Script:

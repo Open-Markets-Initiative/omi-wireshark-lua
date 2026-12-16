@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 6.24
 --   Since: 6.23
---   Date: Friday, August 31, 2018
---   Model: "Cboe.BxeEquities.MulticastDepthOfBook.Pitch.v6.24"
+--   Publication: Friday, August 31, 2018
+--   Model: Cboe.BxeEquities.MulticastDepthOfBook.Pitch.v6.24
 --   Specification: BATS_Europe_MC_PITCH_Specification.pdf
 --
 -- Script:

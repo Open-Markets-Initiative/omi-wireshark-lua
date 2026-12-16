@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Canadian Securities Exchange
 --   Version: 2.8
---   Date: Friday, November 7, 2025
---   Model: "Cnsx.Cse.Retransmission.Mmd.v2.8"
+--   Publication: Friday, November 7, 2025
+--   Model: Cnsx.Cse.Retransmission.Mmd.v2.8
 --   Specification: CSE_Multicast_Market_Data_Feed_Programmers_Guide_2.8.pdf
 --
 -- Script:

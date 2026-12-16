@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1.b
---   Date: Thursday, January 15, 2026
---   Model: "Miax.OnyxFutures.DepthOfMarketRetransmission.SesM.v1.1.b"
+--   Publication: Thursday, January 15, 2026
+--   Model: Miax.OnyxFutures.DepthOfMarketRetransmission.SesM.v1.1.b
 --   Specification: ONYX DoM Feed v1.1b_0.pdf
 --   Specification: onyx_tcp_session_mgmt_sesm_v1.0a.pdf
 --

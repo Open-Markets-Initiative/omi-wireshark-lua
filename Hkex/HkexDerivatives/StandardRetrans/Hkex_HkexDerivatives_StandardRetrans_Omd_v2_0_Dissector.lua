@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 2.0
---   Date: Tuesday, September 16, 2025
---   Model: "Hkex.HkexDerivatives.StandardRetrans.Omd.v2.0"
+--   Publication: Tuesday, September 16, 2025
+--   Model: Hkex.HkexDerivatives.StandardRetrans.Omd.v2.0
 --   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v2.0.pdf
 --
 -- Script:

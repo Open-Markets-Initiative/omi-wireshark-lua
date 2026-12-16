@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Australian Securities Exchange
 --   Version: 4.0
---   Date: Tuesday, April 1, 2025
---   Model: "Asx.AsxSecurities.Trade.Ouch.v4.0"
+--   Publication: Tuesday, April 1, 2025
+--   Model: Asx.AsxSecurities.Trade.Ouch.v4.0
 --   Specification: asx-trade-ouch-message-specification.pdf
 --
 -- Script:

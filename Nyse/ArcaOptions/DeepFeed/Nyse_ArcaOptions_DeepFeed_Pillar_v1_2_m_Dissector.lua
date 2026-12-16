@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 1.2.m
 --   Since: 1.2.f
---   Date: Friday, June 5, 2026
---   Model: "Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m"
+--   Publication: Friday, June 5, 2026
+--   Model: Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m
 --   Specification: PILLAR_DEEP_Client_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 1.1.24
---   Date: Wednesday, March 30, 2016
---   Model: "Ice.IceFutures.Mdf.iMpact.v1.1.24"
+--   Publication: Wednesday, March 30, 2016
+--   Model: Ice.IceFutures.Mdf.iMpact.v1.1.24
 --   Specification: ICE_iMpact_Multicast_Feed_Message_Spec_1.1.24.pdf
 --
 -- Script:

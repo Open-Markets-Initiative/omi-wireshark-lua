@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.0.24
---   Date: Tuesday, October 19, 2021
---   Model: "Cboe.CboeEurope.TradeReporting.Boe.v2.0.24"
+--   Publication: Tuesday, October 19, 2021
+--   Model: Cboe.CboeEurope.TradeReporting.Boe.v2.0.24
 --   Specification: BATS_Europe_TRF_BOE2_Specification.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2026
 --   Since: 2.1.2022
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.PsxEquities.LastSale.Itch.v2.1.2026"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.PsxEquities.LastSale.Itch.v2.1.2026
 --   Specification: PLSSpecification2.1.pdf
 --   Specification: PLSSpecification2.1.pdf
 --

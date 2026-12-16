@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.30
 --   Since: 2.20
---   Date: Thursday, February 6, 2025
---   Model: "Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.30"
+--   Publication: Thursday, February 6, 2025
+--   Model: Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.30
 --   Specification: Cboe_Europe_CEDX_BOE2_Specification.pdf
 --
 -- Script:

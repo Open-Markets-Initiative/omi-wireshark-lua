@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 5.0
---   Date: Friday, June 9, 2017
---   Model: "Eurex.T7.Eobi.Fbe.v5.0"
+--   Publication: Friday, June 9, 2017
+--   Model: Eurex.T7.Eobi.Fbe.v5.0
 --   Specification: T7-Enhanced-Order-Book-Interface---Manual.pdf
 --
 -- Script:

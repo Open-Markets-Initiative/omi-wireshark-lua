@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0
---   Date: Thursday, October 1, 2026
---   Model: "Nasdaq.Utp.Snapshot.Utp.v5.0"
+--   Publication: Thursday, October 1, 2026
+--   Model: Nasdaq.Utp.Snapshot.Utp.v5.0
 --   Specification: UTP Snap Shot 5.0 (New Directory Message).pdf
 --
 -- Script:

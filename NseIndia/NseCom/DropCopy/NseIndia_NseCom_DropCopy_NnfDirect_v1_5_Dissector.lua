@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 1.5
---   Date: Saturday, June 1, 2024
---   Model: "NseIndia.NseCom.DropCopy.NnfDirect.v1.5"
+--   Publication: Saturday, June 1, 2024
+--   Model: NseIndia.NseCom.DropCopy.NnfDirect.v1.5
 --   Specification: DC_COM_Normal_DROPCOPY_PROTOCOL_1.5.pdf
 --
 -- Script:

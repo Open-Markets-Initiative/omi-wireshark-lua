@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 1.6
---   Date: Saturday, January 9, 2016
---   Model: "Cme.Globex.Mdp3.Sbe.v1.6"
+--   Publication: Saturday, January 9, 2016
+--   Model: Cme.Globex.Mdp3.Sbe.v1.6
 --
 -- Script:
 --   Compiler: 2.0

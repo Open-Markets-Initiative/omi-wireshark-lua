@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 26.3
---   Date: Tuesday, March 3, 2026
---   Model: "Lseg.Turquoise.Mifid2PostTrade.Gtp.v26.3"
+--   Publication: Tuesday, March 3, 2026
+--   Model: Lseg.Turquoise.Mifid2PostTrade.Gtp.v26.3
 --   Specification: gtp-002-technical-guide-turquoise-issue-26-3.pdf
 --
 -- Script:

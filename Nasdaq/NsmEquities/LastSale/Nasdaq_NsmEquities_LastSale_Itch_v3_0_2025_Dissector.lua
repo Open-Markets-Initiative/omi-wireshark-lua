@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0.2025
 --   Since: 3.0
---   Date: Tuesday, May 6, 2025
---   Model: "Nasdaq.NsmEquities.LastSale.Itch.v3.0.2025"
+--   Publication: Tuesday, May 6, 2025
+--   Model: Nasdaq.NsmEquities.LastSale.Itch.v3.0.2025
 --   Specification: NLSSpecification3.0.pdf
 --
 -- Script:

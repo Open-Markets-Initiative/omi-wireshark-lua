@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 9.0
---   Date: Friday, July 24, 2020
---   Model: "Eurex.T7.Eobi.Fbe.v9.0"
+--   Publication: Friday, July 24, 2020
+--   Model: Eurex.T7.Eobi.Fbe.v9.0
 --   Specification: T7_EOBI_Manual_v.9.0.0.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.2
---   Date: Thursday, January 15, 2026
---   Model: "Miax.SapphireOptions.ExpressOrders.Meo.v1.2"
+--   Publication: Thursday, January 15, 2026
+--   Model: Miax.SapphireOptions.ExpressOrders.Meo.v1.2
 --   Specification: Sapphire MIAX Express Orders MEO v1.2.pdf
 --   Specification: Sapphire TcpSessionMgmt SesM v1.1e.pdf
 --

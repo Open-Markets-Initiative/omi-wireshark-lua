@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.13
---   Date: Monday, April 7, 2025
---   Model: "Cboe.CfeFutures.MulticastDepthOfBook.Spin.v1.2.13"
+--   Publication: Monday, April 7, 2025
+--   Model: Cboe.CfeFutures.MulticastDepthOfBook.Spin.v1.2.13
 --   Specification: Cboe Futures Exchange Multicast PITCH Specification.pdf
 --
 -- Script:

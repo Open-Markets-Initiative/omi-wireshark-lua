@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.2.f
---   Date: Friday, April 29, 2022
---   Model: "Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.f"
+--   Publication: Friday, April 29, 2022
+--   Model: Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.f
 --   Specification: PILLAR_DEEP_Client_Specification.pdf
 --
 -- Script:

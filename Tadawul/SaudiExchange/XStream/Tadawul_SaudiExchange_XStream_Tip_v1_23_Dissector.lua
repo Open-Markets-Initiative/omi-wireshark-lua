@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Saudi Exchange
 --   Version: 1.23
---   Date: Tuesday, January 9, 2024
---   Model: "Tadawul.SaudiExchange.XStream.Tip.v1.23"
+--   Publication: Tuesday, January 9, 2024
+--   Model: Tadawul.SaudiExchange.XStream.Tip.v1.23
 --   Specification: Tadawul Specification - X-stream TIP Specification v1-23.pdf
 --   Specification: XMP_Specfication.pdf
 --   Specification: XMP_API_Specfication.pdf

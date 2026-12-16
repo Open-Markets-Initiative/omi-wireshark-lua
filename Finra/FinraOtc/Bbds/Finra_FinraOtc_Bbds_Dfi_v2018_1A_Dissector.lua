@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2018.1A
---   Date: Monday, May 14, 2018
---   Model: "Finra.FinraOtc.Bbds.Dfi.v2018.1A"
+--   Publication: Monday, May 14, 2018
+--   Model: Finra.FinraOtc.Bbds.Dfi.v2018.1A
 --   Specification: FINRA BBDS Data Feed Interface Specification (2018-1A).pdf
 --
 -- Script:

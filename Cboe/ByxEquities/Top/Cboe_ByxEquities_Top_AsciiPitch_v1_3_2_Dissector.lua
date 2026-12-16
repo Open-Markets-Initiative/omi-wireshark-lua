@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.3.2
---   Date: Wednesday, July 14, 2021
---   Model: "Cboe.ByxEquities.Top.AsciiPitch.v1.3.2"
+--   Publication: Wednesday, July 14, 2021
+--   Model: Cboe.ByxEquities.Top.AsciiPitch.v1.3.2
 --   Specification: Cboe US Equities TOP Specification.pdf
 --
 -- Script:

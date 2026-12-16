@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 1.1
---   Date: Friday, July 15, 2016
---   Model: "Miax.MiaxOptions.ComplexTopOfMarket.Mach.v1.1"
+--   Publication: Friday, July 15, 2016
+--   Model: Miax.MiaxOptions.ComplexTopOfMarket.Mach.v1.1
 --   Specification: Complex Top Of Market Feed cToM v1_1.pdf
 --   Specification: MIAX_MACH_Protocol_v1_2d_re.pdf
 --

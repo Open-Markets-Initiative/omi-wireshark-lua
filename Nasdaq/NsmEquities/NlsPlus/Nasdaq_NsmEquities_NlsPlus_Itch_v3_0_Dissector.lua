@@ -5,8 +5,8 @@
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 3.0
 --   Since: 3.0.2023.06.09
---   Date: Tuesday, May 6, 2025
---   Model: "Nasdaq.NsmEquities.NlsPlus.Itch.v3.0"
+--   Publication: Tuesday, May 6, 2025
+--   Model: Nasdaq.NsmEquities.NlsPlus.Itch.v3.0
 --   Specification: NLSPlusSpecification3.0.pdf
 --   Specification: NLSPlusSpecification3.0.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.10
---   Date: Friday, March 21, 2025
---   Model: "Cboe.CxaEquities.MulticastTopOfBook.Spin.v1.0.10"
+--   Publication: Friday, March 21, 2025
+--   Model: Cboe.CxaEquities.MulticastTopOfBook.Spin.v1.0.10
 --   Specification: CXA_Multicast_TOP_Specification.pdf
 --
 -- Script:

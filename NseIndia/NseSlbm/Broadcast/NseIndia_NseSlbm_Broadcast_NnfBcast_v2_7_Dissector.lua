@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 2.7
---   Date: Sunday, November 10, 2024
---   Model: "NseIndia.NseSlbm.Broadcast.NnfBcast.v2.7"
+--   Publication: Sunday, November 10, 2024
+--   Model: NseIndia.NseSlbm.Broadcast.NnfBcast.v2.7
 --   Specification: Proto_SLBM_NNF_PROTOCOL_2.7.pdf
 --
 -- Script:

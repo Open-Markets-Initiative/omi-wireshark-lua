@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.15.16
 --   Since: 1.15.15
---   Date: Wednesday, September 9, 2026
---   Model: "Cboe.EdgxEquities.TcpDepthOfBook.AsciiPitch.v1.15.16"
+--   Publication: Wednesday, September 9, 2026
+--   Model: Cboe.EdgxEquities.TcpDepthOfBook.AsciiPitch.v1.15.16
 --   Specification: technical-specifications-cboe-titanium-us-equities-tcp-depth-of-book-pitch-specification.pdf
 --
 -- Script:

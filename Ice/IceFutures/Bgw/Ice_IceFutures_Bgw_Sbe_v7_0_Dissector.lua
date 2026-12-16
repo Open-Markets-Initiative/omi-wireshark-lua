@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 7.0
---   Date: Friday, October 24, 2025
---   Model: "Ice.IceFutures.Bgw.Sbe.v7.0"
+--   Publication: Friday, October 24, 2025
+--   Model: Ice.IceFutures.Bgw.Sbe.v7.0
 --   Specification: ICE Binary Order and Utility Service API Message Specification - Version 2.6.3 - Final - 10.24.2025.pdf
 --
 -- Script:

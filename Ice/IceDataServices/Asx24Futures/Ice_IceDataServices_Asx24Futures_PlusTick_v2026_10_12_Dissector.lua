@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Intercontinental Exchange
 --   Version: 2026.10.12
---   Date: Monday, October 12, 2026
---   Model: "Ice.IceDataServices.Asx24Futures.PlusTick.v2026.10.12"
+--   Publication: Monday, October 12, 2026
+--   Model: Ice.IceDataServices.Asx24Futures.PlusTick.v2026.10.12
 --   Specification: ASX_24_and_New_Zealand_Futures_and_Options_2025-01-21.pdf
 --
 -- Script:

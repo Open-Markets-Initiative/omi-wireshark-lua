@@ -5,8 +5,8 @@
 --   Organization: Moscow Exchange
 --   Version: 3.1.0
 --   Since: 3.0.0
---   Date: Thursday, April 20, 2023
---   Model: "Moex.Spectra.FutInfoReplay.Simba.v3.1.0"
+--   Publication: Thursday, April 20, 2023
+--   Model: Moex.Spectra.FutInfoReplay.Simba.v3.1.0
 --
 -- Script:
 --   Compiler: 2.0

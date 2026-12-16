@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: OTC Markets Group
 --   Version: 4.5
---   Date: Thursday, July 28, 2022
---   Model: "OtcMarkets.LinkAts.Multicast.Link.v4.5"
+--   Publication: Thursday, July 28, 2022
+--   Model: OtcMarkets.LinkAts.Multicast.Link.v4.5
 --   Specification: OTC Markets Multicast Data Feeds -v4.5.pdf
 --
 -- Script:

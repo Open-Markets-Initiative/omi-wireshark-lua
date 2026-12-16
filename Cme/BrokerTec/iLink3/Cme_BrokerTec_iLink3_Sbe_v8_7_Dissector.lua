@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 8.7
---   Date: Wednesday, January 6, 2021
---   Model: "Cme.BrokerTec.iLink3.Sbe.v8.7"
+--   Publication: Wednesday, January 6, 2021
+--   Model: Cme.BrokerTec.iLink3.Sbe.v8.7
 --
 -- Script:
 --   Compiler: 2.0

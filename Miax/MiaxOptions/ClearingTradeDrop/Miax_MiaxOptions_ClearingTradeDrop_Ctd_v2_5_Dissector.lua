@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.5
---   Date: Friday, September 11, 2020
---   Model: "Miax.MiaxOptions.ClearingTradeDrop.Ctd.v2.5"
+--   Publication: Friday, September 11, 2020
+--   Model: Miax.MiaxOptions.ClearingTradeDrop.Ctd.v2.5
 --   Specification: Clearing_Trade_Drop_CTD_v2.5.pdf
 --   Specification: MIAX Options TcpSessionMgmt SesM v1_1e.pdf
 --

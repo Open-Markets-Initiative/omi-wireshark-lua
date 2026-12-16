@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Imperative Execution
 --   Version: 1.11
---   Date: Thursday, July 30, 2020
---   Model: "Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11"
+--   Publication: Thursday, July 30, 2020
+--   Model: Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11
 --   Specification: IntelligentCrossMarketDataFeedSpec.v.1.11.pdf
 --
 -- Script:

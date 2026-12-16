@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.17
---   Date: Monday, August 1, 2022
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v5.17"
+--   Publication: Monday, August 1, 2022
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v5.17
 --
 -- Script:
 --   Compiler: 2.0

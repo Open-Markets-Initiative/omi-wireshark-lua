@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.9
 --   Since: 1.8
---   Date: Thursday, February 6, 2025
---   Model: "Cboe.CxeEquities.LastSale.AsciiPitch.v1.9"
+--   Publication: Thursday, February 6, 2025
+--   Model: Cboe.CxeEquities.LastSale.AsciiPitch.v1.9
 --   Specification: BATS_Europe_Last_Sale_Specification.pdf
 --
 -- Script:

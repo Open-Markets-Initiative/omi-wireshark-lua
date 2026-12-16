@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: The Securities Industry Automation Corporation
 --   Version: 2.10
---   Date: Wednesday, June 12, 2024
---   Model: "Siac.Cts.Output.Cta.v2.10"
+--   Publication: Wednesday, June 12, 2024
+--   Model: Siac.Cts.Output.Cta.v2.10
 --   Specification: Siac.Cts.Output.Cta.v2.10.b.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.6
---   Date: Tuesday, June 2, 2026
---   Model: "Iex.IexEquities.Deep.Snap.v1.6"
+--   Publication: Tuesday, June 2, 2026
+--   Model: Iex.IexEquities.Deep.Snap.v1.6
 --   Specification: IEX DEEP SNAP Specification v1.6.pdf
 --
 -- Script:

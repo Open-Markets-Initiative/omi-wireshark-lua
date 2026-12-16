@@ -4,7 +4,7 @@
 -- Protocol:
 --   Organization: Nordic Growth Market
 --   Version: v3.0.3
---   Model: "Ngm.Elasticia.Fix.Fast.v3.0.3"
+--   Model: Ngm.Elasticia.Fix.Fast.v3.0.3
 --   Specification: fix-protocol-3.0.3.pdf
 --
 -- Script:

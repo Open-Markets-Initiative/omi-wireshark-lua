@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 1.3.a
---   Date: Wednesday, February 28, 2018
---   Model: "Nyse.AmexOptions.TopFeed.Xdp.v1.3.a"
+--   Publication: Wednesday, February 28, 2018
+--   Model: Nyse.AmexOptions.TopFeed.Xdp.v1.3.a
 --   Specification: XDP_Options_Client_Specification_v1.3a.pdf
 --
 -- Script:

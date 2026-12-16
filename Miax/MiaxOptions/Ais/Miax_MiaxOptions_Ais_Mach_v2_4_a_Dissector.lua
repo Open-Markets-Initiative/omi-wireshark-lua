@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.4.a
---   Date: Wednesday, August 12, 2020
---   Model: "Miax.MiaxOptions.Ais.Mach.v2.4.a"
+--   Publication: Wednesday, August 12, 2020
+--   Model: Miax.MiaxOptions.Ais.Mach.v2.4.a
 --   Specification: Administrative_Information_Subscriber_Feed_AIS_v2.4a.pdf
 --
 -- Script:

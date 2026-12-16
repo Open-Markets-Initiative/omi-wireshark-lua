@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Miami International Holdings
 --   Version: 2.2
---   Date: Monday, March 20, 2017
---   Model: "Miax.MiaxOptions.Ais.Mach.v2.2"
+--   Publication: Monday, March 20, 2017
+--   Model: Miax.MiaxOptions.Ais.Mach.v2.2
 --   Specification: Administrative_Information_Subscriber_Feed_AIS_v2.2.pdf
 --   Specification: MIAX_MACH_Protocol_v1_2a.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 6.64
---   Date: Wednesday, February 25, 2026
---   Model: "Euronext.Optiq.MarketDataGateway.Sbe.v6.64"
+--   Publication: Wednesday, February 25, 2026
+--   Model: Euronext.Optiq.MarketDataGateway.Sbe.v6.64
 --   Specification: optiq-mdg-messages-interface-specification-euronext-cash-and-derivatives-markets-external-v63640-tc.pdf
 --
 -- Script:

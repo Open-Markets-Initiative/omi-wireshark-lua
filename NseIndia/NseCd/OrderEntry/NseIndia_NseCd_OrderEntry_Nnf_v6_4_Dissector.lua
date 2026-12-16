@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 6.4
---   Date: Wednesday, September 30, 2026
---   Model: "NseIndia.NseCd.OrderEntry.Nnf.v6.4"
+--   Publication: Wednesday, September 30, 2026
+--   Model: NseIndia.NseCd.OrderEntry.Nnf.v6.4
 --   Specification: TP_CUR_Trimmed_NNF_PROTOCOL_6.4_20260930174951.pdf
 --
 -- Script:

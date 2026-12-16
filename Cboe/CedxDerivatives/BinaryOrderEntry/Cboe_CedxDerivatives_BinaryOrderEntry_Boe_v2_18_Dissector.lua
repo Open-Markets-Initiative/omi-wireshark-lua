@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.18
 --   Since: 2.16
---   Date: Monday, May 9, 2022
---   Model: "Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.18"
+--   Publication: Monday, May 9, 2022
+--   Model: Cboe.CedxDerivatives.BinaryOrderEntry.Boe.v2.18
 --   Specification: Cboe_Europe_CEDX_BOE2_Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: New York Stock Exchange
 --   Version: 2.5
---   Date: Monday, January 21, 2019
---   Model: "Nyse.GlobalOtc.Bbo.Xdp.v2.5"
+--   Publication: Monday, January 21, 2019
+--   Model: Nyse.GlobalOtc.Bbo.Xdp.v2.5
 --   Specification: global_otc_xdp_bbo_client_specification.pdf
 --
 -- Script:

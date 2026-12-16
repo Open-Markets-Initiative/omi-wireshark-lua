@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Stock Exchange of India Ltd
 --   Version: 3.6
---   Date: Thursday, October 15, 2026
---   Model: "NseIndia.NseCom.OrderEntry.Nnf.v3.6"
+--   Publication: Thursday, October 15, 2026
+--   Model: NseIndia.NseCom.OrderEntry.Nnf.v3.6
 --   Specification: TP_COM_Trimmed_NNF_Protocol_3.6_20261015173353.pdf
 --
 -- Script:

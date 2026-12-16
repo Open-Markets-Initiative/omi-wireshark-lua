@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Blue Ocean Technologies
 --   Version: 1.1
---   Date: Monday, January 1, 2024
---   Model: "BlueOceanAts.CommonHeader.Udp.v1.1"
+--   Publication: Monday, January 1, 2024
+--   Model: BlueOceanAts.CommonHeader.Udp.v1.1
 --   Specification: Blue Ocean ATS UDP Protocol.pdf
 --
 -- Script:

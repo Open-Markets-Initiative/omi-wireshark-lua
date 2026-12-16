@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.4
---   Date: Friday, June 2, 2023
---   Model: "Hkex.ChinaConnect.OrderEntry.CccgBinary.v1.4"
+--   Publication: Friday, June 2, 2023
+--   Model: Hkex.ChinaConnect.OrderEntry.CccgBinary.v1.4
 --   Specification: HKEX_CCCG_Binary_Trading_Interface_Specifications_v1_4.pdf
 --
 -- Script:

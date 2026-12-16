@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Eurex Exchange
 --   Version: 6.1
---   Date: Wednesday, May 16, 2018
---   Model: "Eurex.T7.Eti.Fbe.v6.1"
+--   Publication: Wednesday, May 16, 2018
+--   Model: Eurex.T7.Eti.Fbe.v6.1
 --   Specification: T7-Enhanced-Trading-Interface-Manual.6.1.pdf
 --
 -- Script:

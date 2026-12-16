@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Friday, February 13, 2026
---   Model: "Nasdaq.NtxEquities.MatchView.AsciiItch.v1.1"
+--   Publication: Friday, February 13, 2026
+--   Model: Nasdaq.NtxEquities.MatchView.AsciiItch.v1.1
 --   Specification: NTXMatchView_v1_1.pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Moscow Exchange
 --   Version: 5.0.0
 --   Since: 5.0.0
---   Date: Friday, March 29, 2024
---   Model: "Moex.Spectra.OrdersLogIncremental.Simba.v5.0.0"
+--   Publication: Friday, March 29, 2024
+--   Model: Moex.Spectra.OrdersLogIncremental.Simba.v5.0.0
 --
 -- Script:
 --   Compiler: 2.0

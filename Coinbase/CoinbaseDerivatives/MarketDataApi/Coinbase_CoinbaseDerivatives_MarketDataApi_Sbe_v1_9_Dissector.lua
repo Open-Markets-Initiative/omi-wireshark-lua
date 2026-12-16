@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Coinbase
 --   Version: 1.9
---   Date: Friday, September 5, 2025
---   Model: "Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.9"
+--   Publication: Friday, September 5, 2025
+--   Model: Coinbase.CoinbaseDerivatives.MarketDataApi.Sbe.v1.9
 --
 -- Script:
 --   Compiler: 2.0

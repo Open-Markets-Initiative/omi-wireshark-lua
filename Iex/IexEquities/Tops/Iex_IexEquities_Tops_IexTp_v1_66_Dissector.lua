@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Investors Exchange
 --   Version: 1.66
---   Date: Tuesday, October 19, 2021
---   Model: "Iex.IexEquities.Tops.IexTp.v1.66"
+--   Publication: Tuesday, October 19, 2021
+--   Model: Iex.IexEquities.Tops.IexTp.v1.66
 --   Specification: IEX TOPS Specification v1.66.pdf
 --
 -- Script:

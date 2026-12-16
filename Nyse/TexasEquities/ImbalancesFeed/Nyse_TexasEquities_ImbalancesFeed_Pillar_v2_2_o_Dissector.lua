@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.2.o
 --   Since: 2.2.l
---   Date: Thursday, July 30, 2026
---   Model: "Nyse.TexasEquities.ImbalancesFeed.Pillar.v2.2.o"
+--   Publication: Thursday, July 30, 2026
+--   Model: Nyse.TexasEquities.ImbalancesFeed.Pillar.v2.2.o
 --   Specification: NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
 --
 -- Script:

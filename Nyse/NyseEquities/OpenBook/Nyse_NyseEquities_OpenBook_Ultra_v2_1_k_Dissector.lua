@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.1.k
 --   Since: 2.1
---   Date: Thursday, July 25, 2024
---   Model: "Nyse.NyseEquities.OpenBook.Ultra.v2.1.k"
+--   Publication: Thursday, July 25, 2024
+--   Model: Nyse.NyseEquities.OpenBook.Ultra.v2.1.k
 --   Specification: OpenBook_Ultra_Client_Specification.pdf
 --
 -- Script:

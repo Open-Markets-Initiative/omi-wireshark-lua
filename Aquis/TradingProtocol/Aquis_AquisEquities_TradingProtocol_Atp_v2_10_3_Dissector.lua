@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Aquis Exchange
 --   Version: 2.10.3
---   Date: Monday, October 3, 2022
---   Model: "Aquis.AquisEquities.TradingProtocol.Atp.v2.10.3"
+--   Publication: Monday, October 3, 2022
+--   Model: Aquis.AquisEquities.TradingProtocol.Atp.v2.10.3
 --   Specification: Aquis ATP Technical Specification v2.10.3.pdf
 --
 -- Script:

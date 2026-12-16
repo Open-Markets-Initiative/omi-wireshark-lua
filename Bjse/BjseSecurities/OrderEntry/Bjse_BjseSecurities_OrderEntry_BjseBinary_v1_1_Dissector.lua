@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Beijing Stock Exchange
 --   Version: 1.1
---   Date: Wednesday, December 31, 2025
---   Model: "Bjse.BjseSecurities.OrderEntry.BjseBinary.v1.1"
+--   Publication: Wednesday, December 31, 2025
+--   Model: Bjse.BjseSecurities.OrderEntry.BjseBinary.v1.1
 --   Specification: 20251231195243_5i45xtn5c6.pdf
 --
 -- Script:

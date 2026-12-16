@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 4.1
---   Date: Friday, June 5, 2020
---   Model: "Euronext.Optiq.OrderEntryGateway.Sbe.v4.1"
+--   Publication: Friday, June 5, 2020
+--   Model: Euronext.Optiq.OrderEntryGateway.Sbe.v4.1
 --
 -- Script:
 --   Compiler: 2.0

@@ -5,8 +5,8 @@
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.15
 --   Since: 1.0.9
---   Date: Thursday, March 1, 2018
---   Model: "Cboe.CfeFutures.MulticastTop.Pitch.v1.0.15"
+--   Publication: Thursday, March 1, 2018
+--   Model: Cboe.CfeFutures.MulticastTop.Pitch.v1.0.15
 --   Specification: CBOE_FUTURES_EXCHANGE_MULTICAST_TOP_SPECIFICATION.pdf
 --
 -- Script:

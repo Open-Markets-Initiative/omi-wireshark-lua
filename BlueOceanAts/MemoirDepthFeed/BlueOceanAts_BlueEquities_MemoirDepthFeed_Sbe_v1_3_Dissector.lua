@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Blue Ocean Technologies
 --   Version: 1.3
---   Date: Monday, September 1, 2025
---   Model: "BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3"
+--   Publication: Monday, September 1, 2025
+--   Model: BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3
 --   Specification: MEMOIR Depth Feed (v1.3).pdf
 --   Specification: Blue Ocean ATS UDP Protocol.pdf
 --

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Japan Exchange Group
 --   Version: 1.1
---   Date: Wednesday, November 20, 2024
---   Model: "Jpx.SseEquities.MarketByOrder.Flex.v1.1"
+--   Publication: Wednesday, November 20, 2024
+--   Model: Jpx.SseEquities.MarketByOrder.Flex.v1.1
 --   Specification: TSEarrowhead_FLEX_MarketbyOrderSpecifications_ver.1.1.pdf
 --
 -- Script:

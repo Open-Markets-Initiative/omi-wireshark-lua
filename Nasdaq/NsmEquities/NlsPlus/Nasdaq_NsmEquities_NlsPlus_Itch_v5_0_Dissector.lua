@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 5.0
---   Date: Wednesday, June 17, 2026
---   Model: "Nasdaq.NsmEquities.NlsPlus.Itch.v5.0"
+--   Publication: Wednesday, June 17, 2026
+--   Model: Nasdaq.NsmEquities.NlsPlus.Itch.v5.0
 --   Specification: NLSPlus5.0_vF.pdf
 --
 -- Script:

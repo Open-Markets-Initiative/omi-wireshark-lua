@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: TMX Group
 --   Version: 2.2
---   Date: Monday, April 17, 2023
---   Model: "Tmx.TsxAlpha.QuantumFeedLevel2.Xmt.v2.2"
+--   Publication: Monday, April 17, 2023
+--   Model: Tmx.TsxAlpha.QuantumFeedLevel2.Xmt.v2.2
 --   Specification: alpha_level_2_tmx_quantumfeed_business_message_specifications-v2-2-0.pdf
 --
 -- Script:

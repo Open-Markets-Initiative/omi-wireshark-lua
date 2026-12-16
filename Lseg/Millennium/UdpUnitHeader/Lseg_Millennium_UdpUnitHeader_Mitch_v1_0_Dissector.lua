@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: London Stock Exchange
 --   Version: 1.0
---   Date: Monday, January 1, 2018
---   Model: "Lseg.Millennium.UdpUnitHeader.Mitch.v1.0"
+--   Publication: Monday, January 1, 2018
+--   Model: Lseg.Millennium.UdpUnitHeader.Mitch.v1.0
 --   Specification: mit303issue119.pdf
 --
 -- Script:

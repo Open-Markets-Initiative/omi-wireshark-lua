@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 2.2
---   Date: Tuesday, April 28, 2026
---   Model: "Hkex.HkexDerivatives.Standard.Omd.v2.2"
+--   Publication: Tuesday, April 28, 2026
+--   Model: Hkex.HkexDerivatives.Standard.Omd.v2.2
 --   Specification: HKEX_OMD_Derivatives_Binary_Interface_Specifications_v2_2.pdf
 --
 -- Script:

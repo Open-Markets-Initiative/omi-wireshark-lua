@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.2
---   Date: Tuesday, April 7, 2020
---   Model: "Nasdaq.IseOptions.Otto.Ouch.v2.2"
+--   Publication: Tuesday, April 7, 2020
+--   Model: Nasdaq.IseOptions.Otto.Ouch.v2.2
 --   Specification: OTTO-v2.2.pdf
 --
 -- Script:

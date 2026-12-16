@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 1.1
---   Date: Wednesday, August 10, 2011
---   Model: "Nasdaq.PsxEquities.MatchView.AsciiItch.v1.1"
+--   Publication: Wednesday, August 10, 2011
+--   Model: Nasdaq.PsxEquities.MatchView.AsciiItch.v1.1
 --   Specification: PSXMatchView-v1_1.pdf
 --
 -- Script:

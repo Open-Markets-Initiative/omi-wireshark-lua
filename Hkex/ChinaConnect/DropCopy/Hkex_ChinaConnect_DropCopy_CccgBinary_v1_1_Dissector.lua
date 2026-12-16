@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Hong Kong Exchanges and Clearing
 --   Version: 1.1
---   Date: Friday, January 5, 2018
---   Model: "Hkex.ChinaConnect.DropCopy.CccgBinary.v1.1"
+--   Publication: Friday, January 5, 2018
+--   Model: Hkex.ChinaConnect.DropCopy.CccgBinary.v1.1
 --   Specification: HKEX_CCCG_Binary_Drop_Copy_Interface_Specifications_v1_1.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Moscow Exchange
 --   Version: 1.2
---   Date: Tuesday, October 20, 2026
---   Model: "Moex.Asts.InstrumentStatus.Simba.v1.2"
+--   Publication: Tuesday, October 20, 2026
+--   Model: Moex.Asts.InstrumentStatus.Simba.v1.2
 --   Specification: sbe_asts_marketdata_user_guide_eng_v_1.2.pdf
 --
 -- Script:

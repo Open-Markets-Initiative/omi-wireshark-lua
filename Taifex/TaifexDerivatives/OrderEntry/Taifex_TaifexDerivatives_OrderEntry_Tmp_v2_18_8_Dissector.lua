@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Taiwan Futures Exchange
 --   Version: 2.18.8
---   Date: Wednesday, March 18, 2026
---   Model: "Taifex.TaifexDerivatives.OrderEntry.Tmp.v2.18.8"
+--   Publication: Wednesday, March 18, 2026
+--   Model: Taifex.TaifexDerivatives.OrderEntry.Tmp.v2.18.8
 --   Specification: Taifex_TCPIP_TMP_v2.18.8.pdf
 --
 -- Script:

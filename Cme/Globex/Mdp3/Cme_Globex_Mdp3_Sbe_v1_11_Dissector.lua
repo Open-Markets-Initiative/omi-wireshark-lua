@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: CME Group
 --   Version: 1.11
---   Date: Tuesday, March 3, 2020
---   Model: "Cme.Globex.Mdp3.Sbe.v1.11"
+--   Publication: Tuesday, March 3, 2020
+--   Model: Cme.Globex.Mdp3.Sbe.v1.11
 --
 -- Script:
 --   Compiler: 2.0

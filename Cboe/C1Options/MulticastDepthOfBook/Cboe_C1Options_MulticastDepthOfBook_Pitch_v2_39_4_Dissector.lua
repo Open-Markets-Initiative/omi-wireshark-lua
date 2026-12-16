@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 2.39.4
---   Date: Tuesday, August 21, 2018
---   Model: "Cboe.C1Options.MulticastDepthOfBook.Pitch.v2.39.4"
+--   Publication: Tuesday, August 21, 2018
+--   Model: Cboe.C1Options.MulticastDepthOfBook.Pitch.v2.39.4
 --   Specification: BATS US Equities Options Multicast PITCH Specification.pdf
 --
 -- Script:

@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.15.13
---   Date: Monday, April 21, 2025
---   Model: "Cboe.BzxEquities.TcpDepthOfBook.AsciiPitch.v1.15.13"
+--   Publication: Monday, April 21, 2025
+--   Model: Cboe.BzxEquities.TcpDepthOfBook.AsciiPitch.v1.15.13
 --   Specification: Cboe Titanium U.S. Equities TCP Depth of Book (PITCH) Specification (1.15.14 2026-03-23).pdf
 --
 -- Script:

@@ -5,8 +5,8 @@
 --   Organization: Investors Exchange
 --   Version: 1.05
 --   Since: 1.02
---   Date: Friday, August 21, 2026
---   Model: "Iex.IexEquities.DeepPlus.IexTp.v1.05"
+--   Publication: Friday, August 21, 2026
+--   Model: Iex.IexEquities.DeepPlus.IexTp.v1.05
 --   Specification: IEX DEEP+ Specification v1.05.pdf
 --
 -- Script:

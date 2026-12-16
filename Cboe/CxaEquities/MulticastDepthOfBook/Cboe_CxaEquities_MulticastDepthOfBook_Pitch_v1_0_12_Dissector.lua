@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.12
---   Date: Friday, March 21, 2025
---   Model: "Cboe.CxaEquities.MulticastDepthOfBook.Pitch.v1.0.12"
+--   Publication: Friday, March 21, 2025
+--   Model: Cboe.CxaEquities.MulticastDepthOfBook.Pitch.v1.0.12
 --   Specification: CXA_Multicast_PITCH_Specification.pdf
 --
 -- Script:

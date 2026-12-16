@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0
---   Date: Sunday, September 20, 2015
---   Model: "Cboe.Pitch.SequencedUnitHeader.Udp.v1.0"
+--   Publication: Sunday, September 20, 2015
+--   Model: Cboe.Pitch.SequencedUnitHeader.Udp.v1.0
 --
 -- Script:
 --   Compiler: 2.0

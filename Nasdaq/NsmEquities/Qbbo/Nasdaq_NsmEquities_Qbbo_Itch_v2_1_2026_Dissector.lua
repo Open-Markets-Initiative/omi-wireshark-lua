@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
 --   Version: 2.1.2026
---   Date: Thursday, June 11, 2026
---   Model: "Nasdaq.NsmEquities.Qbbo.Itch.v2.1.2026"
+--   Publication: Thursday, June 11, 2026
+--   Model: Nasdaq.NsmEquities.Qbbo.Itch.v2.1.2026
 --   Specification: 6-11-26_NQ_QBBO_Specification_1.pdf
 --
 -- Script:

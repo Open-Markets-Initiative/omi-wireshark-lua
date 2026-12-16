@@ -4,8 +4,8 @@
 -- Protocol:
 --   Organization: Euronext
 --   Version: 5.56
---   Date: Monday, January 1, 2024
---   Model: "Euronext.Optiq.DropCopyGateway.Sbe.v5.56"
+--   Publication: Monday, January 1, 2024
+--   Model: Euronext.Optiq.DropCopyGateway.Sbe.v5.56
 --
 -- Script:
 --   Compiler: 2.0

@@ -5,8 +5,8 @@
 --   Organization: New York Stock Exchange
 --   Version: 2.5.g
 --   Since: 2.5.d
---   Date: Thursday, October 23, 2025
---   Model: "Nyse.NyseEquities.IntegratedFeedRequest.Pillar.v2.5.g"
+--   Publication: Thursday, October 23, 2025
+--   Model: Nyse.NyseEquities.IntegratedFeedRequest.Pillar.v2.5.g
 --   Specification: NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
 --
 -- Script:
