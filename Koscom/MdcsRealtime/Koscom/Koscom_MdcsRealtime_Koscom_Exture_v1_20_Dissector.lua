@@ -237,7 +237,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_type_category = Proto
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_value = ProtoField.new("Trading Value", "koscom.mdcsrealtime.koscom.exture.v1.20.tradingvalue", ftypes.UINT64, nil, nil, nil, "Accumulated trading value (12 ASCII digits). Unit: 1,000,000 KRW.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_volume_long = ProtoField.new("Trading Volume Long", "koscom.mdcsrealtime.koscom.exture.v1.20.tradingvolumelong", ftypes.UINT64, nil, nil, nil, "Accumulated trading volume (12 ASCII digits). Unit: 1,000 shares.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_volume_short = ProtoField.new("Trading Volume Short", "koscom.mdcsrealtime.koscom.exture.v1.20.tradingvolumeshort", ftypes.UINT64, nil, nil, nil, "Trading volume for each issue.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.type = ProtoField.new("Type", "koscom.mdcsrealtime.koscom.exture.v1.20.type", ftypes.STRING, nil, nil, nil, "1:trading halt 2: lift after trading halt.")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.type_ = ProtoField.new("Type", "koscom.mdcsrealtime.koscom.exture.v1.20.type", ftypes.STRING, nil, nil, nil, "1:trading halt 2: lift after trading halt.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.upper_limit_price_after_action = ProtoField.new("Upper Limit Price After Action", "koscom.mdcsrealtime.koscom.exture.v1.20.upperlimitpriceafteraction", ftypes.UINT32, nil, nil, nil, "Unit: KRW (in case that data type is not 01, then \"0\").")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.upper_limit_price_before_action = ProtoField.new("Upper Limit Price Before Action", "koscom.mdcsrealtime.koscom.exture.v1.20.upperlimitpricebeforeaction", ftypes.UINT32, nil, nil, nil, "Unit: KRW (in case that data type is not 01, then \"0\").")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.volume = ProtoField.new("Volume", "koscom.mdcsrealtime.koscom.exture.v1.20.volume", ftypes.UINT64, nil, nil, nil, "Unit: 1 KRW, 1 USD, 1 YEN, 1 EURO, 1 CNY, 1 GBP, 1 HKD, 1 AUD, 1 SGD, miscellaneous.")
@@ -8022,32 +8022,32 @@ end
 -----------------------------------------------------------------------
 -- Type: 1:trading halt 2: lift after trading halt.
 
-koscom_mdcsrealtime_koscom_exture_v1_20.type = {}
+koscom_mdcsrealtime_koscom_exture_v1_20.type_ = {}
 
 -- Size: Type
-koscom_mdcsrealtime_koscom_exture_v1_20.type.size = 1
+koscom_mdcsrealtime_koscom_exture_v1_20.type_.size = 1
 
 -- Parse: Type
-koscom_mdcsrealtime_koscom_exture_v1_20.type.parse = TvbRange.string
+koscom_mdcsrealtime_koscom_exture_v1_20.type_.parse = TvbRange.string
 
 -- Display: Type
-koscom_mdcsrealtime_koscom_exture_v1_20.type.labels = {
+koscom_mdcsrealtime_koscom_exture_v1_20.type_.labels = {
   ["1"] = "Type: Trading Halt (1)",
   ["2"] = "Type: Lift After Trading Halt (2)",
 }
 
-koscom_mdcsrealtime_koscom_exture_v1_20.type.display = function(value)
-  return koscom_mdcsrealtime_koscom_exture_v1_20.type.labels[value] or "Type: Unknown("..value..")"
+koscom_mdcsrealtime_koscom_exture_v1_20.type_.display = function(value)
+  return koscom_mdcsrealtime_koscom_exture_v1_20.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-koscom_mdcsrealtime_koscom_exture_v1_20.type.dissect = function(buffer, offset, packet, parent)
-  local length = koscom_mdcsrealtime_koscom_exture_v1_20.type.size
+koscom_mdcsrealtime_koscom_exture_v1_20.type_.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_koscom_exture_v1_20.type_.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_koscom_exture_v1_20.type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
-  local display = koscom_mdcsrealtime_koscom_exture_v1_20.type.display(value, buffer, offset, packet, parent)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.type_.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local display = koscom_mdcsrealtime_koscom_exture_v1_20.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.type, range, value, display)
+  tree.add(parent, omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -11089,7 +11089,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_market_operation_message = {}
 koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_market_operation_message.size =
   koscom_mdcsrealtime_koscom_exture_v1_20.isin.size + 
   koscom_mdcsrealtime_koscom_exture_v1_20.data_seq_number.size + 
-  koscom_mdcsrealtime_koscom_exture_v1_20.type.size + 
+  koscom_mdcsrealtime_koscom_exture_v1_20.type_.size + 
   koscom_mdcsrealtime_koscom_exture_v1_20.reason.size + 
   koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.size + 
   koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.size
@@ -11110,7 +11110,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_market_operation_message.fields = 
   index, data_seq_number = koscom_mdcsrealtime_koscom_exture_v1_20.data_seq_number.dissect(buffer, index, packet, parent)
 
   -- Type: String
-  index, type = koscom_mdcsrealtime_koscom_exture_v1_20.type.dissect(buffer, index, packet, parent)
+  index, type_ = koscom_mdcsrealtime_koscom_exture_v1_20.type_.dissect(buffer, index, packet, parent)
 
   -- Reason: String
   index, reason = koscom_mdcsrealtime_koscom_exture_v1_20.reason.dissect(buffer, index, packet, parent)

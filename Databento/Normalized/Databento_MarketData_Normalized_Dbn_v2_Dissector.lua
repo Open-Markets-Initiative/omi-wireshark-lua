@@ -1523,7 +1523,10 @@ databento_marketdata_normalized_dbn_v2.end_date.parse = TvbRange.le_uint
 
 -- Display: End Date
 databento_marketdata_normalized_dbn_v2.end_date.display = function(value)
-  return "End Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("End Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: End Date
@@ -4722,7 +4725,10 @@ databento_marketdata_normalized_dbn_v2.start_date.parse = TvbRange.le_uint
 
 -- Display: Start Date
 databento_marketdata_normalized_dbn_v2.start_date.display = function(value)
-  return "Start Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Start Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Start Date
@@ -5536,7 +5542,7 @@ databento_marketdata_normalized_dbn_v2.trading_reference_date.parse = TvbRange.l
 
 -- Display: Trading Reference Date
 databento_marketdata_normalized_dbn_v2.trading_reference_date.display = function(value)
-  return "Trading Reference Date: "..value
+  return string.format("Trading Reference Date: %s", os.date("!%Y-%m-%d", value * 86400))
 end
 
 -- Dissect: Trading Reference Date

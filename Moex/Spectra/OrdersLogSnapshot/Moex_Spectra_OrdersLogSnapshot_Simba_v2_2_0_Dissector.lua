@@ -54,7 +54,6 @@ omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.incremental_packet = Prot
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.ioc = ProtoField.new("Ioc", "moex.spectra.orderslogsnapshot.simba.v2.2.0.ioc", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000002)
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.last_fragment = ProtoField.new("Last Fragment", "moex.spectra.orderslogsnapshot.simba.v2.2.0.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.last_msg_seq_num_processed = ProtoField.new("Last Msg Seq Num Processed", "moex.spectra.orderslogsnapshot.simba.v2.2.0.lastmsgseqnumprocessed", ftypes.UINT32, nil, nil, nil, "LastMsgSeqNumProcessed")
-omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogsnapshot.simba.v2.2.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.mass_cancel = ProtoField.new("Mass Cancel", "moex.spectra.orderslogsnapshot.simba.v2.2.0.masscancel", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000400000, "MassCancel")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.md_entry_id_optional = ProtoField.new("Md Entry Id Optional", "moex.spectra.orderslogsnapshot.simba.v2.2.0.mdentryidoptional", ftypes.INT64, nil, nil, nil, "Order ID")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.md_entry_px_optional = ProtoField.new("Md Entry Px Optional", "moex.spectra.orderslogsnapshot.simba.v2.2.0.mdentrypxoptional", ftypes.DOUBLE, nil, nil, nil, "MDEntryPx")
@@ -104,6 +103,7 @@ omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.unused_bits_59_to_60 = Pr
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.version = ProtoField.new("Version", "moex.spectra.orderslogsnapshot.simba.v2.2.0.version", ftypes.UINT16, nil, nil, nil, "Message schema version")
 
 -- Moex Spectra OrdersLogSnapshot Simba 2.2.0 Framing
+omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogsnapshot.simba.v2.2.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.message = ProtoField.new("Message", "moex.spectra.orderslogsnapshot.simba.v2.2.0.message", ftypes.STRING, nil, nil, nil, "Moex Simba Market Data Message")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.sbe_header = ProtoField.new("Sbe Header", "moex.spectra.orderslogsnapshot.simba.v2.2.0.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.udp_packet = ProtoField.new("Udp Packet", "moex.spectra.orderslogsnapshot.simba.v2.2.0.udppacket", ftypes.STRING, nil, nil, nil, "Moex Simba Snapshot Packet")
@@ -1456,7 +1456,7 @@ end
 
 -- Dissect: Message
 moex_spectra_orderslogsnapshot_simba_v2_2_0.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.message, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v2_2_0.message.fields(buffer, offset, packet, parent)
@@ -1549,7 +1549,7 @@ moex_spectra_orderslogsnapshot_simba_v2_2_0.msg_flags.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_spectra_orderslogsnapshot_simba_v2_2_0.market_data_packet_header = {}
 
@@ -1586,7 +1586,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_spectra_orderslogsnapshot_simba_v2_2_0.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogsnapshot_simba_v2_2_0.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogsnapshot_simba_v2_2_0.market_data_packet_header.fields(buffer, offset, packet, parent)

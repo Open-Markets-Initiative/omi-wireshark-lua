@@ -67,7 +67,7 @@ omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.number_of_matching_engin
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.opening_time = ProtoField.new("Opening Time", "miax.pearlequities.depthofmarket.mach.v1.3.b.openingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 09:30:00.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_execution_flags = ProtoField.new("Order Execution Flags", "miax.pearlequities.depthofmarket.mach.v1.3.b.orderexecutionflags", ftypes.STRING, nil, nil, nil, "Order Execution flags. Bit 0 indicates SIP reportability; bit 1 indicates Traded Against Retail; bits 2-7 are reserved.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_id = ProtoField.new("Order Id", "miax.pearlequities.depthofmarket.mach.v1.3.b.orderid", ftypes.UINT64, nil, nil, nil, "Matching engine assigned Order ID.")
-omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_position = ProtoField.new("Order Position", "miax.pearlequities.depthofmarket.mach.v1.3.b.orderposition", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "0 - Order kept its position in the book; 1 - Order lost its position in the book.")
+omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_position = ProtoField.new("Order Position", "miax.pearlequities.depthofmarket.mach.v1.3.b.orderposition", ftypes.UINT8, {[0]="Kept Position", [1]="Lost Position"}, base.DEC, 0x01, "0 - Order kept its position in the book; 1 - Order lost its position in the book.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_side = ProtoField.new("Order Side", "miax.pearlequities.depthofmarket.mach.v1.3.b.orderside", ftypes.STRING, nil, nil, nil, "Side of order. B - Buy, S - Sell.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.price = ProtoField.new("Price", "miax.pearlequities.depthofmarket.mach.v1.3.b.price", ftypes.DOUBLE, nil, nil, nil, "Displayed price.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.primary_market_code = ProtoField.new("Primary Market Code", "miax.pearlequities.depthofmarket.mach.v1.3.b.primarymarketcode", ftypes.STRING, nil, nil, nil, "Primary listing exchange code for the security.")
@@ -3395,7 +3395,7 @@ end
 -- Dissect Bit Fields: Modify Order Flags
 miax_pearlequities_depthofmarket_mach_v1_3_b.modify_order_flags.bits = function(range, value, packet, parent)
 
-  -- Order Position: 1 Bit
+  -- Order Position: 1 Bit Enum with 2 values
   tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.order_position, range, value)
 
   -- Reserved 7: 7 Bit

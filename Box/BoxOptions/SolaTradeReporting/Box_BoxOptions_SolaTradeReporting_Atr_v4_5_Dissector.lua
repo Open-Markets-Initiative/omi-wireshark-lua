@@ -741,7 +741,11 @@ box_boxoptions_solatradereporting_atr_v4_5.expiration_date.size = 6
 
 -- Display: Expiration Date
 box_boxoptions_solatradereporting_atr_v4_5.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  if #value < 6 then
+    return "Expiration Date: "..value
+  end
+
+  return "Expiration Date: 20"..value:sub(1, 2).."-"..value:sub(3, 4).."-"..value:sub(5, 6)
 end
 
 -- Dissect: Expiration Date

@@ -37,7 +37,7 @@ local jpx_tseequities_tostnet_flex_v19_5 = {}
 -----------------------------------------------------------------------
 
 -- Jpx TseEquities ToSTNeT Flex 19.5 Fields
-omi_jpx_tseequities_tostnet_flex_v19_5.fields.blank_issue_code = ProtoField.new("Blank Issue Code", "jpx.tseequities.tostnet.flex.v19.5.blankissuecode", ftypes.STRING, nil, nil, nil, "Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7) sets to spaces. The twelve bytes are on the wire either way, so they are read rather than skipped.")
+omi_jpx_tseequities_tostnet_flex_v19_5.fields.blank_issue_code = ProtoField.new("Blank Issue Code", "jpx.tseequities.tostnet.flex.v19.5.blankissuecode", ftypes.STRING, nil, nil, nil, "Issue Code of a Control, Index or Statistics Message or of ToSTNeT market information, set to spaces.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.cb_issue_code = ProtoField.new("CB Issue Code", "jpx.tseequities.tostnet.flex.v19.5.cbissuecode", ftypes.STRING, nil, nil, nil, "Issue Code layout used when Issue Classification Large Classification is 02 CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with right-align.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.cb_proper_name_code = ProtoField.new("CB Proper Name Code", "jpx.tseequities.tostnet.flex.v19.5.cbpropernamecode", ftypes.STRING, nil, nil, nil, "Proper Name Code.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.cb_reserved_code = ProtoField.new("CB Reserved Code", "jpx.tseequities.tostnet.flex.v19.5.cbreservedcode", ftypes.STRING, nil, nil, nil, "Reserved Code.")
@@ -58,6 +58,7 @@ omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_serial_no = ProtoField.new
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_type = ProtoField.new("Message Type", "jpx.tseequities.tostnet.flex.v19.5.messagetype", ftypes.STRING, nil, nil, nil, "Large Classification indicates Message Type, and Medium Classification indicates details and other information")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_type_large_classification = ProtoField.new("Message Type Large Classification", "jpx.tseequities.tostnet.flex.v19.5.messagetypelargeclassification", ftypes.STRING, nil, nil, nil, "Large Classification indicates Message Type.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.multicast_group_number = ProtoField.new("Multicast Group Number", "jpx.tseequities.tostnet.flex.v19.5.multicastgroupnumber", ftypes.UINT16, nil, nil, nil, "Multicast group number, set in the first to third byte of the Message Serial No.")
+omi_jpx_tseequities_tostnet_flex_v19_5.fields.other_issue_code = ProtoField.new("Other Issue Code", "jpx.tseequities.tostnet.flex.v19.5.otherissuecode", ftypes.STRING, nil, nil, nil, "Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does not list.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.other_medium_classification = ProtoField.new("Other Medium Classification", "jpx.tseequities.tostnet.flex.v19.5.othermediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of a Message Type whose Large Classification 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than skipped.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.precise_time = ProtoField.new("Precise Time", "jpx.tseequities.tostnet.flex.v19.5.precisetime", ftypes.STRING, nil, nil, nil, "Indicates the time at which the trade was established.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.price = ProtoField.new("Price", "jpx.tseequities.tostnet.flex.v19.5.price", ftypes.STRING)
@@ -236,9 +237,8 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
--- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
--- skipped.
+-- Blank Issue Code: Issue Code of a Control, Index or Statistics Message or of ToSTNeT market
+-- information, set to spaces.
 
 jpx_tseequities_tostnet_flex_v19_5.blank_issue_code = {}
 
@@ -836,6 +836,32 @@ jpx_tseequities_tostnet_flex_v19_5.multicast_group_number.dissect = function(buf
   local display = jpx_tseequities_tostnet_flex_v19_5.multicast_group_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_jpx_tseequities_tostnet_flex_v19_5.fields.multicast_group_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Other Issue Code: Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does
+-- not list.
+
+jpx_tseequities_tostnet_flex_v19_5.other_issue_code = {}
+
+-- Size: Other Issue Code
+jpx_tseequities_tostnet_flex_v19_5.other_issue_code.size = 12
+
+-- Display: Other Issue Code
+jpx_tseequities_tostnet_flex_v19_5.other_issue_code.display = function(value)
+  return "Other Issue Code: "..value
+end
+
+-- Dissect: Other Issue Code
+jpx_tseequities_tostnet_flex_v19_5.other_issue_code.dissect = function(buffer, offset, packet, parent)
+  local length = jpx_tseequities_tostnet_flex_v19_5.other_issue_code.size
+  local range = buffer(offset, length)
+  local value = trim_left_spaces(range:string())
+  local display = jpx_tseequities_tostnet_flex_v19_5.other_issue_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_jpx_tseequities_tostnet_flex_v19_5.fields.other_issue_code, range, value, display)
 
   return offset + length, value
 end
@@ -2369,6 +2395,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_code.size = 12
 jpx_tseequities_tostnet_flex_v19_5.issue_code.dispatch = {
   ["01"] = jpx_tseequities_tostnet_flex_v19_5.stock_issue_code.dissect,
   ["02"] = jpx_tseequities_tostnet_flex_v19_5.cb_issue_code.dissect,
+  ["  "] = jpx_tseequities_tostnet_flex_v19_5.blank_issue_code.dissect,
 }
 
 -- Dissect: Issue Code
@@ -2378,8 +2405,8 @@ jpx_tseequities_tostnet_flex_v19_5.issue_code.dissect = function(buffer, offset,
     return dissect(buffer, offset, packet, parent)
   end
 
-  -- Dissect Blank Issue Code
-  return jpx_tseequities_tostnet_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
+  -- Dissect Other Issue Code
+  return jpx_tseequities_tostnet_flex_v19_5.other_issue_code.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -2596,7 +2623,7 @@ jpx_tseequities_tostnet_flex_v19_5.service_header.fields = function(buffer, offs
   -- Dependency element: Issue Classification Large Classification
   local issue_classification_large_classification = trim_right_spaces(buffer(index - 4, 2):string())
 
-  -- Issue Code: Runtime Type with 3 branches
+  -- Issue Code: Runtime Type with 4 branches
   index = jpx_tseequities_tostnet_flex_v19_5.issue_code.dissect(buffer, index, packet, parent, issue_classification_large_classification)
 
   return index

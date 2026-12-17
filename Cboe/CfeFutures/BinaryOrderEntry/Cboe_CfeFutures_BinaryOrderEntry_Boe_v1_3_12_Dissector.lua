@@ -2072,7 +2072,7 @@ omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_restatement_bit
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_restatement_bitfield_9_marketing_fee_code = ProtoField.new("Variance Restatement Bitfield 9 Marketing Fee Code", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.variancerestatementbitfield9marketingfeecode", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_restatement_bitfield_9_order_category = ProtoField.new("Variance Restatement Bitfield 9 Order Category", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.variancerestatementbitfield9ordercategory", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.variance_restatement_bitfield_9_target_party_id = ProtoField.new("Variance Restatement Bitfield 9 Target Party Id", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.variancerestatementbitfield9targetpartyid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
-omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.working_price = ProtoField.new("Working Price", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.workingprice", ftypes.UINT64, nil, nil, nil, "New working price")
+omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.working_price = ProtoField.new("Working Price", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.workingprice", ftypes.DOUBLE, nil, nil, nil, "New working price")
 
 -- Cboe CfeFutures BinaryOrderEntry Boe 1.3.12 Framing
 omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.message_header = ProtoField.new("Message Header", "cboe.cfefutures.binaryorderentry.boe.v1.3.12.messageheader", ftypes.STRING, nil, nil, nil, "10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA 0xBA.")
@@ -7046,18 +7046,24 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price = {}
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.size = 8
 
 -- Parse: Working Price
-cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.parse = TvbRange.le_uint64
+cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.parse = TvbRange.le_int64
 
 -- Display: Working Price
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.display = function(value)
   return "Working Price: "..value
 end
 
+-- Translate: Working Price
+cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Working Price
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.size
   local range = buffer(offset, length)
-  local value = cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.parse(range)
+  local raw = cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.parse(range)
+  local value = cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.translate(raw)
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe_v1_3_12.fields.working_price, range, value, display)

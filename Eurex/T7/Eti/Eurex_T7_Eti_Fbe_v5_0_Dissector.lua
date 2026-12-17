@@ -13712,23 +13712,31 @@ eurex_t7_eti_fbe_v5_0.tes_upload_broadcast.fields = function(buffer, offset, pac
   end
 
   -- Repeating: Side Alloc Ext Grp Comp
-  for side_alloc_ext_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_ext_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_ext_grp_comp.dissect(buffer, index, packet, parent, side_alloc_ext_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_ext_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_ext_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_ext_grp_comp.dissect(buffer, index, packet, parent, side_alloc_ext_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Event Grp Comp
-  for instrument_event_grp_comp_index = 1, no_events do
-    index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for instrument_event_grp_comp_index = 1, no_events do
+      index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Attribute Grp Comp
-  for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
-    index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+  if no_instr_attrib ~= 0xFF then
+    for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
+      index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+    end
   end
 
   -- Repeating: Underlying Stip Grp Comp
-  for underlying_stip_grp_comp_index = 1, no_underlying_stips do
-    index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+  if no_underlying_stips ~= 0xFF then
+    for underlying_stip_grp_comp_index = 1, no_underlying_stips do
+      index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+    end
   end
 
   return index
@@ -14488,23 +14496,31 @@ eurex_t7_eti_fbe_v5_0.tes_broadcast.fields = function(buffer, offset, packet, pa
   end
 
   -- Repeating: Side Alloc Grp Bc Comp
-  for side_alloc_grp_bc_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_bc_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_bc_comp.dissect(buffer, index, packet, parent, side_alloc_grp_bc_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_bc_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_bc_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_bc_comp.dissect(buffer, index, packet, parent, side_alloc_grp_bc_comp_index)
+    end
   end
 
   -- Repeating: Instrument Event Grp Comp
-  for instrument_event_grp_comp_index = 1, no_events do
-    index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for instrument_event_grp_comp_index = 1, no_events do
+      index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Attribute Grp Comp
-  for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
-    index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+  if no_instr_attrib ~= 0xFF then
+    for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
+      index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+    end
   end
 
   -- Repeating: Underlying Stip Grp Comp
-  for underlying_stip_grp_comp_index = 1, no_underlying_stips do
-    index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+  if no_underlying_stips ~= 0xFF then
+    for underlying_stip_grp_comp_index = 1, no_underlying_stips do
+      index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+    end
   end
 
   return index
@@ -14733,18 +14749,24 @@ eurex_t7_eti_fbe_v5_0.tes_approve_broadcast.fields = function(buffer, offset, pa
   end
 
   -- Repeating: Instrument Event Grp Comp
-  for instrument_event_grp_comp_index = 1, no_events do
-    index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for instrument_event_grp_comp_index = 1, no_events do
+      index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Attribute Grp Comp
-  for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
-    index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+  if no_instr_attrib ~= 0xFF then
+    for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
+      index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+    end
   end
 
   -- Repeating: Underlying Stip Grp Comp
-  for underlying_stip_grp_comp_index = 1, no_underlying_stips do
-    index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+  if no_underlying_stips ~= 0xFF then
+    for underlying_stip_grp_comp_index = 1, no_underlying_stips do
+      index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+    end
   end
 
   return index
@@ -15374,7 +15396,9 @@ eurex_t7_eti_fbe_v5_0.reject.fields = function(buffer, offset, packet, parent, s
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -15691,13 +15715,17 @@ eurex_t7_eti_fbe_v5_0.quote_execution_report.fields = function(buffer, offset, p
   end
 
   -- Repeating: Quote Event Grp Comp
-  for quote_event_grp_comp_index = 1, no_quote_events do
-    index, quote_event_grp_comp = eurex_t7_eti_fbe_v5_0.quote_event_grp_comp.dissect(buffer, index, packet, parent, quote_event_grp_comp_index)
+  if no_quote_events ~= 0xFF then
+    for quote_event_grp_comp_index = 1, no_quote_events do
+      index, quote_event_grp_comp = eurex_t7_eti_fbe_v5_0.quote_event_grp_comp.dissect(buffer, index, packet, parent, quote_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Quote Leg Exec Grp Comp
-  for quote_leg_exec_grp_comp_index = 1, no_leg_execs do
-    index, quote_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.quote_leg_exec_grp_comp.dissect(buffer, index, packet, parent, quote_leg_exec_grp_comp_index)
+  if no_leg_execs ~= 0xFFFF then
+    for quote_leg_exec_grp_comp_index = 1, no_leg_execs do
+      index, quote_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.quote_leg_exec_grp_comp.dissect(buffer, index, packet, parent, quote_leg_exec_grp_comp_index)
+    end
   end
 
   return index
@@ -15821,8 +15849,10 @@ eurex_t7_eti_fbe_v5_0.quote_activation_response.fields = function(buffer, offset
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -15916,8 +15946,10 @@ eurex_t7_eti_fbe_v5_0.quote_activation_notification.fields = function(buffer, of
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -16456,13 +16488,17 @@ eurex_t7_eti_fbe_v5_0.order_exec_response.fields = function(buffer, offset, pack
   end
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrmnt Leg Exec Grp Comp
-  for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
-    index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+  if no_leg_execs ~= 0xFFFF then
+    for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
+      index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+    end
   end
 
   return index
@@ -16739,18 +16775,24 @@ eurex_t7_eti_fbe_v5_0.order_exec_report_broadcast.fields = function(buffer, offs
   end
 
   -- Repeating: Leg Ord Grp Comp
-  for leg_ord_grp_comp_index = 1, no_legs do
-    index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+  if no_legs ~= 0xFF then
+    for leg_ord_grp_comp_index = 1, no_legs do
+      index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+    end
   end
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrmnt Leg Exec Grp Comp
-  for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
-    index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+  if no_leg_execs ~= 0xFFFF then
+    for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
+      index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+    end
   end
 
   return index
@@ -16874,13 +16916,17 @@ eurex_t7_eti_fbe_v5_0.order_exec_notification.fields = function(buffer, offset, 
   end
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_eti_fbe_v5_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrmnt Leg Exec Grp Comp
-  for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
-    index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+  if no_leg_execs ~= 0xFFFF then
+    for instrmnt_leg_exec_grp_comp_index = 1, no_leg_execs do
+      index, instrmnt_leg_exec_grp_comp = eurex_t7_eti_fbe_v5_0.instrmnt_leg_exec_grp_comp.dissect(buffer, index, packet, parent, instrmnt_leg_exec_grp_comp_index)
+    end
   end
 
   return index
@@ -16959,7 +17005,9 @@ eurex_t7_eti_fbe_v5_0.news_broadcast.fields = function(buffer, offset, packet, p
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -17543,8 +17591,10 @@ eurex_t7_eti_fbe_v5_0.mass_quote_response.fields = function(buffer, offset, pack
   end
 
   -- Repeating: Quote Entry Ack Grp Comp
-  for quote_entry_ack_grp_comp_index = 1, no_quote_entries do
-    index, quote_entry_ack_grp_comp = eurex_t7_eti_fbe_v5_0.quote_entry_ack_grp_comp.dissect(buffer, index, packet, parent, quote_entry_ack_grp_comp_index)
+  if no_quote_entries ~= 0xFF then
+    for quote_entry_ack_grp_comp_index = 1, no_quote_entries do
+      index, quote_entry_ack_grp_comp = eurex_t7_eti_fbe_v5_0.quote_entry_ack_grp_comp.dissect(buffer, index, packet, parent, quote_entry_ack_grp_comp_index)
+    end
   end
 
   return index
@@ -17834,7 +17884,9 @@ eurex_t7_eti_fbe_v5_0.legal_notification_broadcast.fields = function(buffer, off
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -17995,8 +18047,10 @@ eurex_t7_eti_fbe_v5_0.inquire_user_response.fields = function(buffer, offset, pa
   end
 
   -- Repeating: Party Details Grp Comp
-  for party_details_grp_comp_index = 1, no_party_details do
-    index, party_details_grp_comp = eurex_t7_eti_fbe_v5_0.party_details_grp_comp.dissect(buffer, index, packet, parent, party_details_grp_comp_index)
+  if no_party_details ~= 0xFFFF then
+    for party_details_grp_comp_index = 1, no_party_details do
+      index, party_details_grp_comp = eurex_t7_eti_fbe_v5_0.party_details_grp_comp.dissect(buffer, index, packet, parent, party_details_grp_comp_index)
+    end
   end
 
   return index
@@ -18133,8 +18187,10 @@ eurex_t7_eti_fbe_v5_0.inquire_session_list_response.fields = function(buffer, of
   end
 
   -- Repeating: Sessions Grp Comp
-  for sessions_grp_comp_index = 1, no_sessions do
-    index, sessions_grp_comp = eurex_t7_eti_fbe_v5_0.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+  if no_sessions ~= 0xFFFF then
+    for sessions_grp_comp_index = 1, no_sessions do
+      index, sessions_grp_comp = eurex_t7_eti_fbe_v5_0.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+    end
   end
 
   return index
@@ -18289,8 +18345,10 @@ eurex_t7_eti_fbe_v5_0.inquire_mm_parameter_response.fields = function(buffer, of
   end
 
   -- Repeating: Mm Parameter Grp Comp
-  for mm_parameter_grp_comp_index = 1, no_mm_parameters do
-    index, mm_parameter_grp_comp = eurex_t7_eti_fbe_v5_0.mm_parameter_grp_comp.dissect(buffer, index, packet, parent, mm_parameter_grp_comp_index)
+  if no_mm_parameters ~= 0xFF then
+    for mm_parameter_grp_comp_index = 1, no_mm_parameters do
+      index, mm_parameter_grp_comp = eurex_t7_eti_fbe_v5_0.mm_parameter_grp_comp.dissect(buffer, index, packet, parent, mm_parameter_grp_comp_index)
+    end
   end
 
   return index
@@ -18458,8 +18516,10 @@ eurex_t7_eti_fbe_v5_0.inquire_enrichment_rule_id_list_response.fields = function
   end
 
   -- Repeating: Enrichment Rules Grp Comp
-  for enrichment_rules_grp_comp_index = 1, no_enrichment_rules do
-    index, enrichment_rules_grp_comp = eurex_t7_eti_fbe_v5_0.enrichment_rules_grp_comp.dissect(buffer, index, packet, parent, enrichment_rules_grp_comp_index)
+  if no_enrichment_rules ~= 0xFFFF then
+    for enrichment_rules_grp_comp_index = 1, no_enrichment_rules do
+      index, enrichment_rules_grp_comp = eurex_t7_eti_fbe_v5_0.enrichment_rules_grp_comp.dissect(buffer, index, packet, parent, enrichment_rules_grp_comp_index)
+    end
   end
 
   return index
@@ -18688,7 +18748,9 @@ eurex_t7_eti_fbe_v5_0.forced_user_logout_notification.fields = function(buffer, 
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -18774,7 +18836,9 @@ eurex_t7_eti_fbe_v5_0.forced_logout_notification.fields = function(buffer, offse
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -19172,8 +19236,10 @@ eurex_t7_eti_fbe_v5_0.delete_all_quote_response.fields = function(buffer, offset
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -19273,8 +19339,10 @@ eurex_t7_eti_fbe_v5_0.delete_all_quote_broadcast.fields = function(buffer, offse
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -19402,8 +19470,10 @@ eurex_t7_eti_fbe_v5_0.delete_all_order_response.fields = function(buffer, offset
   end
 
   -- Repeating: Not Affected Orders Grp Comp
-  for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
-    index, not_affected_orders_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+  if no_not_affected_orders ~= 0xFFFF then
+    for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
+      index, not_affected_orders_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+    end
   end
 
   return index
@@ -19652,8 +19722,10 @@ eurex_t7_eti_fbe_v5_0.delete_all_order_broadcast.fields = function(buffer, offse
   end
 
   -- Repeating: Not Affected Orders Grp Comp
-  for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
-    index, not_affected_orders_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+  if no_not_affected_orders ~= 0xFFFF then
+    for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
+      index, not_affected_orders_grp_comp = eurex_t7_eti_fbe_v5_0.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+    end
   end
 
   return index
@@ -19800,7 +19872,9 @@ eurex_t7_eti_fbe_v5_0.broadcast_error_notification.fields = function(buffer, off
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_eti_fbe_v5_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -20087,8 +20161,10 @@ eurex_t7_eti_fbe_v5_0.add_complex_instrument_response.fields = function(buffer, 
   index, no_legs = eurex_t7_eti_fbe_v5_0.no_legs.dissect(buffer, index, packet, parent)
 
   -- Repeating: Instrmt Leg Grp Comp
-  for instrmt_leg_grp_comp_index = 1, no_legs do
-    index, instrmt_leg_grp_comp = eurex_t7_eti_fbe_v5_0.instrmt_leg_grp_comp.dissect(buffer, index, packet, parent, instrmt_leg_grp_comp_index)
+  if no_legs ~= 0xFF then
+    for instrmt_leg_grp_comp_index = 1, no_legs do
+      index, instrmt_leg_grp_comp = eurex_t7_eti_fbe_v5_0.instrmt_leg_grp_comp.dissect(buffer, index, packet, parent, instrmt_leg_grp_comp_index)
+    end
   end
 
   return index
@@ -20694,23 +20770,31 @@ eurex_t7_eti_fbe_v5_0.upload_tes_trade_request.fields = function(buffer, offset,
   end
 
   -- Repeating: Side Alloc Ext Grp Comp
-  for side_alloc_ext_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_ext_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_ext_grp_comp.dissect(buffer, index, packet, parent, side_alloc_ext_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_ext_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_ext_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_ext_grp_comp.dissect(buffer, index, packet, parent, side_alloc_ext_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Event Grp Comp
-  for instrument_event_grp_comp_index = 1, no_events do
-    index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for instrument_event_grp_comp_index = 1, no_events do
+      index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Attribute Grp Comp
-  for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
-    index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+  if no_instr_attrib ~= 0xFF then
+    for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
+      index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+    end
   end
 
   -- Repeating: Underlying Stip Grp Comp
-  for underlying_stip_grp_comp_index = 1, no_underlying_stips do
-    index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+  if no_underlying_stips ~= 0xFF then
+    for underlying_stip_grp_comp_index = 1, no_underlying_stips do
+      index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+    end
   end
 
   return index
@@ -21608,8 +21692,10 @@ eurex_t7_eti_fbe_v5_0.new_order_complex_request.fields = function(buffer, offset
   end
 
   -- Repeating: Leg Ord Grp Comp
-  for leg_ord_grp_comp_index = 1, no_legs do
-    index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+  if no_legs ~= 0xFF then
+    for leg_ord_grp_comp_index = 1, no_legs do
+      index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+    end
   end
 
   return index
@@ -21790,8 +21876,10 @@ eurex_t7_eti_fbe_v5_0.modify_tes_trade_request.fields = function(buffer, offset,
   end
 
   -- Repeating: Side Alloc Grp Comp
-  for side_alloc_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+    end
   end
 
   return index
@@ -22233,8 +22321,10 @@ eurex_t7_eti_fbe_v5_0.modify_order_complex_request.fields = function(buffer, off
   end
 
   -- Repeating: Leg Ord Grp Comp
-  for leg_ord_grp_comp_index = 1, no_legs do
-    index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+  if no_legs ~= 0xFF then
+    for leg_ord_grp_comp_index = 1, no_legs do
+      index, leg_ord_grp_comp = eurex_t7_eti_fbe_v5_0.leg_ord_grp_comp.dissect(buffer, index, packet, parent, leg_ord_grp_comp_index)
+    end
   end
 
   return index
@@ -22395,8 +22485,10 @@ eurex_t7_eti_fbe_v5_0.mass_quote_request.fields = function(buffer, offset, packe
   end
 
   -- Repeating: Quote Entry Grp Comp
-  for quote_entry_grp_comp_index = 1, no_quote_entries do
-    index, quote_entry_grp_comp = eurex_t7_eti_fbe_v5_0.quote_entry_grp_comp.dissect(buffer, index, packet, parent, quote_entry_grp_comp_index)
+  if no_quote_entries ~= 0xFF then
+    for quote_entry_grp_comp_index = 1, no_quote_entries do
+      index, quote_entry_grp_comp = eurex_t7_eti_fbe_v5_0.quote_entry_grp_comp.dissect(buffer, index, packet, parent, quote_entry_grp_comp_index)
+    end
   end
 
   return index
@@ -23213,23 +23305,31 @@ eurex_t7_eti_fbe_v5_0.enter_tes_trade_request.fields = function(buffer, offset, 
   end
 
   -- Repeating: Side Alloc Grp Comp
-  for side_alloc_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_comp = eurex_t7_eti_fbe_v5_0.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Event Grp Comp
-  for instrument_event_grp_comp_index = 1, no_events do
-    index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for instrument_event_grp_comp_index = 1, no_events do
+      index, instrument_event_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_event_grp_comp.dissect(buffer, index, packet, parent, instrument_event_grp_comp_index)
+    end
   end
 
   -- Repeating: Instrument Attribute Grp Comp
-  for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
-    index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+  if no_instr_attrib ~= 0xFF then
+    for instrument_attribute_grp_comp_index = 1, no_instr_attrib do
+      index, instrument_attribute_grp_comp = eurex_t7_eti_fbe_v5_0.instrument_attribute_grp_comp.dissect(buffer, index, packet, parent, instrument_attribute_grp_comp_index)
+    end
   end
 
   -- Repeating: Underlying Stip Grp Comp
-  for underlying_stip_grp_comp_index = 1, no_underlying_stips do
-    index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+  if no_underlying_stips ~= 0xFF then
+    for underlying_stip_grp_comp_index = 1, no_underlying_stips do
+      index, underlying_stip_grp_comp = eurex_t7_eti_fbe_v5_0.underlying_stip_grp_comp.dissect(buffer, index, packet, parent, underlying_stip_grp_comp_index)
+    end
   end
 
   return index
@@ -24064,8 +24164,10 @@ eurex_t7_eti_fbe_v5_0.add_complex_instrument_request.fields = function(buffer, o
   end
 
   -- Repeating: Instrmt Leg Grp Comp
-  for instrmt_leg_grp_comp_index = 1, no_legs do
-    index, instrmt_leg_grp_comp = eurex_t7_eti_fbe_v5_0.instrmt_leg_grp_comp.dissect(buffer, index, packet, parent, instrmt_leg_grp_comp_index)
+  if no_legs ~= 0xFF then
+    for instrmt_leg_grp_comp_index = 1, no_legs do
+      index, instrmt_leg_grp_comp = eurex_t7_eti_fbe_v5_0.instrmt_leg_grp_comp.dissect(buffer, index, packet, parent, instrmt_leg_grp_comp_index)
+    end
   end
 
   return index

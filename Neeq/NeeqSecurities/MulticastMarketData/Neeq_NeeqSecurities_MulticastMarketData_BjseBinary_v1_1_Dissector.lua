@@ -181,6 +181,8 @@ omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_sequ
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
+omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.undecoded = ProtoExpert.new("neeq.neeqsecurities.multicastmarketdata.bjsebinary.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.trailing_bytes = ProtoExpert.new("neeq.neeqsecurities.multicastmarketdata.bjsebinary.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("neeq.neeqsecurities.multicastmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
@@ -332,6 +334,14 @@ local function checksum_adler32(range, skip, length, zeroed)
   end
 
   return b * 65536 + a
+end
+-- Mark a sized group whose fields read past its end; raise any other failure as it was
+local function undecoded(failure, parent, expert, text)
+  if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
+    error(failure, 0)
+  end
+
+  parent:add_proto_expert_info(expert, text)
 end
 -----------------------------------------------------------------------
 -- Neeq NeeqSecurities MulticastMarketData BjseBinary 1.1 Fields
@@ -1881,7 +1891,11 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.parse = TvbRang
 
 -- Display: Protocol
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.display = function(value)
-  return "Protocol: "..value
+  if value == 255 then
+    return "Protocol: Mddp (255)"
+  end
+
+  return "Protocol: Unknown("..value..")"
 end
 
 -- Dissect: Protocol
@@ -4961,61 +4975,13 @@ end
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header = {}
 
--- Calculate size of: Packet Header
-neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.size = function(buffer, offset)
-  local index = 0
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.version.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.header_size.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.size
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.flag.size
-
-  local flag = buffer(offset + 18, 2):uint()
-
-  if bit.rshift(bit.band(flag, 0x0C00), 10) > 0 then
-    index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.original_size.size
-
-  end
-
-  local flag = buffer(offset + 18, 2):uint()
-
-  if bit.rshift(bit.band(flag, 0x0C00), 10) > 0 then
-    index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size.size
-
-  end
-
-  local flag = buffer(offset + 18, 2):uint()
-
-  if bit.rshift(bit.band(flag, 0x0300), 8) > 0 then
-    index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size.size
-
-  end
-
-  index = index + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.padding.size
-
-  return index
-end
-
 -- Display: Packet Header
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.display = function(packet, parent, length)
   return ""
 end
 
 -- Dissect Fields: Packet Header
-neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields = function(buffer, offset, packet, parent)
+neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields = function(buffer, offset, packet, parent, size_of_packet_header)
   local index = offset
 
   -- Protocol: uInt8
@@ -5048,7 +5014,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields = f
   -- Runtime optional field: Original Size
   local original_size = nil
 
-  local original_size_exists = bit.rshift(bit.band(flag, 0x0C00), 10) > 0
+  local original_size_exists = bit.rshift(bit.band(flag, 0x0C00), 10) > 0 or bit.rshift(bit.band(flag, 0x0300), 8) > 0
 
   if original_size_exists then
     index, original_size = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.original_size.dissect(buffer, index, packet, parent)
@@ -5078,7 +5044,12 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields = f
   local padding_exists = (index % 4 ~= 0)
 
   if padding_exists then
-    index, padding = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.padding.dissect(buffer, index, packet, parent)
+
+    -- Runtime Size Of: Padding
+    local size_of_padding = ((4 - index % 4) % 4)
+
+    -- Padding: Byte[x]
+    index, padding = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.padding.dissect(buffer, index, packet, parent, size_of_padding)
   end
 
   -- Sequence base for the packet's messages
@@ -5088,20 +5059,36 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields = f
 end
 
 -- Dissect: Packet Header
-neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect = function(buffer, offset, packet, parent)
+neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect = function(buffer, offset, packet, parent, size_of_packet_header)
+  local index = offset + size_of_packet_header
+
+  -- Its fields read only its own bytes: a layout running past them is marked, not raised
+  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
+
+  -- Optionally add group/struct element to protocol tree
   if show.headers then
-    -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.packet_header, buffer(offset, 0))
-    local index = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.display(packet, parent, length)
+    local decoded, failure = pcall(neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields, bounded, offset, packet, parent, size_of_packet_header)
+    if not decoded then
+      undecoded(failure, parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.undecoded, "Packet Header does not decode within its "..size_of_packet_header.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_tvb_expert_info(omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Packet Header reads "..(failure - offset).." of its "..size_of_packet_header.." bytes")
+    end
+    tree.set_len(parent, size_of_packet_header)
+    local display = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.display(buffer, packet, parent)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields(buffer, offset, packet, parent)
+    local decoded, failure = pcall(neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.fields, bounded, offset, packet, parent, size_of_packet_header)
+    if not decoded then
+      undecoded(failure, parent, omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.undecoded, "Packet Header does not decode within its "..size_of_packet_header.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_tvb_expert_info(omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Packet Header reads "..(failure - offset).." of its "..size_of_packet_header.." bytes")
+    end
+
+    return index
   end
 end
 
@@ -5112,15 +5099,21 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet = {}
 
 -- Verify required size of Udp packet
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet.requiredsize = function(buffer)
-  return buffer:len() >= neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.version.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.header_size.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.size + neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.flag.size
+  return buffer:len() >= 1
 end
 
 -- Dissect Packet
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet.dissect = function(buffer, packet, parent)
   local index = 0
 
+  -- Dependency element: Header Size
+  local header_size = buffer(index + 2, 1):uint()
+
+  -- Runtime Size Of: Packet Header
+  local size_of_packet_header = header_size * 4
+
   -- Packet Header: Struct of 13 fields
-  index, packet_header = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect(buffer, index, packet, parent)
+  index, packet_header = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect(buffer, index, packet, parent, size_of_packet_header)
 
   -- Dependency element: Flag
   local flag = buffer(18, 2):uint()
@@ -5164,10 +5157,30 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
+-- Verify Protocol Field
+neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 1):uint()
+
+  if value == 255 then
+    return true
+  end
+
+  return false
+end
+
 -- Dissector Heuristic for Neeq NeeqSecurities MulticastMarketData BjseBinary 1.1 (Udp)
 local function omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1_udp_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet.requiredsize(buffer) then return false end
+
+  -- Verify Protocol
+  if not neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.verify(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1

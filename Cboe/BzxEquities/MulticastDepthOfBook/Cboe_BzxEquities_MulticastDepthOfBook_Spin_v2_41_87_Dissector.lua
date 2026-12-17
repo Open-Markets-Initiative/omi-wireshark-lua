@@ -6,7 +6,7 @@
 --   Version: 2.41.87
 --   Publication: Tuesday, November 10, 2026
 --   Model: Cboe.BzxEquities.MulticastDepthOfBook.Spin.v2.41.87
---   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification (2026-12-09).pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -131,7 +131,7 @@ omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trade_break_messa
 omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trade_expanded_message = ProtoField.new("Trade Expanded Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.tradeexpandedmessage", ftypes.STRING, nil, nil, nil, "The expanded version of the Trade message has been made available to accommodate larger symbol sizes possible through the ISRA plan.")
 omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trade_long_message = ProtoField.new("Trade Long Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.tradelongmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of non-displayed orders on the Cboe book and routed executions to other trading centers. Trade messages are necessary to calculate Cboe execution-based data. Trade messages do not alter the book and can be ignored if messages are being used solely to build a book.")
 omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of non-displayed orders on the Cboe book and routed executions to other trading centers.")
-omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status message is used to indicate the current trading status of a security. A Trading Status message will be sent whenever a security's trading status changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced Trading Status messages are sent upon system start up for all active securities with Trading Status = 'S' (suspended). Trading Status messages will continue to be published upon symbol state changes, such as at the beginning of order acceptance. Effective 12/07/26 for EDGX Equities only: Trading Status of S is to be implied for all symbols during the daily System Pause (8:00 p.m. - 9:00 p.m. ET). Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and Cboe will send a Trading Status of A once orders can be accepted for queuing/trading in preparation for that session. A Trading Status of T will be sent at 9:00 p.m. ET when the Overnight Trading Session begins. A Trading Status of S will be sent at 8:00 p.m. ET.")
+omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status message is used to indicate the current trading status of a security. A Trading Status message will be sent whenever a security's trading status changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced Trading Status messages are sent upon system start up for all active securities with Trading Status = 'S' (suspended). Trading Status messages will continue to be published upon symbol state changes, such as at the beginning of order acceptance. For EDGX Equities only: Trading Status of S is to be implied for all symbols during the daily System Pause (8:00 p.m. - 9:00 p.m. ET). Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and Cboe will send a Trading Status of A once orders can be accepted for queuing/trading in preparation for that session. A Trading Status of T will be sent at 9:00 p.m. ET when the Overnight Trading Session begins. A Trading Status of S will be sent at 8:00 p.m. ET.")
 omi_cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.fields.unit_clear_message = ProtoField.new("Unit Clear Message", "cboe.bzxequities.multicastdepthofbook.spin.v2.41.87.unitclearmessage", ftypes.STRING, nil, nil, nil, "The Unit Clear message instructs feed recipients to clear all orders for the Cboe book in the unit specified in the Sequenced Unit Header message. For Equities only, this message will be sent at startup each day. It would also be distributed in certain recovery events such as a data center fail-over.")
 
 -- Cboe BzxEquities MulticastDepthOfBook Spin 2.41.87 Generated Fields
@@ -2120,12 +2120,12 @@ end
 -- changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced
 -- Trading Status messages are sent upon system start up for all active securities with Trading
 -- Status = 'S' (suspended). Trading Status messages will continue to be published upon symbol state
--- changes, such as at the beginning of order acceptance. Effective 12/07/26 for EDGX Equities only:
--- Trading Status of S is to be implied for all symbols during the daily System Pause (8:00 p.m. -
--- 9:00 p.m. ET). Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and
--- Cboe will send a Trading Status of A once orders can be accepted for queuing/trading in
--- preparation for that session. A Trading Status of T will be sent at 9:00 p.m. ET when the
--- Overnight Trading Session begins. A Trading Status of S will be sent at 8:00 p.m. ET.
+-- changes, such as at the beginning of order acceptance. For EDGX Equities only: Trading Status of
+-- S is to be implied for all symbols during the daily System Pause (8:00 p.m. - 9:00 p.m. ET).
+-- Order queueing begins at 8:55 p.m. ET ahead of the Overnight Trading Session, and Cboe will send
+-- a Trading Status of A once orders can be accepted for queuing/trading in preparation for that
+-- session. A Trading Status of T will be sent at 9:00 p.m. ET when the Overnight Trading Session
+-- begins. A Trading Status of S will be sent at 8:00 p.m. ET.
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_41_87.trading_status_message = {}
 

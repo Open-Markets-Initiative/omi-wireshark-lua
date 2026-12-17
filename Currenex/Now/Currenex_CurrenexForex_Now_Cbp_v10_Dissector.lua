@@ -74,7 +74,7 @@ omi_currenex_currenexforex_now_cbp_v10.fields.subscription_type = ProtoField.new
 omi_currenex_currenexforex_now_cbp_v10.fields.timestamp = ProtoField.new("Timestamp", "currenex.currenexforex.now.cbp.v10.timestamp", ftypes.INT32, nil, nil, nil, "Time in milliseconds since midnight GMT")
 omi_currenex_currenexforex_now_cbp_v10.fields.transact_time_utc = ProtoField.new("Transact Time", "currenex.currenexforex.now.cbp.v10.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Epoch ms of trade")
 omi_currenex_currenexforex_now_cbp_v10.fields.transact_time = ProtoField.new("Transact Time", "currenex.currenexforex.now.cbp.v10.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Epoch ms of trade")
-omi_currenex_currenexforex_now_cbp_v10.fields.type = ProtoField.new("Type", "currenex.currenexforex.now.cbp.v10.type", ftypes.STRING, nil, nil, nil, "1=Accepted,2=Rejected")
+omi_currenex_currenexforex_now_cbp_v10.fields.type_ = ProtoField.new("Type", "currenex.currenexforex.now.cbp.v10.type", ftypes.STRING, nil, nil, nil, "1=Accepted,2=Rejected")
 omi_currenex_currenexforex_now_cbp_v10.fields.user_id = ProtoField.new("User Id", "currenex.currenexforex.now.cbp.v10.userid", ftypes.STRING, nil, nil, nil, "User session login id")
 
 -- Currenex CurrenexForex Now Cbp 10 Framing
@@ -1200,13 +1200,13 @@ end
 -----------------------------------------------------------------------
 -- Type: 1=Accepted,2=Rejected
 
-currenex_currenexforex_now_cbp_v10.type = {}
+currenex_currenexforex_now_cbp_v10.type_ = {}
 
 -- Size: Type
-currenex_currenexforex_now_cbp_v10.type.size = 1
+currenex_currenexforex_now_cbp_v10.type_.size = 1
 
 -- Display: Type
-currenex_currenexforex_now_cbp_v10.type.display = function(value)
+currenex_currenexforex_now_cbp_v10.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -1216,8 +1216,8 @@ currenex_currenexforex_now_cbp_v10.type.display = function(value)
 end
 
 -- Dissect: Type
-currenex_currenexforex_now_cbp_v10.type.dissect = function(buffer, offset, packet, parent)
-  local length = currenex_currenexforex_now_cbp_v10.type.size
+currenex_currenexforex_now_cbp_v10.type_.dissect = function(buffer, offset, packet, parent)
+  local length = currenex_currenexforex_now_cbp_v10.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -1228,9 +1228,9 @@ currenex_currenexforex_now_cbp_v10.type.dissect = function(buffer, offset, packe
     value = range:string()
   end
 
-  local display = currenex_currenexforex_now_cbp_v10.type.display(value, buffer, offset, packet, parent)
+  local display = currenex_currenexforex_now_cbp_v10.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_now_cbp_v10.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -1819,7 +1819,7 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message = {}
 -- Size: Mass Subscription Reply Message
 currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.size =
   currenex_currenexforex_now_cbp_v10.session_id.size + 
-  currenex_currenexforex_now_cbp_v10.type.size + 
+  currenex_currenexforex_now_cbp_v10.type_.size + 
   currenex_currenexforex_now_cbp_v10.reason_alpha_50.size
 
 -- Display: Mass Subscription Reply Message
@@ -1835,7 +1835,7 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.fields = func
   index, session_id = currenex_currenexforex_now_cbp_v10.session_id.dissect(buffer, index, packet, parent)
 
   -- Type: Alpha
-  index, type = currenex_currenexforex_now_cbp_v10.type.dissect(buffer, index, packet, parent)
+  index, type_ = currenex_currenexforex_now_cbp_v10.type_.dissect(buffer, index, packet, parent)
 
   -- Reason Alpha 50: Alpha
   index, reason_alpha_50 = currenex_currenexforex_now_cbp_v10.reason_alpha_50.dissect(buffer, index, packet, parent)
@@ -1870,7 +1870,7 @@ currenex_currenexforex_now_cbp_v10.subscription_reply_message = {}
 currenex_currenexforex_now_cbp_v10.subscription_reply_message.size =
   currenex_currenexforex_now_cbp_v10.session_id.size + 
   currenex_currenexforex_now_cbp_v10.instrument_index.size + 
-  currenex_currenexforex_now_cbp_v10.type.size + 
+  currenex_currenexforex_now_cbp_v10.type_.size + 
   currenex_currenexforex_now_cbp_v10.reason_alpha_50.size
 
 -- Display: Subscription Reply Message
@@ -1889,7 +1889,7 @@ currenex_currenexforex_now_cbp_v10.subscription_reply_message.fields = function(
   index, instrument_index = currenex_currenexforex_now_cbp_v10.instrument_index.dissect(buffer, index, packet, parent)
 
   -- Type: Alpha
-  index, type = currenex_currenexforex_now_cbp_v10.type.dissect(buffer, index, packet, parent)
+  index, type_ = currenex_currenexforex_now_cbp_v10.type_.dissect(buffer, index, packet, parent)
 
   -- Reason Alpha 50: Alpha
   index, reason_alpha_50 = currenex_currenexforex_now_cbp_v10.reason_alpha_50.dissect(buffer, index, packet, parent)

@@ -5629,8 +5629,10 @@ eurex_t7_edci_fbe_v15_0.trading_action_response.fields = function(buffer, offset
   end
 
   -- Repeating: Matching Engine Status Grp Comp
-  for matching_engine_status_grp_comp_index = 1, no_partition_i_ds do
-    index, matching_engine_status_grp_comp = eurex_t7_edci_fbe_v15_0.matching_engine_status_grp_comp.dissect(buffer, index, packet, parent, matching_engine_status_grp_comp_index)
+  if no_partition_i_ds ~= 0xFF then
+    for matching_engine_status_grp_comp_index = 1, no_partition_i_ds do
+      index, matching_engine_status_grp_comp = eurex_t7_edci_fbe_v15_0.matching_engine_status_grp_comp.dissect(buffer, index, packet, parent, matching_engine_status_grp_comp_index)
+    end
   end
 
   return index
@@ -6041,8 +6043,10 @@ eurex_t7_edci_fbe_v15_0.session_list_notification.fields = function(buffer, offs
   end
 
   -- Repeating: Sessions Grp Comp
-  for sessions_grp_comp_index = 1, no_sessions do
-    index, sessions_grp_comp = eurex_t7_edci_fbe_v15_0.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+  if no_sessions ~= 0xFFFF then
+    for sessions_grp_comp_index = 1, no_sessions do
+      index, sessions_grp_comp = eurex_t7_edci_fbe_v15_0.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+    end
   end
 
   return index
@@ -6447,7 +6451,9 @@ eurex_t7_edci_fbe_v15_0.reject.fields = function(buffer, offset, packet, parent,
   index, session_status = eurex_t7_edci_fbe_v15_0.session_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -6781,8 +6787,10 @@ eurex_t7_edci_fbe_v15_0.partition_list_notification.fields = function(buffer, of
   end
 
   -- Repeating: Partition Grp Comp
-  for partition_grp_comp_index = 1, no_partitions do
-    index, partition_grp_comp = eurex_t7_edci_fbe_v15_0.partition_grp_comp.dissect(buffer, index, packet, parent, partition_grp_comp_index)
+  if no_partitions ~= 0xFF then
+    for partition_grp_comp_index = 1, no_partitions do
+      index, partition_grp_comp = eurex_t7_edci_fbe_v15_0.partition_grp_comp.dissect(buffer, index, packet, parent, partition_grp_comp_index)
+    end
   end
 
   return index
@@ -7114,8 +7122,10 @@ eurex_t7_edci_fbe_v15_0.order_exec_report_broadcast.fields = function(buffer, of
   index, party_end_client_identification = eurex_t7_edci_fbe_v15_0.party_end_client_identification.dissect(buffer, index, packet, parent)
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_edci_fbe_v15_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_edci_fbe_v15_0.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   return index
@@ -7330,7 +7340,9 @@ eurex_t7_edci_fbe_v15_0.legal_notification_broadcast.fields = function(buffer, o
   index, user_status = eurex_t7_edci_fbe_v15_0.user_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -7468,7 +7480,9 @@ eurex_t7_edci_fbe_v15_0.forced_logout_notification.fields = function(buffer, off
   index, var_text_len = eurex_t7_edci_fbe_v15_0.var_text_len.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_edci_fbe_v15_0.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -7710,8 +7724,10 @@ eurex_t7_edci_fbe_v15_0.enter_clip_request_notification.fields = function(buffer
   end
 
   -- Repeating: Cross Request Side Grp Comp
-  for cross_request_side_grp_comp_index = 1, no_sides do
-    index, cross_request_side_grp_comp = eurex_t7_edci_fbe_v15_0.cross_request_side_grp_comp.dissect(buffer, index, packet, parent, cross_request_side_grp_comp_index)
+  if no_sides ~= 0xFF then
+    for cross_request_side_grp_comp_index = 1, no_sides do
+      index, cross_request_side_grp_comp = eurex_t7_edci_fbe_v15_0.cross_request_side_grp_comp.dissect(buffer, index, packet, parent, cross_request_side_grp_comp_index)
+    end
   end
 
   return index
@@ -7882,8 +7898,10 @@ eurex_t7_edci_fbe_v15_0.delete_order_broadcast.fields = function(buffer, offset,
   end
 
   -- Repeating: Affected Ord Grp Comp
-  for affected_ord_grp_comp_index = 1, no_affected_orders do
-    index, affected_ord_grp_comp = eurex_t7_edci_fbe_v15_0.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+  if no_affected_orders ~= 0xFFFF then
+    for affected_ord_grp_comp_index = 1, no_affected_orders do
+      index, affected_ord_grp_comp = eurex_t7_edci_fbe_v15_0.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+    end
   end
 
   return index

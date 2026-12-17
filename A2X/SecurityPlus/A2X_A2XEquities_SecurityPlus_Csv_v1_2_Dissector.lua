@@ -38,14 +38,14 @@ local a2x_a2xequities_securityplus_csv_v1_2 = {}
 -- A2X A2XEquities SecurityPlus Csv 1.2 Fields
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.record_security_plus = ProtoField.new("Security Plus", "a2x.a2xequities.securityplus.csv.v1.2.record.securityplus", ftypes.STRING, nil, nil)
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.id = ProtoField.new("id", "a2x.a2xequities.securityplus.csv.v1.2.id", ftypes.UINT64, nil, nil, nil, "A2X Security ID")
-omi_a2x_a2xequities_securityplus_csv_v1_2.fields.security_name = ProtoField.new("Security Name", "a2x.a2xequities.securityplus.csv.v1.2.securityname", ftypes.STRING, nil, nil, nil, "Security description")
+omi_a2x_a2xequities_securityplus_csv_v1_2.fields.securityname = ProtoField.new("SecurityName", "a2x.a2xequities.securityplus.csv.v1.2.securityname", ftypes.STRING, nil, nil, nil, "Security description")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primaryric = ProtoField.new("PrimaryRic", "a2x.a2xequities.securityplus.csv.v1.2.primaryric", ftypes.STRING, nil, nil, nil, "Reuters Instrument Code for security on the primary venue")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primarybbg = ProtoField.new("PrimaryBBG", "a2x.a2xequities.securityplus.csv.v1.2.primarybbg", ftypes.STRING, nil, nil, nil, "Bloomberg Global ID for security on the primary venue")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.isin = ProtoField.new("ISIN", "a2x.a2xequities.securityplus.csv.v1.2.isin", ftypes.STRING, nil, nil, nil, "International Securities Identification Number")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.currencycode = ProtoField.new("CurrencyCode", "a2x.a2xequities.securityplus.csv.v1.2.currencycode", ftypes.STRING, nil, nil, nil, "Currency Code")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primarymic = ProtoField.new("PrimaryMIC", "a2x.a2xequities.securityplus.csv.v1.2.primarymic", ftypes.STRING, nil, nil, nil, "Market Instrument Code of primary venue")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.a2xric = ProtoField.new("A2XRic", "a2x.a2xequities.securityplus.csv.v1.2.a2xric", ftypes.STRING, nil, nil, nil, "Reuters Instrument Code for security on A2X")
-omi_a2x_a2xequities_securityplus_csv_v1_2.fields.a2xbbg = ProtoField.new("A2XBbg", "a2x.a2xequities.securityplus.csv.v1.2.a2xbbg", ftypes.STRING, nil, nil, nil, "Bloomberg Global ID for security on A2X")
+omi_a2x_a2xequities_securityplus_csv_v1_2.fields.a2xbbg = ProtoField.new("A2XBBG", "a2x.a2xequities.securityplus.csv.v1.2.a2xbbg", ftypes.STRING, nil, nil, nil, "Bloomberg Global ID for security on A2X")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.umtfcode = ProtoField.new("UMTFCode", "a2x.a2xequities.securityplus.csv.v1.2.umtfcode", ftypes.STRING, nil, nil, nil, "Uniform Symbology")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.macenabled = ProtoField.new("MaCEnabled", "a2x.a2xequities.securityplus.csv.v1.2.macenabled", ftypes.STRING, nil, nil, nil, "Whether the security is eligible for the Market at Close auction.")
 omi_a2x_a2xequities_securityplus_csv_v1_2.fields.aodenabled = ProtoField.new("AoDEnabled", "a2x.a2xequities.securityplus.csv.v1.2.aodenabled", ftypes.STRING, nil, nil, nil, "Shows if the security partakes in the Auction on Demand.")
@@ -192,32 +192,32 @@ a2x_a2xequities_securityplus_csv_v1_2.id.dissect = function(buffer, offset, pack
   return index
 end
 
--- Security Name
-a2x_a2xequities_securityplus_csv_v1_2.security_name = {}
+-- SecurityName
+a2x_a2xequities_securityplus_csv_v1_2.securityname = {}
 
--- Security Name ends at ","
-a2x_a2xequities_securityplus_csv_v1_2.security_name.delimiter = ","
--- Security Name is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.security_name.encoding = ENC_ASCII
+-- SecurityName ends at ","
+a2x_a2xequities_securityplus_csv_v1_2.securityname.delimiter = ","
+-- SecurityName is text in Ascii
+a2x_a2xequities_securityplus_csv_v1_2.securityname.encoding = ENC_ASCII
 
--- Display: Security Name
-a2x_a2xequities_securityplus_csv_v1_2.security_name.display = function(value)
-  return "Security Name: "..value
+-- Display: SecurityName
+a2x_a2xequities_securityplus_csv_v1_2.securityname.display = function(value)
+  return "SecurityName: "..value
 end
 
--- Dissect: Security Name
-a2x_a2xequities_securityplus_csv_v1_2.security_name.dissect = function(buffer, offset, packet, parent, length)
+-- Dissect: SecurityName
+a2x_a2xequities_securityplus_csv_v1_2.securityname.dissect = function(buffer, offset, packet, parent, length)
   if offset == nil or offset > #a2x_a2xequities_securityplus_csv_v1_2.lines.current then
-    return nil, "the line stops before Security Name"
+    return nil, "the line stops before SecurityName"
   end
   local index = nil
   if length == nil then
-    length, index = a2x_a2xequities_securityplus_csv_v1_2.lines.scan(offset, a2x_a2xequities_securityplus_csv_v1_2.security_name.delimiter)
+    length, index = a2x_a2xequities_securityplus_csv_v1_2.lines.scan(offset, a2x_a2xequities_securityplus_csv_v1_2.securityname.delimiter)
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
     -- Ascii: the line's own bytes
-    parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.security_name, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.security_name.display(text))
+    parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.securityname, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.securityname.display(text))
   end
   return index
 end
@@ -402,23 +402,23 @@ a2x_a2xequities_securityplus_csv_v1_2.a2xric.dissect = function(buffer, offset, 
   return index
 end
 
--- A2XBbg
+-- A2XBBG
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg = {}
 
--- A2XBbg ends at ","
+-- A2XBBG ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.delimiter = ","
--- A2XBbg is text in Ascii
+-- A2XBBG is text in Ascii
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.encoding = ENC_ASCII
 
--- Display: A2XBbg
+-- Display: A2XBBG
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.display = function(value)
-  return "A2XBbg: "..value
+  return "A2XBBG: "..value
 end
 
--- Dissect: A2XBbg
+-- Dissect: A2XBBG
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.dissect = function(buffer, offset, packet, parent, length)
   if offset == nil or offset > #a2x_a2xequities_securityplus_csv_v1_2.lines.current then
-    return nil, "the line stops before A2XBbg"
+    return nil, "the line stops before A2XBBG"
   end
   local index = nil
   if length == nil then
@@ -718,8 +718,8 @@ a2x_a2xequities_securityplus_csv_v1_2.record_security_plus.fields = function(buf
     return nil, failure
   end
 
-  -- Security Name: field 2
-  index, failure = a2x_a2xequities_securityplus_csv_v1_2.security_name.dissect(buffer, starts[2], packet, parent, lengths[2])
+  -- SecurityName: field 2
+  index, failure = a2x_a2xequities_securityplus_csv_v1_2.securityname.dissect(buffer, starts[2], packet, parent, lengths[2])
   if failure ~= nil then
     return nil, failure
   end
@@ -760,7 +760,7 @@ a2x_a2xequities_securityplus_csv_v1_2.record_security_plus.fields = function(buf
     return nil, failure
   end
 
-  -- A2XBbg: field 9
+  -- A2XBBG: field 9
   index, failure = a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.dissect(buffer, starts[9], packet, parent, lengths[9])
   if failure ~= nil then
     return nil, failure
@@ -838,7 +838,7 @@ a2x_a2xequities_securityplus_csv_v1_2.terminator = "\010"
 a2x_a2xequities_securityplus_csv_v1_2.variants = {
   {
     name = "SecurityPlus.v1.2",
-    headers = { "id,Security Name,PrimaryRic,PrimaryBBG,ISIN,CurrencyCode,PrimaryMIC,A2XRic,A2XBbg,UMTFCode,MaCEnabled,AoDEnabled,MinimumLargeInScale,Active,A2XListingDate,A2XDelistingDate,TradingControlID" },
+    headers = { "id,SecurityName,PrimaryRic,PrimaryBBG,ISIN,CurrencyCode,PrimaryMIC,A2XRic,A2XBBG,UMTFCode,MaCEnabled,AoDEnabled,MinimumLargeInScale,Active,A2XListingDate,A2XDelistingDate,TradingControlID" },
   },
 }
 
@@ -979,12 +979,12 @@ a2x_a2xequities_securityplus_csv_v1_2.file.prefix = "\000\012\000\044omi.a2x.a2x
 
 -- The text a file of each layout starts with
 a2x_a2xequities_securityplus_csv_v1_2.file.signatures = {
-  "id,Security Name,PrimaryRic,PrimaryBBG,ISIN,CurrencyCode,PrimaryMIC,A2XRic,A2XBbg,UMTFCode,MaCEnabled,AoDEnabled,MinimumLargeInScale,Active,A2XListingDate,A2XDelistingDate,TradingControlID\010",
+  "id,SecurityName,PrimaryRic,PrimaryBBG,ISIN,CurrencyCode,PrimaryMIC,A2XRic,A2XBBG,UMTFCode,MaCEnabled,AoDEnabled,MinimumLargeInScale,Active,A2XListingDate,A2XDelistingDate,TradingControlID\010",
 }
 
 -- The layout a file's first bytes are the signature of, or nil for a file of no layout
 a2x_a2xequities_securityplus_csv_v1_2.file.layout = function(file)
-  local first = file:read(189)
+  local first = file:read(188)
   if first == nil then
     return nil
   end

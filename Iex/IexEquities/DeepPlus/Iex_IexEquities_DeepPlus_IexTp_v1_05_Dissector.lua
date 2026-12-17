@@ -56,7 +56,7 @@ omi_iex_iexequities_deepplus_iextp_v1_05.fields.order_id = ProtoField.new("Order
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.order_id_reference = ProtoField.new("Order Id Reference", "iex.iexequities.deepplus.iextp.v1.05.orderidreference", ftypes.INT64, nil, nil, nil, "Order ID of the referenced order")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.payload_length = ProtoField.new("Payload Length", "iex.iexequities.deepplus.iextp.v1.05.payloadlength", ftypes.UINT16, nil, nil, nil, "Byte length of the payload")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.price = ProtoField.new("Price", "iex.iexequities.deepplus.iextp.v1.05.price", ftypes.DOUBLE, nil, nil, nil, "Booking price on the IEX Order Book")
-omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.iextp.v1.05.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Order Priority")
+omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.iextp.v1.05.priority", ftypes.UINT8, {[0]="Reset Priority", [1]="Maintain Priority"}, base.DEC, 0x01, "Order Priority")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reason = ProtoField.new("Reason", "iex.iexequities.deepplus.iextp.v1.05.reason", ftypes.STRING, nil, nil, nil, "Reason for the trading status change")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reserved = ProtoField.new("Reserved", "iex.iexequities.deepplus.iextp.v1.05.reserved", ftypes.BYTES, nil, nil, nil, "Reserved byte")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reserved_1 = ProtoField.new("Reserved 1", "iex.iexequities.deepplus.iextp.v1.05.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
@@ -1627,7 +1627,7 @@ end
 -- Dissect Bit Fields: Modify Flags
 iex_iexequities_deepplus_iextp_v1_05.modify_flags.bits = function(range, value, packet, parent)
 
-  -- Priority: 1 Bit
+  -- Priority: 1 Bit Enum with 2 values
   tree.add(parent, omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority, range, value)
 
   -- Unused 7: 7 Bit

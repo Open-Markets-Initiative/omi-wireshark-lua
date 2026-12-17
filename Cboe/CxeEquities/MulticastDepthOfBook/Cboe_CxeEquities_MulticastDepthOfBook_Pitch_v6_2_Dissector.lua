@@ -52,7 +52,7 @@ omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.executed_shares = Pr
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.execution_flags = ProtoField.new("Execution Flags", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.executionflags", ftypes.STRING)
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.execution_id = ProtoField.new("Execution Id", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.executionid", ftypes.UINT64, nil, nil, nil, "BATS Chi-X Europe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break Message.")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.execution_venue = ProtoField.new("Execution Venue", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.executionvenue", ftypes.STRING, nil, nil, nil, "The venue on which the trade executed, when applicable. This will contain the MIC representing the venue on which the trade occurred, where applicable. e.g. for BATS Chi-X Europe NT trades, this shall be BATE or CHIX as applicable. Where no MIC is applicable, this field will be blank. A special value of AUT can be used to identify OTC trades executed in an automated manner.")
-omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.indicativeprice", ftypes.UINT64, nil, nil, nil, "Price at which the auction would match if executed at the time of the message")
+omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction would match if executed at the time of the message")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.length = ProtoField.new("Length", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.length", ftypes.UINT16, nil, nil, nil, "Length of entire block of messages. Includes this header and Message Count messages to follow")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.market_mechanism = ProtoField.new("Market Mechanism", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.marketmechanism", ftypes.STRING, nil, nil, nil, "MMT Level 1")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.message_count = ProtoField.new("Message Count", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages to follow this header")
@@ -68,7 +68,7 @@ omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.price_short = ProtoF
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.publication_mode = ProtoField.new("Publication Mode", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.publicationmode", ftypes.STRING, nil, nil, nil, "MMT Level 4")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.quantity_long = ProtoField.new("Quantity Long", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.quantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares being added to the book (may be less than the number entered)")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.quantity_short = ProtoField.new("Quantity Short", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.quantityshort", ftypes.UINT16, nil, nil, nil, "Number of shares being added to the book (may be less than the number entered)")
-omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.reference_price = ProtoField.new("Reference Price", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.referenceprice", ftypes.UINT64)
+omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.reference_price = ProtoField.new("Reference Price", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.referenceprice", ftypes.DOUBLE)
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.remaining_shares = ProtoField.new("Remaining Shares", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.remainingshares", ftypes.UINT32, nil, nil, nil, "Number of shares remaining after the execution")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.reserved_3 = ProtoField.new("Reserved 3", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.reserved3", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.reserved_8 = ProtoField.new("Reserved 8", "cboe.cxeequities.multicastdepthofbook.pitch.v6.2.reserved8", ftypes.BYTES)
@@ -683,11 +683,17 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.display = func
   return "Indicative Price: "..value
 end
 
+-- Translate: Indicative Price
+cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Indicative Price
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.size
   local range = buffer(offset, length)
-  local value = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.parse(range)
+  local raw = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.parse(range)
+  local value = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.translate(raw)
   local display = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.indicative_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.indicative_price, range, value, display)
@@ -1233,11 +1239,17 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.display = funct
   return "Reference Price: "..value
 end
 
+-- Translate: Reference Price
+cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Reference Price
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.size
   local range = buffer(offset, length)
-  local value = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.parse(range)
+  local raw = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.parse(range)
+  local value = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.translate(raw)
   local display = cboe_cxeequities_multicastdepthofbook_pitch_v6_2.reference_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_2.fields.reference_price, range, value, display)

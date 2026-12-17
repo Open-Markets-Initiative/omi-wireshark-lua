@@ -16226,8 +16226,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_quote_snapshot_notification.fields = funct
   end
 
   -- Repeating: Srqs Quote Entry Grp Comp
-  for srqs_quote_entry_grp_comp_index = 1, no_quote_entries do
-    index, srqs_quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.srqs_quote_entry_grp_comp.dissect(buffer, index, packet, parent, srqs_quote_entry_grp_comp_index)
+  if no_quote_entries ~= 0xFF then
+    for srqs_quote_entry_grp_comp_index = 1, no_quote_entries do
+      index, srqs_quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.srqs_quote_entry_grp_comp.dissect(buffer, index, packet, parent, srqs_quote_entry_grp_comp_index)
+    end
   end
 
   return index
@@ -16380,8 +16382,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_quote_requester_notification.fields = func
   end
 
   -- Repeating: Srqs Quote Entry Grp Comp
-  for srqs_quote_entry_grp_comp_index = 1, no_quote_entries do
-    index, srqs_quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.srqs_quote_entry_grp_comp.dissect(buffer, index, packet, parent, srqs_quote_entry_grp_comp_index)
+  if no_quote_entries ~= 0xFF then
+    for srqs_quote_entry_grp_comp_index = 1, no_quote_entries do
+      index, srqs_quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.srqs_quote_entry_grp_comp.dissect(buffer, index, packet, parent, srqs_quote_entry_grp_comp_index)
+    end
   end
 
   return index
@@ -16779,8 +16783,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_open_negotiation_requester_notification.fi
   end
 
   -- Repeating: Xetra En Light Target Parties Comp
-  for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
-    index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+  if no_target_party_i_ds ~= 0xFF then
+    for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
+      index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+    end
   end
 
   return index
@@ -17175,8 +17181,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_negotiation_requester_notification.fields 
   index, closure_reason = eurex_t7_xti_fbe_v13_1.closure_reason.dissect(buffer, index, packet, parent)
 
   -- Repeating: Xetra En Light Target Parties Comp
-  for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
-    index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+  if no_target_party_i_ds ~= 0xFF then
+    for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
+      index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+    end
   end
 
   return index
@@ -17768,8 +17776,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_create_deal_notification.fields = function
   index, free_text_4 = eurex_t7_xti_fbe_v13_1.free_text_4.dissect(buffer, index, packet, parent)
 
   -- Repeating: Order Book Item Grp Comp
-  for order_book_item_grp_comp_index = 1, no_order_book_items do
-    index, order_book_item_grp_comp = eurex_t7_xti_fbe_v13_1.order_book_item_grp_comp.dissect(buffer, index, packet, parent, order_book_item_grp_comp_index)
+  if no_order_book_items ~= 0xFF then
+    for order_book_item_grp_comp_index = 1, no_order_book_items do
+      index, order_book_item_grp_comp = eurex_t7_xti_fbe_v13_1.order_book_item_grp_comp.dissect(buffer, index, packet, parent, order_book_item_grp_comp_index)
+    end
   end
 
   return index
@@ -19492,12 +19502,16 @@ eurex_t7_xti_fbe_v13_1.tes_broadcast.fields = function(buffer, offset, packet, p
   index, root_party_executing_trader = eurex_t7_xti_fbe_v13_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
   -- Repeating: Side Alloc Grp Bc Comp
-  for side_alloc_grp_bc_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_bc_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_bc_comp.dissect(buffer, index, packet, parent, side_alloc_grp_bc_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_bc_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_bc_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_bc_comp.dissect(buffer, index, packet, parent, side_alloc_grp_bc_comp_index)
+    end
   end
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -19675,7 +19689,9 @@ eurex_t7_xti_fbe_v13_1.tes_approve_broadcast.fields = function(buffer, offset, p
   index, free_text_4 = eurex_t7_xti_fbe_v13_1.free_text_4.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -20388,8 +20404,10 @@ eurex_t7_xti_fbe_v13_1.specialist_order_book_notification.fields = function(buff
   index, fix_cl_ord_id = eurex_t7_xti_fbe_v13_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   return index
@@ -20662,13 +20680,17 @@ eurex_t7_xti_fbe_v13_1.specialist_delete_all_order_broadcast.fields = function(b
   end
 
   -- Repeating: Affected Ord Grp Comp
-  for affected_ord_grp_comp_index = 1, no_affected_orders do
-    index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+  if no_affected_orders ~= 0xFFFF then
+    for affected_ord_grp_comp_index = 1, no_affected_orders do
+      index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+    end
   end
 
   -- Repeating: Not Affected Orders Grp Comp
-  for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
-    index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+  if no_not_affected_orders ~= 0xFFFF then
+    for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
+      index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+    end
   end
 
   return index
@@ -21125,7 +21147,9 @@ eurex_t7_xti_fbe_v13_1.reject.fields = function(buffer, offset, packet, parent, 
   index, session_status = eurex_t7_xti_fbe_v13_1.session_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -21630,8 +21654,10 @@ eurex_t7_xti_fbe_v13_1.quote_execution_report.fields = function(buffer, offset, 
   end
 
   -- Repeating: Quote Event Grp Comp
-  for quote_event_grp_comp_index = 1, no_quote_events do
-    index, quote_event_grp_comp = eurex_t7_xti_fbe_v13_1.quote_event_grp_comp.dissect(buffer, index, packet, parent, quote_event_grp_comp_index)
+  if no_quote_events ~= 0xFF then
+    for quote_event_grp_comp_index = 1, no_quote_events do
+      index, quote_event_grp_comp = eurex_t7_xti_fbe_v13_1.quote_event_grp_comp.dissect(buffer, index, packet, parent, quote_event_grp_comp_index)
+    end
   end
 
   return index
@@ -21755,8 +21781,10 @@ eurex_t7_xti_fbe_v13_1.quote_activation_response.fields = function(buffer, offse
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -21847,8 +21875,10 @@ eurex_t7_xti_fbe_v13_1.quote_activation_notification.fields = function(buffer, o
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -22017,8 +22047,10 @@ eurex_t7_xti_fbe_v13_1.pre_trade_risk_limit_response.fields = function(buffer, o
   end
 
   -- Repeating: Risk Limits Rpt Grp Comp
-  for risk_limits_rpt_grp_comp_index = 1, no_risk_limits do
-    index, risk_limits_rpt_grp_comp = eurex_t7_xti_fbe_v13_1.risk_limits_rpt_grp_comp.dissect(buffer, index, packet, parent, risk_limits_rpt_grp_comp_index)
+  if no_risk_limits ~= 0xFF then
+    for risk_limits_rpt_grp_comp_index = 1, no_risk_limits do
+      index, risk_limits_rpt_grp_comp = eurex_t7_xti_fbe_v13_1.risk_limits_rpt_grp_comp.dissect(buffer, index, packet, parent, risk_limits_rpt_grp_comp_index)
+    end
   end
 
   return index
@@ -22547,13 +22579,17 @@ eurex_t7_xti_fbe_v13_1.order_exec_response.fields = function(buffer, offset, pac
   end
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -22791,13 +22827,17 @@ eurex_t7_xti_fbe_v13_1.order_exec_report_broadcast.fields = function(buffer, off
   end
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -22929,13 +22969,17 @@ eurex_t7_xti_fbe_v13_1.order_exec_notification.fields = function(buffer, offset,
   index, no_order_events = eurex_t7_xti_fbe_v13_1.no_order_events.dissect(buffer, index, packet, parent)
 
   -- Repeating: Fills Grp Comp
-  for fills_grp_comp_index = 1, no_fills do
-    index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+  if no_fills ~= 0xFF then
+    for fills_grp_comp_index = 1, no_fills do
+      index, fills_grp_comp = eurex_t7_xti_fbe_v13_1.fills_grp_comp.dissect(buffer, index, packet, parent, fills_grp_comp_index)
+    end
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -23155,8 +23199,10 @@ eurex_t7_xti_fbe_v13_1.otc_upload_broadcast.fields = function(buffer, offset, pa
   end
 
   -- Repeating: Side Alloc Otc Grp Comp
-  for side_alloc_otc_grp_comp_index = 1, no_side_otc_allocs do
-    index, side_alloc_otc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_otc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_otc_grp_comp_index)
+  if no_side_otc_allocs ~= 0xFF then
+    for side_alloc_otc_grp_comp_index = 1, no_side_otc_allocs do
+      index, side_alloc_otc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_otc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_otc_grp_comp_index)
+    end
   end
 
   return index
@@ -23293,7 +23339,9 @@ eurex_t7_xti_fbe_v13_1.news_broadcast.fields = function(buffer, offset, packet, 
   index, headline = eurex_t7_xti_fbe_v13_1.headline.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -23427,8 +23475,10 @@ eurex_t7_xti_fbe_v13_1.new_order_response.fields = function(buffer, offset, pack
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -23543,8 +23593,10 @@ eurex_t7_xti_fbe_v13_1.new_order_nr_response.fields = function(buffer, offset, p
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -23674,8 +23726,10 @@ eurex_t7_xti_fbe_v13_1.modify_order_response.fields = function(buffer, offset, p
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -23802,8 +23856,10 @@ eurex_t7_xti_fbe_v13_1.modify_order_nr_response.fields = function(buffer, offset
   end
 
   -- Repeating: Order Event Grp Comp
-  for order_event_grp_comp_index = 1, no_order_events do
-    index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+  if no_order_events ~= 0xFF then
+    for order_event_grp_comp_index = 1, no_order_events do
+      index, order_event_grp_comp = eurex_t7_xti_fbe_v13_1.order_event_grp_comp.dissect(buffer, index, packet, parent, order_event_grp_comp_index)
+    end
   end
 
   return index
@@ -23957,8 +24013,10 @@ eurex_t7_xti_fbe_v13_1.mass_quote_response.fields = function(buffer, offset, pac
   end
 
   -- Repeating: Quote Entry Ack Grp Comp
-  for quote_entry_ack_grp_comp_index = 1, no_quote_side_entries do
-    index, quote_entry_ack_grp_comp = eurex_t7_xti_fbe_v13_1.quote_entry_ack_grp_comp.dissect(buffer, index, packet, parent, quote_entry_ack_grp_comp_index)
+  if no_quote_side_entries ~= 0xFF then
+    for quote_entry_ack_grp_comp_index = 1, no_quote_side_entries do
+      index, quote_entry_ack_grp_comp = eurex_t7_xti_fbe_v13_1.quote_entry_ack_grp_comp.dissect(buffer, index, packet, parent, quote_entry_ack_grp_comp_index)
+    end
   end
 
   return index
@@ -24113,7 +24171,9 @@ eurex_t7_xti_fbe_v13_1.logon_response.fields = function(buffer, offset, packet, 
   index, default_cstm_appl_ver_sub_id = eurex_t7_xti_fbe_v13_1.default_cstm_appl_ver_sub_id.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Public Key
-  index, public_key = eurex_t7_xti_fbe_v13_1.public_key.dissect(buffer, index, packet, parent, public_key_len)
+  if public_key_len ~= 0xFFFF then
+    index, public_key = eurex_t7_xti_fbe_v13_1.public_key.dissect(buffer, index, packet, parent, public_key_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -24198,7 +24258,9 @@ eurex_t7_xti_fbe_v13_1.legal_notification_broadcast.fields = function(buffer, of
   index, user_status = eurex_t7_xti_fbe_v13_1.user_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -24517,8 +24579,10 @@ eurex_t7_xti_fbe_v13_1.inquire_user_response.fields = function(buffer, offset, p
   end
 
   -- Repeating: Party Details Grp Comp
-  for party_details_grp_comp_index = 1, no_party_details do
-    index, party_details_grp_comp = eurex_t7_xti_fbe_v13_1.party_details_grp_comp.dissect(buffer, index, packet, parent, party_details_grp_comp_index)
+  if no_party_details ~= 0xFFFF then
+    for party_details_grp_comp_index = 1, no_party_details do
+      index, party_details_grp_comp = eurex_t7_xti_fbe_v13_1.party_details_grp_comp.dissect(buffer, index, packet, parent, party_details_grp_comp_index)
+    end
   end
 
   return index
@@ -24655,8 +24719,10 @@ eurex_t7_xti_fbe_v13_1.inquire_session_list_response.fields = function(buffer, o
   end
 
   -- Repeating: Sessions Grp Comp
-  for sessions_grp_comp_index = 1, no_sessions do
-    index, sessions_grp_comp = eurex_t7_xti_fbe_v13_1.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+  if no_sessions ~= 0xFFFF then
+    for sessions_grp_comp_index = 1, no_sessions do
+      index, sessions_grp_comp = eurex_t7_xti_fbe_v13_1.sessions_grp_comp.dissect(buffer, index, packet, parent, sessions_grp_comp_index)
+    end
   end
 
   return index
@@ -24800,8 +24866,10 @@ eurex_t7_xti_fbe_v13_1.inquire_enrichment_rule_id_list_response.fields = functio
   end
 
   -- Repeating: Enrichment Rules Grp Comp
-  for enrichment_rules_grp_comp_index = 1, no_enrichment_rules do
-    index, enrichment_rules_grp_comp = eurex_t7_xti_fbe_v13_1.enrichment_rules_grp_comp.dissect(buffer, index, packet, parent, enrichment_rules_grp_comp_index)
+  if no_enrichment_rules ~= 0xFFFF then
+    for enrichment_rules_grp_comp_index = 1, no_enrichment_rules do
+      index, enrichment_rules_grp_comp = eurex_t7_xti_fbe_v13_1.enrichment_rules_grp_comp.dissect(buffer, index, packet, parent, enrichment_rules_grp_comp_index)
+    end
   end
 
   return index
@@ -24932,7 +25000,9 @@ eurex_t7_xti_fbe_v13_1.forced_user_logout_notification.fields = function(buffer,
   index, user_status = eurex_t7_xti_fbe_v13_1.user_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -25011,7 +25081,9 @@ eurex_t7_xti_fbe_v13_1.forced_logout_notification.fields = function(buffer, offs
   index, var_text_len = eurex_t7_xti_fbe_v13_1.var_text_len.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -25640,8 +25712,10 @@ eurex_t7_xti_fbe_v13_1.delete_all_quote_response.fields = function(buffer, offse
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -25741,8 +25815,10 @@ eurex_t7_xti_fbe_v13_1.delete_all_quote_broadcast.fields = function(buffer, offs
   end
 
   -- Repeating: Not Affected Securities Grp Comp
-  for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
-    index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+  if no_not_affected_securities ~= 0xFFFF then
+    for not_affected_securities_grp_comp_index = 1, no_not_affected_securities do
+      index, not_affected_securities_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_securities_grp_comp.dissect(buffer, index, packet, parent, not_affected_securities_grp_comp_index)
+    end
   end
 
   return index
@@ -25880,18 +25956,24 @@ eurex_t7_xti_fbe_v13_1.delete_all_order_response.fields = function(buffer, offse
   end
 
   -- Repeating: Not Affected Orders Grp Comp
-  for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
-    index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+  if no_not_affected_orders ~= 0xFFFF then
+    for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
+      index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+    end
   end
 
   -- Repeating: Affected Ord Grp Comp
-  for affected_ord_grp_comp_index = 1, no_affected_orders do
-    index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+  if no_affected_orders ~= 0xFFFF then
+    for affected_ord_grp_comp_index = 1, no_affected_orders do
+      index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+    end
   end
 
   -- Repeating: Affected Order Requests Grp Comp
-  for affected_order_requests_grp_comp_index = 1, no_affected_order_requests do
-    index, affected_order_requests_grp_comp = eurex_t7_xti_fbe_v13_1.affected_order_requests_grp_comp.dissect(buffer, index, packet, parent, affected_order_requests_grp_comp_index)
+  if no_affected_order_requests ~= 0xFFFF then
+    for affected_order_requests_grp_comp_index = 1, no_affected_order_requests do
+      index, affected_order_requests_grp_comp = eurex_t7_xti_fbe_v13_1.affected_order_requests_grp_comp.dissect(buffer, index, packet, parent, affected_order_requests_grp_comp_index)
+    end
   end
 
   return index
@@ -26146,18 +26228,24 @@ eurex_t7_xti_fbe_v13_1.delete_all_order_broadcast.fields = function(buffer, offs
   end
 
   -- Repeating: Not Affected Orders Grp Comp
-  for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
-    index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+  if no_not_affected_orders ~= 0xFFFF then
+    for not_affected_orders_grp_comp_index = 1, no_not_affected_orders do
+      index, not_affected_orders_grp_comp = eurex_t7_xti_fbe_v13_1.not_affected_orders_grp_comp.dissect(buffer, index, packet, parent, not_affected_orders_grp_comp_index)
+    end
   end
 
   -- Repeating: Affected Ord Grp Comp
-  for affected_ord_grp_comp_index = 1, no_affected_orders do
-    index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+  if no_affected_orders ~= 0xFFFF then
+    for affected_ord_grp_comp_index = 1, no_affected_orders do
+      index, affected_ord_grp_comp = eurex_t7_xti_fbe_v13_1.affected_ord_grp_comp.dissect(buffer, index, packet, parent, affected_ord_grp_comp_index)
+    end
   end
 
   -- Repeating: Affected Order Requests Grp Comp
-  for affected_order_requests_grp_comp_index = 1, no_affected_order_requests do
-    index, affected_order_requests_grp_comp = eurex_t7_xti_fbe_v13_1.affected_order_requests_grp_comp.dissect(buffer, index, packet, parent, affected_order_requests_grp_comp_index)
+  if no_affected_order_requests ~= 0xFFFF then
+    for affected_order_requests_grp_comp_index = 1, no_affected_order_requests do
+      index, affected_order_requests_grp_comp = eurex_t7_xti_fbe_v13_1.affected_order_requests_grp_comp.dissect(buffer, index, packet, parent, affected_order_requests_grp_comp_index)
+    end
   end
 
   return index
@@ -26297,7 +26385,9 @@ eurex_t7_xti_fbe_v13_1.broadcast_error_notification.fields = function(buffer, of
   index, session_status = eurex_t7_xti_fbe_v13_1.session_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
-  index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  if var_text_len ~= 0xFFFF then
+    index, var_text = eurex_t7_xti_fbe_v13_1.var_text.dissect(buffer, index, packet, parent, var_text_len)
+  end
 
   -- Runtime optional field: Alignment Padding
   local alignment_padding = nil
@@ -26808,8 +26898,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_update_negotiation_request.fields = functi
   end
 
   -- Repeating: Xetra En Light Target Parties Comp
-  for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
-    index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+  if no_target_party_i_ds ~= 0xFF then
+    for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
+      index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+    end
   end
 
   return index
@@ -27135,8 +27227,10 @@ eurex_t7_xti_fbe_v13_1.xetra_en_light_open_negotiation_request.fields = function
   index, free_text_4 = eurex_t7_xti_fbe_v13_1.free_text_4.dissect(buffer, index, packet, parent)
 
   -- Repeating: Xetra En Light Target Parties Comp
-  for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
-    index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+  if no_target_party_i_ds ~= 0xFF then
+    for xetra_en_light_target_parties_comp_index = 1, no_target_party_i_ds do
+      index, xetra_en_light_target_parties_comp = eurex_t7_xti_fbe_v13_1.xetra_en_light_target_parties_comp.dissect(buffer, index, packet, parent, xetra_en_light_target_parties_comp_index)
+    end
   end
 
   return index
@@ -28722,8 +28816,10 @@ eurex_t7_xti_fbe_v13_1.pre_trade_risk_limits_definition_request.fields = functio
   end
 
   -- Repeating: Risk Limit Amount Grp Comp
-  for risk_limit_amount_grp_comp_index = 1, no_risk_limit_amount do
-    index, risk_limit_amount_grp_comp = eurex_t7_xti_fbe_v13_1.risk_limit_amount_grp_comp.dissect(buffer, index, packet, parent, risk_limit_amount_grp_comp_index)
+  if no_risk_limit_amount ~= 0xFF then
+    for risk_limit_amount_grp_comp_index = 1, no_risk_limit_amount do
+      index, risk_limit_amount_grp_comp = eurex_t7_xti_fbe_v13_1.risk_limit_amount_grp_comp.dissect(buffer, index, packet, parent, risk_limit_amount_grp_comp_index)
+    end
   end
 
   return index
@@ -28913,8 +29009,10 @@ eurex_t7_xti_fbe_v13_1.otc_upload_request.fields = function(buffer, offset, pack
   end
 
   -- Repeating: Side Alloc Otc Grp Comp
-  for side_alloc_otc_grp_comp_index = 1, no_side_otc_allocs do
-    index, side_alloc_otc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_otc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_otc_grp_comp_index)
+  if no_side_otc_allocs ~= 0xFF then
+    for side_alloc_otc_grp_comp_index = 1, no_side_otc_allocs do
+      index, side_alloc_otc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_otc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_otc_grp_comp_index)
+    end
   end
 
   return index
@@ -29793,8 +29891,10 @@ eurex_t7_xti_fbe_v13_1.modify_tes_trade_request.fields = function(buffer, offset
   end
 
   -- Repeating: Side Alloc Grp Comp
-  for side_alloc_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+    end
   end
 
   return index
@@ -30684,8 +30784,10 @@ eurex_t7_xti_fbe_v13_1.mass_quote_request.fields = function(buffer, offset, pack
   end
 
   -- Repeating: Quote Entry Grp Comp
-  for quote_entry_grp_comp_index = 1, no_quote_entries do
-    index, quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.quote_entry_grp_comp.dissect(buffer, index, packet, parent, quote_entry_grp_comp_index)
+  if no_quote_entries ~= 0xFF then
+    for quote_entry_grp_comp_index = 1, no_quote_entries do
+      index, quote_entry_grp_comp = eurex_t7_xti_fbe_v13_1.quote_entry_grp_comp.dissect(buffer, index, packet, parent, quote_entry_grp_comp_index)
+    end
   end
 
   return index
@@ -31118,8 +31220,10 @@ eurex_t7_xti_fbe_v13_1.issuer_security_state_change_request.fields = function(bu
   end
 
   -- Repeating: Security Status Event Grp Comp
-  for security_status_event_grp_comp_index = 1, no_events do
-    index, security_status_event_grp_comp = eurex_t7_xti_fbe_v13_1.security_status_event_grp_comp.dissect(buffer, index, packet, parent, security_status_event_grp_comp_index)
+  if no_events ~= 0xFF then
+    for security_status_event_grp_comp_index = 1, no_events do
+      index, security_status_event_grp_comp = eurex_t7_xti_fbe_v13_1.security_status_event_grp_comp.dissect(buffer, index, packet, parent, security_status_event_grp_comp_index)
+    end
   end
 
   return index
@@ -31557,8 +31661,10 @@ eurex_t7_xti_fbe_v13_1.enter_tes_trade_request.fields = function(buffer, offset,
   end
 
   -- Repeating: Side Alloc Grp Comp
-  for side_alloc_grp_comp_index = 1, no_side_allocs do
-    index, side_alloc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+  if no_side_allocs ~= 0xFF then
+    for side_alloc_grp_comp_index = 1, no_side_allocs do
+      index, side_alloc_grp_comp = eurex_t7_xti_fbe_v13_1.side_alloc_grp_comp.dissect(buffer, index, packet, parent, side_alloc_grp_comp_index)
+    end
   end
 
   return index

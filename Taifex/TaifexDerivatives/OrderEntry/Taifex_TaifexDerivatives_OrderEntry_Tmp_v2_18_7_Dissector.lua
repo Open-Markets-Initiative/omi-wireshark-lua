@@ -174,7 +174,7 @@ omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_tim
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time = ProtoField.new("Transact Time Msg Time", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.transacttimemsgtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Tmp time format, the seconds since the epoch and the thousandth of a second")
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x_utc = ProtoField.new("Transact Time Msg Time X", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.transacttimemsgtimex.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Tmp Expanded Time Format, the seconds since the epoch and the billionth of a second, which the FLEX reports carry in place of msg_time")
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x = ProtoField.new("Transact Time Msg Time X", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.transacttimemsgtimex", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Tmp Expanded Time Format, the seconds since the epoch and the billionth of a second, which the FLEX reports carry in place of msg_time")
-omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type = ProtoField.new("Type", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.type", ftypes.STRING, nil, nil, nil, "Type of the product the definition is requested for.")
+omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type_ = ProtoField.new("Type", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.type", ftypes.STRING, nil, nil, nil, "Type of the product the definition is requested for.")
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.uniq_id = ProtoField.new("Uniq Id", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.uniqid", ftypes.UINT32, nil, nil, nil, "Unique ID, a system unique No assigned to the order reply of each order.")
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.user_define = ProtoField.new("User Define", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.userdefine", ftypes.STRING, nil, nil, nil, "FCM defined variable, which the trading system updates in the order status when it adds, cancels or changes an order.")
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.version = ProtoField.new("Version", "taifex.taifexderivatives.orderentry.tmp.v2.18.7.version", ftypes.UINT8, nil, nil, nil, "Version, indicating the message version, with 1 denoting the use of the new FLEX message.")
@@ -3537,32 +3537,32 @@ end
 -----------------------------------------------------------------------
 -- Type: Type of the product the definition is requested for.
 
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type = {}
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_ = {}
 
 -- Size: Type
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.size = 1
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.size = 1
 
 -- Parse: Type
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.parse = TvbRange.string
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.parse = TvbRange.string
 
 -- Display: Type
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.labels = {
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.labels = {
   ["F"] = "Type: Futures (F)",
   ["O"] = "Type: Options (O)",
 }
 
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.display = function(value)
-  return taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.labels[value] or "Type: Unknown("..value..")"
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.display = function(value)
+  return taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.dissect = function(buffer, offset, packet, parent)
-  local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.size
+taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.dissect = function(buffer, offset, packet, parent)
+  local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.size
   local range = buffer(offset, length)
-  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.parse(range)
-  local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.display(value, buffer, offset, packet, parent)
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.parse(range)
+  local display = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type, range, value, display)
+  tree.add(parent, omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -5529,7 +5529,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.sub_hdr.size + 
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_request_type.size + 
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id.size + 
-  taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.size + 
+  taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.size + 
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id.size + 
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.investor_acno.size + 
   taifex_taifexderivatives_orderentry_tmp_v2_18_7.application_type.size + 
@@ -5559,7 +5559,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.flex_product_definition_request_
   index, security_req_id = taifex_taifexderivatives_orderentry_tmp_v2_18_7.security_req_id.dissect(buffer, index, packet, parent)
 
   -- Type: char
-  index, type = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type.dissect(buffer, index, packet, parent)
+  index, type_ = taifex_taifexderivatives_orderentry_tmp_v2_18_7.type_.dissect(buffer, index, packet, parent)
 
   -- Fcm Id: uint16
   index, fcm_id = taifex_taifexderivatives_orderentry_tmp_v2_18_7.fcm_id.dissect(buffer, index, packet, parent)

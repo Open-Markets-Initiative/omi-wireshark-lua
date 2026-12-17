@@ -51,7 +51,7 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.negotiation_flag = ProtoFie
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.packet_type = ProtoField.new("Packet Type", "cboe.cxeequities.lastsale.asciipitch.v1.3.packettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.password = ProtoField.new("Password", "cboe.cxeequities.lastsale.asciipitch.v1.3.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.post_trade_deferral_reason = ProtoField.new("Post Trade Deferral Reason", "cboe.cxeequities.lastsale.asciipitch.v1.3.posttradedeferralreason", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 4.1")
-omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price = ProtoField.new("Price", "cboe.cxeequities.lastsale.asciipitch.v1.3.price", ftypes.UINT64, nil, nil, nil, "Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price = ProtoField.new("Price", "cboe.cxeequities.lastsale.asciipitch.v1.3.price", ftypes.DOUBLE, nil, nil, nil, "Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price_currency = ProtoField.new("Price Currency", "cboe.cxeequities.lastsale.asciipitch.v1.3.pricecurrency", ftypes.STRING, nil, nil, nil, "ISO 3-letter Currency code")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price_discovery_process = ProtoField.new("Price Discovery Process", "cboe.cxeequities.lastsale.asciipitch.v1.3.pricediscoveryprocess", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.8")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.publication_date_time = ProtoField.new("Publication Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.3.publicationdatetime", ftypes.STRING, nil, nil, nil, "Date and time the trade was published")
@@ -177,6 +177,42 @@ trim_left_spaces = function(str)
   end
 
   return str:sub(start)
+end
+
+-- trim leading zeros
+trim_left_zeros = function(str)
+  local start = 1
+
+  while start < str:len() and str:byte(start) == 0x30 do
+    start = start + 1
+  end
+
+  return str:sub(start)
+end
+
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
 end
 
 -- ascii digits as an unsigned 64 bit value, nil when the run is no number
@@ -527,25 +563,25 @@ cboe_cxeequities_lastsale_asciipitch_v1_3.price = {}
 cboe_cxeequities_lastsale_asciipitch_v1_3.price.size = 18
 
 -- Display: Price
-cboe_cxeequities_lastsale_asciipitch_v1_3.price.display = function(value)
-  return "Price: "..value
+cboe_cxeequities_lastsale_asciipitch_v1_3.price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, cboe_cxeequities_lastsale_asciipitch_v1_3.price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Price: No Value"
+  end
+
+  return "Price: "..text
 end
 
 -- Dissect: Price
 cboe_cxeequities_lastsale_asciipitch_v1_3.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_3.price.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_cxeequities_lastsale_asciipitch_v1_3.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value

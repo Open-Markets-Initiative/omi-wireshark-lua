@@ -47,11 +47,9 @@ omi_moex_asts_orderlistincremental_simba_v1_2.fields.end_of_snapshot = ProtoFiel
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.exchange_trading_session_id = ProtoField.new("Exchange Trading Session Id", "moex.asts.orderlistincremental.simba.v1.2.exchangetradingsessionid", ftypes.UINT32, nil, nil, nil, "ExchangeTradingSessionID")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.group_size = ProtoField.new("Group Size", "moex.asts.orderlistincremental.simba.v1.2.groupsize", ftypes.STRING, nil, nil, nil, "groupSize")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet = ProtoField.new("Incremental Packet", "moex.asts.orderlistincremental.simba.v1.2.incrementalpacket", ftypes.UINT16, {[0]="Snapshot Packet", [1]="Incremental Packet"}, base.DEC, 0x0008, "IncrementalPacket")
-omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.asts.orderlistincremental.simba.v1.2.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_fragment = ProtoField.new("Last Fragment", "moex.asts.orderlistincremental.simba.v1.2.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_px = ProtoField.new("Last Px", "moex.asts.orderlistincremental.simba.v1.2.lastpx", ftypes.DOUBLE, nil, nil, nil, "LastPx")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.last_qty = ProtoField.new("Last Qty", "moex.asts.orderlistincremental.simba.v1.2.lastqty", ftypes.INT64, nil, nil, nil, "LastQty")
-omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.asts.orderlistincremental.simba.v1.2.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_in_auction = ProtoField.new("Market In Auction", "moex.asts.orderlistincremental.simba.v1.2.marketinauction", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000004, "MarketInAuction")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_id = ProtoField.new("Md Entry Id", "moex.asts.orderlistincremental.simba.v1.2.mdentryid", ftypes.INT64, nil, nil, nil, "MDEntryID")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.md_entry_px = ProtoField.new("Md Entry Px", "moex.asts.orderlistincremental.simba.v1.2.mdentrypx", ftypes.DOUBLE, nil, nil, nil, "MDEntryPx")
@@ -86,6 +84,8 @@ omi_moex_asts_orderlistincremental_simba_v1_2.fields.transact_time = ProtoField.
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.version = ProtoField.new("Version", "moex.asts.orderlistincremental.simba.v1.2.version", ftypes.UINT16, nil, nil, nil, "Message schema version")
 
 -- Moex Asts OrderListIncremental Simba 1.2 Framing
+omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.asts.orderlistincremental.simba.v1.2.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "Start time of transaction processing in matching and the trading session identifier")
+omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.asts.orderlistincremental.simba.v1.2.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.message = ProtoField.new("Message", "moex.asts.orderlistincremental.simba.v1.2.message", ftypes.STRING, nil, nil, nil, "Moex Asts Simba Market Data Message")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.sbe_header = ProtoField.new("Sbe Header", "moex.asts.orderlistincremental.simba.v1.2.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_asts_orderlistincremental_simba_v1_2.fields.udp_packet = ProtoField.new("Udp Packet", "moex.asts.orderlistincremental.simba.v1.2.udppacket", ftypes.STRING, nil, nil, nil, "Moex Asts Simba Incremental Packet")
@@ -1791,7 +1791,7 @@ end
 
 -- Dissect: Message
 moex_asts_orderlistincremental_simba_v1_2.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.message, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.message.fields(buffer, offset, packet, parent)
@@ -1808,7 +1808,8 @@ moex_asts_orderlistincremental_simba_v1_2.message.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Incremental Packet Header: MarketDataDummyMessage
+-- Incremental Packet Header: Start time of transaction processing in matching and the trading
+-- session identifier
 
 moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header = {}
 
@@ -1837,7 +1838,7 @@ end
 
 -- Dissect: Incremental Packet Header
 moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.incremental_packet_header.fields(buffer, offset, packet, parent)
@@ -1923,7 +1924,7 @@ moex_asts_orderlistincremental_simba_v1_2.msg_flags.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header = {}
 
@@ -1960,7 +1961,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_asts_orderlistincremental_simba_v1_2.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_asts_orderlistincremental_simba_v1_2.market_data_packet_header.fields(buffer, offset, packet, parent)

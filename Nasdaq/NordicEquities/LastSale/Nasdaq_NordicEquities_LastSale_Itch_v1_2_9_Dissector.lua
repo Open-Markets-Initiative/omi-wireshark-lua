@@ -71,7 +71,7 @@ omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.tracking_number = ProtoFie
 omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.trade_type = ProtoField.new("Trade Type", "nasdaq.nordicequities.lastsale.itch.v1.2.9.tradetype", ftypes.STRING, nil, nil, nil, "Type of negotiated trade")
 omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.transaction_identifier_code = ProtoField.new("Transaction Identifier Code", "nasdaq.nordicequities.lastsale.itch.v1.2.9.transactionidentifiercode", ftypes.STRING, nil, nil, nil, "Trade match id assigned to each trade")
 omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.transaction_to_be_cleared = ProtoField.new("Transaction To Be Cleared", "nasdaq.nordicequities.lastsale.itch.v1.2.9.transactiontobecleared", ftypes.STRING, nil, nil, nil, "Whether the transaction is to be cleared")
-omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.type = ProtoField.new("Type", "nasdaq.nordicequities.lastsale.itch.v1.2.9.type", ftypes.STRING, nil, nil, nil, "Emission allowance type, for emission allowance derivatives only")
+omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.type_ = ProtoField.new("Type", "nasdaq.nordicequities.lastsale.itch.v1.2.9.type", ftypes.STRING, nil, nil, nil, "Emission allowance type, for emission allowance derivatives only")
 omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.venue_of_execution = ProtoField.new("Venue Of Execution", "nasdaq.nordicequities.lastsale.itch.v1.2.9.venueofexecution", ftypes.STRING, nil, nil, nil, "Mic code of the execution venue")
 
 -- Nasdaq NordicEquities LastSale Itch 1.2.9 Framing
@@ -1248,13 +1248,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Emission allowance type, for emission allowance derivatives only
 
-nasdaq_nordicequities_lastsale_itch_v1_2_9.type = {}
+nasdaq_nordicequities_lastsale_itch_v1_2_9.type_ = {}
 
 -- Size: Type
-nasdaq_nordicequities_lastsale_itch_v1_2_9.type.size = 4
+nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.size = 4
 
 -- Display: Type
-nasdaq_nordicequities_lastsale_itch_v1_2_9.type.labels = {
+nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.labels = {
   ["EUAE"] = "Type: Eua (EUAE)",
   ["CERE"] = "Type: Cer (CERE)",
   ["ERUE"] = "Type: Eru (ERUE)",
@@ -1262,18 +1262,18 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.type.labels = {
   ["OTHR"] = "Type: Other (OTHR)",
 }
 
-nasdaq_nordicequities_lastsale_itch_v1_2_9.type.display = function(value)
-  return nasdaq_nordicequities_lastsale_itch_v1_2_9.type.labels[value] or "Type: Unknown("..value..")"
+nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.display = function(value)
+  return nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-nasdaq_nordicequities_lastsale_itch_v1_2_9.type.dissect = function(buffer, offset, packet, parent)
-  local length = nasdaq_nordicequities_lastsale_itch_v1_2_9.type.size
+nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.size
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
-  local display = nasdaq_nordicequities_lastsale_itch_v1_2_9.type.display(value, buffer, offset, packet, parent)
+  local display = nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.type, range, value, display)
+  tree.add(parent, omi_nasdaq_nordicequities_lastsale_itch_v1_2_9.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -1334,7 +1334,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.otc_trade_message.size =
   nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount.size + 
   nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount_fraction.size + 
   nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_currency.size + 
-  nasdaq_nordicequities_lastsale_itch_v1_2_9.type.size + 
+  nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.size + 
   nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_identifier_code.size + 
   nasdaq_nordicequities_lastsale_itch_v1_2_9.mmt_trade_flags.size + 
   nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_to_be_cleared.size + 
@@ -1408,7 +1408,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.otc_trade_message.fields = function(b
   index, notional_currency = nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_currency.dissect(buffer, index, packet, parent)
 
   -- Type: Alpha-numeric
-  index, type = nasdaq_nordicequities_lastsale_itch_v1_2_9.type.dissect(buffer, index, packet, parent)
+  index, type_ = nasdaq_nordicequities_lastsale_itch_v1_2_9.type_.dissect(buffer, index, packet, parent)
 
   -- Transaction Identifier Code: Alpha-numeric
   index, transaction_identifier_code = nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_identifier_code.dissect(buffer, index, packet, parent)

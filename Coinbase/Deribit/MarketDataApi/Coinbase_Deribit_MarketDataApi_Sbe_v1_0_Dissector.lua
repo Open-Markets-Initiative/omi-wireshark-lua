@@ -130,7 +130,7 @@ omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_count = ProtoField.new(
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trading_status = ProtoField.new("Trading Status", "coinbase.deribit.marketdataapi.sbe.v1.0.tradingstatus", ftypes.INT8, nil, nil, nil, "tradingStatus")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.transact_time_utc = ProtoField.new("Transact Time", "coinbase.deribit.marketdataapi.sbe.v1.0.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "UTC timestamp of when the transaction occurred, nanoseconds since Unix epoch (January 1st, 1970, 00:00:00 GMT)")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.transact_time = ProtoField.new("Transact Time", "coinbase.deribit.marketdataapi.sbe.v1.0.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "UTC timestamp of when the transaction occurred, nanoseconds since Unix epoch (January 1st, 1970, 00:00:00 GMT)")
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type = ProtoField.new("Type", "coinbase.deribit.marketdataapi.sbe.v1.0.type", ftypes.INT8)
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type_ = ProtoField.new("Type", "coinbase.deribit.marketdataapi.sbe.v1.0.type", ftypes.INT8)
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.underlying = ProtoField.new("Underlying", "coinbase.deribit.marketdataapi.sbe.v1.0.underlying", ftypes.STRING)
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.was_delayed = ProtoField.new("Was Delayed", "coinbase.deribit.marketdataapi.sbe.v1.0.wasdelayed", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000004, "wasDelayed")
 
@@ -2327,16 +2327,16 @@ end
 -----------------------------------------------------------------------
 -- Type
 
-coinbase_deribit_marketdataapi_sbe_v1_0.type = {}
+coinbase_deribit_marketdataapi_sbe_v1_0.type_ = {}
 
 -- Size: Type
-coinbase_deribit_marketdataapi_sbe_v1_0.type.size = 1
+coinbase_deribit_marketdataapi_sbe_v1_0.type_.size = 1
 
 -- Parse: Type
-coinbase_deribit_marketdataapi_sbe_v1_0.type.parse = TvbRange.int
+coinbase_deribit_marketdataapi_sbe_v1_0.type_.parse = TvbRange.int
 
 -- Display: Type
-coinbase_deribit_marketdataapi_sbe_v1_0.type.labels = {
+coinbase_deribit_marketdataapi_sbe_v1_0.type_.labels = {
   [0] = "Type: Perp Future (0)",
   [1] = "Type: Option (1)",
   [2] = "Type: Spot (2)",
@@ -2345,18 +2345,18 @@ coinbase_deribit_marketdataapi_sbe_v1_0.type.labels = {
   [5] = "Type: Dated Future (5)",
 }
 
-coinbase_deribit_marketdataapi_sbe_v1_0.type.display = function(value)
-  return coinbase_deribit_marketdataapi_sbe_v1_0.type.labels[value] or "Type: Unknown("..value..")"
+coinbase_deribit_marketdataapi_sbe_v1_0.type_.display = function(value)
+  return coinbase_deribit_marketdataapi_sbe_v1_0.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-coinbase_deribit_marketdataapi_sbe_v1_0.type.dissect = function(buffer, offset, packet, parent)
-  local length = coinbase_deribit_marketdataapi_sbe_v1_0.type.size
+coinbase_deribit_marketdataapi_sbe_v1_0.type_.dissect = function(buffer, offset, packet, parent)
+  local length = coinbase_deribit_marketdataapi_sbe_v1_0.type_.size
   local range = buffer(offset, length)
-  local value = coinbase_deribit_marketdataapi_sbe_v1_0.type.parse(range)
-  local display = coinbase_deribit_marketdataapi_sbe_v1_0.type.display(value, buffer, offset, packet, parent)
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.type_.parse(range)
+  local display = coinbase_deribit_marketdataapi_sbe_v1_0.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type, range, value, display)
+  tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -3930,7 +3930,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.size = fun
 
   index = index + coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.size
 
-  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.type.size
+  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.type_.size
 
   index = index + coinbase_deribit_marketdataapi_sbe_v1_0.flags.size
 
@@ -3986,7 +3986,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.fields = f
   index, quantity_exponent = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.dissect(buffer, index, packet, parent)
 
   -- Type: InstrumentType
-  index, type = coinbase_deribit_marketdataapi_sbe_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = coinbase_deribit_marketdataapi_sbe_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Flags: Struct of 4 fields
   index, flags = coinbase_deribit_marketdataapi_sbe_v1_0.flags.dissect(buffer, index, packet, parent)

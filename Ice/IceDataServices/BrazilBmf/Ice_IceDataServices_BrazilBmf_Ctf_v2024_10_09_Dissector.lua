@@ -469,7 +469,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_instant = function(text, digit
 end
 
 -- Read String: text, as sent
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string = function(text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_ = function(text)
   return text, text
 end
 
@@ -592,7 +592,7 @@ end
 
 -- ABRV.CURRENCY (620): String
 -- 3-character currency code
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.abrv_currency = { name = "ABRV.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.abrv_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.abrv_currency = { name = "ABRV.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.abrv_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- ACTIVITY.DATE (15): DateTime
 -- (Not used in CTF output) Last activity date (UTC: yyyymmdd)
@@ -656,11 +656,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_size = { name = "BID.SIZE", fi
 
 -- BLOOMBERG.GLOBAL_ID (3952): String
 -- Bloomberg Global ID. *Bloomberg’s unique, unchanging alphanumeric identifier, assigned to instruments at the Price Source (Exchange) level. The Bloomberg Global ID does not typically change during a corporate actions event.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- BLOOMBERG.GLOBAL_ID.COMP (3953): String
 -- Bloomberg Global ID Composite. *Generally Index will not have Composite ID.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id_comp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id_comp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- BUYER.ID (375): Integer
 -- Integer-Type Buyer Identifier
@@ -668,7 +668,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.buyer_id = { name = "BUYER.ID", fi
 
 -- CDD.VERSION (5080): String
 -- CDD version. No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cdd_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cdd_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CHG (361): Float
 -- Net change
@@ -700,23 +700,23 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.correction_prev_trade_size = { nam
 
 -- CSP.DDF_BATE (5013): String
 -- DDF bate of an exchange's token (2.3.10; samples: f19, n)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_ddf_bate, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_ddf_bate, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CSP.NEWS (5005): String
 -- Whether news messages are sent with market data: ON or OFF (2.3.5; samples: OFF)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_news, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_news, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_STATE (5018): String
 -- Whether the CSP outputs data: ON or OFF (2.3.5; samples: ON)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_state, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_state, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_TOKENS (5019): String
 -- Token output mode: Standard, User or StandardAndUser (2.3.5, which prints it CSP.OUTPUT_TOKEN; samples: STANDARD)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_tokens, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_tokens, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CSP.VERSION (5008): String
 -- CSP version (sample: V6.0.0alpha)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CTF.COMPRESSED (13265): Bool
 -- Requests compressed (zlib) output: 1 compressed, 0 uncompressed (1.2.9)
@@ -724,7 +724,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_compressed = { name = "CTF.COM
 
 -- CTF.ENUM.DESC (5033): String
 -- Description of an enumerated value (1.2.1; samples: OPRA (Options Price Reporting Authority), British Pounds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_desc, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_desc, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CTF.ENUM.VALUE (5034): Integer
 -- Numerical ID of an enumerated value (1.2.1; samples: 12, 14, 26)
@@ -732,7 +732,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_value = { name = "CTF.ENU
 
 -- CTF.TOKEN.NAME (5010): String
 -- Token name (samples: PERMISSION, ENUM.SRC.ID, SYMBOL.TICKER, PART.CODE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CTF.TOKEN.NUM (5035): Integer
 -- Token number (samples: 3, 4, 5, 7, 201)
@@ -748,11 +748,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_store = { name = "CTF.TO
 
 -- CTF.TOKEN.TYPE (5012): String
 -- Token data type (samples: INTEGER, STRING)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CURRENCY.STRING (435): String
 -- Currency code, typically the ISO code
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.currency_string, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.currency_string, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CURRENT.DATETIME (437): DateTime
 -- Current UTC time (UNIXTimestamp.milliseconds)
@@ -764,11 +764,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.current_price = { name = "CURRENT.
 
 -- CUSIP (3123): String
 -- CUSIP number, an alternate index (2.3.1; sample: 459200101)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.cusip = { name = "CUSIP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cusip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.cusip = { name = "CUSIP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cusip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- CUSTOMER.NUMBER (13349): String
 -- Customer number. No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.customer_number, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.customer_number, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- DELAY.MINS (269): Integer
 -- Delay of the data in minutes
@@ -831,11 +831,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_src_underlying_id = { name = 
 
 -- EOD.VIEW.CLOSE (13322): String
 -- End-of-Day view close time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- EOD.VIEW.OPEN (13321): String
 -- End-of-Day view open time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- EXCH.MESSAGE.TIMESTAMP (55): Integer
 -- Exchange sent timestamp in milliseconds (HHMMSSmmm). Time zone is UTC for this exchange.
@@ -855,7 +855,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.force_login = { name = "FORCE.LOGI
 
 -- HOST.SERVER.IP (13001): String
 -- IP address of the CSP that has the exchange and symbol (2.2.8; sample: 127.0.01)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.host_server_ip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.host_server_ip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- IMBALANCE.SIDE (785): IMBALANCE.SIDE
 -- Imbalance side indicator. See enumerated values
@@ -868,7 +868,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.imbalance_side.names = {
 
 -- INSTR.LOCAL_TYPE3 (8506): INSTR.LOCAL_TYPE3
 -- BM&F instrument subtype. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_local_type3, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_local_type3, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3.names = {
   ["2"] = "Commodity",
   ["3"] = "Corporate",
@@ -882,7 +882,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3.names = {
 
 -- INSTR_NAME (3127): String
 -- Instrument name (an example response token of 2.3.3). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- INSTR.STATUS (705): INSTR.STATUS
 -- Instrument status. See enumerated values
@@ -900,7 +900,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_status.names = {
 
 -- ISIN (3125): String
 -- ISIN code, an alternate index (2.3.1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.isin = { name = "ISIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.isin, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.isin = { name = "ISIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.isin, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- LAST.TRADING.DATE (3518): Integer
 -- The last day when trading is allowed to occur for an instrument, not the last date that the instrument actually traded. (Format yyyymmdd.) This is an RTSD token, and clients must have RTSD permissioning to receive it.
@@ -934,7 +934,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.market_phase.names = {
 
 -- MM.ID (355): String
 -- Market Maker ID (2.4.1; samples: AGED, ATTN, BTRD)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.mm_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.mm_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- MULTIPLIER (4010): Float
 -- Option Multiplier is the factor at which the option premium and option strike price is multiplied.
@@ -942,7 +942,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.multiplier = { name = "MULTIPLIER"
 
 -- NEWS.FILTER.CODE (6016): String
 -- News filter code the user is permissioned for (samples: RDB, RAR)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.news_filter_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.news_filter_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- OPEN_INT (369): Integer
 -- Open interest
@@ -954,14 +954,14 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.open_int_date = { name = "OPEN.INT
 
 -- OPERATING.MIC (3512): OPERATING.MIC
 -- The Operating MIC, as defined by ISO-10383 Market Identifier Code (MIC).
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic = { name = "OPERATING.MIC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.operating_mic, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic = { name = "OPERATING.MIC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.operating_mic, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic.names = {
   ["BVMF"] = "Brazilian Mercantile and Futures Exchange",
 }
 
 -- OPTION.EXPIRY.TYPE (3921): String
 -- Expiry type of an instrument (option, warrant etc.)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.option_expiry_type = { name = "OPTION.EXPIRY.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.option_expiry_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.option_expiry_type = { name = "OPTION.EXPIRY.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.option_expiry_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- ORDER.IMBALANCE.VOL (817): Integer
 -- Order imbalance volume
@@ -1025,11 +1025,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_open = { name 
 
 -- PRODUCT.ROOT (3974): String
 -- Chaining functionality to Consolidated Feed through the use of token CTF 3974 PRODUCT.ROOT for Strategy symbols Examples: Root Symbol: S:CGF\P Contract symbols: S:CGFM18CGFU18 Contract symbols: S:CGFU18CGFZ18
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.product_root, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.product_root, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- QUERY.COMMAND (5022): String
 -- The command: its value is the command's name (samples: 5022=LoginUser, 5022=Subscribe, 5022=QuerySnap)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_command, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_command, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- QUERY.TAG (5026): Integer
 -- Identifies a command and its response: the response carries the same token and value (1.2.6)
@@ -1089,7 +1089,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.rnr_exch_original_seq = { name = "
 
 -- SEDOL (3126): String
 -- SEDOL code, an alternate index (2.3.1). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.sedol = { name = "SEDOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.sedol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.sedol = { name = "SEDOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.sedol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- SELLER.ID (309): Integer
 -- Integer-type Seller Identifier
@@ -1117,11 +1117,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_price = { name = "SETTLE.PR
 
 -- SOURCE.INSTRUMENT.CODE (3927): String
 -- A numeric code used by exchanges to optimize their storage and transmission of content. Used by exchanges when it is cheaper to store and transmit an integer identifier than a string.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.source_instrument_code = { name = "SOURCE.INSTRUMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.source_instrument_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.source_instrument_code = { name = "SOURCE.INSTRUMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.source_instrument_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- STRATEGY.LEG.TYPES (3537): STRATEGY.LEG.TYPES
 -- Strategy leg type; may contain multiple space-delimited values corresponding to each leg. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types = { name = "STRATEGY.LEG.TYPES", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strategy_leg_types, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types = { name = "STRATEGY.LEG.TYPES", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strategy_leg_types, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types.names = {
   ["CORP"] = "Corporate Fixed Income",
   ["ETF"] = "Exchange Traded Fund",
@@ -1148,23 +1148,23 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.strike_price = { name = "STRIKE.PR
 
 -- SYMBOL.BLOOMBERG.TICKER (3950): String
 -- Bloomberg Symbol *Note, based on Bloomberg’s Recommendation, the Bloomberg Symbol for indices will take the format of a Symbol and the text “Index” with a single space between them. Unlike other exchange traded instruments, the Bloomberg Symbol for indices will not include a Pricing Source. i.e. <NKY Index> for Nikkei 225. Note importantly that IDS will publish changes to the Bloomberg Ticker Symbol upon receipt of the change from Bloomberg, but cannot guarantee that Bloomberg will send changes in advance of trading on the effective date.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_bloomberg_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_bloomberg_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- SYMBOL.ESIGNAL.TICKER (3958): String
 -- eSignal Symbol including source suffix (e.g. AJG-LON, A:A2A-MIL)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_esignal_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_esignal_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- SYMBOL.TICKER (5): String
 -- Consolidated Feed symbol for security/instrument
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true, where = "Symbol" }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true, where = "Symbol" }
 
 -- SYMBOL.TICKER.ALIAS (4070): String
 -- The instrument's symbol alias regime, presented as chaining symbology for all future symbols
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker_alias, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker_alias, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- SYMBOL.UNDERLYING.TICKER (3083): String
 -- Symbol of the underlying instrument (String in every supplement; samples: 3083=IBM)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_underlying_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_underlying_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- THEORETICAL.OPEN (430): Float
 -- Theoretical open
@@ -1264,11 +1264,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_size = { name = "TRADE.SIZE"
 
 -- TRADE.TICK (316): String
 -- Latest price movement: uptick (+) or downtick (-)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_tick, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_tick, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- TRADE.TREND (432): String
 -- Price movement for last 8 trades, the first byte representing the most recent trade. Values are uptick (+), downtick (-), or unchanged (*).
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_trend, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_trend, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- TRADE.UNIQUE.ID (461): Integer
 -- Unique trade ID
@@ -1292,11 +1292,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_action = { name = "UPDATE.A
 
 -- USER_NAME (5028): String
 -- User name (samples: user001, user002)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- USER.PASSWORD (5029): String
 -- User password (sample: PASSWD1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_password, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_password, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
 
 -- VWAP (474): Float
 -- Volume Weighted Average Price. Calculated for every trade and size pair using the following formula: 1) VWAP [new] = ((VWAP [old] * V [old]) + (T * I)) / (V [old] + I) 2) V [new] = V [old] + I where: T = trade price (8) I = trade size (9) V = total volume (22)

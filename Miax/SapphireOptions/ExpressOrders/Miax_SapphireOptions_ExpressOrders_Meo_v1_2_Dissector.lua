@@ -46,6 +46,7 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.arm_2_settings_update_sta
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.arm_settings_update_status = ProtoField.new("Arm Settings Update Status", "miax.sapphireoptions.expressorders.meo.v1.2.armsettingsupdatestatus", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.arm_threshold_count = ProtoField.new("Arm Threshold Count", "miax.sapphireoptions.expressorders.meo.v1.2.armthresholdcount", ftypes.UINT32, nil, nil, nil, "Number of unique ARM triggers for the Counting Period that will trigger ARM2 Firm Level protection")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.assignment_settings_status = ProtoField.new("Assignment Settings Status", "miax.sapphireoptions.expressorders.meo.v1.2.assignmentsettingsstatus", ftypes.STRING)
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.auto_replace_order = ProtoField.new("Auto Replace Order", "miax.sapphireoptions.expressorders.meo.v1.2.autoreplaceorder", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single AutoReplace Order in the Liquidity Unit field of the Bulk Liquidity message")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.bulk_order_index = ProtoField.new("Bulk Order Index", "miax.sapphireoptions.expressorders.meo.v1.2.bulkorderindex", ftypes.UINT8, nil, nil, nil, "Bulk Liquidity Index assigned by Sapphire to each Order in bulk Liquidity (order position in the bulk liquidity). Set to zero for Complex binary order")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.bulk_order_status = ProtoField.new("Bulk Order Status", "miax.sapphireoptions.expressorders.meo.v1.2.bulkorderstatus", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.call_or_put = ProtoField.new("Call Or Put", "miax.sapphireoptions.expressorders.meo.v1.2.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
@@ -74,8 +75,9 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.leg_side = ProtoField.new
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.legs = ProtoField.new("Legs", "miax.sapphireoptions.expressorders.meo.v1.2.legs", ftypes.STRING, nil, nil, nil, "2 to 13 legs")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_indicator = ProtoField.new("Liquidity Indicator", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityindicator", ftypes.STRING, nil, nil, nil, "Order Traded as specified in this billing field")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_type = ProtoField.new("Liquidity Type", "miax.sapphireoptions.expressorders.meo.v1.2.liquiditytype", ftypes.STRING)
-omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit = ProtoField.new("Liquidity Unit", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityunit", ftypes.BYTES, nil, nil, nil, "Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or Standard Order Replace in each unit. Number of units should match the count specified in the count field")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_bytes = ProtoField.new("Liquidity Unit Bytes", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityunitbytes", ftypes.BYTES, nil, nil, nil, "Liquidity unit bytes after a type the document does not define")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_count = ProtoField.new("Liquidity Unit Count", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityunitcount", ftypes.UINT8, nil, nil, nil, "Number of Orders, Cancels, Replaces in this bulk message")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_type = ProtoField.new("Liquidity Unit Type", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityunittype", ftypes.STRING, nil, nil, nil, "Liquidity unit type: AutoReplace Order (A), Standard Binary Order - New (O), Standard Binary Order - Cancel/Replace (R) or Standard Binary Order - Cancel (C)")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_units = ProtoField.new("Liquidity Units", "miax.sapphireoptions.expressorders.meo.v1.2.liquidityunits", ftypes.STRING, nil, nil, nil, "1 to 25 single-side Order, cancel or replace")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.login_status = ProtoField.new("Login Status", "miax.sapphireoptions.expressorders.meo.v1.2.loginstatus", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.logout_reason = ProtoField.new("Logout Reason", "miax.sapphireoptions.expressorders.meo.v1.2.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
@@ -84,6 +86,7 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.long_term_option = ProtoF
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.mass_cancel_scope = ProtoField.new("Mass Cancel Scope", "miax.sapphireoptions.expressorders.meo.v1.2.masscancelscope", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.meo_version = ProtoField.new("Meo Version", "miax.sapphireoptions.expressorders.meo.v1.2.meoversion", ftypes.STRING, nil, nil, nil, "Eg: MEOX.X (where X.X is MEO version)")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.mpid = ProtoField.new("Mpid", "miax.sapphireoptions.expressorders.meo.v1.2.mpid", ftypes.STRING, nil, nil, nil, "Sapphire assigned ID of the Member")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.mvp = ProtoField.new("Mvp", "miax.sapphireoptions.expressorders.meo.v1.2.mvp", ftypes.INT8, nil, nil, nil, "Number or price levels up to which the order will trade from the initial market price at time of arrival. Negative value indicates MEO to use Exchange default value. Replaceable: N")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.net_price = ProtoField.new("Net Price", "miax.sapphireoptions.expressorders.meo.v1.2.netprice", ftypes.DOUBLE, nil, nil, nil, "The net limit price for the strategy. If Side is B, a positive number represents net debit and a negative number net credit; if Side is A, a positive number represents net credit and a negative number a net debit. Price of zero is net neutral transaction for either side")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.notification_time = ProtoField.new("Notification Time", "miax.sapphireoptions.expressorders.meo.v1.2.notificationtime", ftypes.UINT64, nil, nil, nil, "Time at which this was generated by Sapphire system")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.notification_type = ProtoField.new("Notification Type", "miax.sapphireoptions.expressorders.meo.v1.2.notificationtype", ftypes.STRING)
@@ -95,8 +98,10 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_acceptance_incremen
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_ack_time = ProtoField.new("Order Ack Time", "miax.sapphireoptions.expressorders.meo.v1.2.orderacktime", ftypes.UINT64, nil, nil, nil, "Time at which Sapphire engine generated this response")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_count = ProtoField.new("Order Count", "miax.sapphireoptions.expressorders.meo.v1.2.ordercount", ftypes.UINT8, nil, nil, nil, "Number of orders that were submitted in the Bulk liquidity block")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_id = ProtoField.new("Order Id", "miax.sapphireoptions.expressorders.meo.v1.2.orderid", ftypes.UINT64, nil, nil, nil, "Sapphire assigned ID for complex binary order if accepted; Zero if complex binary order was rejected")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_instruction = ProtoField.new("Order Instruction", "miax.sapphireoptions.expressorders.meo.v1.2.orderinstruction", ftypes.STRING, nil, nil, nil, "Order instruction. Replaceable: N")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_response = ProtoField.new("Order Response", "miax.sapphireoptions.expressorders.meo.v1.2.orderresponse", ftypes.STRING, nil, nil, nil, "1 to N single-side order responses")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_status = ProtoField.new("Order Status", "miax.sapphireoptions.expressorders.meo.v1.2.orderstatus", ftypes.STRING)
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.price = ProtoField.new("Price", "miax.sapphireoptions.expressorders.meo.v1.2.price", ftypes.DOUBLE, nil, nil, nil, "Limit order price. Max Price is defined in Regulatory Circulars. Replaceable: Y")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.product_add_update_time = ProtoField.new("Product Add Update Time", "miax.sapphireoptions.expressorders.meo.v1.2.productaddupdatetime", ftypes.UINT64, nil, nil, nil, "Time at which this product is added/updated on Sapphire system today")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.product_id = ProtoField.new("Product Id", "miax.sapphireoptions.expressorders.meo.v1.2.productid", ftypes.UINT32, nil, nil, nil, "Sapphire Product ID mapped to a given option. It is assigned per trading session and is valid for that session")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.relief_multiplier = ProtoField.new("Relief Multiplier", "miax.sapphireoptions.expressorders.meo.v1.2.reliefmultiplier", ftypes.DOUBLE, nil, nil, nil, "Relief is the multiplier times the regular acceptable Exchange Opening width (Opening BBO width)")
@@ -106,8 +111,10 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.requested_slap_codes = Pr
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.sapphireoptions.expressorders.meo.v1.2.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_10 = ProtoField.new("Reserved 10", "miax.sapphireoptions.expressorders.meo.v1.2.reserved10", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_12 = ProtoField.new("Reserved 12", "miax.sapphireoptions.expressorders.meo.v1.2.reserved12", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_14 = ProtoField.new("Reserved 14", "miax.sapphireoptions.expressorders.meo.v1.2.reserved14", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_15 = ProtoField.new("Reserved 15", "miax.sapphireoptions.expressorders.meo.v1.2.reserved15", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_16 = ProtoField.new("Reserved 16", "miax.sapphireoptions.expressorders.meo.v1.2.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_23 = ProtoField.new("Reserved 23", "miax.sapphireoptions.expressorders.meo.v1.2.reserved23", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_4 = ProtoField.new("Reserved 4", "miax.sapphireoptions.expressorders.meo.v1.2.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_6 = ProtoField.new("Reserved 6", "miax.sapphireoptions.expressorders.meo.v1.2.reserved6", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_8 = ProtoField.new("Reserved 8", "miax.sapphireoptions.expressorders.meo.v1.2.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
@@ -136,14 +143,19 @@ omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.slap_code_7 = ProtoField.
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.slap_code_8 = ProtoField.new("Slap Code 8", "miax.sapphireoptions.expressorders.meo.v1.2.slapcode8", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Bit 7: SLAP Code 8")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.slap_codes = ProtoField.new("Slap Codes", "miax.sapphireoptions.expressorders.meo.v1.2.slapcodes", ftypes.STRING, nil, nil, nil, "SLAP codes, one bit per code; bit 0 is the least significant bit")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.source = ProtoField.new("Source", "miax.sapphireoptions.expressorders.meo.v1.2.source", ftypes.STRING)
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_cancel = ProtoField.new("Standard Binary Order Cancel", "miax.sapphireoptions.expressorders.meo.v1.2.standardbinaryordercancel", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Cancel of a Standard Order in the Liquidity Unit field of the Bulk Liquidity message")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_cancel_replace = ProtoField.new("Standard Binary Order Cancel Replace", "miax.sapphireoptions.expressorders.meo.v1.2.standardbinaryordercancelreplace", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Cancel/Replace of a Standard Order in the Liquidity Unit field of the Bulk Liquidity message")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_new = ProtoField.new("Standard Binary Order New", "miax.sapphireoptions.expressorders.meo.v1.2.standardbinaryordernew", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Standard Order in the Liquidity Unit field of the Bulk Liquidity message")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.sapphireoptions.expressorders.meo.v1.2.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.status = ProtoField.new("Status", "miax.sapphireoptions.expressorders.meo.v1.2.status", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.stock_sell_short_indicator = ProtoField.new("Stock Sell Short Indicator", "miax.sapphireoptions.expressorders.meo.v1.2.stocksellshortindicator", ftypes.STRING, nil, nil, nil, "Sell Short indicator if this complex binary order sells the stock leg of the strategy")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.strategy_id = ProtoField.new("Strategy Id", "miax.sapphireoptions.expressorders.meo.v1.2.strategyid", ftypes.UINT32, nil, nil, nil, "Sapphire Strategy ID is assigned per trading day and is valid only for that day. ID is not unique between Series Product ID")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.strike_price = ProtoField.new("Strike Price", "miax.sapphireoptions.expressorders.meo.v1.2.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.system_status = ProtoField.new("System Status", "miax.sapphireoptions.expressorders.meo.v1.2.systemstatus", ftypes.STRING, nil, nil, nil, "Current system status")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.target_client_order_id = ProtoField.new("Target Client Order Id", "miax.sapphireoptions.expressorders.meo.v1.2.targetclientorderid", ftypes.UINT32, nil, nil, nil, "If an Order with this Target Client Order ID is found for the same MPID, this replace is processed and the Target Client Order is replaced with this order. If not, this replace is rejected. Replaceable: N")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.test_text = ProtoField.new("Test Text", "miax.sapphireoptions.expressorders.meo.v1.2.testtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.time_in_force = ProtoField.new("Time In Force", "miax.sapphireoptions.expressorders.meo.v1.2.timeinforce", ftypes.STRING, nil, nil, nil, "Time in Force for complex binary order")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.time_in_force_tif = ProtoField.new("Time In Force Tif", "miax.sapphireoptions.expressorders.meo.v1.2.timeinforcetif", ftypes.STRING, nil, nil, nil, "Time in force. Replaceable: N")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.trade_id = ProtoField.new("Trade Id", "miax.sapphireoptions.expressorders.meo.v1.2.tradeid", ftypes.UINT32, nil, nil, nil, "Sapphire Trade ID")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.trade_status = ProtoField.new("Trade Status", "miax.sapphireoptions.expressorders.meo.v1.2.tradestatus", ftypes.STRING)
 omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.trading_status = ProtoField.new("Trading Status", "miax.sapphireoptions.expressorders.meo.v1.2.tradingstatus", ftypes.STRING)
@@ -245,18 +257,18 @@ local show = {}
 
 -- Miax SapphireOptions ExpressOrders Meo 1.2 Element Dissection Options
 show.application_messages = true
+show.structs = true
 show.session_messages = true
 show.repeating_groups = true
-show.structs = true
 show.headers = true
 show.padding = false
 show.indexes = true
 
 -- Register Miax SapphireOptions ExpressOrders Meo 1.2 Show Options
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
-omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_miax_sapphireoptions_expressorders_meo_v1_2.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -1545,31 +1557,29 @@ miax_sapphireoptions_expressorders_meo_v1_2.liquidity_type.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Liquidity Unit: Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or
--- Standard Order Replace in each unit. Number of units should match the count specified in the
--- count field
+-- Liquidity Unit Bytes: Liquidity unit bytes after a type the document does not define
 
-miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit = {}
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes = {}
 
--- Size: Liquidity Unit
-miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.size = 40
+-- Size: Liquidity Unit Bytes
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.size = 39
 
--- Parse: Liquidity Unit
-miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.parse = TvbRange.bytes
+-- Parse: Liquidity Unit Bytes
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.parse = TvbRange.bytes
 
--- Display: Liquidity Unit
-miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.display = function(value)
-  return "Liquidity Unit: "..value
+-- Display: Liquidity Unit Bytes
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.display = function(value)
+  return "Liquidity Unit Bytes: "..value
 end
 
--- Dissect: Liquidity Unit
-miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dissect = function(buffer, offset, packet, parent)
-  local length = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.size
+-- Dissect: Liquidity Unit Bytes
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.size
   local range = buffer(offset, length)
-  local value = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.parse(range):tohex(false, " ")
-  local display = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.display(value, buffer, offset, packet, parent)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.parse(range):tohex(false, " ")
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit, range, range:raw(), display)
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_bytes, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -1598,6 +1608,42 @@ miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_count.dissect = funct
   local display = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_count.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_count, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Liquidity Unit Type: Liquidity unit type: AutoReplace Order (A), Standard Binary Order - New (O),
+-- Standard Binary Order - Cancel/Replace (R) or Standard Binary Order - Cancel (C)
+
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type = {}
+
+-- Size: Liquidity Unit Type
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.size = 1
+
+-- Parse: Liquidity Unit Type
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.parse = TvbRange.string
+
+-- Display: Liquidity Unit Type
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.labels = {
+  ["A"] = "Liquidity Unit Type: Auto Replace Order (A)",
+  ["O"] = "Liquidity Unit Type: Standard Binary Order New (O)",
+  ["R"] = "Liquidity Unit Type: Standard Binary Order Cancel Replace (R)",
+  ["C"] = "Liquidity Unit Type: Standard Binary Order Cancel (C)",
+}
+
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.display = function(value)
+  return miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.labels[value] or "Liquidity Unit Type: Unknown("..value..")"
+end
+
+-- Dissect: Liquidity Unit Type
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.parse(range)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.liquidity_unit_type, range, value, display)
 
   return offset + length, value
 end
@@ -1828,6 +1874,35 @@ miax_sapphireoptions_expressorders_meo_v1_2.mpid.dissect = function(buffer, offs
   local display = miax_sapphireoptions_expressorders_meo_v1_2.mpid.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.mpid, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Mvp: Number or price levels up to which the order will trade from the initial market price at
+-- time of arrival. Negative value indicates MEO to use Exchange default value. Replaceable: N
+
+miax_sapphireoptions_expressorders_meo_v1_2.mvp = {}
+
+-- Size: Mvp
+miax_sapphireoptions_expressorders_meo_v1_2.mvp.size = 1
+
+-- Parse: Mvp
+miax_sapphireoptions_expressorders_meo_v1_2.mvp.parse = TvbRange.int
+
+-- Display: Mvp
+miax_sapphireoptions_expressorders_meo_v1_2.mvp.display = function(value)
+  return "Mvp: "..value
+end
+
+-- Dissect: Mvp
+miax_sapphireoptions_expressorders_meo_v1_2.mvp.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.mvp.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.mvp.parse(range)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.mvp.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.mvp, range, value, display)
 
   return offset + length, value
 end
@@ -2249,6 +2324,39 @@ miax_sapphireoptions_expressorders_meo_v1_2.order_id.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
+-- Order Instruction: Order instruction. Replaceable: N
+
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction = {}
+
+-- Size: Order Instruction
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.size = 1
+
+-- Parse: Order Instruction
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.parse = TvbRange.string
+
+-- Display: Order Instruction
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.labels = {
+  ["R"] = "Order Instruction: Regular (R)",
+  ["S"] = "Order Instruction: Iso (S)",
+}
+
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.display = function(value)
+  return miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.labels[value] or "Order Instruction: Unknown("..value..")"
+end
+
+-- Dissect: Order Instruction
+miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.parse(range)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_instruction, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Order Status
 
 miax_sapphireoptions_expressorders_meo_v1_2.order_status = {}
@@ -2366,6 +2474,40 @@ miax_sapphireoptions_expressorders_meo_v1_2.order_status.dissect = function(buff
   local display = miax_sapphireoptions_expressorders_meo_v1_2.order_status.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.order_status, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Price: Limit order price. Max Price is defined in Regulatory Circulars. Replaceable: Y
+
+miax_sapphireoptions_expressorders_meo_v1_2.price = {}
+
+-- Size: Price
+miax_sapphireoptions_expressorders_meo_v1_2.price.size = 4
+
+-- Parse: Price
+miax_sapphireoptions_expressorders_meo_v1_2.price.parse = TvbRange.le_uint
+
+-- Display: Price
+miax_sapphireoptions_expressorders_meo_v1_2.price.display = function(value)
+  return "Price: "..value
+end
+
+-- Translate: Price
+miax_sapphireoptions_expressorders_meo_v1_2.price.translate = function(raw)
+  return raw/10000
+end
+
+-- Dissect: Price
+miax_sapphireoptions_expressorders_meo_v1_2.price.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.price.size
+  local range = buffer(offset, length)
+  local raw = miax_sapphireoptions_expressorders_meo_v1_2.price.parse(range)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.price.translate(raw)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.price, range, value, display)
 
   return offset + length, value
 end
@@ -2637,6 +2779,34 @@ miax_sapphireoptions_expressorders_meo_v1_2.reserved_12.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
+-- Reserved 14: Reserved for future use
+
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_14 = {}
+
+-- Size: Reserved 14
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size = 14
+
+-- Parse: Reserved 14
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.parse = TvbRange.bytes
+
+-- Display: Reserved 14
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.display = function(value)
+  return "Reserved 14: "..value
+end
+
+-- Dissect: Reserved 14
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.parse(range):tohex(false, " ")
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_14, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Reserved 15: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2.reserved_15 = {}
@@ -2688,6 +2858,34 @@ miax_sapphireoptions_expressorders_meo_v1_2.reserved_16.dissect = function(buffe
   local display = miax_sapphireoptions_expressorders_meo_v1_2.reserved_16.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_16, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 23: Reserved for future use
+
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_23 = {}
+
+-- Size: Reserved 23
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.size = 23
+
+-- Parse: Reserved 23
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.parse = TvbRange.bytes
+
+-- Display: Reserved 23
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.display = function(value)
+  return "Reserved 23: "..value
+end
+
+-- Dissect: Reserved 23
+miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.parse(range):tohex(false, " ")
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.reserved_23, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -3539,6 +3737,36 @@ miax_sapphireoptions_expressorders_meo_v1_2.system_status.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
+-- Target Client Order Id: If an Order with this Target Client Order ID is found for the same MPID,
+-- this replace is processed and the Target Client Order is replaced with this order. If not, this
+-- replace is rejected. Replaceable: N
+
+miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id = {}
+
+-- Size: Target Client Order Id
+miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.size = 4
+
+-- Parse: Target Client Order Id
+miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.parse = TvbRange.le_uint
+
+-- Display: Target Client Order Id
+miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.display = function(value)
+  return "Target Client Order Id: "..value
+end
+
+-- Dissect: Target Client Order Id
+miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.parse(range)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.target_client_order_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_sapphireoptions_expressorders_meo_v1_2.test_text = {}
@@ -3587,6 +3815,39 @@ miax_sapphireoptions_expressorders_meo_v1_2.time_in_force.dissect = function(buf
   local display = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.time_in_force, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Time In Force Tif: Time in force. Replaceable: N
+
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif = {}
+
+-- Size: Time In Force Tif
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.size = 1
+
+-- Parse: Time In Force Tif
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.parse = TvbRange.string
+
+-- Display: Time In Force Tif
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.labels = {
+  ["D"] = "Time In Force Tif: Day (D)",
+  ["I"] = "Time In Force Tif: Ioc (I)",
+}
+
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.display = function(value)
+  return miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.labels[value] or "Time In Force Tif: Unknown("..value..")"
+end
+
+-- Dissect: Time In Force Tif
+miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.dissect = function(buffer, offset, packet, parent)
+  local length = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.size
+  local range = buffer(offset, length)
+  local value = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.parse(range)
+  local display = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.time_in_force_tif, range, value, display)
 
   return offset + length, value
 end
@@ -5425,12 +5686,368 @@ miax_sapphireoptions_expressorders_meo_v1_2.simple_bulk_liquidity_message_respon
 end
 
 -----------------------------------------------------------------------
+-- Standard Binary Order Cancel: Firms can use this format to send a single Cancel of a Standard
+-- Order in the Liquidity Unit field of the Bulk Liquidity message
+
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel = {}
+
+-- Size: Standard Binary Order Cancel
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.size =
+  miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mpid.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.product_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.size
+
+-- Display: Standard Binary Order Cancel
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Binary Order Cancel
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_sapphireoptions_expressorders_meo_v1_2.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_sapphireoptions_expressorders_meo_v1_2.product_id.dissect(buffer, index, packet, parent)
+
+  -- Target Client Order Id: BinaryU
+  index, target_client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Reserved 23: 23 Byte
+  if show.padding then
+    index, reserved_23 = miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_sapphireoptions_expressorders_meo_v1_2.reserved_23.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Binary Order Cancel
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_cancel, buffer(offset, 0))
+    local index = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Standard Binary Order Cancel Replace: Firms can use this format to send a single Cancel/Replace
+-- of a Standard Order in the Liquidity Unit field of the Bulk Liquidity message
+
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace = {}
+
+-- Size: Standard Binary Order Cancel Replace
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.size =
+  miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mpid.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.product_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mvp.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.price.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.size.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.side.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.reserved_10.size
+
+-- Display: Standard Binary Order Cancel Replace
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Binary Order Cancel Replace
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_sapphireoptions_expressorders_meo_v1_2.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_sapphireoptions_expressorders_meo_v1_2.product_id.dissect(buffer, index, packet, parent)
+
+  -- Target Client Order Id: BinaryU
+  index, target_client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.target_client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_sapphireoptions_expressorders_meo_v1_2.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_sapphireoptions_expressorders_meo_v1_2.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_sapphireoptions_expressorders_meo_v1_2.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_sapphireoptions_expressorders_meo_v1_2.side.dissect(buffer, index, packet, parent)
+
+  -- Slap Codes: Struct of 8 fields
+  index, slap_codes = miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.dissect(buffer, index, packet, parent)
+
+  -- Reserved 10: BinaryU
+  if show.padding then
+    index, reserved_10 = miax_sapphireoptions_expressorders_meo_v1_2.reserved_10.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_sapphireoptions_expressorders_meo_v1_2.reserved_10.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Binary Order Cancel Replace
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_cancel_replace, buffer(offset, 0))
+    local index = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Standard Binary Order New: Firms can use this format to send a single Standard Order in the
+-- Liquidity Unit field of the Bulk Liquidity message
+
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new = {}
+
+-- Size: Standard Binary Order New
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.size =
+  miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mpid.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.product_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mvp.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.price.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.size.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.side.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size
+
+-- Display: Standard Binary Order New
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Binary Order New
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_sapphireoptions_expressorders_meo_v1_2.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_sapphireoptions_expressorders_meo_v1_2.product_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_sapphireoptions_expressorders_meo_v1_2.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_sapphireoptions_expressorders_meo_v1_2.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_sapphireoptions_expressorders_meo_v1_2.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_sapphireoptions_expressorders_meo_v1_2.side.dissect(buffer, index, packet, parent)
+
+  -- Slap Codes: Struct of 8 fields
+  index, slap_codes = miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.dissect(buffer, index, packet, parent)
+
+  -- Reserved 14: 14 Byte
+  if show.padding then
+    index, reserved_14 = miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Binary Order New
+miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.standard_binary_order_new, buffer(offset, 0))
+    local index = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auto Replace Order: Firms can use this format to send a single AutoReplace Order in the Liquidity
+-- Unit field of the Bulk Liquidity message
+
+miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order = {}
+
+-- Size: Auto Replace Order
+miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.size =
+  miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mpid.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.product_id.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.mvp.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.price.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.size.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.side.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.size + 
+  miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size
+
+-- Display: Auto Replace Order
+miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auto Replace Order
+miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_sapphireoptions_expressorders_meo_v1_2.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_sapphireoptions_expressorders_meo_v1_2.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_sapphireoptions_expressorders_meo_v1_2.product_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_sapphireoptions_expressorders_meo_v1_2.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_sapphireoptions_expressorders_meo_v1_2.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_sapphireoptions_expressorders_meo_v1_2.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_sapphireoptions_expressorders_meo_v1_2.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_sapphireoptions_expressorders_meo_v1_2.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_sapphireoptions_expressorders_meo_v1_2.side.dissect(buffer, index, packet, parent)
+
+  -- Slap Codes: Struct of 8 fields
+  index, slap_codes = miax_sapphireoptions_expressorders_meo_v1_2.slap_codes.dissect(buffer, index, packet, parent)
+
+  -- Reserved 14: 14 Byte
+  if show.padding then
+    index, reserved_14 = miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_sapphireoptions_expressorders_meo_v1_2.reserved_14.size
+  end
+
+  return index
+end
+
+-- Dissect: Auto Replace Order
+miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.auto_replace_order, buffer(offset, 0))
+    local index = miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Liquidity Unit: Branch
+
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit = {}
+
+-- Size: Liquidity Unit
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.size = 39
+
+-- Dispatch: Liquidity Unit
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dispatch = {
+  ["A"] = miax_sapphireoptions_expressorders_meo_v1_2.auto_replace_order.dissect,
+  ["O"] = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_new.dissect,
+  ["R"] = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel_replace.dissect,
+  ["C"] = miax_sapphireoptions_expressorders_meo_v1_2.standard_binary_order_cancel.dissect,
+}
+
+-- Dissect: Liquidity Unit
+miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dissect = function(buffer, offset, packet, parent, liquidity_unit_type)
+  local dissect = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dispatch[liquidity_unit_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Liquidity Unit Bytes
+  return miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_bytes.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Liquidity Units: 1 to 25 single-side Order, cancel or replace
 
 miax_sapphireoptions_expressorders_meo_v1_2.liquidity_units = {}
 
 -- Size: Liquidity Units
 miax_sapphireoptions_expressorders_meo_v1_2.liquidity_units.size =
+  miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.size + 
   miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.size
 
 -- Display: Liquidity Units
@@ -5448,8 +6065,11 @@ miax_sapphireoptions_expressorders_meo_v1_2.liquidity_units.fields = function(bu
     tree.set_generated(iteration)
   end
 
-  -- Liquidity Unit: BinaryU
-  index, liquidity_unit = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dissect(buffer, index, packet, parent)
+  -- Liquidity Unit Type: Alphanumeric
+  index, liquidity_unit_type = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit_type.dissect(buffer, index, packet, parent)
+
+  -- Liquidity Unit: Runtime Type with 5 branches
+  index = miax_sapphireoptions_expressorders_meo_v1_2.liquidity_unit.dissect(buffer, index, packet, parent, liquidity_unit_type)
 
   return index
 end

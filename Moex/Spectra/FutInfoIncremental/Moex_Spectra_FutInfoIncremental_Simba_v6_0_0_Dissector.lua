@@ -53,13 +53,11 @@ omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.group_size_2 = ProtoFiel
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.halt_type = ProtoField.new("Halt Type", "moex.spectra.futinfoincremental.simba.v6.0.0.halttype", ftypes.UINT8, nil, nil, nil, "HaltType")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.high_limit_px = ProtoField.new("High Limit Px", "moex.spectra.futinfoincremental.simba.v6.0.0.highlimitpx", ftypes.DOUBLE, nil, nil, nil, "HighLimitPx")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.incremental_packet = ProtoField.new("Incremental Packet", "moex.spectra.futinfoincremental.simba.v6.0.0.incrementalpacket", ftypes.UINT16, {[0]="Snapshot Packet", [1]="Incremental Packet"}, base.DEC, 0x0008, "IncrementalPacket")
-omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.futinfoincremental.simba.v6.0.0.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.initial_margin_on_buy = ProtoField.new("Initial Margin On Buy", "moex.spectra.futinfoincremental.simba.v6.0.0.initialmarginonbuy", ftypes.DOUBLE, nil, nil, nil, "InitialMarginOnBuy")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.initial_margin_on_sell = ProtoField.new("Initial Margin On Sell", "moex.spectra.futinfoincremental.simba.v6.0.0.initialmarginonsell", ftypes.DOUBLE, nil, nil, nil, "InitialMarginOnSell")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.initial_margin_syntetic = ProtoField.new("Initial Margin Syntetic", "moex.spectra.futinfoincremental.simba.v6.0.0.initialmarginsyntetic", ftypes.DOUBLE, nil, nil, nil, "InitialMarginSyntetic")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.last_fragment = ProtoField.new("Last Fragment", "moex.spectra.futinfoincremental.simba.v6.0.0.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.low_limit_px = ProtoField.new("Low Limit Px", "moex.spectra.futinfoincremental.simba.v6.0.0.lowlimitpx", ftypes.DOUBLE, nil, nil, nil, "LowLimitPx")
-omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.futinfoincremental.simba.v6.0.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.market_segment_id = ProtoField.new("Market Segment Id", "moex.spectra.futinfoincremental.simba.v6.0.0.marketsegmentid", ftypes.STRING, nil, nil, nil, "MarketSegmentID")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.msg_flags = ProtoField.new("Msg Flags", "moex.spectra.futinfoincremental.simba.v6.0.0.msgflags", ftypes.STRING, nil, nil, nil, "MsgFlagsSet bit set")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.msg_seq_num = ProtoField.new("Msg Seq Num", "moex.spectra.futinfoincremental.simba.v6.0.0.msgseqnum", ftypes.UINT32, nil, nil, nil, "MsgSeqNum")
@@ -106,6 +104,8 @@ omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.underlying_symbol_text_l
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.version = ProtoField.new("Version", "moex.spectra.futinfoincremental.simba.v6.0.0.version", ftypes.UINT16, nil, nil, nil, "Message schema version")
 
 -- Moex Spectra FutInfoIncremental Simba 6.0.0 Framing
+omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.futinfoincremental.simba.v6.0.0.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "Start time of transaction processing in matching and the trading session identifier")
+omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.futinfoincremental.simba.v6.0.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.message = ProtoField.new("Message", "moex.spectra.futinfoincremental.simba.v6.0.0.message", ftypes.STRING, nil, nil, nil, "Moex Simba Market Data Message")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.sbe_header = ProtoField.new("Sbe Header", "moex.spectra.futinfoincremental.simba.v6.0.0.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.udp_packet = ProtoField.new("Udp Packet", "moex.spectra.futinfoincremental.simba.v6.0.0.udppacket", ftypes.STRING, nil, nil, nil, "Moex Simba Incremental Packet")
@@ -2723,7 +2723,7 @@ end
 
 -- Dissect: Message
 moex_spectra_futinfoincremental_simba_v6_0_0.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.message, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v6_0_0.message.fields(buffer, offset, packet, parent)
@@ -2740,7 +2740,8 @@ moex_spectra_futinfoincremental_simba_v6_0_0.message.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Incremental Packet Header: MarketDataDummyMessage
+-- Incremental Packet Header: Start time of transaction processing in matching and the trading
+-- session identifier
 
 moex_spectra_futinfoincremental_simba_v6_0_0.incremental_packet_header = {}
 
@@ -2769,7 +2770,7 @@ end
 
 -- Dissect: Incremental Packet Header
 moex_spectra_futinfoincremental_simba_v6_0_0.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v6_0_0.incremental_packet_header.fields(buffer, offset, packet, parent)
@@ -2862,7 +2863,7 @@ moex_spectra_futinfoincremental_simba_v6_0_0.msg_flags.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_spectra_futinfoincremental_simba_v6_0_0.market_data_packet_header = {}
 
@@ -2899,7 +2900,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_spectra_futinfoincremental_simba_v6_0_0.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v6_0_0.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinfoincremental_simba_v6_0_0.market_data_packet_header.fields(buffer, offset, packet, parent)

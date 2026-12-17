@@ -813,7 +813,15 @@ hkex_sse_chinaconnect_omd_v1_4.listing_date.parse = TvbRange.le_uint
 
 -- Display: Listing Date
 hkex_sse_chinaconnect_omd_v1_4.listing_date.display = function(value)
-  return "Listing Date: "..value
+  -- Check if field has value
+  if value == 19000101 then
+    return "Listing Date: Unknown"
+  end
+
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Listing Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Listing Date

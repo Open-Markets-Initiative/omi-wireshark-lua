@@ -429,7 +429,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_instant = funct
 end
 
 -- Read String: text, as sent
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string = function(text)
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_ = function(text)
   return text, text
 end
 
@@ -584,23 +584,23 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bid_size = { name =
 
 -- BLOOMBERG.GLOBAL_ID (3952): String
 -- Bloomberg Global ID (BBGID)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_global_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_global_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- BLOOMBERG.SEC.NUM.DES (3947): String
 -- Bloomberg Security ID Number Description
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_sec_num_des = { name = "BLOOMBERG.SEC.NUM.DES", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_sec_num_des, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_sec_num_des = { name = "BLOOMBERG.SEC.NUM.DES", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_sec_num_des, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- BLOOMBERG.SECURITY.DESCRIPTION (3829): String
 -- Bloomberg Security Description
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_security_description = { name = "BLOOMBERG.SECURITY.DESCRIPTION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_security_description, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_security_description = { name = "BLOOMBERG.SECURITY.DESCRIPTION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_security_description, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- BLOOMBERG.SECURITY.NAME (4260): String
 -- Bloomberg Security Name
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_security_name = { name = "BLOOMBERG.SECURITY.NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_security_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.bloomberg_security_name = { name = "BLOOMBERG.SECURITY.NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.bloomberg_security_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CDD.VERSION (5080): String
 -- CDD version. No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.cdd_version, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.cdd_version, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CHG (361): Float
 -- Net change for the current trading day, calculated as the difference between the current price and previous closing price
@@ -638,23 +638,23 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.control_msg_type.na
 
 -- CSP.DDF_BATE (5013): String
 -- DDF bate of an exchange's token (2.3.10; samples: f19, n)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_ddf_bate, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_ddf_bate, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CSP.NEWS (5005): String
 -- Whether news messages are sent with market data: ON or OFF (2.3.5; samples: OFF)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_news, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_news, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_STATE (5018): String
 -- Whether the CSP outputs data: ON or OFF (2.3.5; samples: ON)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_output_state, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_output_state, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_TOKENS (5019): String
 -- Token output mode: Standard, User or StandardAndUser (2.3.5, which prints it CSP.OUTPUT_TOKEN; samples: STANDARD)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_output_tokens, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_output_tokens, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CSP.VERSION (5008): String
 -- CSP version (sample: V6.0.0alpha)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_version, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.csp_version, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CTF.COMPRESSED (13265): Bool
 -- Requests compressed (zlib) output: 1 compressed, 0 uncompressed (1.2.9)
@@ -662,7 +662,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_compressed = { 
 
 -- CTF.ENUM.DESC (5033): String
 -- Description of an enumerated value (1.2.1; samples: OPRA (Options Price Reporting Authority), British Pounds)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_enum_desc, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_enum_desc, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CTF.ENUM.VALUE (5034): Integer
 -- Numerical ID of an enumerated value (1.2.1; samples: 12, 14, 26)
@@ -670,7 +670,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_enum_value = { 
 
 -- CTF.TOKEN.NAME (5010): String
 -- Token name (samples: PERMISSION, ENUM.SRC.ID, SYMBOL.TICKER, PART.CODE)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_token_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_token_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CTF.TOKEN.NUM (5035): Integer
 -- Token number (samples: 3, 4, 5, 7, 201)
@@ -686,11 +686,11 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_token_store = {
 
 -- CTF.TOKEN.TYPE (5012): String
 -- Token data type (samples: INTEGER, STRING)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_token_type, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.ctf_token_type, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CURRENCY.STRING (435): String
 -- Currency code
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.currency_string, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.currency_string, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CURRENT.DATETIME (437): DateTime
 -- Current UTC time (samples: 437=1066232929.932)
@@ -702,11 +702,11 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.current_price = { n
 
 -- CUSIP (3123): String
 -- CUSIP number, an alternate index (2.3.1; sample: 459200101)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.cusip = { name = "CUSIP", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.cusip, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.cusip = { name = "CUSIP", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.cusip, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- CUSTOMER.NUMBER (13349): String
 -- Customer number. No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.customer_number, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.customer_number, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- DELAY.MINS (269): Integer
 -- Delay of the data in minutes
@@ -739,15 +739,15 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.enum_src_underlying
 
 -- EOD.VIEW.CLOSE (13322): String
 -- End-of-Day view close time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.eod_view_close, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.eod_view_close, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- EOD.VIEW.OPEN (13321): String
 -- End-of-Day view open time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.eod_view_open, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.eod_view_open, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- EXCH.PRODUCT.ROOT (3975): String
 -- The primary Product Root code for a series of futures or options, presented in the source exchange's format
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.exch_product_root = { name = "EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.exch_product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.exch_product_root = { name = "EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.exch_product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- FORCE.LOGIN (5079): Bool
 -- Allows or refuses a second connection: 1 or 0, overriding the FORCE_LOGIN parameter of startup.csp (2.1.1)
@@ -755,23 +755,23 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.force_login = { nam
 
 -- HOST.SERVER.IP (13001): String
 -- IP address of the CSP that has the exchange and symbol (2.2.8; sample: 127.0.01)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.host_server_ip, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.host_server_ip, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- INSTR.LOCAL_TYPE (3042): String
 -- The local instrument type
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_local_type = { name = "INSTR.LOCAL_TYPE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_local_type, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_local_type = { name = "INSTR.LOCAL_TYPE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_local_type, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- INSTR.LOCAL_TYPE3 (8506): String
 -- Alternative local instrument type.
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_local_type3, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_local_type3, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- INSTR_NAME (3127): String
 -- Instrument name (an example response token of 2.3.3). No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- INSTR_NAME2 (3177): String
 -- Long Description of the current instrument
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_name2 = { name = "INSTR_NAME2", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_name2, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_name2 = { name = "INSTR_NAME2", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.instr_name2, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- INSTR.STATUS (705): INSTR.STATUS
 -- Instrument status: 0 - Normal 1 - Suspended 2 - Delisted
@@ -784,7 +784,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.instr_status.names 
 
 -- ISIN (3125): String
 -- ISIN code, an alternate index (2.3.1)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.isin = { name = "ISIN", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.isin, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.isin = { name = "ISIN", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.isin, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- LIFETIME.HIGH (3017): Float
 -- Lifetime high price
@@ -804,7 +804,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.limit_low = { name 
 
 -- MARKET.ID (1283): MARKET.ID
 -- Market code. See table of values below.
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.market_id = { name = "MARKET.ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.market_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.market_id = { name = "MARKET.ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.market_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.market_id.names = {
   ["ZCE001"] = "Zhengzhou Commodity Exchange",
 }
@@ -815,11 +815,11 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.mkt_phase = { name 
 
 -- MM.ID (355): String
 -- Market Maker ID (2.4.1; samples: AGED, ATTN, BTRD)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.mm_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.mm_id, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- NEWS.FILTER.CODE (6016): String
 -- News filter code the user is permissioned for (samples: RDB, RAR)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.news_filter_code, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.news_filter_code, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- OFFICIAL.CLOSE.DATE (301): Integer
 -- Official close date. Format yyyymmdd
@@ -854,15 +854,15 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.prev_open_int = { n
 
 -- PRODUCT.ROOT (3974): String
 -- Product root code (String in every supplement)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- PUT.CALL.IND (3350): String
 -- Instrument Put/Call Indicator - 'P' for Put and 'C' for Call
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.put_call_ind = { name = "PUT.CALL.IND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.put_call_ind, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.put_call_ind = { name = "PUT.CALL.IND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.put_call_ind, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- QUERY.COMMAND (5022): String
 -- The command: its value is the command's name (samples: 5022=LoginUser, 5022=Subscribe, 5022=QuerySnap)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.query_command, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.query_command, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- QUERY.TAG (5026): Integer
 -- Identifies a command and its response: the response carries the same token and value (1.2.6)
@@ -894,7 +894,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.refresh = { name = 
 
 -- SEDOL (3126): String
 -- SEDOL code, an alternate index (2.3.1). No value is shown: read as text
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.sedol = { name = "SEDOL", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.sedol, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.sedol = { name = "SEDOL", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.sedol, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- SETTLE.PRICE (418): Float
 -- Settlement price
@@ -906,15 +906,15 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_leg_count 
 
 -- STRATEGY.LEG.SIDES (3248): String
 -- Space-delimited list of B (Buy) or S (Sell) indicating whether each leg is bought or sold when buying a spread. The sides should appear in the same order as the leg symbols in STRATEGY.LEGS.
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_leg_sides = { name = "STRATEGY.LEG.SIDES", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_leg_sides, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_leg_sides = { name = "STRATEGY.LEG.SIDES", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_leg_sides, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- STRATEGY.LEGS (3246): String
 -- Space-delimited list of symbols for the legs of a strategy.
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_legs = { name = "STRATEGY.LEGS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_legs, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_legs = { name = "STRATEGY.LEGS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_legs, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- STRATEGY.LEGS.EXCH.PRODUCT.ROOT (4171): String
 -- Identifies the derivative's exchanges' product root for each leg
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_legs_exch_product_root = { name = "STRATEGY.LEGS.EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_legs_exch_product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strategy_legs_exch_product_root = { name = "STRATEGY.LEGS.EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.strategy_legs_exch_product_root, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- STRIKE.PRICE (423): Float
 -- Strike Price
@@ -922,27 +922,27 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.strike_price = { na
 
 -- SYMBOL.BLOOMBERG.TICKER (3950): String
 -- Bloomberg Ticker Symbol including the Pricing Source (i.e. E:ABCD,US)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_bloomberg_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_bloomberg_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- SYMBOL.ESIGNAL.TICKER (3958): String
 -- eSignal Symbol including source suffix (e.g. AJG-LON, A:A2A-MIL)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_esignal_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_esignal_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- SYMBOL.EXCH.TICKER (3172): String
 -- Native exchange ticker
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_exch_ticker = { name = "SYMBOL.EXCH.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_exch_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_exch_ticker = { name = "SYMBOL.EXCH.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_exch_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- SYMBOL.TICKER (5): String
 -- Wire Protocol symbol
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true, where = "Symbol" }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true, where = "Symbol" }
 
 -- SYMBOL.TICKER.ALIAS (4070): String
 -- The instrument's symbol alias regime, presented as chaining symbology for all future symbols
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_ticker_alias, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_ticker_alias, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- SYMBOL.UNDERLYING.TICKER (3083): String
 -- Underlying ticker symbol
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_underlying_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.symbol_underlying_ticker, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- TRADE.COND_1 (2500): Integer
 -- Trade condition 1 (Integer in every supplement; its values are each source's own)
@@ -990,7 +990,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.trade_total_value =
 
 -- TRADE.TREND (432): String
 -- Indicates the price movement for the last 8 trades, the first byte representing the most recent trade. Possible values for each byte are + (uptick), - (downtick), or * (unchanged).
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.trade_trend, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.trade_trend, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- TRADE.VOL (22): Integer
 -- Total traded volume
@@ -998,15 +998,15 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.trade_vol = { name 
 
 -- USER_NAME (5028): String
 -- User name (samples: user001, user002)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.user_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.user_name, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- USER.PASSWORD (5029): String
 -- User password (sample: PASSWD1)
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.user_password, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.user_password, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- VARIABLE.TICK.SIZE (3366): String
 -- Tick size regime. Sent as a space-delimited array of alternate tick sizes and upper limits, with the upper limit omitted for the highest tick size band. Example: 0.001 10 0.005 50 0.01 100 0.05
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.variable_tick_size = { name = "VARIABLE.TICK.SIZE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.variable_tick_size, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string, nullable = true }
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.variable_tick_size = { name = "VARIABLE.TICK.SIZE", field = omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.fields.variable_tick_size, read = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.ctf_read_string_, nullable = true }
 
 -- YEST.SETTLE.PRICE (419): Float
 -- Previous trading day’s settle price

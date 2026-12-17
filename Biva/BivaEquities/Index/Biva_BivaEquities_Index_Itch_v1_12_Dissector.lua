@@ -980,6 +980,11 @@ biva_bivaequities_index_itch_v1_12.reference_price.parse = TvbRange.uint
 
 -- Display: Reference Price
 biva_bivaequities_index_itch_v1_12.reference_price.display = function(value)
+  -- Check if field has value
+  if value == 2147483647 then
+    return "Reference Price: Unavailable"
+  end
+
   return "Reference Price: "..value
 end
 

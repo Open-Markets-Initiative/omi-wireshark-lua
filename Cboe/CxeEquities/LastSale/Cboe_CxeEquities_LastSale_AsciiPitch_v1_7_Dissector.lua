@@ -59,7 +59,7 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.login_request_packet = Prot
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.market_mechanism = ProtoField.new("Market Mechanism", "cboe.cxeequities.lastsale.asciipitch.v1.7.marketmechanism", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v4.1 Level 1 “LB” = Central Limit Order Book “QB” = Quote Driven Market “DB” = Dark Order Book “OB” = Oﬀ Book (including Voice or Messaging Trading) “PA” = Periodic Auction “RQ” = Request for Quotes “AH” = Any Other, Including Hybrid (original ESMA definition in RTSs 1 and 2) “HS” = Hybrid System (revised ESMA definition, replacing ’Any Other, Including Hybrid’) “AO” = Any Other, Excluding Hybrid (revised ESMA definition, replacing ’Any Other, Including Hybrid’)")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.modification_indicator = ProtoField.new("Modification Indicator", "cboe.cxeequities.lastsale.asciipitch.v1.7.modificationindicator", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.4")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.negotiation_flag = ProtoField.new("Negotiation Flag", "cboe.cxeequities.lastsale.asciipitch.v1.7.negotiationflag", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.2")
-omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.notional_amount = ProtoField.new("Notional Amount", "cboe.cxeequities.lastsale.asciipitch.v1.7.notionalamount", ftypes.UINT64, nil, nil, nil, "Value of the trade, in the major currency. Price times Executed Shares")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.notional_amount = ProtoField.new("Notional Amount", "cboe.cxeequities.lastsale.asciipitch.v1.7.notionalamount", ftypes.DOUBLE, nil, nil, nil, "Value of the trade, in the major currency. Price times Executed Shares")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.notional_currency = ProtoField.new("Notional Currency", "cboe.cxeequities.lastsale.asciipitch.v1.7.notionalcurrency", ftypes.STRING, nil, nil, nil, "ISO 3-letter Currency code representing the major currency in which the notional amount is denominated.")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.off_book_automated = ProtoField.new("Off Book Automated", "cboe.cxeequities.lastsale.asciipitch.v1.7.offbookautomated", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v4.1 Level 3.7")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.packet_type = ProtoField.new("Packet Type", "cboe.cxeequities.lastsale.asciipitch.v1.7.packettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
@@ -67,7 +67,7 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.password = ProtoField.new("
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.portfolio_flag = ProtoField.new("Portfolio Flag", "cboe.cxeequities.lastsale.asciipitch.v1.7.portfolioflag", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.11")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.post_trade_deferral_reason = ProtoField.new("Post Trade Deferral Reason", "cboe.cxeequities.lastsale.asciipitch.v1.7.posttradedeferralreason", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 4.1")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.pre_trade_transparency_waiver = ProtoField.new("Pre Trade Transparency Waiver", "cboe.cxeequities.lastsale.asciipitch.v1.7.pretradetransparencywaiver", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.10")
-omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price = ProtoField.new("Price", "cboe.cxeequities.lastsale.asciipitch.v1.7.price", ftypes.UINT64, nil, nil, nil, "Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price = ProtoField.new("Price", "cboe.cxeequities.lastsale.asciipitch.v1.7.price", ftypes.DOUBLE, nil, nil, nil, "Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price_currency = ProtoField.new("Price Currency", "cboe.cxeequities.lastsale.asciipitch.v1.7.pricecurrency", ftypes.STRING, nil, nil, nil, "ISO 3-letter Currency code")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price_discovery_process = ProtoField.new("Price Discovery Process", "cboe.cxeequities.lastsale.asciipitch.v1.7.pricediscoveryprocess", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.8")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price_notation = ProtoField.new("Price Notation", "cboe.cxeequities.lastsale.asciipitch.v1.7.pricenotation", ftypes.STRING)
@@ -197,6 +197,42 @@ trim_left_spaces = function(str)
   end
 
   return str:sub(start)
+end
+
+-- trim leading zeros
+trim_left_zeros = function(str)
+  local start = 1
+
+  while start < str:len() and str:byte(start) == 0x30 do
+    start = start + 1
+  end
+
+  return str:sub(start)
+end
+
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
 end
 
 -- ascii digits as an unsigned 64 bit value, nil when the run is no number
@@ -736,25 +772,25 @@ cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount = {}
 cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.size = 18
 
 -- Display: Notional Amount
-cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.display = function(value)
-  return "Notional Amount: "..value
+cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Notional Amount: No Value"
+  end
+
+  return "Notional Amount: "..text
 end
 
 -- Dissect: Notional Amount
 cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_7.notional_amount.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.notional_amount, range, value, "Notional Amount: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
     item:add_proto_expert_info(omi_cboe_cxeequities_lastsale_asciipitch_v1_7.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
@@ -968,25 +1004,25 @@ cboe_cxeequities_lastsale_asciipitch_v1_7.price = {}
 cboe_cxeequities_lastsale_asciipitch_v1_7.price.size = 18
 
 -- Display: Price
-cboe_cxeequities_lastsale_asciipitch_v1_7.price.display = function(value)
-  return "Price: "..value
+cboe_cxeequities_lastsale_asciipitch_v1_7.price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, cboe_cxeequities_lastsale_asciipitch_v1_7.price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Price: No Value"
+  end
+
+  return "Price: "..text
 end
 
 -- Dissect: Price
 cboe_cxeequities_lastsale_asciipitch_v1_7.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_7.price.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_7.fields.price, range, value, "Price: Not Applicable")
     item:add_proto_expert_info(omi_cboe_cxeequities_lastsale_asciipitch_v1_7.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value

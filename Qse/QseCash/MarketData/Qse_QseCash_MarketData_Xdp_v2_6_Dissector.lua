@@ -4499,7 +4499,10 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_date.parse = TvbRange.uint
 
 -- Display: Order Priority Date
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date.display = function(value)
-  return "Order Priority Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Order Priority Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Order Priority Date

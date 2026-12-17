@@ -40,6 +40,7 @@ local miax_pearloptions_expressorders_meo_v2_0_b = {}
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.account = ProtoField.new("Account", "miax.pearloptions.expressorders.meo.v2.0.b.account", ftypes.STRING, nil, nil, nil, "Customer ID defined by the firms")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.action = ProtoField.new("Action", "miax.pearloptions.expressorders.meo.v2.0.b.action", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.active_on_pearl = ProtoField.new("Active On Pearl", "miax.pearloptions.expressorders.meo.v2.0.b.activeonpearl", ftypes.STRING, nil, nil, nil, "Indicates if this symbol is tradable on PEARL in the current session")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.additional_text = ProtoField.new("Additional Text", "miax.pearloptions.expressorders.meo.v2.0.b.additionaltext", ftypes.STRING, nil, nil, nil, "Additional text that can hold billing, clearing or pertinent information that firms need. This will be passed through for clearing. Replaceable: N")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.allowable_engagement_percentage = ProtoField.new("Allowable Engagement Percentage", "miax.pearloptions.expressorders.meo.v2.0.b.allowableengagementpercentage", ftypes.UINT32, nil, nil, nil, "Percentage of order size at which the Member wants PEARL to trigger ARM protection for this underlying. Minimum value is 1 (1%). Maximum is 65,535 (65,535%)")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.application_protocol = ProtoField.new("Application Protocol", "miax.pearloptions.expressorders.meo.v2.0.b.applicationprotocol", ftypes.STRING, nil, nil, nil, "Eg: MEI1.0 (right padded with spaces)")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.arm_2_counting_period = ProtoField.new("Arm 2 Counting Period", "miax.pearloptions.expressorders.meo.v2.0.b.arm2countingperiod", ftypes.UINT32, nil, nil, nil, "Counting Period in milliseconds in which the number of unique ARM triggers cannot exceed the configured ARM Threshold Count specified for ARM2 protection")
@@ -47,6 +48,7 @@ omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.arm_2_settings_update_stat
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.arm_settings_update_status = ProtoField.new("Arm Settings Update Status", "miax.pearloptions.expressorders.meo.v2.0.b.armsettingsupdatestatus", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.arm_threshold_count = ProtoField.new("Arm Threshold Count", "miax.pearloptions.expressorders.meo.v2.0.b.armthresholdcount", ftypes.UINT32, nil, nil, nil, "Number of unique ARM triggers for the Counting Period that will trigger ARM2 Firm Level protection")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.assignment_settings_status = ProtoField.new("Assignment Settings Status", "miax.pearloptions.expressorders.meo.v2.0.b.assignmentsettingsstatus", ftypes.STRING)
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.auto_replace_order = ProtoField.new("Auto Replace Order", "miax.pearloptions.expressorders.meo.v2.0.b.autoreplaceorder", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single AutoReplace Order in the Liquidity Unit field of the Bulk Liquidity message")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.bulk_order_index = ProtoField.new("Bulk Order Index", "miax.pearloptions.expressorders.meo.v2.0.b.bulkorderindex", ftypes.UINT8, nil, nil, nil, "Bulk Liquidity Index assigned by PEARL to each Order in bulk Liquidity (order position in the bulk liquidity)")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.bulk_order_status = ProtoField.new("Bulk Order Status", "miax.pearloptions.expressorders.meo.v2.0.b.bulkorderstatus", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.call_or_put = ProtoField.new("Call Or Put", "miax.pearloptions.expressorders.meo.v2.0.b.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
@@ -74,8 +76,9 @@ omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.last_price = ProtoField.ne
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.last_size = ProtoField.new("Last Size", "miax.pearloptions.expressorders.meo.v2.0.b.lastsize", ftypes.UINT32, nil, nil, nil, "Number of contracts executed (not cumulative)")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_indicator = ProtoField.new("Liquidity Indicator", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityindicator", ftypes.STRING, nil, nil, nil, "Order Traded as specified in this billing field")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_type = ProtoField.new("Liquidity Type", "miax.pearloptions.expressorders.meo.v2.0.b.liquiditytype", ftypes.STRING)
-omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit = ProtoField.new("Liquidity Unit", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityunit", ftypes.BYTES, nil, nil, nil, "Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or Standard Order Replace in each unit. Number of units should match the count specified in the count field")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_bytes = ProtoField.new("Liquidity Unit Bytes", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityunitbytes", ftypes.BYTES, nil, nil, nil, "Liquidity unit bytes after a type the document does not define")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_count = ProtoField.new("Liquidity Unit Count", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityunitcount", ftypes.UINT8, nil, nil, nil, "Number of Orders, Cancels, Replaces in this bulk message")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_type = ProtoField.new("Liquidity Unit Type", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityunittype", ftypes.STRING, nil, nil, nil, "Liquidity unit type: AutoReplace Order (A), Standard Order - New (O), Standard Order - Cancel/Replace (R) or Standard Order - Cancel (C)")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_units = ProtoField.new("Liquidity Units", "miax.pearloptions.expressorders.meo.v2.0.b.liquidityunits", ftypes.STRING, nil, nil, nil, "1 to 25 single-side Order, cancel or replace")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.login_status = ProtoField.new("Login Status", "miax.pearloptions.expressorders.meo.v2.0.b.loginstatus", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.logout_reason = ProtoField.new("Logout Reason", "miax.pearloptions.expressorders.meo.v2.0.b.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
@@ -108,7 +111,9 @@ omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.requested_session = ProtoF
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_12 = ProtoField.new("Reserved 12", "miax.pearloptions.expressorders.meo.v2.0.b.reserved12", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_15 = ProtoField.new("Reserved 15", "miax.pearloptions.expressorders.meo.v2.0.b.reserved15", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_16 = ProtoField.new("Reserved 16", "miax.pearloptions.expressorders.meo.v2.0.b.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_2 = ProtoField.new("Reserved 2", "miax.pearloptions.expressorders.meo.v2.0.b.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_4 = ProtoField.new("Reserved 4", "miax.pearloptions.expressorders.meo.v2.0.b.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_40 = ProtoField.new("Reserved 40", "miax.pearloptions.expressorders.meo.v2.0.b.reserved40", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_7 = ProtoField.new("Reserved 7", "miax.pearloptions.expressorders.meo.v2.0.b.reserved7", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.restricted_option = ProtoField.new("Restricted Option", "miax.pearloptions.expressorders.meo.v2.0.b.restrictedoption", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.security_symbol = ProtoField.new("Security Symbol", "miax.pearloptions.expressorders.meo.v2.0.b.securitysymbol", ftypes.STRING, nil, nil, nil, "Option Security Symbol")
@@ -123,6 +128,9 @@ omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.session_id = ProtoField.ne
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.side = ProtoField.new("Side", "miax.pearloptions.expressorders.meo.v2.0.b.side", ftypes.STRING, nil, nil, nil, "The side of Product ID to reset")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.size = ProtoField.new("Size", "miax.pearloptions.expressorders.meo.v2.0.b.size", ftypes.UINT32, nil, nil, nil, "Number of contracts")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.source = ProtoField.new("Source", "miax.pearloptions.expressorders.meo.v2.0.b.source", ftypes.STRING)
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_cancel = ProtoField.new("Standard Order Cancel", "miax.pearloptions.expressorders.meo.v2.0.b.standardordercancel", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Standard Order Cancel in the Liquidity Unit field of the Bulk Liquidity message")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_cancel_replace = ProtoField.new("Standard Order Cancel Replace", "miax.pearloptions.expressorders.meo.v2.0.b.standardordercancelreplace", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Standard Order Cancel/Replace in the Liquidity Unit field of the Bulk Liquidity message")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_new = ProtoField.new("Standard Order New", "miax.pearloptions.expressorders.meo.v2.0.b.standardordernew", ftypes.STRING, nil, nil, nil, "Firms can use this format to send a single Standard Order in the Liquidity Unit field of the Bulk Liquidity message")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.pearloptions.expressorders.meo.v2.0.b.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.status = ProtoField.new("Status", "miax.pearloptions.expressorders.meo.v2.0.b.status", ftypes.STRING)
 omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.strike_price = ProtoField.new("Strike Price", "miax.pearloptions.expressorders.meo.v2.0.b.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option")
@@ -227,18 +235,18 @@ local show = {}
 
 -- Miax PearlOptions ExpressOrders Meo 2.0.b Element Dissection Options
 show.application_messages = true
+show.structs = true
 show.session_messages = true
 show.repeating_groups = true
-show.structs = true
 show.headers = true
 show.padding = false
 show.indexes = true
 
 -- Register Miax PearlOptions ExpressOrders Meo 2.0.b Show Options
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
-omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_miax_pearloptions_expressorders_meo_v2_0_b.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -407,6 +415,32 @@ miax_pearloptions_expressorders_meo_v2_0_b.active_on_pearl.dissect = function(bu
   local display = miax_pearloptions_expressorders_meo_v2_0_b.active_on_pearl.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.active_on_pearl, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Additional Text: Additional text that can hold billing, clearing or pertinent information that
+-- firms need. This will be passed through for clearing. Replaceable: N
+
+miax_pearloptions_expressorders_meo_v2_0_b.additional_text = {}
+
+-- Size: Additional Text
+miax_pearloptions_expressorders_meo_v2_0_b.additional_text.size = 8
+
+-- Display: Additional Text
+miax_pearloptions_expressorders_meo_v2_0_b.additional_text.display = function(value)
+  return "Additional Text: "..value
+end
+
+-- Dissect: Additional Text
+miax_pearloptions_expressorders_meo_v2_0_b.additional_text.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_expressorders_meo_v2_0_b.additional_text.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = miax_pearloptions_expressorders_meo_v2_0_b.additional_text.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.additional_text, range, value, display)
 
   return offset + length, value
 end
@@ -1528,31 +1562,29 @@ miax_pearloptions_expressorders_meo_v2_0_b.liquidity_type.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Liquidity Unit: Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or
--- Standard Order Replace in each unit. Number of units should match the count specified in the
--- count field
+-- Liquidity Unit Bytes: Liquidity unit bytes after a type the document does not define
 
-miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit = {}
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes = {}
 
--- Size: Liquidity Unit
-miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.size = 57
+-- Size: Liquidity Unit Bytes
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.size = 56
 
--- Parse: Liquidity Unit
-miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.parse = TvbRange.bytes
+-- Parse: Liquidity Unit Bytes
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.parse = TvbRange.bytes
 
--- Display: Liquidity Unit
-miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.display = function(value)
-  return "Liquidity Unit: "..value
+-- Display: Liquidity Unit Bytes
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.display = function(value)
+  return "Liquidity Unit Bytes: "..value
 end
 
--- Dissect: Liquidity Unit
-miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.size
+-- Dissect: Liquidity Unit Bytes
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.size
   local range = buffer(offset, length)
-  local value = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.parse(range):tohex(false, " ")
-  local display = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.display(value, buffer, offset, packet, parent)
+  local value = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.parse(range):tohex(false, " ")
+  local display = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit, range, range:raw(), display)
+  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_bytes, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -1581,6 +1613,42 @@ miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_count.dissect = functi
   local display = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_count.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_count, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Liquidity Unit Type: Liquidity unit type: AutoReplace Order (A), Standard Order - New (O),
+-- Standard Order - Cancel/Replace (R) or Standard Order - Cancel (C)
+
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type = {}
+
+-- Size: Liquidity Unit Type
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.size = 1
+
+-- Parse: Liquidity Unit Type
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.parse = TvbRange.string
+
+-- Display: Liquidity Unit Type
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.labels = {
+  ["A"] = "Liquidity Unit Type: Auto Replace Order (A)",
+  ["O"] = "Liquidity Unit Type: Standard Order New (O)",
+  ["R"] = "Liquidity Unit Type: Standard Order Cancel Replace (R)",
+  ["C"] = "Liquidity Unit Type: Standard Order Cancel (C)",
+}
+
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.display = function(value)
+  return miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.labels[value] or "Liquidity Unit Type: Unknown("..value..")"
+end
+
+-- Dissect: Liquidity Unit Type
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.size
+  local range = buffer(offset, length)
+  local value = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.parse(range)
+  local display = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.liquidity_unit_type, range, value, display)
 
   return offset + length, value
 end
@@ -2770,6 +2838,34 @@ miax_pearloptions_expressorders_meo_v2_0_b.reserved_16.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
+-- Reserved 2: Reserved for future use
+
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_2 = {}
+
+-- Size: Reserved 2
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size = 2
+
+-- Parse: Reserved 2
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.parse = TvbRange.bytes
+
+-- Display: Reserved 2
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.display = function(value)
+  return "Reserved 2: "..value
+end
+
+-- Dissect: Reserved 2
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size
+  local range = buffer(offset, length)
+  local value = miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.parse(range):tohex(false, " ")
+  local display = miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_2, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 miax_pearloptions_expressorders_meo_v2_0_b.reserved_4 = {}
@@ -2793,6 +2889,34 @@ miax_pearloptions_expressorders_meo_v2_0_b.reserved_4.dissect = function(buffer,
   local display = miax_pearloptions_expressorders_meo_v2_0_b.reserved_4.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_4, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Reserved 40: Reserved for future use
+
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_40 = {}
+
+-- Size: Reserved 40
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.size = 40
+
+-- Parse: Reserved 40
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.parse = TvbRange.bytes
+
+-- Display: Reserved 40
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.display = function(value)
+  return "Reserved 40: "..value
+end
+
+-- Dissect: Reserved 40
+miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.size
+  local range = buffer(offset, length)
+  local value = miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.parse(range):tohex(false, " ")
+  local display = miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.reserved_40, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -5031,12 +5155,432 @@ miax_pearloptions_expressorders_meo_v2_0_b.bulk_liquidity_message_response.disse
 end
 
 -----------------------------------------------------------------------
+-- Standard Order Cancel: Firms can use this format to send a single Standard Order Cancel in the
+-- Liquidity Unit field of the Bulk Liquidity message
+
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel = {}
+
+-- Size: Standard Order Cancel
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.size =
+  miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mpid.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.product_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.target_client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.size
+
+-- Display: Standard Order Cancel
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Order Cancel
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_pearloptions_expressorders_meo_v2_0_b.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_pearloptions_expressorders_meo_v2_0_b.product_id.dissect(buffer, index, packet, parent)
+
+  -- Target Client Order Id: BinaryU
+  index, target_client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.target_client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Reserved 40: 40 Byte
+  if show.padding then
+    index, reserved_40 = miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_pearloptions_expressorders_meo_v2_0_b.reserved_40.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Order Cancel
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_cancel, buffer(offset, 0))
+    local index = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Standard Order Cancel Replace: Firms can use this format to send a single Standard Order
+-- Cancel/Replace in the Liquidity Unit field of the Bulk Liquidity message
+
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace = {}
+
+-- Size: Standard Order Cancel Replace
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.size =
+  miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mpid.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.product_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.target_client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.origin.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mvp.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.price.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.size.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.side.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.open_close.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.cmta.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.reserved_16.size
+
+-- Display: Standard Order Cancel Replace
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Order Cancel Replace
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_pearloptions_expressorders_meo_v2_0_b.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_pearloptions_expressorders_meo_v2_0_b.product_id.dissect(buffer, index, packet, parent)
+
+  -- Target Client Order Id: BinaryU
+  index, target_client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.target_client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Origin: Alphanumeric
+  index, origin = miax_pearloptions_expressorders_meo_v2_0_b.origin.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_pearloptions_expressorders_meo_v2_0_b.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_pearloptions_expressorders_meo_v2_0_b.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_pearloptions_expressorders_meo_v2_0_b.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_pearloptions_expressorders_meo_v2_0_b.side.dissect(buffer, index, packet, parent)
+
+  -- Open Close: Alphanumeric
+  index, open_close = miax_pearloptions_expressorders_meo_v2_0_b.open_close.dissect(buffer, index, packet, parent)
+
+  -- Covered Uncovered: Alphanumeric
+  index, covered_uncovered = miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.dissect(buffer, index, packet, parent)
+
+  -- Clearing Account: Alphanumeric
+  index, clearing_account = miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.dissect(buffer, index, packet, parent)
+
+  -- Cmta: BinaryU
+  index, cmta = miax_pearloptions_expressorders_meo_v2_0_b.cmta.dissect(buffer, index, packet, parent)
+
+  -- Reserved 16: Alphanumeric
+  if show.padding then
+    index, reserved_16 = miax_pearloptions_expressorders_meo_v2_0_b.reserved_16.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_pearloptions_expressorders_meo_v2_0_b.reserved_16.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Order Cancel Replace
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_cancel_replace, buffer(offset, 0))
+    local index = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Standard Order New: Firms can use this format to send a single Standard Order in the Liquidity
+-- Unit field of the Bulk Liquidity message
+
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new = {}
+
+-- Size: Standard Order New
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.size =
+  miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mpid.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.product_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.origin.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mvp.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.price.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.size.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.side.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.open_close.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.cmta.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.account.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.additional_text.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size
+
+-- Display: Standard Order New
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standard Order New
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_pearloptions_expressorders_meo_v2_0_b.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_pearloptions_expressorders_meo_v2_0_b.product_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Origin: Alphanumeric
+  index, origin = miax_pearloptions_expressorders_meo_v2_0_b.origin.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_pearloptions_expressorders_meo_v2_0_b.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_pearloptions_expressorders_meo_v2_0_b.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_pearloptions_expressorders_meo_v2_0_b.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_pearloptions_expressorders_meo_v2_0_b.side.dissect(buffer, index, packet, parent)
+
+  -- Open Close: Alphanumeric
+  index, open_close = miax_pearloptions_expressorders_meo_v2_0_b.open_close.dissect(buffer, index, packet, parent)
+
+  -- Covered Uncovered: Alphanumeric
+  index, covered_uncovered = miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.dissect(buffer, index, packet, parent)
+
+  -- Clearing Account: Alphanumeric
+  index, clearing_account = miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.dissect(buffer, index, packet, parent)
+
+  -- Cmta: BinaryU
+  index, cmta = miax_pearloptions_expressorders_meo_v2_0_b.cmta.dissect(buffer, index, packet, parent)
+
+  -- Account: Alphanumeric
+  index, account = miax_pearloptions_expressorders_meo_v2_0_b.account.dissect(buffer, index, packet, parent)
+
+  -- Additional Text: Alphanumeric
+  index, additional_text = miax_pearloptions_expressorders_meo_v2_0_b.additional_text.dissect(buffer, index, packet, parent)
+
+  -- Reserved 2: 2 Byte
+  if show.padding then
+    index, reserved_2 = miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size
+  end
+
+  return index
+end
+
+-- Dissect: Standard Order New
+miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.standard_order_new, buffer(offset, 0))
+    local index = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Auto Replace Order: Firms can use this format to send a single AutoReplace Order in the Liquidity
+-- Unit field of the Bulk Liquidity message
+
+miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order = {}
+
+-- Size: Auto Replace Order
+miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.size =
+  miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mpid.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.product_id.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.origin.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.mvp.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.price.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.size.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.side.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.open_close.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.cmta.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.account.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.additional_text.size + 
+  miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size
+
+-- Display: Auto Replace Order
+miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auto Replace Order
+miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Client Order Id: BinaryU
+  index, client_order_id = miax_pearloptions_expressorders_meo_v2_0_b.client_order_id.dissect(buffer, index, packet, parent)
+
+  -- Mpid: Alphanumeric
+  index, mpid = miax_pearloptions_expressorders_meo_v2_0_b.mpid.dissect(buffer, index, packet, parent)
+
+  -- Product Id: BinaryU
+  index, product_id = miax_pearloptions_expressorders_meo_v2_0_b.product_id.dissect(buffer, index, packet, parent)
+
+  -- Time In Force Tif: Alphanumeric
+  index, time_in_force_tif = miax_pearloptions_expressorders_meo_v2_0_b.time_in_force_tif.dissect(buffer, index, packet, parent)
+
+  -- Order Instruction: Alphanumeric
+  index, order_instruction = miax_pearloptions_expressorders_meo_v2_0_b.order_instruction.dissect(buffer, index, packet, parent)
+
+  -- Origin: Alphanumeric
+  index, origin = miax_pearloptions_expressorders_meo_v2_0_b.origin.dissect(buffer, index, packet, parent)
+
+  -- Mvp: BinaryS
+  index, mvp = miax_pearloptions_expressorders_meo_v2_0_b.mvp.dissect(buffer, index, packet, parent)
+
+  -- Price: BinaryPrc4U
+  index, price = miax_pearloptions_expressorders_meo_v2_0_b.price.dissect(buffer, index, packet, parent)
+
+  -- Size: BinaryU
+  index, size = miax_pearloptions_expressorders_meo_v2_0_b.size.dissect(buffer, index, packet, parent)
+
+  -- Side: Alphanumeric
+  index, side = miax_pearloptions_expressorders_meo_v2_0_b.side.dissect(buffer, index, packet, parent)
+
+  -- Open Close: Alphanumeric
+  index, open_close = miax_pearloptions_expressorders_meo_v2_0_b.open_close.dissect(buffer, index, packet, parent)
+
+  -- Covered Uncovered: Alphanumeric
+  index, covered_uncovered = miax_pearloptions_expressorders_meo_v2_0_b.covered_uncovered.dissect(buffer, index, packet, parent)
+
+  -- Clearing Account: Alphanumeric
+  index, clearing_account = miax_pearloptions_expressorders_meo_v2_0_b.clearing_account.dissect(buffer, index, packet, parent)
+
+  -- Cmta: BinaryU
+  index, cmta = miax_pearloptions_expressorders_meo_v2_0_b.cmta.dissect(buffer, index, packet, parent)
+
+  -- Account: Alphanumeric
+  index, account = miax_pearloptions_expressorders_meo_v2_0_b.account.dissect(buffer, index, packet, parent)
+
+  -- Additional Text: Alphanumeric
+  index, additional_text = miax_pearloptions_expressorders_meo_v2_0_b.additional_text.dissect(buffer, index, packet, parent)
+
+  -- Reserved 2: 2 Byte
+  if show.padding then
+    index, reserved_2 = miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_pearloptions_expressorders_meo_v2_0_b.reserved_2.size
+  end
+
+  return index
+end
+
+-- Dissect: Auto Replace Order
+miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_pearloptions_expressorders_meo_v2_0_b.fields.auto_replace_order, buffer(offset, 0))
+    local index = miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Liquidity Unit: Branch
+
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit = {}
+
+-- Size: Liquidity Unit
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.size = 56
+
+-- Dispatch: Liquidity Unit
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dispatch = {
+  ["A"] = miax_pearloptions_expressorders_meo_v2_0_b.auto_replace_order.dissect,
+  ["O"] = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_new.dissect,
+  ["R"] = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel_replace.dissect,
+  ["C"] = miax_pearloptions_expressorders_meo_v2_0_b.standard_order_cancel.dissect,
+}
+
+-- Dissect: Liquidity Unit
+miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dissect = function(buffer, offset, packet, parent, liquidity_unit_type)
+  local dissect = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dispatch[liquidity_unit_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Liquidity Unit Bytes
+  return miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_bytes.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Liquidity Units: 1 to 25 single-side Order, cancel or replace
 
 miax_pearloptions_expressorders_meo_v2_0_b.liquidity_units = {}
 
 -- Size: Liquidity Units
 miax_pearloptions_expressorders_meo_v2_0_b.liquidity_units.size =
+  miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.size + 
   miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.size
 
 -- Display: Liquidity Units
@@ -5054,8 +5598,11 @@ miax_pearloptions_expressorders_meo_v2_0_b.liquidity_units.fields = function(buf
     tree.set_generated(iteration)
   end
 
-  -- Liquidity Unit: BinaryU
-  index, liquidity_unit = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dissect(buffer, index, packet, parent)
+  -- Liquidity Unit Type: Alphanumeric
+  index, liquidity_unit_type = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit_type.dissect(buffer, index, packet, parent)
+
+  -- Liquidity Unit: Runtime Type with 5 branches
+  index = miax_pearloptions_expressorders_meo_v2_0_b.liquidity_unit.dissect(buffer, index, packet, parent, liquidity_unit_type)
 
   return index
 end

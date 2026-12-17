@@ -55,13 +55,11 @@ omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.exchange_trading_session_id
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.fok = ProtoField.new("Fok", "moex.spectra.orderslogreplay.simba.v1.0.4.fok", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000080000)
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.group_size = ProtoField.new("Group Size", "moex.spectra.orderslogreplay.simba.v1.0.4.groupsize", ftypes.STRING, nil, nil, nil, "groupSize")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.incremental_packet = ProtoField.new("Incremental Packet", "moex.spectra.orderslogreplay.simba.v1.0.4.incrementalpacket", ftypes.UINT16, {[0]="Snapshot Packet", [1]="Incremental Packet"}, base.DEC, 0x0008, "IncrementalPacket")
-omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.orderslogreplay.simba.v1.0.4.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.ioc = ProtoField.new("Ioc", "moex.spectra.orderslogreplay.simba.v1.0.4.ioc", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000002)
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.last_fragment = ProtoField.new("Last Fragment", "moex.spectra.orderslogreplay.simba.v1.0.4.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.last_msg_seq_num_processed_optional = ProtoField.new("Last Msg Seq Num Processed Optional", "moex.spectra.orderslogreplay.simba.v1.0.4.lastmsgseqnumprocessedoptional", ftypes.UINT32, nil, nil, nil, "LastMsgSeqNumProcessed")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.last_px = ProtoField.new("Last Px", "moex.spectra.orderslogreplay.simba.v1.0.4.lastpx", ftypes.DOUBLE, nil, nil, nil, "LastPx")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.last_qty = ProtoField.new("Last Qty", "moex.spectra.orderslogreplay.simba.v1.0.4.lastqty", ftypes.INT64, nil, nil, nil, "LastQty")
-omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogreplay.simba.v1.0.4.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.mass_cancel = ProtoField.new("Mass Cancel", "moex.spectra.orderslogreplay.simba.v1.0.4.masscancel", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000400000, "MassCancel")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.md_entry_id = ProtoField.new("Md Entry Id", "moex.spectra.orderslogreplay.simba.v1.0.4.mdentryid", ftypes.INT64, nil, nil, nil, "MDEntryID")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.md_entry_px = ProtoField.new("Md Entry Px", "moex.spectra.orderslogreplay.simba.v1.0.4.mdentrypx", ftypes.DOUBLE, nil, nil, nil, "MDEntryPx")
@@ -115,6 +113,8 @@ omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.version = ProtoField.new("V
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.client_frame = ProtoField.new("Client Frame", "moex.spectra.orderslogreplay.simba.v1.0.4.clientframe", ftypes.STRING, nil, nil, nil, "One snapshot packet sent by the firm: the unit the Tcp stream repeats")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.client_message = ProtoField.new("Client Message", "moex.spectra.orderslogreplay.simba.v1.0.4.clientmessage", ftypes.STRING, nil, nil, nil, "Moex Simba Replay Request Message")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.client_packet = ProtoField.new("Client Packet", "moex.spectra.orderslogreplay.simba.v1.0.4.clientpacket", ftypes.STRING, nil, nil, nil, "Moex Simba Replay Packets Sent By The Firm")
+omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.orderslogreplay.simba.v1.0.4.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "Start time of transaction processing in matching and the trading session identifier")
+omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogreplay.simba.v1.0.4.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.sbe_header = ProtoField.new("Sbe Header", "moex.spectra.orderslogreplay.simba.v1.0.4.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.server_frame = ProtoField.new("Server Frame", "moex.spectra.orderslogreplay.simba.v1.0.4.serverframe", ftypes.STRING, nil, nil, nil, "One packet sent by the gateway, snapshot framed or incremental framed: the unit the Tcp stream repeats")
 omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.server_packet = ProtoField.new("Server Packet", "moex.spectra.orderslogreplay.simba.v1.0.4.serverpacket", ftypes.STRING, nil, nil, nil, "Moex Simba Replay Packets Sent By The Gateway")
@@ -1968,7 +1968,7 @@ end
 
 -- Dissect: Server Replay Message
 moex_spectra_orderslogreplay_simba_v1_0_4.server_replay_message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.server_replay_message, buffer(offset, 0))
     local index = moex_spectra_orderslogreplay_simba_v1_0_4.server_replay_message.fields(buffer, offset, packet, parent)
@@ -1985,7 +1985,8 @@ moex_spectra_orderslogreplay_simba_v1_0_4.server_replay_message.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Incremental Packet Header: MarketDataDummyMessage
+-- Incremental Packet Header: Start time of transaction processing in matching and the trading
+-- session identifier
 
 moex_spectra_orderslogreplay_simba_v1_0_4.incremental_packet_header = {}
 
@@ -2014,7 +2015,7 @@ end
 
 -- Dissect: Incremental Packet Header
 moex_spectra_orderslogreplay_simba_v1_0_4.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogreplay_simba_v1_0_4.incremental_packet_header.fields(buffer, offset, packet, parent)
@@ -2224,7 +2225,7 @@ end
 
 -- Dissect: Server Session
 moex_spectra_orderslogreplay_simba_v1_0_4.server_session.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.server_session, buffer(offset, 0))
     local index = moex_spectra_orderslogreplay_simba_v1_0_4.server_session.fields(buffer, offset, packet, parent)
@@ -2338,7 +2339,7 @@ moex_spectra_orderslogreplay_simba_v1_0_4.msg_flags.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_spectra_orderslogreplay_simba_v1_0_4.market_data_packet_header = {}
 
@@ -2375,7 +2376,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_spectra_orderslogreplay_simba_v1_0_4.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogreplay_simba_v1_0_4.market_data_packet_header.fields(buffer, offset, packet, parent)
@@ -2626,7 +2627,7 @@ end
 
 -- Dissect: Client Message
 moex_spectra_orderslogreplay_simba_v1_0_4.client_message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogreplay_simba_v1_0_4.fields.client_message, buffer(offset, 0))
     local index = moex_spectra_orderslogreplay_simba_v1_0_4.client_message.fields(buffer, offset, packet, parent)

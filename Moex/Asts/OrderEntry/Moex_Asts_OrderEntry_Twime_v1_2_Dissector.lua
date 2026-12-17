@@ -520,11 +520,6 @@ moex_asts_orderentry_twime_v1_2.compliance_id.size = 1
 
 -- Display: Compliance Id
 moex_asts_orderentry_twime_v1_2.compliance_id.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 then
-    return "Compliance Id: No Value"
-  end
-
   if value == " " then
     return "Compliance Id: No Value (<whitespace>)"
   end
@@ -561,11 +556,6 @@ moex_asts_orderentry_twime_v1_2.compliance_id.dissect = function(buffer, offset,
   end
 
   local display = moex_asts_orderentry_twime_v1_2.compliance_id.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Compliance Id: No Value"
-  end
 
   tree.add(parent, omi_moex_asts_orderentry_twime_v1_2.fields.compliance_id, range, value, display)
 

@@ -42,7 +42,7 @@ omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_trading_volume =
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.aggregate_turnover = ProtoField.new("Aggregate Turnover", "jpx.tseequities.indexstatistics.flex.v19.5.aggregateturnover", ftypes.STRING, nil, nil, nil, "Indicates the aggregate of turnovers for transactions conducted on the ToSTNeT.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction = ProtoField.new("Basket Transaction", "jpx.tseequities.indexstatistics.flex.v19.5.baskettransaction", ftypes.STRING, nil, nil, nil, "Indicates the total of trading volumes for basket transactions.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.basket_transaction_count = ProtoField.new("Basket Transaction Count", "jpx.tseequities.indexstatistics.flex.v19.5.baskettransactioncount", ftypes.STRING, nil, nil, nil, "Indicates the number of basket transactions.")
-omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.blank_issue_code = ProtoField.new("Blank Issue Code", "jpx.tseequities.indexstatistics.flex.v19.5.blankissuecode", ftypes.STRING, nil, nil, nil, "Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7) sets to spaces. The twelve bytes are on the wire either way, so they are read rather than skipped.")
+omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.blank_issue_code = ProtoField.new("Blank Issue Code", "jpx.tseequities.indexstatistics.flex.v19.5.blankissuecode", ftypes.STRING, nil, nil, nil, "Issue Code of a Control, Index or Statistics Message or of ToSTNeT market information, set to spaces.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_issue_code = ProtoField.new("CB Issue Code", "jpx.tseequities.indexstatistics.flex.v19.5.cbissuecode", ftypes.STRING, nil, nil, nil, "Issue Code layout used when Issue Classification Large Classification is 02 CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with right-align.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_proper_name_code = ProtoField.new("CB Proper Name Code", "jpx.tseequities.indexstatistics.flex.v19.5.cbpropernamecode", ftypes.STRING, nil, nil, nil, "Proper Name Code.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.cb_reserved_code = ProtoField.new("CB Reserved Code", "jpx.tseequities.indexstatistics.flex.v19.5.cbreservedcode", ftypes.STRING, nil, nil, nil, "Reserved Code.")
@@ -101,6 +101,7 @@ omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.number_of_transactions = P
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.open = ProtoField.new("Open", "jpx.tseequities.indexstatistics.flex.v19.5.open", ftypes.STRING)
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_code = ProtoField.new("Other Classification Code", "jpx.tseequities.indexstatistics.flex.v19.5.otherclassificationcode", ftypes.STRING, nil, nil, nil, "Identifies the classifications that are not included in the issue classification codes.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_flag = ProtoField.new("Other Classification Flag", "jpx.tseequities.indexstatistics.flex.v19.5.otherclassificationflag", ftypes.STRING, nil, nil, nil, "Identifies the classifications that are not included in the issue classification codes.")
+omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_issue_code = ProtoField.new("Other Issue Code", "jpx.tseequities.indexstatistics.flex.v19.5.otherissuecode", ftypes.STRING, nil, nil, nil, "Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does not list.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_medium_classification = ProtoField.new("Other Medium Classification", "jpx.tseequities.indexstatistics.flex.v19.5.othermediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of a Message Type whose Large Classification 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than skipped.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.output_time = ProtoField.new("Output Time", "jpx.tseequities.indexstatistics.flex.v19.5.outputtime", ftypes.STRING, nil, nil, nil, "Indicates the time of computation.")
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.overall = ProtoField.new("Overall", "jpx.tseequities.indexstatistics.flex.v19.5.overall", ftypes.STRING)
@@ -444,9 +445,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count.dissect = fu
 end
 
 -----------------------------------------------------------------------
--- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
--- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
--- skipped.
+-- Blank Issue Code: Issue Code of a Control, Index or Statistics Message or of ToSTNeT market
+-- information, set to spaces.
 
 jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code = {}
 
@@ -1929,6 +1929,32 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag.dissect = f
   local display = jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_classification_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Other Issue Code: Issue Code for an Issue Classification Large Classification that 5.3.3 (6) does
+-- not list.
+
+jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code = {}
+
+-- Size: Other Issue Code
+jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.size = 12
+
+-- Display: Other Issue Code
+jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.display = function(value)
+  return "Other Issue Code: "..value
+end
+
+-- Dissect: Other Issue Code
+jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.dissect = function(buffer, offset, packet, parent)
+  local length = jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.size
+  local range = buffer(offset, length)
+  local value = trim_left_spaces(range:string())
+  local display = jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.other_issue_code, range, value, display)
 
   return offset + length, value
 end
@@ -7166,6 +7192,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_code.size = 12
 jpx_tseequities_indexstatistics_flex_v19_5.issue_code.dispatch = {
   ["01"] = jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.dissect,
   ["02"] = jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.dissect,
+  ["  "] = jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect,
 }
 
 -- Dissect: Issue Code
@@ -7175,8 +7202,8 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_code.dissect = function(buffer,
     return dissect(buffer, offset, packet, parent)
   end
 
-  -- Dissect Blank Issue Code
-  return jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
+  -- Dissect Other Issue Code
+  return jpx_tseequities_indexstatistics_flex_v19_5.other_issue_code.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -7393,7 +7420,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.service_header.fields = function(buff
   -- Dependency element: Issue Classification Large Classification
   local issue_classification_large_classification = trim_right_spaces(buffer(index - 4, 2):string())
 
-  -- Issue Code: Runtime Type with 3 branches
+  -- Issue Code: Runtime Type with 4 branches
   index = jpx_tseequities_indexstatistics_flex_v19_5.issue_code.dissect(buffer, index, packet, parent, issue_classification_large_classification)
 
   return index

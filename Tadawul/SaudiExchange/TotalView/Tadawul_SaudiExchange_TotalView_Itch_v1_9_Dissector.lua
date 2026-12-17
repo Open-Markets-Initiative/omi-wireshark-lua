@@ -3061,9 +3061,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_bid.composite = function(b
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_best_bid, range, 0/0, "Scaled Best Bid: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_bid.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_bid.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.best_bid.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_bid, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_bid, range, tadawul_saudiexchange_totalview_itch_v1_9.best_bid.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3071,9 +3071,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_bid.composite = function(b
   local value = mantissa / (10 ^ record.price_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_bid.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_best_bid, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_bid.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_bid.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.best_bid.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_bid, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_bid, range, tadawul_saudiexchange_totalview_itch_v1_9.best_bid.translate(mantissa), mantissa_display)
 
   local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
   tree.set_generated(price_decimals_entry)
@@ -3111,9 +3111,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_offer.composite = function
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_best_offer, range, 0/0, "Scaled Best Offer: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_offer.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_offer.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.best_offer.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_offer, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_offer, range, tadawul_saudiexchange_totalview_itch_v1_9.best_offer.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3121,9 +3121,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_offer.composite = function
   local value = mantissa / (10 ^ record.price_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_best_offer.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_best_offer, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_offer.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.best_offer.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.best_offer.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_offer, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.best_offer, range, tadawul_saudiexchange_totalview_itch_v1_9.best_offer.translate(mantissa), mantissa_display)
 
   local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
   tree.set_generated(price_decimals_entry)
@@ -3161,9 +3161,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_execution_price.composite = fun
   local value = mantissa / (10 ^ record.price_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_execution_price.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_execution_price, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_price.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_price.display(tadawul_saudiexchange_totalview_itch_v1_9.execution_price.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_price, range, tadawul_saudiexchange_totalview_itch_v1_9.execution_price.translate(mantissa), mantissa_display)
 
   local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
   tree.set_generated(price_decimals_entry)
@@ -3201,9 +3201,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_execution_yield.composite = fun
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_execution_yield, range, 0/0, "Scaled Execution Yield: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_yield, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_yield, range, tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3211,9 +3211,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_execution_yield.composite = fun
   local value = mantissa / (10 ^ record.yield_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_execution_yield.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_execution_yield, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_yield, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.execution_yield, range, tadawul_saudiexchange_totalview_itch_v1_9.execution_yield.translate(mantissa), mantissa_display)
 
   local yield_decimals_entry = tree.add(field_tree, "Yield Decimals: " .. tostring(record.yield_decimals))
   tree.set_generated(yield_decimals_entry)
@@ -3320,9 +3320,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_price.composite = function(buff
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.price.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.price.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.price.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.price, range, tadawul_saudiexchange_totalview_itch_v1_9.price.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3330,9 +3330,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_price.composite = function(buff
   local value = mantissa / (10 ^ record.price_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_price.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_price, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.price.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.price.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.price.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.price, range, tadawul_saudiexchange_totalview_itch_v1_9.price.translate(mantissa), mantissa_display)
 
   local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
   tree.set_generated(price_decimals_entry)
@@ -3370,9 +3370,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_theoretical_opening_price.compo
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_theoretical_opening_price, range, 0/0, "Scaled Theoretical Opening Price: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.theoretical_opening_price, range, tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3380,9 +3380,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_theoretical_opening_price.compo
   local value = mantissa / (10 ^ record.price_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_theoretical_opening_price.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_theoretical_opening_price, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.theoretical_opening_price, range, tadawul_saudiexchange_totalview_itch_v1_9.theoretical_opening_price.translate(mantissa), mantissa_display)
 
   local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
   tree.set_generated(price_decimals_entry)
@@ -3420,9 +3420,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_yield.composite = function(buff
 
   if mantissa == 2147483647 then
     local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_yield, range, 0/0, "Scaled Yield: No Value")
-    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.yield.display(mantissa)
+    local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.yield.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.yield.translate(mantissa))
 
-    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.yield, range, mantissa, mantissa_display)
+    tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.yield, range, tadawul_saudiexchange_totalview_itch_v1_9.yield.translate(mantissa), mantissa_display)
 
     return offset + length, 0/0
   end
@@ -3430,9 +3430,9 @@ tadawul_saudiexchange_totalview_itch_v1_9.scaled_yield.composite = function(buff
   local value = mantissa / (10 ^ record.yield_decimals)
   local display = tadawul_saudiexchange_totalview_itch_v1_9.scaled_yield.display(value)
   local field_tree = tree.add(parent, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.scaled_yield, range, value, display)
-  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.yield.display(mantissa)
+  local mantissa_display = tadawul_saudiexchange_totalview_itch_v1_9.yield.display(mantissa, tadawul_saudiexchange_totalview_itch_v1_9.yield.translate(mantissa))
 
-  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.yield, range, mantissa, mantissa_display)
+  tree.add(field_tree, omi_tadawul_saudiexchange_totalview_itch_v1_9.fields.yield, range, tadawul_saudiexchange_totalview_itch_v1_9.yield.translate(mantissa), mantissa_display)
 
   local yield_decimals_entry = tree.add(field_tree, "Yield Decimals: " .. tostring(record.yield_decimals))
   tree.set_generated(yield_decimals_entry)

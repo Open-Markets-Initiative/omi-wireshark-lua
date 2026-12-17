@@ -182,7 +182,7 @@ omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.trade_present = ProtoFi
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.trade_price = ProtoField.new("Trade Price", "box.boxoptions.binarymulticast.boxbinary.v1.0.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the trade took place (or trade cancel)")
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.trade_volume = ProtoField.new("Trade Volume", "box.boxoptions.binarymulticast.boxbinary.v1.0.tradevolume", ftypes.UINT32, nil, nil, nil, "Number of contracts of the trade (or trade cancel)")
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.trading_status_present = ProtoField.new("Trading Status Present", "box.boxoptions.binarymulticast.boxbinary.v1.0.tradingstatuspresent", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00002000)
-omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.type = ProtoField.new("Type", "box.boxoptions.binarymulticast.boxbinary.v1.0.type", ftypes.UINT8, nil, nil, nil, "Defined the type of auction or exposition.")
+omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.type_ = ProtoField.new("Type", "box.boxoptions.binarymulticast.boxbinary.v1.0.type", ftypes.UINT8, nil, nil, nil, "Defined the type of auction or exposition.")
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "box.boxoptions.binarymulticast.boxbinary.v1.0.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol represented by the Root Symbol of the option")
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.unique_group_id = ProtoField.new("Unique Group Id", "box.boxoptions.binarymulticast.boxbinary.v1.0.uniquegroupid", ftypes.UINT16, nil, nil, nil, "System-wide unique identifier of an Option Group related to an Underlying")
 omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.user = ProtoField.new("User", "box.boxoptions.binarymulticast.boxbinary.v1.0.user", ftypes.STRING, nil, nil, nil, "As provided by BOX (for future use)")
@@ -3386,34 +3386,34 @@ end
 -----------------------------------------------------------------------
 -- Type: Defined the type of auction or exposition.
 
-box_boxoptions_binarymulticast_boxbinary_v1_0.type = {}
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_ = {}
 
 -- Size: Type
-box_boxoptions_binarymulticast_boxbinary_v1_0.type.size = 1
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size = 1
 
 -- Parse: Type
-box_boxoptions_binarymulticast_boxbinary_v1_0.type.parse = TvbRange.uint
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_.parse = TvbRange.uint
 
 -- Display: Type
-box_boxoptions_binarymulticast_boxbinary_v1_0.type.labels = {
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_.labels = {
   [0] = "Type: Price Improvement Process (0)",
   [1] = "Type: Facilitation Crossing Mechanism (1)",
   [2] = "Type: Solicitation Crossing Mechanism (2)",
   [3] = "Type: Exposition (3)",
 }
 
-box_boxoptions_binarymulticast_boxbinary_v1_0.type.display = function(value)
-  return box_boxoptions_binarymulticast_boxbinary_v1_0.type.labels[value] or "Type: Unknown("..value..")"
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_.display = function(value)
+  return box_boxoptions_binarymulticast_boxbinary_v1_0.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-box_boxoptions_binarymulticast_boxbinary_v1_0.type.dissect = function(buffer, offset, packet, parent)
-  local length = box_boxoptions_binarymulticast_boxbinary_v1_0.type.size
+box_boxoptions_binarymulticast_boxbinary_v1_0.type_.dissect = function(buffer, offset, packet, parent)
+  local length = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size
   local range = buffer(offset, length)
-  local value = box_boxoptions_binarymulticast_boxbinary_v1_0.type.parse(range)
-  local display = box_boxoptions_binarymulticast_boxbinary_v1_0.type.display(value, buffer, offset, packet, parent)
+  local value = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.parse(range)
+  local display = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.type, range, value, display)
+  tree.add(parent, omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -3705,7 +3705,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_exposition_message =
 box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_exposition_message.size =
   box_boxoptions_binarymulticast_boxbinary_v1_0.product_id.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.size + 
-  box_boxoptions_binarymulticast_boxbinary_v1_0.type.size + 
+  box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.filler_5.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.side.size + 
@@ -3732,7 +3732,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_exposition_message.f
   index, auction_id_or_order_id = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.dissect(buffer, index, packet, parent)
 
   -- Type: B(1)
-  index, type = box_boxoptions_binarymulticast_boxbinary_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Auction Status: B(1)
   index, auction_status = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.dissect(buffer, index, packet, parent)
@@ -3799,7 +3799,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_auction_message = {}
 box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_auction_message.size =
   box_boxoptions_binarymulticast_boxbinary_v1_0.product_id.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.size + 
-  box_boxoptions_binarymulticast_boxbinary_v1_0.type.size + 
+  box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.filler_5.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.side.size + 
@@ -3826,7 +3826,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.complex_order_auction_message.fiel
   index, auction_id_or_order_id = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.dissect(buffer, index, packet, parent)
 
   -- Type: B(1)
-  index, type = box_boxoptions_binarymulticast_boxbinary_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Auction Status: B(1)
   index, auction_status = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.dissect(buffer, index, packet, parent)
@@ -3893,7 +3893,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.option_exposition_message = {}
 box_boxoptions_binarymulticast_boxbinary_v1_0.option_exposition_message.size =
   box_boxoptions_binarymulticast_boxbinary_v1_0.product_id.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.size + 
-  box_boxoptions_binarymulticast_boxbinary_v1_0.type.size + 
+  box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.filler_5.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.side.size + 
@@ -3920,7 +3920,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.option_exposition_message.fields =
   index, auction_id_or_order_id = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.dissect(buffer, index, packet, parent)
 
   -- Type: B(1)
-  index, type = box_boxoptions_binarymulticast_boxbinary_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Auction Status: B(1)
   index, auction_status = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.dissect(buffer, index, packet, parent)
@@ -3987,7 +3987,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.option_auction_message = {}
 box_boxoptions_binarymulticast_boxbinary_v1_0.option_auction_message.size =
   box_boxoptions_binarymulticast_boxbinary_v1_0.product_id.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.size + 
-  box_boxoptions_binarymulticast_boxbinary_v1_0.type.size + 
+  box_boxoptions_binarymulticast_boxbinary_v1_0.type_.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.filler_5.size + 
   box_boxoptions_binarymulticast_boxbinary_v1_0.side.size + 
@@ -4014,7 +4014,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.option_auction_message.fields = fu
   index, auction_id_or_order_id = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_id_or_order_id.dissect(buffer, index, packet, parent)
 
   -- Type: B(1)
-  index, type = box_boxoptions_binarymulticast_boxbinary_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = box_boxoptions_binarymulticast_boxbinary_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Auction Status: B(1)
   index, auction_status = box_boxoptions_binarymulticast_boxbinary_v1_0.auction_status.dissect(buffer, index, packet, parent)

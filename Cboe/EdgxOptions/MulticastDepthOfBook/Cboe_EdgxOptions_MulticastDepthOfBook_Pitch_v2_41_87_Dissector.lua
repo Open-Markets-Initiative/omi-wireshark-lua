@@ -6,7 +6,7 @@
 --   Version: 2.41.87
 --   Publication: Tuesday, November 10, 2026
 --   Model: Cboe.EdgxOptions.MulticastDepthOfBook.Pitch.v2.41.87
---   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-equitiesoptions-multicast-pitch-specification (2026-12-09).pdf
 --
 -- Script:
 --   Compiler: 2.0

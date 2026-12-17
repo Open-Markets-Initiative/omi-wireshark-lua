@@ -10149,7 +10149,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_historical_coupon_b.dissect = function(bu
   end
 
   local field_tree = tree.add(parent, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_historical_coupon_b, buffer(offset, length + tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_fraction_indicator.size), value, display)
-  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b.display(mantissa)
+  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b.display(UInt64(tonumber(mantissa) or 0))
   local historical_coupon_fraction_indicator_display = tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_fraction_indicator.display(historical_coupon_fraction_indicator)
 
   tree.add(field_tree, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.historical_coupon_b, range, UInt64(tonumber(mantissa) or 0), mantissa_display)
@@ -10968,7 +10968,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_net_present_value_a.dissect = function(bu
   end
 
   local field_tree = tree.add(parent, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_net_present_value_a, buffer(offset, length + tmx_mx_solamulticast_hsvf_v1_11.net_present_value_fraction_indicator.size), value, display)
-  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a.display(mantissa)
+  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a.display(UInt64(tonumber(mantissa) or 0))
   local net_present_value_fraction_indicator_display = tmx_mx_solamulticast_hsvf_v1_11.net_present_value_fraction_indicator.display(net_present_value_fraction_indicator)
 
   tree.add(field_tree, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.net_present_value_a, range, UInt64(tonumber(mantissa) or 0), mantissa_display)
@@ -11696,7 +11696,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_price_alignment_interest_c.dissect = func
   end
 
   local field_tree = tree.add(parent, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_price_alignment_interest_c, buffer(offset, length + tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_fraction_indicator.size), value, display)
-  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c.display(mantissa)
+  local mantissa_display = tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c.display(UInt64(tonumber(mantissa) or 0))
   local price_alignment_interest_fraction_indicator_display = tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_fraction_indicator.display(price_alignment_interest_fraction_indicator)
 
   tree.add(field_tree, omi_tmx_mx_solamulticast_hsvf_v1_11.fields.price_alignment_interest_c, range, UInt64(tonumber(mantissa) or 0), mantissa_display)

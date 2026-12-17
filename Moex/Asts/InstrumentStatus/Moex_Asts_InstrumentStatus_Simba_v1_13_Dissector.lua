@@ -43,7 +43,6 @@ omi_moex_asts_instrumentstatus_simba_v1_13.fields.high_limit_px = ProtoField.new
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.incremental_packet = ProtoField.new("Incremental Packet", "moex.asts.instrumentstatus.simba.v1.13.incrementalpacket", ftypes.UINT16, {[0]="Snapshot Packet", [1]="Incremental Packet"}, base.DEC, 0x0008, "IncrementalPacket")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.last_fragment = ProtoField.new("Last Fragment", "moex.asts.instrumentstatus.simba.v1.13.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.low_limit_px = ProtoField.new("Low Limit Px", "moex.asts.instrumentstatus.simba.v1.13.lowlimitpx", ftypes.DOUBLE, nil, nil, nil, "LowLimitPx")
-omi_moex_asts_instrumentstatus_simba_v1_13.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.asts.instrumentstatus.simba.v1.13.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.market_segment_id = ProtoField.new("Market Segment Id", "moex.asts.instrumentstatus.simba.v1.13.marketsegmentid", ftypes.STRING, nil, nil, nil, "MarketSegmentID")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.msg_flags = ProtoField.new("Msg Flags", "moex.asts.instrumentstatus.simba.v1.13.msgflags", ftypes.STRING, nil, nil, nil, "MsgFlagsSet bit set")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.msg_seq_num = ProtoField.new("Msg Seq Num", "moex.asts.instrumentstatus.simba.v1.13.msgseqnum", ftypes.UINT32, nil, nil, nil, "MsgSeqNum")
@@ -62,6 +61,7 @@ omi_moex_asts_instrumentstatus_simba_v1_13.fields.trading_session_sub_id = Proto
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.version = ProtoField.new("Version", "moex.asts.instrumentstatus.simba.v1.13.version", ftypes.UINT16, nil, nil, nil, "Message schema version")
 
 -- Moex Asts InstrumentStatus Simba 1.13 Framing
+omi_moex_asts_instrumentstatus_simba_v1_13.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.asts.instrumentstatus.simba.v1.13.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.message = ProtoField.new("Message", "moex.asts.instrumentstatus.simba.v1.13.message", ftypes.STRING, nil, nil, nil, "Moex Asts Simba Market Data Message")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.sbe_header = ProtoField.new("Sbe Header", "moex.asts.instrumentstatus.simba.v1.13.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_asts_instrumentstatus_simba_v1_13.fields.udp_packet = ProtoField.new("Udp Packet", "moex.asts.instrumentstatus.simba.v1.13.udppacket", ftypes.STRING, nil, nil, nil, "Moex Asts Simba Snapshot Packet")
@@ -92,13 +92,13 @@ moex_asts_instrumentstatus_simba_v1_13.timestamp_format = 3
 local show = {}
 
 -- Moex Asts InstrumentStatus Simba 1.13 Element Dissection Options
-show.structs = true
 show.headers = true
+show.structs = true
 show.application_messages = true
 
 -- Register Moex Asts InstrumentStatus Simba 1.13 Show Options
-omi_moex_asts_instrumentstatus_simba_v1_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_moex_asts_instrumentstatus_simba_v1_13.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_moex_asts_instrumentstatus_simba_v1_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_moex_asts_instrumentstatus_simba_v1_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 
 omi_moex_asts_instrumentstatus_simba_v1_13.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -1084,7 +1084,7 @@ end
 
 -- Dissect: Message
 moex_asts_instrumentstatus_simba_v1_13.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_asts_instrumentstatus_simba_v1_13.fields.message, buffer(offset, 0))
     local index = moex_asts_instrumentstatus_simba_v1_13.message.fields(buffer, offset, packet, parent)
@@ -1170,7 +1170,7 @@ moex_asts_instrumentstatus_simba_v1_13.msg_flags.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_asts_instrumentstatus_simba_v1_13.market_data_packet_header = {}
 
@@ -1207,7 +1207,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_asts_instrumentstatus_simba_v1_13.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_asts_instrumentstatus_simba_v1_13.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_asts_instrumentstatus_simba_v1_13.market_data_packet_header.fields(buffer, offset, packet, parent)

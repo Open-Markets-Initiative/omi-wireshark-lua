@@ -48,7 +48,7 @@ omi_iex_iexequities_tops_iextp_v1_64.fields.collar_reference_price = ProtoField.
 omi_iex_iexequities_tops_iextp_v1_64.fields.detail = ProtoField.new("Detail", "iex.iexequities.tops.iextp.v1.64.detail", ftypes.STRING, nil, nil, nil, "Detail of the Reg. SHO short sale price test restriction status")
 omi_iex_iexequities_tops_iextp_v1_64.fields.etp = ProtoField.new("Etp", "iex.iexequities.tops.iextp.v1.64.etp", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Symbol is an ETP")
 omi_iex_iexequities_tops_iextp_v1_64.fields.extended_hours = ProtoField.new("Extended Hours", "iex.iexequities.tops.iextp.v1.64.extendedhours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Extended Hours Trade")
-omi_iex_iexequities_tops_iextp_v1_64.fields.extension_number = ProtoField.new("Extension Number", "iex.iexequities.tops.iextp.v1.64.extensionnumber", ftypes.STRING, nil, nil, nil, "Number of extensions an auction received")
+omi_iex_iexequities_tops_iextp_v1_64.fields.extension_number = ProtoField.new("Extension Number", "iex.iexequities.tops.iextp.v1.64.extensionnumber", ftypes.UINT8, nil, nil, nil, "Number of extensions an auction received")
 omi_iex_iexequities_tops_iextp_v1_64.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.tops.iextp.v1.64.firstmessagesequencenumber", ftypes.INT64, nil, nil, nil, "Sequence of the first message in the segment")
 omi_iex_iexequities_tops_iextp_v1_64.fields.imbalance_shares = ProtoField.new("Imbalance Shares", "iex.iexequities.tops.iextp.v1.64.imbalanceshares", ftypes.UINT32, nil, nil, nil, "Number of unpaired shares at the Reference Price using orders on the Auction Book")
 omi_iex_iexequities_tops_iextp_v1_64.fields.imbalance_side = ProtoField.new("Imbalance Side", "iex.iexequities.tops.iextp.v1.64.imbalanceside", ftypes.STRING, nil, nil, nil, "Side of the unpaired shares at the Reference Price using orders on the Auction Book")
@@ -567,7 +567,7 @@ iex_iexequities_tops_iextp_v1_64.extension_number = {}
 iex_iexequities_tops_iextp_v1_64.extension_number.size = 1
 
 -- Parse: Extension Number
-iex_iexequities_tops_iextp_v1_64.extension_number.parse = TvbRange.string
+iex_iexequities_tops_iextp_v1_64.extension_number.parse = TvbRange.uint
 
 -- Display: Extension Number
 iex_iexequities_tops_iextp_v1_64.extension_number.display = function(value)
@@ -1701,7 +1701,7 @@ iex_iexequities_tops_iextp_v1_64.auction_information_message.fields = function(b
   -- Imbalance Side: Byte
   index, imbalance_side = iex_iexequities_tops_iextp_v1_64.imbalance_side.dissect(buffer, index, packet, parent)
 
-  -- Extension Number: Byte
+  -- Extension Number: Byte (int)
   index, extension_number = iex_iexequities_tops_iextp_v1_64.extension_number.dissect(buffer, index, packet, parent)
 
   -- Scheduled Auction Time: Event Time

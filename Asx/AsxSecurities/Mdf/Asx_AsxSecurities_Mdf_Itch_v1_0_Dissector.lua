@@ -210,7 +210,7 @@ omi_asx_asxsecurities_mdf_itch_v1_0.fields.transact_time = ProtoField.new("Trans
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.trend_indicator = ProtoField.new("Trend Indicator", "asx.asxsecurities.mdf.itch.v1.0.trendindicator", ftypes.STRING)
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.turnover_quantity = ProtoField.new("Turnover Quantity", "asx.asxsecurities.mdf.itch.v1.0.turnoverquantity", ftypes.UINT64, nil, nil, nil, "Calculated as sum of Traded Quantity. Includes Reported Trades Quantity.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.turnover_value = ProtoField.new("Turnover Value", "asx.asxsecurities.mdf.itch.v1.0.turnovervalue", ftypes.UINT64, nil, nil, nil, "Calculated as sum of Traded Price * Traded Quantity.")
-omi_asx_asxsecurities_mdf_itch_v1_0.fields.type = ProtoField.new("Type", "asx.asxsecurities.mdf.itch.v1.0.type", ftypes.UINT8, nil, nil, nil, "Limit type")
+omi_asx_asxsecurities_mdf_itch_v1_0.fields.type_ = ProtoField.new("Type", "asx.asxsecurities.mdf.itch.v1.0.type", ftypes.UINT8, nil, nil, nil, "Limit type")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.upper_level_series = ProtoField.new("Upper Level Series", "asx.asxsecurities.mdf.itch.v1.0.upperlevelseries", ftypes.STRING, nil, nil, nil, "The Upper-Level series. Only populated for instruments that have an Underlying.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.upper_limit = ProtoField.new("Upper Limit", "asx.asxsecurities.mdf.itch.v1.0.upperlimit", ftypes.DOUBLE, nil, nil, nil, "The Upper Price Limit. Min Long Value means limit is removed/no limits")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.upper_series_level_order_book_id = ProtoField.new("Upper Series Level Order Book Id", "asx.asxsecurities.mdf.itch.v1.0.upperserieslevelorderbookid", ftypes.UINT32, nil, nil, nil, "The Order Book ID of the Upper-Level series. Zero otherwise.")
@@ -5594,32 +5594,32 @@ end
 -----------------------------------------------------------------------
 -- Type: Limit type
 
-asx_asxsecurities_mdf_itch_v1_0.type = {}
+asx_asxsecurities_mdf_itch_v1_0.type_ = {}
 
 -- Size: Type
-asx_asxsecurities_mdf_itch_v1_0.type.size = 1
+asx_asxsecurities_mdf_itch_v1_0.type_.size = 1
 
 -- Parse: Type
-asx_asxsecurities_mdf_itch_v1_0.type.parse = TvbRange.uint
+asx_asxsecurities_mdf_itch_v1_0.type_.parse = TvbRange.uint
 
 -- Display: Type
-asx_asxsecurities_mdf_itch_v1_0.type.labels = {
+asx_asxsecurities_mdf_itch_v1_0.type_.labels = {
   [1] = "Type: Price Limits (1)",
   [2] = "Type: Circuit Breaker Limits (2)",
 }
 
-asx_asxsecurities_mdf_itch_v1_0.type.display = function(value)
-  return asx_asxsecurities_mdf_itch_v1_0.type.labels[value] or "Type: Unknown("..value..")"
+asx_asxsecurities_mdf_itch_v1_0.type_.display = function(value)
+  return asx_asxsecurities_mdf_itch_v1_0.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-asx_asxsecurities_mdf_itch_v1_0.type.dissect = function(buffer, offset, packet, parent)
-  local length = asx_asxsecurities_mdf_itch_v1_0.type.size
+asx_asxsecurities_mdf_itch_v1_0.type_.dissect = function(buffer, offset, packet, parent)
+  local length = asx_asxsecurities_mdf_itch_v1_0.type_.size
   local range = buffer(offset, length)
-  local value = asx_asxsecurities_mdf_itch_v1_0.type.parse(range)
-  local display = asx_asxsecurities_mdf_itch_v1_0.type.display(value, buffer, offset, packet, parent)
+  local value = asx_asxsecurities_mdf_itch_v1_0.type_.parse(range)
+  local display = asx_asxsecurities_mdf_itch_v1_0.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_asx_asxsecurities_mdf_itch_v1_0.fields.type, range, value, display)
+  tree.add(parent, omi_asx_asxsecurities_mdf_itch_v1_0.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -6015,7 +6015,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_limits_message.size =
   asx_asxsecurities_mdf_itch_v1_0.order_book_id.size + 
   asx_asxsecurities_mdf_itch_v1_0.upper_limit.size + 
   asx_asxsecurities_mdf_itch_v1_0.lower_limit.size + 
-  asx_asxsecurities_mdf_itch_v1_0.type.size + 
+  asx_asxsecurities_mdf_itch_v1_0.type_.size + 
   asx_asxsecurities_mdf_itch_v1_0.category.size + 
   asx_asxsecurities_mdf_itch_v1_0.reference_price.size
 
@@ -6041,7 +6041,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_limits_message.fields = function(buffer, o
   index, lower_limit = asx_asxsecurities_mdf_itch_v1_0.lower_limit.dissect(buffer, index, packet, parent)
 
   -- Type: Numeric
-  index, type = asx_asxsecurities_mdf_itch_v1_0.type.dissect(buffer, index, packet, parent)
+  index, type_ = asx_asxsecurities_mdf_itch_v1_0.type_.dissect(buffer, index, packet, parent)
 
   -- Category: Numeric
   index, category = asx_asxsecurities_mdf_itch_v1_0.category.dissect(buffer, index, packet, parent)

@@ -124,7 +124,7 @@ omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.total_quantity = ProtoFiel
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.total_refresh_pkts = ProtoField.new("Total Refresh Pkts", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.totalrefreshpkts", ftypes.UINT16, nil, nil, nil, "The total number of refresh packets you should expect in the update")
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.trade_condition = ProtoField.new("Trade Condition", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.tradecondition", ftypes.STRING)
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.trade_id = ProtoField.new("Trade Id", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.tradeid", ftypes.UINT32, nil, nil, nil, "Unique identifier for this trade.")
-omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.type = ProtoField.new("Type", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/Bold/COA")
+omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.type_ = ProtoField.new("Type", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/Bold/COA")
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology")
 omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.volume = ProtoField.new("Volume", "nyse.arcaoptions.complexfeed.pillar.v1.0.d.volume", ftypes.UINT32, nil, nil, nil, "The volume of the trade in contracts.")
@@ -3265,13 +3265,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Order Type of CUBE/Bold/COA
 
-nyse_arcaoptions_complexfeed_pillar_v1_0_d.type = {}
+nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_ = {}
 
 -- Size: Type
-nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.size = 1
+nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.size = 1
 
 -- Display: Type
-nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.display = function(value)
+nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -3297,8 +3297,8 @@ nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.display = function(value)
 end
 
 -- Dissect: Type
-nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.size
+nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -3309,9 +3309,9 @@ nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.dissect = function(buffer, offse
     value = range:string()
   end
 
-  local display = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.display(value, buffer, offset, packet, parent)
+  local display = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_complexfeed_pillar_v1_0_d.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -3508,7 +3508,7 @@ nyse_arcaoptions_complexfeed_pillar_v1_0_d.series_rfq_message.size =
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.series_index.size + 
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.series_seq_num.size + 
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.side.size + 
-  nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.size + 
+  nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.size + 
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.capacity.size + 
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.total_quantity.size + 
   nyse_arcaoptions_complexfeed_pillar_v1_0_d.working_price.size + 
@@ -3548,7 +3548,7 @@ nyse_arcaoptions_complexfeed_pillar_v1_0_d.series_rfq_message.fields = function(
   index, side = nyse_arcaoptions_complexfeed_pillar_v1_0_d.side.dissect(buffer, index, packet, parent)
 
   -- Type: ASCII
-  index, type = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type.dissect(buffer, index, packet, parent)
+  index, type_ = nyse_arcaoptions_complexfeed_pillar_v1_0_d.type_.dissect(buffer, index, packet, parent)
 
   -- Capacity: ASCII
   index, capacity = nyse_arcaoptions_complexfeed_pillar_v1_0_d.capacity.dissect(buffer, index, packet, parent)

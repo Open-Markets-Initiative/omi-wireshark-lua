@@ -63,7 +63,7 @@ omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.sequence_number = ProtoField.n
 omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.series = ProtoField.new("Series", "bmv.bmvmarketdata.product12.intra.v1.1.series", ftypes.STRING, nil, nil, nil, "Series code")
 omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.session = ProtoField.new("Session", "bmv.bmvmarketdata.product12.intra.v1.1.session", ftypes.INT8, nil, nil, nil, "Current session identifier")
 omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.total_messages = ProtoField.new("Total Messages", "bmv.bmvmarketdata.product12.intra.v1.1.totalmessages", ftypes.INT8, nil, nil, nil, "Number of messages after the header")
-omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.type = ProtoField.new("Type", "bmv.bmvmarketdata.product12.intra.v1.1.type", ftypes.STRING, nil, nil, nil, "See Equity’s Indices Components Catalog on the Connections and Appendix document")
+omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.type_ = ProtoField.new("Type", "bmv.bmvmarketdata.product12.intra.v1.1.type", ftypes.STRING, nil, nil, nil, "See Equity’s Indices Components Catalog on the Connections and Appendix document")
 
 -- Bmv BmvMarketData Product12 Intra 1.1 Framing
 omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.intra_multicast_header = ProtoField.new("INTRA Multicast Header", "bmv.bmvmarketdata.product12.intra.v1.1.intramulticastheader", ftypes.STRING, nil, nil, nil, "BMV INTRA Multicast Header")
@@ -931,33 +931,33 @@ end
 -----------------------------------------------------------------------
 -- Type: See Equity’s Indices Components Catalog on the Connections and Appendix document
 
-bmv_bmvmarketdata_product12_intra_v1_1.type = {}
+bmv_bmvmarketdata_product12_intra_v1_1.type_ = {}
 
 -- Size: Type
-bmv_bmvmarketdata_product12_intra_v1_1.type.size = 1
+bmv_bmvmarketdata_product12_intra_v1_1.type_.size = 1
 
 -- Parse: Type
-bmv_bmvmarketdata_product12_intra_v1_1.type.parse = TvbRange.string
+bmv_bmvmarketdata_product12_intra_v1_1.type_.parse = TvbRange.string
 
 -- Display: Type
-bmv_bmvmarketdata_product12_intra_v1_1.type.labels = {
+bmv_bmvmarketdata_product12_intra_v1_1.type_.labels = {
   ["E"] = "Type: Equity (E)",
   ["S"] = "Type: Strategy (S)",
   ["G"] = "Type: Spbmvesg (G)",
 }
 
-bmv_bmvmarketdata_product12_intra_v1_1.type.display = function(value)
-  return bmv_bmvmarketdata_product12_intra_v1_1.type.labels[value] or "Type: Unknown("..value..")"
+bmv_bmvmarketdata_product12_intra_v1_1.type_.display = function(value)
+  return bmv_bmvmarketdata_product12_intra_v1_1.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-bmv_bmvmarketdata_product12_intra_v1_1.type.dissect = function(buffer, offset, packet, parent)
-  local length = bmv_bmvmarketdata_product12_intra_v1_1.type.size
+bmv_bmvmarketdata_product12_intra_v1_1.type_.dissect = function(buffer, offset, packet, parent)
+  local length = bmv_bmvmarketdata_product12_intra_v1_1.type_.size
   local range = buffer(offset, length)
-  local value = bmv_bmvmarketdata_product12_intra_v1_1.type.parse(range, ENC_ISO_8859_1)
-  local display = bmv_bmvmarketdata_product12_intra_v1_1.type.display(value, buffer, offset, packet, parent)
+  local value = bmv_bmvmarketdata_product12_intra_v1_1.type_.parse(range, ENC_ISO_8859_1)
+  local display = bmv_bmvmarketdata_product12_intra_v1_1.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.type, range, value, display)
+  tree.add(parent, omi_bmv_bmvmarketdata_product12_intra_v1_1.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -977,7 +977,7 @@ bmv_bmvmarketdata_product12_intra_v1_1.indices_components_message.size =
   bmv_bmvmarketdata_product12_intra_v1_1.date.size + 
   bmv_bmvmarketdata_product12_intra_v1_1.component.size + 
   bmv_bmvmarketdata_product12_intra_v1_1.sector.size + 
-  bmv_bmvmarketdata_product12_intra_v1_1.type.size + 
+  bmv_bmvmarketdata_product12_intra_v1_1.type_.size + 
   bmv_bmvmarketdata_product12_intra_v1_1.issuer.size + 
   bmv_bmvmarketdata_product12_intra_v1_1.series.size + 
   bmv_bmvmarketdata_product12_intra_v1_1.indices_stocks.size + 
@@ -1004,7 +1004,7 @@ bmv_bmvmarketdata_product12_intra_v1_1.indices_components_message.fields = funct
   index, sector = bmv_bmvmarketdata_product12_intra_v1_1.sector.dissect(buffer, index, packet, parent)
 
   -- Type: ALPHA
-  index, type = bmv_bmvmarketdata_product12_intra_v1_1.type.dissect(buffer, index, packet, parent)
+  index, type_ = bmv_bmvmarketdata_product12_intra_v1_1.type_.dissect(buffer, index, packet, parent)
 
   -- Issuer: ALPHA
   index, issuer = bmv_bmvmarketdata_product12_intra_v1_1.issuer.dissect(buffer, index, packet, parent)

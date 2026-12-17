@@ -52,7 +52,7 @@ omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.nanoseconds = ProtoField
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.opening_time = ProtoField.new("Opening Time", "miax.pearlequities.depthofmarket.mach.v1.3.a.openingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 09:30:00")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_execution_flags = ProtoField.new("Order Execution Flags", "miax.pearlequities.depthofmarket.mach.v1.3.a.orderexecutionflags", ftypes.STRING)
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_id = ProtoField.new("Order Id", "miax.pearlequities.depthofmarket.mach.v1.3.a.orderid", ftypes.UINT64, nil, nil, nil, "Matching engine assigned Order ID.")
-omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_position = ProtoField.new("Order Position", "miax.pearlequities.depthofmarket.mach.v1.3.a.orderposition", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
+omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_position = ProtoField.new("Order Position", "miax.pearlequities.depthofmarket.mach.v1.3.a.orderposition", ftypes.UINT8, {[0]="Kept Position", [1]="Lost Position"}, base.DEC, 0x01)
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_side = ProtoField.new("Order Side", "miax.pearlequities.depthofmarket.mach.v1.3.a.orderside", ftypes.STRING, nil, nil, nil, "Side of order")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.price = ProtoField.new("Price", "miax.pearlequities.depthofmarket.mach.v1.3.a.price", ftypes.DOUBLE, nil, nil, nil, "Displayed price.")
 omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.primary_market_code = ProtoField.new("Primary Market Code", "miax.pearlequities.depthofmarket.mach.v1.3.a.primarymarketcode", ftypes.STRING, nil, nil, nil, "Primary Market Code Enum")
@@ -1574,7 +1574,7 @@ end
 -- Dissect Bit Fields: Modify Order Flags
 miax_pearlequities_depthofmarket_mach_v1_3_a.modify_order_flags.bits = function(range, value, packet, parent)
 
-  -- Order Position: 1 Bit
+  -- Order Position: 1 Bit Enum with 2 values
   tree.add(parent, omi_miax_pearlequities_depthofmarket_mach_v1_3_a.fields.order_position, range, value)
 
   -- Unused: 7 Bit

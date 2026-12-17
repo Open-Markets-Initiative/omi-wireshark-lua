@@ -90,7 +90,7 @@ omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.trade_date = ProtoFi
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.trade_flags = ProtoField.new("Trade Flags", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.tradeflags", ftypes.STRING, nil, nil, nil, "Type flags based on MMT v3.04 standard")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.trade_id = ProtoField.new("Trade Id", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.tradeid", ftypes.STRING, nil, nil, nil, "Cboe generated identifier of this trade. This identifier is guaranteed to be unique for at least 7 calendar days.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.trade_time = ProtoField.new("Trade Time", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.tradetime", ftypes.UINT32, nil, nil, nil, "Time at which the trade occurred, encoded as the number of milliseconds since midnight, on the day represented by Trade date, London time.")
-omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.type = ProtoField.new("Type", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.type", ftypes.STRING, nil, nil, nil, "Attributed order type indicator. Currently defined values: S - 'SI' Quote")
+omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.type_ = ProtoField.new("Type", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.type", ftypes.STRING, nil, nil, nil, "Attributed order type indicator. Currently defined values: S - 'SI' Quote")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Unsequenced Data Packets act as an envelope to carry the actual data messages that are transferred from the client to the server. These messages are not sequenced and may be lost in the event of a socket failure.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.unsequencedmessage", ftypes.BYTES, nil, nil, nil, "Raw unsequenced message bytes")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.username = ProtoField.new("Username", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.16.username", ftypes.STRING, nil, nil, nil, "Session username")
@@ -1939,27 +1939,27 @@ end
 -----------------------------------------------------------------------
 -- Type: Attributed order type indicator. Currently defined values: S - 'SI' Quote
 
-cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type = {}
+cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_ = {}
 
 -- Size: Type
-cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.size = 1
+cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.size = 1
 
 -- Parse: Type
-cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.parse = TvbRange.string
+cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.parse = TvbRange.string
 
 -- Display: Type
-cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.display = function(value)
+cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.display = function(value)
   return "Type: "..value
 end
 
 -- Dissect: Type
-cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.size
+cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.size
   local range = buffer(offset, length)
-  local value = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.parse(range)
-  local display = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.display(value, buffer, offset, packet, parent)
+  local value = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.parse(range)
+  local display = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.type, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -2862,7 +2862,7 @@ cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.add_order_expanded.size =
   cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.quantity.size + 
   cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_long.size + 
   cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.price_long.size + 
-  cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.size + 
+  cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.size + 
   cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.participant_id.size
 
 -- Display: Add Order Expanded
@@ -2890,7 +2890,7 @@ cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.add_order_expanded.fields = fun
   index, price_long = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.price_long.dissect(buffer, index, packet, parent)
 
   -- Type: Alphanumeric
-  index, type = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type.dissect(buffer, index, packet, parent)
+  index, type_ = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.type_.dissect(buffer, index, packet, parent)
 
   -- Participant Id: Alphanumeric
   index, participant_id = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_16.participant_id.dissect(buffer, index, packet, parent)

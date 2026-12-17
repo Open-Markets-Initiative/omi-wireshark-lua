@@ -150,7 +150,7 @@ omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.trade_cond_1 = ProtoField.new(
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.trade_cond_2 = ProtoField.new("Trade Cond 2", "nyse.amexoptions.topfeed.pillar.v1.2.k.tradecond2", ftypes.STRING, nil, nil, nil, "Trade through exemption conditions.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.trade_cond_4 = ProtoField.new("Trade Cond 4", "nyse.amexoptions.topfeed.pillar.v1.2.k.tradecond4", ftypes.STRING, nil, nil, nil, "Additional trade conditions.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.trade_id = ProtoField.new("Trade Id", "nyse.amexoptions.topfeed.pillar.v1.2.k.tradeid", ftypes.UINT32, nil, nil, nil, "Unique identifier for this trade.")
-omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.type = ProtoField.new("Type", "nyse.amexoptions.topfeed.pillar.v1.2.k.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
+omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.type_ = ProtoField.new("Type", "nyse.amexoptions.topfeed.pillar.v1.2.k.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.amexoptions.topfeed.pillar.v1.2.k.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index. NYSE Options Select - for intraday added series, this field will be zeroed out.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.amexoptions.topfeed.pillar.v1.2.k.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology (EX. BRK B). NYSE Options Select - for intraday added series, this field will be zeroed out.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.unit_of_trade = ProtoField.new("Unit Of Trade", "nyse.amexoptions.topfeed.pillar.v1.2.k.unitoftrade", ftypes.UINT16, nil, nil, nil, "The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed.")
@@ -4397,13 +4397,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Order Type of CUBE/BOLD/COA
 
-nyse_amexoptions_topfeed_pillar_v1_2_k.type = {}
+nyse_amexoptions_topfeed_pillar_v1_2_k.type_ = {}
 
 -- Size: Type
-nyse_amexoptions_topfeed_pillar_v1_2_k.type.size = 1
+nyse_amexoptions_topfeed_pillar_v1_2_k.type_.size = 1
 
 -- Display: Type
-nyse_amexoptions_topfeed_pillar_v1_2_k.type.display = function(value)
+nyse_amexoptions_topfeed_pillar_v1_2_k.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -4432,8 +4432,8 @@ nyse_amexoptions_topfeed_pillar_v1_2_k.type.display = function(value)
 end
 
 -- Dissect: Type
-nyse_amexoptions_topfeed_pillar_v1_2_k.type.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_amexoptions_topfeed_pillar_v1_2_k.type.size
+nyse_amexoptions_topfeed_pillar_v1_2_k.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_k.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -4444,9 +4444,9 @@ nyse_amexoptions_topfeed_pillar_v1_2_k.type.dissect = function(buffer, offset, p
     value = range:string()
   end
 
-  local display = nyse_amexoptions_topfeed_pillar_v1_2_k.type.display(value, buffer, offset, packet, parent)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_k.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -4927,19 +4927,19 @@ nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.display = functi
 end
 
 -- Composite: PrevClosePrice Calculate
-nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.composite = function(buffer, offset, record, packet, parent)
+nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.composite = function(buffer, offset, stored_symbol_price_scale_code, packet, parent)
   local length = nyse_amexoptions_topfeed_pillar_v1_2_k.prev_close_price.size
   local range = buffer(offset, length)
   local mantissa = range:le_int()
-  local value = mantissa / (10 ^ record.symbol_price_scale_code)
+  local value = mantissa / (10 ^ stored_symbol_price_scale_code)
   local display = nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.display(value)
   local field_tree = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.prevcloseprice_calculate, range, value, display)
   local mantissa_display = nyse_amexoptions_topfeed_pillar_v1_2_k.prev_close_price.display(mantissa)
 
   tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_k.fields.prev_close_price, range, mantissa, mantissa_display)
 
-  local symbol_price_scale_code_entry = tree.add(field_tree, "Symbol Price Scale Code: " .. tostring(record.symbol_price_scale_code))
-  tree.set_generated(symbol_price_scale_code_entry)
+  local stored_symbol_price_scale_code_entry = tree.add(field_tree, "Symbol Price Scale Code: " .. tostring(stored_symbol_price_scale_code))
+  tree.set_generated(stored_symbol_price_scale_code_entry)
 
   return offset + length, value
 end
@@ -4947,9 +4947,10 @@ end
 -- Dissect: PrevClosePrice Calculate
 nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.dissect = function(buffer, offset, packet, parent)
   if nyse_amexoptions_topfeed_pillar_v1_2_k.format_decimals then
-    local record = nyse_amexoptions_topfeed_pillar_v1_2_k.symbol_index_mapping_message.current
-    if record ~= nil and record.symbol_price_scale_code ~= nil then
-      return nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.composite(buffer, offset, record, packet, parent)
+    local stored_symbol_price_scale_code = nyse_amexoptions_topfeed_pillar_v1_2_k.symbol_price_scale_code.current
+
+    if stored_symbol_price_scale_code ~= nil then
+      return nyse_amexoptions_topfeed_pillar_v1_2_k.prevcloseprice_calculate.composite(buffer, offset, stored_symbol_price_scale_code, packet, parent)
     end
   end
 
@@ -5262,7 +5263,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_k.series_rfq_message.size =
   nyse_amexoptions_topfeed_pillar_v1_2_k.series_index.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_k.series_seq_num.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_k.side.size + 
-  nyse_amexoptions_topfeed_pillar_v1_2_k.type.size + 
+  nyse_amexoptions_topfeed_pillar_v1_2_k.type_.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_k.capacity.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_k.total_quantity.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_k.working_price.size + 
@@ -5302,7 +5303,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_k.series_rfq_message.fields = function(buff
   index, side = nyse_amexoptions_topfeed_pillar_v1_2_k.side.dissect(buffer, index, packet, parent)
 
   -- Type: ASCII
-  index, type = nyse_amexoptions_topfeed_pillar_v1_2_k.type.dissect(buffer, index, packet, parent)
+  index, type_ = nyse_amexoptions_topfeed_pillar_v1_2_k.type_.dissect(buffer, index, packet, parent)
 
   -- Capacity: ASCII
   index, capacity = nyse_amexoptions_topfeed_pillar_v1_2_k.capacity.dissect(buffer, index, packet, parent)

@@ -707,12 +707,22 @@ jnx_jnxequities_pts_itch_v2_0.price.size = 4
 jnx_jnxequities_pts_itch_v2_0.price.parse = TvbRange.uint
 
 -- Display: Price
-jnx_jnxequities_pts_itch_v2_0.price.display = function(value)
+jnx_jnxequities_pts_itch_v2_0.price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 2147483647 then
+    return "Price: No Reference Price Available"
+  end
+
   return "Price: "..value
 end
 
 -- Translate: Price
 jnx_jnxequities_pts_itch_v2_0.price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 2147483647 then
+    return 0/0
+  end
+
   return raw/10
 end
 
@@ -722,7 +732,7 @@ jnx_jnxequities_pts_itch_v2_0.price.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local raw = jnx_jnxequities_pts_itch_v2_0.price.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_0.price.translate(raw)
-  local display = jnx_jnxequities_pts_itch_v2_0.price.display(value, buffer, offset, packet, parent)
+  local display = jnx_jnxequities_pts_itch_v2_0.price.display(raw, value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_jnx_jnxequities_pts_itch_v2_0.fields.price, range, value, display)
 

@@ -51,9 +51,12 @@
 
 | [Protocol][Omi.Aquis.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Aquis.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [SecurityList][Aquis.AquisEquities.SecurityList] | [Csv][Omi.Encoding.Csv] | [2026.12.02][Aquis.AquisEquities.SecurityList.Csv.v2026.12.02.Dissector] | 12/2/2026 | 665 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 | [Firm][Aquis.AquisStockExchange.Firm] | [Csv][Omi.Encoding.Csv] | [3.2][Aquis.AquisStockExchange.Firm.Csv.v3.2.Dissector] | 7/1/2025 | 636 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Aquis.AquisStockExchange.Firm.Csv.v3.2.Url] - [pdf][Aquis.AquisStockExchange.Firm.Csv.v3.2.Pdf] |
 | [Security][Aquis.AquisStockExchange.Security] | [Csv][Omi.Encoding.Csv] | [3.2][Aquis.AquisStockExchange.Security.Csv.v3.2.Dissector] | 7/1/2025 | 1290 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Aquis.AquisStockExchange.Security.Csv.v3.2.Url] - [pdf][Aquis.AquisStockExchange.Security.Csv.v3.2.Pdf] |
+| [SecurityComma][Aquis.AquisStockExchange.SecurityComma] | [Csv][Omi.Encoding.Csv] | [3.2][Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Dissector] | 7/1/2025 | 1320 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Url] - [pdf][Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Pdf] |
 | [Tick][Aquis.AquisStockExchange.Tick] | [Csv][Omi.Encoding.Csv] | [3.2][Aquis.AquisStockExchange.Tick.Csv.v3.2.Dissector] | 7/1/2025 | 532 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Aquis.AquisStockExchange.Tick.Csv.v3.2.Url] - [pdf][Aquis.AquisStockExchange.Tick.Csv.v3.2.Pdf] |
+| [TickComma][Aquis.AquisStockExchange.TickComma] | [Csv][Omi.Encoding.Csv] | [3.2][Aquis.AquisStockExchange.TickComma.Csv.v3.2.Dissector] | 7/1/2025 | 552 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Aquis.AquisStockExchange.TickComma.Csv.v3.2.Url] - [pdf][Aquis.AquisStockExchange.TickComma.Csv.v3.2.Pdf] |
 
 
 <p align="center"><a href="https://www.aquis.eu" title="Aquis Exchange Website"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/Website.png" alt="Website" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/aquis-exchange-plc" title="Aquis Exchange on LinkedIn"><img src="https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/About/Icons/LinkedIn.png" alt="LinkedIn" width="32" height="32"></a></p>
@@ -89,9 +92,12 @@
 [Aquis.AquisStockExchange.RealTime]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/RealTime.md "Real Time Market Data Feed"
 [Aquis.AquisStockExchange.Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Replay.md "Replay"
 [Aquis.AquisStockExchange.Snapshot]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Snapshot.md "Snapshot"
+[Aquis.AquisEquities.SecurityList]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisEquities/SecurityList.md ""
 [Aquis.AquisStockExchange.Firm]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Firm.md ""
 [Aquis.AquisStockExchange.Security]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Security.md ""
+[Aquis.AquisStockExchange.SecurityComma]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/SecurityComma.md ""
 [Aquis.AquisStockExchange.Tick]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Tick.md ""
+[Aquis.AquisStockExchange.TickComma]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/TickComma.md ""
 
 [Aquis.AquisEquities.RealTime.Amd.v2.4.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/RealTime/Aquis_AquisEquities_RealTime_Amd_v2_4_2_Dissector.lua "Aquis RealTime Amd v2.4.2 Wireshark Dissector"
 [Aquis.AquisEquities.RealTime.Amd.v2.4.2.Url]: https://www.aquis.eu/markets/documents "Aquis Exchange 2.4.2 Url"
@@ -167,12 +173,19 @@
 [Aquis.AquisStockExchange.Snapshot.Amd.v1.2.3.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/Snapshot/Aquis_AquisStockExchange_Snapshot_Amd_v1_2_3_Dissector.lua "Aquis Snapshot Amd v1.2.3 Wireshark Dissector"
 [Aquis.AquisStockExchange.Snapshot.Amd.v1.2.3.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 1.2.3 Url"
 [Aquis.AquisStockExchange.Snapshot.Amd.v1.2.3.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.MarketData.Amd.v1.2.3.pdf "Aquis Exchange 1.2.3 Pdf"
+[Aquis.AquisEquities.SecurityList.Csv.v2026.12.02.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/SecurityList/Aquis_AquisEquities_SecurityList_Csv_v2026_12_02_Dissector.lua "Aquis SecurityList Csv v2026.12.02 Wireshark Dissector"
 [Aquis.AquisStockExchange.Firm.Csv.v3.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/Firm/Aquis_AquisStockExchange_Firm_Csv_v3_2_Dissector.lua "Aquis Firm Csv v3.2 Wireshark Dissector"
 [Aquis.AquisStockExchange.Firm.Csv.v3.2.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 3.2 Url"
 [Aquis.AquisStockExchange.Firm.Csv.v3.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.ReferenceData.Csv.v3.2.pdf "Aquis Exchange 3.2 Pdf"
 [Aquis.AquisStockExchange.Security.Csv.v3.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/Security/Aquis_AquisStockExchange_Security_Csv_v3_2_Dissector.lua "Aquis Security Csv v3.2 Wireshark Dissector"
 [Aquis.AquisStockExchange.Security.Csv.v3.2.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 3.2 Url"
 [Aquis.AquisStockExchange.Security.Csv.v3.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.ReferenceData.Csv.v3.2.pdf "Aquis Exchange 3.2 Pdf"
+[Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/SecurityComma/Aquis_AquisStockExchange_SecurityComma_Csv_v3_2_Dissector.lua "Aquis SecurityComma Csv v3.2 Wireshark Dissector"
+[Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 3.2 Url"
+[Aquis.AquisStockExchange.SecurityComma.Csv.v3.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.ReferenceData.Csv.v3.2.pdf "Aquis Exchange 3.2 Pdf"
 [Aquis.AquisStockExchange.Tick.Csv.v3.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/Tick/Aquis_AquisStockExchange_Tick_Csv_v3_2_Dissector.lua "Aquis Tick Csv v3.2 Wireshark Dissector"
 [Aquis.AquisStockExchange.Tick.Csv.v3.2.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 3.2 Url"
 [Aquis.AquisStockExchange.Tick.Csv.v3.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.ReferenceData.Csv.v3.2.pdf "Aquis Exchange 3.2 Pdf"
+[Aquis.AquisStockExchange.TickComma.Csv.v3.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Aquis/TickComma/Aquis_AquisStockExchange_TickComma_Csv_v3_2_Dissector.lua "Aquis TickComma Csv v3.2 Wireshark Dissector"
+[Aquis.AquisStockExchange.TickComma.Csv.v3.2.Url]: https://www.aquisexchange.com/aquis-stock-exchange "Aquis Exchange 3.2 Url"
+[Aquis.AquisStockExchange.TickComma.Csv.v3.2.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Specifications/Documentation/Aquis.AquisStockExchange.ReferenceData.Csv.v3.2.pdf "Aquis Exchange 3.2 Pdf"

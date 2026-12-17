@@ -147,7 +147,7 @@ omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.total_refresh_pkts = ProtoFie
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.total_volume = ProtoField.new("Total Volume", "nyse.amexoptions.deepfeed.pillar.v1.2.l.totalvolume", ftypes.UINT32, nil, nil, nil, "The cumulative volume for the series throughout the day.")
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.trade_cond_1 = ProtoField.new("Trade Cond 1", "nyse.amexoptions.deepfeed.pillar.v1.2.l.tradecond1", ftypes.STRING, nil, nil, nil, "Settlement related conditions.")
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.trade_id = ProtoField.new("Trade Id", "nyse.amexoptions.deepfeed.pillar.v1.2.l.tradeid", ftypes.UINT32, nil, nil, nil, "Unique ID assigned by the matching engine to this execution.")
-omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.type = ProtoField.new("Type", "nyse.amexoptions.deepfeed.pillar.v1.2.l.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
+omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.type_ = ProtoField.new("Type", "nyse.amexoptions.deepfeed.pillar.v1.2.l.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.amexoptions.deepfeed.pillar.v1.2.l.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.amexoptions.deepfeed.pillar.v1.2.l.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology (EX. BRK B)")
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.upper_collar = ProtoField.new("Upper Collar", "nyse.amexoptions.deepfeed.pillar.v1.2.l.uppercollar", ftypes.INT32, nil, nil, nil, "Legal width bid for option")
@@ -4274,13 +4274,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Order Type of CUBE/BOLD/COA
 
-nyse_amexoptions_deepfeed_pillar_v1_2_l.type = {}
+nyse_amexoptions_deepfeed_pillar_v1_2_l.type_ = {}
 
 -- Size: Type
-nyse_amexoptions_deepfeed_pillar_v1_2_l.type.size = 1
+nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.size = 1
 
 -- Display: Type
-nyse_amexoptions_deepfeed_pillar_v1_2_l.type.display = function(value)
+nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -4309,8 +4309,8 @@ nyse_amexoptions_deepfeed_pillar_v1_2_l.type.display = function(value)
 end
 
 -- Dissect: Type
-nyse_amexoptions_deepfeed_pillar_v1_2_l.type.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_amexoptions_deepfeed_pillar_v1_2_l.type.size
+nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -4321,9 +4321,9 @@ nyse_amexoptions_deepfeed_pillar_v1_2_l.type.dissect = function(buffer, offset, 
     value = range:string()
   end
 
-  local display = nyse_amexoptions_deepfeed_pillar_v1_2_l.type.display(value, buffer, offset, packet, parent)
+  local display = nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -5111,7 +5111,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_l.options_series_rfq_message.size =
   nyse_amexoptions_deepfeed_pillar_v1_2_l.series_index.size + 
   nyse_amexoptions_deepfeed_pillar_v1_2_l.series_seq_num.size + 
   nyse_amexoptions_deepfeed_pillar_v1_2_l.rfq_side.size + 
-  nyse_amexoptions_deepfeed_pillar_v1_2_l.type.size + 
+  nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.size + 
   nyse_amexoptions_deepfeed_pillar_v1_2_l.capacity.size + 
   nyse_amexoptions_deepfeed_pillar_v1_2_l.total_quantity.size + 
   nyse_amexoptions_deepfeed_pillar_v1_2_l.working_price.size + 
@@ -5151,7 +5151,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_l.options_series_rfq_message.fields = func
   index, rfq_side = nyse_amexoptions_deepfeed_pillar_v1_2_l.rfq_side.dissect(buffer, index, packet, parent)
 
   -- Type: ASCII
-  index, type = nyse_amexoptions_deepfeed_pillar_v1_2_l.type.dissect(buffer, index, packet, parent)
+  index, type_ = nyse_amexoptions_deepfeed_pillar_v1_2_l.type_.dissect(buffer, index, packet, parent)
 
   -- Capacity: ASCII
   index, capacity = nyse_amexoptions_deepfeed_pillar_v1_2_l.capacity.dissect(buffer, index, packet, parent)

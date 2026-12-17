@@ -165,7 +165,7 @@ omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.trading_ses_control_fla
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.trading_ses_status = ProtoField.new("Trading Ses Status", "hkex.hkexsecurities.standardrefresh.omd.v1.46.tradingsesstatus", ftypes.UINT8, nil, nil, nil, "Status of the current trading session.")
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.trading_session_sub_id = ProtoField.new("Trading Session Sub Id", "hkex.hkexsecurities.standardrefresh.omd.v1.46.tradingsessionsubid", ftypes.UINT8, nil, nil, nil, "Trading session sub-identifier.")
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.turnover = ProtoField.new("Turnover", "hkex.hkexsecurities.standardrefresh.omd.v1.46.turnover", ftypes.DOUBLE, nil, nil, nil, "Current turnover. 3 implied decimal places.")
-omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.type = ProtoField.new("Type", "hkex.hkexsecurities.standardrefresh.omd.v1.46.type", ftypes.STRING, nil, nil, nil, "Indicates the type of information contained in the item.")
+omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.type_ = ProtoField.new("Type", "hkex.hkexsecurities.standardrefresh.omd.v1.46.type", ftypes.STRING, nil, nil, nil, "Indicates the type of information contained in the item.")
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.underlying_security = ProtoField.new("Underlying Security", "hkex.hkexsecurities.standardrefresh.omd.v1.46.underlyingsecurity", ftypes.STRING, nil, nil, nil, "Repeating group of underlying security references.")
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.underlying_security_code = ProtoField.new("Underlying Security Code", "hkex.hkexsecurities.standardrefresh.omd.v1.46.underlyingsecuritycode", ftypes.UINT32, nil, nil, nil, "5-digit code identifying the underlying security.")
 omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.update_action = ProtoField.new("Update Action", "hkex.hkexsecurities.standardrefresh.omd.v1.46.updateaction", ftypes.UINT8, nil, nil, nil, "Type of market data update action.")
@@ -3918,32 +3918,32 @@ end
 -----------------------------------------------------------------------
 -- Type: Indicates the type of information contained in the item.
 
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type = {}
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_ = {}
 
 -- Size: Type
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type.size = 1
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.size = 1
 
 -- Parse: Type
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type.parse = TvbRange.string
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.parse = TvbRange.string
 
 -- Display: Type
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type.labels = {
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.labels = {
   ["B"] = "Type: Broker Number (B)",
   ["S"] = "Type: Number Of Spread (S)",
 }
 
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type.display = function(value)
-  return hkex_hkexsecurities_standardrefresh_omd_v1_46.type.labels[value] or "Type: Unknown("..value..")"
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.display = function(value)
+  return hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-hkex_hkexsecurities_standardrefresh_omd_v1_46.type.dissect = function(buffer, offset, packet, parent)
-  local length = hkex_hkexsecurities_standardrefresh_omd_v1_46.type.size
+hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.dissect = function(buffer, offset, packet, parent)
+  local length = hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.size
   local range = buffer(offset, length)
-  local value = hkex_hkexsecurities_standardrefresh_omd_v1_46.type.parse(range)
-  local display = hkex_hkexsecurities_standardrefresh_omd_v1_46.type.display(value, buffer, offset, packet, parent)
+  local value = hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.parse(range)
+  local display = hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.type, range, value, display)
+  tree.add(parent, omi_hkex_hkexsecurities_standardrefresh_omd_v1_46.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -6191,7 +6191,7 @@ hkex_hkexsecurities_standardrefresh_omd_v1_46.bq_item = {}
 -- Size: Bq Item
 hkex_hkexsecurities_standardrefresh_omd_v1_46.bq_item.size =
   hkex_hkexsecurities_standardrefresh_omd_v1_46.item.size + 
-  hkex_hkexsecurities_standardrefresh_omd_v1_46.type.size + 
+  hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.size + 
   hkex_hkexsecurities_standardrefresh_omd_v1_46.filler_1.size
 
 -- Display: Bq Item
@@ -6213,7 +6213,7 @@ hkex_hkexsecurities_standardrefresh_omd_v1_46.bq_item.fields = function(buffer, 
   index, item = hkex_hkexsecurities_standardrefresh_omd_v1_46.item.dissect(buffer, index, packet, parent)
 
   -- Type: String
-  index, type = hkex_hkexsecurities_standardrefresh_omd_v1_46.type.dissect(buffer, index, packet, parent)
+  index, type_ = hkex_hkexsecurities_standardrefresh_omd_v1_46.type_.dissect(buffer, index, packet, parent)
 
   -- Filler 1: String
   if show.padding then

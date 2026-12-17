@@ -66,7 +66,6 @@ omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.leg_ratio_qty = ProtoField.ne
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.leg_security_id = ProtoField.new("Leg Security Id", "moex.spectra.futinforeplay.simba.v1.0.4.legsecurityid", ftypes.INT32, nil, nil, nil, "Multileg instrument's individual security's SecurityID")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.leg_symbol = ProtoField.new("Leg Symbol", "moex.spectra.futinforeplay.simba.v1.0.4.legsymbol", ftypes.STRING, nil, nil, nil, "Multileg instrument's individual security's Symbol")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.low_limit_px = ProtoField.new("Low Limit Px", "moex.spectra.futinforeplay.simba.v1.0.4.lowlimitpx", ftypes.DOUBLE, nil, nil, nil, "LowLimitPx")
-omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.futinforeplay.simba.v1.0.4.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.market_depth = ProtoField.new("Market Depth", "moex.spectra.futinforeplay.simba.v1.0.4.marketdepth", ftypes.UINT32, nil, nil, nil, "Order-book depth")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.market_segment_id = ProtoField.new("Market Segment Id", "moex.spectra.futinforeplay.simba.v1.0.4.marketsegmentid", ftypes.STRING, nil, nil, nil, "MarketSegmentID")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.maturity_date = ProtoField.new("Maturity Date", "moex.spectra.futinforeplay.simba.v1.0.4.maturitydate", ftypes.UINT32, nil, nil, nil, "MaturityDate")
@@ -139,6 +138,7 @@ omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.version = ProtoField.new("Ver
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.volatility = ProtoField.new("Volatility", "moex.spectra.futinforeplay.simba.v1.0.4.volatility", ftypes.DOUBLE)
 
 -- Moex Spectra FutInfoReplay Simba 1.0.4 Framing
+omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.futinforeplay.simba.v1.0.4.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.message = ProtoField.new("Message", "moex.spectra.futinforeplay.simba.v1.0.4.message", ftypes.STRING, nil, nil, nil, "Moex Simba Market Data Message")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.sbe_header = ProtoField.new("Sbe Header", "moex.spectra.futinforeplay.simba.v1.0.4.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.udp_packet = ProtoField.new("Udp Packet", "moex.spectra.futinforeplay.simba.v1.0.4.udppacket", ftypes.STRING, nil, nil, nil, "Moex Simba Snapshot Packet")
@@ -3901,7 +3901,7 @@ end
 
 -- Dissect: Message
 moex_spectra_futinforeplay_simba_v1_0_4.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.message, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v1_0_4.message.fields(buffer, offset, packet, parent)
@@ -3994,7 +3994,7 @@ moex_spectra_futinforeplay_simba_v1_0_4.msg_flags.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_spectra_futinforeplay_simba_v1_0_4.market_data_packet_header = {}
 
@@ -4031,7 +4031,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_spectra_futinforeplay_simba_v1_0_4.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_futinforeplay_simba_v1_0_4.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_futinforeplay_simba_v1_0_4.market_data_packet_header.fields(buffer, offset, packet, parent)

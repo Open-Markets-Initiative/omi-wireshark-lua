@@ -142,7 +142,7 @@ omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.total_volume = ProtoField.new(
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.trade_condition = ProtoField.new("Trade Condition", "nyse.arcaoptions.topfeed.pillar.v1.2.c.tradecondition", ftypes.STRING)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.trade_id = ProtoField.new("Trade Id", "nyse.arcaoptions.topfeed.pillar.v1.2.c.tradeid", ftypes.UINT32, nil, nil, nil, "Unique identifier for this trade.")
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.transaction = ProtoField.new("Transaction", "nyse.arcaoptions.topfeed.pillar.v1.2.c.transaction", ftypes.STRING, nil, nil, nil, "Settlement related conditions. Valid values:")
-omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.type = ProtoField.new("Type", "nyse.arcaoptions.topfeed.pillar.v1.2.c.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/Bold/COA")
+omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.type_ = ProtoField.new("Type", "nyse.arcaoptions.topfeed.pillar.v1.2.c.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/Bold/COA")
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.arcaoptions.topfeed.pillar.v1.2.c.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.arcaoptions.topfeed.pillar.v1.2.c.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology")
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.upper_collar = ProtoField.new("Upper Collar", "nyse.arcaoptions.topfeed.pillar.v1.2.c.uppercollar", ftypes.INT32, nil, nil, nil, "Legal width bid for option")
@@ -3882,13 +3882,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Order Type of CUBE/Bold/COA
 
-nyse_arcaoptions_topfeed_pillar_v1_2_c.type = {}
+nyse_arcaoptions_topfeed_pillar_v1_2_c.type_ = {}
 
 -- Size: Type
-nyse_arcaoptions_topfeed_pillar_v1_2_c.type.size = 1
+nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.size = 1
 
 -- Display: Type
-nyse_arcaoptions_topfeed_pillar_v1_2_c.type.display = function(value)
+nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -3914,8 +3914,8 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.type.display = function(value)
 end
 
 -- Dissect: Type
-nyse_arcaoptions_topfeed_pillar_v1_2_c.type.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_arcaoptions_topfeed_pillar_v1_2_c.type.size
+nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -3926,9 +3926,9 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.type.dissect = function(buffer, offset, p
     value = range:string()
   end
 
-  local display = nyse_arcaoptions_topfeed_pillar_v1_2_c.type.display(value, buffer, offset, packet, parent)
+  local display = nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_arcaoptions_topfeed_pillar_v1_2_c.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -4231,7 +4231,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_rfq_message.size =
   nyse_arcaoptions_topfeed_pillar_v1_2_c.series_index.size + 
   nyse_arcaoptions_topfeed_pillar_v1_2_c.series_seq_num.size + 
   nyse_arcaoptions_topfeed_pillar_v1_2_c.side.size + 
-  nyse_arcaoptions_topfeed_pillar_v1_2_c.type.size + 
+  nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.size + 
   nyse_arcaoptions_topfeed_pillar_v1_2_c.capacity.size + 
   nyse_arcaoptions_topfeed_pillar_v1_2_c.total_quantity.size + 
   nyse_arcaoptions_topfeed_pillar_v1_2_c.working_price.size + 
@@ -4271,7 +4271,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_rfq_message.fields = function(buff
   index, side = nyse_arcaoptions_topfeed_pillar_v1_2_c.side.dissect(buffer, index, packet, parent)
 
   -- Type: ASCII
-  index, type = nyse_arcaoptions_topfeed_pillar_v1_2_c.type.dissect(buffer, index, packet, parent)
+  index, type_ = nyse_arcaoptions_topfeed_pillar_v1_2_c.type_.dissect(buffer, index, packet, parent)
 
   -- Capacity: ASCII
   index, capacity = nyse_arcaoptions_topfeed_pillar_v1_2_c.capacity.dissect(buffer, index, packet, parent)

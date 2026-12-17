@@ -2311,7 +2311,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.parse = TvbRange
 
 -- Display: Recover From Time
 nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.display = function(value)
-  return "Recover From Time: "..value
+  return "Recover From Time: "..value.." Africa/Nairobi"
 end
 
 -- Dissect: Recover From Time

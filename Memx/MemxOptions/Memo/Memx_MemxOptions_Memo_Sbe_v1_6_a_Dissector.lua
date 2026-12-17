@@ -41,9 +41,9 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_id = ProtoField.new("Alloc Id"
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_position_effect = ProtoField.new("Alloc Position Effect", "memx.memxoptions.memo.sbe.v1.6.a.allocpositioneffect", ftypes.STRING, nil, nil, nil, "Position Effect of allocation")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_qty = ProtoField.new("Alloc Qty", "memx.memxoptions.memo.sbe.v1.6.a.allocqty", ftypes.UINT32, nil, nil, nil, "Quantity of allocation")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_rej_code = ProtoField.new("Alloc Rej Code", "memx.memxoptions.memo.sbe.v1.6.a.allocrejcode", ftypes.UINT16, nil, nil, nil, "AllocRejCode")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_status = ProtoField.new("Alloc Status", "memx.memxoptions.memo.sbe.v1.6.a.allocstatus", ftypes.UINT8, nil, nil, nil, "Status of request (Accepted or Rejected) AllocRejCode 78 2 AllocRejCodeType 88 C Populated when AllocStatus is not set to ‘Accepted’ NoAllocs - - RepeatingGroupDimensions 78 Y The dimensions of the Allocations Repeating Group. ReportedAllocations - - ReportAllocationsGroup N/A Y The allocations assigned to the trade - NOTE: this group contains IndividualAllocIDs for each unit of allocation, used to make further changes on those units. 5.2.11 AllocationInstructionAlert The AllocationInstructionAlert message provides an unsolicited notification of allocations applied to a previously reported Trade or Allocation. It contains the new state of the allocations with any modified fields updated and cleared fields removed. This message is sent to a customer when the contra party has applied a new Allocation Instruction to a Trade or Allocation. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 28")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_trans_type = ProtoField.new("Alloc Trans Type", "memx.memxoptions.memo.sbe.v1.6.a.alloctranstype", ftypes.UINT8, nil, nil, nil, "Identifies allocation transaction type being requested (New or Replace) RefAllocID 37 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID of the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 51 Field Offset Length Type Tag Ref Num Req'd Description allocation unit being changed.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_type = ProtoField.new("Alloc Type", "memx.memxoptions.memo.sbe.v1.6.a.alloctype", ftypes.UINT8, nil, nil, nil, "Specifies the purpose or type of Allocation message.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_status = ProtoField.new("Alloc Status", "memx.memxoptions.memo.sbe.v1.6.a.allocstatus", ftypes.UINT8, nil, nil, nil, "Status of request (Accepted or Rejected)")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_trans_type = ProtoField.new("Alloc Trans Type", "memx.memxoptions.memo.sbe.v1.6.a.alloctranstype", ftypes.UINT8, nil, nil, nil, "Allocation transaction type being requested (New or Replace)")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.alloc_type = ProtoField.new("Alloc Type", "memx.memxoptions.memo.sbe.v1.6.a.alloctype", ftypes.UINT8, nil, nil, nil, "Purpose or type of Allocation message.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.bid_px = ProtoField.new("Bid Px", "memx.memxoptions.memo.sbe.v1.6.a.bidpx", ftypes.DOUBLE, nil, nil, nil, "Bid side price of the quote. Price per unit of quantity.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.bid_px_price_type = ProtoField.new("Bid Px Price Type", "memx.memxoptions.memo.sbe.v1.6.a.bidpxpricetype", ftypes.DOUBLE, nil, nil, nil, "BidPx")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.bid_size = ProtoField.new("Bid Size", "memx.memxoptions.memo.sbe.v1.6.a.bidsize", ftypes.UINT16, nil, nil, nil, "Bid side quantity of the quote.")
@@ -55,11 +55,11 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cancel_orders_from_this_port_only = 
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cancel_reason = ProtoField.new("Cancel Reason", "memx.memxoptions.memo.sbe.v1.6.a.cancelreason", ftypes.UINT8, nil, nil, nil, "Reason code for order cancellation.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.client_sbe_message = ProtoField.new("Client Sbe Message", "memx.memxoptions.memo.sbe.v1.6.a.clientsbemessage", ftypes.STRING, nil, nil, nil, "Sbe message sent by the firm to Memx")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.clordid = ProtoField.new("ClOrdId", "memx.memxoptions.memo.sbe.v1.6.a.clordid", ftypes.STRING, nil, nil, nil, "Unique identifier of the order as assigned by the client.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.contra_trading_capacity = ProtoField.new("Contra Trading Capacity", "memx.memxoptions.memo.sbe.v1.6.a.contratradingcapacity", ftypes.UINT8, nil, nil, nil, "TradingCapacity of the contra order. This field is provided for MEMX exchange executions. This field will not be provided for executions on remote exchanges. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.2.1.6 ExecutionReport_PendingCancel The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 16 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 60 Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.contra_trading_capacity = ProtoField.new("Contra Trading Capacity", "memx.memxoptions.memo.sbe.v1.6.a.contratradingcapacity", ftypes.UINT8, nil, nil, nil, "TradingCapacity of the contra order.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.count = ProtoField.new("Count", "memx.memxoptions.memo.sbe.v1.6.a.count", ftypes.UINT32, nil, nil, nil, "Total number of messages to include in the replay")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cum_qty = ProtoField.new("Cum Qty", "memx.memxoptions.memo.sbe.v1.6.a.cumqty", ftypes.UINT32, nil, nil, nil, "Total quantity (e.g. number of contracts) filled.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cxl_rej_reason = ProtoField.new("Cxl Rej Reason", "memx.memxoptions.memo.sbe.v1.6.a.cxlrejreason", ftypes.UINT16, nil, nil, nil, "Code to identify reason for cancel rejection.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cxl_rej_response_to = ProtoField.new("Cxl Rej Response To", "memx.memxoptions.memo.sbe.v1.6.a.cxlrejresponseto", ftypes.STRING, nil, nil, nil, "Identifies the request that this cancel reject is responding to.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.cxl_rej_response_to = ProtoField.new("Cxl Rej Response To", "memx.memxoptions.memo.sbe.v1.6.a.cxlrejresponseto", ftypes.STRING, nil, nil, nil, "Type of request that this cancel reject is responding to.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.efid_optional = ProtoField.new("Efid Optional", "memx.memxoptions.memo.sbe.v1.6.a.efidoptional", ftypes.STRING, nil, nil, nil, "Cancel all orders on this EFID.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.exec_id = ProtoField.new("Exec Id", "memx.memxoptions.memo.sbe.v1.6.a.execid", ftypes.UINT64, nil, nil, nil, "Identifier of execution message as assigned by the exchange. The ExecID can be correlated with the Memoir OrderID value.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.exec_inst = ProtoField.new("Exec Inst", "memx.memxoptions.memo.sbe.v1.6.a.execinst", ftypes.STRING, nil, nil, nil, "ExecInstType bit set")
@@ -67,18 +67,18 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.exec_ref_id = ProtoField.new("Exec R
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.exec_restatement_reason = ProtoField.new("Exec Restatement Reason", "memx.memxoptions.memo.sbe.v1.6.a.execrestatementreason", ftypes.UINT8, nil, nil, nil, "The reason for the restatement.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.execution_allocations_group = ProtoField.new("Execution Allocations Group", "memx.memxoptions.memo.sbe.v1.6.a.executionallocationsgroup", ftypes.STRING, nil, nil, nil, "ExecutionAllocations")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.execution_allocations_groups = ProtoField.new("Execution Allocations Groups", "memx.memxoptions.memo.sbe.v1.6.a.executionallocationsgroups", ftypes.STRING, nil, nil, nil, "ExecutionAllocations Block")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.extended_restatement_reason = ProtoField.new("Extended Restatement Reason", "memx.memxoptions.memo.sbe.v1.6.a.extendedrestatementreason", ftypes.UINT8, nil, nil, nil, "This field provides more RestatementReason info when applicable/available.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.extended_restatement_reason = ProtoField.new("Extended Restatement Reason", "memx.memxoptions.memo.sbe.v1.6.a.extendedrestatementreason", ftypes.UINT8, nil, nil, nil, "More RestatementReason info when applicable/available.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.external_routing_not_allowed = ProtoField.new("External Routing Not Allowed", "memx.memxoptions.memo.sbe.v1.6.a.externalroutingnotallowed", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "ExternalRoutingNotAllowed")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.intermarket_sweep = ProtoField.new("Intermarket Sweep", "memx.memxoptions.memo.sbe.v1.6.a.intermarketsweep", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002, "IntermarketSweep")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_liquidity_ind = ProtoField.new("Last Liquidity Ind", "memx.memxoptions.memo.sbe.v1.6.a.lastliquidityind", ftypes.UINT8, nil, nil, nil, "Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description referenced order removed liquidity from or added liquidity to the MEMX book.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_liquidity_ind = ProtoField.new("Last Liquidity Ind", "memx.memxoptions.memo.sbe.v1.6.a.lastliquidityind", ftypes.UINT8, nil, nil, nil, "Whether the referenced order removed liquidity from or added liquidity to the MEMX book.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_mkt = ProtoField.new("Last Mkt", "memx.memxoptions.memo.sbe.v1.6.a.lastmkt", ftypes.STRING, nil, nil, nil, "Market of execution for last fill, or an indication of the market where an order was routed.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_px = ProtoField.new("Last Px", "memx.memxoptions.memo.sbe.v1.6.a.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested Parties Group repeating group allows for multiple party identifiers to be supplied inside a Allocation Group entry in post trade allocation messages. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_px = ProtoField.new("Last Px", "memx.memxoptions.memo.sbe.v1.6.a.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of this (last) fill.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_qty = ProtoField.new("Last Qty", "memx.memxoptions.memo.sbe.v1.6.a.lastqty", ftypes.UINT32, nil, nil, nil, "Qty of original Trade")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.last_qty_optional = ProtoField.new("Last Qty Optional", "memx.memxoptions.memo.sbe.v1.6.a.lastqtyoptional", ftypes.UINT32, nil, nil, nil, "Qty of original Trade")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.leaves_qty = ProtoField.new("Leaves Qty", "memx.memxoptions.memo.sbe.v1.6.a.leavesqty", ftypes.UINT32, nil, nil, nil, "Quantity open for further execution.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.list_seq_no = ProtoField.new("List Seq No", "memx.memxoptions.memo.sbe.v1.6.a.listseqno", ftypes.UINT8, nil, nil, nil, "Unique identifier for a single Quote within the collection. Note the ListSeqNo must be continuous starting with a value of 1 for the quote group.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.lockout = ProtoField.new("Lockout", "memx.memxoptions.memo.sbe.v1.6.a.lockout", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.lockout_id = ProtoField.new("Lockout Id", "memx.memxoptions.memo.sbe.v1.6.a.lockoutid", ftypes.UINT64, nil, nil, nil, "The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10 MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests the clearing of previously placed lockouts. A lockout can be requested as part of a MassCancelRequest using the MassCancelInst field. The MassCancelBulkClearAllLockoutsRequest will clear all existing lockouts for the FIRM associated with the port. A MassCancelBulkClearLockoutAccepted message will be sent on the requesting port if the request is deemed valid else a MassCancelBulkClearLockoutReject will be sent instead with the appropriate reject reason code. note: Lockouts initiated via a different port sent in parallel to this request may be cleared as part of this operation as well. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 49 Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 32")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.lockout_id = ProtoField.new("Lockout Id", "memx.memxoptions.memo.sbe.v1.6.a.lockoutid", ftypes.UINT64, nil, nil, nil, "The LockoutID of a previous lockout, returned in a PendingMassCancel message.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.login_reject_code = ProtoField.new("Login Reject Code", "memx.memxoptions.memo.sbe.v1.6.a.loginrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.long_one_sided_quotes_group = ProtoField.new("Long One Sided Quotes Group", "memx.memxoptions.memo.sbe.v1.6.a.longonesidedquotesgroup", ftypes.STRING, nil, nil, nil, "Quotes")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.long_one_sided_quotes_groups = ProtoField.new("Long One Sided Quotes Groups", "memx.memxoptions.memo.sbe.v1.6.a.longonesidedquotesgroups", ftypes.STRING, nil, nil, nil, "Quotes Block")
@@ -86,7 +86,7 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.long_two_sided_quotes_group = ProtoF
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.long_two_sided_quotes_groups = ProtoField.new("Long Two Sided Quotes Groups", "memx.memxoptions.memo.sbe.v1.6.a.longtwosidedquotesgroups", ftypes.STRING, nil, nil, nil, "Quotes Block")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.mass_cancel_inst = ProtoField.new("Mass Cancel Inst", "memx.memxoptions.memo.sbe.v1.6.a.masscancelinst", ftypes.STRING, nil, nil, nil, "MassCancelInstType bit set")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "memx.memxoptions.memo.sbe.v1.6.a.masscancelrejectreason", ftypes.UINT16, nil, nil, nil, "Reason code for order rejection.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.match_trade_prevention = ProtoField.new("Match Trade Prevention", "memx.memxoptions.memo.sbe.v1.6.a.matchtradeprevention", ftypes.UINT8, nil, nil, nil, "Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.match_trade_prevention = ProtoField.new("Match Trade Prevention", "memx.memxoptions.memo.sbe.v1.6.a.matchtradeprevention", ftypes.UINT8, nil, nil, nil, "Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables match trade prevention.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.max_sequence_number = ProtoField.new("Max Sequence Number", "memx.memxoptions.memo.sbe.v1.6.a.maxsequencenumber", ftypes.UINT64, nil, nil, nil, "The maximum sequence number currently published on this stream")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.message_count = ProtoField.new("Message Count", "memx.memxoptions.memo.sbe.v1.6.a.messagecount", ftypes.UINT32, nil, nil, nil, "The number of messages which were sent in the replay")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.message_length = ProtoField.new("Message Length", "memx.memxoptions.memo.sbe.v1.6.a.messagelength", ftypes.UINT16, nil, nil, nil, "Total bytes following the header (does not include this header)")
@@ -95,13 +95,13 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.mtp_group_id = ProtoField.new("Mtp G
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_parties_group = ProtoField.new("Nested Parties Group", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_parties_groups = ProtoField.new("Nested Parties Groups", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_party_id = ProtoField.new("Nested Party Id", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartyid", ftypes.STRING, nil, nil, nil, "Party identifier/code. An empty string or whitespace filled string indicates this PartyRole will be cleared. Printable characters only (ascii HEX 0x20 to 0x7E), with the exception of &, <, >, ” and ’.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_party_id_source = ProtoField.new("Nested Party Id Source", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartyidsource", ftypes.STRING, nil, nil, nil, "Identifies class or source of the NestedPartyID (524) value. The exchange currently accepts the following values for this field: • 'D' for Proprietary/Custom Code")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_party_role = ProtoField.new("Nested Party Role", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartyrole", ftypes.UINT8, nil, nil, nil, "Identifies the type or role of the NestedPartyID (524) specified. 3.3.9 Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 15 This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_party_id_source = ProtoField.new("Nested Party Id Source", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartyidsource", ftypes.STRING, nil, nil, nil, "Class or source of the NestedPartyID (524) value. The exchange currently accepts the following values for this field: • 'D' for Proprietary/Custom Code")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.nested_party_role = ProtoField.new("Nested Party Role", "memx.memxoptions.memo.sbe.v1.6.a.nestedpartyrole", ftypes.UINT8, nil, nil, nil, "Type or role of the NestedPartyID (524) specified.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "memx.memxoptions.memo.sbe.v1.6.a.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "The first requested sequence number")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.num_groups = ProtoField.new("Num Groups", "memx.memxoptions.memo.sbe.v1.6.a.numgroups", ftypes.UINT8, nil, nil, nil, "A count of repeating groups at the root level of the message")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.num_in_group = ProtoField.new("Num In Group", "memx.memxoptions.memo.sbe.v1.6.a.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.number_of_orders = ProtoField.new("Number Of Orders", "memx.memxoptions.memo.sbe.v1.6.a.numberoforders", ftypes.UINT8, nil, nil, nil, "The number of orders/quote entries in the request. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A Y The parties associated with the quotes. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 55 5.2.1.3 ExecutionReport_BulkQuote_ComponentNew The ExecutionReport_BulkQuote_ComponentNew is a response to bulk quote requests (ShortTwoSidedBulkQuote, LongTwoSidedBulkQuote, ShortOneSidedBulkQuote, LongOneSidedBulkQuote). This message gives state information about an individual single sided quote within the bulk quote request. The requester will receive a component new message for each side of a two-sided entry. This message echos back to the requester fields configured on the individual single sided quote with additional information about the state of the individual quote handling. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 13")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.offer_px = ProtoField.new("Offer Px", "memx.memxoptions.memo.sbe.v1.6.a.offerpx", ftypes.DOUBLE, nil, nil, nil, "Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by a RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.number_of_orders = ProtoField.new("Number Of Orders", "memx.memxoptions.memo.sbe.v1.6.a.numberoforders", ftypes.UINT8, nil, nil, nil, "The number of orders/quote entries in the request.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.offer_px = ProtoField.new("Offer Px", "memx.memxoptions.memo.sbe.v1.6.a.offerpx", ftypes.DOUBLE, nil, nil, nil, "Ask side price of the quote. Price per unit of quantity.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.offer_px_price_type = ProtoField.new("Offer Px Price Type", "memx.memxoptions.memo.sbe.v1.6.a.offerpxpricetype", ftypes.DOUBLE, nil, nil, nil, "OfferPx")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.offer_size = ProtoField.new("Offer Size", "memx.memxoptions.memo.sbe.v1.6.a.offersize", ftypes.UINT16, nil, nil, nil, "Ask side quantity of the quote.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.offer_size_uint_32 = ProtoField.new("Offer Size Uint 32", "memx.memxoptions.memo.sbe.v1.6.a.offersizeuint32", ftypes.UINT32, nil, nil, nil, "OfferSize")
@@ -116,21 +116,21 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.order_id = ProtoField.new("Order Id"
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.order_id_optional = ProtoField.new("Order Id Optional", "memx.memxoptions.memo.sbe.v1.6.a.orderidoptional", ftypes.UINT64, nil, nil, nil, "OrderID as assigned by the exchange.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.order_qty = ProtoField.new("Order Qty", "memx.memxoptions.memo.sbe.v1.6.a.orderqty", ftypes.UINT32, nil, nil, nil, "Quantity ordered. This represents the number of options contracts.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.order_reject_reason = ProtoField.new("Order Reject Reason", "memx.memxoptions.memo.sbe.v1.6.a.orderrejectreason", ftypes.UINT16, nil, nil, nil, "Reason code for order rejection.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.orig_list_seq_no = ProtoField.new("Orig List Seq No", "memx.memxoptions.memo.sbe.v1.6.a.origlistseqno", ftypes.UINT8, nil, nil, nil, "Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as a result of a mass cancel request the cancels will be reported back to customers as Unsolicited cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8 ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to OrderCancelReplaceRequest request indicating the request has been received by the exchange and is in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 18")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.origclordid = ProtoField.new("OrigClOrdId", "memx.memxoptions.memo.sbe.v1.6.a.origclordid", ftypes.STRING, nil, nil, nil, "ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.origclordid_optional = ProtoField.new("OrigClOrdId Optional", "memx.memxoptions.memo.sbe.v1.6.a.origclordidoptional", ftypes.STRING, nil, nil, nil, "ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the initial order of the day).")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.orig_list_seq_no = ProtoField.new("Orig List Seq No", "memx.memxoptions.memo.sbe.v1.6.a.origlistseqno", ftypes.UINT8, nil, nil, nil, "Original list sequence number")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.origclordid = ProtoField.new("OrigClOrdId", "memx.memxoptions.memo.sbe.v1.6.a.origclordid", ftypes.STRING, nil, nil, nil, "ClOrdID (11) of the previous order (NOT the initial order of the day).")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.origclordid_optional = ProtoField.new("OrigClOrdId Optional", "memx.memxoptions.memo.sbe.v1.6.a.origclordidoptional", ftypes.STRING, nil, nil, nil, "ClOrdID (11) of the previous order (NOT the initial order of the day) as assigned by the customer.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.participate_do_not_initiate = ProtoField.new("Participate Do Not Initiate", "memx.memxoptions.memo.sbe.v1.6.a.participatedonotinitiate", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "ParticipateDoNotInitiate")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.parties_group = ProtoField.new("Parties Group", "memx.memxoptions.memo.sbe.v1.6.a.partiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.parties_groups = ProtoField.new("Parties Groups", "memx.memxoptions.memo.sbe.v1.6.a.partiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.party_id = ProtoField.new("Party Id", "memx.memxoptions.memo.sbe.v1.6.a.partyid", ftypes.STRING, nil, nil, nil, "Party identifier/code. Printable characters only (ascii HEX 0x20 to 0x7E), with the exception of &, <, >, ” and ’.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.party_id_source = ProtoField.new("Party Id Source", "memx.memxoptions.memo.sbe.v1.6.a.partyidsource", ftypes.STRING, nil, nil, nil, "Identifies class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - 'D' for Proprietary/Custom Code")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.party_role = ProtoField.new("Party Role", "memx.memxoptions.memo.sbe.v1.6.a.partyrole", ftypes.UINT8, nil, nil, nil, "Identifies the type or role of the PartyID (448) specified. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 14 3.3.7 Execution Allocations Group (Repeating Group 124) The Execution Allocations Group repeating group allows for identification of the original Exchange Trade that post trade allocations are occurring on. Though this is denoted as a repeating group, at the current time, this group will always contain a single entry. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of the items in the group in the message. (Always set to 1) Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.party_id_source = ProtoField.new("Party Id Source", "memx.memxoptions.memo.sbe.v1.6.a.partyidsource", ftypes.STRING, nil, nil, nil, "Class or source of the PartyID (448) value. The exchange currently accepts the following values for this field: - 'D' for Proprietary/Custom Code")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.party_role = ProtoField.new("Party Role", "memx.memxoptions.memo.sbe.v1.6.a.partyrole", ftypes.UINT8, nil, nil, nil, "Type or role of the PartyID (448) specified.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.pending_message_count = ProtoField.new("Pending Message Count", "memx.memxoptions.memo.sbe.v1.6.a.pendingmessagecount", ftypes.UINT32, nil, nil, nil, "The number of messages to be delivered in this replay")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.position_effect = ProtoField.new("Position Effect", "memx.memxoptions.memo.sbe.v1.6.a.positioneffect", ftypes.STRING, nil, nil, nil, "Opening or closing a position.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.position_effect_optional = ProtoField.new("Position Effect Optional", "memx.memxoptions.memo.sbe.v1.6.a.positioneffectoptional", ftypes.STRING, nil, nil, nil, "Opening or closing a position.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.price = ProtoField.new("Price", "memx.memxoptions.memo.sbe.v1.6.a.price", ftypes.DOUBLE)
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.price_optional = ProtoField.new("Price Optional", "memx.memxoptions.memo.sbe.v1.6.a.priceoptional", ftypes.DOUBLE, nil, nil, nil, "Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.price_short = ProtoField.new("Price Short", "memx.memxoptions.memo.sbe.v1.6.a.priceshort", ftypes.DOUBLE, nil, nil, nil, "Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the repeating group identifies the Underlier that is used to validate all of the following quotes in the repeating group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.price_optional = ProtoField.new("Price Optional", "memx.memxoptions.memo.sbe.v1.6.a.priceoptional", ftypes.DOUBLE, nil, nil, nil, "Price per unit of quantity (e.g. per contract).")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.price_short = ProtoField.new("Price Short", "memx.memxoptions.memo.sbe.v1.6.a.priceshort", ftypes.DOUBLE, nil, nil, nil, "Price of the quote. Price per unit of quantity.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.quantity = ProtoField.new("Quantity", "memx.memxoptions.memo.sbe.v1.6.a.quantity", ftypes.UINT16, nil, nil, nil, "Contracts in the quote.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.quantity_long = ProtoField.new("Quantity Long", "memx.memxoptions.memo.sbe.v1.6.a.quantitylong", ftypes.UINT32, nil, nil, nil, "Quantity")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.ref_alloc_id_optional = ProtoField.new("Ref Alloc Id Optional", "memx.memxoptions.memo.sbe.v1.6.a.refallocidoptional", ftypes.STRING, nil, nil, nil, "RefAllocID")
@@ -139,15 +139,15 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.repeating_group_dimensions = ProtoFi
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.replay_reject_code = ProtoField.new("Replay Reject Code", "memx.memxoptions.memo.sbe.v1.6.a.replayrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reported_allocations_group = ProtoField.new("Reported Allocations Group", "memx.memxoptions.memo.sbe.v1.6.a.reportedallocationsgroup", ftypes.STRING, nil, nil, nil, "ReportedAllocations")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reported_allocations_groups = ProtoField.new("Reported Allocations Groups", "memx.memxoptions.memo.sbe.v1.6.a.reportedallocationsgroups", ftypes.STRING, nil, nil, nil, "ReportedAllocations Block")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxoptions.memo.sbe.v1.6.a.repricebehavior", ftypes.UINT8, nil, nil, nil, "Defines the reprice behavior when market is locked or crossed.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reprice_frequency = ProtoField.new("Reprice Frequency", "memx.memxoptions.memo.sbe.v1.6.a.repricefrequency", ftypes.UINT8, nil, nil, nil, "Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If this tag is not sent then the order will not be repriced.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxoptions.memo.sbe.v1.6.a.repricebehavior", ftypes.UINT8, nil, nil, nil, "Reprice behavior when market is locked or crossed.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reprice_frequency = ProtoField.new("Reprice Frequency", "memx.memxoptions.memo.sbe.v1.6.a.repricefrequency", ftypes.UINT8, nil, nil, nil, "Frequency of a reprice. If this tag is not sent then the order will not be repriced.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.requested_allocations_group = ProtoField.new("Requested Allocations Group", "memx.memxoptions.memo.sbe.v1.6.a.requestedallocationsgroup", ftypes.STRING, nil, nil, nil, "RequestedAllocations")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.requested_allocations_groups = ProtoField.new("Requested Allocations Groups", "memx.memxoptions.memo.sbe.v1.6.a.requestedallocationsgroups", ftypes.STRING, nil, nil, nil, "RequestedAllocations Block")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reserved_4_to_16 = ProtoField.new("Reserved 4 To 16", "memx.memxoptions.memo.sbe.v1.6.a.reserved4to16", ftypes.UINT16, nil, base.DEC, 0xFFF8, "13 reserved bits")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.reserved_4_to_8 = ProtoField.new("Reserved 4 To 8", "memx.memxoptions.memo.sbe.v1.6.a.reserved4to8", ftypes.UINT8, nil, base.DEC, 0xF8, "5 reserved bits")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.risk_group_id = ProtoField.new("Risk Group Id", "memx.memxoptions.memo.sbe.v1.6.a.riskgroupid", ftypes.UINT16, nil, nil, nil, "Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is used by market makers wishing to electronically submit multiple quotes with similar semantics to the exchange for execution. This messages supports two sided quotes with smaller field sizes for quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length Type Tag Ref Num Req'd Description")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.risk_group_id = ProtoField.new("Risk Group Id", "memx.memxoptions.memo.sbe.v1.6.a.riskgroupid", ftypes.UINT16, nil, nil, nil, "Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.schema_id = ProtoField.new("Schema Id", "memx.memxoptions.memo.sbe.v1.6.a.schemaid", ftypes.UINT8, nil, nil, nil, "The identifier of a message schema")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.secondary_alloc_id = ProtoField.new("Secondary Alloc Id", "memx.memxoptions.memo.sbe.v1.6.a.secondaryallocid", ftypes.STRING, nil, nil, nil, "Contains the AllocID from the original Allocation Instruction request MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 75 Field Offset Length Type Tag Ref Num Req'd Description supplied by the customer RefAllocID 57 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID of the allocation unit being changed.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.secondary_alloc_id = ProtoField.new("Secondary Alloc Id", "memx.memxoptions.memo.sbe.v1.6.a.secondaryallocid", ftypes.STRING, nil, nil, nil, "AllocID from the original Allocation Instruction request supplied by the customer")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.security_id = ProtoField.new("Security Id", "memx.memxoptions.memo.sbe.v1.6.a.securityid", ftypes.STRING, nil, nil, nil, "The OptionsSecurityID of the tradable options product for the quote. The Underlier for all quotes in the repeating group must match the Underlier of the first quote in the repeating group.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.send_cancels = ProtoField.new("Send Cancels", "memx.memxoptions.memo.sbe.v1.6.a.sendcancels", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "SendCancels")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.sending_time_utc = ProtoField.new("Sending Time", "memx.memxoptions.memo.sbe.v1.6.a.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time of message transmission always expressed in UTC (Universal Time Coordinated, also known as GMT)")
@@ -160,17 +160,17 @@ omi_memx_memxoptions_memo_sbe_v1_6_a.fields.stream_reject_code = ProtoField.new(
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.supported_request_mode = ProtoField.new("Supported Request Mode", "memx.memxoptions.memo.sbe.v1.6.a.supportedrequestmode", ftypes.STRING, nil, nil, nil, "The request mode that this connection supports")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.symbol = ProtoField.new("Symbol", "memx.memxoptions.memo.sbe.v1.6.a.symbol", ftypes.STRING)
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.template_id = ProtoField.new("Template Id", "memx.memxoptions.memo.sbe.v1.6.a.templateid", ftypes.UINT8, nil, nil, nil, "T8 Identifier of the message template")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.time_in_force = ProtoField.new("Time In Force", "memx.memxoptions.memo.sbe.v1.6.a.timeinforce", ftypes.STRING, nil, nil, nil, "Defines the time during which an order is eligible for execution.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.time_in_force = ProtoField.new("Time In Force", "memx.memxoptions.memo.sbe.v1.6.a.timeinforce", ftypes.STRING, nil, nil, nil, "Time during which an order is eligible for execution.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.token = ProtoField.new("Token", "memx.memxoptions.memo.sbe.v1.6.a.token", ftypes.STRING, nil, nil, nil, "Login Token")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.token_type = ProtoField.new("Token Type", "memx.memxoptions.memo.sbe.v1.6.a.tokentype", ftypes.STRING, nil, nil, nil, "Login Token type")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.total_affected_orders = ProtoField.new("Total Affected Orders", "memx.memxoptions.memo.sbe.v1.6.a.totalaffectedorders", ftypes.UINT32, nil, nil, nil, "The number or orders cancelled.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.total_sequence_count = ProtoField.new("Total Sequence Count", "memx.memxoptions.memo.sbe.v1.6.a.totalsequencecount", ftypes.UINT64, nil, nil, nil, "The count of messages that were sent on this stream")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trade_date = ProtoField.new("Trade Date", "memx.memxoptions.memo.sbe.v1.6.a.tradedate", ftypes.STRING, nil, nil, nil, "YYYYMMDD NoExecs - - RepeatingGroupDimensions 124 Y Number of Trades being allocated (always 1) MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 77 Field Offset Length Type Tag Ref Num Req'd Description ExecutionAllocations - - ExecutionAllocationsGroup N/A Y Specifies the Trade being allocated NoAllocs - - RepeatingGroupDimensions 78 Y The dimensions of the Allocations Repeating Group. ReportedAllocations - - ReportAllocationsGroup N/A Y The allocations assigned to the trade - NOTE: this group contains IndividualAllocIDs for each unit of allocation, used to make further changes on those units. 5.2.12 UserNotification The UserNotification message is used to notify the user of an event or information about the exchange. This message will be used to provide a logical session shutdown warning. This message corresponds to FIX message type CB Field Offset Length Type Tag Ref Num Req’d Meaning SBE Header 0 7 SBE Header Y SBE Header templateID = 29")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trade_date = ProtoField.new("Trade Date", "memx.memxoptions.memo.sbe.v1.6.a.tradedate", ftypes.STRING, nil, nil, nil, "YYYYMMDD")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trade_id = ProtoField.new("Trade Id", "memx.memxoptions.memo.sbe.v1.6.a.tradeid", ftypes.UINT64, nil, nil, nil, "TrdMatchID of the original Trade")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trading_capacity = ProtoField.new("Trading Capacity", "memx.memxoptions.memo.sbe.v1.6.a.tradingcapacity", ftypes.UINT8, nil, nil, nil, "Trading Capacity of allocation")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.transact_time_utc = ProtoField.new("Transact Time", "memx.memxoptions.memo.sbe.v1.6.a.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time at which the transaction occurred. UTC timestamp since epoch with nanosecond precision.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.transact_time = ProtoField.new("Transact Time", "memx.memxoptions.memo.sbe.v1.6.a.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time at which the transaction occurred. UTC timestamp since epoch with nanosecond precision.")
-omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trd_match_id = ProtoField.new("Trd Match Id", "memx.memxoptions.memo.sbe.v1.6.a.trdmatchid", ftypes.UINT64, nil, nil, nil, "Identifier assigned to the Trade by the matching system.")
+omi_memx_memxoptions_memo_sbe_v1_6_a.fields.trd_match_id = ProtoField.new("Trd Match Id", "memx.memxoptions.memo.sbe.v1.6.a.trdmatchid", ftypes.UINT64, nil, nil, nil, "Identifier assigned to the Trade by the matching system. In case of executions on orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.two_sided_quotes_group = ProtoField.new("Two Sided Quotes Group", "memx.memxoptions.memo.sbe.v1.6.a.twosidedquotesgroup", ftypes.STRING, nil, nil, nil, "Quotes")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.two_sided_quotes_groups = ProtoField.new("Two Sided Quotes Groups", "memx.memxoptions.memo.sbe.v1.6.a.twosidedquotesgroups", ftypes.STRING, nil, nil, nil, "Quotes Block")
 omi_memx_memxoptions_memo_sbe_v1_6_a.fields.underlier_optional = ProtoField.new("Underlier Optional", "memx.memxoptions.memo.sbe.v1.6.a.underlieroptional", ftypes.STRING, nil, nil, nil, "The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this message.")
@@ -570,17 +570,7 @@ memx_memxoptions_memo_sbe_v1_6_a.alloc_rej_code.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Alloc Status: Status of request (Accepted or Rejected) AllocRejCode 78 2 AllocRejCodeType 88 C
--- Populated when AllocStatus is not set to ‘Accepted’ NoAllocs - - RepeatingGroupDimensions 78 Y
--- The dimensions of the Allocations Repeating Group. ReportedAllocations - - ReportAllocationsGroup
--- N/A Y The allocations assigned to the trade - NOTE: this group contains IndividualAllocIDs for
--- each unit of allocation, used to make further changes on those units. 5.2.11
--- AllocationInstructionAlert The AllocationInstructionAlert message provides an unsolicited
--- notification of allocations applied to a previously reported Trade or Allocation. It contains the
--- new state of the allocations with any modified fields updated and cleared fields removed. This
--- message is sent to a customer when the contra party has applied a new Allocation Instruction to a
--- Trade or Allocation. Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE
--- Header N/A Y SBE Header with templateID = 28
+-- Alloc Status: Status of request (Accepted or Rejected)
 
 memx_memxoptions_memo_sbe_v1_6_a.alloc_status = {}
 
@@ -615,10 +605,7 @@ memx_memxoptions_memo_sbe_v1_6_a.alloc_status.dissect = function(buffer, offset,
 end
 
 -----------------------------------------------------------------------
--- Alloc Trans Type: Identifies allocation transaction type being requested (New or Replace)
--- RefAllocID 37 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID
--- of the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 51 Field
--- Offset Length Type Tag Ref Num Req'd Description allocation unit being changed.
+-- Alloc Trans Type: Allocation transaction type being requested (New or Replace)
 
 memx_memxoptions_memo_sbe_v1_6_a.alloc_trans_type = {}
 
@@ -653,7 +640,7 @@ memx_memxoptions_memo_sbe_v1_6_a.alloc_trans_type.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Alloc Type: Specifies the purpose or type of Allocation message.
+-- Alloc Type: Purpose or type of Allocation message.
 
 memx_memxoptions_memo_sbe_v1_6_a.alloc_type = {}
 
@@ -1005,15 +992,7 @@ memx_memxoptions_memo_sbe_v1_6_a.clordid.dissect = function(buffer, offset, pack
 end
 
 -----------------------------------------------------------------------
--- Contra Trading Capacity: TradingCapacity of the contra order. This field is provided for MEMX
--- exchange executions. This field will not be provided for executions on remote exchanges.
--- NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - -
--- Parties Group N/A N The parties associated with the quotes. 5.2.1.6 ExecutionReport_PendingCancel
--- The ExecutionReport_PendingCancel is a response to OrderCancelRequest request indicating the
--- request has been received by the exchange and is in the process of being handled. Field Offset
--- Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with
--- templateID = 16 MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 60
--- Field Offset Length Type Tag Ref Num Req'd Description
+-- Contra Trading Capacity: TradingCapacity of the contra order.
 
 memx_memxoptions_memo_sbe_v1_6_a.contra_trading_capacity = {}
 
@@ -1205,7 +1184,7 @@ memx_memxoptions_memo_sbe_v1_6_a.cxl_rej_reason.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Cxl Rej Response To: Identifies the request that this cancel reject is responding to.
+-- Cxl Rej Response To: Type of request that this cancel reject is responding to.
 
 memx_memxoptions_memo_sbe_v1_6_a.cxl_rej_response_to = {}
 
@@ -1388,8 +1367,7 @@ memx_memxoptions_memo_sbe_v1_6_a.exec_restatement_reason.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Extended Restatement Reason: This field provides more RestatementReason info when
--- applicable/available.
+-- Extended Restatement Reason: More RestatementReason info when applicable/available.
 
 memx_memxoptions_memo_sbe_v1_6_a.extended_restatement_reason = {}
 
@@ -1436,9 +1414,8 @@ memx_memxoptions_memo_sbe_v1_6_a.extended_restatement_reason.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Last Liquidity Ind: Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX
--- LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description
--- referenced order removed liquidity from or added liquidity to the MEMX book.
+-- Last Liquidity Ind: Whether the referenced order removed liquidity from or added liquidity to the
+-- MEMX book.
 
 memx_memxoptions_memo_sbe_v1_6_a.last_liquidity_ind = {}
 
@@ -1514,11 +1491,7 @@ memx_memxoptions_memo_sbe_v1_6_a.last_mkt.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Last Px: Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested
--- Parties Group repeating group allows for multiple party identifiers to be supplied inside a
--- Allocation Group entry in post trade allocation messages. This group is always preceded by
--- RepeatingGroupDimensions field that denotes the length of this group and the number of the items
--- in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+-- Last Px: Price of this (last) fill.
 
 memx_memxoptions_memo_sbe_v1_6_a.last_px = {}
 
@@ -1670,17 +1643,7 @@ memx_memxoptions_memo_sbe_v1_6_a.list_seq_no.dissect = function(buffer, offset, 
 end
 
 -----------------------------------------------------------------------
--- Lockout Id: The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10
--- MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests
--- the clearing of previously placed lockouts. A lockout can be requested as part of a
--- MassCancelRequest using the MassCancelInst field. The MassCancelBulkClearAllLockoutsRequest will
--- clear all existing lockouts for the FIRM associated with the port. A
--- MassCancelBulkClearLockoutAccepted message will be sent on the requesting port if the request is
--- deemed valid else a MassCancelBulkClearLockoutReject will be sent instead with the appropriate
--- reject reason code. note: Lockouts initiated via a different port sent in parallel to this
--- request may be cleared as part of this operation as well. MEMO for Options - SBE - v1.10
--- COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 49 Field Offset Length Type Tag Ref Num Req'd
--- Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 32
+-- Lockout Id: The LockoutID of a previous lockout, returned in a PendingMassCancel message.
 
 memx_memxoptions_memo_sbe_v1_6_a.lockout_id = {}
 
@@ -1799,8 +1762,8 @@ memx_memxoptions_memo_sbe_v1_6_a.mass_cancel_reject_reason.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Match Trade Prevention: Defines the desired behavior in the event of a wash. The UINT8 Null
--- (0xFF) value disables match trade prevention.
+-- Match Trade Prevention: Desired behavior in the event of a wash. The UINT8 Null (0xFF) value
+-- disables match trade prevention.
 
 memx_memxoptions_memo_sbe_v1_6_a.match_trade_prevention = {}
 
@@ -2052,8 +2015,8 @@ memx_memxoptions_memo_sbe_v1_6_a.nested_party_id.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Nested Party Id Source: Identifies class or source of the NestedPartyID (524) value. The exchange
--- currently accepts the following values for this field: • 'D' for Proprietary/Custom Code
+-- Nested Party Id Source: Class or source of the NestedPartyID (524) value. The exchange currently
+-- accepts the following values for this field: • 'D' for Proprietary/Custom Code
 
 memx_memxoptions_memo_sbe_v1_6_a.nested_party_id_source = {}
 
@@ -2091,12 +2054,7 @@ memx_memxoptions_memo_sbe_v1_6_a.nested_party_id_source.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Nested Party Role: Identifies the type or role of the NestedPartyID (524) specified. 3.3.9
--- Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group
--- allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options
--- - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 15 This group is always preceded by
--- RepeatingGroupDimensions field that denotes the length of this group and the number of the items
--- in the group in the message. Field Offset Length Type Tag Ref Num Req'd Description
+-- Nested Party Role: Type or role of the NestedPartyID (524) specified.
 
 memx_memxoptions_memo_sbe_v1_6_a.nested_party_role = {}
 
@@ -2221,18 +2179,7 @@ memx_memxoptions_memo_sbe_v1_6_a.num_in_group.dissect = function(buffer, offset,
 end
 
 -----------------------------------------------------------------------
--- Number Of Orders: The number of orders/quote entries in the request. NoPartyIDs - -
--- RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group
--- N/A Y The parties associated with the quotes. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
--- 2025. ALL RIGHTS RESERVED. 55 5.2.1.3 ExecutionReport_BulkQuote_ComponentNew The
--- ExecutionReport_BulkQuote_ComponentNew is a response to bulk quote requests
--- (ShortTwoSidedBulkQuote, LongTwoSidedBulkQuote, ShortOneSidedBulkQuote, LongOneSidedBulkQuote).
--- This message gives state information about an individual single sided quote within the bulk quote
--- request. The requester will receive a component new message for each side of a two-sided entry.
--- This message echos back to the requester fields configured on the individual single sided quote
--- with additional information about the state of the individual quote handling. Field Offset Length
--- Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID =
--- 13
+-- Number Of Orders: The number of orders/quote entries in the request.
 
 memx_memxoptions_memo_sbe_v1_6_a.number_of_orders = {}
 
@@ -2260,14 +2207,7 @@ memx_memxoptions_memo_sbe_v1_6_a.number_of_orders.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Offer Px: Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote
--- Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This
--- group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote
--- repeating group must be for the same Underlier. The OptionsSecurityID of the first quote in the
--- repeating group identifies the Underlier that is used to validate all of the following quotes in
--- the repeating group. This group is always preceded by a RepeatingGroupDimensions field that
--- denotes the length of this group and the number of them expected in the message. Field Offset
--- Length Type Tag Ref Num Req'd Description
+-- Offer Px: Ask side price of the quote. Price per unit of quantity.
 
 memx_memxoptions_memo_sbe_v1_6_a.offer_px = {}
 
@@ -2853,14 +2793,7 @@ memx_memxoptions_memo_sbe_v1_6_a.order_reject_reason.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Orig List Seq No: Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
--- 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as
--- a result of a mass cancel request the cancels will be reported back to customers as Unsolicited
--- cancel i.e. the ClOrdIDandOrigClOrdIDfields will contain the canceled order identifier. 5.2.1.8
--- ExecutionReport_PendingReplace The ExecutionReport_PendingReplace message is a response to
--- OrderCancelReplaceRequest request indicating the request has been received by the exchange and is
--- in the process of being handled. Field Offset Length Type Tag Ref Num Req'd Description SBE
--- Header 0 7 SBE Header N/A Y SBE Header with templateID = 18
+-- Orig List Seq No: Original list sequence number
 
 memx_memxoptions_memo_sbe_v1_6_a.orig_list_seq_no = {}
 
@@ -2888,9 +2821,7 @@ memx_memxoptions_memo_sbe_v1_6_a.orig_list_seq_no.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- OrigClOrdId: ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
--- 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the
--- initial order of the day).
+-- OrigClOrdId: ClOrdID (11) of the previous order (NOT the initial order of the day).
 
 memx_memxoptions_memo_sbe_v1_6_a.origclordid = {}
 
@@ -2931,9 +2862,8 @@ memx_memxoptions_memo_sbe_v1_6_a.origclordid.dissect = function(buffer, offset, 
 end
 
 -----------------------------------------------------------------------
--- OrigClOrdId Optional: ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT
--- MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description
--- (NOT the initial order of the day).
+-- OrigClOrdId Optional: ClOrdID (11) of the previous order (NOT the initial order of the day) as
+-- assigned by the customer.
 
 memx_memxoptions_memo_sbe_v1_6_a.origclordid_optional = {}
 
@@ -3021,8 +2951,8 @@ memx_memxoptions_memo_sbe_v1_6_a.party_id.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Party Id Source: Identifies class or source of the PartyID (448) value. The exchange currently
--- accepts the following values for this field: - 'D' for Proprietary/Custom Code
+-- Party Id Source: Class or source of the PartyID (448) value. The exchange currently accepts the
+-- following values for this field: - 'D' for Proprietary/Custom Code
 
 memx_memxoptions_memo_sbe_v1_6_a.party_id_source = {}
 
@@ -3060,14 +2990,7 @@ memx_memxoptions_memo_sbe_v1_6_a.party_id_source.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Party Role: Identifies the type or role of the PartyID (448) specified. MEMO for Options - SBE -
--- v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 14 3.3.7 Execution Allocations Group
--- (Repeating Group 124) The Execution Allocations Group repeating group allows for identification
--- of the original Exchange Trade that post trade allocations are occurring on. Though this is
--- denoted as a repeating group, at the current time, this group will always contain a single entry.
--- This group is always preceded by RepeatingGroupDimensions field that denotes the length of this
--- group and the number of the items in the group in the message. (Always set to 1) Field Offset
--- Length Type Tag Ref Num Req'd Description
+-- Party Role: Type or role of the PartyID (448) specified.
 
 memx_memxoptions_memo_sbe_v1_6_a.party_role = {}
 
@@ -3268,15 +3191,7 @@ memx_memxoptions_memo_sbe_v1_6_a.price.dissect = function(buffer, offset, packet
 end
 
 -----------------------------------------------------------------------
--- Price Optional: Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10
--- COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided
--- Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within
--- the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be
--- for the same Underlier. The OptionsSecurityID of the first quote in the repeating group
--- identifies the Underlier that is used to validate all of the following quotes in the repeating
--- group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of
--- this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num
--- Req'd Description
+-- Price Optional: Price per unit of quantity (e.g. per contract).
 
 memx_memxoptions_memo_sbe_v1_6_a.price_optional = {}
 
@@ -3320,15 +3235,7 @@ memx_memxoptions_memo_sbe_v1_6_a.price_optional.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Price Short: Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10
--- COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided
--- Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within
--- the LongOneSidedBulkQuote message. All quotes in a Long One Sided Quote repeating group must be
--- for the same Underlier. The OptionsSecurityID of the first quote in the repeating group
--- identifies the Underlier that is used to validate all of the following quotes in the repeating
--- group. This group is always preceded by RepeatingGroupDimensions field that denotes the length of
--- this group and the number of them expected in the message. Field Offset Length Type Tag Ref Num
--- Req'd Description
+-- Price Short: Price of the quote. Price per unit of quantity.
 
 memx_memxoptions_memo_sbe_v1_6_a.price_short = {}
 
@@ -3538,7 +3445,7 @@ memx_memxoptions_memo_sbe_v1_6_a.replay_reject_code.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Reprice Behavior: Defines the reprice behavior when market is locked or crossed.
+-- Reprice Behavior: Reprice behavior when market is locked or crossed.
 
 memx_memxoptions_memo_sbe_v1_6_a.reprice_behavior = {}
 
@@ -3579,9 +3486,8 @@ memx_memxoptions_memo_sbe_v1_6_a.reprice_behavior.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Reprice Frequency: Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
--- 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If
--- this tag is not sent then the order will not be repriced.
+-- Reprice Frequency: Frequency of a reprice. If this tag is not sent then the order will not be
+-- repriced.
 
 memx_memxoptions_memo_sbe_v1_6_a.reprice_frequency = {}
 
@@ -3626,15 +3532,7 @@ end
 
 -----------------------------------------------------------------------
 -- Risk Group Id: Unique identifier of a custom risk control set to be applied to this order. The
--- UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions
--- 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties
--- associated with the quotes. 5.1.2 ShortTwoSidedBulkQuote The two sided bulk quote message type is
--- used by market makers wishing to electronically submit multiple quotes with similar semantics to
--- the exchange for execution. This messages supports two sided quotes with smaller field sizes for
--- quantities and prices. This message corresponds to FIX message type i. Field Offset Length Type
--- Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 2 MEMO
--- for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 39 Field Offset Length
--- Type Tag Ref Num Req'd Description
+-- UINT16 Null value (0xFFFF) disables custom risk controls.
 
 memx_memxoptions_memo_sbe_v1_6_a.risk_group_id = {}
 
@@ -3699,11 +3597,8 @@ memx_memxoptions_memo_sbe_v1_6_a.schema_id.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Secondary Alloc Id: Contains the AllocID from the original Allocation Instruction request MEMO
--- for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 75 Field Offset Length
--- Type Tag Ref Num Req'd Description supplied by the customer RefAllocID 57 20 CHAR 72 C Required
--- when AllocTransType = Replace, contains the IndividualAllocID of the allocation unit being
--- changed.
+-- Secondary Alloc Id: AllocID from the original Allocation Instruction request supplied by the
+-- customer
 
 memx_memxoptions_memo_sbe_v1_6_a.secondary_alloc_id = {}
 
@@ -4119,7 +4014,7 @@ memx_memxoptions_memo_sbe_v1_6_a.template_id.dissect = function(buffer, offset, 
 end
 
 -----------------------------------------------------------------------
--- Time In Force: Defines the time during which an order is eligible for execution.
+-- Time In Force: Time during which an order is eligible for execution.
 
 memx_memxoptions_memo_sbe_v1_6_a.time_in_force = {}
 
@@ -4269,17 +4164,7 @@ memx_memxoptions_memo_sbe_v1_6_a.total_sequence_count.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Trade Date: YYYYMMDD NoExecs - - RepeatingGroupDimensions 124 Y Number of Trades being allocated
--- (always 1) MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 77 Field
--- Offset Length Type Tag Ref Num Req'd Description ExecutionAllocations - -
--- ExecutionAllocationsGroup N/A Y Specifies the Trade being allocated NoAllocs - -
--- RepeatingGroupDimensions 78 Y The dimensions of the Allocations Repeating Group.
--- ReportedAllocations - - ReportAllocationsGroup N/A Y The allocations assigned to the trade -
--- NOTE: this group contains IndividualAllocIDs for each unit of allocation, used to make further
--- changes on those units. 5.2.12 UserNotification The UserNotification message is used to notify
--- the user of an event or information about the exchange. This message will be used to provide a
--- logical session shutdown warning. This message corresponds to FIX message type CB Field Offset
--- Length Type Tag Ref Num Req’d Meaning SBE Header 0 7 SBE Header Y SBE Header templateID = 29
+-- Trade Date: YYYYMMDD
 
 memx_memxoptions_memo_sbe_v1_6_a.trade_date = {}
 
@@ -4288,12 +4173,11 @@ memx_memxoptions_memo_sbe_v1_6_a.trade_date.size = 8
 
 -- Display: Trade Date
 memx_memxoptions_memo_sbe_v1_6_a.trade_date.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Trade Date: No Value"
+  if #value < 8 then
+    return "Trade Date: "..value
   end
 
-  return "Trade Date: "..value
+  return "Trade Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Trade Date
@@ -4416,7 +4300,8 @@ memx_memxoptions_memo_sbe_v1_6_a.transact_time.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Trd Match Id: Identifier assigned to the Trade by the matching system.
+-- Trd Match Id: Identifier assigned to the Trade by the matching system. In case of executions on
+-- orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
 
 memx_memxoptions_memo_sbe_v1_6_a.trd_match_id = {}
 

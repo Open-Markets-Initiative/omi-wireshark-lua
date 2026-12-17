@@ -477,7 +477,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_instant = function(text, di
 end
 
 -- Read String: text, as sent
-ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string = function(text)
+ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_ = function(text)
   return text, text
 end
 
@@ -645,11 +645,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.block_lot_size = { name = "BLOC
 
 -- BLOOMBERG.GLOBAL_ID (3952): String
 -- Bloomberg Global ID. *Bloomberg’s unique, unchanging alphanumeric identifier, assigned to instruments at the Price Source (Exchange) level. The Bloomberg Global ID does not typically change during a corporate actions event.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.bloomberg_global_id, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.bloomberg_global_id, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- BLOOMBERG.GLOBAL_ID.COMP (3953): String
 -- Bloomberg Global ID Composite. *Generally Index will not have Composite ID.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.bloomberg_global_id_comp, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.bloomberg_global_id_comp, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- BUYER.COMBINATION.TRADE.ID (1800): Integer
 -- A non-zero value indicates this trade is part of an execution cycle for a combination trade.
@@ -673,7 +673,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.cancel_trade_seq = { name = "CA
 
 -- CDD.VERSION (5080): String
 -- CDD version. No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.cdd_version, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.cdd_version, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CHG (361): Float
 -- Net change
@@ -712,7 +712,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.control_msg_type.names = {
 
 -- COUNTER.PARTY.ID.STRING (1791): String
 -- Counter Party ID; if not provided, indicates an anonymous instrument. If provided, gives the participant ID of the aggressor party to the execution in a non-anonymous market
-ice_icedataservices_asx24futures_ctf_v2023_10_23.counter_party_id_string = { name = "COUNTER.PARTY.ID.STRING", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.counter_party_id_string, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.counter_party_id_string = { name = "COUNTER.PARTY.ID.STRING", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.counter_party_id_string, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- COUPON.FREQUENCY (3741): Float
 -- Coupon frequency for the instrument, specifies number of coupons per year.
@@ -724,23 +724,23 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.coupon_rate = { name = "COUPON.
 
 -- CSP.DDF_BATE (5013): String
 -- DDF bate of an exchange's token (2.3.10; samples: f19, n)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_ddf_bate, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_ddf_bate, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CSP.NEWS (5005): String
 -- Whether news messages are sent with market data: ON or OFF (2.3.5; samples: OFF)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_news, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_news, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_STATE (5018): String
 -- Whether the CSP outputs data: ON or OFF (2.3.5; samples: ON)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_output_state, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_output_state, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CSP.OUTPUT_TOKENS (5019): String
 -- Token output mode: Standard, User or StandardAndUser (2.3.5, which prints it CSP.OUTPUT_TOKEN; samples: STANDARD)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_output_tokens, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_output_tokens, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CSP.VERSION (5008): String
 -- CSP version (sample: V6.0.0alpha)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_version, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.csp_version, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CTF.COMPRESSED (13265): Bool
 -- Requests compressed (zlib) output: 1 compressed, 0 uncompressed (1.2.9)
@@ -748,7 +748,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_compressed = { name = "CTF.
 
 -- CTF.ENUM.DESC (5033): String
 -- Description of an enumerated value (1.2.1; samples: OPRA (Options Price Reporting Authority), British Pounds)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_enum_desc, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_enum_desc, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CTF.ENUM.VALUE (5034): Integer
 -- Numerical ID of an enumerated value (1.2.1; samples: 12, 14, 26)
@@ -756,7 +756,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_enum_value = { name = "CTF.
 
 -- CTF.TOKEN.NAME (5010): String
 -- Token name (samples: PERMISSION, ENUM.SRC.ID, SYMBOL.TICKER, PART.CODE)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_token_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_token_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CTF.TOKEN.NUM (5035): Integer
 -- Token number (samples: 3, 4, 5, 7, 201)
@@ -772,11 +772,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_token_store = { name = "CTF
 
 -- CTF.TOKEN.TYPE (5012): String
 -- Token data type (samples: INTEGER, STRING)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_token_type, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.ctf_token_type, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CURRENCY.STRING (435): String
 -- Currency as a String Value
-ice_icedataservices_asx24futures_ctf_v2023_10_23.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.currency_string, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.currency_string, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CURRENT.DATETIME (437): DateTime
 -- Current UTC time (samples: 437=1066232929.932)
@@ -788,11 +788,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.current_price = { name = "CURRE
 
 -- CUSIP (3123): String
 -- CUSIP number, an alternate index (2.3.1; sample: 459200101)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.cusip = { name = "CUSIP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.cusip, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.cusip = { name = "CUSIP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.cusip, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- CUSTOMER.NUMBER (13349): String
 -- Customer number. No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.customer_number, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.customer_number, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- DELAY.MINS (269): Integer
 -- Delay of the data in minutes
@@ -804,7 +804,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.delta = { name = "DELTA", field
 
 -- DISPLAY.PRECISION (280): String
 -- Display decimal precision gives the place holder value that should be displayed.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.display_precision = { name = "DISPLAY.PRECISION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.display_precision, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.display_precision = { name = "DISPLAY.PRECISION", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.display_precision, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- DYNAMIC.LOWER.LMT (1419): Float
 -- Dynamic Lower Price Limit
@@ -848,11 +848,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.enum_src_underlying_id = { name
 
 -- EOD.VIEW.CLOSE (13322): String
 -- End-of-Day view close time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.eod_view_close, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.eod_view_close, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- EOD.VIEW.OPEN (13321): String
 -- End-of-Day view open time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.eod_view_open, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.eod_view_open, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- ETR.PRICE (1771): Float
 -- Extreme Trade Range Price
@@ -860,15 +860,15 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.etr_price = { name = "ETR.PRICE
 
 -- EXCH.MONTH.CODE (4015): String
 -- The month code from the derivative contract.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_month_code = { name = "EXCH.MONTH.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_month_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_month_code = { name = "EXCH.MONTH.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_month_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- EXCH.PRODUCT.ROOT (3975): String
 -- The primary Product Root code for a series of futures or options, presented in the source exchange's format
-ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_product_root = { name = "EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_product_root, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_product_root = { name = "EXCH.PRODUCT.ROOT", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_product_root, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- EXCH.YEAR.CODE (4022): String
 -- The year code from the derivative contract.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_year_code = { name = "EXCH.YEAR.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_year_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.exch_year_code = { name = "EXCH.YEAR.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.exch_year_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- EXPIRATION.DATE (292): Integer
 -- Expiration Date
@@ -880,7 +880,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.force_login = { name = "FORCE.L
 
 -- HOST.SERVER.IP (13001): String
 -- IP address of the CSP that has the exchange and symbol (2.2.8; sample: 127.0.01)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.host_server_ip, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.host_server_ip, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- IMPLIED.ASK.SIZE (74): Integer
 -- Implied Ask size
@@ -896,11 +896,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.implied_volatility = { name = "
 
 -- INSTR_NAME (3127): String
 -- Instrument name (an example response token of 2.3.3). No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.instr_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.instr_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- INSTR_NAME2 (3177): String
 -- Long description (up to 160 bytes) of the current instrument.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.instr_name2 = { name = "INSTR_NAME2", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.instr_name2, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.instr_name2 = { name = "INSTR_NAME2", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.instr_name2, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- INSTR.STATUS (705): INSTR.STATUS
 -- Instrument Status. See Enumerated Values
@@ -916,7 +916,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.instr_status.names = {
 
 -- ISIN (3125): String
 -- ISIN code, an alternate index (2.3.1)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.isin = { name = "ISIN", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.isin, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.isin = { name = "ISIN", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.isin, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- LAST.TRADING.DATE (3518): Integer
 -- Final date that an instrument can be traded. Format: YYYYMMDD
@@ -932,7 +932,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.limit_low = { name = "LIMIT.LOW
 
 -- LOCAL.CODE (3170): String
 -- Exchange local code; type varies with market.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.local_code = { name = "LOCAL.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.local_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.local_code = { name = "LOCAL.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.local_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- MARKET.PHASE (1709): MARKET.PHASE
 -- Indicates the current trading phase of an instrument. See Enumerated Values
@@ -954,11 +954,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.market_phase.names = {
 
 -- MM.ID (355): String
 -- Market Maker ID (2.4.1; samples: AGED, ATTN, BTRD)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.mm_id, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.mm_id, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- NEWS.FILTER.CODE (6016): String
 -- News filter code the user is permissioned for (samples: RDB, RAR)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.news_filter_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.news_filter_code, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- OFFICIAL.TRADE.COUNT (493): Integer
 -- Total number of trades for a security, as provided by the exchange
@@ -1053,11 +1053,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.price_denominator = { name = "P
 
 -- PRODUCT.ROOT (3974): String
 -- Chaining functionality to Consolidated Feed through the use of token CTF 3974 PRODUCT.ROOT for Strategy symbols Examples: Root Symbol: S:CGF\P Contract symbols: S:CGFM18CGFU18 Contract symbols: S:CGFU18CGFZ18
-ice_icedataservices_asx24futures_ctf_v2023_10_23.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.product_root, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.product_root, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- QUERY.COMMAND (5022): String
 -- The command: its value is the command's name (samples: 5022=LoginUser, 5022=Subscribe, 5022=QuerySnap)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.query_command, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.query_command, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- QUERY.TAG (5026): Integer
 -- Identifies a command and its response: the response carries the same token and value (1.2.6)
@@ -1121,7 +1121,7 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.rfq_size = { name = "RFQ.SIZE",
 
 -- SEDOL (3126): String
 -- SEDOL code, an alternate index (2.3.1). No value is shown: read as text
-ice_icedataservices_asx24futures_ctf_v2023_10_23.sedol = { name = "SEDOL", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.sedol, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.sedol = { name = "SEDOL", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.sedol, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- SELLER.COMBINATION.TRADE.ID (1804): Integer
 -- Non-zero value shows that this trade is part of an execution cycle for a combination trade
@@ -1153,27 +1153,27 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.strike_min_tick = { name = "STR
 
 -- SYMBOL.BLOOMBERG.TICKER (3950): String
 -- Bloomberg Symbol *Note, based on Bloomberg’s Recommendation, the Bloomberg Symbol for indices will take the format of a Symbol and the text “Index” with a single space between them. Unlike other exchange traded instruments, the Bloomberg Symbol for indices will not include a Pricing Source. i.e. <NKY Index> for Nikkei 225. Note importantly that IDS will publish changes to the Bloomberg Ticker Symbol upon receipt of the change from Bloomberg, but cannot guarantee that Bloomberg will send changes in advance of trading on the effective date.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_bloomberg_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_bloomberg_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- SYMBOL.ESIGNAL.TICKER (3958): String
 -- eSignal Symbol including source suffix (e.g. AJG-LON, A:A2A-MIL)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_esignal_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_esignal_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- SYMBOL.EXCH.TICKER (3172): String
 -- Ticker symbol provided by the exchange.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_exch_ticker = { name = "SYMBOL.EXCH.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_exch_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_exch_ticker = { name = "SYMBOL.EXCH.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_exch_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- SYMBOL.TICKER (5): String
 -- Consolidated Feed symbol (String in every supplement)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true, where = "Symbol" }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true, where = "Symbol" }
 
 -- SYMBOL.TICKER.ALIAS (4070): String
 -- The instrument's symbol alias regime, presented as chaining symbology for all future symbols.
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_ticker_alias, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_ticker_alias, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- SYMBOL.UNDERLYING.TICKER (3083): String
 -- Symbol of the underlying instrument (String in every supplement; samples: 3083=IBM)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_underlying_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.symbol_underlying_ticker, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- TICK.VALUE (3306): Float
 -- Monetary value corresponding to the tick size
@@ -1269,11 +1269,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_size = { name = "TRADE.SI
 
 -- TRADE.TICK (316): String
 -- Tick trend indicator (<-> = downtick, <+> = uptick)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.trade_tick, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.trade_tick, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- TRADE.TREND (432): String
 -- Trade price tick sequence ( <-> = downtick, <*> = unchanged, <+> = uptick), for example (- + * * + - - + -)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.trade_trend, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.trade_trend, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- TRADE.UNIQUE.ID (461): Integer
 -- Trade Identifier
@@ -1285,11 +1285,11 @@ ice_icedataservices_asx24futures_ctf_v2023_10_23.trade_vol = { name = "TRADE.VOL
 
 -- USER_NAME (5028): String
 -- User name (samples: user001, user002)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.user_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.user_name, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- USER.PASSWORD (5029): String
 -- User password (sample: PASSWD1)
-ice_icedataservices_asx24futures_ctf_v2023_10_23.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.user_password, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2023_10_23.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_asx24futures_ctf_v2023_10_23.fields.user_password, read = ice_icedataservices_asx24futures_ctf_v2023_10_23.ctf_read_string_, nullable = true }
 
 -- VWAP (474): Float
 -- Volume Weighted Average Price

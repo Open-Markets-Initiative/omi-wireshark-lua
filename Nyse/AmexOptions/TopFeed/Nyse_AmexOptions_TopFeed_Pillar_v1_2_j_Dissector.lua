@@ -147,7 +147,7 @@ omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.trade_cond_1 = ProtoField.new(
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.trade_cond_2 = ProtoField.new("Trade Cond 2", "nyse.amexoptions.topfeed.pillar.v1.2.j.tradecond2", ftypes.STRING, nil, nil, nil, "Trade through exemption conditions.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.trade_cond_4 = ProtoField.new("Trade Cond 4", "nyse.amexoptions.topfeed.pillar.v1.2.j.tradecond4", ftypes.STRING, nil, nil, nil, "Additional trade conditions.")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.trade_id = ProtoField.new("Trade Id", "nyse.amexoptions.topfeed.pillar.v1.2.j.tradeid", ftypes.UINT32, nil, nil, nil, "Unique identifier for this trade.")
-omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.type = ProtoField.new("Type", "nyse.amexoptions.topfeed.pillar.v1.2.j.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
+omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.type_ = ProtoField.new("Type", "nyse.amexoptions.topfeed.pillar.v1.2.j.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.amexoptions.topfeed.pillar.v1.2.j.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.amexoptions.topfeed.pillar.v1.2.j.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology (EX. BRK B)")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.upper_collar = ProtoField.new("Upper Collar", "nyse.amexoptions.topfeed.pillar.v1.2.j.uppercollar", ftypes.INT32, nil, nil, nil, "Legal width bid for option")
@@ -4190,13 +4190,13 @@ end
 -----------------------------------------------------------------------
 -- Type: Order Type of CUBE/BOLD/COA
 
-nyse_amexoptions_topfeed_pillar_v1_2_j.type = {}
+nyse_amexoptions_topfeed_pillar_v1_2_j.type_ = {}
 
 -- Size: Type
-nyse_amexoptions_topfeed_pillar_v1_2_j.type.size = 1
+nyse_amexoptions_topfeed_pillar_v1_2_j.type_.size = 1
 
 -- Display: Type
-nyse_amexoptions_topfeed_pillar_v1_2_j.type.display = function(value)
+nyse_amexoptions_topfeed_pillar_v1_2_j.type_.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
     return "Type: No Value"
@@ -4225,8 +4225,8 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.type.display = function(value)
 end
 
 -- Dissect: Type
-nyse_amexoptions_topfeed_pillar_v1_2_j.type.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.type.size
+nyse_amexoptions_topfeed_pillar_v1_2_j.type_.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.type_.size
   local range = buffer(offset, length)
 
   -- parse as byte
@@ -4237,9 +4237,9 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.type.dissect = function(buffer, offset, p
     value = range:string()
   end
 
-  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.type.display(value, buffer, offset, packet, parent)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.type, range, value, display)
+  tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -4903,7 +4903,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.series_rfq_message.size =
   nyse_amexoptions_topfeed_pillar_v1_2_j.series_index.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_j.series_seq_num.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_j.side.size + 
-  nyse_amexoptions_topfeed_pillar_v1_2_j.type.size + 
+  nyse_amexoptions_topfeed_pillar_v1_2_j.type_.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_j.capacity.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_j.total_quantity.size + 
   nyse_amexoptions_topfeed_pillar_v1_2_j.working_price.size + 
@@ -4943,7 +4943,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.series_rfq_message.fields = function(buff
   index, side = nyse_amexoptions_topfeed_pillar_v1_2_j.side.dissect(buffer, index, packet, parent)
 
   -- Type: ASCII
-  index, type = nyse_amexoptions_topfeed_pillar_v1_2_j.type.dissect(buffer, index, packet, parent)
+  index, type_ = nyse_amexoptions_topfeed_pillar_v1_2_j.type_.dissect(buffer, index, packet, parent)
 
   -- Capacity: ASCII
   index, capacity = nyse_amexoptions_topfeed_pillar_v1_2_j.capacity.dissect(buffer, index, packet, parent)

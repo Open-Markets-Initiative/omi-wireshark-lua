@@ -39,7 +39,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Protocol Count | Generated Lines |
 | --- | --- |
-| 2631 | 17,762,800 |
+| 2641 | 17,797,535 |
 
 For an explanation of how these dissectors are generated: [Dissecting Exchange Protocols with Wireshark](https://www.youtube.com/watch?v=_hE-xw4wofw "Omi Lua Wireshark Dissectors Video")
 ## Testing
@@ -1181,15 +1181,21 @@ Enjoy.
 [A2X.A2XEquities.SecurityPlus]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/A2X/Protocols/A2XEquities/SecurityPlus.md ""
 [A2X.A2XEquities.Tick]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/A2X/Protocols/A2XEquities/Tick.md ""
 [A2X.A2XEquities.TickComma]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/A2X/Protocols/A2XEquities/TickComma.md ""
+[Aquis.AquisEquities.SecurityList]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisEquities/SecurityList.md ""
 [Aquis.AquisStockExchange.Firm]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Firm.md ""
 [Aquis.AquisStockExchange.Security]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Security.md ""
+[Aquis.AquisStockExchange.SecurityComma]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/SecurityComma.md ""
 [Aquis.AquisStockExchange.Tick]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/Tick.md ""
+[Aquis.AquisStockExchange.TickComma]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Aquis/Protocols/AquisStockExchange/TickComma.md ""
 [Bcpp.XetraPrague.TradableInstruments]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bcpp/Protocols/XetraPrague/TradableInstruments.md ""
 [Ice.IceDataServices.CoreReference]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/CoreReference.md ""
 [Ice.IceDataServices.CrossReference]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/CrossReference.md ""
 [Ice.IceDataServices.Eex]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/Eex.md ""
 [Ice.IceDataServices.PremiumReference]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/PremiumReference.md ""
 [Memx.MemxEquities.InstrumentDirectory]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Memx/Protocols/MemxEquities/InstrumentDirectory.md ""
+[NseIndia.NseFo.ClientPositionLimit]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/NseIndia/Protocols/NseFo/ClientPositionLimit.md ""
+[NseIndia.NseFo.IndexPositionLimit]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/NseIndia/Protocols/NseFo/IndexPositionLimit.md ""
+[NseIndia.NseFo.SymbolMargin]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/NseIndia/Protocols/NseFo/SymbolMargin.md ""
 [Nyse.NyseConsolidated.DailyTaqBolo]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nyse/Protocols/NyseConsolidated/DailyTaqBolo.md ""
 [Nyse.NyseConsolidated.DailyTaqCtaAdmin]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nyse/Protocols/NyseConsolidated/DailyTaqCtaAdmin.md ""
 [Nyse.NyseConsolidated.DailyTaqMaster]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nyse/Protocols/NyseConsolidated/DailyTaqMaster.md ""

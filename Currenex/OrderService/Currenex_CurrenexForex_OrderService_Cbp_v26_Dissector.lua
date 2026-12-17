@@ -77,7 +77,7 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.timestamp = ProtoField.ne
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date = ProtoField.new("Trade Date", "currenex.currenexforex.orderservice.cbp.v26.tradedate", ftypes.INT64, nil, nil, nil, "Trade date timestamp ms")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_link_id = ProtoField.new("Trade Link Id", "currenex.currenexforex.orderservice.cbp.v26.tradelinkid", ftypes.INT32, nil, nil, nil, "Link between pending fill and trade")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time = ProtoField.new("Transact Time", "currenex.currenexforex.orderservice.cbp.v26.transacttime", ftypes.INT64, nil, nil, nil, "Transaction timestamp ms")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.type = ProtoField.new("Type", "currenex.currenexforex.orderservice.cbp.v26.type", ftypes.INT16)
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.type_ = ProtoField.new("Type", "currenex.currenexforex.orderservice.cbp.v26.type", ftypes.INT16)
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.user_id = ProtoField.new("User Id", "currenex.currenexforex.orderservice.cbp.v26.userid", ftypes.STRING, nil, nil, nil, "User session login id")
 
 -- Currenex CurrenexForex OrderService Cbp 26 Framing
@@ -1545,33 +1545,33 @@ end
 -----------------------------------------------------------------------
 -- Type
 
-currenex_currenexforex_orderservice_cbp_v26.type = {}
+currenex_currenexforex_orderservice_cbp_v26.type_ = {}
 
 -- Size: Type
-currenex_currenexforex_orderservice_cbp_v26.type.size = 2
+currenex_currenexforex_orderservice_cbp_v26.type_.size = 2
 
 -- Parse: Type
-currenex_currenexforex_orderservice_cbp_v26.type.parse = TvbRange.int
+currenex_currenexforex_orderservice_cbp_v26.type_.parse = TvbRange.int
 
 -- Display: Type
-currenex_currenexforex_orderservice_cbp_v26.type.labels = {
+currenex_currenexforex_orderservice_cbp_v26.type_.labels = {
   [0] = "Type: User (0)",
   [1] = "Type: System (1)",
   [2] = "Type: Below Min (2)",
 }
 
-currenex_currenexforex_orderservice_cbp_v26.type.display = function(value)
-  return currenex_currenexforex_orderservice_cbp_v26.type.labels[value] or "Type: Unknown("..value..")"
+currenex_currenexforex_orderservice_cbp_v26.type_.display = function(value)
+  return currenex_currenexforex_orderservice_cbp_v26.type_.labels[value] or "Type: Unknown("..value..")"
 end
 
 -- Dissect: Type
-currenex_currenexforex_orderservice_cbp_v26.type.dissect = function(buffer, offset, packet, parent)
-  local length = currenex_currenexforex_orderservice_cbp_v26.type.size
+currenex_currenexforex_orderservice_cbp_v26.type_.dissect = function(buffer, offset, packet, parent)
+  local length = currenex_currenexforex_orderservice_cbp_v26.type_.size
   local range = buffer(offset, length)
-  local value = currenex_currenexforex_orderservice_cbp_v26.type.parse(range)
-  local display = currenex_currenexforex_orderservice_cbp_v26.type.display(value, buffer, offset, packet, parent)
+  local value = currenex_currenexforex_orderservice_cbp_v26.type_.parse(range)
+  local display = currenex_currenexforex_orderservice_cbp_v26.type_.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.type, range, value, display)
+  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.type_, range, value, display)
 
   return offset + length, value
 end
@@ -1976,7 +1976,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_canceled_or_expired.size =
   currenex_currenexforex_orderservice_cbp_v26.cl_order_id.size + 
   currenex_currenexforex_orderservice_cbp_v26.order_id.size + 
   currenex_currenexforex_orderservice_cbp_v26.status.size + 
-  currenex_currenexforex_orderservice_cbp_v26.type.size
+  currenex_currenexforex_orderservice_cbp_v26.type_.size
 
 -- Display: Order Canceled Or Expired
 currenex_currenexforex_orderservice_cbp_v26.order_canceled_or_expired.display = function(packet, parent, length)
@@ -1997,7 +1997,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_canceled_or_expired.fields = f
   index, status = currenex_currenexforex_orderservice_cbp_v26.status.dissect(buffer, index, packet, parent)
 
   -- Type: Short
-  index, type = currenex_currenexforex_orderservice_cbp_v26.type.dissect(buffer, index, packet, parent)
+  index, type_ = currenex_currenexforex_orderservice_cbp_v26.type_.dissect(buffer, index, packet, parent)
 
   return index
 end

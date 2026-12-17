@@ -53,13 +53,11 @@ omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.exchange_trading_sessi
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.fok = ProtoField.new("Fok", "moex.spectra.orderslogincremental.simba.v8.0.0.fok", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000080000)
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.group_size = ProtoField.new("Group Size", "moex.spectra.orderslogincremental.simba.v8.0.0.groupsize", ftypes.STRING, nil, nil, nil, "groupSize")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.incremental_packet = ProtoField.new("Incremental Packet", "moex.spectra.orderslogincremental.simba.v8.0.0.incrementalpacket", ftypes.UINT16, {[0]="Snapshot Packet", [1]="Incremental Packet"}, base.DEC, 0x0008, "IncrementalPacket")
-omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.orderslogincremental.simba.v8.0.0.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.ioc = ProtoField.new("Ioc", "moex.spectra.orderslogincremental.simba.v8.0.0.ioc", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000002)
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.last_fragment = ProtoField.new("Last Fragment", "moex.spectra.orderslogincremental.simba.v8.0.0.lastfragment", ftypes.UINT16, {[0]="Fragment", [1]="Last Fragment"}, base.DEC, 0x0001, "LastFragment")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.last_msg_seq_num_processed_optional = ProtoField.new("Last Msg Seq Num Processed Optional", "moex.spectra.orderslogincremental.simba.v8.0.0.lastmsgseqnumprocessedoptional", ftypes.UINT32, nil, nil, nil, "LastMsgSeqNumProcessed")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.last_px = ProtoField.new("Last Px", "moex.spectra.orderslogincremental.simba.v8.0.0.lastpx", ftypes.DOUBLE, nil, nil, nil, "LastPx")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.last_qty = ProtoField.new("Last Qty", "moex.spectra.orderslogincremental.simba.v8.0.0.lastqty", ftypes.INT64, nil, nil, nil, "LastQty")
-omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogincremental.simba.v8.0.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "MarketDataDummyMessage")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.mass_cancel = ProtoField.new("Mass Cancel", "moex.spectra.orderslogincremental.simba.v8.0.0.masscancel", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000400000, "MassCancel")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.md_entry_id = ProtoField.new("Md Entry Id", "moex.spectra.orderslogincremental.simba.v8.0.0.mdentryid", ftypes.INT64, nil, nil, nil, "MDEntryID")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.md_entry_px = ProtoField.new("Md Entry Px", "moex.spectra.orderslogincremental.simba.v8.0.0.mdentrypx", ftypes.DOUBLE, nil, nil, nil, "MDEntryPx")
@@ -117,6 +115,8 @@ omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.version = ProtoField.n
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.zero = ProtoField.new("Zero", "moex.spectra.orderslogincremental.simba.v8.0.0.zero", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000001)
 
 -- Moex Spectra OrdersLogIncremental Simba 8.0.0 Framing
+omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.incremental_packet_header = ProtoField.new("Incremental Packet Header", "moex.spectra.orderslogincremental.simba.v8.0.0.incrementalpacketheader", ftypes.STRING, nil, nil, nil, "Start time of transaction processing in matching and the trading session identifier")
+omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "moex.spectra.orderslogincremental.simba.v8.0.0.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Packet sending time, packet serial number, packet size and flags")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.message = ProtoField.new("Message", "moex.spectra.orderslogincremental.simba.v8.0.0.message", ftypes.STRING, nil, nil, nil, "Moex Simba Market Data Message")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.sbe_header = ProtoField.new("Sbe Header", "moex.spectra.orderslogincremental.simba.v8.0.0.sbeheader", ftypes.STRING, nil, nil, nil, "Root block length, message template id, message schema id and schema version")
 omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.udp_packet = ProtoField.new("Udp Packet", "moex.spectra.orderslogincremental.simba.v8.0.0.udppacket", ftypes.STRING, nil, nil, nil, "Moex Simba Incremental Packet")
@@ -2022,7 +2022,7 @@ end
 
 -- Dissect: Message
 moex_spectra_orderslogincremental_simba_v8_0_0.message.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
+  if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.message, buffer(offset, 0))
     local index = moex_spectra_orderslogincremental_simba_v8_0_0.message.fields(buffer, offset, packet, parent)
@@ -2039,7 +2039,8 @@ moex_spectra_orderslogincremental_simba_v8_0_0.message.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Incremental Packet Header: MarketDataDummyMessage
+-- Incremental Packet Header: Start time of transaction processing in matching and the trading
+-- session identifier
 
 moex_spectra_orderslogincremental_simba_v8_0_0.incremental_packet_header = {}
 
@@ -2068,7 +2069,7 @@ end
 
 -- Dissect: Incremental Packet Header
 moex_spectra_orderslogincremental_simba_v8_0_0.incremental_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.incremental_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogincremental_simba_v8_0_0.incremental_packet_header.fields(buffer, offset, packet, parent)
@@ -2161,7 +2162,7 @@ moex_spectra_orderslogincremental_simba_v8_0_0.msg_flags.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Market Data Packet Header: MarketDataDummyMessage
+-- Market Data Packet Header: Packet sending time, packet serial number, packet size and flags
 
 moex_spectra_orderslogincremental_simba_v8_0_0.market_data_packet_header = {}
 
@@ -2198,7 +2199,7 @@ end
 
 -- Dissect: Market Data Packet Header
 moex_spectra_orderslogincremental_simba_v8_0_0.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.headers then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v8_0_0.fields.market_data_packet_header, buffer(offset, 0))
     local index = moex_spectra_orderslogincremental_simba_v8_0_0.market_data_packet_header.fields(buffer, offset, packet, parent)

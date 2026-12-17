@@ -43,11 +43,11 @@ omi_memx_memxequities_memo_sbe_v1_1.fields.client_sbe_message = ProtoField.new("
 omi_memx_memxequities_memo_sbe_v1_1.fields.clordid = ProtoField.new("ClOrdId", "memx.memxequities.memo.sbe.v1.1.clordid", ftypes.STRING)
 omi_memx_memxequities_memo_sbe_v1_1.fields.count = ProtoField.new("Count", "memx.memxequities.memo.sbe.v1.1.count", ftypes.UINT32, nil, nil, nil, "Total number of messages to include in the replay")
 omi_memx_memxequities_memo_sbe_v1_1.fields.cum_qty = ProtoField.new("Cum Qty", "memx.memxequities.memo.sbe.v1.1.cumqty", ftypes.UINT32, nil, nil, nil, "Total quantity (e.g. number of shares) filled.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.cust_order_capacity = ProtoField.new("Cust Order Capacity", "memx.memxequities.memo.sbe.v1.1.custordercapacity", ftypes.UINT8, nil, nil, nil, "Capacity of the customer placing the order.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.cust_order_capacity = ProtoField.new("Cust Order Capacity", "memx.memxequities.memo.sbe.v1.1.custordercapacity", ftypes.UINT8, nil, nil, nil, "Capacity of the customer placing the order. Must always be '1'.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.cxl_rej_reason = ProtoField.new("Cxl Rej Reason", "memx.memxequities.memo.sbe.v1.1.cxlrejreason", ftypes.UINT8, nil, nil, nil, "Code to identify reason for cancel rejection.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.cxl_rej_response_to = ProtoField.new("Cxl Rej Response To", "memx.memxequities.memo.sbe.v1.1.cxlrejresponseto", ftypes.UINT8, nil, nil, nil, "Identifies the request that this cancel reject is responding to.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.display_method = ProtoField.new("Display Method", "memx.memxequities.memo.sbe.v1.1.displaymethod", ftypes.UINT8, nil, nil, nil, "Defines the replenishment size behavior for a reserve order. This should be MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num Req'd Description null for a fully displayed order.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.display_min_incr = ProtoField.new("Display Min Incr", "memx.memxequities.memo.sbe.v1.1.displayminincr", ftypes.UINT32, nil, nil, nil, "Defines the minimum increment to be used when calculating a random refresh of DisplayQty.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.cxl_rej_response_to = ProtoField.new("Cxl Rej Response To", "memx.memxequities.memo.sbe.v1.1.cxlrejresponseto", ftypes.UINT8, nil, nil, nil, "Type of request that this cancel reject is responding to.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.display_method = ProtoField.new("Display Method", "memx.memxequities.memo.sbe.v1.1.displaymethod", ftypes.UINT8, nil, nil, nil, "Replenishment size behavior for a reserve order. This should be null for a fully displayed order.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.display_min_incr = ProtoField.new("Display Min Incr", "memx.memxequities.memo.sbe.v1.1.displayminincr", ftypes.UINT32, nil, nil, nil, "Minimum increment to be used when calculating a random refresh of DisplayQty.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.display_qty = ProtoField.new("Display Qty", "memx.memxequities.memo.sbe.v1.1.displayqty", ftypes.UINT32, nil, nil, nil, "Quantity of the order to be displayed.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.exec_id = ProtoField.new("Exec Id", "memx.memxequities.memo.sbe.v1.1.execid", ftypes.UINT64, nil, nil, nil, "Unique identifier of execution message as assigned by the exchange. Uniqueness is guaranteed within a single trading day.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.exec_inst = ProtoField.new("Exec Inst", "memx.memxequities.memo.sbe.v1.1.execinst", ftypes.STRING, nil, nil, nil, "ExecInstType bit set")
@@ -58,7 +58,7 @@ omi_memx_memxequities_memo_sbe_v1_1.fields.expire_time = ProtoField.new("Expire 
 omi_memx_memxequities_memo_sbe_v1_1.fields.external_routing_not_allowed = ProtoField.new("External Routing Not Allowed", "memx.memxequities.memo.sbe.v1.1.externalroutingnotallowed", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "ExternalRoutingNotAllowed")
 omi_memx_memxequities_memo_sbe_v1_1.fields.higher_than_price = ProtoField.new("Higher Than Price", "memx.memxequities.memo.sbe.v1.1.higherthanprice", ftypes.DOUBLE, nil, nil, nil, "For Mass Cancel scenario, Any order with a higher or equal limit price would be included in the cancel filter. This filter can only be used in conjunction with a specific symbol.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.intermarket_sweep = ProtoField.new("Intermarket Sweep", "memx.memxequities.memo.sbe.v1.1.intermarketsweep", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002, "IntermarketSweep")
-omi_memx_memxequities_memo_sbe_v1_1.fields.last_liquidity_ind = ProtoField.new("Last Liquidity Ind", "memx.memxequities.memo.sbe.v1.1.lastliquidityind", ftypes.UINT8, nil, nil, nil, "Indicator denoting whether the referenced order removed liquidity from or added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type Tag Ref Num Req'd Description liquidity to the MEMX book.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.last_liquidity_ind = ProtoField.new("Last Liquidity Ind", "memx.memxequities.memo.sbe.v1.1.lastliquidityind", ftypes.UINT8, nil, nil, nil, "Whether the referenced order removed liquidity from or added liquidity to the MEMX book.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.last_mkt = ProtoField.new("Last Mkt", "memx.memxequities.memo.sbe.v1.1.lastmkt", ftypes.STRING, nil, nil, nil, "Market of execution for last fill, or an indication of the market where an order was routed.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.last_px = ProtoField.new("Last Px", "memx.memxequities.memo.sbe.v1.1.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of this (last) fill.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.last_px_optional = ProtoField.new("Last Px Optional", "memx.memxequities.memo.sbe.v1.1.lastpxoptional", ftypes.DOUBLE, nil, nil, nil, "Price of this (last) fill.")
@@ -78,8 +78,8 @@ omi_memx_memxequities_memo_sbe_v1_1.fields.min_qty = ProtoField.new("Min Qty", "
 omi_memx_memxequities_memo_sbe_v1_1.fields.mpid = ProtoField.new("Mpid", "memx.memxequities.memo.sbe.v1.1.mpid", ftypes.STRING)
 omi_memx_memxequities_memo_sbe_v1_1.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "memx.memxequities.memo.sbe.v1.1.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "The first requested sequence number")
 omi_memx_memxequities_memo_sbe_v1_1.fields.ord_status = ProtoField.new("Ord Status", "memx.memxequities.memo.sbe.v1.1.ordstatus", ftypes.UINT8, nil, nil, nil, "The status of the order.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.ord_type = ProtoField.new("Ord Type", "memx.memxequities.memo.sbe.v1.1.ordtype", ftypes.UINT8, nil, nil, nil, "Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25 Field Offset Length Type Tag Ref Num Req'd Description")
-omi_memx_memxequities_memo_sbe_v1_1.fields.order_capacity = ProtoField.new("Order Capacity", "memx.memxequities.memo.sbe.v1.1.ordercapacity", ftypes.UINT8, nil, nil, nil, "Designates the capacity of the firm placing the order.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.ord_type = ProtoField.new("Ord Type", "memx.memxequities.memo.sbe.v1.1.ordtype", ftypes.UINT8, nil, nil, nil, "Type of the order.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.order_capacity = ProtoField.new("Order Capacity", "memx.memxequities.memo.sbe.v1.1.ordercapacity", ftypes.UINT8, nil, nil, nil, "Capacity of the firm placing the order.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.order_id = ProtoField.new("Order Id", "memx.memxequities.memo.sbe.v1.1.orderid", ftypes.UINT64, nil, nil, nil, "OrderID as assigned by the exchange.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.order_id_optional = ProtoField.new("Order Id Optional", "memx.memxequities.memo.sbe.v1.1.orderidoptional", ftypes.UINT64, nil, nil, nil, "OrderID as assigned by the exchange.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.order_qty = ProtoField.new("Order Qty", "memx.memxequities.memo.sbe.v1.1.orderqty", ftypes.UINT32, nil, nil, nil, "Quantity ordered. This represents the number of shares. Number of shares may not exceed 1MM. The notional value of an order may not exceed $30MM.")
@@ -87,17 +87,17 @@ omi_memx_memxequities_memo_sbe_v1_1.fields.order_reject_reason = ProtoField.new(
 omi_memx_memxequities_memo_sbe_v1_1.fields.origclordid = ProtoField.new("OrigClOrdId", "memx.memxequities.memo.sbe.v1.1.origclordid", ftypes.STRING, nil, nil, nil, "ClOrdID (11) of the previous order (NOT the initial order of the day) .")
 omi_memx_memxequities_memo_sbe_v1_1.fields.participate_do_not_initiate = ProtoField.new("Participate Do Not Initiate", "memx.memxequities.memo.sbe.v1.1.participatedonotinitiate", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "ParticipateDoNotInitiate")
 omi_memx_memxequities_memo_sbe_v1_1.fields.peg_offset_value = ProtoField.new("Peg Offset Value", "memx.memxequities.memo.sbe.v1.1.pegoffsetvalue", ftypes.DOUBLE, nil, nil, nil, "Amount(signed) added to the peg for a pegged order.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.peg_price_type = ProtoField.new("Peg Price Type", "memx.memxequities.memo.sbe.v1.1.pegpricetype", ftypes.UINT8, nil, nil, nil, "Defines the type of peg.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.peg_price_type = ProtoField.new("Peg Price Type", "memx.memxequities.memo.sbe.v1.1.pegpricetype", ftypes.UINT8, nil, nil, nil, "Type of peg.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.pending_message_count = ProtoField.new("Pending Message Count", "memx.memxequities.memo.sbe.v1.1.pendingmessagecount", ftypes.UINT32, nil, nil, nil, "The number of messages to be delivered in this replay")
 omi_memx_memxequities_memo_sbe_v1_1.fields.price = ProtoField.new("Price", "memx.memxequities.memo.sbe.v1.1.price", ftypes.DOUBLE, nil, nil, nil, "Price per unit of quantity (e.g. per share).")
 omi_memx_memxequities_memo_sbe_v1_1.fields.replay_reject_code = ProtoField.new("Replay Reject Code", "memx.memxequities.memo.sbe.v1.1.replayrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
-omi_memx_memxequities_memo_sbe_v1_1.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxequities.memo.sbe.v1.1.repricebehavior", ftypes.UINT8, nil, nil, nil, "Defines the reprice behavior when market is locked or crossed.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.reprice_frequency = ProtoField.new("Reprice Frequency", "memx.memxequities.memo.sbe.v1.1.repricefrequency", ftypes.UINT8, nil, nil, nil, "Defines the frequency of a reprice. If this tag is not sent then the order will not be repriced.")
-omi_memx_memxequities_memo_sbe_v1_1.fields.reserve_replenish_timing = ProtoField.new("Reserve Replenish Timing", "memx.memxequities.memo.sbe.v1.1.reservereplenishtiming", ftypes.UINT8, nil, nil, nil, "Defines the replenishment timing behavior for a reserve order.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxequities.memo.sbe.v1.1.repricebehavior", ftypes.UINT8, nil, nil, nil, "Reprice behavior when market is locked or crossed.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.reprice_frequency = ProtoField.new("Reprice Frequency", "memx.memxequities.memo.sbe.v1.1.repricefrequency", ftypes.UINT8, nil, nil, nil, "Frequency of a reprice. If this tag is not sent then the order will not be repriced.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.reserve_replenish_timing = ProtoField.new("Reserve Replenish Timing", "memx.memxequities.memo.sbe.v1.1.reservereplenishtiming", ftypes.UINT8, nil, nil, nil, "Replenishment timing behavior for a reserve order.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.reserved_4_to_16 = ProtoField.new("Reserved 4 To 16", "memx.memxequities.memo.sbe.v1.1.reserved4to16", ftypes.UINT16, nil, base.DEC, 0xFFF8, "13 reserved bits")
 omi_memx_memxequities_memo_sbe_v1_1.fields.risk_group_id = ProtoField.new("Risk Group Id", "memx.memxequities.memo.sbe.v1.1.riskgroupid", ftypes.UINT16, nil, nil, nil, "RiskGroupId")
 omi_memx_memxequities_memo_sbe_v1_1.fields.schema_id = ProtoField.new("Schema Id", "memx.memxequities.memo.sbe.v1.1.schemaid", ftypes.UINT8, nil, nil, nil, "The identifier of a message schema")
-omi_memx_memxequities_memo_sbe_v1_1.fields.self_trade_prevention = ProtoField.new("Self Trade Prevention", "memx.memxequities.memo.sbe.v1.1.selftradeprevention", ftypes.UINT8, nil, nil, nil, "Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.self_trade_prevention = ProtoField.new("Self Trade Prevention", "memx.memxequities.memo.sbe.v1.1.selftradeprevention", ftypes.UINT8, nil, nil, nil, "Desired behavior in the event of a wash. The UINT8 Null (0xFF) value disables self trade prevention.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.sending_time_utc = ProtoField.new("Sending Time", "memx.memxequities.memo.sbe.v1.1.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time the ExecutionReport was sent. UTC timestamp since unix epoch with nanosecond precision.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.sending_time = ProtoField.new("Sending Time", "memx.memxequities.memo.sbe.v1.1.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time the ExecutionReport was sent. UTC timestamp since unix epoch with nanosecond precision.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.server_sbe_message = ProtoField.new("Server Sbe Message", "memx.memxequities.memo.sbe.v1.1.serversbemessage", ftypes.STRING, nil, nil, nil, "Sbe message sent by Memx to the firm")
@@ -109,7 +109,7 @@ omi_memx_memxequities_memo_sbe_v1_1.fields.supported_request_mode = ProtoField.n
 omi_memx_memxequities_memo_sbe_v1_1.fields.symbol = ProtoField.new("Symbol", "memx.memxequities.memo.sbe.v1.1.symbol", ftypes.STRING, nil, nil, nil, "CMS symbol tradable instrument.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.symbol_sfx = ProtoField.new("Symbol Sfx", "memx.memxequities.memo.sbe.v1.1.symbolsfx", ftypes.STRING, nil, nil, nil, "CMS symbol suffix. Additional information about the security (e.g. preferred, warrants, etc.).")
 omi_memx_memxequities_memo_sbe_v1_1.fields.template_id = ProtoField.new("Template Id", "memx.memxequities.memo.sbe.v1.1.templateid", ftypes.UINT8, nil, nil, nil, "T8 Identifier of the message template")
-omi_memx_memxequities_memo_sbe_v1_1.fields.time_in_force = ProtoField.new("Time In Force", "memx.memxequities.memo.sbe.v1.1.timeinforce", ftypes.UINT8, nil, nil, nil, "Defines the time during which an order is eligible for execution.")
+omi_memx_memxequities_memo_sbe_v1_1.fields.time_in_force = ProtoField.new("Time In Force", "memx.memxequities.memo.sbe.v1.1.timeinforce", ftypes.UINT8, nil, nil, nil, "Time during which an order is eligible for execution.")
 omi_memx_memxequities_memo_sbe_v1_1.fields.token = ProtoField.new("Token", "memx.memxequities.memo.sbe.v1.1.token", ftypes.STRING, nil, nil, nil, "Login Token")
 omi_memx_memxequities_memo_sbe_v1_1.fields.token_type = ProtoField.new("Token Type", "memx.memxequities.memo.sbe.v1.1.tokentype", ftypes.STRING, nil, nil, nil, "Login Token type")
 omi_memx_memxequities_memo_sbe_v1_1.fields.total_sequence_count = ProtoField.new("Total Sequence Count", "memx.memxequities.memo.sbe.v1.1.totalsequencecount", ftypes.UINT64, nil, nil, nil, "The count of messages that were sent on this stream")
@@ -487,7 +487,7 @@ memx_memxequities_memo_sbe_v1_1.cum_qty.dissect = function(buffer, offset, packe
 end
 
 -----------------------------------------------------------------------
--- Cust Order Capacity: Capacity of the customer placing the order.
+-- Cust Order Capacity: Capacity of the customer placing the order. Must always be '1'.
 
 memx_memxequities_memo_sbe_v1_1.cust_order_capacity = {}
 
@@ -575,7 +575,7 @@ memx_memxequities_memo_sbe_v1_1.cxl_rej_reason.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Cxl Rej Response To: Identifies the request that this cancel reject is responding to.
+-- Cxl Rej Response To: Type of request that this cancel reject is responding to.
 
 memx_memxequities_memo_sbe_v1_1.cxl_rej_response_to = {}
 
@@ -609,9 +609,8 @@ memx_memxequities_memo_sbe_v1_1.cxl_rej_response_to.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Display Method: Defines the replenishment size behavior for a reserve order. This should be MEMO
--- SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num
--- Req'd Description null for a fully displayed order.
+-- Display Method: Replenishment size behavior for a reserve order. This should be null for a fully
+-- displayed order.
 
 memx_memxequities_memo_sbe_v1_1.display_method = {}
 
@@ -655,8 +654,7 @@ memx_memxequities_memo_sbe_v1_1.display_method.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Display Min Incr: Defines the minimum increment to be used when calculating a random refresh of
--- DisplayQty.
+-- Display Min Incr: Minimum increment to be used when calculating a random refresh of DisplayQty.
 
 memx_memxequities_memo_sbe_v1_1.display_min_incr = {}
 
@@ -896,9 +894,8 @@ memx_memxequities_memo_sbe_v1_1.higher_than_price.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Last Liquidity Ind: Indicator denoting whether the referenced order removed liquidity from or
--- added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type
--- Tag Ref Num Req'd Description liquidity to the MEMX book.
+-- Last Liquidity Ind: Whether the referenced order removed liquidity from or added liquidity to the
+-- MEMX book.
 
 memx_memxequities_memo_sbe_v1_1.last_liquidity_ind = {}
 
@@ -1664,8 +1661,7 @@ memx_memxequities_memo_sbe_v1_1.ord_status.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Ord Type: Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25
--- Field Offset Length Type Tag Ref Num Req'd Description
+-- Ord Type: Type of the order.
 
 memx_memxequities_memo_sbe_v1_1.ord_type = {}
 
@@ -1700,7 +1696,7 @@ memx_memxequities_memo_sbe_v1_1.ord_type.dissect = function(buffer, offset, pack
 end
 
 -----------------------------------------------------------------------
--- Order Capacity: Designates the capacity of the firm placing the order.
+-- Order Capacity: Capacity of the firm placing the order.
 
 memx_memxequities_memo_sbe_v1_1.order_capacity = {}
 
@@ -2024,7 +2020,7 @@ memx_memxequities_memo_sbe_v1_1.peg_offset_value.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Peg Price Type: Defines the type of peg.
+-- Peg Price Type: Type of peg.
 
 memx_memxequities_memo_sbe_v1_1.peg_price_type = {}
 
@@ -2172,7 +2168,7 @@ memx_memxequities_memo_sbe_v1_1.replay_reject_code.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Reprice Behavior: Defines the reprice behavior when market is locked or crossed.
+-- Reprice Behavior: Reprice behavior when market is locked or crossed.
 
 memx_memxequities_memo_sbe_v1_1.reprice_behavior = {}
 
@@ -2213,8 +2209,8 @@ memx_memxequities_memo_sbe_v1_1.reprice_behavior.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Reprice Frequency: Defines the frequency of a reprice. If this tag is not sent then the order
--- will not be repriced.
+-- Reprice Frequency: Frequency of a reprice. If this tag is not sent then the order will not be
+-- repriced.
 
 memx_memxequities_memo_sbe_v1_1.reprice_frequency = {}
 
@@ -2258,7 +2254,7 @@ memx_memxequities_memo_sbe_v1_1.reprice_frequency.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Reserve Replenish Timing: Defines the replenishment timing behavior for a reserve order.
+-- Reserve Replenish Timing: Replenishment timing behavior for a reserve order.
 
 memx_memxequities_memo_sbe_v1_1.reserve_replenish_timing = {}
 
@@ -2364,8 +2360,8 @@ memx_memxequities_memo_sbe_v1_1.schema_id.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Self Trade Prevention: Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF)
--- value disables self trade prevention.
+-- Self Trade Prevention: Desired behavior in the event of a wash. The UINT8 Null (0xFF) value
+-- disables self trade prevention.
 
 memx_memxequities_memo_sbe_v1_1.self_trade_prevention = {}
 
@@ -2741,7 +2737,7 @@ memx_memxequities_memo_sbe_v1_1.template_id.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Time In Force: Defines the time during which an order is eligible for execution.
+-- Time In Force: Time during which an order is eligible for execution.
 
 memx_memxequities_memo_sbe_v1_1.time_in_force = {}
 
