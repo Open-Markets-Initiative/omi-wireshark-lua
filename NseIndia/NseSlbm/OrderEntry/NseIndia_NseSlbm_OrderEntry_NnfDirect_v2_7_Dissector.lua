@@ -83,7 +83,8 @@ omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.entry_date_time_utc = Prot
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.entry_date_time = ProtoField.new("Entry Date Time", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.entrydatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order was confirmed; zero on entry")
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.error_code = ProtoField.new("Error Code", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.errorcode", ftypes.INT16, nil, nil, nil, "Zero when the request succeeded, otherwise an Error Response follows")
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.error_message = ProtoField.new("Error Message", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.errormessage", ftypes.STRING, nil, nil, nil, "Error message describing the error")
-omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp = ProtoField.new("Exec Time Stamp", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.exectimestamp", ftypes.DOUBLE, nil, nil, nil, "Time the order was written to the order book; zero on sending")
+omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp_utc = ProtoField.new("Exec Time Stamp", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.exectimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the order was written to the order book; zero on sending")
+omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp = ProtoField.new("Exec Time Stamp", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.exectimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order was written to the order book; zero on sending")
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.fill_number = ProtoField.new("Fill Number", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.fillnumber", ftypes.INT32, nil, nil, nil, "Trade number")
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.fill_price = ProtoField.new("Fill Price", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.fillprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the order traded")
 omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.fill_qty = ProtoField.new("Fill Qty", "nseindia.nseslbm.orderentry.nnfdirect.v2.7.fillqty", ftypes.INT32, nil, nil, nil, "Traded volume")
@@ -1673,19 +1674,37 @@ nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.size = 8
 -- Parse: Exec Time Stamp
 nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.parse = TvbRange.float
 
--- Display: Exec Time Stamp
-nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.display = function(value)
-  return "Exec Time Stamp: "..string.format("%.0f", value)
-end
-
 -- Dissect: Exec Time Stamp
 nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.size
   local range = buffer(offset, length)
   local value = nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.parse(range)
-  local display = nseindia_nseslbm_orderentry_nnfdirect_v2_7.exec_time_stamp.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp
+  if nseindia_nseslbm_orderentry_nnfdirect_v2_7.timestamp_format == 3 then field = omi_nseindia_nseslbm_orderentry_nnfdirect_v2_7.fields.exec_time_stamp_utc end
+
+  -- Not a time: a nan, an infinity or a count past four bytes
+  if not (value >= 0 and value < 4294967296) then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Exec Time Stamp: "..value)
+    return offset + length, value
+  end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local total = math.floor(value * 1000000 + 0.5)
+  local seconds = total // 1000000 + 315532800
+  local micros = total % 1000000
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nseslbm_orderentry_nnfdirect_v2_7.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, micros * 1000))
+    item:set_text("Exec Time Stamp: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%06d", micros).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseslbm_orderentry_nnfdirect_v2_7.zone_offset, micros * 1000))
 
   return offset + length, value
 end

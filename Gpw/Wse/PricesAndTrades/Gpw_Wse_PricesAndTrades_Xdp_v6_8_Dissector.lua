@@ -86,7 +86,8 @@ omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_1 = ProtoField.new("Reserve
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "gpw.wse.pricesandtrades.xdp.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_5 = ProtoField.new("Reserved 5", "gpw.wse.pricesandtrades.xdp.v6.8.reserved5", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.scale_code = ProtoField.new("Scale Code", "gpw.wse.pricesandtrades.xdp.v6.8.scalecode", ftypes.UINT8, nil, nil, nil, "Applicable to ClosingPrice, AdjustedClosingPrice and AmountTraded")
-omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.pricesandtrades.xdp.v6.8.sendtime", ftypes.UINT32, nil, nil, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch trait represents, so the field carries no epoch and a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.wse.pricesandtrades.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.pricesandtrades.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.sending_indicator = ProtoField.new("Sending Indicator", "gpw.wse.pricesandtrades.xdp.v6.8.sendingindicator", ftypes.UINT16, nil, nil, nil, "Indicates the \"sending mode\"")
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.service_id = ProtoField.new("Service Id", "gpw.wse.pricesandtrades.xdp.v6.8.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here")
 omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.source_seq_num = ProtoField.new("Source Seq Num", "gpw.wse.pricesandtrades.xdp.v6.8.sourceseqnum", ftypes.UINT32, nil, nil, nil, "This field specifies the sequence number assigned by the source system to this message")
@@ -1643,9 +1644,8 @@ end
 
 -----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
--- trait represents, so the field carries no epoch and a reader resolves the absolute time against
--- the Sunday preceding the capture
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
+-- reader resolves the absolute time against the Sunday preceding the capture
 
 gpw_wse_pricesandtrades_xdp_v6_8.send_time = {}
 
@@ -1655,19 +1655,30 @@ gpw_wse_pricesandtrades_xdp_v6_8.send_time.size = 4
 -- Parse: Send Time
 gpw_wse_pricesandtrades_xdp_v6_8.send_time.parse = TvbRange.uint
 
--- Display: Send Time
-gpw_wse_pricesandtrades_xdp_v6_8.send_time.display = function(value)
-  return "Send Time: "..value
-end
-
 -- Dissect: Send Time
 gpw_wse_pricesandtrades_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
   local value = gpw_wse_pricesandtrades_xdp_v6_8.send_time.parse(range)
-  local display = gpw_wse_pricesandtrades_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time
+  if gpw_wse_pricesandtrades_xdp_v6_8.timestamp_format == 3 then field = omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time_utc end
+
+  -- The first Sunday of the unix epoch is the fourth of January 1970
+  local seconds = math.floor(value / 1000) + 259200
+  local nanos = (value % 1000) * 1000000
+
+  -- The week is the one that puts the count nearest the capture; a frame a file
+  -- handler read states no instant and keeps the first week
+  if packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+    if capture_time >= 86400 then
+      seconds = seconds + math.floor((capture_time - seconds) / 604800 + 0.5) * 604800
+    end
+  end
+
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

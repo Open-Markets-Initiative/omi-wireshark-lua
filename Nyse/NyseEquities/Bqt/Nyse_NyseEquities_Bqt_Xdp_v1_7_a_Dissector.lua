@@ -3396,7 +3396,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_through_exempt.display = function(value)
   end
 
   if value == "X" then
-    return "Trade Through Exempt: 611 Trade Through Exempt (X)"
+    return "Trade Through Exempt: 611 Trade through Exempt (X)"
   end
   if value == " " then
     return "Trade Through Exempt: Na (<whitespace>)"

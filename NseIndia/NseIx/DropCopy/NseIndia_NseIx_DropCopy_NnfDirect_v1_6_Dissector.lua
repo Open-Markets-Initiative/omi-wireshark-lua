@@ -210,7 +210,8 @@ omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.settlor_1 = ProtoField.new("Se
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.sl = ProtoField.new("Sl", "nseindia.nseix.dropcopy.nnfdirect.v1.6.sl", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "Stop loss")
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.solicitor_period = ProtoField.new("Solicitor Period", "nseindia.nseix.dropcopy.nnfdirect.v1.6.solicitorperiod", ftypes.INT16, nil, nil, nil, "Always zero")
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.solicitor_period_1 = ProtoField.new("Solicitor Period 1", "nseindia.nseix.dropcopy.nnfdirect.v1.6.solicitorperiod1", ftypes.INT16, nil, nil, nil, "Not used")
-omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time = ProtoField.new("Mkt Replay", "nseindia.nseix.dropcopy.nnfdirect.v1.6.spreadentrytime", ftypes.DOUBLE, nil, nil, nil, "Time the order entered the system, stamped at the host end")
+omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time_utc = ProtoField.new("Mkt Replay", "nseindia.nseix.dropcopy.nnfdirect.v1.6.spreadentrytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the order entered the system, stamped at the host end")
+omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time = ProtoField.new("Mkt Replay", "nseindia.nseix.dropcopy.nnfdirect.v1.6.spreadentrytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the order entered the system, stamped at the host end")
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.st_order_flags = ProtoField.new("St Order Flags", "nseindia.nseix.dropcopy.nnfdirect.v1.6.storderflags", ftypes.STRING, nil, nil, nil, "Attributes of the order")
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.start_alpha_1 = ProtoField.new("Start Alpha 1", "nseindia.nseix.dropcopy.nnfdirect.v1.6.startalpha1", ftypes.STRING, nil, nil, nil, "StartAlpha1")
 omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.stpc = ProtoField.new("Stpc", "nseindia.nseix.dropcopy.nnfdirect.v1.6.stpc", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Self trade prevention: zero cancels the order resulting in a self trade as per the exchange's default action, one cancels the active order resulting in the self trade")
@@ -4914,19 +4915,37 @@ nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.size = 8
 -- Parse: Spread Entry Time
 nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.parse = TvbRange.float
 
--- Display: Spread Entry Time
-nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.display = function(value)
-  return "Mkt Replay: "..string.format("%.0f", value)
-end
-
 -- Dissect: Spread Entry Time
 nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.size
   local range = buffer(offset, length)
   local value = nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.parse(range)
-  local display = nseindia_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time
+  if nseindia_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nseindia_nseix_dropcopy_nnfdirect_v1_6.fields.spread_entry_time_utc end
+
+  -- Not a time: a nan, an infinity or a count past four bytes
+  if not (value >= 0 and value < 4294967296) then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Mkt Replay: "..value)
+    return offset + length, value
+  end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local total = math.floor(value * 1000000 + 0.5)
+  local seconds = total // 1000000 + 315532800
+  local micros = total % 1000000
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, micros * 1000))
+    item:set_text("Mkt Replay: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%06d", micros).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nseix_dropcopy_nnfdirect_v1_6.zone_offset, micros * 1000))
 
   return offset + length, value
 end

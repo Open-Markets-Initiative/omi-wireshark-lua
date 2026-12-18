@@ -189,7 +189,8 @@ omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_expiry_date = ProtoField.new("Re
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_indicator = ProtoField.new("Repo Indicator", "qse.qsecash.marketdata.xdp.v2.6.repoindicator", ftypes.STRING, nil, nil, nil, "Indicates whether the security listed underlies any loan contracts, meaning it has been admitted to the Deferred Settlement system and/or to the lending market")
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.retransmission_indicator = ProtoField.new("Retransmission Indicator", "qse.qsecash.marketdata.xdp.v2.6.retransmissionindicator", ftypes.STRING, nil, nil, nil, "Indicates the status of the retransmission for the instance of the trading engine: 'B' Beginning of the retransmission 'E' End of the retransmission")
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.section_number = ProtoField.new("Section Number", "qse.qsecash.marketdata.xdp.v2.6.sectionnumber", ftypes.UINT8, nil, nil, nil, "Gives the section in which the security is in the Bulletin de la Cote Officielle. Used in Euronext only")
-omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time = ProtoField.new("Send Time", "qse.qsecash.marketdata.xdp.v2.6.sendtime", ftypes.UINT32, nil, nil, nil, "Timestamp in milliseconds indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch trait represents, so the field carries no epoch and a reader resolves the absolute time against the Sunday preceding the capture")
+omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time_utc = ProtoField.new("Send Time", "qse.qsecash.marketdata.xdp.v2.6.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in milliseconds indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time = ProtoField.new("Send Time", "qse.qsecash.marketdata.xdp.v2.6.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in milliseconds indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.sending_indicator = ProtoField.new("Sending Indicator", "qse.qsecash.marketdata.xdp.v2.6.sendingindicator", ftypes.UINT16, nil, nil, nil, "Indicate the \"sending mode\" that can be: 1 - Real Time 2 - Batch mode")
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.sequence_number = ProtoField.new("Sequence Number", "qse.qsecash.marketdata.xdp.v2.6.sequencenumber", ftypes.UINT16, nil, nil, nil, "Current sequence number message")
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.service_id = ProtoField.new("Service Id", "qse.qsecash.marketdata.xdp.v2.6.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Qatar Exchange production streams are 201 Equities All Data, 202 Equities Trades and Quotes, 204 Equities Orders, 207 Indices Composition and Values, 208 Off Exchange Trade Reporting Referential Data and 209 Off Exchange Trade Reporting Trade Reporting")
@@ -5567,9 +5568,8 @@ end
 
 -----------------------------------------------------------------------
 -- Send Time: Timestamp in milliseconds indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
--- trait represents, so the field carries no epoch and a reader resolves the absolute time against
--- the Sunday preceding the capture
+-- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
+-- reader resolves the absolute time against the Sunday preceding the capture
 
 qse_qsecash_marketdata_xdp_v2_6.send_time = {}
 
@@ -5579,19 +5579,30 @@ qse_qsecash_marketdata_xdp_v2_6.send_time.size = 4
 -- Parse: Send Time
 qse_qsecash_marketdata_xdp_v2_6.send_time.parse = TvbRange.uint
 
--- Display: Send Time
-qse_qsecash_marketdata_xdp_v2_6.send_time.display = function(value)
-  return "Send Time: "..value
-end
-
 -- Dissect: Send Time
 qse_qsecash_marketdata_xdp_v2_6.send_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.send_time.size
   local range = buffer(offset, length)
   local value = qse_qsecash_marketdata_xdp_v2_6.send_time.parse(range)
-  local display = qse_qsecash_marketdata_xdp_v2_6.send_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time
+  if qse_qsecash_marketdata_xdp_v2_6.timestamp_format == 3 then field = omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time_utc end
+
+  -- The first Sunday of the unix epoch is the fourth of January 1970
+  local seconds = math.floor(value / 1000) + 259200
+  local nanos = (value % 1000) * 1000000
+
+  -- The week is the one that puts the count nearest the capture; a frame a file
+  -- handler read states no instant and keeps the first week
+  if packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+    if capture_time >= 86400 then
+      seconds = seconds + math.floor((capture_time - seconds) / 604800 + 0.5) * 604800
+    end
+  end
+
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
