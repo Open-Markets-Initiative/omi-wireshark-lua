@@ -199,7 +199,10 @@ omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.continuous_book_clearing_price
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.lowpricecalculate", ftypes.DOUBLE)
+omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.pricecalculate", ftypes.DOUBLE)
+omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.price1calculate", ftypes.DOUBLE)
+omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.price2calculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.working_price_calculate = ProtoField.new("Working Price Calculate", "nyse.amexoptions.topfeed.pillar.v1.2.j.workingpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
@@ -216,7 +219,7 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_amexoptions_topfeed_pillar_v1_2_j.timestamp_format = 3
 
--- Ask Price Calculate format (true = decimal-scaled, false = raw mantissa)
+-- Prev Close Price Calculate format (true = decimal-scaled, false = raw mantissa)
 nyse_amexoptions_topfeed_pillar_v1_2_j.format_decimals = true
 
 
@@ -237,7 +240,7 @@ show.indexes = true
 show.sequences = true
 
 -- Register Nyse AmexOptions TopFeed Pillar 1.2.j Show Options
-omi_nyse_amexoptions_topfeed_pillar_v1_2_j.prefs.resolve_records = Pref.bool("Outright Series Index Mapping Message", show.records, "Cache records and resolve cross-packet lookups")
+omi_nyse_amexoptions_topfeed_pillar_v1_2_j.prefs.resolve_records = Pref.bool("Store Records", show.records, "Cache records and resolve cross-packet lookups")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_nyse_amexoptions_topfeed_pillar_v1_2_j.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
@@ -319,7 +322,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.data = function(packet)
   local key = nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.key(packet)
   local data = nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} }, outright_series_index_mapping_message = {} }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {}, outright_series_index_mapping_message = {} }
     nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.flows[key] = data
   end
   return data
@@ -2298,6 +2301,16 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.size = 1
 -- Parse: Price Scale Code
 nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.parse = TvbRange.uint
 
+-- Store: Price Scale Code
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = nil
+
+-- Generated: Price Scale Code
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.generated = function(value, range, packet, parent)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.display(value)
+  local price_scale_code = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
+end
+
 -- Display: Price Scale Code
 nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.labels = {
   [6] = "Price Scale Code: Low Priced Securities (6)",
@@ -3697,6 +3710,47 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.size = 4
 -- Parse: Symbol Index
 nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.parse = TvbRange.le_uint
 
+-- Lookup: Symbol Index
+nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup = function(buffer, offset, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.size
+  local range = buffer(offset, length)
+  local value = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.parse(range)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.current = nil
+    tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.symbol_index, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Symbol Index Mapping Message record
+  local record = nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current.symbol_index_mapping_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.current = record
+
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.symbol_index, range, value, display)
+
+  if record ~= nil then
+    if record.symbol ~= nil then
+      local entry_symbol = tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
+    end
+    if record.price_scale_code ~= nil then
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Symbol Index
 nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -4678,6 +4732,47 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.low_price_calculate.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
+-- Prev Close Price Calculate
+
+nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate = {}
+
+-- Display: Prev Close Price Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.display = function(value)
+  return "Prev Close Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Prev Close Price Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ stored_price_scale_code)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.prev_close_price_calculate, range, value, display)
+  local mantissa_display = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.prev_close_price, range, mantissa, mantissa_display)
+
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Prev Close Price Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexoptions_topfeed_pillar_v1_2_j.format_decimals then
+    local stored_price_scale_code = nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current
+
+    if stored_price_scale_code ~= nil then
+      return nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.composite(buffer, offset, stored_price_scale_code, packet, parent)
+    end
+  end
+
+  return nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_amexoptions_topfeed_pillar_v1_2_j.price_calculate = {}
@@ -4715,6 +4810,86 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.price_calculate.dissect = function(buffer
   end
 
   return nyse_amexoptions_topfeed_pillar_v1_2_j.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_amexoptions_topfeed_pillar_v1_2_j.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexoptions_topfeed_pillar_v1_2_j.format_decimals then
+    local record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexoptions_topfeed_pillar_v1_2_j.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexoptions_topfeed_pillar_v1_2_j.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_amexoptions_topfeed_pillar_v1_2_j.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexoptions_topfeed_pillar_v1_2_j.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexoptions_topfeed_pillar_v1_2_j.format_decimals then
+    local record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexoptions_topfeed_pillar_v1_2_j.price_2.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -5655,8 +5830,8 @@ end
 nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_amexoptions_topfeed_pillar_v1_2_j.source_id.dissect(buffer, index, packet, parent)
@@ -5713,8 +5888,8 @@ end
 nyse_amexoptions_topfeed_pillar_v1_2_j.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_amexoptions_topfeed_pillar_v1_2_j.source_id.dissect(buffer, index, packet, parent)
@@ -5947,8 +6122,8 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.complex_series_index_mapping_leg.fields =
     tree.set_generated(iteration)
   end
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Leg Ratio Qty: Binary
   index, leg_ratio_qty = nyse_amexoptions_topfeed_pillar_v1_2_j.leg_ratio_qty.dissect(buffer, index, packet, parent)
@@ -6184,6 +6359,13 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.outright_series_index_mapping_message.fie
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Contract Multiplier: Binary
   index, contract_multiplier = nyse_amexoptions_topfeed_pillar_v1_2_j.contract_multiplier.dissect(buffer, index, packet, parent)
 
@@ -6284,8 +6466,8 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.security_status_message.fields = function
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexoptions_topfeed_pillar_v1_2_j.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_seq_num.dissect(buffer, index, packet, parent)
@@ -6304,10 +6486,10 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.security_status_message.fields = function
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_amexoptions_topfeed_pillar_v1_2_j.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_amexoptions_topfeed_pillar_v1_2_j.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_amexoptions_topfeed_pillar_v1_2_j.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_amexoptions_topfeed_pillar_v1_2_j.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_amexoptions_topfeed_pillar_v1_2_j.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -6383,8 +6565,8 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_clear_message.fields = function(bu
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexoptions_topfeed_pillar_v1_2_j.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Next Source Seq Num: Binary
   index, next_source_seq_num = nyse_amexoptions_topfeed_pillar_v1_2_j.next_source_seq_num.dissect(buffer, index, packet, parent)
@@ -6470,6 +6652,13 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.fields = fun
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Security Type: ASCII
   index, security_type = nyse_amexoptions_topfeed_pillar_v1_2_j.security_type.dissect(buffer, index, packet, parent)
 
@@ -6477,7 +6666,7 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.fields = fun
   index, lot_size = nyse_amexoptions_topfeed_pillar_v1_2_j.lot_size.dissect(buffer, index, packet, parent)
 
   -- Prev Close Price: Binary
-  index, prev_close_price = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price.dissect(buffer, index, packet, parent)
+  index, prev_close_price = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Prev Close Volume: Binary
   index, prev_close_volume = nyse_amexoptions_topfeed_pillar_v1_2_j.prev_close_volume.dissect(buffer, index, packet, parent)
@@ -6507,6 +6696,17 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.symbol_index_mapping_message.fields = fun
     index, third_reserved_2 = nyse_amexoptions_topfeed_pillar_v1_2_j.third_reserved_2.dissect(buffer, index, packet, parent)
   else
     index = index + nyse_amexoptions_topfeed_pillar_v1_2_j.third_reserved_2.size
+  end
+
+  -- Cache Symbol Index Mapping Message record by symbol_index
+  if show.records and not packet.visited then
+    nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current.symbol_index_mapping_message[symbol_index] = {
+      record_frame = packet.number,
+      record_previous = nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current.symbol_index_mapping_message[symbol_index],
+      symbol_index = symbol_index,
+      symbol = symbol,
+      price_scale_code = price_scale_code,
+    }
   end
 
   return index
@@ -6995,8 +7195,10 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.packet.dissect = function(buffer, packet,
   if not packet.visited then
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
@@ -7007,8 +7209,10 @@ nyse_amexoptions_topfeed_pillar_v1_2_j.packet.dissect = function(buffer, packet,
   end
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
+  nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
+  nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = data.source_time.frames[packet.number]
@@ -7040,6 +7244,7 @@ end
 -- Initialize Dissector
 function omi_nyse_amexoptions_topfeed_pillar_v1_2_j.init()
   nyse_amexoptions_topfeed_pillar_v1_2_j.source_time.current = nil
+  nyse_amexoptions_topfeed_pillar_v1_2_j.price_scale_code.current = nil
   nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.current = nil
   nyse_amexoptions_topfeed_pillar_v1_2_j.conversation.flows = {}
 end

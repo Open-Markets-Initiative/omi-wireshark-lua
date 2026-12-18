@@ -54,7 +54,8 @@ omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.executed_quantity = ProtoField
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.execution_id = ProtoField.new("Execution Id", "jse.itac.basicnativetrading.ntgi.v4.05.executionid", ftypes.STRING, nil, nil, nil, "Unique Identifier of the Execution Report")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.execution_instruction = ProtoField.new("Execution Instruction", "jse.itac.basicnativetrading.ntgi.v4.05.executioninstruction", ftypes.INT8, nil, nil, nil, "Whether the order is included in the end of day volume auction uncross")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.execution_type = ProtoField.new("Execution Type", "jse.itac.basicnativetrading.ntgi.v4.05.executiontype", ftypes.STRING, nil, nil, nil, "Execution Type of the order")
-omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time = ProtoField.new("Expire Time", "jse.itac.basicnativetrading.ntgi.v4.05.expiretime", ftypes.STRING, nil, nil, nil, "Date and time the order expires on")
+omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time_utc = ProtoField.new("Expire Time", "jse.itac.basicnativetrading.ntgi.v4.05.expiretime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time the order expires on")
+omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time = ProtoField.new("Expire Time", "jse.itac.basicnativetrading.ntgi.v4.05.expiretime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time the order expires on")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.firm_list = ProtoField.new("Firm List", "jse.itac.basicnativetrading.ntgi.v4.05.firmlist", ftypes.STRING, nil, nil, nil, "Pipe separated list of firms that the announcement should be sent to")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.headline = ProtoField.new("Headline", "jse.itac.basicnativetrading.ntgi.v4.05.headline", ftypes.STRING, nil, nil, nil, "Headline or subject of market operations announcement")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.indicator_flags = ProtoField.new("Indicator Flags", "jse.itac.basicnativetrading.ntgi.v4.05.indicatorflags", ftypes.STRING, nil, nil, nil, "Aggressor or passive side of the trade")
@@ -78,7 +79,8 @@ omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.order_status = ProtoField.new(
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.order_sub_type = ProtoField.new("Order Sub Type", "jse.itac.basicnativetrading.ntgi.v4.05.ordersubtype", ftypes.UINT8, nil, nil, nil, "Whether the order is a pegged order")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.order_type = ProtoField.new("Order Type", "jse.itac.basicnativetrading.ntgi.v4.05.ordertype", ftypes.UINT8, nil, nil, nil, "Type of the order")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_client_order_id = ProtoField.new("Orig Client Order Id", "jse.itac.basicnativetrading.ntgi.v4.05.origclientorderid", ftypes.STRING, nil, nil, nil, "Client specified identifier of the order being cancelled")
-omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time = ProtoField.new("Orig Time", "jse.itac.basicnativetrading.ntgi.v4.05.origtime", ftypes.STRING, nil, nil, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
+omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time_utc = ProtoField.new("Orig Time", "jse.itac.basicnativetrading.ntgi.v4.05.origtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
+omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time = ProtoField.new("Orig Time", "jse.itac.basicnativetrading.ntgi.v4.05.origtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.original_client_order_id = ProtoField.new("Original Client Order Id", "jse.itac.basicnativetrading.ntgi.v4.05.originalclientorderid", ftypes.STRING, nil, nil, nil, "Client specified identifier of the order being amended")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.partition_id = ProtoField.new("Partition Id", "jse.itac.basicnativetrading.ntgi.v4.05.partitionid", ftypes.UINT8, nil, nil, nil, "Identity of the matching partition the request relates to")
 omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.password = ProtoField.new("Password", "jse.itac.basicnativetrading.ntgi.v4.05.password", ftypes.STRING, nil, nil, nil, "Password assigned to the Interface User ID (CompID)")
@@ -940,42 +942,39 @@ jse_itac_basicnativetrading_ntgi_v4_05.expire_time = {}
 -- Size: Expire Time
 jse_itac_basicnativetrading_ntgi_v4_05.expire_time.size = 17
 
--- Display: Expire Time
-jse_itac_basicnativetrading_ntgi_v4_05.expire_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Expire Time: No Value"
-  end
-
-  return "Expire Time: "..value
-end
-
 -- Dissect: Expire Time
 jse_itac_basicnativetrading_ntgi_v4_05.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetrading_ntgi_v4_05.expire_time.size
   local range = buffer(offset, length)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- The preference picks the field declared in its time base
+  local field = omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time_utc
+  if jse_itac_basicnativetrading_ntgi_v4_05.timestamp_format == 2 then field = omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time end
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second = text:match("^(%d%d%d%d)(%d%d)(%d%d)%-(%d%d):(%d%d):(%d%d)$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Expire Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  local display = jse_itac_basicnativetrading_ntgi_v4_05.expire_time.display(value, buffer, offset, packet, parent)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Expire Time: No Value"
-  end
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
-  tree.add(parent, omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.expire_time, range, value, display)
-
-  return offset + length, value
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -1817,42 +1816,39 @@ jse_itac_basicnativetrading_ntgi_v4_05.orig_time = {}
 -- Size: Orig Time
 jse_itac_basicnativetrading_ntgi_v4_05.orig_time.size = 24
 
--- Display: Orig Time
-jse_itac_basicnativetrading_ntgi_v4_05.orig_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Orig Time: No Value"
-  end
-
-  return "Orig Time: "..value
-end
-
 -- Dissect: Orig Time
 jse_itac_basicnativetrading_ntgi_v4_05.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetrading_ntgi_v4_05.orig_time.size
   local range = buffer(offset, length)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- The preference picks the field declared in its time base
+  local field = omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time_utc
+  if jse_itac_basicnativetrading_ntgi_v4_05.timestamp_format == 2 then field = omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time end
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)(%d%d)(%d%d)%-(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Orig Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  local display = jse_itac_basicnativetrading_ntgi_v4_05.orig_time.display(value, buffer, offset, packet, parent)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Orig Time: No Value"
-  end
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
-  tree.add(parent, omi_jse_itac_basicnativetrading_ntgi_v4_05.fields.orig_time, range, value, display)
-
-  return offset + length, value
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

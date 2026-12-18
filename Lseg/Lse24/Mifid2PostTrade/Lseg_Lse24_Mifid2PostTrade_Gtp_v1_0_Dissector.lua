@@ -81,7 +81,8 @@ omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.pt_algo_trade = ProtoField.new("P
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.pt_amendment_flag = ProtoField.new("Pt Amendment Flag", "lseg.lse24.mifid2posttrade.gtp.v1.0.ptamendmentflag", ftypes.STRING, nil, nil, nil, "Trade amendment flag.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.pt_cancellation_flag = ProtoField.new("Pt Cancellation Flag", "lseg.lse24.mifid2posttrade.gtp.v1.0.ptcancellationflag", ftypes.STRING, nil, nil, nil, "Trade cancellation flag.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.pt_ref_price_waiver_flag = ProtoField.new("Pt Ref Price Waiver Flag", "lseg.lse24.mifid2posttrade.gtp.v1.0.ptrefpricewaiverflag", ftypes.STRING, nil, nil, nil, "Not Applicable to LSE.")
-omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.publicationdateandtime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was published.")
+omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time_utc = ProtoField.new("Publication Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.publicationdateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was published.")
+omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.publicationdateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was published.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.reference_price_indicator = ProtoField.new("Reference Price Indicator", "lseg.lse24.mifid2posttrade.gtp.v1.0.referencepriceindicator", ftypes.STRING, nil, nil, nil, "Indicates whether the trade was a reference price trade.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.reserved_1 = ProtoField.new("Reserved 1", "lseg.lse24.mifid2posttrade.gtp.v1.0.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.reserved_12 = ProtoField.new("Reserved 12", "lseg.lse24.mifid2posttrade.gtp.v1.0.reserved12", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
@@ -102,7 +103,8 @@ omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.tick_id = ProtoField.new("Tick Id
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.timestamp_utc = ProtoField.new("Timestamp", "lseg.lse24.mifid2posttrade.gtp.v1.0.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was generated.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.timestamp = ProtoField.new("Timestamp", "lseg.lse24.mifid2posttrade.gtp.v1.0.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was generated.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradequalifier", ftypes.STRING, nil, nil, nil, "Qualifier of the trade.")
-omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time = ProtoField.new("Trading Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingdateandtime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was executed/agreed upon. If a trade is cancelled or amended, this field will contain the Trading Date and Time of the original trade.")
+omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time_utc = ProtoField.new("Trading Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingdateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was executed/agreed upon. If a trade is cancelled or amended, this field will contain the Trading Date and Time of the original trade.")
+omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time = ProtoField.new("Trading Date And Time", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingdateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was executed/agreed upon. If a trade is cancelled or amended, this field will contain the Trading Date and Time of the original trade.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_mode = ProtoField.new("Trading Mode", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingmode", ftypes.STRING, nil, nil, nil, "Trading mode the trade was executed under.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_status = ProtoField.new("Trading Status", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingstatus", ftypes.STRING, nil, nil, nil, "Current trading status of the instrument.")
 omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_system = ProtoField.new("Trading System", "lseg.lse24.mifid2posttrade.gtp.v1.0.tradingsystem", ftypes.STRING, nil, nil, nil, "Not Applicable to LSE")
@@ -1946,31 +1948,39 @@ lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time = {}
 -- Size: Publication Date And Time
 lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time.size = 30
 
--- Display: Publication Date And Time
-lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Publication Date And Time: No Value"
-  end
-
-  return "Publication Date And Time: "..value
-end
-
 -- Dissect: Publication Date And Time
 lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_lse24_mifid2posttrade_gtp_v1_0.publication_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Publication Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time_utc
+  if lseg_lse24_mifid2posttrade_gtp_v1_0.timestamp_format == 2 then field = omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.publication_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction)
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -2622,31 +2632,39 @@ lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time = {}
 -- Size: Trading Date And Time
 lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time.size = 30
 
--- Display: Trading Date And Time
-lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Trading Date And Time: No Value"
-  end
-
-  return "Trading Date And Time: "..value
-end
-
 -- Dissect: Trading Date And Time
 lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_lse24_mifid2posttrade_gtp_v1_0.trading_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Trading Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time_utc
+  if lseg_lse24_mifid2posttrade_gtp_v1_0.timestamp_format == 2 then field = omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Trading Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_lse24_mifid2posttrade_gtp_v1_0.fields.trading_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction)
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

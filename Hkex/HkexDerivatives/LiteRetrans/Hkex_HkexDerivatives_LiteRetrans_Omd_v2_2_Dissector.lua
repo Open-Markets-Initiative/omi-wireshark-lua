@@ -190,6 +190,16 @@ omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.vcm_trigger = ProtoField.ne
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.book_entry_index = ProtoField.new("Book Entry Index", "hkex.hkexderivatives.literetrans.omd.v2.2.bookentryindex", ftypes.UINT16)
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.content_index = ProtoField.new("Content Index", "hkex.hkexderivatives.literetrans.omd.v2.2.contentindex", ftypes.UINT16)
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.message_index = ProtoField.new("Message Index", "hkex.hkexderivatives.literetrans.omd.v2.2.messageindex", ftypes.UINT16)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_calculated_opening_price = ProtoField.new("Scaled Calculated Opening Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledcalculatedopeningprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_high_price = ProtoField.new("Scaled High Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledhighprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_instrument_contract_size = ProtoField.new("Scaled Instrument Contract Size", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledinstrumentcontractsize", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_instrument_price_quotation_factor = ProtoField.new("Scaled Instrument Price Quotation Factor", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledinstrumentpricequotationfactor", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_last_price = ProtoField.new("Scaled Last Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledlastprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_low_price = ProtoField.new("Scaled Low Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledlowprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_open_price = ProtoField.new("Scaled Open Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledopenprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_price = ProtoField.new("Scaled Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_settlement_price = ProtoField.new("Scaled Settlement Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledsettlementprice", ftypes.DOUBLE)
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "hkex.hkexderivatives.literetrans.omd.v2.2.scaledstrikeprice", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -212,6 +222,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 hkex_hkexderivatives_literetrans_omd_v2_2.timestamp_format = 3
 
+-- Scaled Price format (true = decimal-scaled, false = raw mantissa)
+hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -220,6 +233,7 @@ hkex_hkexderivatives_literetrans_omd_v2_2.timestamp_format = 3
 local show = {}
 
 -- Hkex HkexDerivatives LiteRetrans Omd 2.2 Element Dissection Options
+show.records = true
 show.application_messages = true
 show.repeating_groups = true
 show.structs = true
@@ -228,12 +242,14 @@ show.padding = false
 show.indexes = true
 
 -- Register Hkex HkexDerivatives LiteRetrans Omd 2.2 Show Options
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.resolve_records = Pref.bool("Store Records", show.records, "Cache records and resolve cross-packet lookups")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -241,6 +257,9 @@ omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.timestamp_format = Pref.enum
 function omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.resolve_records then
+    show.records = omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.resolve_records
+  end
   if show.application_messages ~= omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_application_messages then
     show.application_messages = omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_application_messages
   end
@@ -258,6 +277,9 @@ function omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs_changed()
   end
   if show.indexes ~= omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_indexes then
     show.indexes = omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.show_indexes
+  end
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals ~= omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.format_decimals then
+    hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals = omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.format_decimals
   end
   if hkex_hkexderivatives_literetrans_omd_v2_2.timestamp_format ~= omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.timestamp_format then
     hkex_hkexderivatives_literetrans_omd_v2_2.timestamp_format = omi_hkex_hkexderivatives_literetrans_omd_v2_2.prefs.timestamp_format
@@ -277,6 +299,16 @@ local tree = {
   append_text = TreeItem.append_text,
   set_generated = TreeItem.set_generated,
 }
+
+
+-----------------------------------------------------------------------
+-- Protocol Conversation State
+-----------------------------------------------------------------------
+
+-- Record caches every conversation of the capture reads
+hkex_hkexderivatives_literetrans_omd_v2_2.captured = {}
+hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition = {}
+hkex_hkexderivatives_literetrans_omd_v2_2.captured.instrument_definition = {}
 
 
 -----------------------------------------------------------------------
@@ -1669,6 +1701,51 @@ hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.size = 4
 -- Parse: Instrument Class Key
 hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.parse = TvbRange.le_uint
 
+-- Lookup: Instrument Class Key
+hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.lookup = function(buffer, offset, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.size
+  local range = buffer(offset, length)
+  local value = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.parse(range)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current = nil
+    tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.instrument_class_key, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Class Definition record
+  local record = hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current = record
+
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.instrument_class_key, range, value, display)
+
+  if record ~= nil then
+    if record.decimal_in_strike_price ~= nil then
+      local entry_decimal_in_strike_price = tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.decimal_in_strike_price, record.decimal_in_strike_price)
+      tree.set_generated(entry_decimal_in_strike_price)
+    end
+    if record.decimal_in_price ~= nil then
+      local entry_decimal_in_price = tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.decimal_in_price, record.decimal_in_price)
+      tree.set_generated(entry_decimal_in_price)
+    end
+    if record.decimal_in_contract_size ~= nil then
+      local entry_decimal_in_contract_size = tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.decimal_in_contract_size, record.decimal_in_contract_size)
+      tree.set_generated(entry_decimal_in_contract_size)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Instrument Class Key
 hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.display = function(value)
   return "Instrument Class Key: "..value
@@ -2570,6 +2647,61 @@ hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.size = 4
 
 -- Parse: Orderbook Id
 hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.parse = TvbRange.le_uint
+
+-- Lookup: Orderbook Id
+hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup = function(buffer, offset, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.size
+  local range = buffer(offset, length)
+  local value = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.parse(range)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.current = nil
+    hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current = nil
+    tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.orderbook_id, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Instrument Definition record
+  local record = hkex_hkexderivatives_literetrans_omd_v2_2.captured.instrument_definition[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.current = record
+
+  -- Reach Class Definition record through the Instrument Class Key it keeps
+  local through = nil
+  if record ~= nil then
+    through = hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition[record.instrument_class_key]
+  end
+  while through ~= nil and through.record_frame > packet.number do
+    through = through.record_previous
+  end
+  hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current = through
+  if record ~= nil and record.symbol ~= nil then
+    display = "Orderbook Id: " .. tostring(record.symbol) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.orderbook_id, range, value, display)
+
+  if record ~= nil then
+    if record.symbol ~= nil then
+      local entry_symbol = tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
+    end
+    if record.instrument_class_key ~= nil then
+      local entry_instrument_class_key = tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.instrument_class_key, record.instrument_class_key)
+      tree.set_generated(entry_instrument_class_key)
+    end
+  end
+
+  return offset + length, value, record
+end
 
 -- Display: Orderbook Id
 hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.display = function(value)
@@ -3769,6 +3901,476 @@ hkex_hkexderivatives_literetrans_omd_v2_2.vcm_upper_price.dissect = function(buf
   return offset + length, value
 end
 
+-----------------------------------------------------------------------
+-- Scaled Calculated Opening Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price = {}
+
+-- Display: Scaled Calculated Opening Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.display = function(value)
+  return "Scaled Calculated Opening Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Calculated Opening Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_calculated_opening_price, range, 0/0, "Scaled Calculated Opening Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.calculated_opening_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_calculated_opening_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.calculated_opening_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Calculated Opening Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled High Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price = {}
+
+-- Display: Scaled High Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.display = function(value)
+  return "Scaled High Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled High Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.high_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_high_price, range, 0/0, "Scaled High Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.high_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.high_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_high_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.high_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.high_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled High Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.high_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Instrument Contract Size
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size = {}
+
+-- Display: Scaled Instrument Contract Size
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.display = function(value)
+  return "Scaled Instrument Contract Size: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Instrument Contract Size
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_contract_size.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.decimal_in_contract_size)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_instrument_contract_size, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_contract_size.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.instrument_contract_size, range, mantissa, mantissa_display)
+
+  local decimal_in_contract_size_entry = tree.add(field_tree, "Decimal In Contract Size: " .. tostring(record.decimal_in_contract_size))
+  tree.set_generated(decimal_in_contract_size_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Instrument Contract Size
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_contract_size ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.instrument_contract_size.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Instrument Price Quotation Factor
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor = {}
+
+-- Display: Scaled Instrument Price Quotation Factor
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.display = function(value)
+  return "Scaled Instrument Price Quotation Factor: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Instrument Price Quotation Factor
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_price_quotation_factor.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.decimal_in_contract_size)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_instrument_price_quotation_factor, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_price_quotation_factor.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.instrument_price_quotation_factor, range, mantissa, mantissa_display)
+
+  local decimal_in_contract_size_entry = tree.add(field_tree, "Decimal In Contract Size: " .. tostring(record.decimal_in_contract_size))
+  tree.set_generated(decimal_in_contract_size_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Instrument Price Quotation Factor
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_contract_size ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.instrument_price_quotation_factor.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Last Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price = {}
+
+-- Display: Scaled Last Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.display = function(value)
+  return "Scaled Last Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Last Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.last_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_last_price, range, 0/0, "Scaled Last Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.last_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.last_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_last_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.last_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.last_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Last Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.last_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Low Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price = {}
+
+-- Display: Scaled Low Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.display = function(value)
+  return "Scaled Low Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Low Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.low_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_low_price, range, 0/0, "Scaled Low Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.low_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.low_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_low_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.low_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.low_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Low Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.low_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Open Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price = {}
+
+-- Display: Scaled Open Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.display = function(value)
+  return "Scaled Open Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Open Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.open_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_open_price, range, 0/0, "Scaled Open Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.open_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.open_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_open_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.open_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.open_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Open Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.open_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price = {}
+
+-- Display: Scaled Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Settlement Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price = {}
+
+-- Display: Scaled Settlement Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.display = function(value)
+  return "Scaled Settlement Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Settlement Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.settlement_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+
+  if mantissa == Int64(0x00000000, 0x80000000) then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_settlement_price, range, 0/0, "Scaled Settlement Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.settlement_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.settlement_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_settlement_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.settlement_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.settlement_price, range, mantissa, mantissa_display)
+
+  local decimal_in_price_entry = tree.add(field_tree, "Decimal In Price: " .. tostring(record.decimal_in_price))
+  tree.set_generated(decimal_in_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Settlement Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.settlement_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Strike Price
+
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price = {}
+
+-- Display: Scaled Strike Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.display = function(value)
+  return "Scaled Strike Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Strike Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_literetrans_omd_v2_2.strike_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int64()
+  local value = mantissa:tonumber() / (10 ^ record.decimal_in_strike_price)
+  local display = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.scaled_strike_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_literetrans_omd_v2_2.strike_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_literetrans_omd_v2_2.fields.strike_price, range, mantissa, mantissa_display)
+
+  local decimal_in_strike_price_entry = tree.add(field_tree, "Decimal In Strike Price: " .. tostring(record.decimal_in_strike_price))
+  tree.set_generated(decimal_in_strike_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Strike Price
+hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_literetrans_omd_v2_2.format_decimals then
+    local record = hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.current
+    if record ~= nil and record.decimal_in_strike_price ~= nil then
+      return hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_literetrans_omd_v2_2.strike_price.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Hkex HkexDerivatives LiteRetrans Omd 2.2
@@ -3800,23 +4402,23 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.trade_statistics_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Last Price: Int64
-  index, last_price = hkex_hkexderivatives_literetrans_omd_v2_2.last_price.dissect(buffer, index, packet, parent)
+  index, last_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_last_price.dissect(buffer, index, packet, parent)
 
   -- Session: Uint8
   index, session = hkex_hkexderivatives_literetrans_omd_v2_2.session.dissect(buffer, index, packet, parent)
 
   -- Open Price: Int64
-  index, open_price = hkex_hkexderivatives_literetrans_omd_v2_2.open_price.dissect(buffer, index, packet, parent)
+  index, open_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_open_price.dissect(buffer, index, packet, parent)
 
   -- High Price: Int64
-  index, high_price = hkex_hkexderivatives_literetrans_omd_v2_2.high_price.dissect(buffer, index, packet, parent)
+  index, high_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_high_price.dissect(buffer, index, packet, parent)
 
   -- Low Price: Int64
-  index, low_price = hkex_hkexderivatives_literetrans_omd_v2_2.low_price.dissect(buffer, index, packet, parent)
+  index, low_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_low_price.dissect(buffer, index, packet, parent)
 
   -- Trade Report Volume: Uint64
   index, trade_report_volume = hkex_hkexderivatives_literetrans_omd_v2_2.trade_report_volume.dissect(buffer, index, packet, parent)
@@ -3875,8 +4477,8 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.thm_trigger.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Instrument Class Key: Uint32
-  index, instrument_class_key = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.dissect(buffer, index, packet, parent)
+  -- Instrument Class Key: Uint32 (record lookup)
+  index, instrument_class_key, instrument_class_key_record = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.lookup(buffer, index, packet, parent)
 
   -- Market: Uint16
   index, market = hkex_hkexderivatives_literetrans_omd_v2_2.market.dissect(buffer, index, packet, parent)
@@ -3942,8 +4544,8 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.vcm_trigger.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Cooling Off Start Time: Uint64
   index, cooling_off_start_time = hkex_hkexderivatives_literetrans_omd_v2_2.cooling_off_start_time.dissect(buffer, index, packet, parent)
@@ -4013,8 +4615,8 @@ hkex_hkexderivatives_literetrans_omd_v2_2.commodity_and_class_status.fields = fu
   -- Commodity Code: Uint32
   index, commodity_code = hkex_hkexderivatives_literetrans_omd_v2_2.commodity_code.dissect(buffer, index, packet, parent)
 
-  -- Instrument Class Key: Uint32
-  index, instrument_class_key = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.dissect(buffer, index, packet, parent)
+  -- Instrument Class Key: Uint32 (record lookup)
+  index, instrument_class_key, instrument_class_key_record = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.lookup(buffer, index, packet, parent)
 
   -- Suspended: String
   index, suspended = hkex_hkexderivatives_literetrans_omd_v2_2.suspended.dissect(buffer, index, packet, parent)
@@ -4069,8 +4671,8 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.instrument_status.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Suspension Indicator: Uint8
   index, suspension_indicator = hkex_hkexderivatives_literetrans_omd_v2_2.suspension_indicator.dissect(buffer, index, packet, parent)
@@ -4139,8 +4741,8 @@ hkex_hkexderivatives_literetrans_omd_v2_2.market_status.fields = function(buffer
   -- State Level: String
   index, state_level = hkex_hkexderivatives_literetrans_omd_v2_2.state_level.dissect(buffer, index, packet, parent)
 
-  -- Instrument Class Key: Uint32
-  index, instrument_class_key = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.dissect(buffer, index, packet, parent)
+  -- Instrument Class Key: Uint32 (record lookup)
+  index, instrument_class_key, instrument_class_key_record = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.lookup(buffer, index, packet, parent)
 
   -- Market: Uint16
   index, market = hkex_hkexderivatives_literetrans_omd_v2_2.market.dissect(buffer, index, packet, parent)
@@ -4569,8 +5171,8 @@ hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.fields = functio
   -- Symbol: String
   index, symbol = hkex_hkexderivatives_literetrans_omd_v2_2.symbol.dissect(buffer, index, packet, parent)
 
-  -- Instrument Class Key: Uint32
-  index, instrument_class_key = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.dissect(buffer, index, packet, parent)
+  -- Instrument Class Key: Uint32 (record lookup)
+  index, instrument_class_key, instrument_class_key_record = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_class_key.lookup(buffer, index, packet, parent)
 
   -- Exchange: Uint16
   index, exchange = hkex_hkexderivatives_literetrans_omd_v2_2.exchange.dissect(buffer, index, packet, parent)
@@ -4591,7 +5193,7 @@ hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.fields = functio
   index, last_trading_date = hkex_hkexderivatives_literetrans_omd_v2_2.last_trading_date.dissect(buffer, index, packet, parent)
 
   -- Strike Price: Int64
-  index, strike_price = hkex_hkexderivatives_literetrans_omd_v2_2.strike_price.dissect(buffer, index, packet, parent)
+  index, strike_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_strike_price.dissect(buffer, index, packet, parent)
 
   -- Filler 3: String
   if show.padding then
@@ -4625,10 +5227,10 @@ hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.fields = functio
   index, put_or_call = hkex_hkexderivatives_literetrans_omd_v2_2.put_or_call.dissect(buffer, index, packet, parent)
 
   -- Instrument Contract Size: Int32
-  index, instrument_contract_size = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_contract_size.dissect(buffer, index, packet, parent)
+  index, instrument_contract_size = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_contract_size.dissect(buffer, index, packet, parent)
 
   -- Instrument Price Quotation Factor: Int32
-  index, instrument_price_quotation_factor = hkex_hkexderivatives_literetrans_omd_v2_2.instrument_price_quotation_factor.dissect(buffer, index, packet, parent)
+  index, instrument_price_quotation_factor = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_instrument_price_quotation_factor.dissect(buffer, index, packet, parent)
 
   -- Number Of Legs: Uint8
   index, number_of_legs = hkex_hkexderivatives_literetrans_omd_v2_2.number_of_legs.dissect(buffer, index, packet, parent)
@@ -4647,6 +5249,17 @@ hkex_hkexderivatives_literetrans_omd_v2_2.instrument_definition.fields = functio
     index, filler_4 = hkex_hkexderivatives_literetrans_omd_v2_2.filler_4.dissect(buffer, index, packet, parent)
   else
     index = index + hkex_hkexderivatives_literetrans_omd_v2_2.filler_4.size
+  end
+
+  -- Cache Instrument Definition record by orderbook_id
+  if show.records and not packet.visited then
+    hkex_hkexderivatives_literetrans_omd_v2_2.captured.instrument_definition[orderbook_id] = {
+      record_frame = packet.number,
+      record_previous = hkex_hkexderivatives_literetrans_omd_v2_2.captured.instrument_definition[orderbook_id],
+      orderbook_id = orderbook_id,
+      symbol = symbol,
+      instrument_class_key = instrument_class_key,
+    }
   end
 
   return index
@@ -4773,6 +5386,18 @@ hkex_hkexderivatives_literetrans_omd_v2_2.class_definition.fields = function(buf
     index, filler_7 = hkex_hkexderivatives_literetrans_omd_v2_2.filler_7.dissect(buffer, index, packet, parent)
   else
     index = index + hkex_hkexderivatives_literetrans_omd_v2_2.filler_7.size
+  end
+
+  -- Cache Class Definition record by instrument_class_key
+  if show.records and not packet.visited then
+    hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition[instrument_class_key] = {
+      record_frame = packet.number,
+      record_previous = hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition[instrument_class_key],
+      instrument_class_key = instrument_class_key,
+      decimal_in_strike_price = decimal_in_strike_price,
+      decimal_in_price = decimal_in_price,
+      decimal_in_contract_size = decimal_in_contract_size,
+    }
   end
 
   return index
@@ -4904,8 +5529,8 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.quote_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Quote Quantity: Int32
   index, quote_quantity = hkex_hkexderivatives_literetrans_omd_v2_2.quote_quantity.dissect(buffer, index, packet, parent)
@@ -4974,11 +5599,11 @@ hkex_hkexderivatives_literetrans_omd_v2_2.open_interest_message.fields = functio
     index = index + hkex_hkexderivatives_literetrans_omd_v2_2.filler_6.size
   end
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Settlement Price: Int64
-  index, settlement_price = hkex_hkexderivatives_literetrans_omd_v2_2.settlement_price.dissect(buffer, index, packet, parent)
+  index, settlement_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_settlement_price.dissect(buffer, index, packet, parent)
 
   -- Gross Oi: Int32
   index, gross_oi = hkex_hkexderivatives_literetrans_omd_v2_2.gross_oi.dissect(buffer, index, packet, parent)
@@ -5202,11 +5827,11 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Calculated Opening Price: Int64
-  index, calculated_opening_price = hkex_hkexderivatives_literetrans_omd_v2_2.calculated_opening_price.dissect(buffer, index, packet, parent)
+  index, calculated_opening_price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_calculated_opening_price.dissect(buffer, index, packet, parent)
 
   -- Filler 4: 4 Byte
   if show.padding then
@@ -5277,7 +5902,7 @@ hkex_hkexderivatives_literetrans_omd_v2_2.book_entry.fields = function(buffer, o
   index, aggregate_imp_quantity = hkex_hkexderivatives_literetrans_omd_v2_2.aggregate_imp_quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Int64
-  index, price = hkex_hkexderivatives_literetrans_omd_v2_2.price.dissect(buffer, index, packet, parent)
+  index, price = hkex_hkexderivatives_literetrans_omd_v2_2.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Number Of Orders: Uint16
   index, number_of_orders = hkex_hkexderivatives_literetrans_omd_v2_2.number_of_orders.dissect(buffer, index, packet, parent)
@@ -5351,8 +5976,8 @@ end
 hkex_hkexderivatives_literetrans_omd_v2_2.aggregate_order_book_update_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_literetrans_omd_v2_2.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Filler 3: String
   if show.padding then
@@ -5700,6 +6325,8 @@ end
 
 -- Initialize Dissector
 function omi_hkex_hkexderivatives_literetrans_omd_v2_2.init()
+  hkex_hkexderivatives_literetrans_omd_v2_2.captured.class_definition = {}
+  hkex_hkexderivatives_literetrans_omd_v2_2.captured.instrument_definition = {}
 end
 
 -- Dissector for Hkex HkexDerivatives LiteRetrans Omd 2.2

@@ -78,7 +78,8 @@ omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.previous_days_closing_price =
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.price = ProtoField.new("Price", "lseg.turquoise.mifid2pretrade.gtp.v26.3.price", ftypes.DOUBLE, nil, nil, nil, "For continuous trading, a price of orders aggregated at a given price level. For periodic auctions, the price at which the auction trading system would best satisfy its trading algorithm. Will be set to 0 (zero) when the order book is cleared or the indicative auction price is reset.")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.price_currency = ProtoField.new("Price Currency", "lseg.turquoise.mifid2pretrade.gtp.v26.3.pricecurrency", ftypes.STRING, nil, nil, nil, "Major currency unit in which the price is expressed")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.price_notation = ProtoField.new("Price Notation", "lseg.turquoise.mifid2pretrade.gtp.v26.3.pricenotation", ftypes.STRING, nil, nil, nil, "Indicates the notation in which the price is expressed")
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.publicationdateandtime", ftypes.STRING, nil, nil, nil, "Date and time when the information was published by the trading venue.")
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time_utc = ProtoField.new("Publication Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.publicationdateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the information was published by the trading venue.")
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.publicationdateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the information was published by the trading venue.")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.quantity = ProtoField.new("Quantity", "lseg.turquoise.mifid2pretrade.gtp.v26.3.quantity", ftypes.DOUBLE, nil, nil, nil, "For continuous trading, number of units of the financial instruments aggregated on the price level. For periodic auction, the aggregated quantity attached to the price that would best satisfy the trading algorithm. Will be set to 0 (zero) when the order book is cleared or the indicative auction price is reset.")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_1 = ProtoField.new("Reserved 1", "lseg.turquoise.mifid2pretrade.gtp.v26.3.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_12 = ProtoField.new("Reserved 12", "lseg.turquoise.mifid2pretrade.gtp.v26.3.reserved12", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
@@ -111,7 +112,8 @@ omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.trading_system_phase = ProtoF
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.unused_3 = ProtoField.new("Unused 3", "lseg.turquoise.mifid2pretrade.gtp.v26.3.unused3", ftypes.UINT8, nil, base.DEC, 0x07, "Unused")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.unused_4 = ProtoField.new("Unused 4", "lseg.turquoise.mifid2pretrade.gtp.v26.3.unused4", ftypes.UINT8, nil, base.DEC, 0xF0, "Unused")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.unused_7 = ProtoField.new("Unused 7", "lseg.turquoise.mifid2pretrade.gtp.v26.3.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Reserved for future use")
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time = ProtoField.new("Update Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.updatedateandtime", ftypes.STRING, nil, nil, nil, "For continuous trading, the date and time when the aggregated bid or offer price or volume was calculated following the receipt of an order for execution, cancellation, or modification into the trading system. For periodic auction, the date and time at which the price would best satisfy the trading algorithm.")
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time_utc = ProtoField.new("Update Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.updatedateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "For continuous trading, the date and time when the aggregated bid or offer price or volume was calculated following the receipt of an order for execution, cancellation, or modification into the trading system. For periodic auction, the date and time at which the price would best satisfy the trading algorithm.")
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time = ProtoField.new("Update Date And Time", "lseg.turquoise.mifid2pretrade.gtp.v26.3.updatedateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "For continuous trading, the date and time when the aggregated bid or offer price or volume was calculated following the receipt of an order for execution, cancellation, or modification into the trading system. For periodic auction, the date and time at which the price would best satisfy the trading algorithm.")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.venue = ProtoField.new("Venue", "lseg.turquoise.mifid2pretrade.gtp.v26.3.venue", ftypes.STRING, nil, nil, nil, "Identification of the trading venue through the system of which orders are advertised. In accordance with ISO 10383 segment MIC or, where the segment MIC does not exist, the operating MIC")
 omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.venue_instrument_id = ProtoField.new("Venue Instrument Id", "lseg.turquoise.mifid2pretrade.gtp.v26.3.venueinstrumentid", ftypes.STRING, nil, nil, nil, "MTF symbol used by the source venue. It will contain the suffixes as specified in the table below:")
 
@@ -1659,31 +1661,39 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time = {}
 -- Size: Publication Date And Time
 lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time.size = 30
 
--- Display: Publication Date And Time
-lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Publication Date And Time: No Value"
-  end
-
-  return "Publication Date And Time: "..value
-end
-
 -- Dissect: Publication Date And Time
 lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.publication_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Publication Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time_utc
+  if lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp_format == 2 then field = omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.publication_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction)
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -2637,31 +2647,39 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time = {}
 -- Size: Update Date And Time
 lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time.size = 30
 
--- Display: Update Date And Time
-lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Update Date And Time: No Value"
-  end
-
-  return "Update Date And Time: "..value
-end
-
 -- Dissect: Update Date And Time
 lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.update_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Update Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time_utc
+  if lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp_format == 2 then field = omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Update Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.update_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction)
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

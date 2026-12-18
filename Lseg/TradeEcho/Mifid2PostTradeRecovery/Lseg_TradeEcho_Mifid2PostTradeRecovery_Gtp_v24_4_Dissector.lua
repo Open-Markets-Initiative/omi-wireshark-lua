@@ -95,7 +95,8 @@ omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.message_length = Pro
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.message_type = ProtoField.new("Message Type", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_price = ProtoField.new("Mi Fid Price", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.mifidprice", ftypes.DOUBLE, nil, nil, nil, "MiFID compliant Price field populated using either Price or Yield. Will be set to default value (20 spaces) if there is a pending price (PNDG)")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_quantity = ProtoField.new("Mi Fid Quantity", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.mifidquantity", ftypes.DOUBLE, nil, nil, nil, "Number of units of the financial instrument. {DECIMAL-18/17}")
-omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time = ProtoField.new("Mi Fid Trading Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.mifidtradingdateandtime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was executed/ agreed upon.")
+omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time_utc = ProtoField.new("Mi Fid Trading Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.mifidtradingdateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was executed/ agreed upon.")
+omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time = ProtoField.new("Mi Fid Trading Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.mifidtradingdateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was executed/ agreed upon.")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.modification_indicator = ProtoField.new("Modification Indicator", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.modificationindicator", ftypes.STRING)
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.negotiation_indicator = ProtoField.new("Negotiation Indicator", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.negotiationindicator", ftypes.STRING)
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.new_end_time = ProtoField.new("New End Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.newendtime", ftypes.STRING, nil, nil, nil, "Not Applicable to TRADEcho")
@@ -125,7 +126,8 @@ omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.price_improvement_fl
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.price_notation = ProtoField.new("Price Notation", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.pricenotation", ftypes.STRING, nil, nil, nil, "Indicates if the price is expressed in monetary value, in percentage or yield.")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.pt_deferral_reason_flag = ProtoField.new("Pt Deferral Reason Flag", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.ptdeferralreasonflag", ftypes.STRING)
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.pt_illiquid_flag = ProtoField.new("Pt Illiquid Flag", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.ptilliquidflag", ftypes.STRING)
-omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.publicationdateandtime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was published")
+omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time_utc = ProtoField.new("Publication Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.publicationdateandtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was published")
+omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time = ProtoField.new("Publication Date And Time", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.publicationdateandtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was published")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.quantity_in_measurement_unit = ProtoField.new("Quantity In Measurement Unit", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.quantityinmeasurementunit", ftypes.DOUBLE, nil, nil, nil, "The Quantity in Measurement Unit.")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.recovery_status = ProtoField.new("Recovery Status", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.recoverystatus", ftypes.STRING, nil, nil, nil, "Status of the recovery request.")
 omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.recovery_type = ProtoField.new("Recovery Type", "lseg.tradeecho.mifid2posttraderecovery.gtp.v24.4.recoverytype", ftypes.UINT8, nil, nil, nil, "The type of messages to be replayed.")
@@ -2561,31 +2563,39 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time = 
 -- Size: Mi Fid Trading Date And Time
 lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time.size = 27
 
--- Display: Mi Fid Trading Date And Time
-lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Mi Fid Trading Date And Time: No Value"
-  end
-
-  return "Mi Fid Trading Date And Time: "..value
-end
-
 -- Dissect: Mi Fid Trading Date And Time
 lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.mi_fid_trading_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Mi Fid Trading Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time_utc
+  if lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.timestamp_format == 2 then field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Mi Fid Trading Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.mi_fid_trading_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -3718,31 +3728,39 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time = {}
 -- Size: Publication Date And Time
 lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time.size = 27
 
--- Display: Publication Date And Time
-lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Publication Date And Time: No Value"
-  end
-
-  return "Publication Date And Time: "..value
-end
-
 -- Dissect: Publication Date And Time
 lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.publication_date_and_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Publication Date And Time: No Value"
+  -- The preference picks the field declared in its time base
+  local field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time_utc
+  if lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.timestamp_format == 2 then field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time end
+
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date And Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  tree.add(parent, omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v24_4.fields.publication_date_and_time, range, value, display)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  return offset + length, value
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

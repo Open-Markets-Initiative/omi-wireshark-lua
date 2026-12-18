@@ -151,7 +151,10 @@ omi_nyse_texasequities_trades_pillar_v2_6_a.fields.message_sequence_number = Pro
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.trades.pillar.v2.6.a.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.lowpricecalculate", ftypes.DOUBLE)
+omi_nyse_texasequities_trades_pillar_v2_6_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.pricecalculate", ftypes.DOUBLE)
+omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.texasequities.trades.pillar.v2.6.a.price1calculate", ftypes.DOUBLE)
+omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.texasequities.trades.pillar.v2.6.a.price2calculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Nyse TexasEquities Trades Pillar 2.6.a Formatting
@@ -167,7 +170,7 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_texasequities_trades_pillar_v2_6_a.timestamp_format = 3
 
--- Price Calculate format (true = decimal-scaled, false = raw mantissa)
+-- Prev Close Price Calculate format (true = decimal-scaled, false = raw mantissa)
 nyse_texasequities_trades_pillar_v2_6_a.format_decimals = true
 
 
@@ -265,7 +268,7 @@ nyse_texasequities_trades_pillar_v2_6_a.conversation.data = function(packet)
   local key = nyse_texasequities_trades_pillar_v2_6_a.conversation.key(packet)
   local data = nyse_texasequities_trades_pillar_v2_6_a.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
     nyse_texasequities_trades_pillar_v2_6_a.conversation.flows[key] = data
   end
   return data
@@ -1434,6 +1437,16 @@ nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.size = 1
 
 -- Parse: Price Scale Code
 nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.parse = TvbRange.uint
+
+-- Store: Price Scale Code
+nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.current = nil
+
+-- Generated: Price Scale Code
+nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.generated = function(value, range, packet, parent)
+  local display = nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.display(value)
+  local price_scale_code = tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
+end
 
 -- Display: Price Scale Code
 nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.display = function(value)
@@ -3005,6 +3018,47 @@ nyse_texasequities_trades_pillar_v2_6_a.low_price_calculate.dissect = function(b
 end
 
 -----------------------------------------------------------------------
+-- Prev Close Price Calculate
+
+nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate = {}
+
+-- Display: Prev Close Price Calculate
+nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.display = function(value)
+  return "Prev Close Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Prev Close Price Calculate
+nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
+  local length = nyse_texasequities_trades_pillar_v2_6_a.prev_close_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ stored_price_scale_code)
+  local display = nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.prev_close_price_calculate, range, value, display)
+  local mantissa_display = nyse_texasequities_trades_pillar_v2_6_a.prev_close_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.prev_close_price, range, mantissa, mantissa_display)
+
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Prev Close Price Calculate
+nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_texasequities_trades_pillar_v2_6_a.format_decimals then
+    local stored_price_scale_code = nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.current
+
+    if stored_price_scale_code ~= nil then
+      return nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.composite(buffer, offset, stored_price_scale_code, packet, parent)
+    end
+  end
+
+  return nyse_texasequities_trades_pillar_v2_6_a.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_texasequities_trades_pillar_v2_6_a.price_calculate = {}
@@ -3042,6 +3096,86 @@ nyse_texasequities_trades_pillar_v2_6_a.price_calculate.dissect = function(buffe
   end
 
   return nyse_texasequities_trades_pillar_v2_6_a.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_texasequities_trades_pillar_v2_6_a.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_texasequities_trades_pillar_v2_6_a.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_texasequities_trades_pillar_v2_6_a.format_decimals then
+    local record = nyse_texasequities_trades_pillar_v2_6_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_texasequities_trades_pillar_v2_6_a.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_texasequities_trades_pillar_v2_6_a.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_texasequities_trades_pillar_v2_6_a.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_texasequities_trades_pillar_v2_6_a.format_decimals then
+    local record = nyse_texasequities_trades_pillar_v2_6_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_texasequities_trades_pillar_v2_6_a.price_2.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -4395,10 +4529,10 @@ nyse_texasequities_trades_pillar_v2_6_a.security_status_message.fields = functio
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_texasequities_trades_pillar_v2_6_a.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_texasequities_trades_pillar_v2_6_a.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_texasequities_trades_pillar_v2_6_a.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_texasequities_trades_pillar_v2_6_a.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_texasequities_trades_pillar_v2_6_a.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -4564,6 +4698,13 @@ nyse_texasequities_trades_pillar_v2_6_a.symbol_index_mapping_message.fields = fu
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_texasequities_trades_pillar_v2_6_a.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Security Type: ASCII
   index, security_type = nyse_texasequities_trades_pillar_v2_6_a.security_type.dissect(buffer, index, packet, parent)
 
@@ -4571,7 +4712,7 @@ nyse_texasequities_trades_pillar_v2_6_a.symbol_index_mapping_message.fields = fu
   index, lot_size = nyse_texasequities_trades_pillar_v2_6_a.lot_size.dissect(buffer, index, packet, parent)
 
   -- Prev Close Price: Binary
-  index, prev_close_price = nyse_texasequities_trades_pillar_v2_6_a.prev_close_price.dissect(buffer, index, packet, parent)
+  index, prev_close_price = nyse_texasequities_trades_pillar_v2_6_a.prev_close_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Prev Close Volume: Binary
   index, prev_close_volume = nyse_texasequities_trades_pillar_v2_6_a.prev_close_volume.dissect(buffer, index, packet, parent)
@@ -5093,6 +5234,7 @@ nyse_texasequities_trades_pillar_v2_6_a.packet.dissect = function(buffer, packet
   if not packet.visited then
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
@@ -5107,6 +5249,7 @@ nyse_texasequities_trades_pillar_v2_6_a.packet.dissect = function(buffer, packet
   end
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = data.source_time.frames[packet.number]
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = data.source_time.frames[packet.number]
+  nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = data.source_time.frames[packet.number]
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = data.source_time.frames[packet.number]
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = data.source_time.frames[packet.number]
@@ -5142,6 +5285,7 @@ end
 -- Initialize Dissector
 function omi_nyse_texasequities_trades_pillar_v2_6_a.init()
   nyse_texasequities_trades_pillar_v2_6_a.source_time.current = nil
+  nyse_texasequities_trades_pillar_v2_6_a.price_scale_code.current = nil
   nyse_texasequities_trades_pillar_v2_6_a.conversation.current = nil
   nyse_texasequities_trades_pillar_v2_6_a.conversation.flows = {}
 end

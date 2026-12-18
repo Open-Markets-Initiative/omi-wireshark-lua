@@ -165,7 +165,14 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index_mapping_request_message
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.close_price_index = ProtoField.new("Close Price Index", "nyse.nyseequities.bqt.xdp.v1.7.a.closepriceindex", ftypes.UINT16)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_index = ProtoField.new("Message Index", "nyse.nyseequities.bqt.xdp.v1.7.a.messageindex", ftypes.UINT16)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.nyseequities.bqt.xdp.v1.7.a.timestamp", ftypes.UINT64)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.askpricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.bidpricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.highpricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.prevclosepricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.pricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.price1calculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.price2calculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -201,6 +208,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals = true
 local show = {}
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Element Dissection Options
+show.records = true
 show.application_messages = true
 show.repeating_groups = true
 show.structs = true
@@ -209,6 +217,7 @@ show.padding = false
 show.indexes = true
 
 -- Register Nyse NyseEquities Bqt Xdp 1.7.a Show Options
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.resolve_records = Pref.bool("Symbol Index Mapping Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
@@ -223,6 +232,9 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.timestamp_format = Pref.enum("Timesta
 function omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.resolve_records then
+    show.records = omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.resolve_records
+  end
   if show.application_messages ~= omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_application_messages then
     show.application_messages = omi_nyse_nyseequities_bqt_xdp_v1_7_a.prefs.show_application_messages
   end
@@ -283,7 +295,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.conversation.data = function(packet)
   local key = nyse_nyseequities_bqt_xdp_v1_7_a.conversation.key(packet)
   local data = nyse_nyseequities_bqt_xdp_v1_7_a.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} } }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
     nyse_nyseequities_bqt_xdp_v1_7_a.conversation.flows[key] = data
   end
   return data
@@ -2891,6 +2903,47 @@ nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size = 4
 -- Parse: Symbol Index
 nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.parse = TvbRange.le_uint
 
+-- Lookup: Symbol Index
+nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup = function(buffer, offset, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.size
+  local range = buffer(offset, length)
+  local value = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.parse(range)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current = nil
+    tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Symbol Index Mapping Message record
+  local record = nyse_nyseequities_bqt_xdp_v1_7_a.conversation.current.symbol_index_mapping_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current = record
+
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index, range, value, display)
+
+  if record ~= nil then
+    if record.symbol ~= nil then
+      local entry_symbol = tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
+    end
+    if record.price_scale_code ~= nil then
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Symbol Index
 nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -3430,6 +3483,166 @@ nyse_nyseequities_bqt_xdp_v1_7_a.volume.dissect = function(buffer, offset, packe
 end
 
 -----------------------------------------------------------------------
+-- Ask Price Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate = {}
+
+-- Display: Ask Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.display = function(value)
+  return "Ask Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Ask Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ask_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Ask Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Bid Price Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate = {}
+
+-- Display: Bid Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.display = function(value)
+  return "Bid Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Bid Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.bid_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Bid Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- High Price Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate = {}
+
+-- Display: High Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.display = function(value)
+  return "High Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: High Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.high_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.high_price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.high_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.high_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: High Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.high_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Low Price Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate = {}
+
+-- Display: Low Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.display = function(value)
+  return "Low Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Low Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.low_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.low_price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.low_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.low_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Low Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.low_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Prev Close Price Calculate
 
 nyse_nyseequities_bqt_xdp_v1_7_a.prev_close_price_calculate = {}
@@ -3468,6 +3681,126 @@ nyse_nyseequities_bqt_xdp_v1_7_a.prev_close_price_calculate.dissect = function(b
   end
 
   return nyse_nyseequities_bqt_xdp_v1_7_a.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate = {}
+
+-- Display: Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.display = function(value)
+  return "Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_bqt_xdp_v1_7_a.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_bqt_xdp_v1_7_a.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_bqt_xdp_v1_7_a.format_decimals then
+    local record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_bqt_xdp_v1_7_a.price_2.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -3547,8 +3880,8 @@ end
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_volume_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -3697,14 +4030,14 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_stock_summary_message.fields = fun
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- High Price: Binary
-  index, high_price = nyse_nyseequities_bqt_xdp_v1_7_a.high_price.dissect(buffer, index, packet, parent)
+  index, high_price = nyse_nyseequities_bqt_xdp_v1_7_a.high_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Low Price: Binary
-  index, low_price = nyse_nyseequities_bqt_xdp_v1_7_a.low_price.dissect(buffer, index, packet, parent)
+  index, low_price = nyse_nyseequities_bqt_xdp_v1_7_a.low_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Open: Binary
   index, open = nyse_nyseequities_bqt_xdp_v1_7_a.open.dissect(buffer, index, packet, parent)
@@ -3794,8 +4127,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.fields = 
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -3807,7 +4140,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_correction_message.fields = 
   index, trade_id = nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.dissect(buffer, index, packet, parent)
 
   -- Volume: Binary
   index, volume = nyse_nyseequities_bqt_xdp_v1_7_a.volume.dissect(buffer, index, packet, parent)
@@ -3887,8 +4220,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_cancel_bust_message.fields =
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -3970,8 +4303,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.fields = function(bu
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -3980,7 +4313,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.fields = function(bu
   index, trade_id = nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.dissect(buffer, index, packet, parent)
 
   -- Volume: Binary
   index, volume = nyse_nyseequities_bqt_xdp_v1_7_a.volume.dissect(buffer, index, packet, parent)
@@ -4004,13 +4337,13 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trade_message.fields = function(bu
   index, liquidity_flag = nyse_nyseequities_bqt_xdp_v1_7_a.liquidity_flag.dissect(buffer, index, packet, parent)
 
   -- Ask Price: Binary
-  index, ask_price = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.dissect(buffer, index, packet, parent)
+  index, ask_price = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Ask Volume: Binary
   index, ask_volume = nyse_nyseequities_bqt_xdp_v1_7_a.ask_volume.dissect(buffer, index, packet, parent)
 
   -- Bid Price: Binary
-  index, bid_price = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.dissect(buffer, index, packet, parent)
+  index, bid_price = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Bid Volume: Binary
   index, bid_volume = nyse_nyseequities_bqt_xdp_v1_7_a.bid_volume.dissect(buffer, index, packet, parent)
@@ -4120,8 +4453,8 @@ end
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_single_sided_quote_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -4130,7 +4463,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_single_sided_quote_message.fields 
   index, side = nyse_nyseequities_bqt_xdp_v1_7_a.side.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nyseequities_bqt_xdp_v1_7_a.price_calculate.dissect(buffer, index, packet, parent)
 
   -- Volume: Binary
   index, volume = nyse_nyseequities_bqt_xdp_v1_7_a.volume.dissect(buffer, index, packet, parent)
@@ -4193,20 +4526,20 @@ end
 nyse_nyseequities_bqt_xdp_v1_7_a.bqt_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
 
   -- Ask Price: Binary
-  index, ask_price = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price.dissect(buffer, index, packet, parent)
+  index, ask_price = nyse_nyseequities_bqt_xdp_v1_7_a.ask_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Ask Volume: Binary
   index, ask_volume = nyse_nyseequities_bqt_xdp_v1_7_a.ask_volume.dissect(buffer, index, packet, parent)
 
   -- Bid Price: Binary
-  index, bid_price = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price.dissect(buffer, index, packet, parent)
+  index, bid_price = nyse_nyseequities_bqt_xdp_v1_7_a.bid_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Bid Volume: Binary
   index, bid_volume = nyse_nyseequities_bqt_xdp_v1_7_a.bid_volume.dissect(buffer, index, packet, parent)
@@ -4410,8 +4743,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.fields = f
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -4433,10 +4766,10 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.fields = f
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_nyseequities_bqt_xdp_v1_7_a.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_nyseequities_bqt_xdp_v1_7_a.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_nyseequities_bqt_xdp_v1_7_a.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_nyseequities_bqt_xdp_v1_7_a.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_nyseequities_bqt_xdp_v1_7_a.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -4576,8 +4909,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message.fie
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Number: Binary
   index, symbol_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_number.dissect(buffer, index, packet, parent)
@@ -4648,8 +4981,8 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_symbol_clear_message.fields = func
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_nyseequities_bqt_xdp_v1_7_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Next Source Seq Number: Binary
   index, next_source_seq_number = nyse_nyseequities_bqt_xdp_v1_7_a.next_source_seq_number.dissect(buffer, index, packet, parent)
@@ -4759,8 +5092,8 @@ end
 nyse_nyseequities_bqt_xdp_v1_7_a.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_nyseequities_bqt_xdp_v1_7_a.source_id.dissect(buffer, index, packet, parent)
@@ -4815,8 +5148,8 @@ end
 nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_nyseequities_bqt_xdp_v1_7_a.source_id.dissect(buffer, index, packet, parent)
@@ -5120,6 +5453,17 @@ nyse_nyseequities_bqt_xdp_v1_7_a.symbol_index_mapping_message.fields = function(
     index, reserved_2 = nyse_nyseequities_bqt_xdp_v1_7_a.reserved_2.dissect(buffer, index, packet, parent)
   else
     index = index + nyse_nyseequities_bqt_xdp_v1_7_a.reserved_2.size
+  end
+
+  -- Cache Symbol Index Mapping Message record by symbol_index
+  if show.records and not packet.visited then
+    nyse_nyseequities_bqt_xdp_v1_7_a.conversation.current.symbol_index_mapping_message[symbol_index] = {
+      record_frame = packet.number,
+      record_previous = nyse_nyseequities_bqt_xdp_v1_7_a.conversation.current.symbol_index_mapping_message[symbol_index],
+      symbol_index = symbol_index,
+      symbol = symbol,
+      price_scale_code = price_scale_code,
+    }
   end
 
   return index

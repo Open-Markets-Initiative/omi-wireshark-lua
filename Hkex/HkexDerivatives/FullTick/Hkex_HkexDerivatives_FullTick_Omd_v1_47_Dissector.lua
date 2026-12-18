@@ -199,6 +199,7 @@ omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.trade_message = ProtoField.ne
 -- Hkex HkexDerivatives FullTick Omd 1.47 Generated Fields
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.content_index = ProtoField.new("Content Index", "hkex.hkexderivatives.fulltick.omd.v1.47.contentindex", ftypes.UINT16)
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.message_index = ProtoField.new("Message Index", "hkex.hkexderivatives.fulltick.omd.v1.47.messageindex", ftypes.UINT16)
+omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.scaled_calculated_opening_price = ProtoField.new("Scaled Calculated Opening Price", "hkex.hkexderivatives.fulltick.omd.v1.47.scaledcalculatedopeningprice", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -220,6 +221,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 hkex_hkexderivatives_fulltick_omd_v1_47.timestamp_format = 3
 
+-- Scaled Calculated Opening Price format (true = decimal-scaled, false = raw mantissa)
+hkex_hkexderivatives_fulltick_omd_v1_47.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -228,6 +232,7 @@ hkex_hkexderivatives_fulltick_omd_v1_47.timestamp_format = 3
 local show = {}
 
 -- Hkex HkexDerivatives FullTick Omd 1.47 Element Dissection Options
+show.records = true
 show.application_messages = true
 show.structs = true
 show.headers = true
@@ -235,11 +240,13 @@ show.padding = false
 show.indexes = true
 
 -- Register Hkex HkexDerivatives FullTick Omd 1.47 Show Options
+omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.resolve_records = Pref.bool("Series Definition Base Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -247,6 +254,9 @@ omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.timestamp_format = Pref.enum("
 function omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.resolve_records then
+    show.records = omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.resolve_records
+  end
   if show.application_messages ~= omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_application_messages then
     show.application_messages = omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_application_messages
   end
@@ -261,6 +271,9 @@ function omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs_changed()
   end
   if show.indexes ~= omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_indexes then
     show.indexes = omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.show_indexes
+  end
+  if hkex_hkexderivatives_fulltick_omd_v1_47.format_decimals ~= omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.format_decimals then
+    hkex_hkexderivatives_fulltick_omd_v1_47.format_decimals = omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.format_decimals
   end
   if hkex_hkexderivatives_fulltick_omd_v1_47.timestamp_format ~= omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.timestamp_format then
     hkex_hkexderivatives_fulltick_omd_v1_47.timestamp_format = omi_hkex_hkexderivatives_fulltick_omd_v1_47.prefs.timestamp_format
@@ -280,6 +293,15 @@ local tree = {
   append_text = TreeItem.append_text,
   set_generated = TreeItem.set_generated,
 }
+
+
+-----------------------------------------------------------------------
+-- Protocol Conversation State
+-----------------------------------------------------------------------
+
+-- Record caches every conversation of the capture reads
+hkex_hkexderivatives_fulltick_omd_v1_47.captured = {}
+hkex_hkexderivatives_fulltick_omd_v1_47.captured.series_definition_base_message = {}
 
 
 -----------------------------------------------------------------------
@@ -2255,6 +2277,50 @@ hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.size = 4
 -- Parse: Orderbook Id
 hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.parse = TvbRange.le_uint
 
+-- Lookup: Orderbook Id
+hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup = function(buffer, offset, packet, parent)
+  local length = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.size
+  local range = buffer(offset, length)
+  local value = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.parse(range)
+  local display = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    hkex_hkexderivatives_fulltick_omd_v1_47.series_definition_base_message.current = nil
+    tree.add(parent, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.orderbook_id, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Series Definition Base Message record
+  local record = hkex_hkexderivatives_fulltick_omd_v1_47.captured.series_definition_base_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  hkex_hkexderivatives_fulltick_omd_v1_47.series_definition_base_message.current = record
+  if record ~= nil and record.symbol ~= nil then
+    display = "Orderbook Id: " .. tostring(record.symbol) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.orderbook_id, range, value, display)
+
+  if record ~= nil then
+    if record.symbol ~= nil then
+      local entry_symbol = tree.add(field_tree, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
+    end
+    if record.number_of_decimals_price ~= nil then
+      local entry_number_of_decimals_price = tree.add(field_tree, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.number_of_decimals_price, record.number_of_decimals_price)
+      tree.set_generated(entry_number_of_decimals_price)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Orderbook Id
 hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.display = function(value)
   return "Orderbook Id: "..value
@@ -3349,6 +3415,56 @@ hkex_hkexderivatives_fulltick_omd_v1_47.underlying_type.dissect = function(buffe
   return offset + length, value
 end
 
+-----------------------------------------------------------------------
+-- Scaled Calculated Opening Price
+
+hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price = {}
+
+-- Display: Scaled Calculated Opening Price
+hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.display = function(value)
+  return "Scaled Calculated Opening Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Calculated Opening Price
+hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.composite = function(buffer, offset, record, packet, parent)
+  local length = hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+
+  if mantissa == -2147483648 then
+    local field_tree = tree.add(parent, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.scaled_calculated_opening_price, range, 0/0, "Scaled Calculated Opening Price: No Value")
+    local mantissa_display = hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price.display(mantissa)
+
+    tree.add(field_tree, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.calculated_opening_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_price)
+  local display = hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.display(value)
+  local field_tree = tree.add(parent, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.scaled_calculated_opening_price, range, value, display)
+  local mantissa_display = hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price.display(mantissa)
+
+  tree.add(field_tree, omi_hkex_hkexderivatives_fulltick_omd_v1_47.fields.calculated_opening_price, range, mantissa, mantissa_display)
+
+  local number_of_decimals_price_entry = tree.add(field_tree, "Number Of Decimals Price: " .. tostring(record.number_of_decimals_price))
+  tree.set_generated(number_of_decimals_price_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Calculated Opening Price
+hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.dissect = function(buffer, offset, packet, parent)
+  if hkex_hkexderivatives_fulltick_omd_v1_47.format_decimals then
+    local record = hkex_hkexderivatives_fulltick_omd_v1_47.series_definition_base_message.current
+    if record ~= nil and record.number_of_decimals_price ~= nil then
+      return hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Hkex HkexDerivatives FullTick Omd 1.47
@@ -3635,8 +3751,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.trade_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Order Id: Uint64
   index, order_id = hkex_hkexderivatives_fulltick_omd_v1_47.order_id.dissect(buffer, index, packet, parent)
@@ -3769,8 +3885,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.series_status_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Suspension Indicator: Uint8
   index, suspension_indicator = hkex_hkexderivatives_fulltick_omd_v1_47.suspension_indicator.dissect(buffer, index, packet, parent)
@@ -3847,8 +3963,8 @@ hkex_hkexderivatives_fulltick_omd_v1_47.market_status_message.fields = function(
   -- Instrument: Uint8
   index, instrument = hkex_hkexderivatives_fulltick_omd_v1_47.instrument.dissect(buffer, index, packet, parent)
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Commodity Code: Uint16
   index, commodity_code = hkex_hkexderivatives_fulltick_omd_v1_47.commodity_code.dissect(buffer, index, packet, parent)
@@ -4049,8 +4165,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.series_definition_extended_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Symbol: String
   index, symbol = hkex_hkexderivatives_fulltick_omd_v1_47.symbol.dissect(buffer, index, packet, parent)
@@ -4190,6 +4306,17 @@ hkex_hkexderivatives_fulltick_omd_v1_47.series_definition_base_message.fields = 
     index, filler_1 = hkex_hkexderivatives_fulltick_omd_v1_47.filler_1.dissect(buffer, index, packet, parent)
   else
     index = index + hkex_hkexderivatives_fulltick_omd_v1_47.filler_1.size
+  end
+
+  -- Cache Series Definition Base Message record by orderbook_id
+  if show.records and not packet.visited then
+    hkex_hkexderivatives_fulltick_omd_v1_47.captured.series_definition_base_message[orderbook_id] = {
+      record_frame = packet.number,
+      record_previous = hkex_hkexderivatives_fulltick_omd_v1_47.captured.series_definition_base_message[orderbook_id],
+      orderbook_id = orderbook_id,
+      symbol = symbol,
+      number_of_decimals_price = number_of_decimals_price,
+    }
   end
 
   return index
@@ -4459,8 +4586,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.quote_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Number Of Lots: Int32
   index, number_of_lots = hkex_hkexderivatives_fulltick_omd_v1_47.number_of_lots.dissect(buffer, index, packet, parent)
@@ -4515,8 +4642,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_clear_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   return index
 end
@@ -4561,8 +4688,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.delete_order_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Order Id: Uint64
   index, order_id = hkex_hkexderivatives_fulltick_omd_v1_47.order_id.dissect(buffer, index, packet, parent)
@@ -4750,8 +4877,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.modify_order_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Order Id: Uint64
   index, order_id = hkex_hkexderivatives_fulltick_omd_v1_47.order_id.dissect(buffer, index, packet, parent)
@@ -4825,8 +4952,8 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.add_order_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Order Id: Uint64
   index, order_id = hkex_hkexderivatives_fulltick_omd_v1_47.order_id.dissect(buffer, index, packet, parent)
@@ -5074,11 +5201,11 @@ end
 hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Orderbook Id: Uint32
-  index, orderbook_id = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.dissect(buffer, index, packet, parent)
+  -- Orderbook Id: Uint32 (record lookup)
+  index, orderbook_id, orderbook_id_record = hkex_hkexderivatives_fulltick_omd_v1_47.orderbook_id.lookup(buffer, index, packet, parent)
 
   -- Calculated Opening Price: Int32
-  index, calculated_opening_price = hkex_hkexderivatives_fulltick_omd_v1_47.calculated_opening_price.dissect(buffer, index, packet, parent)
+  index, calculated_opening_price = hkex_hkexderivatives_fulltick_omd_v1_47.scaled_calculated_opening_price.dissect(buffer, index, packet, parent)
 
   -- Filler 4: 4 Byte
   if show.padding then
@@ -5418,6 +5545,7 @@ end
 
 -- Initialize Dissector
 function omi_hkex_hkexderivatives_fulltick_omd_v1_47.init()
+  hkex_hkexderivatives_fulltick_omd_v1_47.captured.series_definition_base_message = {}
 end
 
 -- Dissector for Hkex HkexDerivatives FullTick Omd 1.47

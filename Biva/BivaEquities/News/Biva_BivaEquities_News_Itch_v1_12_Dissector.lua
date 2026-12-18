@@ -123,6 +123,7 @@ biva_bivaequities_news_itch_v1_12.timestamp_format = 3
 local show = {}
 
 -- Biva BivaEquities News Itch 1.12 Element Dissection Options
+show.records = true
 show.structs = true
 show.headers = true
 show.application_messages = true
@@ -130,6 +131,7 @@ show.indexes = true
 show.sequences = true
 
 -- Register Biva BivaEquities News Itch 1.12 Show Options
+omi_biva_bivaequities_news_itch_v1_12.prefs.resolve_records = Pref.bool("Orderbook Directory Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_biva_bivaequities_news_itch_v1_12.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_biva_bivaequities_news_itch_v1_12.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_biva_bivaequities_news_itch_v1_12.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
@@ -142,6 +144,9 @@ omi_biva_bivaequities_news_itch_v1_12.prefs.timestamp_format = Pref.enum("Timest
 function omi_biva_bivaequities_news_itch_v1_12.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_biva_bivaequities_news_itch_v1_12.prefs.resolve_records then
+    show.records = omi_biva_bivaequities_news_itch_v1_12.prefs.resolve_records
+  end
   if show.application_messages ~= omi_biva_bivaequities_news_itch_v1_12.prefs.show_application_messages then
     show.application_messages = omi_biva_bivaequities_news_itch_v1_12.prefs.show_application_messages
   end
@@ -196,7 +201,7 @@ biva_bivaequities_news_itch_v1_12.conversation.data = function(packet)
   local key = biva_bivaequities_news_itch_v1_12.conversation.key(packet)
   local data = biva_bivaequities_news_itch_v1_12.conversation.flows[key]
   if data == nil then
-    data = { second = { last = nil, frames = {} } }
+    data = { second = { last = nil, frames = {} }, orderbook_directory_message = {} }
     biva_bivaequities_news_itch_v1_12.conversation.flows[key] = data
   end
   return data
@@ -741,6 +746,50 @@ biva_bivaequities_news_itch_v1_12.orderbook.size = 4
 
 -- Parse: Orderbook
 biva_bivaequities_news_itch_v1_12.orderbook.parse = TvbRange.uint
+
+-- Lookup: Orderbook
+biva_bivaequities_news_itch_v1_12.orderbook.lookup = function(buffer, offset, packet, parent)
+  local length = biva_bivaequities_news_itch_v1_12.orderbook.size
+  local range = buffer(offset, length)
+  local value = biva_bivaequities_news_itch_v1_12.orderbook.parse(range)
+  local display = biva_bivaequities_news_itch_v1_12.orderbook.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    biva_bivaequities_news_itch_v1_12.orderbook_directory_message.current = nil
+    tree.add(parent, omi_biva_bivaequities_news_itch_v1_12.fields.orderbook, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Orderbook Directory Message record
+  local record = biva_bivaequities_news_itch_v1_12.conversation.current.orderbook_directory_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  biva_bivaequities_news_itch_v1_12.orderbook_directory_message.current = record
+  if record ~= nil and record.isin ~= nil then
+    display = "Orderbook: " .. tostring(record.isin) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_biva_bivaequities_news_itch_v1_12.fields.orderbook, range, value, display)
+
+  if record ~= nil then
+    if record.isin ~= nil then
+      local entry_isin = tree.add(field_tree, omi_biva_bivaequities_news_itch_v1_12.fields.isin, record.isin)
+      tree.set_generated(entry_isin)
+    end
+    if record.price_decimals ~= nil then
+      local entry_price_decimals = tree.add(field_tree, omi_biva_bivaequities_news_itch_v1_12.fields.price_decimals, record.price_decimals)
+      tree.set_generated(entry_price_decimals)
+    end
+  end
+
+  return offset + length, value, record
+end
 
 -- Display: Orderbook
 biva_bivaequities_news_itch_v1_12.orderbook.display = function(value)
@@ -1568,8 +1617,8 @@ biva_bivaequities_news_itch_v1_12.news_message.fields = function(buffer, offset,
   -- Nanoseconds: Integer
   index, nanoseconds = biva_bivaequities_news_itch_v1_12.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_news_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_news_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- News Id: Integer
   index, news_id = biva_bivaequities_news_itch_v1_12.news_id.dissect(buffer, index, packet, parent)
@@ -1631,8 +1680,8 @@ biva_bivaequities_news_itch_v1_12.orderbook_trading_action_message.fields = func
   -- Nanoseconds: Integer
   index, nanoseconds = biva_bivaequities_news_itch_v1_12.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_news_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_news_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Trading State: Alpha
   index, trading_state = biva_bivaequities_news_itch_v1_12.trading_state.dissect(buffer, index, packet, parent)
@@ -1800,6 +1849,17 @@ biva_bivaequities_news_itch_v1_12.orderbook_directory_message.fields = function(
   -- Listing Exchange: Alpha
   index, listing_exchange = biva_bivaequities_news_itch_v1_12.listing_exchange.dissect(buffer, index, packet, parent)
 
+  -- Cache Orderbook Directory Message record by orderbook
+  if show.records and not packet.visited then
+    biva_bivaequities_news_itch_v1_12.conversation.current.orderbook_directory_message[orderbook] = {
+      record_frame = packet.number,
+      record_previous = biva_bivaequities_news_itch_v1_12.conversation.current.orderbook_directory_message[orderbook],
+      orderbook = orderbook,
+      isin = isin,
+      price_decimals = price_decimals,
+    }
+  end
+
   return index
 end
 
@@ -1959,8 +2019,8 @@ biva_bivaequities_news_itch_v1_12.system_event_message.fields = function(buffer,
   -- Event Code: Alpha
   index, event_code = biva_bivaequities_news_itch_v1_12.event_code.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_news_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_news_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   return index
 end

@@ -128,6 +128,10 @@ omi_biva_bivaequities_totalview_itch_v1_12.fields.heartbeat = ProtoField.new("He
 omi_biva_bivaequities_totalview_itch_v1_12.fields.message_index = ProtoField.new("Message Index", "biva.bivaequities.totalview.itch.v1.12.messageindex", ftypes.UINT16)
 omi_biva_bivaequities_totalview_itch_v1_12.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "biva.bivaequities.totalview.itch.v1.12.messagesequencenumber", ftypes.UINT64)
 omi_biva_bivaequities_totalview_itch_v1_12.fields.timestamp = ProtoField.new("Timestamp", "biva.bivaequities.totalview.itch.v1.12.timestamp", ftypes.UINT64)
+omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_execution_price = ProtoField.new("Scaled Execution Price", "biva.bivaequities.totalview.itch.v1.12.scaledexecutionprice", ftypes.DOUBLE)
+omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_price = ProtoField.new("Scaled Price", "biva.bivaequities.totalview.itch.v1.12.scaledprice", ftypes.DOUBLE)
+omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_reference_price = ProtoField.new("Scaled Reference Price", "biva.bivaequities.totalview.itch.v1.12.scaledreferenceprice", ftypes.DOUBLE)
+omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_theoretical_opening_price = ProtoField.new("Scaled Theoretical Opening Price", "biva.bivaequities.totalview.itch.v1.12.scaledtheoreticalopeningprice", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Biva BivaEquities TotalView Itch 1.12 Formatting
@@ -144,6 +148,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 biva_bivaequities_totalview_itch_v1_12.timestamp_format = 3
 
+-- Scaled Reference Price format (true = decimal-scaled, false = raw mantissa)
+biva_bivaequities_totalview_itch_v1_12.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -152,6 +159,7 @@ biva_bivaequities_totalview_itch_v1_12.timestamp_format = 3
 local show = {}
 
 -- Biva BivaEquities TotalView Itch 1.12 Element Dissection Options
+show.records = true
 show.application_messages = true
 show.structs = true
 show.headers = true
@@ -159,11 +167,13 @@ show.indexes = true
 show.sequences = true
 
 -- Register Biva BivaEquities TotalView Itch 1.12 Show Options
+omi_biva_bivaequities_totalview_itch_v1_12.prefs.resolve_records = Pref.bool("Orderbook Directory Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+omi_biva_bivaequities_totalview_itch_v1_12.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_biva_bivaequities_totalview_itch_v1_12.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -171,6 +181,9 @@ omi_biva_bivaequities_totalview_itch_v1_12.prefs.timestamp_format = Pref.enum("T
 function omi_biva_bivaequities_totalview_itch_v1_12.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_biva_bivaequities_totalview_itch_v1_12.prefs.resolve_records then
+    show.records = omi_biva_bivaequities_totalview_itch_v1_12.prefs.resolve_records
+  end
   if show.application_messages ~= omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_application_messages then
     show.application_messages = omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_application_messages
   end
@@ -185,6 +198,9 @@ function omi_biva_bivaequities_totalview_itch_v1_12.prefs_changed()
   end
   if show.sequences ~= omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_sequences then
     show.sequences = omi_biva_bivaequities_totalview_itch_v1_12.prefs.show_sequences
+  end
+  if biva_bivaequities_totalview_itch_v1_12.format_decimals ~= omi_biva_bivaequities_totalview_itch_v1_12.prefs.format_decimals then
+    biva_bivaequities_totalview_itch_v1_12.format_decimals = omi_biva_bivaequities_totalview_itch_v1_12.prefs.format_decimals
   end
   if biva_bivaequities_totalview_itch_v1_12.timestamp_format ~= omi_biva_bivaequities_totalview_itch_v1_12.prefs.timestamp_format then
     biva_bivaequities_totalview_itch_v1_12.timestamp_format = omi_biva_bivaequities_totalview_itch_v1_12.prefs.timestamp_format
@@ -225,7 +241,7 @@ biva_bivaequities_totalview_itch_v1_12.conversation.data = function(packet)
   local key = biva_bivaequities_totalview_itch_v1_12.conversation.key(packet)
   local data = biva_bivaequities_totalview_itch_v1_12.conversation.flows[key]
   if data == nil then
-    data = { second = { last = nil, frames = {} } }
+    data = { second = { last = nil, frames = {} }, orderbook_directory_message = {} }
     biva_bivaequities_totalview_itch_v1_12.conversation.flows[key] = data
   end
   return data
@@ -1086,6 +1102,50 @@ biva_bivaequities_totalview_itch_v1_12.orderbook.size = 4
 
 -- Parse: Orderbook
 biva_bivaequities_totalview_itch_v1_12.orderbook.parse = TvbRange.uint
+
+-- Lookup: Orderbook
+biva_bivaequities_totalview_itch_v1_12.orderbook.lookup = function(buffer, offset, packet, parent)
+  local length = biva_bivaequities_totalview_itch_v1_12.orderbook.size
+  local range = buffer(offset, length)
+  local value = biva_bivaequities_totalview_itch_v1_12.orderbook.parse(range)
+  local display = biva_bivaequities_totalview_itch_v1_12.orderbook.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current = nil
+    tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Orderbook Directory Message record
+  local record = biva_bivaequities_totalview_itch_v1_12.conversation.current.orderbook_directory_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current = record
+  if record ~= nil and record.isin ~= nil then
+    display = "Orderbook: " .. tostring(record.isin) .. " (" .. tostring(value) .. ")"
+  end
+
+  local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.orderbook, range, value, display)
+
+  if record ~= nil then
+    if record.isin ~= nil then
+      local entry_isin = tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.isin, record.isin)
+      tree.set_generated(entry_isin)
+    end
+    if record.price_decimals ~= nil then
+      local entry_price_decimals = tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.price_decimals, record.price_decimals)
+      tree.set_generated(entry_price_decimals)
+    end
+  end
+
+  return offset + length, value, record
+end
 
 -- Display: Orderbook
 biva_bivaequities_totalview_itch_v1_12.orderbook.display = function(value)
@@ -2075,6 +2135,46 @@ biva_bivaequities_totalview_itch_v1_12.turnover_ratio.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
+-- Scaled Execution Price
+
+biva_bivaequities_totalview_itch_v1_12.scaled_execution_price = {}
+
+-- Display: Scaled Execution Price
+biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.display = function(value)
+  return "Scaled Execution Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Execution Price
+biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.composite = function(buffer, offset, record, packet, parent)
+  local length = biva_bivaequities_totalview_itch_v1_12.execution_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local value = mantissa / (10 ^ record.price_decimals)
+  local display = biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.display(value)
+  local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_execution_price, range, value, display)
+  local mantissa_display = biva_bivaequities_totalview_itch_v1_12.execution_price.display(mantissa)
+
+  tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.execution_price, range, mantissa, mantissa_display)
+
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Execution Price
+biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.dissect = function(buffer, offset, packet, parent)
+  if biva_bivaequities_totalview_itch_v1_12.format_decimals then
+    local record = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current
+    if record ~= nil and record.price_decimals ~= nil then
+      return biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return biva_bivaequities_totalview_itch_v1_12.execution_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Timestamp
 
 biva_bivaequities_totalview_itch_v1_12.timestamp = {}
@@ -2143,6 +2243,146 @@ biva_bivaequities_totalview_itch_v1_12.timestamp.dissect = function(buffer, offs
   return biva_bivaequities_totalview_itch_v1_12.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-----------------------------------------------------------------------
+-- Scaled Price
+
+biva_bivaequities_totalview_itch_v1_12.scaled_price = {}
+
+-- Display: Scaled Price
+biva_bivaequities_totalview_itch_v1_12.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price
+biva_bivaequities_totalview_itch_v1_12.scaled_price.composite = function(buffer, offset, record, packet, parent)
+  local length = biva_bivaequities_totalview_itch_v1_12.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+
+  if mantissa == 2147483647 then
+    local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_price, range, 0/0, "Scaled Price: Market Order")
+    local mantissa_display = biva_bivaequities_totalview_itch_v1_12.price.display(mantissa)
+
+    tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.price_decimals)
+  local display = biva_bivaequities_totalview_itch_v1_12.scaled_price.display(value)
+  local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_price, range, value, display)
+  local mantissa_display = biva_bivaequities_totalview_itch_v1_12.price.display(mantissa)
+
+  tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.price, range, mantissa, mantissa_display)
+
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price
+biva_bivaequities_totalview_itch_v1_12.scaled_price.dissect = function(buffer, offset, packet, parent)
+  if biva_bivaequities_totalview_itch_v1_12.format_decimals then
+    local record = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current
+    if record ~= nil and record.price_decimals ~= nil then
+      return biva_bivaequities_totalview_itch_v1_12.scaled_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return biva_bivaequities_totalview_itch_v1_12.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Reference Price
+
+biva_bivaequities_totalview_itch_v1_12.scaled_reference_price = {}
+
+-- Display: Scaled Reference Price
+biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.display = function(value)
+  return "Scaled Reference Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Reference Price
+biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.composite = function(buffer, offset, record, packet, parent)
+  local length = biva_bivaequities_totalview_itch_v1_12.reference_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+
+  if mantissa == 2147483647 then
+    local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_reference_price, range, 0/0, "Scaled Reference Price: Unavailable")
+    local mantissa_display = biva_bivaequities_totalview_itch_v1_12.reference_price.display(mantissa)
+
+    tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.price_decimals)
+  local display = biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.display(value)
+  local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_reference_price, range, value, display)
+  local mantissa_display = biva_bivaequities_totalview_itch_v1_12.reference_price.display(mantissa)
+
+  tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.reference_price, range, mantissa, mantissa_display)
+
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Reference Price
+biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.dissect = function(buffer, offset, packet, parent)
+  if biva_bivaequities_totalview_itch_v1_12.format_decimals then
+    local record = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current
+    if record ~= nil and record.price_decimals ~= nil then
+      return biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return biva_bivaequities_totalview_itch_v1_12.reference_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Theoretical Opening Price
+
+biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price = {}
+
+-- Display: Scaled Theoretical Opening Price
+biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.display = function(value)
+  return "Scaled Theoretical Opening Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Theoretical Opening Price
+biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.composite = function(buffer, offset, record, packet, parent)
+  local length = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local value = mantissa / (10 ^ record.price_decimals)
+  local display = biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.display(value)
+  local field_tree = tree.add(parent, omi_biva_bivaequities_totalview_itch_v1_12.fields.scaled_theoretical_opening_price, range, value, display)
+  local mantissa_display = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.display(mantissa)
+
+  tree.add(field_tree, omi_biva_bivaequities_totalview_itch_v1_12.fields.theoretical_opening_price, range, mantissa, mantissa_display)
+
+  local price_decimals_entry = tree.add(field_tree, "Price Decimals: " .. tostring(record.price_decimals))
+  tree.set_generated(price_decimals_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Theoretical Opening Price
+biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.dissect = function(buffer, offset, packet, parent)
+  if biva_bivaequities_totalview_itch_v1_12.format_decimals then
+    local record = biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.current
+    if record ~= nil and record.price_decimals ~= nil then
+      return biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Biva BivaEquities TotalView Itch 1.12
@@ -2178,8 +2418,8 @@ biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.fields 
   -- Theoretical Opening Quantity: Integer
   index, theoretical_opening_quantity = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_quantity.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Best Bid: Integer
   index, best_bid = biva_bivaequities_totalview_itch_v1_12.best_bid.dissect(buffer, index, packet, parent)
@@ -2188,7 +2428,7 @@ biva_bivaequities_totalview_itch_v1_12.indicative_price_quantity_message.fields 
   index, best_offer = biva_bivaequities_totalview_itch_v1_12.best_offer.dissect(buffer, index, packet, parent)
 
   -- Theoretical Opening Price: Integer
-  index, theoretical_opening_price = biva_bivaequities_totalview_itch_v1_12.theoretical_opening_price.dissect(buffer, index, packet, parent)
+  index, theoretical_opening_price = biva_bivaequities_totalview_itch_v1_12.scaled_theoretical_opening_price.dissect(buffer, index, packet, parent)
 
   -- Cross Type: Alpha
   index, cross_type = biva_bivaequities_totalview_itch_v1_12.cross_type.dissect(buffer, index, packet, parent)
@@ -2249,7 +2489,7 @@ biva_bivaequities_totalview_itch_v1_12.order_replace_message.fields = function(b
   index, quantity = biva_bivaequities_totalview_itch_v1_12.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Integer
-  index, price = biva_bivaequities_totalview_itch_v1_12.price.dissect(buffer, index, packet, parent)
+  index, price = biva_bivaequities_totalview_itch_v1_12.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2401,14 +2641,14 @@ biva_bivaequities_totalview_itch_v1_12.trade_message.fields = function(buffer, o
   -- Executed Quantity: Integer
   index, executed_quantity = biva_bivaequities_totalview_itch_v1_12.executed_quantity.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Printable: Alpha
   index, printable = biva_bivaequities_totalview_itch_v1_12.printable.dissect(buffer, index, packet, parent)
 
   -- Execution Price: Integer
-  index, execution_price = biva_bivaequities_totalview_itch_v1_12.execution_price.dissect(buffer, index, packet, parent)
+  index, execution_price = biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.dissect(buffer, index, packet, parent)
 
   -- Match Number: Integer
   index, match_number = biva_bivaequities_totalview_itch_v1_12.match_number.dissect(buffer, index, packet, parent)
@@ -2491,7 +2731,7 @@ biva_bivaequities_totalview_itch_v1_12.order_executed_with_price_message.fields 
   index, printable = biva_bivaequities_totalview_itch_v1_12.printable.dissect(buffer, index, packet, parent)
 
   -- Execution Price: Integer
-  index, execution_price = biva_bivaequities_totalview_itch_v1_12.execution_price.dissect(buffer, index, packet, parent)
+  index, execution_price = biva_bivaequities_totalview_itch_v1_12.scaled_execution_price.dissect(buffer, index, packet, parent)
 
   -- Stat Update: Alpha
   index, stat_update = biva_bivaequities_totalview_itch_v1_12.stat_update.dissect(buffer, index, packet, parent)
@@ -2622,11 +2862,11 @@ biva_bivaequities_totalview_itch_v1_12.add_order_message.fields = function(buffe
   -- Quantity: Integer
   index, quantity = biva_bivaequities_totalview_itch_v1_12.quantity.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Price: Integer
-  index, price = biva_bivaequities_totalview_itch_v1_12.price.dissect(buffer, index, packet, parent)
+  index, price = biva_bivaequities_totalview_itch_v1_12.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Participant Id: Integer
   index, participant_id = biva_bivaequities_totalview_itch_v1_12.participant_id.dissect(buffer, index, packet, parent)
@@ -2677,11 +2917,11 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_reference_price_message.fields 
   -- Nanoseconds: Integer
   index, nanoseconds = biva_bivaequities_totalview_itch_v1_12.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Reference Price: Integer
-  index, reference_price = biva_bivaequities_totalview_itch_v1_12.reference_price.dissect(buffer, index, packet, parent)
+  index, reference_price = biva_bivaequities_totalview_itch_v1_12.scaled_reference_price.dissect(buffer, index, packet, parent)
 
   -- Price Type: Alpha
   index, price_type = biva_bivaequities_totalview_itch_v1_12.price_type.dissect(buffer, index, packet, parent)
@@ -2734,8 +2974,8 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_trading_action_message.fields =
   -- Nanoseconds: Integer
   index, nanoseconds = biva_bivaequities_totalview_itch_v1_12.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   -- Trading State: Alpha
   index, trading_state = biva_bivaequities_totalview_itch_v1_12.trading_state.dissect(buffer, index, packet, parent)
@@ -2903,6 +3143,17 @@ biva_bivaequities_totalview_itch_v1_12.orderbook_directory_message.fields = func
   -- Listing Exchange: Alpha
   index, listing_exchange = biva_bivaequities_totalview_itch_v1_12.listing_exchange.dissect(buffer, index, packet, parent)
 
+  -- Cache Orderbook Directory Message record by orderbook
+  if show.records and not packet.visited then
+    biva_bivaequities_totalview_itch_v1_12.conversation.current.orderbook_directory_message[orderbook] = {
+      record_frame = packet.number,
+      record_previous = biva_bivaequities_totalview_itch_v1_12.conversation.current.orderbook_directory_message[orderbook],
+      orderbook = orderbook,
+      isin = isin,
+      price_decimals = price_decimals,
+    }
+  end
+
   return index
 end
 
@@ -3062,8 +3313,8 @@ biva_bivaequities_totalview_itch_v1_12.system_event_message.fields = function(bu
   -- Event Code: Alpha
   index, event_code = biva_bivaequities_totalview_itch_v1_12.event_code.dissect(buffer, index, packet, parent)
 
-  -- Orderbook: Integer
-  index, orderbook = biva_bivaequities_totalview_itch_v1_12.orderbook.dissect(buffer, index, packet, parent)
+  -- Orderbook: Integer (record lookup)
+  index, orderbook, orderbook_record = biva_bivaequities_totalview_itch_v1_12.orderbook.lookup(buffer, index, packet, parent)
 
   return index
 end

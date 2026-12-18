@@ -75,7 +75,7 @@ omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.midnight_reference
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.midnight_reference = ProtoField.new("Midnight Reference", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.midnightreference", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Midnight Central Time reference time for subsequent Time messages, expressed as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).")
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.num_elapsed_returns = ProtoField.new("Num Elapsed Returns", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.numelapsedreturns", ftypes.UINT16, nil, nil, nil, "Number of returns elapsed as of the beginning of the trading day")
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.num_expected_prices = ProtoField.new("Num Expected Prices", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.numexpectedprices", ftypes.UINT16, nil, nil, nil, "Number of expected SP500 prices to be used for calculating returns during the life of the contract")
-omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.offer_close_valid = ProtoField.new("Offer Close Valid", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.offerclosevalid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Set if open price and close price contain valid values")
+omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.open_close_valid = ProtoField.new("Open Close Valid", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.openclosevalid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Set if open price and close price contain valid values")
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.open_interest = ProtoField.new("Open Interest", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.openinterest", ftypes.UINT32, nil, nil, nil, "Prior Trade Date Open Interest for this symbol.")
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.open_price = ProtoField.new("Open Price", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.openprice", ftypes.DOUBLE, nil, nil, nil, "The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update Open Price.")
 omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.order_id = ProtoField.new("Order Id", "cboe.cfefutures.multicastdepthofbook.pitch.v1.1.12.orderid", ftypes.UINT64, nil, nil, nil, "Day-specific identifier assigned to this order")
@@ -2328,9 +2328,9 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.summary_flags.display = funct
   if bit.band(value, 0x08) ~= 0 then
     flags[#flags + 1] = "Low Price Is Offer"
   end
-  -- Is Offer Close Valid flag set?
+  -- Is Open Close Valid flag set?
   if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "Offer Close Valid"
+    flags[#flags + 1] = "Open Close Valid"
   end
 
   return table.concat(flags, "|")
@@ -2351,8 +2351,8 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.summary_flags.bits = function
   -- Low Price Is Offer: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.low_price_is_offer, range, value)
 
-  -- Offer Close Valid: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.offer_close_valid, range, value)
+  -- Open Close Valid: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.open_close_valid, range, value)
 
   -- Unused 3: 3 Bit
   tree.add(parent, omi_cboe_cfefutures_multicastdepthofbook_pitch_v1_1_12.fields.unused_3, range, value)

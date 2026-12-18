@@ -131,6 +131,9 @@ omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.message_sequence_number = ProtoFi
 omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.bbo.pillar.v2.5.d.timestamp", ftypes.UINT64)
 omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.arcaequities.bbo.pillar.v2.5.d.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.arcaequities.bbo.pillar.v2.5.d.bidpricecalculate", ftypes.DOUBLE)
+omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.arcaequities.bbo.pillar.v2.5.d.prevclosepricecalculate", ftypes.DOUBLE)
+omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.arcaequities.bbo.pillar.v2.5.d.price1calculate", ftypes.DOUBLE)
+omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.arcaequities.bbo.pillar.v2.5.d.price2calculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Nyse ArcaEquities Bbo Pillar 2.5.d Formatting
@@ -146,7 +149,7 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_arcaequities_bbo_pillar_v2_5_d.timestamp_format = 3
 
--- Ask Price Calculate format (true = decimal-scaled, false = raw mantissa)
+-- Prev Close Price Calculate format (true = decimal-scaled, false = raw mantissa)
 nyse_arcaequities_bbo_pillar_v2_5_d.format_decimals = true
 
 
@@ -244,7 +247,7 @@ nyse_arcaequities_bbo_pillar_v2_5_d.conversation.data = function(packet)
   local key = nyse_arcaequities_bbo_pillar_v2_5_d.conversation.key(packet)
   local data = nyse_arcaequities_bbo_pillar_v2_5_d.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
     nyse_arcaequities_bbo_pillar_v2_5_d.conversation.flows[key] = data
   end
   return data
@@ -1250,6 +1253,16 @@ nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.size = 1
 
 -- Parse: Price Scale Code
 nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.parse = TvbRange.uint
+
+-- Store: Price Scale Code
+nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.current = nil
+
+-- Generated: Price Scale Code
+nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.generated = function(value, range, packet, parent)
+  local display = nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.display(value)
+  local price_scale_code = tree.add(parent, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
+end
 
 -- Display: Price Scale Code
 nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.display = function(value)
@@ -2545,6 +2558,127 @@ nyse_arcaequities_bbo_pillar_v2_5_d.bid_price_calculate.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
+-- Prev Close Price Calculate
+
+nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate = {}
+
+-- Display: Prev Close Price Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.display = function(value)
+  return "Prev Close Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Prev Close Price Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
+  local length = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ stored_price_scale_code)
+  local display = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.prev_close_price_calculate, range, value, display)
+  local mantissa_display = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.prev_close_price, range, mantissa, mantissa_display)
+
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Prev Close Price Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_arcaequities_bbo_pillar_v2_5_d.format_decimals then
+    local stored_price_scale_code = nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.current
+
+    if stored_price_scale_code ~= nil then
+      return nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.composite(buffer, offset, stored_price_scale_code, packet, parent)
+    end
+  end
+
+  return nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_arcaequities_bbo_pillar_v2_5_d.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_arcaequities_bbo_pillar_v2_5_d.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_arcaequities_bbo_pillar_v2_5_d.format_decimals then
+    local record = nyse_arcaequities_bbo_pillar_v2_5_d.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_arcaequities_bbo_pillar_v2_5_d.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_arcaequities_bbo_pillar_v2_5_d.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_arcaequities_bbo_pillar_v2_5_d.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_arcaequities_bbo_pillar_v2_5_d.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_arcaequities_bbo_pillar_v2_5_d.format_decimals then
+    local record = nyse_arcaequities_bbo_pillar_v2_5_d.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_arcaequities_bbo_pillar_v2_5_d.price_2.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_arcaequities_bbo_pillar_v2_5_d.timestamp = {}
@@ -3197,10 +3331,10 @@ nyse_arcaequities_bbo_pillar_v2_5_d.security_status_message.fields = function(bu
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_arcaequities_bbo_pillar_v2_5_d.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_arcaequities_bbo_pillar_v2_5_d.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_arcaequities_bbo_pillar_v2_5_d.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_arcaequities_bbo_pillar_v2_5_d.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_arcaequities_bbo_pillar_v2_5_d.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -3366,6 +3500,13 @@ nyse_arcaequities_bbo_pillar_v2_5_d.symbol_index_mapping_message.fields = functi
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_arcaequities_bbo_pillar_v2_5_d.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Security Type: ASCII
   index, security_type = nyse_arcaequities_bbo_pillar_v2_5_d.security_type.dissect(buffer, index, packet, parent)
 
@@ -3373,7 +3514,7 @@ nyse_arcaequities_bbo_pillar_v2_5_d.symbol_index_mapping_message.fields = functi
   index, lot_size = nyse_arcaequities_bbo_pillar_v2_5_d.lot_size.dissect(buffer, index, packet, parent)
 
   -- Prev Close Price: Binary
-  index, prev_close_price = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price.dissect(buffer, index, packet, parent)
+  index, prev_close_price = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Prev Close Volume: Binary
   index, prev_close_volume = nyse_arcaequities_bbo_pillar_v2_5_d.prev_close_volume.dissect(buffer, index, packet, parent)
@@ -3887,11 +4028,13 @@ nyse_arcaequities_bbo_pillar_v2_5_d.packet.dissect = function(buffer, packet, pa
   if not packet.visited then
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
   end
   nyse_arcaequities_bbo_pillar_v2_5_d.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaequities_bbo_pillar_v2_5_d.source_time.current = data.source_time.frames[packet.number]
+  nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_arcaequities_bbo_pillar_v2_5_d.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaequities_bbo_pillar_v2_5_d.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaequities_bbo_pillar_v2_5_d.conversation.current = data
@@ -3918,6 +4061,7 @@ end
 -- Initialize Dissector
 function omi_nyse_arcaequities_bbo_pillar_v2_5_d.init()
   nyse_arcaequities_bbo_pillar_v2_5_d.source_time.current = nil
+  nyse_arcaequities_bbo_pillar_v2_5_d.price_scale_code.current = nil
   nyse_arcaequities_bbo_pillar_v2_5_d.conversation.current = nil
   nyse_arcaequities_bbo_pillar_v2_5_d.conversation.flows = {}
 end

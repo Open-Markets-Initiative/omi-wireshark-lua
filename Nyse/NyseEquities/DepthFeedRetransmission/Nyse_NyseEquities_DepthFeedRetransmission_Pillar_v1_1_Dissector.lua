@@ -140,7 +140,10 @@ omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.auction_interes
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.lower_collar_calculate = ProtoField.new("Lower Collar Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.lowercollarcalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.pricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.price1calculate", ftypes.DOUBLE)
+omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.price2calculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.reference_price_calculate = ProtoField.new("Reference Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.referencepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.ssr_filing_price_calculate = ProtoField.new("SSR Filing Price Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.ssrfilingpricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.upper_collar_calculate = ProtoField.new("Upper Collar Calculate", "nyse.nyseequities.depthfeedretransmission.pillar.v1.1.uppercollarcalculate", ftypes.DOUBLE)
@@ -159,7 +162,7 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_nyseequities_depthfeedretransmission_pillar_v1_1.timestamp_format = 3
 
--- Price Calculate format (true = decimal-scaled, false = raw mantissa)
+-- Prev Close Price Calculate format (true = decimal-scaled, false = raw mantissa)
 nyse_nyseequities_depthfeedretransmission_pillar_v1_1.format_decimals = true
 
 
@@ -262,7 +265,7 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.data = functi
   local key = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.key(packet)
   local data = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
     nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.flows[key] = data
   end
   return data
@@ -1535,6 +1538,16 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.size = 1
 
 -- Parse: Price Scale Code
 nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.parse = TvbRange.uint
+
+-- Store: Price Scale Code
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.current = nil
+
+-- Generated: Price Scale Code
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.generated = function(value, range, packet, parent)
+  local display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.display(value)
+  local price_scale_code = tree.add(parent, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
+end
 
 -- Display: Price Scale Code
 nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.display = function(value)
@@ -2936,6 +2949,47 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.lower_collar_calculate.dis
 end
 
 -----------------------------------------------------------------------
+-- Prev Close Price Calculate
+
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate = {}
+
+-- Display: Prev Close Price Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.display = function(value)
+  return "Prev Close Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Prev Close Price Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
+  local length = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ stored_price_scale_code)
+  local display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.prev_close_price_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.prev_close_price, range, mantissa, mantissa_display)
+
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Prev Close Price Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_depthfeedretransmission_pillar_v1_1.format_decimals then
+    local stored_price_scale_code = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.current
+
+    if stored_price_scale_code ~= nil then
+      return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.composite(buffer, offset, stored_price_scale_code, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_calculate = {}
@@ -2973,6 +3027,86 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_calculate.dissect = 
   end
 
   return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_depthfeedretransmission_pillar_v1_1.format_decimals then
+    local record = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseequities_depthfeedretransmission_pillar_v1_1.format_decimals then
+    local record = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -3654,10 +3788,10 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.security_status_message.fi
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -3827,6 +3961,13 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.symbol_index_mapping_messa
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Security Type: ASCII
   index, security_type = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.security_type.dissect(buffer, index, packet, parent)
 
@@ -3834,7 +3975,7 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.symbol_index_mapping_messa
   index, lot_size = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.lot_size.dissect(buffer, index, packet, parent)
 
   -- Prev Close Price: Binary
-  index, prev_close_price = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price.dissect(buffer, index, packet, parent)
+  index, prev_close_price = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Prev Close Volume: Binary
   index, prev_close_volume = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.prev_close_volume.dissect(buffer, index, packet, parent)
@@ -4281,12 +4422,14 @@ nyse_nyseequities_depthfeedretransmission_pillar_v1_1.packet.dissect = function(
   local data = nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.data(packet)
   if not packet.visited then
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
   end
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.source_time.current = data.source_time.frames[packet.number]
+  nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.source_time.current = data.source_time.frames[packet.number]
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.source_time.current = data.source_time.frames[packet.number]
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.source_time.current = data.source_time.frames[packet.number]
@@ -4315,6 +4458,7 @@ end
 -- Initialize Dissector
 function omi_nyse_nyseequities_depthfeedretransmission_pillar_v1_1.init()
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.source_time.current = nil
+  nyse_nyseequities_depthfeedretransmission_pillar_v1_1.price_scale_code.current = nil
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.current = nil
   nyse_nyseequities_depthfeedretransmission_pillar_v1_1.conversation.flows = {}
 end

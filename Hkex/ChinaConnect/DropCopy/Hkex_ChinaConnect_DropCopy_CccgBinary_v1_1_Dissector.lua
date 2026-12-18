@@ -2823,13 +2823,13 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
   local field = omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.transaction_time_utc
   if hkex_chinaconnect_dropcopy_cccgbinary_v1_1.timestamp_format == 2 then field = omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.transaction_time end
 
-  -- The text read as a date; anything else leaves the parts nil
-  local year, month, day, hour, minute, second, millis = text:match("^(%d%d%d%d)(%d%d)(%d%d)%-(%d%d):(%d%d):(%d%d)%.(%d%d%d)$")
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)(%d%d)(%d%d)%-(%d%d):(%d%d):(%d%d)%.(%d%d%d)$")
   year, month, day = tonumber(year), tonumber(month), tonumber(day)
 
   if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
     local item = tree.add(parent, field, range, NSTime.new(0, 0))
-    item:set_text("Transaction Time: " .. text)
+    item:set_text("Transaction Time: " .. (text == "" and "No Value" or text))
     return offset + length, text
   end
 
@@ -2842,7 +2842,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
   local days = era * 146097 + doe - 719468
 
   local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
-  local nanos = tonumber(millis) * 1000000
+  local nanos = tonumber(fraction) * 1000000
   tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, text

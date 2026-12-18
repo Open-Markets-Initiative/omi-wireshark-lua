@@ -112,6 +112,9 @@ omi_nyse_options_deepfeed_xdp_v1_3_a.fields.underlying_status_message = ProtoFie
 -- Nyse Options DeepFeed Xdp 1.3.a Generated Fields
 omi_nyse_options_deepfeed_xdp_v1_3_a.fields.message_index = ProtoField.new("Message Index", "nyse.options.deepfeed.xdp.v1.3.a.messageindex", ftypes.UINT16)
 omi_nyse_options_deepfeed_xdp_v1_3_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.options.deepfeed.xdp.v1.3.a.timestamp", ftypes.UINT64)
+omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_price_calculate = ProtoField.new("First Level Price Calculate", "nyse.options.deepfeed.xdp.v1.3.a.firstlevelpricecalculate", ftypes.DOUBLE)
+omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_price_calculate = ProtoField.new("Second Level Price Calculate", "nyse.options.deepfeed.xdp.v1.3.a.secondlevelpricecalculate", ftypes.DOUBLE)
+omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_price_calculate = ProtoField.new("Third Level Price Calculate", "nyse.options.deepfeed.xdp.v1.3.a.thirdlevelpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -136,6 +139,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_options_deepfeed_xdp_v1_3_a.timestamp_format = 3
 
+-- First Level Price Calculate format (true = decimal-scaled, false = raw mantissa)
+nyse_options_deepfeed_xdp_v1_3_a.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -144,6 +150,7 @@ nyse_options_deepfeed_xdp_v1_3_a.timestamp_format = 3
 local show = {}
 
 -- Nyse Options DeepFeed Xdp 1.3.a Element Dissection Options
+show.records = true
 show.structs = true
 show.headers = true
 show.application_messages = true
@@ -151,11 +158,13 @@ show.padding = false
 show.indexes = true
 
 -- Register Nyse Options DeepFeed Xdp 1.3.a Show Options
+omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.resolve_records = Pref.bool("Series Index Mapping Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -163,6 +172,9 @@ omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.timestamp_format = Pref.enum("Timesta
 function omi_nyse_options_deepfeed_xdp_v1_3_a.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.resolve_records then
+    show.records = omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.resolve_records
+  end
   if show.application_messages ~= omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_application_messages then
     show.application_messages = omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_application_messages
   end
@@ -177,6 +189,9 @@ function omi_nyse_options_deepfeed_xdp_v1_3_a.prefs_changed()
   end
   if show.indexes ~= omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_indexes then
     show.indexes = omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.show_indexes
+  end
+  if nyse_options_deepfeed_xdp_v1_3_a.format_decimals ~= omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.format_decimals then
+    nyse_options_deepfeed_xdp_v1_3_a.format_decimals = omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.format_decimals
   end
   if nyse_options_deepfeed_xdp_v1_3_a.timestamp_format ~= omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.timestamp_format then
     nyse_options_deepfeed_xdp_v1_3_a.timestamp_format = omi_nyse_options_deepfeed_xdp_v1_3_a.prefs.timestamp_format
@@ -217,7 +232,7 @@ nyse_options_deepfeed_xdp_v1_3_a.conversation.data = function(packet)
   local key = nyse_options_deepfeed_xdp_v1_3_a.conversation.key(packet)
   local data = nyse_options_deepfeed_xdp_v1_3_a.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} } }
+    data = { source_time = { last = nil, frames = {} }, series_index_mapping_message = {} }
     nyse_options_deepfeed_xdp_v1_3_a.conversation.flows[key] = data
   end
   return data
@@ -1468,6 +1483,47 @@ nyse_options_deepfeed_xdp_v1_3_a.series_index.size = 4
 -- Parse: Series Index
 nyse_options_deepfeed_xdp_v1_3_a.series_index.parse = TvbRange.le_uint
 
+-- Lookup: Series Index
+nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup = function(buffer, offset, packet, parent)
+  local length = nyse_options_deepfeed_xdp_v1_3_a.series_index.size
+  local range = buffer(offset, length)
+  local value = nyse_options_deepfeed_xdp_v1_3_a.series_index.parse(range)
+  local display = nyse_options_deepfeed_xdp_v1_3_a.series_index.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.current = nil
+    tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Series Index Mapping Message record
+  local record = nyse_options_deepfeed_xdp_v1_3_a.conversation.current.series_index_mapping_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.current = record
+
+  local field_tree = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.series_index, range, value, display)
+
+  if record ~= nil then
+    if record.option_symbol_root ~= nil then
+      local entry_option_symbol_root = tree.add(field_tree, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.option_symbol_root, record.option_symbol_root)
+      tree.set_generated(entry_option_symbol_root)
+    end
+    if record.price_scale_code ~= nil then
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Series Index
 nyse_options_deepfeed_xdp_v1_3_a.series_index.display = function(value)
   return "Series Index: "..value
@@ -1917,6 +1973,86 @@ nyse_options_deepfeed_xdp_v1_3_a.underlying_symbol.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
+-- First Level Price Calculate
+
+nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate = {}
+
+-- Display: First Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.display = function(value)
+  return "First Level Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: First Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_price_calculate, range, value, display)
+  local mantissa_display = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.first_level_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: First Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_options_deepfeed_xdp_v1_3_a.format_decimals then
+    local record = nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Second Level Price Calculate
+
+nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate = {}
+
+-- Display: Second Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.display = function(value)
+  return "Second Level Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Second Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_price_calculate, range, value, display)
+  local mantissa_display = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.second_level_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Second Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_options_deepfeed_xdp_v1_3_a.format_decimals then
+    local record = nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_options_deepfeed_xdp_v1_3_a.timestamp = {}
@@ -1964,6 +2100,46 @@ nyse_options_deepfeed_xdp_v1_3_a.timestamp.dissect = function(buffer, offset, pa
   end
 
   return nyse_options_deepfeed_xdp_v1_3_a.source_time_ns.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Third Level Price Calculate
+
+nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate = {}
+
+-- Display: Third Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.display = function(value)
+  return "Third Level Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Third Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_price_calculate, range, value, display)
+  local mantissa_display = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_options_deepfeed_xdp_v1_3_a.fields.third_level_price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Third Level Price Calculate
+nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_options_deepfeed_xdp_v1_3_a.format_decimals then
+    local record = nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect(buffer, offset, packet, parent)
 end
 
 
@@ -2183,6 +2359,18 @@ nyse_options_deepfeed_xdp_v1_3_a.series_index_mapping_message.fields = function(
   -- Group Id: Binary
   index, group_id = nyse_options_deepfeed_xdp_v1_3_a.group_id.dissect(buffer, index, packet, parent)
 
+  -- Cache Series Index Mapping Message record by series_index
+  if show.records and not packet.visited then
+    nyse_options_deepfeed_xdp_v1_3_a.conversation.current.series_index_mapping_message[series_index] = {
+      record_frame = packet.number,
+      record_previous = nyse_options_deepfeed_xdp_v1_3_a.conversation.current.series_index_mapping_message[series_index],
+      series_index = series_index,
+      series_index = series_index,
+      option_symbol_root = option_symbol_root,
+      price_scale_code = price_scale_code,
+    }
+  end
+
   return index
 end
 
@@ -2335,20 +2523,20 @@ nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.fiel
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_options_deepfeed_xdp_v1_3_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Series Index: Binary
-  index, series_index = nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect(buffer, index, packet, parent)
+  -- Series Index: Binary (record lookup)
+  index, series_index, series_index_record = nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect(buffer, index, packet, parent)
 
   -- First Level Price: Signed Binary
-  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect(buffer, index, packet, parent)
+  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Second Level Price: Signed Binary
-  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect(buffer, index, packet, parent)
+  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Third Level Price: Signed Binary
-  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect(buffer, index, packet, parent)
+  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- First Volume: Binary
   index, first_volume = nyse_options_deepfeed_xdp_v1_3_a.first_volume.dissect(buffer, index, packet, parent)
@@ -2453,20 +2641,20 @@ nyse_options_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.field
   -- Source Ns: Binary
   index, source_ns = nyse_options_deepfeed_xdp_v1_3_a.source_ns.dissect(buffer, index, packet, parent)
 
-  -- Series Index: Binary
-  index, series_index = nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect(buffer, index, packet, parent)
+  -- Series Index: Binary (record lookup)
+  index, series_index, series_index_record = nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect(buffer, index, packet, parent)
 
   -- First Level Price: Signed Binary
-  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect(buffer, index, packet, parent)
+  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Second Level Price: Signed Binary
-  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect(buffer, index, packet, parent)
+  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Third Level Price: Signed Binary
-  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect(buffer, index, packet, parent)
+  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- First Volume: Binary
   index, first_volume = nyse_options_deepfeed_xdp_v1_3_a.first_volume.dissect(buffer, index, packet, parent)
@@ -2562,8 +2750,8 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_series_status_message.fields = functio
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_options_deepfeed_xdp_v1_3_a.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Series Index: Binary
-  index, series_index = nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect(buffer, index, packet, parent)
+  -- Series Index: Binary (record lookup)
+  index, series_index, series_index_record = nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect(buffer, index, packet, parent)
@@ -2727,20 +2915,20 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.fields = fun
   -- Source Ns: Binary
   index, source_ns = nyse_options_deepfeed_xdp_v1_3_a.source_ns.dissect(buffer, index, packet, parent)
 
-  -- Series Index: Binary
-  index, series_index = nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect(buffer, index, packet, parent)
+  -- Series Index: Binary (record lookup)
+  index, series_index, series_index_record = nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect(buffer, index, packet, parent)
 
   -- First Level Price: Signed Binary
-  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect(buffer, index, packet, parent)
+  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Second Level Price: Signed Binary
-  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect(buffer, index, packet, parent)
+  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Third Level Price: Signed Binary
-  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect(buffer, index, packet, parent)
+  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- First Volume: Binary
   index, first_volume = nyse_options_deepfeed_xdp_v1_3_a.first_volume.dissect(buffer, index, packet, parent)
@@ -2845,20 +3033,20 @@ nyse_options_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.fields = func
   -- Source Ns: Binary
   index, source_ns = nyse_options_deepfeed_xdp_v1_3_a.source_ns.dissect(buffer, index, packet, parent)
 
-  -- Series Index: Binary
-  index, series_index = nyse_options_deepfeed_xdp_v1_3_a.series_index.dissect(buffer, index, packet, parent)
+  -- Series Index: Binary (record lookup)
+  index, series_index, series_index_record = nyse_options_deepfeed_xdp_v1_3_a.series_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_options_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect(buffer, index, packet, parent)
 
   -- First Level Price: Signed Binary
-  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price.dissect(buffer, index, packet, parent)
+  index, first_level_price = nyse_options_deepfeed_xdp_v1_3_a.first_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Second Level Price: Signed Binary
-  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price.dissect(buffer, index, packet, parent)
+  index, second_level_price = nyse_options_deepfeed_xdp_v1_3_a.second_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Third Level Price: Signed Binary
-  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price.dissect(buffer, index, packet, parent)
+  index, third_level_price = nyse_options_deepfeed_xdp_v1_3_a.third_level_price_calculate.dissect(buffer, index, packet, parent)
 
   -- First Level Volume: Binary
   index, first_level_volume = nyse_options_deepfeed_xdp_v1_3_a.first_level_volume.dissect(buffer, index, packet, parent)

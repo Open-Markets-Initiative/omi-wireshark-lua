@@ -131,6 +131,10 @@ omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.delta_price_point_ind
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.messageindex", ftypes.UINT16)
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.snapshot_price_point_index = ProtoField.new("Snapshot Price Point Index", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.snapshotpricepointindex", ftypes.UINT16)
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.timestamp", ftypes.UINT64)
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.prevclosepricecalculate", ftypes.DOUBLE)
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.pricecalculate", ftypes.DOUBLE)
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.price1calculate", ftypes.DOUBLE)
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.amexequities.openbook.aggregated.xdp.v2.1.d.price2calculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -155,6 +159,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp_format = 3
 
+-- Prev Close Price Calculate format (true = decimal-scaled, false = raw mantissa)
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -163,6 +170,7 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp_format = 3
 local show = {}
 
 -- Nyse AmexEquities OpenBook.Aggregated Xdp 2.1.d Element Dissection Options
+show.records = true
 show.repeating_groups = true
 show.structs = true
 show.application_messages = true
@@ -171,12 +179,14 @@ show.padding = false
 show.indexes = true
 
 -- Register Nyse AmexEquities OpenBook.Aggregated Xdp 2.1.d Show Options
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.resolve_records = Pref.bool("Symbol Index Mapping Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -184,6 +194,9 @@ omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.timestamp_format = Pre
 function omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.resolve_records then
+    show.records = omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.resolve_records
+  end
   if show.application_messages ~= omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_application_messages then
     show.application_messages = omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_application_messages
   end
@@ -201,6 +214,9 @@ function omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs_changed()
   end
   if show.indexes ~= omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_indexes then
     show.indexes = omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.show_indexes
+  end
+  if nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals ~= omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.format_decimals then
+    nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals = omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.format_decimals
   end
   if nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp_format ~= omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.timestamp_format then
     nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp_format = omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.prefs.timestamp_format
@@ -241,7 +257,7 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.data = function(pac
   local key = nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.key(packet)
   local data = nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.flows[key]
   if data == nil then
-    data = { source_time = { last = nil, frames = {} } }
+    data = { source_time = { last = nil, frames = {} }, price_scale_code = { last = nil, frames = {} }, symbol_index_mapping_message = {} }
     nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.flows[key] = data
   end
   return data
@@ -1210,6 +1226,16 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.size = 1
 
 -- Parse: Price Scale Code
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.parse = TvbRange.uint
+
+-- Store: Price Scale Code
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = nil
+
+-- Generated: Price Scale Code
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.generated = function(value, range, packet, parent)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.display(value)
+  local price_scale_code = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_scale_code, range, value, display)
+  tree.set_generated(price_scale_code)
+end
 
 -- Display: Price Scale Code
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.display = function(value)
@@ -2205,6 +2231,47 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.size = 4
 -- Parse: Symbol Index
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.parse = TvbRange.le_uint
 
+-- Lookup: Symbol Index
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup = function(buffer, offset, packet, parent)
+  local length = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.size
+  local range = buffer(offset, length)
+  local value = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.parse(range)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.current = nil
+    tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.symbol_index, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Symbol Index Mapping Message record
+  local record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current.symbol_index_mapping_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.current = record
+
+  local field_tree = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.symbol_index, range, value, display)
+
+  if record ~= nil then
+    if record.symbol ~= nil then
+      local entry_symbol = tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.symbol, record.symbol)
+      tree.set_generated(entry_symbol)
+    end
+    if record.price_scale_code ~= nil then
+      local entry_price_scale_code = tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_scale_code, record.price_scale_code)
+      tree.set_generated(entry_price_scale_code)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Symbol Index
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -2524,6 +2591,167 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.volume.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
+-- Prev Close Price Calculate
+
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate = {}
+
+-- Display: Prev Close Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.display = function(value)
+  return "Prev Close Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Prev Close Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.composite = function(buffer, offset, stored_price_scale_code, packet, parent)
+  local length = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ stored_price_scale_code)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.prev_close_price_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.prev_close_price, range, mantissa, mantissa_display)
+
+  local stored_price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(stored_price_scale_code))
+  tree.set_generated(stored_price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Prev Close Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals then
+    local stored_price_scale_code = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current
+
+    if stored_price_scale_code ~= nil then
+      return nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.composite(buffer, offset, stored_price_scale_code, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price Calculate
+
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate = {}
+
+-- Display: Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.display = function(value)
+  return "Price Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals then
+    local record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals then
+    local record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_openbookaggregated_xdp_v2_1_d.format_decimals then
+    local record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp = {}
@@ -2606,7 +2834,7 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.delta_price_point.fields = funct
   end
 
   -- Price: Binary
-  index, price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.dissect(buffer, index, packet, parent)
 
   -- Volume: Binary
   index, volume = nyse_amexequities_openbookaggregated_xdp_v2_1_d.volume.dissect(buffer, index, packet, parent)
@@ -2691,8 +2919,8 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.orderbook_delta_update_message.f
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Ultra Last Seq Num: Binary
   index, ultra_last_seq_num = nyse_amexequities_openbookaggregated_xdp_v2_1_d.ultra_last_seq_num.dissect(buffer, index, packet, parent)
@@ -2760,7 +2988,7 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.snapshot_price_point.fields = fu
   end
 
   -- Price: Binary
-  index, price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_calculate.dissect(buffer, index, packet, parent)
 
   -- Volume: Binary
   index, volume = nyse_amexequities_openbookaggregated_xdp_v2_1_d.volume.dissect(buffer, index, packet, parent)
@@ -2851,8 +3079,8 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.orderbook_snapshot_message.field
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Ultra Last Seq Num: Binary
   index, ultra_last_seq_num = nyse_amexequities_openbookaggregated_xdp_v2_1_d.ultra_last_seq_num.dissect(buffer, index, packet, parent)
@@ -2862,6 +3090,13 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.orderbook_snapshot_message.field
 
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.dissect(buffer, index, packet, parent)
+
+  -- Store Price Scale Code Value
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current.price_scale_code.last = price_scale_code
+  end
 
   -- Trading Status: ASCII
   index, trading_status = nyse_amexequities_openbookaggregated_xdp_v2_1_d.trading_status.dissect(buffer, index, packet, parent)
@@ -3198,8 +3433,8 @@ end
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_id.dissect(buffer, index, packet, parent)
@@ -3254,8 +3489,8 @@ end
 nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Source Id: ASCII
   index, source_id = nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_id.dissect(buffer, index, packet, parent)
@@ -3396,8 +3631,8 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.security_status_message.fields =
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_seq_num.dissect(buffer, index, packet, parent)
@@ -3416,10 +3651,10 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.security_status_message.fields =
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_amexequities_openbookaggregated_xdp_v2_1_d.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
@@ -3498,8 +3733,8 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_clear_message.fields = fu
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_amexequities_openbookaggregated_xdp_v2_1_d.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Symbol Index: Binary
-  index, symbol_index = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect(buffer, index, packet, parent)
+  -- Symbol Index: Binary (record lookup)
+  index, symbol_index, symbol_index_record = nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index.lookup(buffer, index, packet, parent)
 
   -- Next Source Seq Num: Binary
   index, next_source_seq_num = nyse_amexequities_openbookaggregated_xdp_v2_1_d.next_source_seq_num.dissect(buffer, index, packet, parent)
@@ -3585,6 +3820,13 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.fie
   -- Price Scale Code: Binary
   index, price_scale_code = nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.dissect(buffer, index, packet, parent)
 
+  -- Store Price Scale Code Value
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = price_scale_code
+
+  if not packet.visited then
+    nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current.price_scale_code.last = price_scale_code
+  end
+
   -- Security Type: ASCII
   index, security_type = nyse_amexequities_openbookaggregated_xdp_v2_1_d.security_type.dissect(buffer, index, packet, parent)
 
@@ -3592,7 +3834,7 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.fie
   index, lot_size = nyse_amexequities_openbookaggregated_xdp_v2_1_d.lot_size.dissect(buffer, index, packet, parent)
 
   -- Prev Close Price: Binary
-  index, prev_close_price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price.dissect(buffer, index, packet, parent)
+  index, prev_close_price = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_price_calculate.dissect(buffer, index, packet, parent)
 
   -- Prev Close Volume: Binary
   index, prev_close_volume = nyse_amexequities_openbookaggregated_xdp_v2_1_d.prev_close_volume.dissect(buffer, index, packet, parent)
@@ -3614,6 +3856,17 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.fie
     index, reserved_2 = nyse_amexequities_openbookaggregated_xdp_v2_1_d.reserved_2.dissect(buffer, index, packet, parent)
   else
     index = index + nyse_amexequities_openbookaggregated_xdp_v2_1_d.reserved_2.size
+  end
+
+  -- Cache Symbol Index Mapping Message record by symbol_index
+  if show.records and not packet.visited then
+    nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current.symbol_index_mapping_message[symbol_index] = {
+      record_frame = packet.number,
+      record_previous = nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current.symbol_index_mapping_message[symbol_index],
+      symbol_index = symbol_index,
+      symbol = symbol,
+      price_scale_code = price_scale_code,
+    }
   end
 
   return index
@@ -4042,16 +4295,20 @@ nyse_amexequities_openbookaggregated_xdp_v2_1_d.packet.dissect = function(buffer
   if not packet.visited then
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.price_scale_code.frames[packet.number] = data.price_scale_code.last
     data.source_time.frames[packet.number] = data.source_time.last
   end
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = data.price_scale_code.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = data.source_time.frames[packet.number]
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current = data
 
@@ -4109,6 +4366,7 @@ end
 -- Initialize Dissector
 function omi_nyse_amexequities_openbookaggregated_xdp_v2_1_d.init()
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.source_time.current = nil
+  nyse_amexequities_openbookaggregated_xdp_v2_1_d.price_scale_code.current = nil
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.current = nil
   nyse_amexequities_openbookaggregated_xdp_v2_1_d.conversation.flows = {}
 end

@@ -61,7 +61,8 @@ omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.new_password = Prot
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.order_book = ProtoField.new("Order Book", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.orderbook", ftypes.UINT8, nil, nil, nil, "Order book the order belongs to")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.order_id = ProtoField.new("Order Id", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.orderid", ftypes.STRING, nil, nil, nil, "Server specified identifier of the order")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.order_status = ProtoField.new("Order Status", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.orderstatus", ftypes.UINT8, nil, nil, nil, "Status of the order")
-omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time = ProtoField.new("Orig Time", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.origtime", ftypes.STRING, nil, nil, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
+omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time_utc = ProtoField.new("Orig Time", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.origtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
+omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time = ProtoField.new("Orig Time", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.origtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the announcement was published which will be specified in UTC and in the YYYYMMDD-HH:MM:SS.uuuuuu format.")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.partition_id = ProtoField.new("Partition Id", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.partitionid", ftypes.UINT8, nil, nil, nil, "Identity of the matching partition the request relates to")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.password = ProtoField.new("Password", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.password", ftypes.STRING, nil, nil, nil, "Password assigned to the Interface User ID (CompID)")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.password_expiry = ProtoField.new("Password Expiry", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.passwordexpiry", ftypes.INT32, nil, nil, nil, "Number of days for password expiry")
@@ -1145,42 +1146,39 @@ jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time = {}
 -- Size: Orig Time
 jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time.size = 24
 
--- Display: Orig Time
-jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Orig Time: No Value"
-  end
-
-  return "Orig Time: "..value
-end
-
 -- Dissect: Orig Time
 jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time.size
   local range = buffer(offset, length)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- The preference picks the field declared in its time base
+  local field = omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time_utc
+  if jse_itac_enhancednativetradingrecovery_ntgi_v4_04.timestamp_format == 2 then field = omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time end
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)(%d%d)(%d%d)%-(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Orig Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  local display = jse_itac_enhancednativetradingrecovery_ntgi_v4_04.orig_time.display(value, buffer, offset, packet, parent)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Orig Time: No Value"
-  end
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
-  tree.add(parent, omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.orig_time, range, value, display)
-
-  return offset + length, value
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

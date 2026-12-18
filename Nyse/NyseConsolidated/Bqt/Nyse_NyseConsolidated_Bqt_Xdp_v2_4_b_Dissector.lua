@@ -188,6 +188,8 @@ omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.nyse_group_high_price_calculate 
 omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.nyse_group_low_price_calculate = ProtoField.new("NYSE Group Low Price Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.nysegrouplowpricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.pricecalculate", ftypes.DOUBLE)
+omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.price1calculate", ftypes.DOUBLE)
+omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.price2calculate", ftypes.DOUBLE)
 omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.primary_listing_market_official_close_price_calculate = ProtoField.new("Primary Listing Market Official Close Price Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.primarylistingmarketofficialclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.primary_listing_market_official_open_price_calculate = ProtoField.new("Primary Listing Market Official Open Price Calculate", "nyse.nyseconsolidated.bqt.xdp.v2.4.b.primarylistingmarketofficialopenpricecalculate", ftypes.DOUBLE)
 
@@ -4354,6 +4356,86 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_calculate.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseconsolidated_bqt_xdp_v2_4_b.format_decimals then
+    local record = nyse_nyseconsolidated_bqt_xdp_v2_4_b.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_int()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_nyseconsolidated_bqt_xdp_v2_4_b.format_decimals then
+    local record = nyse_nyseconsolidated_bqt_xdp_v2_4_b.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Primary Listing Market Official Close Price Calculate
 
 nyse_nyseconsolidated_bqt_xdp_v2_4_b.primary_listing_market_official_close_price_calculate = {}
@@ -6043,10 +6125,10 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.security_status_message.fields = function(b
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_nyseconsolidated_bqt_xdp_v2_4_b.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_nyseconsolidated_bqt_xdp_v2_4_b.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)

@@ -56,7 +56,8 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.post_trade_deferral_reason 
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.price = ProtoField.new("Price", "cboe.cxeequities.lastsale.asciipitch.v1.5.price", ftypes.DOUBLE, nil, nil, nil, "Price of the trade. This may be zero if the price is pending, as denoted by the “Price Discovery Process” field")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.price_currency = ProtoField.new("Price Currency", "cboe.cxeequities.lastsale.asciipitch.v1.5.pricecurrency", ftypes.STRING, nil, nil, nil, "ISO 3-letter Currency code")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.price_discovery_process = ProtoField.new("Price Discovery Process", "cboe.cxeequities.lastsale.asciipitch.v1.5.pricediscoveryprocess", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.8 “NPFT” = Non-Price Forming Trade “TNCP” = Trade not Contributing to the Price Discovery Process “PNDG” = Price is Pending")
-omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time = ProtoField.new("Publication Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.publicationdatetime", ftypes.STRING, nil, nil, nil, "Date and time the trade was published")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time_utc = ProtoField.new("Publication Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.publicationdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time the trade was published")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time = ProtoField.new("Publication Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.publicationdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time the trade was published")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "cboe.cxeequities.lastsale.asciipitch.v1.5.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "cboe.cxeequities.lastsale.asciipitch.v1.5.requestedsequencenumber", ftypes.STRING, nil, nil, nil, "Specifies the next sequence number in ASCII the client wants to receive upon connection, or 0 to start receiving the most recently generated message.")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.requested_session = ProtoField.new("Requested Session", "cboe.cxeequities.lastsale.asciipitch.v1.5.requestedsession", ftypes.STRING, nil, nil, nil, "Specifies the session the client would like to log into, or all blanks to log into the currently active session.")
@@ -71,7 +72,8 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.symbol = ProtoField.new("Sy
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.text = ProtoField.new("Text", "cboe.cxeequities.lastsale.asciipitch.v1.5.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.timestamp = ProtoField.new("Timestamp", "cboe.cxeequities.lastsale.asciipitch.v1.5.timestamp", ftypes.UINT32)
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trade_id = ProtoField.new("Trade Id", "cboe.cxeequities.lastsale.asciipitch.v1.5.tradeid", ftypes.STRING, nil, nil, nil, "Cboe generated day-unique execution/trade identifier. Left padded with zeroes.")
-omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time = ProtoField.new("Trading Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.tradingdatetime", ftypes.STRING, nil, nil, nil, "Date and time the trade occured")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time_utc = ProtoField.new("Trading Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.tradingdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time the trade occured")
+omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time = ProtoField.new("Trading Date Time", "cboe.cxeequities.lastsale.asciipitch.v1.5.tradingdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time the trade occured")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.transaction_category = ProtoField.new("Transaction Category", "cboe.cxeequities.lastsale.asciipitch.v1.5.transactioncategory", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.1 “RPRI” = Trade that has Received Price Improvement “TPAC” = Package Trade “XFPH” = Exchange For Physical Trade")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "cboe.cxeequities.lastsale.asciipitch.v1.5.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Unsequenced Data Packets act as an envelope to carry the actual data messages that are transferred from the client to the server. These messages are not sequenced and may be lost in the event of a socket failure.")
 omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "cboe.cxeequities.lastsale.asciipitch.v1.5.unsequencedmessage", ftypes.BYTES, nil, nil, nil, "Raw unsequenced message bytes")
@@ -691,24 +693,39 @@ cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time = {}
 -- Size: Publication Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.size = 27
 
--- Parse: Publication Date Time
-cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.parse = TvbRange.string
-
--- Display: Publication Date Time
-cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.display = function(value)
-  return "Publication Date Time: "..value
-end
-
 -- Dissect: Publication Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.size
   local range = buffer(offset, length)
-  local value = cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.parse(range)
-  local display = cboe_cxeequities_lastsale_asciipitch_v1_5.publication_date_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time_utc
+  if cboe_cxeequities_lastsale_asciipitch_v1_5.timestamp_format == 2 then field = omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.publication_date_time end
 
-  return offset + length, value
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
+  end
+
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
+
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -1098,24 +1115,39 @@ cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time = {}
 -- Size: Trading Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.size = 27
 
--- Parse: Trading Date Time
-cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.parse = TvbRange.string
-
--- Display: Trading Date Time
-cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.display = function(value)
-  return "Trading Date Time: "..value
-end
-
 -- Dissect: Trading Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.size
   local range = buffer(offset, length)
-  local value = cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.parse(range)
-  local display = cboe_cxeequities_lastsale_asciipitch_v1_5.trading_date_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  tree.add(parent, omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time_utc
+  if cboe_cxeequities_lastsale_asciipitch_v1_5.timestamp_format == 2 then field = omi_cboe_cxeequities_lastsale_asciipitch_v1_5.fields.trading_date_time end
 
-  return offset + length, value
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Trading Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
+  end
+
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
+
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

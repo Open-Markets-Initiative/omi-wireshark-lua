@@ -85,7 +85,7 @@ omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.midnight_reference_utc = Pr
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.midnight_reference = ProtoField.new("Midnight Reference", "cboe.cfefutures.multicasttop.spin.v1.2.20.midnightreference", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Midnight Central Time reference time for subsequent Time messages, expressed as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).")
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.num_elapsed_returns = ProtoField.new("Num Elapsed Returns", "cboe.cfefutures.multicasttop.spin.v1.2.20.numelapsedreturns", ftypes.UINT16, nil, nil, nil, "Number of elapsed S&P 500 Index returns including the current day.")
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.num_final_returns = ProtoField.new("Num Final Returns", "cboe.cfefutures.multicasttop.spin.v1.2.20.numfinalreturns", ftypes.UINT16, nil, nil, nil, "Number of S&P 500 Index returns used in the Final Settlement Value calculation.")
-omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.offer_close_valid = ProtoField.new("Offer Close Valid", "cboe.cfefutures.multicasttop.spin.v1.2.20.offerclosevalid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Set if open price and close price contain valid values")
+omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.open_close_valid = ProtoField.new("Open Close Valid", "cboe.cfefutures.multicasttop.spin.v1.2.20.openclosevalid", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Set if open price and close price contain valid values")
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.open_interest = ProtoField.new("Open Interest", "cboe.cfefutures.multicasttop.spin.v1.2.20.openinterest", ftypes.UINT32, nil, nil, nil, "Prior Trade Date Open Interest for this symbol.")
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.open_price = ProtoField.new("Open Price", "cboe.cfefutures.multicasttop.spin.v1.2.20.openprice", ftypes.DOUBLE, nil, nil, nil, "The first trade on the day (in any session) will set the Open Price for the day (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update Open Price.")
 omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.order_count = ProtoField.new("Order Count", "cboe.cfefutures.multicasttop.spin.v1.2.20.ordercount", ftypes.UINT32, nil, nil, nil, "Always zero.")
@@ -914,8 +914,15 @@ cboe_cfefutures_multicasttop_spin_v1_2_20.issue.size = 1
 cboe_cfefutures_multicasttop_spin_v1_2_20.issue.parse = TvbRange.string
 
 -- Display: Issue
+cboe_cfefutures_multicasttop_spin_v1_2_20.issue.labels = {
+  ["i"] = "Issue: Periodic Indicative Settlement (i)",
+  ["I"] = "Issue: Indicative Settlement (I)",
+  ["S"] = "Issue: Initial Settlement (S)",
+  ["R"] = "Issue: Re Issued Settlement (R)",
+}
+
 cboe_cfefutures_multicasttop_spin_v1_2_20.issue.display = function(value)
-  return "Issue: "..value
+  return cboe_cfefutures_multicasttop_spin_v1_2_20.issue.labels[value] or "Issue: Unknown("..value..")"
 end
 
 -- Dissect: Issue
@@ -943,7 +950,29 @@ cboe_cfefutures_multicasttop_spin_v1_2_20.last_trade_condition.parse = TvbRange.
 
 -- Display: Last Trade Condition
 cboe_cfefutures_multicasttop_spin_v1_2_20.last_trade_condition.display = function(value)
-  return "Last Trade Condition: "..value
+  if value == " " then
+    return "Last Trade Condition: Normal Trade (<whitespace>)"
+  end
+  if value == "O" then
+    return "Last Trade Condition: Opening Trade (O)"
+  end
+  if value == "S" then
+    return "Last Trade Condition: Spread Trade (S)"
+  end
+  if value == "B" then
+    return "Last Trade Condition: Block Trade (B)"
+  end
+  if value == "E" then
+    return "Last Trade Condition: Ecrp Trade (E)"
+  end
+  if value == "X" then
+    return "Last Trade Condition: Trade Break (X)"
+  end
+  if value == "D" then
+    return "Last Trade Condition: Derived (D)"
+  end
+
+  return "Last Trade Condition: Unknown("..value..")"
 end
 
 -- Dissect: Last Trade Condition
@@ -1237,8 +1266,14 @@ cboe_cfefutures_multicasttop_spin_v1_2_20.listing_state.size = 1
 cboe_cfefutures_multicasttop_spin_v1_2_20.listing_state.parse = TvbRange.string
 
 -- Display: Listing State
+cboe_cfefutures_multicasttop_spin_v1_2_20.listing_state.labels = {
+  ["A"] = "Listing State: Active (A)",
+  ["I"] = "Listing State: Inactive (I)",
+  ["T"] = "Listing State: Test (T)",
+}
+
 cboe_cfefutures_multicasttop_spin_v1_2_20.listing_state.display = function(value)
-  return "Listing State: "..value
+  return cboe_cfefutures_multicasttop_spin_v1_2_20.listing_state.labels[value] or "Listing State: Unknown("..value..")"
 end
 
 -- Dissect: Listing State
@@ -2330,9 +2365,9 @@ cboe_cfefutures_multicasttop_spin_v1_2_20.summary_flags.display = function(range
   if bit.band(value, 0x08) ~= 0 then
     flags[#flags + 1] = "Low Price Is Offer"
   end
-  -- Is Offer Close Valid flag set?
+  -- Is Open Close Valid flag set?
   if bit.band(value, 0x10) ~= 0 then
-    flags[#flags + 1] = "Offer Close Valid"
+    flags[#flags + 1] = "Open Close Valid"
   end
 
   return table.concat(flags, "|")
@@ -2353,8 +2388,8 @@ cboe_cfefutures_multicasttop_spin_v1_2_20.summary_flags.bits = function(range, v
   -- Low Price Is Offer: 1 Bit
   tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.low_price_is_offer, range, value)
 
-  -- Offer Close Valid: 1 Bit
-  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.offer_close_valid, range, value)
+  -- Open Close Valid: 1 Bit
+  tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.open_close_valid, range, value)
 
   -- Reserved Flags 3: 3 Bit
   tree.add(parent, omi_cboe_cfefutures_multicasttop_spin_v1_2_20.fields.reserved_flags_3, range, value)

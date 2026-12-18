@@ -148,6 +148,8 @@ omi_nyse_amexequities_trades_xdp_v2_5_e.fields.low_price_calculate = ProtoField.
 omi_nyse_amexequities_trades_xdp_v2_5_e.fields.open_calculate = ProtoField.new("Open Calculate", "nyse.amexequities.trades.xdp.v2.5.e.opencalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_trades_xdp_v2_5_e.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.amexequities.trades.xdp.v2.5.e.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexequities.trades.xdp.v2.5.e.pricecalculate", ftypes.DOUBLE)
+omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.amexequities.trades.xdp.v2.5.e.price1calculate", ftypes.DOUBLE)
+omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.amexequities.trades.xdp.v2.5.e.price2calculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -3091,6 +3093,86 @@ nyse_amexequities_trades_xdp_v2_5_e.price_calculate.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
+-- Price 1 Calculate
+
+nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate = {}
+
+-- Display: Price 1 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.display = function(value)
+  return "Price 1 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 1 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexequities_trades_xdp_v2_5_e.price_1.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_1_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_trades_xdp_v2_5_e.price_1.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_1, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 1 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_trades_xdp_v2_5_e.format_decimals then
+    local record = nyse_amexequities_trades_xdp_v2_5_e.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_trades_xdp_v2_5_e.price_1.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Price 2 Calculate
+
+nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate = {}
+
+-- Display: Price 2 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.display = function(value)
+  return "Price 2 Calculate: " .. string.format("%.15g", value)
+end
+
+-- Composite: Price 2 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.composite = function(buffer, offset, record, packet, parent)
+  local length = nyse_amexequities_trades_xdp_v2_5_e.price_2.size
+  local range = buffer(offset, length)
+  local mantissa = range:le_uint()
+  local value = mantissa / (10 ^ record.price_scale_code)
+  local display = nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.display(value)
+  local field_tree = tree.add(parent, omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_2_calculate, range, value, display)
+  local mantissa_display = nyse_amexequities_trades_xdp_v2_5_e.price_2.display(mantissa)
+
+  tree.add(field_tree, omi_nyse_amexequities_trades_xdp_v2_5_e.fields.price_2, range, mantissa, mantissa_display)
+
+  local price_scale_code_entry = tree.add(field_tree, "Price Scale Code: " .. tostring(record.price_scale_code))
+  tree.set_generated(price_scale_code_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Price 2 Calculate
+nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.dissect = function(buffer, offset, packet, parent)
+  if nyse_amexequities_trades_xdp_v2_5_e.format_decimals then
+    local record = nyse_amexequities_trades_xdp_v2_5_e.symbol_index_mapping_message.current
+    if record ~= nil and record.price_scale_code ~= nil then
+      return nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return nyse_amexequities_trades_xdp_v2_5_e.price_2.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
 -- Prior Day Timestamp
 
 nyse_amexequities_trades_xdp_v2_5_e.prior_day_timestamp = {}
@@ -4496,10 +4578,10 @@ nyse_amexequities_trades_xdp_v2_5_e.security_status_message.fields = function(bu
   end
 
   -- Price 1: Binary
-  index, price_1 = nyse_amexequities_trades_xdp_v2_5_e.price_1.dissect(buffer, index, packet, parent)
+  index, price_1 = nyse_amexequities_trades_xdp_v2_5_e.price_1_calculate.dissect(buffer, index, packet, parent)
 
   -- Price 2: Binary
-  index, price_2 = nyse_amexequities_trades_xdp_v2_5_e.price_2.dissect(buffer, index, packet, parent)
+  index, price_2 = nyse_amexequities_trades_xdp_v2_5_e.price_2_calculate.dissect(buffer, index, packet, parent)
 
   -- Ssr Triggering Exchange Id: ASCII
   index, ssr_triggering_exchange_id = nyse_amexequities_trades_xdp_v2_5_e.ssr_triggering_exchange_id.dissect(buffer, index, packet, parent)
