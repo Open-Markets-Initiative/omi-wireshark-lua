@@ -290,6 +290,7 @@ omi_qse_qsecash_marketdata_xdp_v2_6.fields.vwap_closing_price_message = ProtoFie
 
 -- Qse QseCash MarketData Xdp 2.6 Generated Fields
 omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_index = ProtoField.new("Message Index", "qse.qsecash.marketdata.xdp.v2.6.messageindex", ftypes.UINT16)
+omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_timestamp = ProtoField.new("Source Timestamp", "qse.qsecash.marketdata.xdp.v2.6.sourcetimestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -375,6 +376,36 @@ local tree = {
   append_text = TreeItem.append_text,
   set_generated = TreeItem.set_generated,
 }
+
+
+-----------------------------------------------------------------------
+-- Protocol Conversation State
+-----------------------------------------------------------------------
+
+-- State, keyed by src/dst tuple
+qse_qsecash_marketdata_xdp_v2_6.conversation = {}
+qse_qsecash_marketdata_xdp_v2_6.conversation.flows = {}
+
+-- Conversation key for the current packet (src/dst tuple)
+qse_qsecash_marketdata_xdp_v2_6.conversation.key = function(packet)
+  return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
+end
+
+
+-- Get/create our protocol's data record for the current packet's flow
+qse_qsecash_marketdata_xdp_v2_6.conversation.data = function(packet)
+  local key = qse_qsecash_marketdata_xdp_v2_6.conversation.key(packet)
+  local data = qse_qsecash_marketdata_xdp_v2_6.conversation.flows[key]
+  if data == nil then
+    data = { source_time = { last = nil, frames = {} } }
+    qse_qsecash_marketdata_xdp_v2_6.conversation.flows[key] = data
+  end
+  return data
+end
+
+
+-- Handle to the current packet's conversation data
+qse_qsecash_marketdata_xdp_v2_6.conversation.current = nil
 
 
 -----------------------------------------------------------------------
@@ -5966,6 +5997,16 @@ qse_qsecash_marketdata_xdp_v2_6.source_time.size = 4
 -- Parse: Source Time
 qse_qsecash_marketdata_xdp_v2_6.source_time.parse = TvbRange.uint
 
+-- Store: Source Time
+qse_qsecash_marketdata_xdp_v2_6.source_time.current = nil
+
+-- Generated: Source Time
+qse_qsecash_marketdata_xdp_v2_6.source_time.generated = function(value, range, packet, parent)
+  local display = qse_qsecash_marketdata_xdp_v2_6.source_time.display(value)
+  local source_time = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time, range, value, display)
+  tree.set_generated(source_time)
+end
+
 -- Display: Source Time
 qse_qsecash_marketdata_xdp_v2_6.source_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -7877,6 +7918,76 @@ qse_qsecash_marketdata_xdp_v2_6.volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
+-----------------------------------------------------------------------
+-- Source Timestamp
+
+qse_qsecash_marketdata_xdp_v2_6.source_timestamp = {}
+
+-- Translate: Source Timestamp
+qse_qsecash_marketdata_xdp_v2_6.source_timestamp.translate = function(source_time_micro_secs, stored_source_time)
+  return UInt64.new(stored_source_time) * 1000 + source_time_micro_secs
+end
+
+-- Display: Source Timestamp
+qse_qsecash_marketdata_xdp_v2_6.source_timestamp.display = function(source_time_micro_secs, stored_source_time, packet)
+  -- Raw display mode
+  if qse_qsecash_marketdata_xdp_v2_6.timestamp_format == 0 then
+    return "Source Timestamp: "..(stored_source_time * 1000 + source_time_micro_secs)
+  end
+
+  -- A stored count finer than a second: the whole count splits into seconds and what is left
+  local total = stored_source_time * 1000 + source_time_micro_secs
+  local seconds = math.floor(total / 1000000)
+  local fraction = total % 1000000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if qse_qsecash_marketdata_xdp_v2_6.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      local format = qse_qsecash_marketdata_xdp_v2_6.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Source Timestamp: "..os.date(format, settled + seconds)..string.format("%06d", fraction)
+    end
+  end
+
+  -- Time of day mode
+  return "Source Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%06d", fraction)
+end
+
+-- Composite: Source Timestamp
+qse_qsecash_marketdata_xdp_v2_6.source_timestamp.composite = function(buffer, offset, stored_source_time, packet, parent)
+  local length = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.size
+  local range = buffer(offset, length)
+  local source_time_micro_secs = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.translate(source_time_micro_secs, stored_source_time)
+  local display = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.display(source_time_micro_secs, stored_source_time, packet)
+  parent = tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_timestamp, range, value, display)
+
+  qse_qsecash_marketdata_xdp_v2_6.source_time.generated(stored_source_time, range, packet, parent)
+
+  display = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.display(source_time_micro_secs)
+  tree.add(parent, omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time_micro_secs, range, source_time_micro_secs, display)
+
+  return offset + length, value
+end
+
+-- Dissect: Source Timestamp
+qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect = function(buffer, offset, packet, parent)
+  if qse_qsecash_marketdata_xdp_v2_6.timestamp_format ~= 0 then
+    local stored_source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.current
+
+    if stored_source_time ~= nil then
+      return qse_qsecash_marketdata_xdp_v2_6.source_timestamp.composite(buffer, offset, stored_source_time, packet, parent)
+    end
+  end
+
+  return qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Qse QseCash MarketData Xdp 2.6
@@ -8004,6 +8115,13 @@ qse_qsecash_marketdata_xdp_v2_6.index_composition_message.fields = function(buff
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Instrument Weight: Binary Int.
   index, instrument_weight = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.dissect(buffer, index, packet, parent)
 
@@ -8017,7 +8135,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_composition_message.fields = function(buff
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Number Of Conponents: Binary Int.
   index, number_of_conponents = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.dissect(buffer, index, packet, parent)
@@ -8107,6 +8225,13 @@ qse_qsecash_marketdata_xdp_v2_6.index_summary_message.fields = function(buffer, 
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Preliminary Opening Level: Binary Int.
   index, preliminary_opening_level = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.dissect(buffer, index, packet, parent)
 
@@ -8162,7 +8287,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_summary_message.fields = function(buffer, 
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Type Of Level: ASCII Ch.
   index, type_of_level = qse_qsecash_marketdata_xdp_v2_6.type_of_level.dissect(buffer, index, packet, parent)
@@ -8242,6 +8367,13 @@ qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.fields = function(buffer
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Index Level: Binary Int.
   index, index_level = qse_qsecash_marketdata_xdp_v2_6.index_level.dissect(buffer, index, packet, parent)
 
@@ -8264,7 +8396,7 @@ qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.fields = function(buffer
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Num Of Securities Quoted: Binary Int.
   index, num_of_securities_quoted = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.dissect(buffer, index, packet, parent)
@@ -8341,6 +8473,13 @@ qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.field
 
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
 
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
@@ -8420,6 +8559,13 @@ qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.fields = funct
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
 
@@ -8442,7 +8588,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.fields = funct
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Number Orders: Binary Int.
   index, number_orders = qse_qsecash_marketdata_xdp_v2_6.number_orders.dissect(buffer, index, packet, parent)
@@ -8546,6 +8692,13 @@ qse_qsecash_marketdata_xdp_v2_6.quotes_message.fields = function(buffer, offset,
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Quote Link Id: Binary Int.
   index, quote_link_id = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.dissect(buffer, index, packet, parent)
 
@@ -8571,7 +8724,7 @@ qse_qsecash_marketdata_xdp_v2_6.quotes_message.fields = function(buffer, offset,
   index, number_bid_orders = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Type Of Ask Price: Binary Int.
   index, type_of_ask_price = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.dissect(buffer, index, packet, parent)
@@ -8653,6 +8806,13 @@ qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.fields = function(buf
 
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
 
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
@@ -8752,6 +8912,13 @@ qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.fields = function(buffer
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
 
@@ -8777,7 +8944,7 @@ qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.fields = function(buffer
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Type Of Last Price: Binary Int.
   index, type_of_last_price = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.dissect(buffer, index, packet, parent)
@@ -8852,6 +9019,13 @@ qse_qsecash_marketdata_xdp_v2_6.price_update_message.fields = function(buffer, o
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
 
@@ -8871,7 +9045,7 @@ qse_qsecash_marketdata_xdp_v2_6.price_update_message.fields = function(buffer, o
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Type Of Price: Binary Int.
   index, type_of_price = qse_qsecash_marketdata_xdp_v2_6.type_of_price.dissect(buffer, index, packet, parent)
@@ -8956,6 +9130,13 @@ qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.fields = function
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Trade Id Number: Binary Int.
   index, trade_id_number = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.dissect(buffer, index, packet, parent)
 
@@ -8987,7 +9168,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.fields = function
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Filler Binary Int 2: Binary Int.
   if show.padding then
@@ -9072,6 +9253,13 @@ qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.fields = function(buf
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Source Seq Num: Binary Int.
   index, source_seq_num = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect(buffer, index, packet, parent)
 
@@ -9082,7 +9270,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.fields = function(buf
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Filler Binary Int 2: Binary Int.
   if show.padding then
@@ -9151,6 +9339,13 @@ qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.fields = function(buffer,
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Trade Id Number: Binary Int.
   index, trade_id_number = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.dissect(buffer, index, packet, parent)
 
@@ -9170,7 +9365,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.fields = function(buffer,
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Small Trade Indicator: ASCII Ch.
   index, small_trade_indicator = qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.dissect(buffer, index, packet, parent)
@@ -9313,6 +9508,13 @@ qse_qsecash_marketdata_xdp_v2_6.referential_message.fields = function(buffer, of
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Last Adj Price: Binary Int.
   index, last_adj_price = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.dissect(buffer, index, packet, parent)
 
@@ -9326,7 +9528,7 @@ qse_qsecash_marketdata_xdp_v2_6.referential_message.fields = function(buffer, of
   index, fix_price_tick = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Stock Exchange Code: Binary Int.
   index, stock_exchange_code = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.dissect(buffer, index, packet, parent)
@@ -9697,11 +9899,18 @@ qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.fields = 
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- System Id: Binary Int.
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Nb Trades: Binary Int.
   index, nb_trades = qse_qsecash_marketdata_xdp_v2_6.nb_trades.dissect(buffer, index, packet, parent)
@@ -9784,11 +9993,18 @@ qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.fields = function(buff
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- System Id: Binary Int.
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Instrument Group Code: ASCII Str.
   index, instrument_group_code = qse_qsecash_marketdata_xdp_v2_6.instrument_group_code.dissect(buffer, index, packet, parent)
@@ -9892,6 +10108,13 @@ qse_qsecash_marketdata_xdp_v2_6.collars_message.fields = function(buffer, offset
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- High Collar: Binary Int.
   index, high_collar = qse_qsecash_marketdata_xdp_v2_6.high_collar.dissect(buffer, index, packet, parent)
 
@@ -9902,7 +10125,7 @@ qse_qsecash_marketdata_xdp_v2_6.collars_message.fields = function(buffer, offset
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- High Scale Code: Binary Int.
   index, high_scale_code = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.dissect(buffer, index, packet, parent)
@@ -9978,6 +10201,13 @@ qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.fields = funct
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- Im Price: Binary Int.
   index, im_price = qse_qsecash_marketdata_xdp_v2_6.im_price.dissect(buffer, index, packet, parent)
 
@@ -9988,7 +10218,7 @@ qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.fields = funct
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Price Scale Code: Binary Int.
   index, price_scale_code = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.dissect(buffer, index, packet, parent)
@@ -10058,11 +10288,18 @@ qse_qsecash_marketdata_xdp_v2_6.mail_message.fields = function(buffer, offset, p
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- System Id: Binary Int.
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- E Mail Msg Number: Binary Int.
   index, e_mail_msg_number = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.dissect(buffer, index, packet, parent)
@@ -10159,11 +10396,18 @@ qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.fields = function(buf
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- System Id: Binary Int.
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Instrument Group Code: ASCII Str.
   index, instrument_group_code = qse_qsecash_marketdata_xdp_v2_6.instrument_group_code.dissect(buffer, index, packet, parent)
@@ -10249,11 +10493,18 @@ qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.fields = function(buf
   -- Source Time: Binary Int.
   index, source_time = qse_qsecash_marketdata_xdp_v2_6.source_time.dissect(buffer, index, packet, parent)
 
+  -- Store Source Time Value
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = source_time
+
+  if not packet.visited then
+    qse_qsecash_marketdata_xdp_v2_6.conversation.current.source_time.last = source_time
+  end
+
   -- System Id: Binary Int.
   index, system_id = qse_qsecash_marketdata_xdp_v2_6.system_id.dissect(buffer, index, packet, parent)
 
   -- Source Time Micro Secs: Binary Int.
-  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect(buffer, index, packet, parent)
+  index, source_time_micro_secs = qse_qsecash_marketdata_xdp_v2_6.source_timestamp.dissect(buffer, index, packet, parent)
 
   -- Filler Binary Int 2: Binary Int.
   if show.padding then
@@ -10636,6 +10887,52 @@ end
 
 -- Dissect Packet
 qse_qsecash_marketdata_xdp_v2_6.packet.dissect = function(buffer, packet, parent)
+  -- establish frame context from the conversation's stored values
+  local data = qse_qsecash_marketdata_xdp_v2_6.conversation.data(packet)
+  if not packet.visited then
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+  end
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = data.source_time.frames[packet.number]
+  qse_qsecash_marketdata_xdp_v2_6.conversation.current = data
+
   local index = 0
 
   -- Packet Header: Struct of 7 fields
@@ -10672,6 +10969,9 @@ end
 
 -- Initialize Dissector
 function omi_qse_qsecash_marketdata_xdp_v2_6.init()
+  qse_qsecash_marketdata_xdp_v2_6.source_time.current = nil
+  qse_qsecash_marketdata_xdp_v2_6.conversation.current = nil
+  qse_qsecash_marketdata_xdp_v2_6.conversation.flows = {}
 end
 
 -- Dissector for Qse QseCash MarketData Xdp 2.6

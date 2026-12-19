@@ -2380,8 +2380,39 @@ nasdaq_nsmequities_totalview_itch_v5_2.near_execution_time.size = 8
 nasdaq_nsmequities_totalview_itch_v5_2.near_execution_time.parse = TvbRange.uint64
 
 -- Display: Near Execution Time
-nasdaq_nsmequities_totalview_itch_v5_2.near_execution_time.display = function(value)
-  return "Near Execution Time: "..value
+nasdaq_nsmequities_totalview_itch_v5_2.near_execution_time.display = function(value, buffer, offset, packet, parent)
+  -- Raw display mode
+  if nasdaq_nsmequities_totalview_itch_v5_2.timestamp_format == 0 then
+    return "Near Execution Time: "..value
+  end
+
+  -- Parse nanoseconds since midnight
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanoseconds = (value % UInt64(1000000000)):tonumber()
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if nasdaq_nsmequities_totalview_itch_v5_2.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      -- The zone's own date and clock, in the zone it keeps
+      if nasdaq_nsmequities_totalview_itch_v5_2.timestamp_format == 4 then
+        local day = math.floor(settled / 86400 + 0.5) * 86400
+
+        return "Near Execution Time: "..os.date("!%Y-%m-%d %H:%M:%S.", day + seconds)..string.format("%09d", nanoseconds).." America/New York"
+      end
+
+      local format = nasdaq_nsmequities_totalview_itch_v5_2.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Near Execution Time: "..os.date(format, settled + seconds)..string.format("%09d", nanoseconds)
+    end
+  end
+
+  -- Time of day mode
+  return "Near Execution Time: "..os.date("!%H:%M:%S.", seconds)..string.format("%09d", nanoseconds)
 end
 
 -- Dissect: Near Execution Time

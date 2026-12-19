@@ -59,10 +59,12 @@ omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.reserved_7 = ProtoField
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.security_id = ProtoField.new("Security Id", "otcmarkets.linkats.extendedtrade.link.v4.10.4.securityid", ftypes.UINT32, nil, nil, nil, "OTC Markets security ID.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.seq_num = ProtoField.new("Seq Num", "otcmarkets.linkats.extendedtrade.link.v4.10.4.seqnum", ftypes.UINT32, nil, nil, nil, "Channel specific Sequence number of packet")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.seq_num_reset = ProtoField.new("Seq Num Reset", "otcmarkets.linkats.extendedtrade.link.v4.10.4.seqnumreset", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "indicates that the channel sequence numbers are being reset to 1")
-omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinendtimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli_utc = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinendtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinendtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_last_seq_num = ProtoField.new("Spin Last Seq Num", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinlastseqnum", ftypes.UINT32, nil, nil, nil, "Last sequence number applied to this spin.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_msg_ct = ProtoField.new("Spin Msg Ct", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinmsgct", ftypes.UINT32, nil, nil, nil, "Total number of messages in the spin.")
-omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinstarttimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli_utc = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinstarttimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spinstarttimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_type = ProtoField.new("Spin Type", "otcmarkets.linkats.extendedtrade.link.v4.10.4.spintype", ftypes.UINT8)
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.test = ProtoField.new("Test", "otcmarkets.linkats.extendedtrade.link.v4.10.4.test", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Packet contains test messages")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_action = ProtoField.new("Trade Action", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradeaction", ftypes.UINT8, nil, nil, nil, "Trade action indicator.")
@@ -71,7 +73,8 @@ omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_id = ProtoField.n
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_price = ProtoField.new("Trade Price", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Trade price. Eight decimal places assumed.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_size = ProtoField.new("Trade Size", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradesize", ftypes.DOUBLE, nil, nil, nil, "Number of shares. Eight decimal places assumed for fractional shares.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_status = ProtoField.new("Trade Status", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradestatus", ftypes.STRING, nil, nil, nil, "Trade Status Information")
-omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradetimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds from UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli_utc = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds from UTC epoch.")
+omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.extendedtrade.link.v4.10.4.tradetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds from UTC epoch.")
 omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.venue = ProtoField.new("Venue", "otcmarkets.linkats.extendedtrade.link.v4.10.4.venue", ftypes.STRING, nil, nil, nil, "Executing venue. Values: ATS, ECN, NQB.")
 
 -- OtcMarkets LinkAts ExtendedTrade Link 4.10.4 Framing
@@ -590,19 +593,19 @@ otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.size = 8
 -- Parse: Spin End Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.parse = TvbRange.uint64
 
--- Display: Spin End Time Milli
-otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.display = function(value)
-  return "Spin End Time Milli: "..value
-end
-
 -- Dissect: Spin End Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.parse(range)
-  local display = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_end_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli
+  if otcmarkets_linkats_extendedtrade_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_end_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -674,19 +677,19 @@ otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.size = 8
 -- Parse: Spin Start Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.parse = TvbRange.uint64
 
--- Display: Spin Start Time Milli
-otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.display = function(value)
-  return "Spin Start Time Milli: "..value
-end
-
 -- Dissect: Spin Start Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.parse(range)
-  local display = otcmarkets_linkats_extendedtrade_link_v4_10_4.spin_start_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli
+  if otcmarkets_linkats_extendedtrade_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.spin_start_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -892,19 +895,19 @@ otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.size = 8
 -- Parse: Trade Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.parse = TvbRange.uint64
 
--- Display: Trade Time Milli
-otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.display = function(value)
-  return "Trade Time Milli: "..value
-end
-
 -- Dissect: Trade Time Milli
 otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.parse(range)
-  local display = otcmarkets_linkats_extendedtrade_link_v4_10_4.trade_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli
+  if otcmarkets_linkats_extendedtrade_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_extendedtrade_link_v4_10_4.fields.trade_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

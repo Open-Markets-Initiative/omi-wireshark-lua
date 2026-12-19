@@ -12,6 +12,11 @@
 --   License: GPL-2.0-or-later
 --   Authors: Omi Developers
 --
+-- Usage:
+--   Its files state nothing to recognise them by: set Preferences > Protocols >
+--   NseIndia NseFo ContractMargin Csv 2026.12.17 > Open files, or tshark -o
+--   omi.nseindia.nsefo.contractmargin.csv.v2026.12.17.open:TRUE
+--
 -- Lua dissectors are an easily edited and modified cross-platform dissection solution.
 -- Feel free to modify.
 --

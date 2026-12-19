@@ -2527,12 +2527,12 @@ end
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.timestamp.display = function(millisecond, stored_second, packet)
   -- Raw display mode
   if nasdaq_nsmequities_totalview_asciiitch_v3_1_f.timestamp_format == 0 then
-    return "Timestamp: "..(stored_second * 1000000000 + millisecond)
+    return "Timestamp: "..(stored_second * 1000 + millisecond)
   end
 
   -- An offset the Field epoch leaves unbounded carries whole seconds of its own
-  local seconds = stored_second + math.floor(millisecond / 1000000000)
-  local fraction = millisecond % 1000000000
+  local seconds = stored_second + math.floor(millisecond / 1000)
+  local fraction = millisecond % 1000
 
   -- Full datetime mode (the day the frame that carried it settled on)
   if nasdaq_nsmequities_totalview_asciiitch_v3_1_f.timestamp_format >= 2 and packet then
@@ -2544,12 +2544,12 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.timestamp.display = function(milli
       local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
 
       local format = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
-      return "Timestamp: "..os.date(format, settled + seconds)..string.format("%09d", fraction)
+      return "Timestamp: "..os.date(format, settled + seconds)..string.format("%03d", fraction)
     end
   end
 
   -- Time of day mode
-  return "Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%09d", fraction)
+  return "Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%03d", fraction)
 end
 
 -- Composite: Timestamp

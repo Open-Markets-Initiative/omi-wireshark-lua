@@ -82,7 +82,7 @@ omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_body_length = ProtoField.new(
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_definition = ProtoField.new("Hedge Definition", "ice.icefutures.mdf.impact.v1.1.24.hedgedefinition", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_delta = ProtoField.new("Hedge Delta", "ice.icefutures.mdf.impact.v1.1.24.hedgedelta", ftypes.UINT16)
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_market_id = ProtoField.new("Hedge Market Id", "ice.icefutures.mdf.impact.v1.1.24.hedgemarketid", ftypes.UINT32, nil, nil, nil, "Future’s market id of the hedge")
-omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_price = ProtoField.new("Hedge Price", "ice.icefutures.mdf.impact.v1.1.24.hedgeprice", ftypes.UINT64)
+omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_price = ProtoField.new("Hedge Price", "ice.icefutures.mdf.impact.v1.1.24.hedgeprice", ftypes.INT64)
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_price_denominator = ProtoField.new("Hedge Price Denominator", "ice.icefutures.mdf.impact.v1.1.24.hedgepricedenominator", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_security_type = ProtoField.new("Hedge Security Type", "ice.icefutures.mdf.impact.v1.1.24.hedgesecuritytype", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_24.fields.hedge_side = ProtoField.new("Hedge Side", "ice.icefutures.mdf.impact.v1.1.24.hedgeside", ftypes.STRING)
@@ -1810,7 +1810,7 @@ ice_icefutures_mdf_impact_v1_1_24.hedge_price = {}
 ice_icefutures_mdf_impact_v1_1_24.hedge_price.size = 8
 
 -- Parse: Hedge Price
-ice_icefutures_mdf_impact_v1_1_24.hedge_price.parse = TvbRange.uint64
+ice_icefutures_mdf_impact_v1_1_24.hedge_price.parse = TvbRange.int64
 
 -- Display: Hedge Price
 ice_icefutures_mdf_impact_v1_1_24.hedge_price.display = function(value)
@@ -7708,7 +7708,7 @@ ice_icefutures_mdf_impact_v1_1_24.hedge_definition.fields = function(buffer, off
   -- Hedge Side: 1 Byte Ascii String Enum with 2 values
   index, hedge_side = ice_icefutures_mdf_impact_v1_1_24.hedge_side.dissect(buffer, index, packet, parent)
 
-  -- Hedge Price: 8 Byte Unsigned Fixed Width Integer
+  -- Hedge Price: 8 Byte Signed Fixed Width Integer
   index, hedge_price = ice_icefutures_mdf_impact_v1_1_24.hedge_price.dissect(buffer, index, packet, parent)
 
   -- Hedge Price Denominator: 1 Byte Ascii String

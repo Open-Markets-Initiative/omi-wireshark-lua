@@ -44,7 +44,8 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_price = ProtoField.new("As
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_priced = ProtoField.new("Ask Priced", "otcmarkets.linkats.multicast.link.v4.5.askpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_qap = ProtoField.new("Ask Qap", "otcmarkets.linkats.multicast.link.v4.5.askqap", ftypes.INT8, nil, nil, nil, "Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_size = ProtoField.new("Ask Size", "otcmarkets.linkats.multicast.link.v4.5.asksize", ftypes.UINT32, nil, nil, nil, "Number of shares on the ask.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.multicast.link.v4.5.asktimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli_utc = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.multicast.link.v4.5.asktimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.multicast.link.v4.5.asktimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_unsolicited = ProtoField.new("Ask Unsolicited", "otcmarkets.linkats.multicast.link.v4.5.askunsolicited", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.asset_class = ProtoField.new("Asset Class", "otcmarkets.linkats.multicast.link.v4.5.assetclass", ftypes.UINT8, nil, nil, nil, "Asset class of the security.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.bb_quoted = ProtoField.new("Bb Quoted", "otcmarkets.linkats.multicast.link.v4.5.bbquoted", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Indicates if the security is quoted on the OTC Bulletin Board.")
@@ -55,10 +56,12 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_price = ProtoField.new("Bi
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_priced = ProtoField.new("Bid Priced", "otcmarkets.linkats.multicast.link.v4.5.bidpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_qap = ProtoField.new("Bid Qap", "otcmarkets.linkats.multicast.link.v4.5.bidqap", ftypes.INT8, nil, nil, nil, "Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access fee.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_size = ProtoField.new("Bid Size", "otcmarkets.linkats.multicast.link.v4.5.bidsize", ftypes.UINT32, nil, nil, nil, "Number of shares on the bid.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.multicast.link.v4.5.bidtimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli_utc = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.multicast.link.v4.5.bidtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.multicast.link.v4.5.bidtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_unsolicited = ProtoField.new("Bid Unsolicited", "otcmarkets.linkats.multicast.link.v4.5.bidunsolicited", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable = ProtoField.new("Callable", "otcmarkets.linkats.multicast.link.v4.5.callable", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "Indicates if the security is callable")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli = ProtoField.new("Callable Date Milli", "otcmarkets.linkats.multicast.link.v4.5.callabledatemilli", ftypes.UINT64, nil, nil, nil, "Callable date in milliseconds since UTC epoch. Fixed income only.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli_utc = ProtoField.new("Callable Date Milli", "otcmarkets.linkats.multicast.link.v4.5.callabledatemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Callable date in milliseconds since UTC epoch. Fixed income only.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli = ProtoField.new("Callable Date Milli", "otcmarkets.linkats.multicast.link.v4.5.callabledatemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Callable date in milliseconds since UTC epoch. Fixed income only.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.caveat_emptor_warning = ProtoField.new("Caveat Emptor Warning", "otcmarkets.linkats.multicast.link.v4.5.caveatemptorwarning", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Indicates whether a Caveat Emptor warning has been applied.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.channel_seq_num = ProtoField.new("Channel Seq Num", "otcmarkets.linkats.multicast.link.v4.5.channelseqnum", ftypes.UINT32, nil, nil, nil, "Monotonically increasing message sequence number at the channel level.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.coupon = ProtoField.new("Coupon", "otcmarkets.linkats.multicast.link.v4.5.coupon", ftypes.DOUBLE, nil, nil, nil, "Coupon rate with 6 decimal places assumed. Fixed income only.")
@@ -70,13 +73,15 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.extended_security_flags = Prot
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.heartbeat = ProtoField.new("Heartbeat", "otcmarkets.linkats.multicast.link.v4.5.heartbeat", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "A Heartbeat is sent if no business level message has been published for more than a second")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_action = ProtoField.new("Inside Action", "otcmarkets.linkats.multicast.link.v4.5.insideaction", ftypes.UINT8, nil, nil, nil, "Inside action indicator (Add, Delete, Spin).")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_id = ProtoField.new("Inside Id", "otcmarkets.linkats.multicast.link.v4.5.insideid", ftypes.UINT32, nil, nil, nil, "Unique inside quote identifier.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.multicast.link.v4.5.insidetimemilli", ftypes.UINT64, nil, nil, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli_utc = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.multicast.link.v4.5.insidetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.multicast.link.v4.5.insidetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.investment_grade = ProtoField.new("Investment Grade", "otcmarkets.linkats.multicast.link.v4.5.investmentgrade", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0100, "Indicates if the security is investment grade")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.irregular = ProtoField.new("Irregular", "otcmarkets.linkats.multicast.link.v4.5.irregular", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Indicates irregular trade")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.issuer = ProtoField.new("Issuer", "otcmarkets.linkats.multicast.link.v4.5.issuer", ftypes.STRING)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.issuer_name = ProtoField.new("Issuer Name", "otcmarkets.linkats.multicast.link.v4.5.issuername", ftypes.STRING)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.issuer_size = ProtoField.new("Issuer Size", "otcmarkets.linkats.multicast.link.v4.5.issuersize", ftypes.UINT8, nil, nil, nil, "Size of the IssuerName field. If zero, IssuerName is not present.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli = ProtoField.new("Last Update Milli", "otcmarkets.linkats.multicast.link.v4.5.lastupdatemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli_utc = ProtoField.new("Last Update Milli", "otcmarkets.linkats.multicast.link.v4.5.lastupdatemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli = ProtoField.new("Last Update Milli", "otcmarkets.linkats.multicast.link.v4.5.lastupdatemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_utc = ProtoField.new("Market Close", "otcmarkets.linkats.multicast.link.v4.5.marketclose.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Anticipated market close time in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close = ProtoField.new("Market Close", "otcmarkets.linkats.multicast.link.v4.5.marketclose", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Anticipated market close time in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_time_milli_utc = ProtoField.new("Market Close Time Milli", "otcmarkets.linkats.multicast.link.v4.5.marketclosetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Market close time in milliseconds since UTC epoch midnight.")
@@ -84,7 +89,8 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_time_milli = Prot
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_msg_ct = ProtoField.new("Market Msg Ct", "otcmarkets.linkats.multicast.link.v4.5.marketmsgct", ftypes.UINT32, nil, nil, nil, "Total day message count.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_open_utc = ProtoField.new("Market Open", "otcmarkets.linkats.multicast.link.v4.5.marketopen.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Market open time in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_open = ProtoField.new("Market Open", "otcmarkets.linkats.multicast.link.v4.5.marketopen", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Market open time in milliseconds since UTC epoch.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli = ProtoField.new("Maturity Date Milli", "otcmarkets.linkats.multicast.link.v4.5.maturitydatemilli", ftypes.UINT64, nil, nil, nil, "Maturity date in milliseconds since UTC epoch. Fixed income only.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli_utc = ProtoField.new("Maturity Date Milli", "otcmarkets.linkats.multicast.link.v4.5.maturitydatemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Maturity date in milliseconds since UTC epoch. Fixed income only.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli = ProtoField.new("Maturity Date Milli", "otcmarkets.linkats.multicast.link.v4.5.maturitydatemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Maturity date in milliseconds since UTC epoch. Fixed income only.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.message_count = ProtoField.new("Message Count", "otcmarkets.linkats.multicast.link.v4.5.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages in packet")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.message_size = ProtoField.new("Message Size", "otcmarkets.linkats.multicast.link.v4.5.messagesize", ftypes.UINT16, nil, nil, nil, "Size of message in bytes")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.message_type = ProtoField.new("Message Type", "otcmarkets.linkats.multicast.link.v4.5.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
@@ -110,7 +116,8 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_flags = ProtoField.new("
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_id = ProtoField.new("Quote Id", "otcmarkets.linkats.multicast.link.v4.5.quoteid", ftypes.UINT32, nil, nil, nil, "Unique Quote ID.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_reference_id = ProtoField.new("Quote Reference Id", "otcmarkets.linkats.multicast.link.v4.5.quotereferenceid", ftypes.UINT16, nil, nil, nil, "Numeric value (0 to 64,999) assigned by the quote owner for correlation purposes (FIX Tag 9670).")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_saturated = ProtoField.new("Quote Saturated", "otcmarkets.linkats.multicast.link.v4.5.quotesaturated", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Determines whether the quote should be considered for the inside price.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli = ProtoField.new("Quote Time Milli", "otcmarkets.linkats.multicast.link.v4.5.quotetimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli_utc = ProtoField.new("Quote Time Milli", "otcmarkets.linkats.multicast.link.v4.5.quotetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli = ProtoField.new("Quote Time Milli", "otcmarkets.linkats.multicast.link.v4.5.quotetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.reference_price_action = ProtoField.new("Reference Price Action", "otcmarkets.linkats.multicast.link.v4.5.referencepriceaction", ftypes.UINT8, nil, nil, nil, "Action applied to the reference price. See ReferencePriceAction definition.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.reference_price_id = ProtoField.new("Reference Price Id", "otcmarkets.linkats.multicast.link.v4.5.referencepriceid", ftypes.UINT32, nil, nil, nil, "Unique reference price identifier.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.replay = ProtoField.new("Replay", "otcmarkets.linkats.multicast.link.v4.5.replay", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Packet contains replay messages")
@@ -132,24 +139,28 @@ omi_otcmarkets_linkats_multicast_link_v4_5.fields.seq_num = ProtoField.new("Seq 
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.seq_num_reset = ProtoField.new("Seq Num Reset", "otcmarkets.linkats.multicast.link.v4.5.seqnumreset", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "indicates that the channel sequence numbers are being reset to 1")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.short_name = ProtoField.new("Short Name", "otcmarkets.linkats.multicast.link.v4.5.shortname", ftypes.STRING, nil, nil, nil, "Short name of the security.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.size = ProtoField.new("Size", "otcmarkets.linkats.multicast.link.v4.5.size", ftypes.UINT32, nil, nil, nil, "Number of shares.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinendtimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli_utc = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinendtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinendtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_last_seq_num = ProtoField.new("Spin Last Seq Num", "otcmarkets.linkats.multicast.link.v4.5.spinlastseqnum", ftypes.UINT32, nil, nil, nil, "Last sequence number applied to this spin.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_msg_ct = ProtoField.new("Spin Msg Ct", "otcmarkets.linkats.multicast.link.v4.5.spinmsgct", ftypes.UINT32, nil, nil, nil, "Total number of messages in the spin.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinstarttimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli_utc = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinstarttimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.multicast.link.v4.5.spinstarttimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_type = ProtoField.new("Spin Type", "otcmarkets.linkats.multicast.link.v4.5.spintype", ftypes.UINT8)
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.sponsored_status = ProtoField.new("Sponsored Status", "otcmarkets.linkats.multicast.link.v4.5.sponsoredstatus", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Security is sponsored")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.state = ProtoField.new("State", "otcmarkets.linkats.multicast.link.v4.5.state", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Open or Closed")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.symbol = ProtoField.new("Symbol", "otcmarkets.linkats.multicast.link.v4.5.symbol", ftypes.STRING, nil, nil, nil, "Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.test = ProtoField.new("Test", "otcmarkets.linkats.multicast.link.v4.5.test", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Packet contains test messages")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.tier = ProtoField.new("Tier", "otcmarkets.linkats.multicast.link.v4.5.tier", ftypes.UINT8, nil, nil, nil, "Market tier assigned by OTC Markets Group.")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli = ProtoField.new("Time Milli", "otcmarkets.linkats.multicast.link.v4.5.timemilli", ftypes.UINT64, nil, nil, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli_utc = ProtoField.new("Time Milli", "otcmarkets.linkats.multicast.link.v4.5.timemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli = ProtoField.new("Time Milli", "otcmarkets.linkats.multicast.link.v4.5.timemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_action = ProtoField.new("Trade Action", "otcmarkets.linkats.multicast.link.v4.5.tradeaction", ftypes.UINT8, nil, nil, nil, "Trade action indicator.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_flags = ProtoField.new("Trade Flags", "otcmarkets.linkats.multicast.link.v4.5.tradeflags", ftypes.UINT8, nil, nil, nil, "Trade flags. See TradeFlag definition.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_id = ProtoField.new("Trade Id", "otcmarkets.linkats.multicast.link.v4.5.tradeid", ftypes.UINT32, nil, nil, nil, "Unique Trade ID.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_price = ProtoField.new("Trade Price", "otcmarkets.linkats.multicast.link.v4.5.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Trade price. Six decimal places assumed.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_size = ProtoField.new("Trade Size", "otcmarkets.linkats.multicast.link.v4.5.tradesize", ftypes.UINT32, nil, nil, nil, "Number of shares.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_status = ProtoField.new("Trade Status", "otcmarkets.linkats.multicast.link.v4.5.tradestatus", ftypes.STRING, nil, nil, nil, "Trade Status Information")
-omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.multicast.link.v4.5.tradetimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds from UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli_utc = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.multicast.link.v4.5.tradetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds from UTC epoch.")
+omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli = ProtoField.new("Trade Time Milli", "otcmarkets.linkats.multicast.link.v4.5.tradetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds from UTC epoch.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.trading_flat = ProtoField.new("Trading Flat", "otcmarkets.linkats.multicast.link.v4.5.tradingflat", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Indicates if the security is trading flat (no coupon)")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.unsolicited_only = ProtoField.new("Unsolicited Only", "otcmarkets.linkats.multicast.link.v4.5.unsolicitedonly", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Indicates if the security may only be quoted unsolicited.")
 omi_otcmarkets_linkats_multicast_link_v4_5.fields.update_side = ProtoField.new("Update Side", "otcmarkets.linkats.multicast.link.v4.5.updateside", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Ask or Bid")
@@ -458,19 +469,19 @@ otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.size = 8
 -- Parse: Ask Time Milli
 otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.parse = TvbRange.uint64
 
--- Display: Ask Time Milli
-otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.display = function(value)
-  return "Ask Time Milli: "..value
-end
-
 -- Dissect: Ask Time Milli
 otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.ask_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.ask_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -639,19 +650,19 @@ otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.size = 8
 -- Parse: Bid Time Milli
 otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.parse = TvbRange.uint64
 
--- Display: Bid Time Milli
-otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.display = function(value)
-  return "Bid Time Milli: "..value
-end
-
 -- Dissect: Bid Time Milli
 otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.bid_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.bid_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -667,19 +678,19 @@ otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.size = 8
 -- Parse: Callable Date Milli
 otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.parse = TvbRange.uint64
 
--- Display: Callable Date Milli
-otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.display = function(value)
-  return "Callable Date Milli: "..value
-end
-
 -- Dissect: Callable Date Milli
 otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.callable_date_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.callable_date_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -910,19 +921,19 @@ otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.size = 8
 -- Parse: Inside Time Milli
 otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.parse = TvbRange.uint64
 
--- Display: Inside Time Milli
-otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.display = function(value)
-  return "Inside Time Milli: "..value
-end
-
 -- Dissect: Inside Time Milli
 otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.inside_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.inside_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -987,19 +998,19 @@ otcmarkets_linkats_multicast_link_v4_5.last_update_milli.size = 8
 -- Parse: Last Update Milli
 otcmarkets_linkats_multicast_link_v4_5.last_update_milli.parse = TvbRange.uint64
 
--- Display: Last Update Milli
-otcmarkets_linkats_multicast_link_v4_5.last_update_milli.display = function(value)
-  return "Last Update Milli: "..value
-end
-
 -- Dissect: Last Update Milli
 otcmarkets_linkats_multicast_link_v4_5.last_update_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.last_update_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.last_update_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.last_update_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.last_update_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1127,19 +1138,19 @@ otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.size = 8
 -- Parse: Maturity Date Milli
 otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.parse = TvbRange.uint64
 
--- Display: Maturity Date Milli
-otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.display = function(value)
-  return "Maturity Date Milli: "..value
-end
-
 -- Dissect: Maturity Date Milli
 otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.maturity_date_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.maturity_date_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1638,19 +1649,19 @@ otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.size = 8
 -- Parse: Quote Time Milli
 otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.parse = TvbRange.uint64
 
--- Display: Quote Time Milli
-otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.display = function(value)
-  return "Quote Time Milli: "..value
-end
-
 -- Dissect: Quote Time Milli
 otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.quote_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.quote_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -2080,19 +2091,19 @@ otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.size = 8
 -- Parse: Spin End Time Milli
 otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.parse = TvbRange.uint64
 
--- Display: Spin End Time Milli
-otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.display = function(value)
-  return "Spin End Time Milli: "..value
-end
-
 -- Dissect: Spin End Time Milli
 otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.spin_end_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_end_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -2164,19 +2175,19 @@ otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.size = 8
 -- Parse: Spin Start Time Milli
 otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.parse = TvbRange.uint64
 
--- Display: Spin Start Time Milli
-otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.display = function(value)
-  return "Spin Start Time Milli: "..value
-end
-
 -- Dissect: Spin Start Time Milli
 otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.spin_start_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.spin_start_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -2299,19 +2310,19 @@ otcmarkets_linkats_multicast_link_v4_5.time_milli.size = 8
 -- Parse: Time Milli
 otcmarkets_linkats_multicast_link_v4_5.time_milli.parse = TvbRange.uint64
 
--- Display: Time Milli
-otcmarkets_linkats_multicast_link_v4_5.time_milli.display = function(value)
-  return "Time Milli: "..value
-end
-
 -- Dissect: Time Milli
 otcmarkets_linkats_multicast_link_v4_5.time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -2477,19 +2488,19 @@ otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.size = 8
 -- Parse: Trade Time Milli
 otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.parse = TvbRange.uint64
 
--- Display: Trade Time Milli
-otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.display = function(value)
-  return "Trade Time Milli: "..value
-end
-
 -- Dissect: Trade Time Milli
 otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.parse(range)
-  local display = otcmarkets_linkats_multicast_link_v4_5.trade_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli
+  if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.trade_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

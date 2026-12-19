@@ -116,7 +116,8 @@ omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.symbol = ProtoField.new("S
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.time_stamp_utc = ProtoField.new("Time Stamp", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamped at the matching engine")
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.time_stamp = ProtoField.new("Time Stamp", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamped at the matching engine")
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_double = ProtoField.new("Timestamp 1 Double", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp1double", ftypes.DOUBLE, nil, nil, nil, "Time the message arrived at the host")
-omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long = ProtoField.new("Timestamp 1 Long Long", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp1longlong", ftypes.INT64, nil, nil, nil, "Time the message arrived at the host")
+omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long_utc = ProtoField.new("Timestamp 1 Long Long", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp1longlong.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message arrived at the host")
+omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long = ProtoField.new("Timestamp 1 Long Long", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp1longlong", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message arrived at the host")
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_2_char = ProtoField.new("Timestamp 2 Char", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp2char", ftypes.STRING, nil, nil, nil, "Time the message reached the gateway")
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_2_double = ProtoField.new("Timestamp 2 Double", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.timestamp2double", ftypes.DOUBLE, nil, nil, nil, "Time the message reached the gateway")
 omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.token = ProtoField.new("Token", "nseindia.nsefo.orderentry.nnftrimmed.v9.50.token", ftypes.INT32, nil, nil, nil, "Token number of the contract")
@@ -1787,21 +1788,32 @@ nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long = {}
 nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.size = 8
 
 -- Parse: Timestamp 1 Long Long
-nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.parse = TvbRange.int64
-
--- Display: Timestamp 1 Long Long
-nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.display = function(value)
-  return "Timestamp 1 Long Long: "..value
-end
+nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.parse = TvbRange.uint64
 
 -- Dissect: Timestamp 1 Long Long
 nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.size
   local range = buffer(offset, length)
   local value = nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.parse(range)
-  local display = nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_1_long_long.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long
+  if nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nseindia_nsefo_orderentry_nnftrimmed_v9_50.fields.timestamp_1_long_long_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one;
+  -- a jiffy is a 65536th of a second, its remainder scaled to nanoseconds
+  local seconds = (value / 65536):tonumber() + 315532800
+  local nanos = math.floor((value % 65536):tonumber() * 1000000000 / 65536)
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nseindia_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 4 then
+    local item = tree.add(parent, field, range, NSTime.new(seconds, nanos))
+    item:set_text("Timestamp 1 Long Long: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  tree.add(parent, field, range, NSTime.new(seconds - nseindia_nsefo_orderentry_nnftrimmed_v9_50.zone_offset, nanos))
 
   return offset + length, value
 end

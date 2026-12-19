@@ -61,7 +61,7 @@ omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.shares = ProtoField.new(
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.symbol = ProtoField.new("Symbol", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.symbol", ftypes.STRING, nil, nil, nil, "Symbol right padded with spaces.")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.text = ProtoField.new("Text", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
-omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp = ProtoField.new("Timestamp", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.timestamp", ftypes.STRING, nil, nil, nil, "Milliseconds past midnight London time, ASCII numeric, left-padded")
+omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp = ProtoField.new("Timestamp", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.timestamp", ftypes.UINT32, nil, nil, nil, "Milliseconds past midnight London time, ASCII numeric, left-padded")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Unsequenced Data Packets act as an envelope to carry the actual data messages that are transferred from the client to the server. These messages are not sequenced and may be lost in the event of a socket failure.")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.unsequencedmessage", ftypes.BYTES, nil, nil, nil, "Raw unsequenced message bytes")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.username = ProtoField.new("Username", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.username", ftypes.STRING, nil, nil, nil, "Session username")
@@ -936,6 +936,13 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect = function(buffer
   local length = cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

@@ -41,7 +41,8 @@ omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_price = ProtoField.ne
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_priced = ProtoField.new("Ask Priced", "otcmarkets.linkats.quoteinside.link.v4.10.4.askpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_size = ProtoField.new("Ask Size", "otcmarkets.linkats.quoteinside.link.v4.10.4.asksize", ftypes.UINT32, nil, nil, nil, "Number of shares at the ask.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_size_overflow = ProtoField.new("Ask Size Overflow", "otcmarkets.linkats.quoteinside.link.v4.10.4.asksizeoverflow", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Ask aggregated size exceeds 2B")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.asktimemilli", ftypes.UINT64, nil, nil, nil, "Ask timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli_utc = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.asktimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Ask timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.asktimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Ask timestamp in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.asset_class = ProtoField.new("Asset Class", "otcmarkets.linkats.quoteinside.link.v4.10.4.assetclass", ftypes.UINT8, nil, nil, nil, "Asset class of the security.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bb_quoted = ProtoField.new("Bb Quoted", "otcmarkets.linkats.quoteinside.link.v4.10.4.bbquoted", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Indicates if the security is quoted on the OTC Bulletin Board.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_num_priced_mp = ProtoField.new("Bid Num Priced Mp", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidnumpricedmp", ftypes.UINT8, nil, nil, nil, "Number of market participants at the bid inside price level.")
@@ -49,14 +50,17 @@ omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_price = ProtoField.ne
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_priced = ProtoField.new("Bid Priced", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Bid Priced Actual")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_size = ProtoField.new("Bid Size", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidsize", ftypes.UINT32, nil, nil, nil, "Number of shares at the bid.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_size_overflow = ProtoField.new("Bid Size Overflow", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidsizeoverflow", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Bid aggregated size exceeds 2B")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidtimemilli", ftypes.UINT64, nil, nil, nil, "Bid timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli_utc = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Bid timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.bidtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Bid timestamp in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.caveat_emptor_warning = ProtoField.new("Caveat Emptor Warning", "otcmarkets.linkats.quoteinside.link.v4.10.4.caveatemptorwarning", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Indicates whether a Caveat Emptor warning has been applied.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.channel_seq_num = ProtoField.new("Channel Seq Num", "otcmarkets.linkats.quoteinside.link.v4.10.4.channelseqnum", ftypes.UINT32, nil, nil, nil, "Monotonically increasing message sequence number at the channel level.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.heartbeat = ProtoField.new("Heartbeat", "otcmarkets.linkats.quoteinside.link.v4.10.4.heartbeat", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "A Heartbeat is sent if no business level message has been published for more than a second")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_action = ProtoField.new("Inside Action", "otcmarkets.linkats.quoteinside.link.v4.10.4.insideaction", ftypes.UINT8, nil, nil, nil, "Inside action indicator (Add, Delete, Spin).")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_id = ProtoField.new("Inside Id", "otcmarkets.linkats.quoteinside.link.v4.10.4.insideid", ftypes.UINT32, nil, nil, nil, "Unique inside quote identifier.")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.insidetimemilli", ftypes.UINT64, nil, nil, nil, "Timestamp in milliseconds since UTC epoch.")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli = ProtoField.new("Last Update Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.lastupdatemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli_utc = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.insidetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.insidetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli_utc = ProtoField.new("Last Update Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.lastupdatemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli = ProtoField.new("Last Update Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.lastupdatemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.market_close_utc = ProtoField.new("Market Close", "otcmarkets.linkats.quoteinside.link.v4.10.4.marketclose.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Anticipated market close time in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.market_close = ProtoField.new("Market Close", "otcmarkets.linkats.quoteinside.link.v4.10.4.marketclose", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Anticipated market close time in milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.market_close_time_milli_utc = ProtoField.new("Market Close Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.marketclosetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Market close time in milliseconds since UTC epoch midnight.")
@@ -90,10 +94,12 @@ omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.security_status = ProtoFi
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.seq_num = ProtoField.new("Seq Num", "otcmarkets.linkats.quoteinside.link.v4.10.4.seqnum", ftypes.UINT32, nil, nil, nil, "Channel specific Sequence number of packet")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.seq_num_reset = ProtoField.new("Seq Num Reset", "otcmarkets.linkats.quoteinside.link.v4.10.4.seqnumreset", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "indicates that the channel sequence numbers are being reset to 1")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.size = ProtoField.new("Size", "otcmarkets.linkats.quoteinside.link.v4.10.4.size", ftypes.UINT32, nil, nil, nil, "Number of shares at the inside price level.")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinendtimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli_utc = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinendtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinendtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_last_seq_num = ProtoField.new("Spin Last Seq Num", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinlastseqnum", ftypes.UINT32, nil, nil, nil, "Last sequence number applied to this spin.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_msg_ct = ProtoField.new("Spin Msg Ct", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinmsgct", ftypes.UINT32, nil, nil, nil, "Total number of messages in the spin.")
-omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinstarttimemilli", ftypes.UINT64, nil, nil, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli_utc = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinstarttimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.quoteinside.link.v4.10.4.spinstarttimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_type = ProtoField.new("Spin Type", "otcmarkets.linkats.quoteinside.link.v4.10.4.spintype", ftypes.UINT8)
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.state = ProtoField.new("State", "otcmarkets.linkats.quoteinside.link.v4.10.4.state", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Open or Closed")
 omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.symbol = ProtoField.new("Symbol", "otcmarkets.linkats.quoteinside.link.v4.10.4.symbol", ftypes.STRING, nil, nil, nil, "Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.")
@@ -307,19 +313,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.size = 8
 -- Parse: Ask Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.parse = TvbRange.uint64
 
--- Display: Ask Time Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.display = function(value)
-  return "Ask Time Milli: "..value
-end
-
 -- Dissect: Ask Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.ask_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.ask_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -458,19 +464,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.size = 8
 -- Parse: Bid Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.parse = TvbRange.uint64
 
--- Display: Bid Time Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.display = function(value)
-  return "Bid Time Milli: "..value
-end
-
 -- Dissect: Bid Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.bid_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.bid_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -576,19 +582,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.size = 8
 -- Parse: Inside Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.parse = TvbRange.uint64
 
--- Display: Inside Time Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.display = function(value)
-  return "Inside Time Milli: "..value
-end
-
 -- Dissect: Inside Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.inside_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.inside_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -604,19 +610,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.size = 8
 -- Parse: Last Update Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.parse = TvbRange.uint64
 
--- Display: Last Update Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.display = function(value)
-  return "Last Update Milli: "..value
-end
-
 -- Dissect: Last Update Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.last_update_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.last_update_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1186,19 +1192,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.size = 8
 -- Parse: Spin End Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.parse = TvbRange.uint64
 
--- Display: Spin End Time Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.display = function(value)
-  return "Spin End Time Milli: "..value
-end
-
 -- Dissect: Spin End Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_end_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_end_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1270,19 +1276,19 @@ otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.size = 8
 -- Parse: Spin Start Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.parse = TvbRange.uint64
 
--- Display: Spin Start Time Milli
-otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.display = function(value)
-  return "Spin Start Time Milli: "..value
-end
-
 -- Dissect: Spin Start Time Milli
 otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.size
   local range = buffer(offset, length)
   local value = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.parse(range)
-  local display = otcmarkets_linkats_quoteinside_link_v4_10_4.spin_start_time_milli.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli
+  if otcmarkets_linkats_quoteinside_link_v4_10_4.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinside_link_v4_10_4.fields.spin_start_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
