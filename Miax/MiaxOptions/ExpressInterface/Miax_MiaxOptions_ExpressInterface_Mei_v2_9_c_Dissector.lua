@@ -789,6 +789,9 @@ miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time = {}
 -- Size: Closing Time
 miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.size = 8
 
+-- Parse: Closing Time
+miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.parse = TvbRange.string
+
 -- Display: Closing Time
 miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.display = function(value)
   return "Closing Time: "..value
@@ -798,7 +801,7 @@ end
 miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v2_9_c.closing_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v2_9_c.fields.closing_time, range, value, display)
@@ -2333,6 +2336,9 @@ miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time = {}
 -- Size: Opening Time
 miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.size = 8
 
+-- Parse: Opening Time
+miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.parse = TvbRange.string
+
 -- Display: Opening Time
 miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.display = function(value)
   return "Opening Time: "..value
@@ -2342,7 +2348,7 @@ end
 miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v2_9_c.opening_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_expressinterface_mei_v2_9_c.fields.opening_time, range, value, display)

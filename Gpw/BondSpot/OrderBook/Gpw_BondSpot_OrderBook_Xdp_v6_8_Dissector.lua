@@ -58,8 +58,8 @@ omi_gpw_bondspot_orderbook_xdp_v6_8.fields.packet_type = ProtoField.new("Packet 
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price = ProtoField.new("Price", "gpw.bondspot.orderbook.xdp.v6.8.price", ftypes.UINT32, nil, nil, nil, "Price (Tto be calculated with the PriceScaleCode")
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.price_scale_code = ProtoField.new("Price Scale Code", "gpw.bondspot.orderbook.xdp.v6.8.pricescalecode", ftypes.UINT8, nil, nil, nil, "Applicable to all prices in the message")
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.reserved_1 = ProtoField.new("Reserved 1", "gpw.bondspot.orderbook.xdp.v6.8.reserved1", ftypes.BYTES, nil, nil, nil, "For future use")
-omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.bondspot.orderbook.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
-omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.bondspot.orderbook.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.bondspot.orderbook.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
+omi_gpw_bondspot_orderbook_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.bondspot.orderbook.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.service_id = ProtoField.new("Service Id", "gpw.bondspot.orderbook.xdp.v6.8.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here")
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.side = ProtoField.new("Side", "gpw.bondspot.orderbook.xdp.v6.8.side", ftypes.STRING, nil, nil, nil, "Indicates the side of the order")
 omi_gpw_bondspot_orderbook_xdp_v6_8.fields.source_seq_num = ProtoField.new("Source Seq Num", "gpw.bondspot.orderbook.xdp.v6.8.sourceseqnum", ftypes.UINT32, nil, nil, nil, "This field specifies the sequence number assigned by the source system to this message")
@@ -851,9 +851,7 @@ gpw_bondspot_orderbook_xdp_v6_8.reserved_1.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
--- reader resolves the absolute time against the Sunday preceding the capture
+-- Send Time: Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC
 
 gpw_bondspot_orderbook_xdp_v6_8.send_time = {}
 

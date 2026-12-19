@@ -298,7 +298,8 @@ omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.price_updates_groups = Prot
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.pricing_algorithm = ProtoField.new("Pricing Algorithm", "euronext.optiq.marketdatagateway.sbe.v3.1.pricingalgorithm", ftypes.UINT8, nil, nil, nil, "pricingAlgorithm")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.product_code = ProtoField.new("Product Code", "euronext.optiq.marketdatagateway.sbe.v3.1.productcode", ftypes.STRING, nil, nil, nil, "productCode")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.psn_high_weight = ProtoField.new("Psn High Weight", "euronext.optiq.marketdatagateway.sbe.v3.1.psnhighweight", ftypes.UINT16, nil, base.DEC, 0x0070, "Packet Sequence Number goes over (2^32)-1. They are PSN high weight bits")
-omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time = ProtoField.new("Publication Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.publicationdatetime", ftypes.STRING, nil, nil, nil, "publicationDateTime")
+omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time_utc = ProtoField.new("Publication Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.publicationdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "publicationDateTime")
+omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time = ProtoField.new("Publication Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.publicationdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "publicationDateTime")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.put_spread_versus_call_versus_underlying = ProtoField.new("Put Spread Versus Call Versus Underlying", "euronext.optiq.marketdatagateway.sbe.v3.1.putspreadversuscallversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000002000000000, "PutSpreadVersusCallVersusUnderlying")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.put_spread_versus_sell_a_call = ProtoField.new("Put Spread Versus Sell A Call", "euronext.optiq.marketdatagateway.sbe.v3.1.putspreadversussellacall", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000400000000000, "PutSpreadVersusSellACall")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.put_straddle_versus_sell_a_call_or_a_put = ProtoField.new("Put Straddle Versus Sell A Call Or A Put", "euronext.optiq.marketdatagateway.sbe.v3.1.putstraddleversussellacalloraput", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000800000000000, "PutStraddleVersusSellACallOrAPut")
@@ -383,7 +384,8 @@ omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_at_last = ProtoFiel
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_currency = ProtoField.new("Trading Currency", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingcurrency", ftypes.STRING, nil, nil, nil, "tradingCurrency")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_currency_indicator = ProtoField.new("Trading Currency Indicator", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingcurrencyindicator", ftypes.UINT8, nil, nil, nil, "tradingCurrencyIndicator")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_currency_optional = ProtoField.new("Trading Currency Optional", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingcurrencyoptional", ftypes.STRING, nil, nil, nil, "tradingCurrency")
-omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time = ProtoField.new("Trading Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingdatetime", ftypes.STRING, nil, nil, nil, "tradingDateTime")
+omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time_utc = ProtoField.new("Trading Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "tradingDateTime")
+omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time = ProtoField.new("Trading Date Time", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "tradingDateTime")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_period = ProtoField.new("Trading Period", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingperiod", ftypes.UINT8, nil, nil, nil, "tradingPeriod")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_period_optional = ProtoField.new("Trading Period Optional", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingperiodoptional", ftypes.UINT8, nil, nil, nil, "tradingPeriod")
 omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_policy = ProtoField.new("Trading Policy", "euronext.optiq.marketdatagateway.sbe.v3.1.tradingpolicy", ftypes.UINT8, nil, nil, nil, "tradingPolicy")
@@ -8099,42 +8101,39 @@ euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time = {}
 -- Size: Publication Date Time
 euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time.size = 27
 
--- Display: Publication Date Time
-euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Publication Date Time: No Value"
-  end
-
-  return "Publication Date Time: "..value
-end
-
 -- Dissect: Publication Date Time
 euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time.size
   local range = buffer(offset, length)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time_utc
+  if euronext_optiq_marketdatagateway_sbe_v3_1.timestamp_format == 2 then field = omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time end
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  local display = euronext_optiq_marketdatagateway_sbe_v3_1.publication_date_time.display(value, buffer, offset, packet, parent)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Publication Date Time: No Value"
-  end
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
-  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.publication_date_time, range, value, display)
-
-  return offset + length, value
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -10265,37 +10264,39 @@ euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time = {}
 -- Size: Trading Date Time
 euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time.size = 27
 
--- Display: Trading Date Time
-euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Trading Date Time: No Value"
-  end
-
-  return "Trading Date Time: "..value
-end
-
 -- Dissect: Trading Date Time
 euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time.size
   local range = buffer(offset, length)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time_utc
+  if euronext_optiq_marketdatagateway_sbe_v3_1.timestamp_format == 2 then field = omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time end
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Trading Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
   end
 
-  local display = euronext_optiq_marketdatagateway_sbe_v3_1.trading_date_time.display(value, buffer, offset, packet, parent)
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
 
-  tree.add(parent, omi_euronext_optiq_marketdatagateway_sbe_v3_1.fields.trading_date_time, range, value, display)
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
-  return offset + length, value
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

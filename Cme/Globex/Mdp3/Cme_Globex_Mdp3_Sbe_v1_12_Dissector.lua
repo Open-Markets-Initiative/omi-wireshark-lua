@@ -1737,13 +1737,11 @@ cme_globex_mdp3_sbe_v1_12.fix_rate_local_time = {}
 -- Size: Fix Rate Local Time
 cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.size = 8
 
+-- Parse: Fix Rate Local Time
+cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.parse = TvbRange.string
+
 -- Display: Fix Rate Local Time
 cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Fix Rate Local Time: No Value"
-  end
-
   return "Fix Rate Local Time: "..value
 end
 
@@ -1751,18 +1749,7 @@ end
 cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.size
   local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
+  local value = cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.parse(range)
   local display = cme_globex_mdp3_sbe_v1_12.fix_rate_local_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cme_globex_mdp3_sbe_v1_12.fields.fix_rate_local_time, range, value, display)

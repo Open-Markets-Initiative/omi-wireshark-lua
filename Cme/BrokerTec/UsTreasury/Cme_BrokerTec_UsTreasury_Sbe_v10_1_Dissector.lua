@@ -62,7 +62,8 @@ omi_cme_brokertec_ustreasury_sbe_v10_1.fields.sending_time_utc = ProtoField.new(
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.sending_time = ProtoField.new("Sending Time", "cme.brokertec.ustreasury.sbe.v10.1.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time")
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.simple_binary_header = ProtoField.new("Simple Binary Header", "cme.brokertec.ustreasury.sbe.v10.1.simplebinaryheader", ftypes.STRING, nil, nil, nil, "Template ID and length of message root")
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.symbol = ProtoField.new("Symbol", "cme.brokertec.ustreasury.sbe.v10.1.symbol", ftypes.STRING, nil, nil, nil, "Contract symbol, name")
-omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.brokertec.ustreasury.sbe.v10.1.tcpsendingtime", ftypes.UINT64, nil, nil, nil, "Packet Sending Time")
+omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time_utc = ProtoField.new("Tcp Sending Time", "cme.brokertec.ustreasury.sbe.v10.1.tcpsendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
+omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.brokertec.ustreasury.sbe.v10.1.tcpsendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.template_id = ProtoField.new("Template Id", "cme.brokertec.ustreasury.sbe.v10.1.templateid", ftypes.UINT16)
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_condition = ProtoField.new("Trade Condition", "cme.brokertec.ustreasury.sbe.v10.1.tradecondition", ftypes.STRING, nil, nil, nil, "List of conditions describing a trade. H= Hit, T=Take")
 omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_date = ProtoField.new("Trade Date", "cme.brokertec.ustreasury.sbe.v10.1.tradedate", ftypes.UINT16)
@@ -880,7 +881,7 @@ cme_brokertec_ustreasury_sbe_v10_1.symbol.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Tcp Sending Time: Packet Sending Time
+-- Tcp Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time = {}
 
@@ -890,19 +891,19 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.size = 8
 -- Parse: Tcp Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.parse = TvbRange.le_uint64
 
--- Display: Tcp Sending Time
-cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.display = function(value)
-  return "Tcp Sending Time: "..value
-end
-
 -- Dissect: Tcp Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.size
   local range = buffer(offset, length)
   local value = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.parse(range)
-  local display = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time
+  if cme_brokertec_ustreasury_sbe_v10_1.timestamp_format == 3 then field = omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

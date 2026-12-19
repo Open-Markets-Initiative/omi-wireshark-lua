@@ -790,6 +790,9 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time = {}
 -- Size: Closing Time
 miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.size = 8
 
+-- Parse: Closing Time
+miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.parse = TvbRange.string
+
 -- Display: Closing Time
 miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.display = function(value)
   return "Closing Time: "..value
@@ -799,7 +802,7 @@ end
 miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.parse(range)
   local display = miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_emeraldoptions_expressinterface_mei_v2_1_b.fields.closing_time, range, value, display)
@@ -2334,6 +2337,9 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time = {}
 -- Size: Opening Time
 miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.size = 8
 
+-- Parse: Opening Time
+miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.parse = TvbRange.string
+
 -- Display: Opening Time
 miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.display = function(value)
   return "Opening Time: "..value
@@ -2343,7 +2349,7 @@ end
 miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.parse(range)
   local display = miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_emeraldoptions_expressinterface_mei_v2_1_b.fields.opening_time, range, value, display)

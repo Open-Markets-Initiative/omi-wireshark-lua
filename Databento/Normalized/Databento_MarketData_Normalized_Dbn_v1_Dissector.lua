@@ -9029,6 +9029,8 @@ databento_marketdata_normalized_dbn_v1.file_handler = {}
 
 -- The constants a file opens with, each at its offset
 databento_marketdata_normalized_dbn_v1.file_handler.constants = {
+  { offset = 0, bytes = "\068\066\078" },
+  { offset = 3, bytes = "\001" },
 }
 
 -- How far each element a file opens with extends: a fixed size, or a length read at its start
@@ -9133,7 +9135,7 @@ databento_marketdata_normalized_dbn_v1.file_handler.recognize = function(file)
       position = position + extent.fixed
     else
       if position + extent.length.offset + extent.length.size > #head then
-        return nil
+        return 1
       end
       position = position + databento_marketdata_normalized_dbn_v1.file_handler.measure(head, position, extent.length)
     end
@@ -9150,10 +9152,7 @@ databento_marketdata_normalized_dbn_v1.file_handler.recognize = function(file)
     framed = framed + 1
   end
 
-  if framed > 0 then
-    return 1
-  end
-  return nil
+  return 1
 end
 
 
@@ -9246,8 +9245,8 @@ databento_marketdata_normalized_dbn_v1.file_handler.file.frame = function(file, 
   return at
 end
 
--- Databento MarketData Normalized Dbn 1 (Omi) file handler: a heuristic reader, recognising a file by how its records frame
-databento_marketdata_normalized_dbn_v1.file_handler.file.handler = FileHandler.new("Databento MarketData Normalized Dbn 1 (Omi)", "omi_databento_marketdata_normalized_dbn_v1", "Databento MarketData Normalized Dbn 1 (Omi) file", "rh")
+-- Databento MarketData Normalized Dbn 1 (Omi) file handler: a magic number reader, its signatures the magic
+databento_marketdata_normalized_dbn_v1.file_handler.file.handler = FileHandler.new("Databento MarketData Normalized Dbn 1 (Omi)", "omi_databento_marketdata_normalized_dbn_v1", "Databento MarketData Normalized Dbn 1 (Omi) file", "rm")
 
 -- A file of a layout is this protocol's; read from its start, so its first line is the first frame
 databento_marketdata_normalized_dbn_v1.file_handler.file.handler.read_open = function(file, capture)

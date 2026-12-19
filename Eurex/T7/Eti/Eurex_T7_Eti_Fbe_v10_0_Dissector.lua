@@ -1488,7 +1488,10 @@ eurex_t7_eti_fbe_v10_0.appl_seq_trade_date.display = function(value)
     return "Appl Seq Trade Date: No Value"
   end
 
-  return "Appl Seq Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Appl Seq Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Appl Seq Trade Date
@@ -2714,7 +2717,10 @@ eurex_t7_eti_fbe_v10_0.contract_date.display = function(value)
     return "Contract Date: No Value"
   end
 
-  return "Contract Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Contract Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Contract Date
@@ -3466,7 +3472,10 @@ eurex_t7_eti_fbe_v10_0.event_date.display = function(value)
     return "Event Date: No Value"
   end
 
-  return "Event Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Event Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Event Date
@@ -3889,7 +3898,10 @@ eurex_t7_eti_fbe_v10_0.expire_date.display = function(value)
     return "Expire Date: No Value"
   end
 
-  return "Expire Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Expire Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Expire Date
@@ -6265,7 +6277,10 @@ eurex_t7_eti_fbe_v10_0.match_date.display = function(value)
     return "Match Date: No Value"
   end
 
-  return "Match Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Match Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Match Date
@@ -6466,7 +6481,10 @@ eurex_t7_eti_fbe_v10_0.matching_engine_trade_date.display = function(value)
     return "Matching Engine Trade Date: No Value"
   end
 
-  return "Matching Engine Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Matching Engine Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Matching Engine Trade Date
@@ -6499,7 +6517,10 @@ eurex_t7_eti_fbe_v10_0.maturity_date.display = function(value)
     return "Maturity Date: No Value"
   end
 
-  return "Maturity Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Maturity Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Maturity Date
@@ -14403,7 +14424,10 @@ eurex_t7_eti_fbe_v10_0.selective_request_for_quote_service_trade_date.display = 
     return "Selective Request For Quote Service Trade Date: No Value"
   end
 
-  return "Selective Request For Quote Service Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Selective Request For Quote Service Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Selective Request For Quote Service Trade Date
@@ -15581,7 +15605,10 @@ eurex_t7_eti_fbe_v10_0.t_7_entry_service_rtm_trade_date.display = function(value
     return "T 7 Entry Service Rtm Trade Date: No Value"
   end
 
-  return "T 7 Entry Service Rtm Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("T 7 Entry Service Rtm Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: T 7 Entry Service Rtm Trade Date
@@ -15652,7 +15679,10 @@ eurex_t7_eti_fbe_v10_0.t_7_entry_service_trade_date.display = function(value)
     return "T 7 Entry Service Trade Date: No Value"
   end
 
-  return "T 7 Entry Service Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("T 7 Entry Service Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: T 7 Entry Service Trade Date
@@ -16785,7 +16815,10 @@ eurex_t7_eti_fbe_v10_0.trade_date.display = function(value)
     return "Trade Date: No Value"
   end
 
-  return "Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Trade Date
@@ -16889,7 +16922,10 @@ eurex_t7_eti_fbe_v10_0.trade_manager_trade_date.display = function(value)
     return "Trade Manager Trade Date: No Value"
   end
 
-  return "Trade Manager Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Trade Manager Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Trade Manager Trade Date
@@ -18083,7 +18119,10 @@ eurex_t7_eti_fbe_v10_0.underlying_maturity_date.display = function(value)
     return "Underlying Maturity Date: No Value"
   end
 
-  return "Underlying Maturity Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Underlying Maturity Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Underlying Maturity Date
@@ -18318,7 +18357,10 @@ eurex_t7_eti_fbe_v10_0.underlying_settlement_date.display = function(value)
     return "Underlying Settlement Date: No Value"
   end
 
-  return "Underlying Settlement Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Underlying Settlement Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Underlying Settlement Date

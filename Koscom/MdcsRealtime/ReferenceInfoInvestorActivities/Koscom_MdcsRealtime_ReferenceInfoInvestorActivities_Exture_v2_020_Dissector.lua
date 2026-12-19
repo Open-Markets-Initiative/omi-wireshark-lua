@@ -3342,7 +3342,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_d
 
 -- Display: Transmission Date
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_date.display = function(value)
-  return "Transmission Date: "..value
+  if #value < 8 then
+    return "Transmission Date: "..value
+  end
+
+  return "Transmission Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Transmission Date

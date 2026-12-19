@@ -96,8 +96,8 @@ omi_gpw_wse_indices_xdp_v6_8.fields.point_change = ProtoField.new("Point Change"
 omi_gpw_wse_indices_xdp_v6_8.fields.product_classification = ProtoField.new("Product Classification", "gpw.wse.indices.xdp.v6.8.productclassification", ftypes.STRING, nil, nil, nil, "Information product classification")
 omi_gpw_wse_indices_xdp_v6_8.fields.reserved_1 = ProtoField.new("Reserved 1", "gpw.wse.indices.xdp.v6.8.reserved1", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_gpw_wse_indices_xdp_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "gpw.wse.indices.xdp.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "For future use")
-omi_gpw_wse_indices_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.wse.indices.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
-omi_gpw_wse_indices_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.indices.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_wse_indices_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.wse.indices.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
+omi_gpw_wse_indices_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.indices.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
 omi_gpw_wse_indices_xdp_v6_8.fields.service_id = ProtoField.new("Service Id", "gpw.wse.indices.xdp.v6.8.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here")
 omi_gpw_wse_indices_xdp_v6_8.fields.session_high = ProtoField.new("Session High", "gpw.wse.indices.xdp.v6.8.sessionhigh", ftypes.UINT32, nil, nil, nil, "Index highest level of the day (To be calculated with the LevelScaleCode)")
 omi_gpw_wse_indices_xdp_v6_8.fields.session_low = ProtoField.new("Session Low", "gpw.wse.indices.xdp.v6.8.sessionlow", ftypes.UINT32, nil, nil, nil, "Index lowest level of the day (To be calculated with the LevelScaleCode) (not including the opening index value at the level 'A' and the average weighted index with level 'R')")
@@ -2072,9 +2072,7 @@ gpw_wse_indices_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet, p
 end
 
 -----------------------------------------------------------------------
--- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
--- reader resolves the absolute time against the Sunday preceding the capture
+-- Send Time: Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC
 
 gpw_wse_indices_xdp_v6_8.send_time = {}
 

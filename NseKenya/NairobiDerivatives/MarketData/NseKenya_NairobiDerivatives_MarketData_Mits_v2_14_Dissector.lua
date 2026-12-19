@@ -9974,8 +9974,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Trade Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Trade Date
@@ -9991,7 +9991,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.fields = function(b
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Trade Date
@@ -9999,10 +9999,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.dissect = function(
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.trade_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10336,8 +10336,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Update Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Update Date
@@ -10353,7 +10353,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.fields = function(
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Update Date
@@ -10361,10 +10361,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.dissect = function
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10387,8 +10387,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Update Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Update Time
@@ -10411,7 +10411,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.fields = function(
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Update Time
@@ -10419,10 +10419,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.dissect = function
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.update_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10507,8 +10507,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_tim
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Pre Open Order Entry Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Pre Open Order Entry Close Time
@@ -10531,7 +10531,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_tim
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Pre Open Order Entry Close Time
@@ -10539,10 +10539,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_tim
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10565,8 +10565,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Pre Open Order Entry Open Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Pre Open Order Entry Open Time
@@ -10589,7 +10589,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Pre Open Order Entry Open Time
@@ -10597,10 +10597,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.pre_open_order_entry_open_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10623,8 +10623,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Admin Period Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Admin Period Close Time
@@ -10647,7 +10647,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.fields
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Admin Period Close Time
@@ -10655,10 +10655,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.dissec
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.admin_period_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10681,8 +10681,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.siz
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Overnight Admin Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Overnight Admin Close Time
@@ -10705,7 +10705,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.fie
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Overnight Admin Close Time
@@ -10713,10 +10713,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.dis
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10739,8 +10739,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.size
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Overnight Admin Open Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Overnight Admin Open Time
@@ -10763,7 +10763,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.fiel
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Overnight Admin Open Time
@@ -10771,10 +10771,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.diss
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.overnight_admin_open_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10797,8 +10797,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction Three Auction Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction Three Auction Close Time
@@ -10821,7 +10821,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction Three Auction Close Time
@@ -10829,10 +10829,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_auction_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10855,8 +10855,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_t
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction Three Start Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction Three Start Time
@@ -10879,7 +10879,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_t
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction Three Start Time
@@ -10887,10 +10887,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_t
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_three_start_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10913,8 +10913,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_c
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction Two Auction Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction Two Auction Close Time
@@ -10937,7 +10937,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_c
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction Two Auction Close Time
@@ -10945,10 +10945,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_c
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_auction_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -10971,8 +10971,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_tim
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction Two Start Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction Two Start Time
@@ -10995,7 +10995,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_tim
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction Two Start Time
@@ -11003,10 +11003,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_tim
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_two_start_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11029,8 +11029,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_c
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction One Auction Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction One Auction Close Time
@@ -11053,7 +11053,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_c
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction One Auction Close Time
@@ -11061,10 +11061,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_c
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_auction_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11087,8 +11087,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_tim
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Intraday Auction One Start Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Intraday Auction One Start Time
@@ -11111,7 +11111,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_tim
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Intraday Auction One Start Time
@@ -11119,10 +11119,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_tim
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.intraday_auction_one_start_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11145,8 +11145,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Contract Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Contract Close Time
@@ -11169,7 +11169,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.fields = f
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Contract Close Time
@@ -11177,10 +11177,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.dissect = 
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11203,8 +11203,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Contract Open Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Contract Open Time
@@ -11227,7 +11227,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.fields = fu
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Contract Open Time
@@ -11235,10 +11235,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.dissect = f
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.contract_open_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11261,8 +11261,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.siz
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Closing Auction Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Closing Auction Close Time
@@ -11285,7 +11285,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.fie
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Closing Auction Close Time
@@ -11293,10 +11293,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.dis
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11319,8 +11319,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.siz
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Closing Auction Start Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Closing Auction Start Time
@@ -11343,7 +11343,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.fie
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Closing Auction Start Time
@@ -11351,10 +11351,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.dis
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.closing_auction_start_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11377,8 +11377,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.siz
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Opening Auction Close Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Opening Auction Close Time
@@ -11401,7 +11401,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.fie
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Opening Auction Close Time
@@ -11409,10 +11409,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.dis
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_close_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11435,8 +11435,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.siz
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Opening Auction Start Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Opening Auction Start Time
@@ -11459,7 +11459,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.fie
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Opening Auction Start Time
@@ -11467,10 +11467,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.dis
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.opening_auction_start_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11668,8 +11668,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Books Close Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Books Close Date
@@ -11685,7 +11685,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.fields = func
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Books Close Date
@@ -11693,10 +11693,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.dissect = fun
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.books_close_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11718,8 +11718,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Coupon Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Coupon Date
@@ -11735,7 +11735,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.fields = function(
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Coupon Date
@@ -11743,10 +11743,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.dissect = function
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.coupon_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11923,8 +11923,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Time
@@ -11947,7 +11947,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.fields = function(buffer,
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Time
@@ -11955,10 +11955,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.dissect = function(buffer
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -11980,8 +11980,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Date
@@ -11997,7 +11997,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.fields = function(buffer,
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Date
@@ -12005,10 +12005,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.dissect = function(buffer
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -12147,8 +12147,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Announcement Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Announcement Time
@@ -12171,7 +12171,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.fields = fun
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Announcement Time
@@ -12179,10 +12179,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.dissect = fu
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -12204,8 +12204,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Announcement Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Announcement Date
@@ -12221,7 +12221,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.fields = fun
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Announcement Date
@@ -12229,10 +12229,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.dissect = fu
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.announcement_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -12612,8 +12612,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Holiday Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Holiday Date
@@ -12629,7 +12629,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.fields = function
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Holiday Date
@@ -12637,10 +12637,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.dissect = functio
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.holiday_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -12817,8 +12817,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Secondary Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Secondary Date
@@ -12834,7 +12834,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.fields = functi
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Secondary Date
@@ -12842,10 +12842,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.dissect = funct
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -13301,8 +13301,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Strike Expiry Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Strike Expiry Date
@@ -13318,7 +13318,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.fields = fu
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Strike Expiry Date
@@ -13326,10 +13326,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.dissect = f
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.strike_expiry_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -13413,8 +13413,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Clearance Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Clearance Date
@@ -13430,7 +13430,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.fields = functi
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Clearance Date
@@ -13438,10 +13438,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.dissect = funct
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.clearance_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -13463,8 +13463,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Valuation Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Valuation Date
@@ -13480,7 +13480,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.fields = functi
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Valuation Date
@@ -13488,10 +13488,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.dissect = funct
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.valuation_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -13513,8 +13513,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Expiry Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Expiry Date
@@ -13530,7 +13530,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.fields = function(
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Expiry Date
@@ -13538,10 +13538,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.dissect = function
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.expiry_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -14147,8 +14147,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Issue Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Issue Date
@@ -14164,7 +14164,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.fields = function(b
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Issue Date
@@ -14172,10 +14172,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.dissect = function(
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.issue_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -14197,8 +14197,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Maturity Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Maturity Date
@@ -14214,7 +14214,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.fields = functio
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Maturity Date
@@ -14222,10 +14222,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.dissect = functi
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.maturity_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -14692,8 +14692,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Download Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Download Date
@@ -14709,7 +14709,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.fields = functio
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Download Date
@@ -14717,10 +14717,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.dissect = functi
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.download_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -15147,8 +15147,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
 
 -- Display: Last Dealt Time
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.display = function(packet, parent, hours, minutes, seconds)
+  return string.format("%02d:%02d:%02d", hours, minutes, seconds)
 end
 
 -- Dissect Fields: Last Dealt Time
@@ -15171,7 +15171,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.fields = funct
     index = index + nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.size
   end
 
-  return index
+  return index, hours, minutes, seconds
 end
 
 -- Dissect: Last Dealt Time
@@ -15179,10 +15179,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.dissect = func
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.last_dealt_time, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.fields(buffer, offset, packet, parent)
+    local index, hours, minutes, seconds = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.display(packet, parent, hours, minutes, seconds)
     tree.append_text(parent, display)
 
     return index, parent
@@ -15981,8 +15981,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Secondary Expiry Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Secondary Expiry Date
@@ -15998,7 +15998,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.fields =
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Secondary Expiry Date
@@ -16006,10 +16006,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.dissect 
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.secondary_expiry_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -16630,8 +16630,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Previous Business Day
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Previous Business Day
@@ -16647,7 +16647,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.fields =
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Previous Business Day
@@ -16655,10 +16655,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.dissect 
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.previous_business_day, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent
@@ -16680,8 +16680,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.size =
   nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.size
 
 -- Display: Today Date
-nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.display = function(packet, parent, length)
-  return ""
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.display = function(packet, parent, year, month, day)
+  return string.format("%04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect Fields: Today Date
@@ -16697,7 +16697,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.fields = function(b
   -- Day: I
   index, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day
 end
 
 -- Dissect: Today Date
@@ -16705,10 +16705,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.dissect = function(
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.fields.today_date, buffer(offset, 0))
-    local index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.fields(buffer, offset, packet, parent)
+    local index, year, month, day = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.display(packet, parent, length)
+    local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.display(packet, parent, year, month, day)
     tree.append_text(parent, display)
 
     return index, parent

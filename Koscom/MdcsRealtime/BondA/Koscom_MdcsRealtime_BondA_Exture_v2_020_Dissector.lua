@@ -1254,7 +1254,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.additional_yield_effective_date.size = 8
 
 -- Display: Additional Yield Effective Date
 koscom_mdcsrealtime_bonda_exture_v2_020.additional_yield_effective_date.display = function(value)
-  return "Additional Yield Effective Date: "..value
+  if #value < 8 then
+    return "Additional Yield Effective Date: "..value
+  end
+
+  return "Additional Yield Effective Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Additional Yield Effective Date
@@ -3956,7 +3960,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_closing_date.size = 8
 
 -- Display: Bid Closing Date
 koscom_mdcsrealtime_bonda_exture_v2_020.bid_closing_date.display = function(value)
-  return "Bid Closing Date: "..value
+  if #value < 8 then
+    return "Bid Closing Date: "..value
+  end
+
+  return "Bid Closing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Bid Closing Date
@@ -5656,7 +5664,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bond_delisted_date.size = 8
 
 -- Display: Bond Delisted Date
 koscom_mdcsrealtime_bonda_exture_v2_020.bond_delisted_date.display = function(value)
-  return "Bond Delisted Date: "..value
+  if #value < 8 then
+    return "Bond Delisted Date: "..value
+  end
+
+  return "Bond Delisted Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Bond Delisted Date
@@ -9268,7 +9280,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.event_end_date.size = 8
 
 -- Display: Event End Date
 koscom_mdcsrealtime_bonda_exture_v2_020.event_end_date.display = function(value)
-  return "Event End Date: "..value
+  if #value < 8 then
+    return "Event End Date: "..value
+  end
+
+  return "Event End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event End Date
@@ -9320,7 +9336,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.event_start_date.size = 8
 
 -- Display: Event Start Date
 koscom_mdcsrealtime_bonda_exture_v2_020.event_start_date.display = function(value)
-  return "Event Start Date: "..value
+  if #value < 8 then
+    return "Event Start Date: "..value
+  end
+
+  return "Event Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event Start Date
@@ -9519,7 +9539,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.first_call_exercise_end_date.size = 8
 
 -- Display: First Call Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_020.first_call_exercise_end_date.display = function(value)
-  return "First Call Exercise End Date: "..value
+  if #value < 8 then
+    return "First Call Exercise End Date: "..value
+  end
+
+  return "First Call Exercise End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: First Call Exercise End Date
@@ -9544,7 +9568,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.first_call_exercise_start_date.size = 8
 
 -- Display: First Call Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_020.first_call_exercise_start_date.display = function(value)
-  return "First Call Exercise Start Date: "..value
+  if #value < 8 then
+    return "First Call Exercise Start Date: "..value
+  end
+
+  return "First Call Exercise Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: First Call Exercise Start Date
@@ -9569,7 +9597,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.first_put_exercise_end_date.size = 8
 
 -- Display: First Put Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_020.first_put_exercise_end_date.display = function(value)
-  return "First Put Exercise End Date: "..value
+  if #value < 8 then
+    return "First Put Exercise End Date: "..value
+  end
+
+  return "First Put Exercise End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: First Put Exercise End Date
@@ -9594,7 +9626,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.first_put_exercise_start_date.size = 8
 
 -- Display: First Put Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_020.first_put_exercise_start_date.display = function(value)
-  return "First Put Exercise Start Date: "..value
+  if #value < 8 then
+    return "First Put Exercise Start Date: "..value
+  end
+
+  return "First Put Exercise Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: First Put Exercise Start Date
@@ -9739,7 +9775,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.guaranteed_yield_effective_date.size = 8
 
 -- Display: Guaranteed Yield Effective Date
 koscom_mdcsrealtime_bonda_exture_v2_020.guaranteed_yield_effective_date.display = function(value)
-  return "Guaranteed Yield Effective Date: "..value
+  if #value < 8 then
+    return "Guaranteed Yield Effective Date: "..value
+  end
+
+  return "Guaranteed Yield Effective Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Guaranteed Yield Effective Date
@@ -10133,7 +10173,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.installment_repayment_date.size = 8
 
 -- Display: Installment Repayment Date
 koscom_mdcsrealtime_bonda_exture_v2_020.installment_repayment_date.display = function(value)
-  return "Installment Repayment Date: "..value
+  if #value < 8 then
+    return "Installment Repayment Date: "..value
+  end
+
+  return "Installment Repayment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Installment Repayment Date
@@ -10440,7 +10484,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.issue_date.size = 8
 
 -- Display: Issue Date
 koscom_mdcsrealtime_bonda_exture_v2_020.issue_date.display = function(value)
-  return "Issue Date: "..value
+  if #value < 8 then
+    return "Issue Date: "..value
+  end
+
+  return "Issue Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Issue Date
@@ -10796,7 +10844,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_bonda_exture_v2_020.listing_date.display = function(value)
-  return "Listing Date: "..value
+  if #value < 8 then
+    return "Listing Date: "..value
+  end
+
+  return "Listing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Listing Date
@@ -11514,7 +11566,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.next_coupon_payment_date.size = 8
 
 -- Display: Next Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_020.next_coupon_payment_date.display = function(value)
-  return "Next Coupon Payment Date: "..value
+  if #value < 8 then
+    return "Next Coupon Payment Date: "..value
+  end
+
+  return "Next Coupon Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Next Coupon Payment Date
@@ -12231,7 +12287,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.prior_coupon_payment_date.size = 8
 
 -- Display: Prior Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_020.prior_coupon_payment_date.display = function(value)
-  return "Prior Coupon Payment Date: "..value
+  if #value < 8 then
+    return "Prior Coupon Payment Date: "..value
+  end
+
+  return "Prior Coupon Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Prior Coupon Payment Date
@@ -12449,7 +12509,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.redemption_date.size = 8
 
 -- Display: Redemption Date
 koscom_mdcsrealtime_bonda_exture_v2_020.redemption_date.display = function(value)
-  return "Redemption Date: "..value
+  if #value < 8 then
+    return "Redemption Date: "..value
+  end
+
+  return "Redemption Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Redemption Date
@@ -13443,7 +13507,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.sale_date.size = 8
 
 -- Display: Sale Date
 koscom_mdcsrealtime_bonda_exture_v2_020.sale_date.display = function(value)
-  return "Sale Date: "..value
+  if #value < 8 then
+    return "Sale Date: "..value
+  end
+
+  return "Sale Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Sale Date
@@ -13468,7 +13536,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.second_call_exercise_end_date.size = 8
 
 -- Display: Second Call Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_020.second_call_exercise_end_date.display = function(value)
-  return "Second Call Exercise End Date: "..value
+  if #value < 8 then
+    return "Second Call Exercise End Date: "..value
+  end
+
+  return "Second Call Exercise End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Second Call Exercise End Date
@@ -13493,7 +13565,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.second_call_exercise_start_date.size = 8
 
 -- Display: Second Call Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_020.second_call_exercise_start_date.display = function(value)
-  return "Second Call Exercise Start Date: "..value
+  if #value < 8 then
+    return "Second Call Exercise Start Date: "..value
+  end
+
+  return "Second Call Exercise Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Second Call Exercise Start Date
@@ -13518,7 +13594,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.second_put_exercise_end_date.size = 8
 
 -- Display: Second Put Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_020.second_put_exercise_end_date.display = function(value)
-  return "Second Put Exercise End Date: "..value
+  if #value < 8 then
+    return "Second Put Exercise End Date: "..value
+  end
+
+  return "Second Put Exercise End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Second Put Exercise End Date
@@ -13543,7 +13623,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.second_put_exercise_start_date.size = 8
 
 -- Display: Second Put Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_020.second_put_exercise_start_date.display = function(value)
-  return "Second Put Exercise Start Date: "..value
+  if #value < 8 then
+    return "Second Put Exercise Start Date: "..value
+  end
+
+  return "Second Put Exercise Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Second Put Exercise Start Date
@@ -13654,7 +13738,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.settlement_date.size = 8
 
 -- Display: Settlement Date
 koscom_mdcsrealtime_bonda_exture_v2_020.settlement_date.display = function(value)
-  return "Settlement Date: "..value
+  if #value < 8 then
+    return "Settlement Date: "..value
+  end
+
+  return "Settlement Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Settlement Date
@@ -14172,7 +14260,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.the_1_st_coupon_payment_date.size = 8
 
 -- Display: The 1 St Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_020.the_1_st_coupon_payment_date.display = function(value)
-  return "The 1 St Coupon Payment Date: "..value
+  if #value < 8 then
+    return "The 1 St Coupon Payment Date: "..value
+  end
+
+  return "The 1 St Coupon Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: The 1 St Coupon Payment Date
@@ -15316,7 +15408,11 @@ koscom_mdcsrealtime_bonda_exture_v2_020.transmission_date.size = 8
 
 -- Display: Transmission Date
 koscom_mdcsrealtime_bonda_exture_v2_020.transmission_date.display = function(value)
-  return "Transmission Date: "..value
+  if #value < 8 then
+    return "Transmission Date: "..value
+  end
+
+  return "Transmission Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Transmission Date

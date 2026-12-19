@@ -43,7 +43,8 @@ omi_nyse_texasequities_trades_pillar_v2_6.fields.current_refresh_pkt = ProtoFiel
 omi_nyse_texasequities_trades_pillar_v2_6.fields.delivery_flag = ProtoField.new("Delivery Flag", "nyse.texasequities.trades.pillar.v2.6.deliveryflag", ftypes.UINT8, nil, nil, nil, "A flag that indicates whether this is an original, retransmitted, or ‘replayed’ message")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.end_seq_num = ProtoField.new("End Seq Num", "nyse.texasequities.trades.pillar.v2.6.endseqnum", ftypes.UINT32, nil, nil, nil, "The end sequence number of the range of messages to be retransmitted.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.exchange_code = ProtoField.new("Exchange Code", "nyse.texasequities.trades.pillar.v2.6.exchangecode", ftypes.STRING, nil, nil, nil, "For listed equity markets, the market where this symbol is listed.")
-omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time = ProtoField.new("Exec Day Time", "nyse.texasequities.trades.pillar.v2.6.execdaytime", ftypes.UINT32, nil, nil, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time_utc = ProtoField.new("Exec Day Time", "nyse.texasequities.trades.pillar.v2.6.execdaytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time = ProtoField.new("Exec Day Time", "nyse.texasequities.trades.pillar.v2.6.execdaytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time_ns = ProtoField.new("Exec Day Time Ns", "nyse.texasequities.trades.pillar.v2.6.execdaytimens", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the ExecutionDayTime.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.fractional_volume = ProtoField.new("Fractional Volume", "nyse.texasequities.trades.pillar.v2.6.fractionalvolume", ftypes.UINT64, nil, nil, nil, "The volume of the trade in shares, inclusive of any fractional quantity. Implied scale is 6.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.full_refresh_header = ProtoField.new("Full Refresh Header", "nyse.texasequities.trades.pillar.v2.6.fullrefreshheader", ftypes.STRING, nil, nil, nil, "Sequence number fields that only the full Refresh Header carries.")
@@ -72,7 +73,8 @@ omi_nyse_texasequities_trades_pillar_v2_6.fields.price_1 = ProtoField.new("Price
 omi_nyse_texasequities_trades_pillar_v2_6.fields.price_2 = ProtoField.new("Price 2", "nyse.texasequities.trades.pillar.v2.6.price2", ftypes.UINT32, nil, nil, nil, "Default value is 0. If securityStatus = G or I, then this field is the Indication High Price.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.price_resolution = ProtoField.new("Price Resolution", "nyse.texasequities.trades.pillar.v2.6.priceresolution", ftypes.UINT8, nil, nil, nil, "Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.price_scale_code = ProtoField.new("Price Scale Code", "nyse.texasequities.trades.pillar.v2.6.pricescalecode", ftypes.UINT8, nil, nil, nil, "Specifies placement of the decimal point in price fields for this security.")
-omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time = ProtoField.new("Prior Day Time", "nyse.texasequities.trades.pillar.v2.6.priordaytime", ftypes.UINT32, nil, nil, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time_utc = ProtoField.new("Prior Day Time", "nyse.texasequities.trades.pillar.v2.6.priordaytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time = ProtoField.new("Prior Day Time", "nyse.texasequities.trades.pillar.v2.6.priordaytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time_ns = ProtoField.new("Prior Day Time Ns", "nyse.texasequities.trades.pillar.v2.6.priordaytimens", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Prior Day Time")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.product_id = ProtoField.new("Product Id", "nyse.texasequities.trades.pillar.v2.6.productid", ftypes.UINT8, nil, nil, nil, "The unique ID for this NYSE feed listed in the feed's client specification.")
 omi_nyse_texasequities_trades_pillar_v2_6.fields.request_seq_num = ProtoField.new("Request Seq Num", "nyse.texasequities.trades.pillar.v2.6.requestseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number of the request message sent by the client. This can be used by the client to couple this response with the original request message.")
@@ -541,19 +543,19 @@ nyse_texasequities_trades_pillar_v2_6.exec_day_time.size = 4
 -- Parse: Exec Day Time
 nyse_texasequities_trades_pillar_v2_6.exec_day_time.parse = TvbRange.le_uint
 
--- Display: Exec Day Time
-nyse_texasequities_trades_pillar_v2_6.exec_day_time.display = function(value)
-  return "Exec Day Time: "..value
-end
-
 -- Dissect: Exec Day Time
 nyse_texasequities_trades_pillar_v2_6.exec_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.exec_day_time.size
   local range = buffer(offset, length)
   local value = nyse_texasequities_trades_pillar_v2_6.exec_day_time.parse(range)
-  local display = nyse_texasequities_trades_pillar_v2_6.exec_day_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time
+  if nyse_texasequities_trades_pillar_v2_6.timestamp_format == 3 then field = omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time_utc end
+
+  local seconds = value
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1476,19 +1478,19 @@ nyse_texasequities_trades_pillar_v2_6.prior_day_time.size = 4
 -- Parse: Prior Day Time
 nyse_texasequities_trades_pillar_v2_6.prior_day_time.parse = TvbRange.le_uint
 
--- Display: Prior Day Time
-nyse_texasequities_trades_pillar_v2_6.prior_day_time.display = function(value)
-  return "Prior Day Time: "..value
-end
-
 -- Dissect: Prior Day Time
 nyse_texasequities_trades_pillar_v2_6.prior_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.prior_day_time.size
   local range = buffer(offset, length)
   local value = nyse_texasequities_trades_pillar_v2_6.prior_day_time.parse(range)
-  local display = nyse_texasequities_trades_pillar_v2_6.prior_day_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time
+  if nyse_texasequities_trades_pillar_v2_6.timestamp_format == 3 then field = omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time_utc end
+
+  local seconds = value
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

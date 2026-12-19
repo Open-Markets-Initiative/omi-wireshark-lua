@@ -54,8 +54,8 @@ omi_gpw_wse_bonds_xdp_v6_8.fields.packet_sequence_number = ProtoField.new("Packe
 omi_gpw_wse_bonds_xdp_v6_8.fields.packet_type = ProtoField.new("Packet Type", "gpw.wse.bonds.xdp.v6.8.packettype", ftypes.UINT16, nil, nil, nil, "Identifier for the type of data contained in the packet. Section 1.1 states one value, 501 for Market Data messages, for every feed the document specifies")
 omi_gpw_wse_bonds_xdp_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "gpw.wse.bonds.xdp.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_gpw_wse_bonds_xdp_v6_8.fields.reserved_3 = ProtoField.new("Reserved 3", "gpw.wse.bonds.xdp.v6.8.reserved3", ftypes.BYTES, nil, nil, nil, "For future use")
-omi_gpw_wse_bonds_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.wse.bonds.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
-omi_gpw_wse_bonds_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.bonds.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_wse_bonds_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.wse.bonds.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
+omi_gpw_wse_bonds_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.wse.bonds.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
 omi_gpw_wse_bonds_xdp_v6_8.fields.service_id = ProtoField.new("Service Id", "gpw.wse.bonds.xdp.v6.8.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here")
 omi_gpw_wse_bonds_xdp_v6_8.fields.settlement_date = ProtoField.new("Settlement Date", "gpw.wse.bonds.xdp.v6.8.settlementdate", ftypes.STRING, nil, nil, nil, "Settlement date (YYYYMMDD)")
 omi_gpw_wse_bonds_xdp_v6_8.fields.source_seq_num = ProtoField.new("Source Seq Num", "gpw.wse.bonds.xdp.v6.8.sourceseqnum", ftypes.UINT32, nil, nil, nil, "This field specifies the sequence number assigned by the source system to this message")
@@ -679,9 +679,7 @@ gpw_wse_bonds_xdp_v6_8.reserved_3.dissect = function(buffer, offset, packet, par
 end
 
 -----------------------------------------------------------------------
--- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
--- reader resolves the absolute time against the Sunday preceding the capture
+-- Send Time: Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC
 
 gpw_wse_bonds_xdp_v6_8.send_time = {}
 

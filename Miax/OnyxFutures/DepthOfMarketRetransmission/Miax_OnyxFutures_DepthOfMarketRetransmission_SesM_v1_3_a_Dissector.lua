@@ -484,7 +484,14 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.parse = T
 
 -- Display: Contract Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.display = function(value)
-  return "Contract Date: "..value
+  -- Check if field has value
+  if value == 0 then
+    return "Contract Date: Not Applicable"
+  end
+
+  local year = math.floor(value / 100)
+  local month = value % 100
+  return string.format("Contract Date: %04d-%02d", year, month)
 end
 
 -- Dissect: Contract Date

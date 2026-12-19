@@ -1123,7 +1123,10 @@ eurex_t7_edci_fbe_v14_0.expire_date.display = function(value)
     return "Expire Date: No Value"
   end
 
-  return "Expire Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Expire Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Expire Date
@@ -3380,7 +3383,10 @@ eurex_t7_edci_fbe_v14_0.trade_date.display = function(value)
     return "Trade Date: No Value"
   end
 
-  return "Trade Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Trade Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Trade Date

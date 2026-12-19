@@ -55,7 +55,8 @@ omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.current_refresh_pkt = ProtoField.new
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.delivery_flag = ProtoField.new("Delivery Flag", "nyse.amexequities.bqt.xdp.v2.4.b.deliveryflag", ftypes.UINT8, nil, nil, nil, "A flag that indicates whether this is an original, retransmitted, or ‘replayed’ message.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.end_seq_num = ProtoField.new("End Seq Num", "nyse.amexequities.bqt.xdp.v2.4.b.endseqnum", ftypes.UINT32, nil, nil, nil, "The end sequence number of the range of messages to be retransmitted.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exchange_code = ProtoField.new("Exchange Code", "nyse.amexequities.bqt.xdp.v2.4.b.exchangecode", ftypes.STRING, nil, nil, nil, "For listed equity markets, the market where this symbol is listed.")
-omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time = ProtoField.new("Exec Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.execdaytime", ftypes.UINT32, nil, nil, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time_utc = ProtoField.new("Exec Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.execdaytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time = ProtoField.new("Exec Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.execdaytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time_ns = ProtoField.new("Exec Day Time Ns", "nyse.amexequities.bqt.xdp.v2.4.b.execdaytimens", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the ExecutionDayTime.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.fractional_consolidated_volume = ProtoField.new("Fractional Consolidated Volume", "nyse.amexequities.bqt.xdp.v2.4.b.fractionalconsolidatedvolume", ftypes.UINT64, nil, nil, nil, "The cumulative volume for the stock throughout the day, inclusive of any fractional quantity. Implied scale is 6.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.fractional_nyse_group_volume = ProtoField.new("Fractional Nyse Group Volume", "nyse.amexequities.bqt.xdp.v2.4.b.fractionalnysegroupvolume", ftypes.UINT64, nil, nil, nil, "The cumulative volume for the stock during the day, inclusive of any fractional quantity. Implied scale is 6.")
@@ -94,7 +95,8 @@ omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.price_resolution = ProtoField.new("P
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.price_scale_code = ProtoField.new("Price Scale Code", "nyse.amexequities.bqt.xdp.v2.4.b.pricescalecode", ftypes.UINT8, nil, nil, nil, "Specifies placement of the decimal point in price fields for this security.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_close_price = ProtoField.new("Primary Listing Market Official Close Price", "nyse.amexequities.bqt.xdp.v2.4.b.primarylistingmarketofficialcloseprice", ftypes.INT32, nil, nil, nil, "The Official Close Price of the stock for the originating market captured in the preceding Market ID field.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_open_price = ProtoField.new("Primary Listing Market Official Open Price", "nyse.amexequities.bqt.xdp.v2.4.b.primarylistingmarketofficialopenprice", ftypes.INT32, nil, nil, nil, "The Opening price of the stock for the day received from the listing market.")
-omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time = ProtoField.new("Prior Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.priordaytime", ftypes.UINT32, nil, nil, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time_utc = ProtoField.new("Prior Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.priordaytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
+omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time = ProtoField.new("Prior Day Time", "nyse.amexequities.bqt.xdp.v2.4.b.priordaytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The date and time when this Trade occurred at the participant firm, in seconds since Jan 1, 1970 00:00:00 UTC.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time_ns = ProtoField.new("Prior Day Time Ns", "nyse.amexequities.bqt.xdp.v2.4.b.priordaytimens", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Prior Day Time")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.product_id = ProtoField.new("Product Id", "nyse.amexequities.bqt.xdp.v2.4.b.productid", ftypes.UINT8, nil, nil, nil, "The unique ID for this NYSE feed listed in the feed's client specification.")
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.quote_condition = ProtoField.new("Quote Condition", "nyse.amexequities.bqt.xdp.v2.4.b.quotecondition", ftypes.STRING)
@@ -930,19 +932,19 @@ nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.size = 4
 -- Parse: Exec Day Time
 nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.parse = TvbRange.le_uint
 
--- Display: Exec Day Time
-nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.display = function(value)
-  return "Exec Day Time: "..value
-end
-
 -- Dissect: Exec Day Time
 nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.size
   local range = buffer(offset, length)
   local value = nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.parse(range)
-  local display = nyse_amexequities_bqt_xdp_v2_4_b.exec_day_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time
+  if nyse_amexequities_bqt_xdp_v2_4_b.timestamp_format == 3 then field = omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.exec_day_time_utc end
+
+  local seconds = value
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -2152,19 +2154,19 @@ nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.size = 4
 -- Parse: Prior Day Time
 nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.parse = TvbRange.le_uint
 
--- Display: Prior Day Time
-nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.display = function(value)
-  return "Prior Day Time: "..value
-end
-
 -- Dissect: Prior Day Time
 nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.size
   local range = buffer(offset, length)
   local value = nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.parse(range)
-  local display = nyse_amexequities_bqt_xdp_v2_4_b.prior_day_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time
+  if nyse_amexequities_bqt_xdp_v2_4_b.timestamp_format == 3 then field = omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prior_day_time_utc end
+
+  local seconds = value
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

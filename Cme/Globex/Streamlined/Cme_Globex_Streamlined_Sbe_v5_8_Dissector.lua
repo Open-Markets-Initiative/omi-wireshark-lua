@@ -253,7 +253,8 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.strategy_link_id = ProtoField.new("St
 omi_cme_globex_streamlined_sbe_v5_8.fields.strike_price = ProtoField.new("Strike Price", "cme.globex.streamlined.sbe.v5.8.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike Price for an option instrument")
 omi_cme_globex_streamlined_sbe_v5_8.fields.strike_price_decimal = ProtoField.new("Strike Price Decimal", "cme.globex.streamlined.sbe.v5.8.strikepricedecimal", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.symbol = ProtoField.new("Symbol", "cme.globex.streamlined.sbe.v5.8.symbol", ftypes.STRING, nil, nil, nil, "Instrument Name or Symbol.")
-omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.globex.streamlined.sbe.v5.8.tcpsendingtime", ftypes.UINT64, nil, nil, nil, "Packet Sending Time")
+omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time_utc = ProtoField.new("Tcp Sending Time", "cme.globex.streamlined.sbe.v5.8.tcpsendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
+omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.globex.streamlined.sbe.v5.8.tcpsendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
 omi_cme_globex_streamlined_sbe_v5_8.fields.template_id = ProtoField.new("Template Id", "cme.globex.streamlined.sbe.v5.8.templateid", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.text = ProtoField.new("Text", "cme.globex.streamlined.sbe.v5.8.text", ftypes.STRING, nil, nil, nil, "Free format text string. May include logout confirmation or reason for logout")
 omi_cme_globex_streamlined_sbe_v5_8.fields.text_500 = ProtoField.new("Text 500", "cme.globex.streamlined.sbe.v5.8.text500", ftypes.STRING, nil, nil, nil, "This general purpose text field could contain any post-trade instructions used by customers based on mutual understanding with their clearing firm. If incoming value is greater than max length then take the right most fifty bytes. No validation is done for valid values and this is a pass through to clearing. After any right justification if applicable the incoming value is flipped back in the execution report and also becomes an attribute of the order.")
@@ -5001,7 +5002,7 @@ cme_globex_streamlined_sbe_v5_8.symbol.dissect = function(buffer, offset, packet
 end
 
 -----------------------------------------------------------------------
--- Tcp Sending Time: Packet Sending Time
+-- Tcp Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_globex_streamlined_sbe_v5_8.tcp_sending_time = {}
 
@@ -5011,19 +5012,19 @@ cme_globex_streamlined_sbe_v5_8.tcp_sending_time.size = 8
 -- Parse: Tcp Sending Time
 cme_globex_streamlined_sbe_v5_8.tcp_sending_time.parse = TvbRange.le_uint64
 
--- Display: Tcp Sending Time
-cme_globex_streamlined_sbe_v5_8.tcp_sending_time.display = function(value)
-  return "Tcp Sending Time: "..value
-end
-
 -- Dissect: Tcp Sending Time
 cme_globex_streamlined_sbe_v5_8.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_8.tcp_sending_time.size
   local range = buffer(offset, length)
   local value = cme_globex_streamlined_sbe_v5_8.tcp_sending_time.parse(range)
-  local display = cme_globex_streamlined_sbe_v5_8.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time
+  if cme_globex_streamlined_sbe_v5_8.timestamp_format == 3 then field = omi_cme_globex_streamlined_sbe_v5_8.fields.tcp_sending_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

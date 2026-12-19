@@ -4532,7 +4532,11 @@ koscom_mdcsrealtime_commodities_exture_v2_018.delisting_date.size = 8
 
 -- Display: Delisting Date
 koscom_mdcsrealtime_commodities_exture_v2_018.delisting_date.display = function(value)
-  return "Delisting Date: "..value
+  if #value < 8 then
+    return "Delisting Date: "..value
+  end
+
+  return "Delisting Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Delisting Date
@@ -5449,7 +5453,11 @@ koscom_mdcsrealtime_commodities_exture_v2_018.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_commodities_exture_v2_018.listing_date.display = function(value)
-  return "Listing Date: "..value
+  if #value < 8 then
+    return "Listing Date: "..value
+  end
+
+  return "Listing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Listing Date

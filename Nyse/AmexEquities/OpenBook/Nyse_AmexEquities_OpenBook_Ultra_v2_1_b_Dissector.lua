@@ -1475,8 +1475,39 @@ nyse_amexequities_openbook_ultra_v2_1_b.timestamp.size = 4
 nyse_amexequities_openbook_ultra_v2_1_b.timestamp.parse = TvbRange.uint
 
 -- Display: Timestamp
-nyse_amexequities_openbook_ultra_v2_1_b.timestamp.display = function(value)
-  return "Timestamp: "..value
+nyse_amexequities_openbook_ultra_v2_1_b.timestamp.display = function(value, buffer, offset, packet, parent)
+  -- Raw display mode
+  if nyse_amexequities_openbook_ultra_v2_1_b.timestamp_format == 0 then
+    return "Timestamp: "..value
+  end
+
+  -- Parse milliseconds since midnight
+  local seconds = math.floor(value / 1000)
+  local milliseconds = value % 1000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if nyse_amexequities_openbook_ultra_v2_1_b.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      -- The zone's own date and clock, in the zone it keeps
+      if nyse_amexequities_openbook_ultra_v2_1_b.timestamp_format == 4 then
+        local day = math.floor(settled / 86400 + 0.5) * 86400
+
+        return "Timestamp: "..os.date("!%Y-%m-%d %H:%M:%S.", day + seconds)..string.format("%03d", milliseconds).." America/New York"
+      end
+
+      local format = nyse_amexequities_openbook_ultra_v2_1_b.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Timestamp: "..os.date(format, settled + seconds)..string.format("%03d", milliseconds)
+    end
+  end
+
+  -- Time of day mode
+  return "Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%03d", milliseconds)
 end
 
 -- Dissect: Timestamp

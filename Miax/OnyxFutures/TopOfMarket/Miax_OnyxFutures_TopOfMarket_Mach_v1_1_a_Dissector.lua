@@ -286,7 +286,9 @@ miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date.parse = TvbRange.le_uint
 
 -- Display: Contract Date
 miax_onyxfutures_topofmarket_mach_v1_1_a.contract_date.display = function(value)
-  return "Contract Date: "..value
+  local year = math.floor(value / 100)
+  local month = value % 100
+  return string.format("Contract Date: %04d-%02d", year, month)
 end
 
 -- Dissect: Contract Date

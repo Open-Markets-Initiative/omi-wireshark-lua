@@ -65,12 +65,13 @@ omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.price = ProtoField.new("Price",
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.price_currency = ProtoField.new("Price Currency", "gpw.bondspot.pricesandtrades.xdp.v6.8.pricecurrency", ftypes.STRING, nil, nil, nil, "Currency in which the price is expressed as defined by ISO 4217 (applicable if the price is expressed as monetary value)")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.price_notation = ProtoField.new("Price Notation", "gpw.bondspot.pricesandtrades.xdp.v6.8.pricenotation", ftypes.STRING, nil, nil, nil, "Indication as to whether the price is expressed in monetary value, in percentage or in yield")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.price_scale_code = ProtoField.new("Price Scale Code", "gpw.bondspot.pricesandtrades.xdp.v6.8.pricescalecode", ftypes.UINT8, nil, nil, nil, "Applicable to all prices in the message except for the field \"Price\"")
-omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time = ProtoField.new("Publication Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.publicationdatetime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was published by a trading venue")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time_utc = ProtoField.new("Publication Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.publicationdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was published by a trading venue")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time = ProtoField.new("Publication Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.publicationdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was published by a trading venue")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.quantity = ProtoField.new("Quantity", "gpw.bondspot.pricesandtrades.xdp.v6.8.quantity", ftypes.STRING, nil, nil, nil, "Number of units of the financial instrument, or the number of derivative contracts in the transaction")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.reserved_1 = ProtoField.new("Reserved 1", "gpw.bondspot.pricesandtrades.xdp.v6.8.reserved1", ftypes.BYTES, nil, nil, nil, "For future use")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "gpw.bondspot.pricesandtrades.xdp.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "For future use")
-omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
-omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in millisecond indicating the packet broadcast time. The number represents the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a reader resolves the absolute time against the Sunday preceding the capture")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.send_time_utc = ProtoField.new("Send Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.send_time = ProtoField.new("Send Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.service_id = ProtoField.new("Service Id", "gpw.bondspot.pricesandtrades.xdp.v6.8.serviceid", ftypes.UINT16, nil, nil, nil, "Numeric value identifying the broadcast stream. Section 1.1 states that the possible values are described in the XDP CDE Configuration document, a companion this specification does not reproduce, so no value set is declared here")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.source_seq_num = ProtoField.new("Source Seq Num", "gpw.bondspot.pricesandtrades.xdp.v6.8.sourceseqnum", ftypes.UINT32, nil, nil, nil, "This field specifies the sequence number assigned by the source system to this message")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.source_time = ProtoField.new("Source Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.sourcetime", ftypes.UINT32, nil, nil, nil, "This field specifies the Trade generation time")
@@ -81,7 +82,8 @@ omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.tick_direction = ProtoField.new
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trade_id_number = ProtoField.new("Trade Id Number", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradeidnumber", ftypes.UINT32, nil, nil, nil, "Unique numeric and increasing Identifier of the trade, set by the trading engine")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trade_origin = ProtoField.new("Trade Origin", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradeorigin", ftypes.STRING, nil, nil, nil, "This field indicates the origin of the trade")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.traded_price = ProtoField.new("Traded Price", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradedprice", ftypes.STRING, nil, nil, nil, "Traded price of the transaction excluding, where applicable, commission and accrued interest")
-omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time = ProtoField.new("Trading Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradingdatetime", ftypes.STRING, nil, nil, nil, "Date and time when the transaction was executed")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time_utc = ProtoField.new("Trading Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradingdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and time when the transaction was executed")
+omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time = ProtoField.new("Trading Date Time", "gpw.bondspot.pricesandtrades.xdp.v6.8.tradingdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and time when the transaction was executed")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.transaction_id_code = ProtoField.new("Transaction Id Code", "gpw.bondspot.pricesandtrades.xdp.v6.8.transactionidcode", ftypes.STRING, nil, nil, nil, "Alphanumerical code assigned by trading venue used in any subsequent reference to the specific trade")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.transaction_to_be_cleared = ProtoField.new("Transaction To Be Cleared", "gpw.bondspot.pricesandtrades.xdp.v6.8.transactiontobecleared", ftypes.STRING, nil, nil, nil, "Code to identify whether the transaction will be cleared")
 omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.type_of_price = ProtoField.new("Type Of Price", "gpw.bondspot.pricesandtrades.xdp.v6.8.typeofprice", ftypes.UINT16, nil, nil, nil, "Market- Code identifying the type of price that is updated")
@@ -1033,21 +1035,39 @@ gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time = {}
 -- Size: Publication Date Time
 gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time.size = 27
 
--- Display: Publication Date Time
-gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time.display = function(value)
-  return "Publication Date Time: "..value
-end
-
 -- Dissect: Publication Date Time
 gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = gpw_bondspot_pricesandtrades_xdp_v6_8.publication_date_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  tree.add(parent, omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time_utc
+  if gpw_bondspot_pricesandtrades_xdp_v6_8.timestamp_format == 2 then field = omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.publication_date_time end
 
-  return offset + length, value
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Publication Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
+  end
+
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
+
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------
@@ -1133,9 +1153,7 @@ gpw_bondspot_pricesandtrades_xdp_v6_8.reserved_2.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
--- the number of milliseconds since midnight of the last Sunday 00:00 UTC. The epoch is weekly: a
--- reader resolves the absolute time against the Sunday preceding the capture
+-- Send Time: Packet broadcast time, in milliseconds since the last Sunday 00:00 UTC
 
 gpw_bondspot_pricesandtrades_xdp_v6_8.send_time = {}
 
@@ -1508,21 +1526,39 @@ gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time = {}
 -- Size: Trading Date Time
 gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time.size = 27
 
--- Display: Trading Date Time
-gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time.display = function(value)
-  return "Trading Date Time: "..value
-end
-
 -- Dissect: Trading Date Time
 gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
-  local display = gpw_bondspot_pricesandtrades_xdp_v6_8.trading_date_time.display(value, buffer, offset, packet, parent)
+  local text = range:string():gsub("[%z ]+$", "")
 
-  tree.add(parent, omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time_utc
+  if gpw_bondspot_pricesandtrades_xdp_v6_8.timestamp_format == 2 then field = omi_gpw_bondspot_pricesandtrades_xdp_v6_8.fields.trading_date_time end
 
-  return offset + length, value
+  -- The text read as a date; anything else leaves the parts nil, and fill alone is no value
+  local year, month, day, hour, minute, second, fraction = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)%.(%d%d%d%d%d%d)Z$")
+  year, month, day = tonumber(year), tonumber(month), tonumber(day)
+
+  if year == nil or month < 1 or month > 12 or day < 1 or day > 31 then
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Trading Date Time: " .. (text == "" and "No Value" or text))
+    return offset + length, text
+  end
+
+  -- Days since the Unix epoch, by civil date arithmetic, in Utc
+  local y = year - (month <= 2 and 1 or 0)
+  local era = math.floor((y >= 0 and y or y - 399) / 400)
+  local yoe = y - era * 400
+  local doy = math.floor((153 * (month + (month > 2 and -3 or 9)) + 2) / 5) + day - 1
+  local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+  local days = era * 146097 + doe - 719468
+
+  local seconds = days * 86400 + tonumber(hour) * 3600 + tonumber(minute) * 60 + tonumber(second)
+  local nanos = tonumber(fraction) * 1000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, text
 end
 
 -----------------------------------------------------------------------

@@ -101,7 +101,8 @@ omi_siac_cts_output_cta_v1_91.fields.participant_open_high_low_last_indicator = 
 omi_siac_cts_output_cta_v1_91.fields.participant_reference_number = ProtoField.new("Participant Reference Number", "siac.cts.output.cta.v1.91.participantreferencenumber", ftypes.INT64, nil, nil, nil, "Participant Reference Number is a pass-thru of the inbound Participant Reference number assigned to a transaction")
 omi_siac_cts_output_cta_v1_91.fields.participants = ProtoField.new("Participants", "siac.cts.output.cta.v1.91.participants", ftypes.STRING, nil, nil, nil, "Active Participants")
 omi_siac_cts_output_cta_v1_91.fields.previous_close_price = ProtoField.new("Previous Close Price", "siac.cts.output.cta.v1.91.previouscloseprice", ftypes.DOUBLE, nil, nil, nil, "The Previous Close Price represents the last qualifying price paid for a security during the trading day")
-omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v1.91.previousclosepricedate", ftypes.UINT32, nil, nil, nil, "Represents the date the security last traded")
+omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date_utc = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v1.91.previousclosepricedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Represents the date the security last traded")
+omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v1.91.previousclosepricedate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Represents the date the security last traded")
 omi_siac_cts_output_cta_v1_91.fields.primary_listing_market_participant_id = ProtoField.new("Primary Listing Market Participant Id", "siac.cts.output.cta.v1.91.primarylistingmarketparticipantid", ftypes.STRING, nil, nil, nil, "Identifies the Primary Listing Market of the security symbol")
 omi_siac_cts_output_cta_v1_91.fields.prior_day_message = ProtoField.new("Prior Day Message", "siac.cts.output.cta.v1.91.priordaymessage", ftypes.STRING, nil, nil, nil, "Prior Day Messages")
 omi_siac_cts_output_cta_v1_91.fields.prior_day_message_type = ProtoField.new("Prior Day Message Type", "siac.cts.output.cta.v1.91.priordaymessagetype", ftypes.STRING)
@@ -2368,19 +2369,26 @@ siac_cts_output_cta_v1_91.previous_close_price_date.size = 4
 -- Parse: Previous Close Price Date
 siac_cts_output_cta_v1_91.previous_close_price_date.parse = TvbRange.uint
 
--- Display: Previous Close Price Date
-siac_cts_output_cta_v1_91.previous_close_price_date.display = function(value)
-  return "Previous Close Price Date: "..value
-end
-
 -- Dissect: Previous Close Price Date
 siac_cts_output_cta_v1_91.previous_close_price_date.dissect = function(buffer, offset, packet, parent)
   local length = siac_cts_output_cta_v1_91.previous_close_price_date.size
   local range = buffer(offset, length)
   local value = siac_cts_output_cta_v1_91.previous_close_price_date.parse(range)
-  local display = siac_cts_output_cta_v1_91.previous_close_price_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date
+  if siac_cts_output_cta_v1_91.timestamp_format == 3 then field = omi_siac_cts_output_cta_v1_91.fields.previous_close_price_date_utc end
+
+  if value == 0 then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Previous Close Price Date: Not Provided")
+    return offset + length, value
+  end
+
+  local seconds = value
+  local nanos = 0
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

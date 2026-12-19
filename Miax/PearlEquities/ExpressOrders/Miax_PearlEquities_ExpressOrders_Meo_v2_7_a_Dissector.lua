@@ -819,6 +819,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.closing_time = {}
 -- Size: Closing Time
 miax_pearlequities_expressorders_meo_v2_7_a.closing_time.size = 8
 
+-- Parse: Closing Time
+miax_pearlequities_expressorders_meo_v2_7_a.closing_time.parse = TvbRange.string
+
 -- Display: Closing Time
 miax_pearlequities_expressorders_meo_v2_7_a.closing_time.display = function(value)
   return "Closing Time: "..value
@@ -828,7 +831,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.closing_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.closing_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.closing_time.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.closing_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.closing_time, range, value, display)
@@ -2090,6 +2093,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.opening_time = {}
 -- Size: Opening Time
 miax_pearlequities_expressorders_meo_v2_7_a.opening_time.size = 8
 
+-- Parse: Opening Time
+miax_pearlequities_expressorders_meo_v2_7_a.opening_time.parse = TvbRange.string
+
 -- Display: Opening Time
 miax_pearlequities_expressorders_meo_v2_7_a.opening_time.display = function(value)
   return "Opening Time: "..value
@@ -2099,7 +2105,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.opening_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.opening_time.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.opening_time.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.opening_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.opening_time, range, value, display)

@@ -69,7 +69,8 @@ omi_cme_ebs_spectrum_sbe_v12_0.fields.snapshot_refresh_ticker_group = ProtoField
 omi_cme_ebs_spectrum_sbe_v12_0.fields.snapshot_refresh_ticker_groups = ProtoField.new("Snapshot Refresh Ticker Groups", "cme.ebs.spectrum.sbe.v12.0.snapshotrefreshtickergroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_ebs_spectrum_sbe_v12_0.fields.spectrum_md_entry_type = ProtoField.new("Spectrum Md Entry Type", "cme.ebs.spectrum.sbe.v12.0.spectrummdentrytype", ftypes.STRING, nil, nil, nil, "Market Data entry type, identifies the element")
 omi_cme_ebs_spectrum_sbe_v12_0.fields.symbol = ProtoField.new("Symbol", "cme.ebs.spectrum.sbe.v12.0.symbol", ftypes.STRING, nil, nil, nil, "Unique instrument symbol")
-omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.ebs.spectrum.sbe.v12.0.tcpsendingtime", ftypes.UINT64, nil, nil, nil, "Packet Sending Time")
+omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time_utc = ProtoField.new("Tcp Sending Time", "cme.ebs.spectrum.sbe.v12.0.tcpsendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
+omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.ebs.spectrum.sbe.v12.0.tcpsendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
 omi_cme_ebs_spectrum_sbe_v12_0.fields.template_id = ProtoField.new("Template Id", "cme.ebs.spectrum.sbe.v12.0.templateid", ftypes.UINT16)
 omi_cme_ebs_spectrum_sbe_v12_0.fields.ticker_md_entry_type = ProtoField.new("Ticker Md Entry Type", "cme.ebs.spectrum.sbe.v12.0.tickermdentrytype", ftypes.STRING, nil, nil, nil, "Market Data entry type, identifies the element")
 omi_cme_ebs_spectrum_sbe_v12_0.fields.trading_session_id = ProtoField.new("Trading Session Id", "cme.ebs.spectrum.sbe.v12.0.tradingsessionid", ftypes.UINT8, nil, nil, nil, "The associated region market hours considered for the calculation of the element. The element is calculated from market events occurring during the region's open-close hours")
@@ -830,7 +831,7 @@ cme_ebs_spectrum_sbe_v12_0.symbol.dissect = function(buffer, offset, packet, par
 end
 
 -----------------------------------------------------------------------
--- Tcp Sending Time: Packet Sending Time
+-- Tcp Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_ebs_spectrum_sbe_v12_0.tcp_sending_time = {}
 
@@ -840,19 +841,19 @@ cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.size = 8
 -- Parse: Tcp Sending Time
 cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.parse = TvbRange.le_uint64
 
--- Display: Tcp Sending Time
-cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.display = function(value)
-  return "Tcp Sending Time: "..value
-end
-
 -- Dissect: Tcp Sending Time
 cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.size
   local range = buffer(offset, length)
   local value = cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.parse(range)
-  local display = cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time
+  if cme_ebs_spectrum_sbe_v12_0.timestamp_format == 3 then field = omi_cme_ebs_spectrum_sbe_v12_0.fields.tcp_sending_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

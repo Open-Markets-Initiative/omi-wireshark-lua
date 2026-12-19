@@ -5268,7 +5268,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_of_redemption_price_en
 
 -- Display: Calculation Of Redemption Price End Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_of_redemption_price_end_date.display = function(value)
-  return "Calculation Of Redemption Price End Date: "..value
+  if #value < 8 then
+    return "Calculation Of Redemption Price End Date: "..value
+  end
+
+  return "Calculation Of Redemption Price End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Calculation Of Redemption Price End Date
@@ -5293,7 +5297,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_of_redemption_price_st
 
 -- Display: Calculation Of Redemption Price Start Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_of_redemption_price_start_date.display = function(value)
-  return "Calculation Of Redemption Price Start Date: "..value
+  if #value < 8 then
+    return "Calculation Of Redemption Price Start Date: "..value
+  end
+
+  return "Calculation Of Redemption Price Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Calculation Of Redemption Price Start Date
@@ -6784,7 +6792,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.delisting_date.size = 8
 
 -- Display: Delisting Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.delisting_date.display = function(value)
-  return "Delisting Date: "..value
+  if #value < 8 then
+    return "Delisting Date: "..value
+  end
+
+  return "Delisting Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Delisting Date
@@ -7236,7 +7248,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.early_redemption_appraisal_date.si
 
 -- Display: Early Redemption Appraisal Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.early_redemption_appraisal_date.display = function(value)
-  return "Early Redemption Appraisal Date: "..value
+  if #value < 8 then
+    return "Early Redemption Appraisal Date: "..value
+  end
+
+  return "Early Redemption Appraisal Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Early Redemption Appraisal Date
@@ -7432,7 +7448,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.early_repemption_payment_date.size
 
 -- Display: Early Repemption Payment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.early_repemption_payment_date.display = function(value)
-  return "Early Repemption Payment Date: "..value
+  if #value < 8 then
+    return "Early Repemption Payment Date: "..value
+  end
+
+  return "Early Repemption Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Early Repemption Payment Date
@@ -7713,7 +7733,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.elw_payment_date.size = 8
 
 -- Display: Elw Payment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.elw_payment_date.display = function(value)
-  return "Elw Payment Date: "..value
+  if #value < 8 then
+    return "Elw Payment Date: "..value
+  end
+
+  return "Elw Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Elw Payment Date
@@ -8230,7 +8254,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.etn_payment_date.size = 8
 
 -- Display: Etn Payment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.etn_payment_date.display = function(value)
-  return "Etn Payment Date: "..value
+  if #value < 8 then
+    return "Etn Payment Date: "..value
+  end
+
+  return "Etn Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Etn Payment Date
@@ -8283,7 +8311,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.event_end_date.size = 8
 
 -- Display: Event End Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.event_end_date.display = function(value)
-  return "Event End Date: "..value
+  if #value < 8 then
+    return "Event End Date: "..value
+  end
+
+  return "Event End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event End Date
@@ -8335,7 +8367,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.event_start_date.size = 8
 
 -- Display: Event Start Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.event_start_date.display = function(value)
-  return "Event Start Date: "..value
+  if #value < 8 then
+    return "Event Start Date: "..value
+  end
+
+  return "Event Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event Start Date
@@ -9572,7 +9608,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.installment_repayment_date.size = 
 
 -- Display: Installment Repayment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.installment_repayment_date.display = function(value)
-  return "Installment Repayment Date: "..value
+  if #value < 8 then
+    return "Installment Repayment Date: "..value
+  end
+
+  return "Installment Repayment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Installment Repayment Date
@@ -9957,7 +9997,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.issue_date.size = 8
 
 -- Display: Issue Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.issue_date.display = function(value)
-  return "Issue Date: "..value
+  if #value < 8 then
+    return "Issue Date: "..value
+  end
+
+  return "Issue Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Issue Date
@@ -10862,7 +10906,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.listing_date.display = function(value)
-  return "Listing Date: "..value
+  if #value < 8 then
+    return "Listing Date: "..value
+  end
+
+  return "Listing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Listing Date
@@ -11252,7 +11300,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.lp_end_date.size = 8
 
 -- Display: Lp End Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.lp_end_date.display = function(value)
-  return "Lp End Date: "..value
+  if #value < 8 then
+    return "Lp End Date: "..value
+  end
+
+  return "Lp End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Lp End Date
@@ -11345,7 +11397,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.lp_start_date.size = 8
 
 -- Display: Lp Start Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.lp_start_date.display = function(value)
-  return "Lp Start Date: "..value
+  if #value < 8 then
+    return "Lp Start Date: "..value
+  end
+
+  return "Lp Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Lp Start Date
@@ -11987,7 +12043,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.maturity_date.size = 8
 
 -- Display: Maturity Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.maturity_date.display = function(value)
-  return "Maturity Date: "..value
+  if #value < 8 then
+    return "Maturity Date: "..value
+  end
+
+  return "Maturity Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Maturity Date
@@ -12887,7 +12947,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.next_coupon_payment_date.size = 8
 
 -- Display: Next Coupon Payment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.next_coupon_payment_date.display = function(value)
-  return "Next Coupon Payment Date: "..value
+  if #value < 8 then
+    return "Next Coupon Payment Date: "..value
+  end
+
+  return "Next Coupon Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Next Coupon Payment Date
@@ -14294,7 +14358,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.prior_coupon_payment_date.size = 8
 
 -- Display: Prior Coupon Payment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.prior_coupon_payment_date.display = function(value)
-  return "Prior Coupon Payment Date: "..value
+  if #value < 8 then
+    return "Prior Coupon Payment Date: "..value
+  end
+
+  return "Prior Coupon Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Prior Coupon Payment Date
@@ -14574,7 +14642,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.public_announcement_publishing_dat
 
 -- Display: Public Announcement Publishing Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.public_announcement_publishing_date.display = function(value)
-  return "Public Announcement Publishing Date: "..value
+  if #value < 8 then
+    return "Public Announcement Publishing Date: "..value
+  end
+
+  return "Public Announcement Publishing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Public Announcement Publishing Date
@@ -14816,7 +14888,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.redemption_date.size = 8
 
 -- Display: Redemption Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.redemption_date.display = function(value)
-  return "Redemption Date: "..value
+  if #value < 8 then
+    return "Redemption Date: "..value
+  end
+
+  return "Redemption Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Redemption Date
@@ -15631,7 +15707,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.sale_date.size = 8
 
 -- Display: Sale Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.sale_date.display = function(value)
-  return "Sale Date: "..value
+  if #value < 8 then
+    return "Sale Date: "..value
+  end
+
+  return "Sale Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Sale Date
@@ -16711,7 +16791,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.the_establishment_date.size = 8
 
 -- Display: The Establishment Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.the_establishment_date.display = function(value)
-  return "The Establishment Date: "..value
+  if #value < 8 then
+    return "The Establishment Date: "..value
+  end
+
+  return "The Establishment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: The Establishment Date
@@ -17718,7 +17802,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.transmission_date.size = 8
 
 -- Display: Transmission Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.transmission_date.display = function(value)
-  return "Transmission Date: "..value
+  if #value < 8 then
+    return "Transmission Date: "..value
+  end
+
+  return "Transmission Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Transmission Date
@@ -17805,7 +17893,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_application_date.si
 
 -- Display: Treasury Stock Application Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_application_date.display = function(value)
-  return "Treasury Stock Application Date: "..value
+  if #value < 8 then
+    return "Treasury Stock Application Date: "..value
+  end
+
+  return "Treasury Stock Application Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Treasury Stock Application Date
@@ -17884,7 +17976,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_trading_end_date.si
 
 -- Display: Treasury Stock Trading End Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_trading_end_date.display = function(value)
-  return "Treasury Stock Trading End Date: "..value
+  if #value < 8 then
+    return "Treasury Stock Trading End Date: "..value
+  end
+
+  return "Treasury Stock Trading End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Treasury Stock Trading End Date
@@ -17909,7 +18005,11 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_trading_start_date.
 
 -- Display: Treasury Stock Trading Start Date
 koscom_mdcsrealtime_securitiesa_exture_v2_009.treasury_stock_trading_start_date.display = function(value)
-  return "Treasury Stock Trading Start Date: "..value
+  if #value < 8 then
+    return "Treasury Stock Trading Start Date: "..value
+  end
+
+  return "Treasury Stock Trading Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Treasury Stock Trading Start Date

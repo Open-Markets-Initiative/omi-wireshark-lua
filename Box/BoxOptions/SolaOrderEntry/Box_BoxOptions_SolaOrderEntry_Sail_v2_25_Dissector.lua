@@ -289,6 +289,15 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.experts.message_length_too_small = 
 -- Box BoxOptions SolaOrderEntry Sail 2.25 Formatting
 -----------------------------------------------------------------------
 
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+box_boxoptions_solaorderentry_sail_v2_25.timestamp_format = 3
+
 -- assumed connection role
 local role_enum = {
   { 1, "Resolve from the conversation", 0 },
@@ -320,6 +329,8 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.show_headers = Pref.bool("Sho
 omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
+omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
 -- Handle changed preferences
 function omi_box_boxoptions_solaorderentry_sail_v2_25.prefs_changed()
 
@@ -338,6 +349,9 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.prefs_changed()
   end
   if show.indexes ~= omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.show_indexes then
     show.indexes = omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.show_indexes
+  end
+  if box_boxoptions_solaorderentry_sail_v2_25.timestamp_format ~= omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.timestamp_format then
+    box_boxoptions_solaorderentry_sail_v2_25.timestamp_format = omi_box_boxoptions_solaorderentry_sail_v2_25.prefs.timestamp_format
   end
 end
 
@@ -1902,19 +1916,25 @@ box_boxoptions_solaorderentry_sail_v2_25.gtd_date = {}
 -- Size: Gtd Date
 box_boxoptions_solaorderentry_sail_v2_25.gtd_date.size = 8
 
--- Parse: Gtd Date
-box_boxoptions_solaorderentry_sail_v2_25.gtd_date.parse = TvbRange.string
-
 -- Display: Gtd Date
 box_boxoptions_solaorderentry_sail_v2_25.gtd_date.display = function(value)
-  return "Gtd Date: "..value
+  -- Check if field has value
+  if tonumber(value) == 0 then
+    return "Gtd Date: No Value"
+  end
+
+  if #value < 8 then
+    return "Gtd Date: "..value
+  end
+
+  return "Gtd Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Gtd Date
 box_boxoptions_solaorderentry_sail_v2_25.gtd_date.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solaorderentry_sail_v2_25.gtd_date.size
   local range = buffer(offset, length)
-  local value = box_boxoptions_solaorderentry_sail_v2_25.gtd_date.parse(range)
+  local value = trim_right_spaces(range:string())
   local display = box_boxoptions_solaorderentry_sail_v2_25.gtd_date.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gtd_date, range, value, display)
@@ -2754,32 +2774,29 @@ box_boxoptions_solaorderentry_sail_v2_25.message_timestamp = {}
 -- Size: Message Timestamp
 box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.size = 6
 
+-- Parse: Message Timestamp
+box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.parse = TvbRange.string
+
 -- Display: Message Timestamp
 box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.display = function(value)
-  return "Message Timestamp: "..value
+  if #value < 6 then
+    return "Message Timestamp: "..value
+  end
+
+  return "Message Timestamp: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
 end
 
 -- Dissect: Message Timestamp
 box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.size
   local range = buffer(offset, length)
-  local value = tonumber(range:string())
+  local value = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.parse(range)
+  local display = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: No Value")
-    return offset + length, value
+    display = "Message Timestamp: No Value"
   end
-
-  if value == nil then
-    value = 0
-    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, "Message Timestamp: Not Applicable")
-    item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "Message Timestamp is not a number: '"..range:string().."'")
-    return offset + length, value
-  end
-
-  local display = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, display)
 
@@ -6039,32 +6056,29 @@ box_boxoptions_solaorderentry_sail_v2_25.user_time = {}
 -- Size: User Time
 box_boxoptions_solaorderentry_sail_v2_25.user_time.size = 6
 
+-- Parse: User Time
+box_boxoptions_solaorderentry_sail_v2_25.user_time.parse = TvbRange.string
+
 -- Display: User Time
 box_boxoptions_solaorderentry_sail_v2_25.user_time.display = function(value)
-  return "User Time: "..value
+  if #value < 6 then
+    return "User Time: "..value
+  end
+
+  return "User Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
 end
 
 -- Dissect: User Time
 box_boxoptions_solaorderentry_sail_v2_25.user_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solaorderentry_sail_v2_25.user_time.size
   local range = buffer(offset, length)
-  local value = tonumber(range:string())
+  local value = box_boxoptions_solaorderentry_sail_v2_25.user_time.parse(range)
+  local display = box_boxoptions_solaorderentry_sail_v2_25.user_time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
   if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: No Value")
-    return offset + length, value
+    display = "User Time: No Value"
   end
-
-  if value == nil then
-    value = 0
-    local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, "User Time: Not Applicable")
-    item:add_proto_expert_info(omi_box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, "User Time is not a number: '"..range:string().."'")
-    return offset + length, value
-  end
-
-  local display = box_boxoptions_solaorderentry_sail_v2_25.user_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, display)
 

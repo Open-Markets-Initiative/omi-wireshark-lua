@@ -77,7 +77,6 @@ omi_iex_iexequities_tops_iextp_v1_64.fields.sale_condition_flags = ProtoField.ne
 omi_iex_iexequities_tops_iextp_v1_64.fields.scheduled_auction_time_utc = ProtoField.new("Scheduled Auction Time", "iex.iexequities.tops.iextp.v1.64.scheduledauctiontime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Projected time of the auction match")
 omi_iex_iexequities_tops_iextp_v1_64.fields.scheduled_auction_time = ProtoField.new("Scheduled Auction Time", "iex.iexequities.tops.iextp.v1.64.scheduledauctiontime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Projected time of the auction match")
 omi_iex_iexequities_tops_iextp_v1_64.fields.security_directory_flags = ProtoField.new("Security Directory Flags", "iex.iexequities.tops.iextp.v1.64.securitydirectoryflags", ftypes.STRING)
-omi_iex_iexequities_tops_iextp_v1_64.fields.security_event = ProtoField.new("Security Event", "iex.iexequities.tops.iextp.v1.64.securityevent", ftypes.STRING, nil, nil, nil, "Security event identifier")
 omi_iex_iexequities_tops_iextp_v1_64.fields.send_time_utc = ProtoField.new("Send Time", "iex.iexequities.tops.iextp.v1.64.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Send time of segment")
 omi_iex_iexequities_tops_iextp_v1_64.fields.send_time = ProtoField.new("Send Time", "iex.iexequities.tops.iextp.v1.64.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Send time of segment")
 omi_iex_iexequities_tops_iextp_v1_64.fields.session_id = ProtoField.new("Session Id", "iex.iexequities.tops.iextp.v1.64.sessionid", ftypes.UINT32, nil, nil, nil, "Identifies the session")
@@ -113,7 +112,6 @@ omi_iex_iexequities_tops_iextp_v1_64.fields.official_price_message = ProtoField.
 omi_iex_iexequities_tops_iextp_v1_64.fields.operational_halt_status_message = ProtoField.new("Operational Halt Status Message", "iex.iexequities.tops.iextp.v1.64.operationalhaltstatusmessage", ftypes.STRING, nil, nil, nil, "The Exchange may suspend trading of one or more securities on IEX for operational reasons and indicates such operational halt using the Operational Halt Status Message.")
 omi_iex_iexequities_tops_iextp_v1_64.fields.quote_update_message = ProtoField.new("Quote Update Message", "iex.iexequities.tops.iextp.v1.64.quoteupdatemessage", ftypes.STRING, nil, nil, nil, "Tops broadcasts a real-time Quote Update Message each time IEX's best bid or offer quotation is updated during the trading day")
 omi_iex_iexequities_tops_iextp_v1_64.fields.security_directory_message = ProtoField.new("Security Directory Message", "iex.iexequities.tops.iextp.v1.64.securitydirectorymessage", ftypes.STRING, nil, nil, nil, "The System Event Message is used to indicate events that apply to the market or the data feed.")
-omi_iex_iexequities_tops_iextp_v1_64.fields.security_event_message = ProtoField.new("Security Event Message", "iex.iexequities.tops.iextp.v1.64.securityeventmessage", ftypes.STRING, nil, nil, nil, "The Security Event Message is used to indicate events that apply to a security")
 omi_iex_iexequities_tops_iextp_v1_64.fields.short_sale_price_test_status_message = ProtoField.new("Short Sale Price Test Status Message", "iex.iexequities.tops.iextp.v1.64.shortsalepriceteststatusmessage", ftypes.STRING, nil, nil, nil, "The Short Sale Price Test Message is used to indicate when a short sale price test restriction is in effect for a security.")
 omi_iex_iexequities_tops_iextp_v1_64.fields.system_event_message = ProtoField.new("System Event Message", "iex.iexequities.tops.iextp.v1.64.systemeventmessage", ftypes.STRING, nil, nil, nil, "The System Event Message is used to indicate events that apply to the market or the data feed.")
 omi_iex_iexequities_tops_iextp_v1_64.fields.trade_break_message = ProtoField.new("Trade Break Message", "iex.iexequities.tops.iextp.v1.64.tradebreakmessage", ftypes.STRING, nil, nil, nil, "Trade Break Messages are sent when an execution on IEX is broken on that same trading day")
@@ -886,7 +884,6 @@ iex_iexequities_tops_iextp_v1_64.message_type.labels = {
   ["H"] = "Message Type: Trading Status Message (H)",
   ["O"] = "Message Type: Operational Halt Status Message (O)",
   ["P"] = "Message Type: Short Sale Price Test Status Message (P)",
-  ["E"] = "Message Type: Security Event Message (E)",
   ["Q"] = "Message Type: Quote Update Message (Q)",
   ["T"] = "Message Type: Trade Report Message (T)",
   ["X"] = "Message Type: Official Price Message (X)",
@@ -1240,39 +1237,6 @@ iex_iexequities_tops_iextp_v1_64.scheduled_auction_time.dissect = function(buffe
   local seconds = value
   local nanos = 0
   tree.add(parent, field, range, NSTime.new(seconds, nanos))
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Security Event: Security event identifier
-
-iex_iexequities_tops_iextp_v1_64.security_event = {}
-
--- Size: Security Event
-iex_iexequities_tops_iextp_v1_64.security_event.size = 1
-
--- Parse: Security Event
-iex_iexequities_tops_iextp_v1_64.security_event.parse = TvbRange.string
-
--- Display: Security Event
-iex_iexequities_tops_iextp_v1_64.security_event.labels = {
-  ["O"] = "Security Event: Opening Process Complete (O)",
-  ["C"] = "Security Event: Closing Process Complete (C)",
-}
-
-iex_iexequities_tops_iextp_v1_64.security_event.display = function(value)
-  return iex_iexequities_tops_iextp_v1_64.security_event.labels[value] or "Security Event: Unknown("..value..")"
-end
-
--- Dissect: Security Event
-iex_iexequities_tops_iextp_v1_64.security_event.dissect = function(buffer, offset, packet, parent)
-  local length = iex_iexequities_tops_iextp_v1_64.security_event.size
-  local range = buffer(offset, length)
-  local value = iex_iexequities_tops_iextp_v1_64.security_event.parse(range)
-  local display = iex_iexequities_tops_iextp_v1_64.security_event.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_iex_iexequities_tops_iextp_v1_64.fields.security_event, range, value, display)
 
   return offset + length, value
 end
@@ -2120,57 +2084,6 @@ iex_iexequities_tops_iextp_v1_64.quote_update_message.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Security Event Message: The Security Event Message is used to indicate events that apply to a
--- security
-
-iex_iexequities_tops_iextp_v1_64.security_event_message = {}
-
--- Size: Security Event Message
-iex_iexequities_tops_iextp_v1_64.security_event_message.size =
-  iex_iexequities_tops_iextp_v1_64.security_event.size + 
-  iex_iexequities_tops_iextp_v1_64.timestamp.size + 
-  iex_iexequities_tops_iextp_v1_64.symbol.size
-
--- Display: Security Event Message
-iex_iexequities_tops_iextp_v1_64.security_event_message.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security Event Message
-iex_iexequities_tops_iextp_v1_64.security_event_message.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Security Event: Byte
-  index, security_event = iex_iexequities_tops_iextp_v1_64.security_event.dissect(buffer, index, packet, parent)
-
-  -- Timestamp: Timestamp
-  index, timestamp = iex_iexequities_tops_iextp_v1_64.timestamp.dissect(buffer, index, packet, parent)
-
-  -- Symbol: String
-  index, symbol = iex_iexequities_tops_iextp_v1_64.symbol.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Security Event Message
-iex_iexequities_tops_iextp_v1_64.security_event_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexequities_tops_iextp_v1_64.fields.security_event_message, buffer(offset, 0))
-    local index = iex_iexequities_tops_iextp_v1_64.security_event_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = iex_iexequities_tops_iextp_v1_64.security_event_message.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return iex_iexequities_tops_iextp_v1_64.security_event_message.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when
 -- a short sale price test restriction is in effect for a security.
 
@@ -2516,7 +2429,6 @@ iex_iexequities_tops_iextp_v1_64.message_data.dispatch = {
   ["H"] = iex_iexequities_tops_iextp_v1_64.trading_status_message.dissect,
   ["O"] = iex_iexequities_tops_iextp_v1_64.operational_halt_status_message.dissect,
   ["P"] = iex_iexequities_tops_iextp_v1_64.short_sale_price_test_status_message.dissect,
-  ["E"] = iex_iexequities_tops_iextp_v1_64.security_event_message.dissect,
   ["Q"] = iex_iexequities_tops_iextp_v1_64.quote_update_message.dissect,
   ["T"] = iex_iexequities_tops_iextp_v1_64.trade_report_message.dissect,
   ["X"] = iex_iexequities_tops_iextp_v1_64.official_price_message.dissect,
@@ -2556,7 +2468,7 @@ iex_iexequities_tops_iextp_v1_64.message_header.fields = function(buffer, offset
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
   index, message_length = iex_iexequities_tops_iextp_v1_64.message_length.dissect(buffer, index, packet, parent)
 
-  -- Message Type: 1 Byte Ascii String Enum with 11 values
+  -- Message Type: 1 Byte Ascii String Enum with 10 values
   index, message_type = iex_iexequities_tops_iextp_v1_64.message_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -2622,7 +2534,7 @@ iex_iexequities_tops_iextp_v1_64.message.fields = function(buffer, offset, packe
   -- Dependency element: Message Type
   local message_type = buffer(index - 1, 1):string()
 
-  -- Message Data: Runtime Type with 11 branches
+  -- Message Data: Runtime Type with 10 branches
   index = iex_iexequities_tops_iextp_v1_64.message_data.dissect(buffer, index, packet, parent, message_type)
 
   return index

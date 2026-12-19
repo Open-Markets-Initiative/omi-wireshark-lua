@@ -86,7 +86,8 @@ omi_cme_globex_settlements_sbe_v7_0.fields.settl_price_type = ProtoField.new("Se
 omi_cme_globex_settlements_sbe_v7_0.fields.simple_binary_header = ProtoField.new("Simple Binary Header", "cme.globex.settlements.sbe.v7.0.simplebinaryheader", ftypes.STRING, nil, nil, nil, "Template ID and length of message root")
 omi_cme_globex_settlements_sbe_v7_0.fields.strike_price = ProtoField.new("Strike Price", "cme.globex.settlements.sbe.v7.0.strikeprice", ftypes.STRING, nil, nil, nil, "Number of data blocks")
 omi_cme_globex_settlements_sbe_v7_0.fields.symbol = ProtoField.new("Symbol", "cme.globex.settlements.sbe.v7.0.symbol", ftypes.STRING, nil, nil, nil, "Contract name, symbol")
-omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.globex.settlements.sbe.v7.0.tcpsendingtime", ftypes.UINT64, nil, nil, nil, "Packet Sending Time")
+omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time_utc = ProtoField.new("Tcp Sending Time", "cme.globex.settlements.sbe.v7.0.tcpsendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
+omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time = ProtoField.new("Tcp Sending Time", "cme.globex.settlements.sbe.v7.0.tcpsendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time, nanoseconds since the Unix epoch")
 omi_cme_globex_settlements_sbe_v7_0.fields.template_id = ProtoField.new("Template Id", "cme.globex.settlements.sbe.v7.0.templateid", ftypes.UINT16)
 omi_cme_globex_settlements_sbe_v7_0.fields.trading_reference_date = ProtoField.new("Trading Reference Date", "cme.globex.settlements.sbe.v7.0.tradingreferencedate", ftypes.UINT16, nil, nil, nil, "Business date corresponding to a statistic entry")
 omi_cme_globex_settlements_sbe_v7_0.fields.transact_time_utc = ProtoField.new("Transact Time", "cme.globex.settlements.sbe.v7.0.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Event processing time (UTC), sent in number of nanoseconds since Unix epoch")
@@ -1243,7 +1244,7 @@ cme_globex_settlements_sbe_v7_0.symbol.dissect = function(buffer, offset, packet
 end
 
 -----------------------------------------------------------------------
--- Tcp Sending Time: Packet Sending Time
+-- Tcp Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_globex_settlements_sbe_v7_0.tcp_sending_time = {}
 
@@ -1253,19 +1254,19 @@ cme_globex_settlements_sbe_v7_0.tcp_sending_time.size = 8
 -- Parse: Tcp Sending Time
 cme_globex_settlements_sbe_v7_0.tcp_sending_time.parse = TvbRange.le_uint64
 
--- Display: Tcp Sending Time
-cme_globex_settlements_sbe_v7_0.tcp_sending_time.display = function(value)
-  return "Tcp Sending Time: "..value
-end
-
 -- Dissect: Tcp Sending Time
 cme_globex_settlements_sbe_v7_0.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_settlements_sbe_v7_0.tcp_sending_time.size
   local range = buffer(offset, length)
   local value = cme_globex_settlements_sbe_v7_0.tcp_sending_time.parse(range)
-  local display = cme_globex_settlements_sbe_v7_0.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time
+  if cme_globex_settlements_sbe_v7_0.timestamp_format == 3 then field = omi_cme_globex_settlements_sbe_v7_0.fields.tcp_sending_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

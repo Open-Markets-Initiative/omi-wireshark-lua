@@ -3341,7 +3341,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.business_date.size = 8
 
 -- Display: Business Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.business_date.display = function(value)
-  return "Business Date: "..value
+  if #value < 8 then
+    return "Business Date: "..value
+  end
+
+  return "Business Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Business Date
@@ -3590,7 +3594,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.calculation_of_redemption_price_en
 
 -- Display: Calculation Of Redemption Price End Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.calculation_of_redemption_price_end_date.display = function(value)
-  return "Calculation Of Redemption Price End Date: "..value
+  if #value < 8 then
+    return "Calculation Of Redemption Price End Date: "..value
+  end
+
+  return "Calculation Of Redemption Price End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Calculation Of Redemption Price End Date
@@ -3615,7 +3623,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.calculation_of_redemption_price_st
 
 -- Display: Calculation Of Redemption Price Start Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.calculation_of_redemption_price_start_date.display = function(value)
-  return "Calculation Of Redemption Price Start Date: "..value
+  if #value < 8 then
+    return "Calculation Of Redemption Price Start Date: "..value
+  end
+
+  return "Calculation Of Redemption Price Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Calculation Of Redemption Price Start Date
@@ -4263,12 +4275,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.size = 8
 
 -- Display: Delisting Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Delisting Date: No Value"
+  if #value < 8 then
+    return "Delisting Date: "..value
   end
 
-  return "Delisting Date: "..value
+  return "Delisting Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Delisting Date
@@ -4604,7 +4615,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.event_end_date.size = 8
 
 -- Display: Event End Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.event_end_date.display = function(value)
-  return "Event End Date: "..value
+  if #value < 8 then
+    return "Event End Date: "..value
+  end
+
+  return "Event End Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event End Date
@@ -4654,7 +4669,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.event_start_date.size = 8
 
 -- Display: Event Start Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.event_start_date.display = function(value)
-  return "Event Start Date: "..value
+  if #value < 8 then
+    return "Event Start Date: "..value
+  end
+
+  return "Event Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Event Start Date
@@ -4794,7 +4813,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date.size = 8
 
 -- Display: Expiration Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  if #value < 8 then
+    return "Expiration Date: "..value
+  end
+
+  return "Expiration Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Expiration Date
@@ -5569,7 +5592,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.listing_date.size = 8
 
 -- Display: Listing Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.listing_date.display = function(value)
-  return "Listing Date: "..value
+  if #value < 8 then
+    return "Listing Date: "..value
+  end
+
+  return "Listing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Listing Date
@@ -6012,7 +6039,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.maturity_date.size = 8
 
 -- Display: Maturity Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.maturity_date.display = function(value)
-  return "Maturity Date: "..value
+  if #value < 8 then
+    return "Maturity Date: "..value
+  end
+
+  return "Maturity Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Maturity Date
@@ -8288,7 +8319,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.the_establishment_date.size = 8
 
 -- Display: The Establishment Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.the_establishment_date.display = function(value)
-  return "The Establishment Date: "..value
+  if #value < 8 then
+    return "The Establishment Date: "..value
+  end
+
+  return "The Establishment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: The Establishment Date

@@ -1640,7 +1640,7 @@ euronext_optiq_orderentrygateway_sbe_v5_21.centralisation_date.size = 10
 -- Display: Centralisation Date
 euronext_optiq_orderentrygateway_sbe_v5_21.centralisation_date.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
+  if value == '' then
     return "Centralisation Date: No Value"
   end
 
@@ -4158,11 +4158,15 @@ euronext_optiq_orderentrygateway_sbe_v5_21.leg_last_trading_date.size = 8
 -- Display: Leg Last Trading Date
 euronext_optiq_orderentrygateway_sbe_v5_21.leg_last_trading_date.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
+  if value == '' then
     return "Leg Last Trading Date: No Value"
   end
 
-  return "Leg Last Trading Date: "..value
+  if #value < 8 then
+    return "Leg Last Trading Date: "..value
+  end
+
+  return "Leg Last Trading Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Leg Last Trading Date
@@ -5922,7 +5926,11 @@ euronext_optiq_orderentrygateway_sbe_v5_21.order_expiration_time.display = funct
     return "Order Expiration Time: No Value"
   end
 
-  return "Order Expiration Time: "..value
+  local hour = math.floor(value / 10000)
+  local minute = math.floor(value / 100) % 100
+  local second = value % 100
+
+  return string.format("Order Expiration Time: %02d:%02d:%02d", hour, minute, second)
 end
 
 -- Dissect: Order Expiration Time

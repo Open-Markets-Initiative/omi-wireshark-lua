@@ -1199,7 +1199,10 @@ moex_spectra_futinforeplay_simba_v2_2_0.maturity_date.display = function(value)
     return "Maturity Date: No Value"
   end
 
-  return "Maturity Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Maturity Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Maturity Date
@@ -1232,7 +1235,12 @@ moex_spectra_futinforeplay_simba_v2_2_0.maturity_time.display = function(value)
     return "Maturity Time: No Value"
   end
 
-  return "Maturity Time: "..value
+  local hour = math.floor(value / 10000000)
+  local minute = math.floor(value / 100000) % 100
+  local second = math.floor(value / 1000) % 100
+  local millisecond = value % 1000
+
+  return string.format("Maturity Time: %02d:%02d:%02d.%03d", hour, minute, second, millisecond)
 end
 
 -- Dissect: Maturity Time

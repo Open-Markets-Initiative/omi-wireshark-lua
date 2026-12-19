@@ -55,7 +55,8 @@ omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_id = ProtoField.new("Ex
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_inst = ProtoField.new("Exec Inst", "blueoceanats.blueequities.memo.sbe.v1.13.execinst", ftypes.STRING, nil, nil, nil, "Instructions for order handling on exchange; a bit set where setting a bit enables its instruction and bit 0 is the least significant")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_ref_id = ProtoField.new("Exec Ref Id", "blueoceanats.blueequities.memo.sbe.v1.13.execrefid", ftypes.UINT64, nil, nil, nil, "The Exec Id of the execution being corrected or broken")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.exec_restatement_reason = ProtoField.new("Exec Restatement Reason", "blueoceanats.blueequities.memo.sbe.v1.13.execrestatementreason", ftypes.UINT8, nil, nil, nil, "Defines the reason for a restatement")
-omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time = ProtoField.new("Expire Time", "blueoceanats.blueequities.memo.sbe.v1.13.expiretime", ftypes.UINT64, nil, nil, nil, "Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time_utc = ProtoField.new("Expire Time", "blueoceanats.blueequities.memo.sbe.v1.13.expiretime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time = ProtoField.new("Expire Time", "blueoceanats.blueequities.memo.sbe.v1.13.expiretime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Expiration time of a GoodForTime order, at least one millisecond in the future; defaults to the end of the post market session, nanoseconds since the unix epoch")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.extended_restatement_reason = ProtoField.new("Extended Restatement Reason", "blueoceanats.blueequities.memo.sbe.v1.13.extendedrestatementreason", ftypes.UINT8, nil, nil, nil, "Defines the extended reason for a restatement")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.external_routing_not_allowed = ProtoField.new("External Routing Not Allowed", "blueoceanats.blueequities.memo.sbe.v1.13.externalroutingnotallowed", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "Book only, the order is not externally routable")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.higher_than_price = ProtoField.new("Higher Than Price", "blueoceanats.blueequities.memo.sbe.v1.13.higherthanprice", ftypes.DOUBLE, nil, nil, nil, "Mass cancel filter including any order with a higher or equal limit price; usable only with a specific symbol")
@@ -141,7 +142,8 @@ omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.time_in_force = ProtoField.n
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token = ProtoField.new("Token", "blueoceanats.blueequities.memo.sbe.v1.13.token", ftypes.STRING, nil, nil, nil, "Login Token")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.token_type = ProtoField.new("Token Type", "blueoceanats.blueequities.memo.sbe.v1.13.tokentype", ftypes.STRING, nil, nil, nil, "Login Token type")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.total_sequence_count = ProtoField.new("Total Sequence Count", "blueoceanats.blueequities.memo.sbe.v1.13.totalsequencecount", ftypes.UINT64, nil, nil, nil, "The count of messages that were sent on this stream")
-omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time = ProtoField.new("Transact Time", "blueoceanats.blueequities.memo.sbe.v1.13.transacttime", ftypes.UINT64, nil, nil, nil, "The time at which the transaction occurred, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time_utc = ProtoField.new("Transact Time", "blueoceanats.blueequities.memo.sbe.v1.13.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time at which the transaction occurred, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time = ProtoField.new("Transact Time", "blueoceanats.blueequities.memo.sbe.v1.13.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The time at which the transaction occurred, nanoseconds since the unix epoch")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_match_id = ProtoField.new("Trd Match Id", "blueoceanats.blueequities.memo.sbe.v1.13.trdmatchid", ftypes.UINT64, nil, nil, nil, "Identifier assigned to the trade by the matching system; filled on a best effort basis for executions routed to another exchange")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.trd_matching_id = ProtoField.new("Trd Matching Id", "blueoceanats.blueequities.memo.sbe.v1.13.trdmatchingid", ftypes.UINT64, nil, nil, nil, "Identifier assigned to the trade by the matching system; filled on a best effort basis for executions routed to another exchange")
 omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "blueoceanats.blueequities.memo.sbe.v1.13.unsequencedmessage", ftypes.STRING, nil, nil, nil, "BlueOceanAts Tcp unsequenced message")
@@ -927,24 +929,26 @@ blueoceanats_blueequities_memo_sbe_v1_13.expire_time.size = 8
 -- Parse: Expire Time
 blueoceanats_blueequities_memo_sbe_v1_13.expire_time.parse = TvbRange.uint64
 
--- Display: Expire Time
-blueoceanats_blueequities_memo_sbe_v1_13.expire_time.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Expire Time: No Value"
-  end
-
-  return "Expire Time: "..value
-end
-
 -- Dissect: Expire Time
 blueoceanats_blueequities_memo_sbe_v1_13.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = blueoceanats_blueequities_memo_sbe_v1_13.expire_time.size
   local range = buffer(offset, length)
   local value = blueoceanats_blueequities_memo_sbe_v1_13.expire_time.parse(range)
-  local display = blueoceanats_blueequities_memo_sbe_v1_13.expire_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time
+  if blueoceanats_blueequities_memo_sbe_v1_13.timestamp_format == 3 then field = omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.expire_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Expire Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -3460,19 +3464,19 @@ blueoceanats_blueequities_memo_sbe_v1_13.transact_time.size = 8
 -- Parse: Transact Time
 blueoceanats_blueequities_memo_sbe_v1_13.transact_time.parse = TvbRange.uint64
 
--- Display: Transact Time
-blueoceanats_blueequities_memo_sbe_v1_13.transact_time.display = function(value)
-  return "Transact Time: "..value
-end
-
 -- Dissect: Transact Time
 blueoceanats_blueequities_memo_sbe_v1_13.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = blueoceanats_blueequities_memo_sbe_v1_13.transact_time.size
   local range = buffer(offset, length)
   local value = blueoceanats_blueequities_memo_sbe_v1_13.transact_time.parse(range)
-  local display = blueoceanats_blueequities_memo_sbe_v1_13.transact_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time
+  if blueoceanats_blueequities_memo_sbe_v1_13.timestamp_format == 3 then field = omi_blueoceanats_blueequities_memo_sbe_v1_13.fields.transact_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

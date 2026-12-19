@@ -327,7 +327,11 @@ hkex_hkexderivatives_premiumrefresh_omd_v1_47.actual_start_date.size = 8
 
 -- Display: Actual Start Date
 hkex_hkexderivatives_premiumrefresh_omd_v1_47.actual_start_date.display = function(value)
-  return "Actual Start Date: "..value
+  if #value < 8 then
+    return "Actual Start Date: "..value
+  end
+
+  return "Actual Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Actual Start Date
@@ -352,7 +356,11 @@ hkex_hkexderivatives_premiumrefresh_omd_v1_47.actual_start_time.size = 6
 
 -- Display: Actual Start Time
 hkex_hkexderivatives_premiumrefresh_omd_v1_47.actual_start_time.display = function(value)
-  return "Actual Start Time: "..value
+  if #value < 6 then
+    return "Actual Start Time: "..value
+  end
+
+  return "Actual Start Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
 end
 
 -- Dissect: Actual Start Time
@@ -2455,7 +2463,11 @@ hkex_hkexderivatives_premiumrefresh_omd_v1_47.planned_start_date.size = 8
 
 -- Display: Planned Start Date
 hkex_hkexderivatives_premiumrefresh_omd_v1_47.planned_start_date.display = function(value)
-  return "Planned Start Date: "..value
+  if #value < 8 then
+    return "Planned Start Date: "..value
+  end
+
+  return "Planned Start Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Planned Start Date
@@ -2480,7 +2492,11 @@ hkex_hkexderivatives_premiumrefresh_omd_v1_47.planned_start_time.size = 6
 
 -- Display: Planned Start Time
 hkex_hkexderivatives_premiumrefresh_omd_v1_47.planned_start_time.display = function(value)
-  return "Planned Start Time: "..value
+  if #value < 6 then
+    return "Planned Start Time: "..value
+  end
+
+  return "Planned Start Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6)
 end
 
 -- Dissect: Planned Start Time

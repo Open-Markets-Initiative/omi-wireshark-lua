@@ -242,7 +242,8 @@ omi_cme_ebs_ilink3_sbe_v8_8.fields.related_sym_groups = ProtoField.new("Related 
 omi_cme_ebs_ilink3_sbe_v8_8.fields.request_legs_group = ProtoField.new("Request Legs Group", "cme.ebs.ilink3.sbe.v8.8.requestlegsgroup", ftypes.STRING, nil, nil, nil, "Up to 26 legs (i.e., repeating groups) supported for UDS for options. Up to 40 legs (i.e., repeating groups) supported for UDS for futures. Will be set to 0 for REPO")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.request_legs_groups = ProtoField.new("Request Legs Groups", "cme.ebs.ilink3.sbe.v8.8.requestlegsgroups", ftypes.STRING, nil, nil, nil, "NoLegs Block")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.request_result = ProtoField.new("Request Result", "cme.ebs.ilink3.sbe.v8.8.requestresult", ftypes.UINT8, nil, nil, nil, "Status of party details list request")
-omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time = ProtoField.new("Request Time", "cme.ebs.ilink3.sbe.v8.8.requesttime", ftypes.UINT64, nil, nil, nil, "Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision")
+omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time_utc = ProtoField.new("Request Time", "cme.ebs.ilink3.sbe.v8.8.requesttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision")
+omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time = ProtoField.new("Request Time", "cme.ebs.ilink3.sbe.v8.8.requesttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Information carried on a response to convey the time (UTC) when the request was received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX epoch with microsecond precision")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.request_timestamp_utc = ProtoField.new("Request Timestamp", "cme.ebs.ilink3.sbe.v8.8.requesttimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time of request; recommended to use timestamp as number of nanoseconds since epoch (Jan 1, 1970)")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.request_timestamp = ProtoField.new("Request Timestamp", "cme.ebs.ilink3.sbe.v8.8.requesttimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time of request; recommended to use timestamp as number of nanoseconds since epoch (Jan 1, 1970)")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.requesting_party_id = ProtoField.new("Requesting Party Id", "cme.ebs.ilink3.sbe.v8.8.requestingpartyid", ftypes.STRING, nil, nil, nil, "Party identifier for the requesting party. Required when NoRequestingPartyIDs(1657) > 0")
@@ -314,7 +315,8 @@ omi_cme_ebs_ilink3_sbe_v8_8.fields.trade_link_id = ProtoField.new("Trade Link Id
 omi_cme_ebs_ilink3_sbe_v8_8.fields.trading_system_name = ProtoField.new("Trading System Name", "cme.ebs.ilink3.sbe.v8.8.tradingsystemname", ftypes.STRING, nil, nil, nil, "Provides the name of the application system being used to generate FIX application messages.")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.trading_system_vendor = ProtoField.new("Trading System Vendor", "cme.ebs.ilink3.sbe.v8.8.tradingsystemvendor", ftypes.STRING, nil, nil, nil, "Provides the vendor of the application system")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.trading_system_version = ProtoField.new("Trading System Version", "cme.ebs.ilink3.sbe.v8.8.tradingsystemversion", ftypes.STRING, nil, nil, nil, "Provides the version of the application system being used to initiate FIX application messages.")
-omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time = ProtoField.new("Trans Bkd Time", "cme.ebs.ilink3.sbe.v8.8.transbkdtime", ftypes.UINT64, nil, nil, nil, "For derivatives a date and time stamp to indicate when this order was booked with the agent prior to submission to the exchange. Indicates the time at which the order was finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch time")
+omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time_utc = ProtoField.new("Trans Bkd Time", "cme.ebs.ilink3.sbe.v8.8.transbkdtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "For derivatives a date and time stamp to indicate when this order was booked with the agent prior to submission to the exchange. Indicates the time at which the order was finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch time")
+omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time = ProtoField.new("Trans Bkd Time", "cme.ebs.ilink3.sbe.v8.8.transbkdtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "For derivatives a date and time stamp to indicate when this order was booked with the agent prior to submission to the exchange. Indicates the time at which the order was finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch time")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.transact_time_utc = ProtoField.new("Transact Time", "cme.ebs.ilink3.sbe.v8.8.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the transaction represented by this ExecutionReport (35=8) occurred. Expressed as nanoseconds since epoch time")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.transact_time = ProtoField.new("Transact Time", "cme.ebs.ilink3.sbe.v8.8.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the transaction represented by this ExecutionReport (35=8) occurred. Expressed as nanoseconds since epoch time")
 omi_cme_ebs_ilink3_sbe_v8_8.fields.trd_reg_publication_reason = ProtoField.new("Trd Reg Publication Reason", "cme.ebs.ilink3.sbe.v8.8.trdregpublicationreason", ftypes.UINT8, nil, nil, nil, "Additional reason for trade publication type specified in TrdRegPublicationType (2669). Reasons may be specific to regulatory trade publication rules. 12=Exempted due to European System of Central Banks (ESCB) policy transaction")
@@ -6492,19 +6494,19 @@ cme_ebs_ilink3_sbe_v8_8.request_time.size = 8
 -- Parse: Request Time
 cme_ebs_ilink3_sbe_v8_8.request_time.parse = TvbRange.le_uint64
 
--- Display: Request Time
-cme_ebs_ilink3_sbe_v8_8.request_time.display = function(value)
-  return "Request Time: "..value
-end
-
 -- Dissect: Request Time
 cme_ebs_ilink3_sbe_v8_8.request_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_ebs_ilink3_sbe_v8_8.request_time.size
   local range = buffer(offset, length)
   local value = cme_ebs_ilink3_sbe_v8_8.request_time.parse(range)
-  local display = cme_ebs_ilink3_sbe_v8_8.request_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time
+  if cme_ebs_ilink3_sbe_v8_8.timestamp_format == 3 then field = omi_cme_ebs_ilink3_sbe_v8_8.fields.request_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -8316,19 +8318,19 @@ cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.size = 8
 -- Parse: Trans Bkd Time
 cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.parse = TvbRange.le_uint64
 
--- Display: Trans Bkd Time
-cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.display = function(value)
-  return "Trans Bkd Time: "..value
-end
-
 -- Dissect: Trans Bkd Time
 cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.size
   local range = buffer(offset, length)
   local value = cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.parse(range)
-  local display = cme_ebs_ilink3_sbe_v8_8.trans_bkd_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time
+  if cme_ebs_ilink3_sbe_v8_8.timestamp_format == 3 then field = omi_cme_ebs_ilink3_sbe_v8_8.fields.trans_bkd_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

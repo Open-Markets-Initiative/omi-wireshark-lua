@@ -1075,32 +1075,23 @@ nyse_options_topfeed_xdp_v1_3_a.maturity_date = {}
 -- Size: Maturity Date
 nyse_options_topfeed_xdp_v1_3_a.maturity_date.size = 6
 
+-- Parse: Maturity Date
+nyse_options_topfeed_xdp_v1_3_a.maturity_date.parse = TvbRange.string
+
 -- Display: Maturity Date
 nyse_options_topfeed_xdp_v1_3_a.maturity_date.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Maturity Date: No Value"
+  if #value < 6 then
+    return "Maturity Date: "..value
   end
 
-  return "Maturity Date: "..value
+  return "Maturity Date: 20"..value:sub(1, 2).."-"..value:sub(3, 4).."-"..value:sub(5, 6)
 end
 
 -- Dissect: Maturity Date
 nyse_options_topfeed_xdp_v1_3_a.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_topfeed_xdp_v1_3_a.maturity_date.size
   local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
+  local value = nyse_options_topfeed_xdp_v1_3_a.maturity_date.parse(range)
   local display = nyse_options_topfeed_xdp_v1_3_a.maturity_date.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nyse_options_topfeed_xdp_v1_3_a.fields.maturity_date, range, value, display)

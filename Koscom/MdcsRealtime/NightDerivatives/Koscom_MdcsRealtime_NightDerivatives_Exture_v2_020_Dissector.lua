@@ -813,7 +813,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.application_date.size = 8
 
 -- Display: Application Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.application_date.display = function(value)
-  return "Application Date: "..value
+  if #value < 8 then
+    return "Application Date: "..value
+  end
+
+  return "Application Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Application Date
@@ -1855,7 +1859,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_date.size = 
 
 -- Display: Bis Announcement Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_date.display = function(value)
-  return "Bis Announcement Date: "..value
+  if #value < 8 then
+    return "Bis Announcement Date: "..value
+  end
+
+  return "Bis Announcement Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Bis Announcement Date
@@ -2585,7 +2593,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.delisting_date.size = 8
 
 -- Display: Delisting Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.delisting_date.display = function(value)
-  return "Delisting Date: "..value
+  if #value < 8 then
+    return "Delisting Date: "..value
+  end
+
+  return "Delisting Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Delisting Date
@@ -4189,7 +4201,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_payment_date.size = 8
 
 -- Display: Last Payment Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_payment_date.display = function(value)
-  return "Last Payment Date: "..value
+  if #value < 8 then
+    return "Last Payment Date: "..value
+  end
+
+  return "Last Payment Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Last Payment Date
@@ -4371,7 +4387,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.listing_date.display = function(value)
-  return "Listing Date: "..value
+  if #value < 8 then
+    return "Listing Date: "..value
+  end
+
+  return "Listing Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Listing Date
@@ -7324,7 +7344,11 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_first_trading_date.size =
 
 -- Display: The First Trading Date
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_first_trading_date.display = function(value)
-  return "The First Trading Date: "..value
+  if #value < 8 then
+    return "The First Trading Date: "..value
+  end
+
+  return "The First Trading Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: The First Trading Date

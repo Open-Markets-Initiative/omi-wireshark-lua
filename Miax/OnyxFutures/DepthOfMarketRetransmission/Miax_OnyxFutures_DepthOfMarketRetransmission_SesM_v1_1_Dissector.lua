@@ -475,7 +475,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.contract_date.parse = Tvb
 
 -- Display: Contract Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.contract_date.display = function(value)
-  return "Contract Date: "..value
+  local year = math.floor(value / 100)
+  local month = value % 100
+  return string.format("Contract Date: %04d-%02d", year, month)
 end
 
 -- Dissect: Contract Date

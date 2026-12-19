@@ -57,10 +57,14 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.bid_quantity = ProtoField.n
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.bid_size = ProtoField.new("Bid Size", "euronext.optiq.orderentrygateway.sbe.v4.5.bidsize", ftypes.UINT64, nil, nil, nil, "bidSize")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.block_length = ProtoField.new("Block Length", "euronext.optiq.orderentrygateway.sbe.v4.5.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the root of the message contained before repeating groups or variable-length fields")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.block_length_short = ProtoField.new("Block Length Short", "euronext.optiq.orderentrygateway.sbe.v4.5.blocklengthshort", ftypes.UINT8, nil, nil, nil, "blockLength")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in = ProtoField.new("Book In", "euronext.optiq.orderentrygateway.sbe.v4.5.bookin", ftypes.UINT64, nil, nil, nil, "bookIn")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional = ProtoField.new("Book In Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookinoptional", ftypes.UINT64, nil, nil, nil, "bookIn")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time = ProtoField.new("Book Out Time", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttime", ftypes.UINT64, nil, nil, nil, "bookOUTTime")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional = ProtoField.new("Book Out Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttimeoptional", ftypes.UINT64, nil, nil, nil, "bookOUTTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_utc = ProtoField.new("Book In", "euronext.optiq.orderentrygateway.sbe.v4.5.bookin.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookIn")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in = ProtoField.new("Book In", "euronext.optiq.orderentrygateway.sbe.v4.5.bookin", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookIn")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional_utc = ProtoField.new("Book In Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookinoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookIn")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional = ProtoField.new("Book In Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookinoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookIn")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_utc = ProtoField.new("Book Out Time", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookOUTTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time = ProtoField.new("Book Out Time", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookOUTTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional_utc = ProtoField.new("Book Out Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttimeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookOUTTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional = ProtoField.new("Book Out Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.bookouttimeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookOUTTime")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.breach_action = ProtoField.new("Breach Action", "euronext.optiq.orderentrygateway.sbe.v4.5.breachaction", ftypes.UINT8, nil, nil, nil, "breachAction")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.breach_status = ProtoField.new("Breach Status", "euronext.optiq.orderentrygateway.sbe.v4.5.breachstatus", ftypes.UINT8, nil, nil, nil, "breachStatus")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.breached_collar_price = ProtoField.new("Breached Collar Price", "euronext.optiq.orderentrygateway.sbe.v4.5.breachedcollarprice", ftypes.INT64, nil, nil, nil, "breachedCollarPrice")
@@ -174,7 +178,8 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.ioi_side = ProtoField.new("
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.ioi_transaction_type = ProtoField.new("Ioi Transaction Type", "euronext.optiq.orderentrygateway.sbe.v4.5.ioitransactiontype", ftypes.UINT8, nil, nil, nil, "iOITransactionType")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.ioi_type = ProtoField.new("Ioi Type", "euronext.optiq.orderentrygateway.sbe.v4.5.ioitype", ftypes.UINT8, nil, nil, nil, "iOIType")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.kill_reason = ProtoField.new("Kill Reason", "euronext.optiq.orderentrygateway.sbe.v4.5.killreason", ftypes.UINT16, nil, nil, nil, "killReason")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time = ProtoField.new("Last Book In Time", "euronext.optiq.orderentrygateway.sbe.v4.5.lastbookintime", ftypes.UINT64, nil, nil, nil, "lastBookInTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time_utc = ProtoField.new("Last Book In Time", "euronext.optiq.orderentrygateway.sbe.v4.5.lastbookintime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "lastBookInTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time = ProtoField.new("Last Book In Time", "euronext.optiq.orderentrygateway.sbe.v4.5.lastbookintime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "lastBookInTime")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_cl_msg_seq_num = ProtoField.new("Last Cl Msg Seq Num", "euronext.optiq.orderentrygateway.sbe.v4.5.lastclmsgseqnum", ftypes.UINT32, nil, nil, nil, "lastClMsgSeqNum")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_msg_seq_num = ProtoField.new("Last Msg Seq Num", "euronext.optiq.orderentrygateway.sbe.v4.5.lastmsgseqnum", ftypes.UINT32, nil, nil, nil, "lastMsgSeqNum")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_msg_seq_num_optional = ProtoField.new("Last Msg Seq Num Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.lastmsgseqnumoptional", ftypes.UINT32, nil, nil, nil, "lastMsgSeqNum")
@@ -253,12 +258,18 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.num_in_group = ProtoField.n
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.number_of_lps = ProtoField.new("Number Of Lps", "euronext.optiq.orderentrygateway.sbe.v4.5.numberoflps", ftypes.UINT8, nil, nil, nil, "numberOfLPs")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oe_partition_id = ProtoField.new("Oe Partition Id", "euronext.optiq.orderentrygateway.sbe.v4.5.oepartitionid", ftypes.UINT16, nil, nil, nil, "oEPartitionID")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oe_partition_id_optional = ProtoField.new("Oe Partition Id Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oepartitionidoptional", ftypes.UINT16, nil, nil, nil, "oEPartitionID")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me = ProtoField.new("Oeg In From Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfromme", ftypes.UINT64, nil, nil, nil, "oEGINFromME")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional = ProtoField.new("Oeg In From Me Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommeoptional", ftypes.UINT64, nil, nil, nil, "oEGINFromME")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member = ProtoField.new("Oeg In From Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommember", ftypes.UINT64, nil, nil, nil, "oEGINFromMember")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me = ProtoField.new("Oeg Out Time To Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttimetome", ftypes.UINT64, nil, nil, nil, "oEGOUTTimeToME")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member = ProtoField.new("Oeg Out To Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomember", ftypes.UINT64, nil, nil, nil, "oEGOUTToMember")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional = ProtoField.new("Oeg Out To Member Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomemberoptional", ftypes.UINT64, nil, nil, nil, "oEGOUTToMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_utc = ProtoField.new("Oeg In From Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfromme.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGINFromME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me = ProtoField.new("Oeg In From Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfromme", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGINFromME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional_utc = ProtoField.new("Oeg In From Me Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGINFromME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional = ProtoField.new("Oeg In From Me Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGINFromME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member_utc = ProtoField.new("Oeg In From Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommember.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGINFromMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member = ProtoField.new("Oeg In From Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oeginfrommember", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGINFromMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me_utc = ProtoField.new("Oeg Out Time To Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttimetome.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me = ProtoField.new("Oeg Out Time To Me", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttimetome", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_utc = ProtoField.new("Oeg Out To Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomember.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGOUTToMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member = ProtoField.new("Oeg Out To Member", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomember", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGOUTToMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional_utc = ProtoField.new("Oeg Out To Member Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomemberoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGOUTToMember")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional = ProtoField.new("Oeg Out To Member Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.oegouttomemberoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGOUTToMember")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.offer_error_code = ProtoField.new("Offer Error Code", "euronext.optiq.orderentrygateway.sbe.v4.5.offererrorcode", ftypes.UINT16, nil, nil, nil, "offerErrorCode")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.offer_order_id = ProtoField.new("Offer Order Id", "euronext.optiq.orderentrygateway.sbe.v4.5.offerorderid", ftypes.UINT64, nil, nil, nil, "offerOrderID")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.offer_px = ProtoField.new("Offer Px", "euronext.optiq.orderentrygateway.sbe.v4.5.offerpx", ftypes.INT64, nil, nil, nil, "offerPx")
@@ -348,7 +359,8 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sell_revision_flag = ProtoF
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sell_side = ProtoField.new("Sell Side", "euronext.optiq.orderentrygateway.sbe.v4.5.sellside", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "SellSide")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_utc = ProtoField.new("Sending Time", "euronext.optiq.orderentrygateway.sbe.v4.5.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "sendingTime")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time = ProtoField.new("Sending Time", "euronext.optiq.orderentrygateway.sbe.v4.5.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "sendingTime")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional = ProtoField.new("Sending Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.sendingtimeoptional", ftypes.UINT64, nil, nil, nil, "sendingTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional_utc = ProtoField.new("Sending Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.sendingtimeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "sendingTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional = ProtoField.new("Sending Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.sendingtimeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "sendingTime")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.session_1 = ProtoField.new("Session 1", "euronext.optiq.orderentrygateway.sbe.v4.5.session1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Session1")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.session_2 = ProtoField.new("Session 2", "euronext.optiq.orderentrygateway.sbe.v4.5.session2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Session2")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.session_3 = ProtoField.new("Session 3", "euronext.optiq.orderentrygateway.sbe.v4.5.session3", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Session3")
@@ -382,8 +394,10 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.time_in_force = ProtoField.
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.total_affected_orders = ProtoField.new("Total Affected Orders", "euronext.optiq.orderentrygateway.sbe.v4.5.totalaffectedorders", ftypes.INT32, nil, nil, nil, "totalAffectedOrders")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_creation_by_market_operations = ProtoField.new("Trade Creation By Market Operations", "euronext.optiq.orderentrygateway.sbe.v4.5.tradecreationbymarketoperations", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "TradeCreationByMarketOperations")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "euronext.optiq.orderentrygateway.sbe.v4.5.tradequalifier", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time = ProtoField.new("Trade Time", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetime", ftypes.UINT64, nil, nil, nil, "tradeTime")
-omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional = ProtoField.new("Trade Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetimeoptional", ftypes.UINT64, nil, nil, nil, "tradeTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_utc = ProtoField.new("Trade Time", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "tradeTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time = ProtoField.new("Trade Time", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "tradeTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional_utc = ProtoField.new("Trade Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetimeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "tradeTime")
+omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional = ProtoField.new("Trade Time Optional", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetimeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "tradeTime")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_type = ProtoField.new("Trade Type", "euronext.optiq.orderentrygateway.sbe.v4.5.tradetype", ftypes.UINT8, nil, nil, nil, "tradeType")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trading_capacity = ProtoField.new("Trading Capacity", "euronext.optiq.orderentrygateway.sbe.v4.5.tradingcapacity", ftypes.UINT8, nil, nil, nil, "tradingCapacity")
 omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trading_capacity_cross = ProtoField.new("Trading Capacity Cross", "euronext.optiq.orderentrygateway.sbe.v4.5.tradingcapacitycross", ftypes.UINT8, nil, nil, nil, "tradingCapacityCross")
@@ -1257,19 +1271,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.book_in.size = 8
 -- Parse: Book In
 euronext_optiq_orderentrygateway_sbe_v4_5.book_in.parse = TvbRange.le_uint64
 
--- Display: Book In
-euronext_optiq_orderentrygateway_sbe_v4_5.book_in.display = function(value)
-  return "Book In: "..value
-end
-
 -- Dissect: Book In
 euronext_optiq_orderentrygateway_sbe_v4_5.book_in.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.book_in.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.book_in.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.book_in.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1285,24 +1299,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.size = 8
 -- Parse: Book In Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.parse = TvbRange.le_uint64
 
--- Display: Book In Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Book In Optional: No Value"
-  end
-
-  return "Book In Optional: "..value
-end
-
 -- Dissect: Book In Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.book_in_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_in_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Book In Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1318,19 +1334,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.size = 8
 -- Parse: Book Out Time
 euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.parse = TvbRange.le_uint64
 
--- Display: Book Out Time
-euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.display = function(value)
-  return "Book Out Time: "..value
-end
-
 -- Dissect: Book Out Time
 euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1346,24 +1362,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.size = 8
 -- Parse: Book Out Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.parse = TvbRange.le_uint64
 
--- Display: Book Out Time Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Book Out Time Optional: No Value"
-  end
-
-  return "Book Out Time Optional: "..value
-end
-
 -- Dissect: Book Out Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.book_out_time_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.book_out_time_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Book Out Time Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1604,7 +1622,7 @@ euronext_optiq_orderentrygateway_sbe_v4_5.centralisation_date.size = 10
 -- Display: Centralisation Date
 euronext_optiq_orderentrygateway_sbe_v4_5.centralisation_date.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
+  if value == '' then
     return "Centralisation Date: No Value"
   end
 
@@ -3722,19 +3740,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.size = 8
 -- Parse: Last Book In Time
 euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.parse = TvbRange.le_uint64
 
--- Display: Last Book In Time
-euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.display = function(value)
-  return "Last Book In Time: "..value
-end
-
 -- Dissect: Last Book In Time
 euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.last_book_in_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.last_book_in_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -4121,11 +4139,15 @@ euronext_optiq_orderentrygateway_sbe_v4_5.leg_last_trading_date.size = 8
 -- Display: Leg Last Trading Date
 euronext_optiq_orderentrygateway_sbe_v4_5.leg_last_trading_date.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
+  if value == '' then
     return "Leg Last Trading Date: No Value"
   end
 
-  return "Leg Last Trading Date: "..value
+  if #value < 8 then
+    return "Leg Last Trading Date: "..value
+  end
+
+  return "Leg Last Trading Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Leg Last Trading Date
@@ -5300,19 +5322,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.size = 8
 -- Parse: Oeg In From Me
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.parse = TvbRange.le_uint64
 
--- Display: Oeg In From Me
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.display = function(value)
-  return "Oeg In From Me: "..value
-end
-
 -- Dissect: Oeg In From Me
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5328,24 +5350,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.size = 8
 -- Parse: Oeg In From Me Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.parse = TvbRange.le_uint64
 
--- Display: Oeg In From Me Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oeg In From Me Optional: No Value"
-  end
-
-  return "Oeg In From Me Optional: "..value
-end
-
 -- Dissect: Oeg In From Me Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_me_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_me_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Oeg In From Me Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5361,24 +5385,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.size = 8
 -- Parse: Oeg In From Member
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.parse = TvbRange.le_uint64
 
--- Display: Oeg In From Member
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oeg In From Member: No Value"
-  end
-
-  return "Oeg In From Member: "..value
-end
-
 -- Dissect: Oeg In From Member
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_in_from_member.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_in_from_member_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Oeg In From Member: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5394,24 +5420,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.size = 8
 -- Parse: Oeg Out Time To Me
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.parse = TvbRange.le_uint64
 
--- Display: Oeg Out Time To Me
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oeg Out Time To Me: No Value"
-  end
-
-  return "Oeg Out Time To Me: "..value
-end
-
 -- Dissect: Oeg Out Time To Me
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_time_to_me.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_time_to_me_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Oeg Out Time To Me: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5427,19 +5455,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.size = 8
 -- Parse: Oeg Out To Member
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.parse = TvbRange.le_uint64
 
--- Display: Oeg Out To Member
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.display = function(value)
-  return "Oeg Out To Member: "..value
-end
-
 -- Dissect: Oeg Out To Member
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5455,24 +5483,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.size = 8
 -- Parse: Oeg Out To Member Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.parse = TvbRange.le_uint64
 
--- Display: Oeg Out To Member Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oeg Out To Member Optional: No Value"
-  end
-
-  return "Oeg Out To Member Optional: "..value
-end
-
 -- Dissect: Oeg Out To Member Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.oeg_out_to_member_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.oeg_out_to_member_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Oeg Out To Member Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5844,7 +5874,11 @@ euronext_optiq_orderentrygateway_sbe_v4_5.order_expiration_time.display = functi
     return "Order Expiration Time: No Value"
   end
 
-  return "Order Expiration Time: "..value
+  local hour = math.floor(value / 10000)
+  local minute = math.floor(value / 100) % 100
+  local second = value % 100
+
+  return string.format("Order Expiration Time: %02d:%02d:%02d", hour, minute, second)
 end
 
 -- Dissect: Order Expiration Time
@@ -7478,24 +7512,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.size = 8
 -- Parse: Sending Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.parse = TvbRange.le_uint64
 
--- Display: Sending Time Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Sending Time Optional: No Value"
-  end
-
-  return "Sending Time Optional: "..value
-end
-
 -- Dissect: Sending Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.sending_time_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.sending_time_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Sending Time Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -8562,19 +8598,19 @@ euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.size = 8
 -- Parse: Trade Time
 euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.parse = TvbRange.le_uint64
 
--- Display: Trade Time
-euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.display = function(value)
-  return "Trade Time: "..value
-end
-
 -- Dissect: Trade Time
 euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -8590,24 +8626,26 @@ euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.size = 8
 -- Parse: Trade Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.parse = TvbRange.le_uint64
 
--- Display: Trade Time Optional
-euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Trade Time Optional: No Value"
-  end
-
-  return "Trade Time Optional: "..value
-end
-
 -- Dissect: Trade Time Optional
 euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.size
   local range = buffer(offset, length)
   local value = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.parse(range)
-  local display = euronext_optiq_orderentrygateway_sbe_v4_5.trade_time_optional.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional
+  if euronext_optiq_orderentrygateway_sbe_v4_5.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v4_5.fields.trade_time_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: keeps the field's type, reads as its name
+    local item = tree.add(parent, field, range, NSTime.new(0, 0))
+    item:set_text("Trade Time Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

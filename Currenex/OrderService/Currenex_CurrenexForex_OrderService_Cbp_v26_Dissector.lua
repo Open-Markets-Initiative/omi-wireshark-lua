@@ -67,16 +67,20 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.reason = ProtoField.new("
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.reason_code = ProtoField.new("Reason Code", "currenex.currenexforex.orderservice.cbp.v26.reasoncode", ftypes.STRING)
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.sequence_number = ProtoField.new("Sequence Number", "currenex.currenexforex.orderservice.cbp.v26.sequencenumber", ftypes.UINT32, nil, nil, nil, "Directional session based sequence number")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.session_id = ProtoField.new("Session Id", "currenex.currenexforex.orderservice.cbp.v26.sessionid", ftypes.INT32, nil, nil, nil, "Unique session ID assigned by server")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date = ProtoField.new("Settle Date", "currenex.currenexforex.orderservice.cbp.v26.settledate", ftypes.INT64, nil, nil, nil, "Settlement timestamp ms")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date = ProtoField.new("Settlement Date", "currenex.currenexforex.orderservice.cbp.v26.settlementdate", ftypes.INT64, nil, nil, nil, "Epoch ms settlement date")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date_utc = ProtoField.new("Settle Date", "currenex.currenexforex.orderservice.cbp.v26.settledate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Settlement timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date = ProtoField.new("Settle Date", "currenex.currenexforex.orderservice.cbp.v26.settledate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Settlement timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date_utc = ProtoField.new("Settlement Date", "currenex.currenexforex.orderservice.cbp.v26.settlementdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Epoch ms settlement date")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date = ProtoField.new("Settlement Date", "currenex.currenexforex.orderservice.cbp.v26.settlementdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Epoch ms settlement date")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.show_amt = ProtoField.new("Show Amt", "currenex.currenexforex.orderservice.cbp.v26.showamt", ftypes.DOUBLE, nil, nil, nil, "Displayed iceberg amount")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.side = ProtoField.new("Side", "currenex.currenexforex.orderservice.cbp.v26.side", ftypes.STRING, nil, nil, nil, "B=Buy,S=Sell")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.soh = ProtoField.new("Soh", "currenex.currenexforex.orderservice.cbp.v26.soh", ftypes.UINT8, nil, nil, nil, "Start of Currenex message")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.status = ProtoField.new("Status", "currenex.currenexforex.orderservice.cbp.v26.status", ftypes.STRING, nil, nil, nil, "P=Replaced,C=Cancelled,R=Rejected")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.timestamp = ProtoField.new("Timestamp", "currenex.currenexforex.orderservice.cbp.v26.timestamp", ftypes.UINT32, nil, nil, nil, "Time in milliseconds since midnight GMT")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date = ProtoField.new("Trade Date", "currenex.currenexforex.orderservice.cbp.v26.tradedate", ftypes.INT64, nil, nil, nil, "Trade date timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date_utc = ProtoField.new("Trade Date", "currenex.currenexforex.orderservice.cbp.v26.tradedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Trade date timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date = ProtoField.new("Trade Date", "currenex.currenexforex.orderservice.cbp.v26.tradedate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Trade date timestamp ms")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_link_id = ProtoField.new("Trade Link Id", "currenex.currenexforex.orderservice.cbp.v26.tradelinkid", ftypes.INT32, nil, nil, nil, "Link between pending fill and trade")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time = ProtoField.new("Transact Time", "currenex.currenexforex.orderservice.cbp.v26.transacttime", ftypes.INT64, nil, nil, nil, "Transaction timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time_utc = ProtoField.new("Transact Time", "currenex.currenexforex.orderservice.cbp.v26.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Transaction timestamp ms")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time = ProtoField.new("Transact Time", "currenex.currenexforex.orderservice.cbp.v26.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Transaction timestamp ms")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.type_ = ProtoField.new("Type", "currenex.currenexforex.orderservice.cbp.v26.type", ftypes.INT16)
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.user_id = ProtoField.new("User Id", "currenex.currenexforex.orderservice.cbp.v26.userid", ftypes.STRING, nil, nil, nil, "User session login id")
 
@@ -113,6 +117,22 @@ omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.
 omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
+-- Currenex CurrenexForex OrderService Cbp 26 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "Raw", 0 },
+  { 2, "Time of Day", 1 },
+  { 3, "DateTime Local", 2 },
+  { 4, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+currenex_currenexforex_orderservice_cbp_v26.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
 -- Declare Dissection Options
 -----------------------------------------------------------------------
 
@@ -128,6 +148,8 @@ omi_currenex_currenexforex_orderservice_cbp_v26.prefs.show_structs = Pref.bool("
 omi_currenex_currenexforex_orderservice_cbp_v26.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_currenex_currenexforex_orderservice_cbp_v26.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 
+omi_currenex_currenexforex_orderservice_cbp_v26.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
 -- Handle changed preferences
 function omi_currenex_currenexforex_orderservice_cbp_v26.prefs_changed()
 
@@ -140,6 +162,9 @@ function omi_currenex_currenexforex_orderservice_cbp_v26.prefs_changed()
   end
   if show.structs ~= omi_currenex_currenexforex_orderservice_cbp_v26.prefs.show_structs then
     show.structs = omi_currenex_currenexforex_orderservice_cbp_v26.prefs.show_structs
+  end
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format ~= omi_currenex_currenexforex_orderservice_cbp_v26.prefs.timestamp_format then
+    currenex_currenexforex_orderservice_cbp_v26.timestamp_format = omi_currenex_currenexforex_orderservice_cbp_v26.prefs.timestamp_format
   end
 end
 
@@ -1223,19 +1248,19 @@ currenex_currenexforex_orderservice_cbp_v26.settle_date.size = 8
 -- Parse: Settle Date
 currenex_currenexforex_orderservice_cbp_v26.settle_date.parse = TvbRange.int64
 
--- Display: Settle Date
-currenex_currenexforex_orderservice_cbp_v26.settle_date.display = function(value)
-  return "Settle Date: "..value
-end
-
 -- Dissect: Settle Date
 currenex_currenexforex_orderservice_cbp_v26.settle_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.settle_date.size
   local range = buffer(offset, length)
   local value = currenex_currenexforex_orderservice_cbp_v26.settle_date.parse(range)
-  local display = currenex_currenexforex_orderservice_cbp_v26.settle_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 3 then field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1251,19 +1276,19 @@ currenex_currenexforex_orderservice_cbp_v26.settlement_date.size = 8
 -- Parse: Settlement Date
 currenex_currenexforex_orderservice_cbp_v26.settlement_date.parse = TvbRange.int64
 
--- Display: Settlement Date
-currenex_currenexforex_orderservice_cbp_v26.settlement_date.display = function(value)
-  return "Settlement Date: "..value
-end
-
 -- Dissect: Settlement Date
 currenex_currenexforex_orderservice_cbp_v26.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.settlement_date.size
   local range = buffer(offset, length)
   local value = currenex_currenexforex_orderservice_cbp_v26.settlement_date.parse(range)
-  local display = currenex_currenexforex_orderservice_cbp_v26.settlement_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 3 then field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1442,8 +1467,32 @@ currenex_currenexforex_orderservice_cbp_v26.timestamp.size = 4
 currenex_currenexforex_orderservice_cbp_v26.timestamp.parse = TvbRange.uint
 
 -- Display: Timestamp
-currenex_currenexforex_orderservice_cbp_v26.timestamp.display = function(value)
-  return "Timestamp: "..value
+currenex_currenexforex_orderservice_cbp_v26.timestamp.display = function(value, buffer, offset, packet, parent)
+  -- Raw display mode
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 0 then
+    return "Timestamp: "..value
+  end
+
+  -- Parse milliseconds since midnight
+  local seconds = math.floor(value / 1000)
+  local milliseconds = value % 1000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      local format = currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Timestamp: "..os.date(format, settled + seconds)..string.format("%03d", milliseconds)
+    end
+  end
+
+  -- Time of day mode
+  return "Timestamp: "..os.date("!%H:%M:%S.", seconds)..string.format("%03d", milliseconds)
 end
 
 -- Dissect: Timestamp
@@ -1469,19 +1518,19 @@ currenex_currenexforex_orderservice_cbp_v26.trade_date.size = 8
 -- Parse: Trade Date
 currenex_currenexforex_orderservice_cbp_v26.trade_date.parse = TvbRange.int64
 
--- Display: Trade Date
-currenex_currenexforex_orderservice_cbp_v26.trade_date.display = function(value)
-  return "Trade Date: "..value
-end
-
 -- Dissect: Trade Date
 currenex_currenexforex_orderservice_cbp_v26.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.trade_date.size
   local range = buffer(offset, length)
   local value = currenex_currenexforex_orderservice_cbp_v26.trade_date.parse(range)
-  local display = currenex_currenexforex_orderservice_cbp_v26.trade_date.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 3 then field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1525,19 +1574,19 @@ currenex_currenexforex_orderservice_cbp_v26.transact_time.size = 8
 -- Parse: Transact Time
 currenex_currenexforex_orderservice_cbp_v26.transact_time.parse = TvbRange.int64
 
--- Display: Transact Time
-currenex_currenexforex_orderservice_cbp_v26.transact_time.display = function(value)
-  return "Transact Time: "..value
-end
-
 -- Dissect: Transact Time
 currenex_currenexforex_orderservice_cbp_v26.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.transact_time.size
   local range = buffer(offset, length)
   local value = currenex_currenexforex_orderservice_cbp_v26.transact_time.parse(range)
-  local display = currenex_currenexforex_orderservice_cbp_v26.transact_time.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time
+  if currenex_currenexforex_orderservice_cbp_v26.timestamp_format == 3 then field = omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
