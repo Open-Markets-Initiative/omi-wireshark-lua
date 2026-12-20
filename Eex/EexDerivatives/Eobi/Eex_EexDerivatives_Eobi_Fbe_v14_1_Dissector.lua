@@ -4852,10 +4852,10 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_style.display = function(value)
     return "Trading Style: Regular (1)"
   end
   if value == 2 then
-    return "Trading Style: Trftac (2)"
+    return "Trading Style: Trf Tac (2)"
   end
   if value == 3 then
-    return "Trading Style: Trftam (3)"
+    return "Trading Style: Trf Tam (3)"
   end
   if value == 4 then
     return "Trading Style: Moc (4)"

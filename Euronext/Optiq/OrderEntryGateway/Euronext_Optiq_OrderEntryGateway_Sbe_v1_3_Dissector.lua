@@ -122,6 +122,7 @@ omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.first_trade_price = ProtoFi
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.frame = ProtoField.new("Frame", "euronext.optiq.orderentrygateway.sbe.v1.3.frame", ftypes.UINT16, nil, nil, nil, "Total bytes of packet including this header")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text = ProtoField.new("Free Text", "euronext.optiq.orderentrygateway.sbe.v1.3.freetext", ftypes.STRING, nil, nil, nil, "freeText")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_cross = ProtoField.new("Free Text Cross", "euronext.optiq.orderentrygateway.sbe.v1.3.freetextcross", ftypes.STRING, nil, nil, nil, "freeTextCross")
+omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_group = ProtoField.new("Free Text Group", "euronext.optiq.orderentrygateway.sbe.v1.3.freetextgroup", ftypes.STRING, nil, nil, nil, "FreeTextSection")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_groups = ProtoField.new("Free Text Groups", "euronext.optiq.orderentrygateway.sbe.v1.3.freetextgroups", ftypes.STRING, nil, nil, nil, "FreeTextSection Block")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.gross_trade_amount = ProtoField.new("Gross Trade Amount", "euronext.optiq.orderentrygateway.sbe.v1.3.grosstradeamount", ftypes.INT64, nil, nil, nil, "grossTradeAmount")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.group_size_encoding = ProtoField.new("Group Size Encoding", "euronext.optiq.orderentrygateway.sbe.v1.3.groupsizeencoding", ftypes.STRING, nil, nil, nil, "groupSizeEncoding")
@@ -175,7 +176,6 @@ omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.miscellaneous_fee_amount = 
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.msg_seq_num = ProtoField.new("Msg Seq Num", "euronext.optiq.orderentrygateway.sbe.v1.3.msgseqnum", ftypes.UINT32, nil, nil, nil, "msgSeqNum")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.nav_trade_expressed_in_bps = ProtoField.new("Nav Trade Expressed In Bps", "euronext.optiq.orderentrygateway.sbe.v1.3.navtradeexpressedinbps", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "NAVTradeExpressedInBps")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.nav_trade_expressed_in_price_currency = ProtoField.new("Nav Trade Expressed In Price Currency", "euronext.optiq.orderentrygateway.sbe.v1.3.navtradeexpressedinpricecurrency", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "NAVTradeExpressedInPriceCurrency")
-omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.new_order_message_free_text_section_group = ProtoField.new("New Order Message Free Text Section Group", "euronext.optiq.orderentrygateway.sbe.v1.3.newordermessagefreetextsectiongroup", ftypes.STRING, nil, nil, nil, "FreeTextSection")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.nliq = ProtoField.new("Nliq", "euronext.optiq.orderentrygateway.sbe.v1.3.nliq", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.non_executing_broker_short_code = ProtoField.new("Non Executing Broker Short Code", "euronext.optiq.orderentrygateway.sbe.v1.3.nonexecutingbrokershortcode", ftypes.INT32, nil, nil, nil, "nonExecutingBrokerShortCode")
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.num_in_group = ProtoField.new("Num In Group", "euronext.optiq.orderentrygateway.sbe.v1.3.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
@@ -363,9 +363,9 @@ omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.clearing_dataset_group_inde
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.collar_fields_group_index = ProtoField.new("Collar Fields Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.collarfieldsgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.fill_optional_field_group_index = ProtoField.new("Fill Optional Field Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.filloptionalfieldgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.fill_strategy_field_group_index = ProtoField.new("Fill Strategy Field Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.fillstrategyfieldgroupindex", ftypes.UINT16)
+omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_group_index = ProtoField.new("Free Text Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.freetextgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.instrument_synchronization_group_index = ProtoField.new("Instrument Synchronization Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.instrumentsynchronizationgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.mifid_short_codes_group_index = ProtoField.new("Mifid Short Codes Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.mifidshortcodesgroupindex", ftypes.UINT16)
-omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.new_order_message_free_text_section_group_index = ProtoField.new("New Order Message Free Text Section Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.newordermessagefreetextsectiongroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.order_clearing_fields_group_index = ProtoField.new("Order Clearing Fields Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.orderclearingfieldsgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.order_optional_fields_group_index = ProtoField.new("Order Optional Fields Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.orderoptionalfieldsgroupindex", ftypes.UINT16)
 omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.quote_acks_group_index = ProtoField.new("Quote Acks Group Index", "euronext.optiq.orderentrygateway.sbe.v1.3.quoteacksgroupindex", ftypes.UINT16)
@@ -780,9 +780,9 @@ euronext_optiq_orderentrygateway_sbe_v1_3.ack_type.labels = {
   [11] = "Ack Type: Rfq Ack (11)",
   [12] = "Ack Type: Bid Only Ack (12)",
   [13] = "Ack Type: Offer Only Ack (13)",
-  [14] = "Ack Type: Iceberg Transformedto Limit (14)",
+  [14] = "Ack Type: Iceberg Transformed To Limit (14)",
   [15] = "Ack Type: Ownership Request Ack (15)",
-  [16] = "Ack Type: Vfuvfc Triggered Ack (16)",
+  [16] = "Ack Type: Vfu Vfc Triggered Ack (16)",
   [17] = "Ack Type: Open Order Request Ack (17)",
 }
 
@@ -849,11 +849,11 @@ euronext_optiq_orderentrygateway_sbe_v1_3.afq_reason.parse = TvbRange.uint
 
 -- Display: Afq Reason
 euronext_optiq_orderentrygateway_sbe_v1_3.afq_reason.labels = {
-  [1] = "Afq Reason: Quotecancelledbythe Liquidity Provider (1)",
-  [2] = "Afq Reason: Quotecancelledby Market Control (2)",
-  [3] = "Afq Reason: Noquote Mminutesbeforeanuncrossing (3)",
-  [4] = "Afq Reason: Noquote Ssecondsbeforeanuncrossing (4)",
-  [5] = "Afq Reason: Quotecompletelymatched (5)",
+  [1] = "Afq Reason: Quote Cancelled By The Liquidity Provider (1)",
+  [2] = "Afq Reason: Quote Cancelled By Market Control (2)",
+  [3] = "Afq Reason: No Quote M Minutes Before An Uncrossing (3)",
+  [4] = "Afq Reason: No Quote S Seconds Before An Uncrossing (4)",
+  [5] = "Afq Reason: Quote Completely Matched (5)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.afq_reason.display = function(value)
@@ -1428,25 +1428,25 @@ euronext_optiq_orderentrygateway_sbe_v1_3.clearing_instruction.parse = TvbRange.
 -- Display: Clearing Instruction
 euronext_optiq_orderentrygateway_sbe_v1_3.clearing_instruction.display = function(value)
   if value == 0 then
-    return "Clearing Instruction: Processnormallyformerly Systematicposting (0)"
+    return "Clearing Instruction: Process Normally Formerly Systematic Posting (0)"
   end
   if value == 8 then
-    return "Clearing Instruction: Manualmode (8)"
+    return "Clearing Instruction: Manual Mode (8)"
   end
   if value == 9 then
-    return "Clearing Instruction: Automaticpostingmode (9)"
+    return "Clearing Instruction: Automatic Posting Mode (9)"
   end
   if value == 10 then
-    return "Clearing Instruction: Automaticgiveupmode (10)"
+    return "Clearing Instruction: Automatic Give Up Mode (10)"
   end
   if value == 4008 then
-    return "Clearing Instruction: Automaticandaccountauthorization (4008)"
+    return "Clearing Instruction: Automatic And Account Authorization (4008)"
   end
   if value == 4009 then
-    return "Clearing Instruction: Manualandaccountauthorization (4009)"
+    return "Clearing Instruction: Manual And Account Authorization (4009)"
   end
   if value == 4010 then
-    return "Clearing Instruction: Giveuptosinglefirm (4010)"
+    return "Clearing Instruction: Give Up To Single Firm (4010)"
   end
   if value == 65535 then
     return "Clearing Instruction: No Value"
@@ -1654,10 +1654,10 @@ euronext_optiq_orderentrygateway_sbe_v1_3.collar_rej_type.parse = TvbRange.uint
 -- Display: Collar Rej Type
 euronext_optiq_orderentrygateway_sbe_v1_3.collar_rej_type.display = function(value)
   if value == 1 then
-    return "Collar Rej Type: Lowdynamiccollar (1)"
+    return "Collar Rej Type: Low Dynamic Collar (1)"
   end
   if value == 2 then
-    return "Collar Rej Type: Highdynamiccollar (2)"
+    return "Collar Rej Type: High Dynamic Collar (2)"
   end
   if value == 255 then
     return "Collar Rej Type: No Value"
@@ -1831,18 +1831,18 @@ euronext_optiq_orderentrygateway_sbe_v1_3.declaration_status.parse = TvbRange.ui
 
 -- Display: Declaration Status
 euronext_optiq_orderentrygateway_sbe_v1_3.declaration_status.labels = {
-  [1] = "Declaration Status: New Waitingfor Counterparty Confirmation (1)",
-  [2] = "Declaration Status: Confirmedby Counterparty (2)",
-  [3] = "Declaration Status: Refusedby Counterparty (3)",
+  [1] = "Declaration Status: New Waiting For Counterparty Confirmation (1)",
+  [2] = "Declaration Status: Confirmed By Counterparty (2)",
+  [3] = "Declaration Status: Refused By Counterparty (3)",
   [4] = "Declaration Status: Pending Cancellation (4)",
   [5] = "Declaration Status: Cancelled (5)",
   [6] = "Declaration Status: Time Out (6)",
   [7] = "Declaration Status: Filled (7)",
   [8] = "Declaration Status: Restated (8)",
-  [9] = "Declaration Status: Expirationofapendingdeclaration (9)",
-  [10] = "Declaration Status: Eliminationofapendingdeclaration (10)",
-  [11] = "Declaration Status: Eliminationofaprematcheddeclarationfollowinga Ce (11)",
-  [12] = "Declaration Status: Eliminationofaprematcheddeclarationby Moc (12)",
+  [9] = "Declaration Status: Expiration Of A Pending Declaration (9)",
+  [10] = "Declaration Status: Elimination Of A Pending Declaration (10)",
+  [11] = "Declaration Status: Elimination Of A Prematched Declaration Following A Ce (11)",
+  [12] = "Declaration Status: Elimination Of A Prematched Declaration By Moc (12)",
   [13] = "Declaration Status: Pre Matched (13)",
 }
 
@@ -1908,13 +1908,13 @@ euronext_optiq_orderentrygateway_sbe_v1_3.emm.parse = TvbRange.uint
 
 -- Display: Emm
 euronext_optiq_orderentrygateway_sbe_v1_3.emm.labels = {
-  [1] = "Emm: Cashand Derivative Central Order Book (1)",
+  [1] = "Emm: Cash And Derivative Central Order Book (1)",
   [2] = "Emm: Nav Trading Facility (2)",
   [4] = "Emm: Derivatives Wholesales (4)",
-  [5] = "Emm: Cash On Exchange Offbook (5)",
-  [6] = "Emm: Euronextoffexchangetradereports (6)",
-  [7] = "Emm: Derivatives On Exchange Offbook (7)",
-  [8] = "Emm: Etfmtfnav Central Order Book (8)",
+  [5] = "Emm: Cash On Exchange Off Book (5)",
+  [6] = "Emm: Euronext Off Exchange Trade Reports (6)",
+  [7] = "Emm: Derivatives On Exchange Off Book (7)",
+  [8] = "Emm: Etf Mtf Nav Central Order Book (8)",
   [99] = "Emm: Not Applicable (99)",
 }
 
@@ -1948,7 +1948,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.emm_optional.parse = TvbRange.uint
 -- Display: Emm Optional
 euronext_optiq_orderentrygateway_sbe_v1_3.emm_optional.display = function(value)
   if value == 1 then
-    return "Emm Optional: Cashand Derivative Central Order Book (1)"
+    return "Emm Optional: Cash And Derivative Central Order Book (1)"
   end
   if value == 2 then
     return "Emm Optional: Nav Trading Facility (2)"
@@ -1957,16 +1957,16 @@ euronext_optiq_orderentrygateway_sbe_v1_3.emm_optional.display = function(value)
     return "Emm Optional: Derivatives Wholesales (4)"
   end
   if value == 5 then
-    return "Emm Optional: Cash On Exchange Offbook (5)"
+    return "Emm Optional: Cash On Exchange Off Book (5)"
   end
   if value == 6 then
-    return "Emm Optional: Euronextoffexchangetradereports (6)"
+    return "Emm Optional: Euronext Off Exchange Trade Reports (6)"
   end
   if value == 7 then
-    return "Emm Optional: Derivatives On Exchange Offbook (7)"
+    return "Emm Optional: Derivatives On Exchange Off Book (7)"
   end
   if value == 8 then
-    return "Emm Optional: Etfmtfnav Central Order Book (8)"
+    return "Emm Optional: Etf Mtf Nav Central Order Book (8)"
   end
   if value == 99 then
     return "Emm Optional: Not Applicable (99)"
@@ -2636,8 +2636,8 @@ euronext_optiq_orderentrygateway_sbe_v1_3.guarantee_flag.parse = TvbRange.uint
 
 -- Display: Guarantee Flag
 euronext_optiq_orderentrygateway_sbe_v1_3.guarantee_flag.labels = {
-  [1] = "Guarantee Flag: Clearedbutnot Guaranteed (1)",
-  [2] = "Guarantee Flag: Clearedand Guaranteed (2)",
+  [1] = "Guarantee Flag: Cleared But Not Guaranteed (1)",
+  [2] = "Guarantee Flag: Cleared And Guaranteed (2)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.guarantee_flag.display = function(value)
@@ -2670,10 +2670,10 @@ euronext_optiq_orderentrygateway_sbe_v1_3.guarantee_flag_optional.parse = TvbRan
 -- Display: Guarantee Flag Optional
 euronext_optiq_orderentrygateway_sbe_v1_3.guarantee_flag_optional.display = function(value)
   if value == 1 then
-    return "Guarantee Flag Optional: Clearedbutnot Guaranteed (1)"
+    return "Guarantee Flag Optional: Cleared But Not Guaranteed (1)"
   end
   if value == 2 then
-    return "Guarantee Flag Optional: Clearedand Guaranteed (2)"
+    return "Guarantee Flag Optional: Cleared And Guaranteed (2)"
   end
   if value == 255 then
     return "Guarantee Flag Optional: No Value"
@@ -2819,22 +2819,22 @@ euronext_optiq_orderentrygateway_sbe_v1_3.kill_reason.parse = TvbRange.le_uint
 
 -- Display: Kill Reason
 euronext_optiq_orderentrygateway_sbe_v1_3.kill_reason.labels = {
-  [1] = "Kill Reason: Order Cancelledby Client (1)",
+  [1] = "Kill Reason: Order Cancelled By Client (1)",
   [2] = "Kill Reason: Order Expired (2)",
-  [3] = "Kill Reason: Order Cancelledby Market Operations (3)",
-  [4] = "Kill Reason: Order Eliminateddueto Corporate Event (4)",
-  [5] = "Kill Reason: Doneforday (5)",
-  [6] = "Kill Reason: Cancelled Mt Linanempty Order Book (6)",
-  [7] = "Kill Reason: Cancelledby Stp (7)",
-  [8] = "Kill Reason: Remainingquantitykilled Ioc (8)",
-  [9] = "Kill Reason: Beginningof Pako Period (9)",
-  [11] = "Kill Reason: Order Cancelleddueto Cancel On Disconnect Mechanism (11)",
-  [12] = "Kill Reason: Rf Qexpired (12)",
-  [13] = "Kill Reason: Rf Qpartiallyorfullymatchedwithothercounterparts (13)",
-  [14] = "Kill Reason: Rf Qcancelledbytheissuer (14)",
-  [15] = "Kill Reason: Rfq Notmatchedduetoissuerordersfeatures (15)",
-  [16] = "Kill Reason: Quotecancelleddueto Knock Out (16)",
-  [17] = "Kill Reason: Ordercancelledduetoa Killcommand (17)",
+  [3] = "Kill Reason: Order Cancelled By Market Operations (3)",
+  [4] = "Kill Reason: Order Eliminated Due To Corporate Event (4)",
+  [5] = "Kill Reason: Done For Day (5)",
+  [6] = "Kill Reason: Cancelled Mtl In An Empty Order Book (6)",
+  [7] = "Kill Reason: Cancelled By Stp (7)",
+  [8] = "Kill Reason: Remaining Quantity Killed Ioc (8)",
+  [9] = "Kill Reason: Beginning Of Pako Period (9)",
+  [11] = "Kill Reason: Order Cancelled Due To Cancel On Disconnect Mechanism (11)",
+  [12] = "Kill Reason: Rfq Expired (12)",
+  [13] = "Kill Reason: Rfq Partially Or Fully Matched With Other Counterparts (13)",
+  [14] = "Kill Reason: Rfq Cancelled By The Issuer (14)",
+  [15] = "Kill Reason: Rfq Not Matched Due To Issuer Orders Features (15)",
+  [16] = "Kill Reason: Quote Cancelled Due To Knock Out (16)",
+  [17] = "Kill Reason: Order Cancelled Due To A Kill Command (17)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.kill_reason.display = function(value)
@@ -3206,10 +3206,10 @@ euronext_optiq_orderentrygateway_sbe_v1_3.log_out_reason_code.parse = TvbRange.u
 euronext_optiq_orderentrygateway_sbe_v1_3.log_out_reason_code.labels = {
   [0] = "Log Out Reason Code: Regular Logout (0)",
   [1] = "Log Out Reason Code: End Of Day (1)",
-  [2] = "Log Out Reason Code: Toomanyunknownmessages (2)",
-  [3] = "Log Out Reason Code: Excessive Numberof Messages (3)",
-  [4] = "Log Out Reason Code: Excessive Amountof Datain Bytes (4)",
-  [5] = "Log Out Reason Code: Excessive Numberof Messages Amountof Datain Bytes (5)",
+  [2] = "Log Out Reason Code: Too Many Unknown Messages (2)",
+  [3] = "Log Out Reason Code: Excessive Number Of Messages (3)",
+  [4] = "Log Out Reason Code: Excessive Amount Of Data In Bytes (4)",
+  [5] = "Log Out Reason Code: Excessive Number Of Messages Amount Of Data In Bytes (5)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.log_out_reason_code.display = function(value)
@@ -3303,12 +3303,12 @@ euronext_optiq_orderentrygateway_sbe_v1_3.logon_reject_code.parse = TvbRange.uin
 -- Display: Logon Reject Code
 euronext_optiq_orderentrygateway_sbe_v1_3.logon_reject_code.labels = {
   [1] = "Logon Reject Code: Unknown Connection Identifier (1)",
-  [2] = "Logon Reject Code: Systemunavailable (2)",
-  [3] = "Logon Reject Code: Invalidsequencenumber (3)",
-  [4] = "Logon Reject Code: Clientsessionalreadyloggedon (4)",
-  [5] = "Logon Reject Code: Clientsessiondisabled (5)",
+  [2] = "Logon Reject Code: System Unavailable (2)",
+  [3] = "Logon Reject Code: Invalid Sequence Number (3)",
+  [4] = "Logon Reject Code: Client Session Already Logged On (4)",
+  [5] = "Logon Reject Code: Client Session Disabled (5)",
   [6] = "Logon Reject Code: Invalid Queueing Indicator (6)",
-  [7] = "Logon Reject Code: Invalid Logonformat (7)",
+  [7] = "Logon Reject Code: Invalid Logon Format (7)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.logon_reject_code.display = function(value)
@@ -3376,7 +3376,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.lp_role.parse = TvbRange.uint
 
 -- Display: Lp Role
 euronext_optiq_orderentrygateway_sbe_v1_3.lp_role.labels = {
-  [1] = "Lp Role: Liquidity Provideror Market Maker (1)",
+  [1] = "Lp Role: Liquidity Provider Or Market Maker (1)",
   [3] = "Lp Role: Retail Liquidity Provider (3)",
 }
 
@@ -3410,7 +3410,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.lp_role_optional.parse = TvbRange.uint
 -- Display: Lp Role Optional
 euronext_optiq_orderentrygateway_sbe_v1_3.lp_role_optional.display = function(value)
   if value == 1 then
-    return "Lp Role Optional: Liquidity Provideror Market Maker (1)"
+    return "Lp Role Optional: Liquidity Provider Or Market Maker (1)"
   end
   if value == 3 then
     return "Lp Role Optional: Retail Liquidity Provider (3)"
@@ -4116,11 +4116,11 @@ euronext_optiq_orderentrygateway_sbe_v1_3.operation_type.parse = TvbRange.uint
 
 -- Display: Operation Type
 euronext_optiq_orderentrygateway_sbe_v1_3.operation_type.labels = {
-  [1] = "Operation Type: Declarationofatradeoutsidethebook (1)",
-  [4] = "Operation Type: Fundorderquantity (4)",
-  [5] = "Operation Type: Declarationofa Vwa Ptransaction (5)",
-  [6] = "Operation Type: Fundordercashamount (6)",
-  [7] = "Operation Type: Declarationofatradeona Secondarylistingplace (7)",
+  [1] = "Operation Type: Declaration Of A Trade Outside The Book (1)",
+  [4] = "Operation Type: Fund Order Quantity (4)",
+  [5] = "Operation Type: Declaration Of A Vwap Transaction (5)",
+  [6] = "Operation Type: Fund Order Cash Amount (6)",
+  [7] = "Operation Type: Declaration Of A Trade On A Secondary Listing Place (7)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.operation_type.display = function(value)
@@ -4450,10 +4450,10 @@ euronext_optiq_orderentrygateway_sbe_v1_3.order_type.parse = TvbRange.uint
 euronext_optiq_orderentrygateway_sbe_v1_3.order_type.labels = {
   [1] = "Order Type: Market (1)",
   [2] = "Order Type: Limit (2)",
-  [3] = "Order Type: Stopmarketor Stopmarketonquote (3)",
-  [4] = "Order Type: Stoplimitor Stoplimitonquote (4)",
+  [3] = "Order Type: Stop Market Or Stop Market On Quote (3)",
+  [4] = "Order Type: Stop Limit Or Stop Limit On Quote (4)",
   [5] = "Order Type: Primary Peg (5)",
-  [6] = "Order Type: Markettolimit (6)",
+  [6] = "Order Type: Market To Limit (6)",
   [7] = "Order Type: Market Peg (7)",
   [8] = "Order Type: Mid Point Peg (8)",
   [9] = "Order Type: Average Price (9)",
@@ -4696,22 +4696,22 @@ euronext_optiq_orderentrygateway_sbe_v1_3.pre_matching_type.parse = TvbRange.uin
 -- Display: Pre Matching Type
 euronext_optiq_orderentrygateway_sbe_v1_3.pre_matching_type.display = function(value)
   if value == 1 then
-    return "Pre Matching Type: Notprematched (1)"
+    return "Pre Matching Type: Not Prematched (1)"
   end
   if value == 2 then
-    return "Pre Matching Type: Prematchedforthenextfixing (2)"
+    return "Pre Matching Type: Prematched For The Next Fixing (2)"
   end
   if value == 3 then
-    return "Pre Matching Type: Prematchedforthesecondnextfixing (3)"
+    return "Pre Matching Type: Prematched For The Second Next Fixing (3)"
   end
   if value == 4 then
-    return "Pre Matching Type: Prematchedforthethirdnextfixing (4)"
+    return "Pre Matching Type: Prematched For The Third Next Fixing (4)"
   end
   if value == 5 then
-    return "Pre Matching Type: Prematchedforthefourthnextfixing (5)"
+    return "Pre Matching Type: Prematched For The Fourth Next Fixing (5)"
   end
   if value == 6 then
-    return "Pre Matching Type: Prematchedforthefifthnextfixing (6)"
+    return "Pre Matching Type: Prematched For The Fifth Next Fixing (6)"
   end
   if value == 255 then
     return "Pre Matching Type: No Value"
@@ -5054,7 +5054,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.recipient_type.parse = TvbRange.uint
 -- Display: Recipient Type
 euronext_optiq_orderentrygateway_sbe_v1_3.recipient_type.labels = {
   [1] = "Recipient Type: Rfq Issuer (1)",
-  [2] = "Recipient Type: Rf Qrecipient Lp (2)",
+  [2] = "Recipient Type: Rfq Recipient Lp (2)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.recipient_type.display = function(value)
@@ -5242,9 +5242,9 @@ euronext_optiq_orderentrygateway_sbe_v1_3.rfq_update_type.parse = TvbRange.uint
 -- Display: Rfq Update Type
 euronext_optiq_orderentrygateway_sbe_v1_3.rfq_update_type.labels = {
   [1] = "Rfq Update Type: New (1)",
-  [2] = "Rfq Update Type: Cancelledbythe Rf Qissuer (2)",
+  [2] = "Rfq Update Type: Cancelled By The Rfq Issuer (2)",
   [3] = "Rfq Update Type: Expired (3)",
-  [4] = "Rfq Update Type: Partiallyor Fully Matched (4)",
+  [4] = "Rfq Update Type: Partially Or Fully Matched (4)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.rfq_update_type.display = function(value)
@@ -5728,7 +5728,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.stop_triggered_time_in_force.display =
     return "Stop Triggered Time In Force: Good Till Cancel (1)"
   end
   if value == 6 then
-    return "Stop Triggered Time In Force: Goodtill Date (6)"
+    return "Stop Triggered Time In Force: Good Till Date (6)"
   end
   if value == 255 then
     return "Stop Triggered Time In Force: No Value"
@@ -5857,19 +5857,19 @@ euronext_optiq_orderentrygateway_sbe_v1_3.technical_origin.parse = TvbRange.uint
 -- Display: Technical Origin
 euronext_optiq_orderentrygateway_sbe_v1_3.technical_origin.display = function(value)
   if value == 1 then
-    return "Technical Origin: Indextradingarbitrage (1)"
+    return "Technical Origin: Index Trading Arbitrage (1)"
   end
   if value == 2 then
-    return "Technical Origin: Portfoliostrategy (2)"
+    return "Technical Origin: Portfolio Strategy (2)"
   end
   if value == 3 then
-    return "Technical Origin: Unwindorder (3)"
+    return "Technical Origin: Unwind Order (3)"
   end
   if value == 4 then
-    return "Technical Origin: Otherordersdefault (4)"
+    return "Technical Origin: Other Orders Default (4)"
   end
   if value == 5 then
-    return "Technical Origin: Crossmargining (5)"
+    return "Technical Origin: Cross Margining (5)"
   end
   if value == 255 then
     return "Technical Origin: No Value"
@@ -5976,13 +5976,13 @@ euronext_optiq_orderentrygateway_sbe_v1_3.time_in_force.parse = TvbRange.uint
 euronext_optiq_orderentrygateway_sbe_v1_3.time_in_force.labels = {
   [0] = "Time In Force: Day (0)",
   [1] = "Time In Force: Good Till Cancel (1)",
-  [2] = "Time In Force: Validfor Uncrossing (2)",
-  [3] = "Time In Force: Immediateor Cancel (3)",
-  [4] = "Time In Force: Fillor Kill (4)",
-  [5] = "Time In Force: Goodtill Time (5)",
-  [6] = "Time In Force: Goodtill Date (6)",
-  [7] = "Time In Force: Validfor Closing Uncrossing (7)",
-  [8] = "Time In Force: Validfor Session (8)",
+  [2] = "Time In Force: Valid For Uncrossing (2)",
+  [3] = "Time In Force: Immediate Or Cancel (3)",
+  [4] = "Time In Force: Fill Or Kill (4)",
+  [5] = "Time In Force: Good Till Time (5)",
+  [6] = "Time In Force: Good Till Date (6)",
+  [7] = "Time In Force: Valid For Closing Uncrossing (7)",
+  [8] = "Time In Force: Valid For Session (8)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.time_in_force.display = function(value)
@@ -6106,16 +6106,16 @@ euronext_optiq_orderentrygateway_sbe_v1_3.trade_type.parse = TvbRange.uint
 -- Display: Trade Type
 euronext_optiq_orderentrygateway_sbe_v1_3.trade_type.labels = {
   [1] = "Trade Type: Conventional Trade (1)",
-  [2] = "Trade Type: Largein Scale Li S Trade (2)",
+  [2] = "Trade Type: Large In Scale Lis Trade (2)",
   [3] = "Trade Type: Basis Trade (3)",
-  [4] = "Trade Type: Largein Scale Li S Package Trade (4)",
+  [4] = "Trade Type: Large In Scale Lis Package Trade (4)",
   [5] = "Trade Type: Guaranteed Cross Trade (5)",
   [6] = "Trade Type: Against Actual Trade (6)",
   [7] = "Trade Type: Asset Allocation Trade (7)",
-  [9] = "Trade Type: Exchangefor Swap Trade (9)",
-  [10] = "Trade Type: Exchangefor Physical Trade Cash Leg (10)",
+  [9] = "Trade Type: Exchange For Swap Trade (9)",
+  [10] = "Trade Type: Exchange For Physical Trade Cash Leg (10)",
   [11] = "Trade Type: Strategy Leg Conventional Trade (11)",
-  [12] = "Trade Type: Strategy Leg Largein Scale Li S Trade (12)",
+  [12] = "Trade Type: Strategy Leg Large In Scale Lis Trade (12)",
   [13] = "Trade Type: Strategy Leg Basis Trade (13)",
   [14] = "Trade Type: Strategy Leg Guaranteed Cross Trade (14)",
   [15] = "Trade Type: Strategy Leg Against Actual Trade (15)",
@@ -6125,22 +6125,22 @@ euronext_optiq_orderentrygateway_sbe_v1_3.trade_type.labels = {
   [20] = "Trade Type: Bo B Trade (20)",
   [22] = "Trade Type: Atom X Trade (22)",
   [24] = "Trade Type: Trade Cancellation (24)",
-  [25] = "Trade Type: Outof Market Trade (25)",
+  [25] = "Trade Type: Out Of Market Trade (25)",
   [26] = "Trade Type: Delta Neutral Trade Underlying Cash Leg (26)",
   [27] = "Trade Type: Market Vwap Operation Trade (27)",
   [28] = "Trade Type: Euronext Fund Service Trade (28)",
   [29] = "Trade Type: Secondary Listing Trade (29)",
-  [30] = "Trade Type: Requestfor Cross Trade (30)",
-  [31] = "Trade Type: Requestforcrossstrategy Leg Trade (31)",
+  [30] = "Trade Type: Request For Cross Trade (30)",
+  [31] = "Trade Type: Request For Cross Strategy Leg Trade (31)",
   [32] = "Trade Type: Trade Publication (32)",
   [33] = "Trade Type: Dark Trade (33)",
   [34] = "Trade Type: Delta Neutral Trade Underlying Future Leg (34)",
   [36] = "Trade Type: Total Traded Volume (36)",
-  [37] = "Trade Type: Etfmtfnav Tradepriceinbp (37)",
-  [38] = "Trade Type: Etfmtfnav Dark Tradepriceinbp (38)",
-  [39] = "Trade Type: Guaranteed Cross Negotiateddeal Nliq (39)",
-  [40] = "Trade Type: Guaranteed Cross Negotiateddeal Oilq (40)",
-  [41] = "Trade Type: Largein Scale Trade (41)",
+  [37] = "Trade Type: Etf Mtf Nav Trade Price In Bp (37)",
+  [38] = "Trade Type: Etf Mtf Nav Dark Trade Price In Bp (38)",
+  [39] = "Trade Type: Guaranteed Cross Negotiated Deal Nliq (39)",
+  [40] = "Trade Type: Guaranteed Cross Negotiated Deal Oilq (40)",
+  [41] = "Trade Type: Large In Scale Trade (41)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.trade_type.display = function(value)
@@ -6172,9 +6172,9 @@ euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity.parse = TvbRange.uint
 
 -- Display: Trading Capacity
 euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity.labels = {
-  [1] = "Trading Capacity: Dealingonownaccount (1)",
-  [2] = "Trading Capacity: Matchedprincipal (2)",
-  [3] = "Trading Capacity: Anyothercapacity (3)",
+  [1] = "Trading Capacity: Dealing On Own Account (1)",
+  [2] = "Trading Capacity: Matched Principal (2)",
+  [3] = "Trading Capacity: Any Other Capacity (3)",
 }
 
 euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity.display = function(value)
@@ -6207,13 +6207,13 @@ euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity_cross.parse = TvbRang
 -- Display: Trading Capacity Cross
 euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity_cross.display = function(value)
   if value == 1 then
-    return "Trading Capacity Cross: Dealingonownaccount (1)"
+    return "Trading Capacity Cross: Dealing On Own Account (1)"
   end
   if value == 2 then
-    return "Trading Capacity Cross: Matchedprincipal (2)"
+    return "Trading Capacity Cross: Matched Principal (2)"
   end
   if value == 3 then
-    return "Trading Capacity Cross: Anyothercapacity (3)"
+    return "Trading Capacity Cross: Any Other Capacity (3)"
   end
   if value == 255 then
     return "Trading Capacity Cross: No Value"
@@ -6248,13 +6248,13 @@ euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity_optional.parse = TvbR
 -- Display: Trading Capacity Optional
 euronext_optiq_orderentrygateway_sbe_v1_3.trading_capacity_optional.display = function(value)
   if value == 1 then
-    return "Trading Capacity Optional: Dealingonownaccount (1)"
+    return "Trading Capacity Optional: Dealing On Own Account (1)"
   end
   if value == 2 then
-    return "Trading Capacity Optional: Matchedprincipal (2)"
+    return "Trading Capacity Optional: Matched Principal (2)"
   end
   if value == 3 then
-    return "Trading Capacity Optional: Anyothercapacity (3)"
+    return "Trading Capacity Optional: Any Other Capacity (3)"
   end
   if value == 255 then
     return "Trading Capacity Optional: No Value"
@@ -6295,7 +6295,7 @@ euronext_optiq_orderentrygateway_sbe_v1_3.transaction_price_type.display = funct
     return "Transaction Price Type: Non Price Forming Trade (2)"
   end
   if value == 3 then
-    return "Transaction Price Type: Trade Not Contributingto Price Discovery Process (3)"
+    return "Transaction Price Type: Trade Not Contributing To Price Discovery Process (3)"
   end
   if value == 4 then
     return "Transaction Price Type: Dark Trade (4)"
@@ -10689,26 +10689,26 @@ euronext_optiq_orderentrygateway_sbe_v1_3.cancel_replace_optional_field_groups.d
 end
 
 -----------------------------------------------------------------------
--- New Order Message Free Text Section Group: FreeTextSection
+-- Free Text Group: FreeTextSection
 
-euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group = {}
+euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group = {}
 
--- Size: New Order Message Free Text Section Group
-euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.size =
+-- Size: Free Text Group
+euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.size =
   euronext_optiq_orderentrygateway_sbe_v1_3.free_text.size
 
--- Display: New Order Message Free Text Section Group
-euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.display = function(packet, parent, length)
+-- Display: Free Text Group
+euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order Message Free Text Section Group
-euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.fields = function(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
+-- Dissect Fields: Free Text Group
+euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.fields = function(buffer, offset, packet, parent, free_text_group_index)
   local index = offset
 
-  -- Implicit New Order Message Free Text Section Group Index
-  if new_order_message_free_text_section_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.new_order_message_free_text_section_group_index, new_order_message_free_text_section_group_index)
+  -- Implicit Free Text Group Index
+  if free_text_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_group_index, free_text_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10718,21 +10718,21 @@ euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_gr
   return index
 end
 
--- Dissect: New Order Message Free Text Section Group
-euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.dissect = function(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
+-- Dissect: Free Text Group
+euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.dissect = function(buffer, offset, packet, parent, free_text_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.new_order_message_free_text_section_group, buffer(offset, 0))
-    local index = euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.fields(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_orderentrygateway_sbe_v1_3.fields.free_text_group, buffer(offset, 0))
+    local index = euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.fields(buffer, offset, packet, parent, free_text_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.display(packet, parent, length)
+    local display = euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.fields(buffer, offset, packet, parent, new_order_message_free_text_section_group_index)
+    return euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.fields(buffer, offset, packet, parent, free_text_group_index)
   end
 end
 
@@ -10748,8 +10748,8 @@ euronext_optiq_orderentrygateway_sbe_v1_3.free_text_groups.size = function(buffe
   index = index + euronext_optiq_orderentrygateway_sbe_v1_3.group_size_encoding.size
 
   -- Calculate field size from count
-  local new_order_message_free_text_section_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + new_order_message_free_text_section_group_count * 18
+  local free_text_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + free_text_group_count * 18
 
   return index
 end
@@ -10769,9 +10769,9 @@ euronext_optiq_orderentrygateway_sbe_v1_3.free_text_groups.fields = function(buf
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: New Order Message Free Text Section Group
-  for new_order_message_free_text_section_group_index = 1, num_in_group do
-    index, new_order_message_free_text_section_group = euronext_optiq_orderentrygateway_sbe_v1_3.new_order_message_free_text_section_group.dissect(buffer, index, packet, parent, new_order_message_free_text_section_group_index)
+  -- Repeating: Free Text Group
+  for free_text_group_index = 1, num_in_group do
+    index, free_text_group = euronext_optiq_orderentrygateway_sbe_v1_3.free_text_group.dissect(buffer, index, packet, parent, free_text_group_index)
   end
 
   return index

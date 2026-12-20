@@ -59,8 +59,8 @@ omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.msg_size = ProtoField.new("Ms
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.negotiated = ProtoField.new("Negotiated", "moex.asts.orderlistsnapshot.simba.v1.13.negotiated", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000010)
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.num_in_group = ProtoField.new("Num In Group", "moex.asts.orderlistsnapshot.simba.v1.13.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order = ProtoField.new("Order", "moex.asts.orderlistsnapshot.simba.v1.13.order", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000001)
-omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_group = ProtoField.new("Order Book Snapshot Message No M D Entries Group", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmessagenomdentriesgroup", ftypes.STRING, nil, nil, nil, "NoMDEntries")
-omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_groups = ProtoField.new("Order Book Snapshot Message No M D Entries Groups", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmessagenomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
+omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_group = ProtoField.new("Order Book Snapshot Md Entries Group", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmdentriesgroup", ftypes.STRING, nil, nil, nil, "NoMDEntries")
+omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_groups = ProtoField.new("Order Book Snapshot Md Entries Groups", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.quote = ProtoField.new("Quote", "moex.asts.orderlistsnapshot.simba.v1.13.quote", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000002)
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.reserved_5_to_16 = ProtoField.new("Reserved 5 To 16", "moex.asts.orderlistsnapshot.simba.v1.13.reserved5to16", ftypes.UINT16, nil, base.DEC, 0xFFF0, "12 reserved bits")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.reserved_9_to_32 = ProtoField.new("Reserved 9 To 32", "moex.asts.orderlistsnapshot.simba.v1.13.reserved9to32", ftypes.UINT32, nil, base.DEC, 0xFFFFFF00, "24 reserved bits")
@@ -86,7 +86,7 @@ omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.heartbeat_message = ProtoFiel
 omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message = ProtoField.new("Order Book Snapshot Message", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmessage", ftypes.STRING, nil, nil, nil, "OrderBookSnapshotMessage")
 
 -- Moex Asts OrderListSnapshot Simba 1.13 Generated Fields
-omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_group_index = ProtoField.new("Order Book Snapshot Message No M D Entries Group Index", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmessagenomdentriesgroupindex", ftypes.UINT16)
+omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_group_index = ProtoField.new("Order Book Snapshot Md Entries Group Index", "moex.asts.orderlistsnapshot.simba.v1.13.orderbooksnapshotmdentriesgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Moex Asts OrderListSnapshot Simba 1.13 Formatting
@@ -111,15 +111,15 @@ local show = {}
 -- Moex Asts OrderListSnapshot Simba 1.13 Element Dissection Options
 show.structs = true
 show.headers = true
-show.application_messages = true
 show.repeating_groups = true
+show.application_messages = true
 show.indexes = true
 
 -- Register Moex Asts OrderListSnapshot Simba 1.13 Show Options
 omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_moex_asts_orderlistsnapshot_simba_v1_13.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -862,12 +862,12 @@ moex_asts_orderlistsnapshot_simba_v1_13.md_flags.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Order Book Snapshot Message No M D Entries Group: NoMDEntries
+-- Order Book Snapshot Md Entries Group: NoMDEntries
 
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group = {}
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group = {}
 
--- Size: Order Book Snapshot Message No M D Entries Group
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.size =
+-- Size: Order Book Snapshot Md Entries Group
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.size =
   moex_asts_orderlistsnapshot_simba_v1_13.md_entry_id.size + 
   moex_asts_orderlistsnapshot_simba_v1_13.transact_time.size + 
   moex_asts_orderlistsnapshot_simba_v1_13.md_entry_px.size + 
@@ -875,18 +875,18 @@ moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entri
   moex_asts_orderlistsnapshot_simba_v1_13.md_flags.size + 
   moex_asts_orderlistsnapshot_simba_v1_13.md_entry_type.size
 
--- Display: Order Book Snapshot Message No M D Entries Group
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Order Book Snapshot Md Entries Group
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Book Snapshot Message No M D Entries Group
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.fields = function(buffer, offset, packet, parent, order_book_snapshot_message_no_m_d_entries_group_index)
+-- Dissect Fields: Order Book Snapshot Md Entries Group
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.fields = function(buffer, offset, packet, parent, order_book_snapshot_md_entries_group_index)
   local index = offset
 
-  -- Implicit Order Book Snapshot Message No M D Entries Group Index
-  if order_book_snapshot_message_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_group_index, order_book_snapshot_message_no_m_d_entries_group_index)
+  -- Implicit Order Book Snapshot Md Entries Group Index
+  if order_book_snapshot_md_entries_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_group_index, order_book_snapshot_md_entries_group_index)
     tree.set_generated(iteration)
   end
 
@@ -911,21 +911,21 @@ moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entri
   return index
 end
 
--- Dissect: Order Book Snapshot Message No M D Entries Group
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, order_book_snapshot_message_no_m_d_entries_group_index)
+-- Dissect: Order Book Snapshot Md Entries Group
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.dissect = function(buffer, offset, packet, parent, order_book_snapshot_md_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_group, buffer(offset, 0))
-    local index = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.fields(buffer, offset, packet, parent, order_book_snapshot_message_no_m_d_entries_group_index)
+    parent = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_group, buffer(offset, 0))
+    local index = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.fields(buffer, offset, packet, parent, order_book_snapshot_md_entries_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.display(packet, parent, length)
+    local display = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.fields(buffer, offset, packet, parent, order_book_snapshot_message_no_m_d_entries_group_index)
+    return moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.fields(buffer, offset, packet, parent, order_book_snapshot_md_entries_group_index)
   end
 end
 
@@ -976,30 +976,30 @@ moex_asts_orderlistsnapshot_simba_v1_13.group_size.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Order Book Snapshot Message No M D Entries Groups: NoMDEntries Block
+-- Order Book Snapshot Md Entries Groups: NoMDEntries Block
 
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups = {}
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups = {}
 
--- Calculate size of: Order Book Snapshot Message No M D Entries Groups
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Order Book Snapshot Md Entries Groups
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_asts_orderlistsnapshot_simba_v1_13.group_size.size
 
   -- Calculate field size from count
-  local order_book_snapshot_message_no_m_d_entries_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + order_book_snapshot_message_no_m_d_entries_group_count * 37
+  local order_book_snapshot_md_entries_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + order_book_snapshot_md_entries_group_count * 37
 
   return index
 end
 
--- Display: Order Book Snapshot Message No M D Entries Groups
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Order Book Snapshot Md Entries Groups
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Book Snapshot Message No M D Entries Groups
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Order Book Snapshot Md Entries Groups
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -1008,29 +1008,29 @@ moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entri
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Order Book Snapshot Message No M D Entries Group
-  for order_book_snapshot_message_no_m_d_entries_group_index = 1, num_in_group do
-    index, order_book_snapshot_message_no_m_d_entries_group = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_group.dissect(buffer, index, packet, parent, order_book_snapshot_message_no_m_d_entries_group_index)
+  -- Repeating: Order Book Snapshot Md Entries Group
+  for order_book_snapshot_md_entries_group_index = 1, num_in_group do
+    index, order_book_snapshot_md_entries_group = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_group.dissect(buffer, index, packet, parent, order_book_snapshot_md_entries_group_index)
   end
 
   return index
 end
 
--- Dissect: Order Book Snapshot Message No M D Entries Groups
-moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Order Book Snapshot Md Entries Groups
+moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_message_no_m_d_entries_groups, buffer(offset, 0))
-    local index = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_asts_orderlistsnapshot_simba_v1_13.fields.order_book_snapshot_md_entries_groups, buffer(offset, 0))
+    local index = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.display(packet, parent, length)
+    local display = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1051,7 +1051,7 @@ moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message.size = funct
 
   index = index + moex_asts_orderlistsnapshot_simba_v1_13.symbol.size
 
-  index = index + moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.size(buffer, offset + index)
+  index = index + moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1077,8 +1077,8 @@ moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message.fields = fun
   -- Symbol: SecurityID
   index, symbol = moex_asts_orderlistsnapshot_simba_v1_13.symbol.dissect(buffer, index, packet, parent)
 
-  -- Order Book Snapshot Message No M D Entries Groups: Struct of 2 fields
-  index, order_book_snapshot_message_no_m_d_entries_groups = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_message_no_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Order Book Snapshot Md Entries Groups: Struct of 2 fields
+  index, order_book_snapshot_md_entries_groups = moex_asts_orderlistsnapshot_simba_v1_13.order_book_snapshot_md_entries_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

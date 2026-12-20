@@ -42,6 +42,10 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.alloc_id = ProtoField.new("Alloc 
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length = ProtoField.new("Block Length", "binance.binancespot.fixapi.sbe.v1.1.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the root block of the message")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length_uint_16 = ProtoField.new("Block Length uint 16", "binance.binancespot.fixapi.sbe.v1.1.blocklengthuint16", ftypes.UINT16, nil, nil, nil, "blockLength")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length_uint_8 = ProtoField.new("Block Length uint 8", "binance.binancespot.fixapi.sbe.v1.1.blocklengthuint8", ftypes.UINT8, nil, nil, nil, "blockLength")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_group = ProtoField.new("Book Ticker Md Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_groups = ProtoField.new("Book Ticker Md Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_group = ProtoField.new("Book Ticker Md Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_groups = ProtoField.new("Book Ticker Md Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_cl_ord_id = ProtoField.new("Cancel Cl Ord Id", "binance.binancespot.fixapi.sbe.v1.1.cancelclordid", ftypes.STRING, nil, nil, nil, "CancelClOrdID data struct")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_cl_ord_id_data = ProtoField.new("Cancel Cl Ord Id Data", "binance.binancespot.fixapi.sbe.v1.1.cancelclordiddata", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_cl_ord_id_length = ProtoField.new("Cancel Cl Ord Id Length", "binance.binancespot.fixapi.sbe.v1.1.cancelclordidlength", ftypes.UINT8)
@@ -65,6 +69,10 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.currency = ProtoField.new("Curren
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.currency_data = ProtoField.new("Currency Data", "binance.binancespot.fixapi.sbe.v1.1.currencydata", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.currency_length = ProtoField.new("Currency Length", "binance.binancespot.fixapi.sbe.v1.1.currencylength", ftypes.UINT8)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cxl_rej_response_to = ProtoField.new("Cxl Rej Response To", "binance.binancespot.fixapi.sbe.v1.1.cxlrejresponseto", ftypes.STRING, nil, nil, nil, "CxlRejResponseTo")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_group = ProtoField.new("Depth Md Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_groups = ProtoField.new("Depth Md Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_group = ProtoField.new("Depth Md Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_groups = ProtoField.new("Depth Md Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.drop_copy_flag = ProtoField.new("Drop Copy Flag", "binance.binancespot.fixapi.sbe.v1.1.dropcopyflag", ftypes.UINT8, nil, nil, nil, "DropCopyFlag")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.encoding_type = ProtoField.new("Encoding Type", "binance.binancespot.fixapi.sbe.v1.1.encodingtype", ftypes.UINT16, nil, nil, nil, "Sbe little endian encoding type: only 0xEB50 is supported")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.encrypt_method = ProtoField.new("Encrypt Method", "binance.binancespot.fixapi.sbe.v1.1.encryptmethod", ftypes.UINT8, nil, nil, nil, "EncryptMethod")
@@ -77,8 +85,6 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.error_text_length = ProtoField.ne
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.exec_id = ProtoField.new("Exec Id", "binance.binancespot.fixapi.sbe.v1.1.execid", ftypes.INT64, nil, nil, nil, "ExecID")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.exec_inst = ProtoField.new("Exec Inst", "binance.binancespot.fixapi.sbe.v1.1.execinst", ftypes.STRING, nil, nil, nil, "ExecInst")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.exec_type = ProtoField.new("Exec Type", "binance.binancespot.fixapi.sbe.v1.1.exectype", ftypes.STRING, nil, nil, nil, "ExecType")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_group = ProtoField.new("Execution Report Message Misc Fees Group", "binance.binancespot.fixapi.sbe.v1.1.executionreportmessagemiscfeesgroup", ftypes.STRING, nil, nil, nil, "MiscFees")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_groups = ProtoField.new("Execution Report Message Misc Fees Groups", "binance.binancespot.fixapi.sbe.v1.1.executionreportmessagemiscfeesgroups", ftypes.STRING, nil, nil, nil, "MiscFees Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_type = ProtoField.new("Execution Report Type", "binance.binancespot.fixapi.sbe.v1.1.executionreporttype", ftypes.UINT8, nil, nil, nil, "ExecutionReportType")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.expiry_reason = ProtoField.new("Expiry Reason", "binance.binancespot.fixapi.sbe.v1.1.expiryreason", ftypes.UINT8, nil, nil, nil, "ExpiryReason")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.exponent = ProtoField.new("Exponent", "binance.binancespot.fixapi.sbe.v1.1.exponent", ftypes.INT8)
@@ -90,8 +96,8 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.headline = ProtoField.new("Headli
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.headline_data = ProtoField.new("Headline Data", "binance.binancespot.fixapi.sbe.v1.1.headlinedata", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.headline_length = ProtoField.new("Headline Length", "binance.binancespot.fixapi.sbe.v1.1.headlinelength", ftypes.UINT16)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.heart_bt_int = ProtoField.new("Heart Bt Int", "binance.binancespot.fixapi.sbe.v1.1.heartbtint", ftypes.UINT32, nil, nil, nil, "HeartBtInt")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_group = ProtoField.new("Instrument List Message Related Sym Group", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistmessagerelatedsymgroup", ftypes.STRING, nil, nil, nil, "RelatedSym")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_groups = ProtoField.new("Instrument List Message Related Sym Groups", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistmessagerelatedsymgroups", ftypes.STRING, nil, nil, nil, "RelatedSym Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_group = ProtoField.new("Instrument List Related Sym Group", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistrelatedsymgroup", ftypes.STRING, nil, nil, nil, "RelatedSym")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_groups = ProtoField.new("Instrument List Related Sym Groups", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistrelatedsymgroups", ftypes.STRING, nil, nil, nil, "RelatedSym Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_request_type = ProtoField.new("Instrument List Request Type", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistrequesttype", ftypes.UINT8, nil, nil, nil, "InstrumentListRequestType")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_req_id = ProtoField.new("Instrument Req Id", "binance.binancespot.fixapi.sbe.v1.1.instrumentreqid", ftypes.STRING, nil, nil, nil, "InstrumentReqID data struct")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_req_id_data = ProtoField.new("Instrument Req Id Data", "binance.binancespot.fixapi.sbe.v1.1.instrumentreqiddata", ftypes.STRING)
@@ -103,41 +109,25 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_px = ProtoField.new("Last Px
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_qty = ProtoField.new("Last Qty", "binance.binancespot.fixapi.sbe.v1.1.lastqty", ftypes.INT64, nil, nil, nil, "LastQty")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.leaves_qty = ProtoField.new("Leaves Qty", "binance.binancespot.fixapi.sbe.v1.1.leavesqty", ftypes.INT64, nil, nil, nil, "LeavesQty")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_count = ProtoField.new("Limit Count", "binance.binancespot.fixapi.sbe.v1.1.limitcount", ftypes.UINT64, nil, nil, nil, "LimitCount")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_group = ProtoField.new("Limit Indicators Group", "binance.binancespot.fixapi.sbe.v1.1.limitindicatorsgroup", ftypes.STRING, nil, nil, nil, "LimitIndicators")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_groups = ProtoField.new("Limit Indicators Groups", "binance.binancespot.fixapi.sbe.v1.1.limitindicatorsgroups", ftypes.STRING, nil, nil, nil, "LimitIndicators Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_max = ProtoField.new("Limit Max", "binance.binancespot.fixapi.sbe.v1.1.limitmax", ftypes.UINT64, nil, nil, nil, "LimitMax")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_reset_interval = ProtoField.new("Limit Reset Interval", "binance.binancespot.fixapi.sbe.v1.1.limitresetinterval", ftypes.UINT32, nil, nil, nil, "LimitResetInterval")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_reset_interval_resolution = ProtoField.new("Limit Reset Interval Resolution", "binance.binancespot.fixapi.sbe.v1.1.limitresetintervalresolution", ftypes.STRING, nil, nil, nil, "LimitResetIntervalResolution")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_group = ProtoField.new("Limit Response Message Limit Indicators Group", "binance.binancespot.fixapi.sbe.v1.1.limitresponsemessagelimitindicatorsgroup", ftypes.STRING, nil, nil, nil, "LimitIndicators")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_groups = ProtoField.new("Limit Response Message Limit Indicators Groups", "binance.binancespot.fixapi.sbe.v1.1.limitresponsemessagelimitindicatorsgroups", ftypes.STRING, nil, nil, nil, "LimitIndicators Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_type = ProtoField.new("Limit Type", "binance.binancespot.fixapi.sbe.v1.1.limittype", ftypes.STRING, nil, nil, nil, "LimitType")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_id = ProtoField.new("List Id", "binance.binancespot.fixapi.sbe.v1.1.listid", ftypes.INT64, nil, nil, nil, "ListID")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_order_status = ProtoField.new("List Order Status", "binance.binancespot.fixapi.sbe.v1.1.listorderstatus", ftypes.UINT8, nil, nil, nil, "ListOrderStatus")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_reject_reason = ProtoField.new("List Reject Reason", "binance.binancespot.fixapi.sbe.v1.1.listrejectreason", ftypes.UINT8, nil, nil, nil, "ListRejectReason")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_group = ProtoField.new("List Status Message List Triggering Instructions Group", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessagelisttriggeringinstructionsgroup", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_groups = ProtoField.new("List Status Message List Triggering Instructions Groups", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessagelisttriggeringinstructionsgroups", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_group = ProtoField.new("List Status Message Orders Group", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessageordersgroup", ftypes.STRING, nil, nil, nil, "Orders")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_groups = ProtoField.new("List Status Message Orders Groups", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessageordersgroups", ftypes.STRING, nil, nil, nil, "Orders Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_group = ProtoField.new("List Status Orders Group", "binance.binancespot.fixapi.sbe.v1.1.liststatusordersgroup", ftypes.STRING, nil, nil, nil, "Orders")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_groups = ProtoField.new("List Status Orders Groups", "binance.binancespot.fixapi.sbe.v1.1.liststatusordersgroups", ftypes.STRING, nil, nil, nil, "Orders Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_type = ProtoField.new("List Status Type", "binance.binancespot.fixapi.sbe.v1.1.liststatustype", ftypes.UINT8, nil, nil, nil, "ListStatusType")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_trigger_action = ProtoField.new("List Trigger Action", "binance.binancespot.fixapi.sbe.v1.1.listtriggeraction", ftypes.STRING, nil, nil, nil, "ListTriggerAction")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_trigger_trigger_index = ProtoField.new("List Trigger Trigger Index", "binance.binancespot.fixapi.sbe.v1.1.listtriggertriggerindex", ftypes.UINT8, nil, nil, nil, "ListTriggerTriggerIndex")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_trigger_type = ProtoField.new("List Trigger Type", "binance.binancespot.fixapi.sbe.v1.1.listtriggertype", ftypes.STRING, nil, nil, nil, "ListTriggerType")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_group = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_groups = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_group = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_groups = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_group = ProtoField.new("Market Data Incremental Depth Message M D Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_groups = ProtoField.new("Market Data Incremental Depth Message M D Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_group = ProtoField.new("Market Data Incremental Depth Message M D Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_groups = ProtoField.new("Market Data Incremental Depth Message M D Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_group = ProtoField.new("Market Data Incremental Trade Message M D Entries Group", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaltrademessagemdentriesgroup", ftypes.STRING, nil, nil, nil, "MDEntries")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_groups = ProtoField.new("Market Data Incremental Trade Message M D Entries Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaltrademessagemdentriesgroups", ftypes.STRING, nil, nil, nil, "MDEntries Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_group = ProtoField.new("Market Data Request Message M D Entry Types Group", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagemdentrytypesgroup", ftypes.STRING, nil, nil, nil, "MDEntryTypes")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_groups = ProtoField.new("Market Data Request Message M D Entry Types Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagemdentrytypesgroups", ftypes.STRING, nil, nil, nil, "MDEntryTypes Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_group = ProtoField.new("Market Data Request Message Related Sym Group", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagerelatedsymgroup", ftypes.STRING, nil, nil, nil, "RelatedSym")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_groups = ProtoField.new("Market Data Request Message Related Sym Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagerelatedsymgroups", ftypes.STRING, nil, nil, nil, "RelatedSym Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_group = ProtoField.new("Market Data Snapshot Message M D Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_groups = ProtoField.new("Market Data Snapshot Message M D Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_group = ProtoField.new("Market Data Snapshot Message M D Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_groups = ProtoField.new("Market Data Snapshot Message M D Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_group = ProtoField.new("List Triggering Instructions Group", "binance.binancespot.fixapi.sbe.v1.1.listtriggeringinstructionsgroup", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_groups = ProtoField.new("List Triggering Instructions Groups", "binance.binancespot.fixapi.sbe.v1.1.listtriggeringinstructionsgroups", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_group = ProtoField.new("Market Data Request Related Sym Group", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestrelatedsymgroup", ftypes.STRING, nil, nil, nil, "RelatedSym")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_groups = ProtoField.new("Market Data Request Related Sym Groups", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestrelatedsymgroups", ftypes.STRING, nil, nil, nil, "RelatedSym Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_depth = ProtoField.new("Market Depth", "binance.binancespot.fixapi.sbe.v1.1.marketdepth", ftypes.UINT16, nil, nil, nil, "MarketDepth")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_max_trade_vol = ProtoField.new("Market Max Trade Vol", "binance.binancespot.fixapi.sbe.v1.1.marketmaxtradevol", ftypes.INT64, nil, nil, nil, "MarketMaxTradeVol")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_min_qty_increment = ProtoField.new("Market Min Qty Increment", "binance.binancespot.fixapi.sbe.v1.1.marketminqtyincrement", ftypes.INT64, nil, nil, nil, "MarketMinQtyIncrement")
@@ -152,6 +142,8 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_px = ProtoField.new("Md 
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_size = ProtoField.new("Md Entry Size", "binance.binancespot.fixapi.sbe.v1.1.mdentrysize", ftypes.INT64, nil, nil, nil, "MDEntrySize")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_size_optional = ProtoField.new("Md Entry Size Optional", "binance.binancespot.fixapi.sbe.v1.1.mdentrysizeoptional", ftypes.INT64, nil, nil, nil, "MDEntrySize")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_type = ProtoField.new("Md Entry Type", "binance.binancespot.fixapi.sbe.v1.1.mdentrytype", ftypes.STRING, nil, nil, nil, "MDEntryType")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_group = ProtoField.new("Md Entry Types Group", "binance.binancespot.fixapi.sbe.v1.1.mdentrytypesgroup", ftypes.STRING, nil, nil, nil, "MDEntryTypes")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_groups = ProtoField.new("Md Entry Types Groups", "binance.binancespot.fixapi.sbe.v1.1.mdentrytypesgroups", ftypes.STRING, nil, nil, nil, "MDEntryTypes Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_req_id = ProtoField.new("Md Req Id", "binance.binancespot.fixapi.sbe.v1.1.mdreqid", ftypes.STRING, nil, nil, nil, "MDReqID data struct")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_req_id_data = ProtoField.new("Md Req Id Data", "binance.binancespot.fixapi.sbe.v1.1.mdreqiddata", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_req_id_length = ProtoField.new("Md Req Id Length", "binance.binancespot.fixapi.sbe.v1.1.mdreqidlength", ftypes.UINT8)
@@ -166,10 +158,10 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_curr = ProtoField.new("M
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_curr_data = ProtoField.new("Misc Fee Curr Data", "binance.binancespot.fixapi.sbe.v1.1.miscfeecurrdata", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_curr_length = ProtoField.new("Misc Fee Curr Length", "binance.binancespot.fixapi.sbe.v1.1.miscfeecurrlength", ftypes.UINT8)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_type = ProtoField.new("Misc Fee Type", "binance.binancespot.fixapi.sbe.v1.1.miscfeetype", ftypes.UINT8, nil, nil, nil, "MiscFeeType")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_group = ProtoField.new("New Order List Message List Triggering Instructions Group", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessagelisttriggeringinstructionsgroup", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_groups = ProtoField.new("New Order List Message List Triggering Instructions Groups", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessagelisttriggeringinstructionsgroups", ftypes.STRING, nil, nil, nil, "ListTriggeringInstructions Block")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_group = ProtoField.new("New Order List Message Orders Group", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessageordersgroup", ftypes.STRING, nil, nil, nil, "Orders")
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_groups = ProtoField.new("New Order List Message Orders Groups", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessageordersgroups", ftypes.STRING, nil, nil, nil, "Orders Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_group = ProtoField.new("Misc Fees Group", "binance.binancespot.fixapi.sbe.v1.1.miscfeesgroup", ftypes.STRING, nil, nil, nil, "MiscFees")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_groups = ProtoField.new("Misc Fees Groups", "binance.binancespot.fixapi.sbe.v1.1.miscfeesgroups", ftypes.STRING, nil, nil, nil, "MiscFees Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_group = ProtoField.new("New Order List Orders Group", "binance.binancespot.fixapi.sbe.v1.1.neworderlistordersgroup", ftypes.STRING, nil, nil, nil, "Orders")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_groups = ProtoField.new("New Order List Orders Groups", "binance.binancespot.fixapi.sbe.v1.1.neworderlistordersgroups", ftypes.STRING, nil, nil, nil, "Orders Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_16 = ProtoField.new("Num In Group uint 16", "binance.binancespot.fixapi.sbe.v1.1.numingroupuint16", ftypes.UINT16, nil, nil, nil, "numInGroup")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_32 = ProtoField.new("Num In Group uint 32", "binance.binancespot.fixapi.sbe.v1.1.numingroupuint32", ftypes.UINT32, nil, nil, nil, "numInGroup")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_8 = ProtoField.new("Num In Group uint 8", "binance.binancespot.fixapi.sbe.v1.1.numingroupuint8", ftypes.UINT8, nil, nil, nil, "numInGroup")
@@ -235,6 +227,10 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.session_reject_reason = ProtoFiel
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.side = ProtoField.new("Side", "binance.binancespot.fixapi.sbe.v1.1.side", ftypes.STRING)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.small_group_size_16_encoding = ProtoField.new("Small Group Size 16 Encoding", "binance.binancespot.fixapi.sbe.v1.1.smallgroupsize16encoding", ftypes.STRING, nil, nil, nil, "smallGroupSize16Encoding")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.small_group_size_8_encoding = ProtoField.new("Small Group Size 8 Encoding", "binance.binancespot.fixapi.sbe.v1.1.smallgroupsize8encoding", ftypes.STRING, nil, nil, nil, "smallGroupSize8Encoding")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_group = ProtoField.new("Snapshot Md Entries Asks Group", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesasksgroup", ftypes.STRING, nil, nil, nil, "MDEntriesAsks")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_groups = ProtoField.new("Snapshot Md Entries Asks Groups", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesasksgroups", ftypes.STRING, nil, nil, nil, "MDEntriesAsks Block")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_group = ProtoField.new("Snapshot Md Entries Bids Group", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesbidsgroup", ftypes.STRING, nil, nil, nil, "MDEntriesBids")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_groups = ProtoField.new("Snapshot Md Entries Bids Groups", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesbidsgroups", ftypes.STRING, nil, nil, nil, "MDEntriesBids Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.sor = ProtoField.new("Sor", "binance.binancespot.fixapi.sbe.v1.1.sor", ftypes.UINT8)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.start_price_range = ProtoField.new("Start Price Range", "binance.binancespot.fixapi.sbe.v1.1.startpricerange", ftypes.INT64, nil, nil, nil, "StartPriceRange")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.strategy_id = ProtoField.new("Strategy Id", "binance.binancespot.fixapi.sbe.v1.1.strategyid", ftypes.INT64, nil, nil, nil, "StrategyID")
@@ -258,6 +254,8 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.total_affected_orders = ProtoFiel
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_group_id = ProtoField.new("Trade Group Id", "binance.binancespot.fixapi.sbe.v1.1.tradegroupid", ftypes.INT64, nil, nil, nil, "TradeGroupID")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_id = ProtoField.new("Trade Id", "binance.binancespot.fixapi.sbe.v1.1.tradeid", ftypes.INT64, nil, nil, nil, "TradeID")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_id_optional = ProtoField.new("Trade Id Optional", "binance.binancespot.fixapi.sbe.v1.1.tradeidoptional", ftypes.INT64, nil, nil, nil, "TradeID")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_group = ProtoField.new("Trade Md Entries Group", "binance.binancespot.fixapi.sbe.v1.1.trademdentriesgroup", ftypes.STRING, nil, nil, nil, "MDEntries")
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_groups = ProtoField.new("Trade Md Entries Groups", "binance.binancespot.fixapi.sbe.v1.1.trademdentriesgroups", ftypes.STRING, nil, nil, nil, "MDEntries Block")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.trailing_time_utc = ProtoField.new("Trailing Time", "binance.binancespot.fixapi.sbe.v1.1.trailingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "TrailingTime")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.trailing_time = ProtoField.new("Trailing Time", "binance.binancespot.fixapi.sbe.v1.1.trailingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "TrailingTime")
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.transact_time_utc = ProtoField.new("Transact Time", "binance.binancespot.fixapi.sbe.v1.1.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "TransactTime")
@@ -320,22 +318,21 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.reject_message = ProtoField.new("
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.test_request_message = ProtoField.new("Test Request Message", "binance.binancespot.fixapi.sbe.v1.1.testrequestmessage", ftypes.STRING, nil, nil, nil, "TestRequestMessage")
 
 -- Binance BinanceSpot FixApi Sbe 1.1 Generated Fields
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_group_index = ProtoField.new("Execution Report Message Misc Fees Group Index", "binance.binancespot.fixapi.sbe.v1.1.executionreportmessagemiscfeesgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_group_index = ProtoField.new("Instrument List Message Related Sym Group Index", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistmessagerelatedsymgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_group_index = ProtoField.new("Limit Response Message Limit Indicators Group Index", "binance.binancespot.fixapi.sbe.v1.1.limitresponsemessagelimitindicatorsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_group_index = ProtoField.new("List Status Message List Triggering Instructions Group Index", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessagelisttriggeringinstructionsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_group_index = ProtoField.new("List Status Message Orders Group Index", "binance.binancespot.fixapi.sbe.v1.1.liststatusmessageordersgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_group_index = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesasksgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_group_index = ProtoField.new("Market Data Incremental Book Ticker Message M D Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementalbooktickermessagemdentriesbidsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_group_index = ProtoField.new("Market Data Incremental Depth Message M D Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesasksgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_group_index = ProtoField.new("Market Data Incremental Depth Message M D Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaldepthmessagemdentriesbidsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_group_index = ProtoField.new("Market Data Incremental Trade Message M D Entries Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdataincrementaltrademessagemdentriesgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_group_index = ProtoField.new("Market Data Request Message M D Entry Types Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagemdentrytypesgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_group_index = ProtoField.new("Market Data Request Message Related Sym Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestmessagerelatedsymgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_group_index = ProtoField.new("Market Data Snapshot Message M D Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesasksgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_group_index = ProtoField.new("Market Data Snapshot Message M D Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdatasnapshotmessagemdentriesbidsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_group_index = ProtoField.new("New Order List Message List Triggering Instructions Group Index", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessagelisttriggeringinstructionsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_group_index = ProtoField.new("New Order List Message Orders Group Index", "binance.binancespot.fixapi.sbe.v1.1.neworderlistmessageordersgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_group_index = ProtoField.new("Book Ticker Md Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesasksgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_group_index = ProtoField.new("Book Ticker Md Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.booktickermdentriesbidsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_group_index = ProtoField.new("Depth Md Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesasksgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_group_index = ProtoField.new("Depth Md Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.depthmdentriesbidsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_group_index = ProtoField.new("Instrument List Related Sym Group Index", "binance.binancespot.fixapi.sbe.v1.1.instrumentlistrelatedsymgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_group_index = ProtoField.new("Limit Indicators Group Index", "binance.binancespot.fixapi.sbe.v1.1.limitindicatorsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_group_index = ProtoField.new("List Status Orders Group Index", "binance.binancespot.fixapi.sbe.v1.1.liststatusordersgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_group_index = ProtoField.new("List Triggering Instructions Group Index", "binance.binancespot.fixapi.sbe.v1.1.listtriggeringinstructionsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_group_index = ProtoField.new("Market Data Request Related Sym Group Index", "binance.binancespot.fixapi.sbe.v1.1.marketdatarequestrelatedsymgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_group_index = ProtoField.new("Md Entry Types Group Index", "binance.binancespot.fixapi.sbe.v1.1.mdentrytypesgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_group_index = ProtoField.new("Misc Fees Group Index", "binance.binancespot.fixapi.sbe.v1.1.miscfeesgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_group_index = ProtoField.new("New Order List Orders Group Index", "binance.binancespot.fixapi.sbe.v1.1.neworderlistordersgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_group_index = ProtoField.new("Snapshot Md Entries Asks Group Index", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesasksgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_group_index = ProtoField.new("Snapshot Md Entries Bids Group Index", "binance.binancespot.fixapi.sbe.v1.1.snapshotmdentriesbidsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_group_index = ProtoField.new("Trade Md Entries Group Index", "binance.binancespot.fixapi.sbe.v1.1.trademdentriesgroupindex", ftypes.UINT16)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cash_order_qty_calculate = ProtoField.new("Cash Order Qty Calculate", "binance.binancespot.fixapi.sbe.v1.1.cashorderqtycalculate", ftypes.DOUBLE)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cum_qty_calculate = ProtoField.new("Cum Qty Calculate", "binance.binancespot.fixapi.sbe.v1.1.cumqtycalculate", ftypes.DOUBLE)
 omi_binance_binancespot_fixapi_sbe_v1_1.fields.cum_quote_qty_calculate = ProtoField.new("Cum Quote Qty Calculate", "binance.binancespot.fixapi.sbe.v1.1.cumquoteqtycalculate", ftypes.DOUBLE)
@@ -398,17 +395,17 @@ binance_binancespot_fixapi_sbe_v1_1.format_decimals = true
 local show = {}
 
 -- Binance BinanceSpot FixApi Sbe 1.1 Element Dissection Options
-show.structs = true
-show.application_messages = true
 show.repeating_groups = true
 show.headers = true
+show.structs = true
+show.application_messages = true
 show.indexes = true
 
 -- Register Binance BinanceSpot FixApi Sbe 1.1 Show Options
-omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
-omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_binance_binancespot_fixapi_sbe_v1_1.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 omi_binance_binancespot_fixapi_sbe_v1_1.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
@@ -8221,27 +8218,27 @@ binance_binancespot_fixapi_sbe_v1_1.symbol.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Depth Message M D Entries Asks Group: MDEntriesAsks
+-- Depth Md Entries Asks Group: MDEntriesAsks
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group = {}
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group = {}
 
--- Size: Market Data Incremental Depth Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.size =
+-- Size: Depth Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size
 
--- Display: Market Data Incremental Depth Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.display = function(packet, parent, length)
+-- Display: Depth Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Depth Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.fields = function(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+-- Dissect Fields: Depth Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.fields = function(buffer, offset, packet, parent, depth_md_entries_asks_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Depth Message M D Entries Asks Group Index
-  if market_data_incremental_depth_message_m_d_entries_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_group_index, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+  -- Implicit Depth Md Entries Asks Group Index
+  if depth_md_entries_asks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_group_index, depth_md_entries_asks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8254,21 +8251,21 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   return index
 end
 
--- Dissect: Market Data Incremental Depth Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+-- Dissect: Depth Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.dissect = function(buffer, offset, packet, parent, depth_md_entries_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.fields(buffer, offset, packet, parent, depth_md_entries_asks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.fields(buffer, offset, packet, parent, depth_md_entries_asks_group_index)
   end
 end
 
@@ -8319,30 +8316,30 @@ binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Depth Message M D Entries Asks Groups: MDEntriesAsks Block
+-- Depth Md Entries Asks Groups: MDEntriesAsks Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups = {}
 
--- Calculate size of: Market Data Incremental Depth Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.size = function(buffer, offset)
+-- Calculate size of: Depth Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_depth_message_m_d_entries_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + market_data_incremental_depth_message_m_d_entries_asks_group_count * 16
+  local depth_md_entries_asks_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + depth_md_entries_asks_group_count * 16
 
   return index
 end
 
--- Display: Market Data Incremental Depth Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.display = function(packet, parent, length)
+-- Display: Depth Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Depth Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Depth Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 16 Encoding: Struct of 2 fields
@@ -8351,54 +8348,54 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Market Data Incremental Depth Message M D Entries Asks Group
-  for market_data_incremental_depth_message_m_d_entries_asks_group_index = 1, num_in_group_uint_16 do
-    index, market_data_incremental_depth_message_m_d_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group.dissect(buffer, index, packet, parent, market_data_incremental_depth_message_m_d_entries_asks_group_index)
+  -- Repeating: Depth Md Entries Asks Group
+  for depth_md_entries_asks_group_index = 1, num_in_group_uint_16 do
+    index, depth_md_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_group.dissect(buffer, index, packet, parent, depth_md_entries_asks_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Depth Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Depth Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_asks_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_asks_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Depth Message M D Entries Bids Group: MDEntriesBids
+-- Depth Md Entries Bids Group: MDEntriesBids
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group = {}
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group = {}
 
--- Size: Market Data Incremental Depth Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.size =
+-- Size: Depth Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size
 
--- Display: Market Data Incremental Depth Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.display = function(packet, parent, length)
+-- Display: Depth Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Depth Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.fields = function(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+-- Dissect Fields: Depth Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.fields = function(buffer, offset, packet, parent, depth_md_entries_bids_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Depth Message M D Entries Bids Group Index
-  if market_data_incremental_depth_message_m_d_entries_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_group_index, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+  -- Implicit Depth Md Entries Bids Group Index
+  if depth_md_entries_bids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_group_index, depth_md_entries_bids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8411,49 +8408,49 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   return index
 end
 
--- Dissect: Market Data Incremental Depth Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+-- Dissect: Depth Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.dissect = function(buffer, offset, packet, parent, depth_md_entries_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.fields(buffer, offset, packet, parent, depth_md_entries_bids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.fields(buffer, offset, packet, parent, depth_md_entries_bids_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Depth Message M D Entries Bids Groups: MDEntriesBids Block
+-- Depth Md Entries Bids Groups: MDEntriesBids Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups = {}
 
--- Calculate size of: Market Data Incremental Depth Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.size = function(buffer, offset)
+-- Calculate size of: Depth Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_depth_message_m_d_entries_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + market_data_incremental_depth_message_m_d_entries_bids_group_count * 16
+  local depth_md_entries_bids_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + depth_md_entries_bids_group_count * 16
 
   return index
 end
 
--- Display: Market Data Incremental Depth Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.display = function(packet, parent, length)
+-- Display: Depth Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Depth Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Depth Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 16 Encoding: Struct of 2 fields
@@ -8462,29 +8459,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Market Data Incremental Depth Message M D Entries Bids Group
-  for market_data_incremental_depth_message_m_d_entries_bids_group_index = 1, num_in_group_uint_16 do
-    index, market_data_incremental_depth_message_m_d_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group.dissect(buffer, index, packet, parent, market_data_incremental_depth_message_m_d_entries_bids_group_index)
+  -- Repeating: Depth Md Entries Bids Group
+  for depth_md_entries_bids_group_index = 1, num_in_group_uint_16 do
+    index, depth_md_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_group.dissect(buffer, index, packet, parent, depth_md_entries_bids_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Depth Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Depth Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_depth_message_m_d_entries_bids_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.depth_md_entries_bids_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8505,9 +8502,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message.size =
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.symbol.size(buffer, offset + index)
 
@@ -8549,11 +8546,11 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message.fields
     binance_binancespot_fixapi_sbe_v1_1.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Market Data Incremental Depth Message M D Entries Bids Groups: Struct of 2 fields
-  index, market_data_incremental_depth_message_m_d_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups.dissect(buffer, index, packet, parent)
+  -- Depth Md Entries Bids Groups: Struct of 2 fields
+  index, depth_md_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_bids_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Incremental Depth Message M D Entries Asks Groups: Struct of 2 fields
-  index, market_data_incremental_depth_message_m_d_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups.dissect(buffer, index, packet, parent)
+  -- Depth Md Entries Asks Groups: Struct of 2 fields
+  index, depth_md_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.depth_md_entries_asks_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_fixapi_sbe_v1_1.symbol.dissect(buffer, index, packet, parent)
@@ -8580,27 +8577,27 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message.dissec
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Book Ticker Message M D Entries Asks Group: MDEntriesAsks
+-- Book Ticker Md Entries Asks Group: MDEntriesAsks
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group = {}
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group = {}
 
--- Size: Market Data Incremental Book Ticker Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.size =
+-- Size: Book Ticker Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size
 
--- Display: Market Data Incremental Book Ticker Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.display = function(packet, parent, length)
+-- Display: Book Ticker Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Book Ticker Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.fields = function(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+-- Dissect Fields: Book Ticker Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.fields = function(buffer, offset, packet, parent, book_ticker_md_entries_asks_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Book Ticker Message M D Entries Asks Group Index
-  if market_data_incremental_book_ticker_message_m_d_entries_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_group_index, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+  -- Implicit Book Ticker Md Entries Asks Group Index
+  if book_ticker_md_entries_asks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_group_index, book_ticker_md_entries_asks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8613,21 +8610,21 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   return index
 end
 
--- Dissect: Market Data Incremental Book Ticker Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+-- Dissect: Book Ticker Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.dissect = function(buffer, offset, packet, parent, book_ticker_md_entries_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.fields(buffer, offset, packet, parent, book_ticker_md_entries_asks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.fields(buffer, offset, packet, parent, book_ticker_md_entries_asks_group_index)
   end
 end
 
@@ -8678,30 +8675,30 @@ binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Book Ticker Message M D Entries Asks Groups: MDEntriesAsks Block
+-- Book Ticker Md Entries Asks Groups: MDEntriesAsks Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups = {}
 
--- Calculate size of: Market Data Incremental Book Ticker Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.size = function(buffer, offset)
+-- Calculate size of: Book Ticker Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_book_ticker_message_m_d_entries_asks_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + market_data_incremental_book_ticker_message_m_d_entries_asks_group_count * 16
+  local book_ticker_md_entries_asks_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + book_ticker_md_entries_asks_group_count * 16
 
   return index
 end
 
--- Display: Market Data Incremental Book Ticker Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.display = function(packet, parent, length)
+-- Display: Book Ticker Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Book Ticker Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Book Ticker Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -8710,54 +8707,54 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Market Data Incremental Book Ticker Message M D Entries Asks Group
-  for market_data_incremental_book_ticker_message_m_d_entries_asks_group_index = 1, num_in_group_uint_8 do
-    index, market_data_incremental_book_ticker_message_m_d_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group.dissect(buffer, index, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_asks_group_index)
+  -- Repeating: Book Ticker Md Entries Asks Group
+  for book_ticker_md_entries_asks_group_index = 1, num_in_group_uint_8 do
+    index, book_ticker_md_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_group.dissect(buffer, index, packet, parent, book_ticker_md_entries_asks_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Book Ticker Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Book Ticker Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_asks_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_asks_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Book Ticker Message M D Entries Bids Group: MDEntriesBids
+-- Book Ticker Md Entries Bids Group: MDEntriesBids
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group = {}
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group = {}
 
--- Size: Market Data Incremental Book Ticker Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.size =
+-- Size: Book Ticker Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size
 
--- Display: Market Data Incremental Book Ticker Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.display = function(packet, parent, length)
+-- Display: Book Ticker Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Book Ticker Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.fields = function(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+-- Dissect Fields: Book Ticker Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.fields = function(buffer, offset, packet, parent, book_ticker_md_entries_bids_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Book Ticker Message M D Entries Bids Group Index
-  if market_data_incremental_book_ticker_message_m_d_entries_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_group_index, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+  -- Implicit Book Ticker Md Entries Bids Group Index
+  if book_ticker_md_entries_bids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_group_index, book_ticker_md_entries_bids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8770,49 +8767,49 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   return index
 end
 
--- Dissect: Market Data Incremental Book Ticker Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+-- Dissect: Book Ticker Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.dissect = function(buffer, offset, packet, parent, book_ticker_md_entries_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.fields(buffer, offset, packet, parent, book_ticker_md_entries_bids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.fields(buffer, offset, packet, parent, book_ticker_md_entries_bids_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Book Ticker Message M D Entries Bids Groups: MDEntriesBids Block
+-- Book Ticker Md Entries Bids Groups: MDEntriesBids Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups = {}
 
--- Calculate size of: Market Data Incremental Book Ticker Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.size = function(buffer, offset)
+-- Calculate size of: Book Ticker Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_book_ticker_message_m_d_entries_bids_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + market_data_incremental_book_ticker_message_m_d_entries_bids_group_count * 16
+  local book_ticker_md_entries_bids_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + book_ticker_md_entries_bids_group_count * 16
 
   return index
 end
 
--- Display: Market Data Incremental Book Ticker Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.display = function(packet, parent, length)
+-- Display: Book Ticker Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Book Ticker Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Book Ticker Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -8821,29 +8818,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Market Data Incremental Book Ticker Message M D Entries Bids Group
-  for market_data_incremental_book_ticker_message_m_d_entries_bids_group_index = 1, num_in_group_uint_8 do
-    index, market_data_incremental_book_ticker_message_m_d_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group.dissect(buffer, index, packet, parent, market_data_incremental_book_ticker_message_m_d_entries_bids_group_index)
+  -- Repeating: Book Ticker Md Entries Bids Group
+  for book_ticker_md_entries_bids_group_index = 1, num_in_group_uint_8 do
+    index, book_ticker_md_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_group.dissect(buffer, index, packet, parent, book_ticker_md_entries_bids_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Book Ticker Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Book Ticker Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_book_ticker_message_m_d_entries_bids_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.book_ticker_md_entries_bids_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8862,9 +8859,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message.
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.symbol.size(buffer, offset + index)
 
@@ -8903,11 +8900,11 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message.
     binance_binancespot_fixapi_sbe_v1_1.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Market Data Incremental Book Ticker Message M D Entries Bids Groups: Struct of 2 fields
-  index, market_data_incremental_book_ticker_message_m_d_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups.dissect(buffer, index, packet, parent)
+  -- Book Ticker Md Entries Bids Groups: Struct of 2 fields
+  index, book_ticker_md_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_bids_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Incremental Book Ticker Message M D Entries Asks Groups: Struct of 2 fields
-  index, market_data_incremental_book_ticker_message_m_d_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups.dissect(buffer, index, packet, parent)
+  -- Book Ticker Md Entries Asks Groups: Struct of 2 fields
+  index, book_ticker_md_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.book_ticker_md_entries_asks_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_fixapi_sbe_v1_1.symbol.dissect(buffer, index, packet, parent)
@@ -8934,29 +8931,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message.
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Trade Message M D Entries Group: MDEntries
+-- Trade Md Entries Group: MDEntries
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group = {}
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group = {}
 
--- Size: Market Data Incremental Trade Message M D Entries Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.size =
+-- Size: Trade Md Entries Group
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.size =
   binance_binancespot_fixapi_sbe_v1_1.trade_id.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size.size + 
   binance_binancespot_fixapi_sbe_v1_1.aggressor_side.size
 
--- Display: Market Data Incremental Trade Message M D Entries Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Trade Md Entries Group
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Trade Message M D Entries Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.fields = function(buffer, offset, packet, parent, market_data_incremental_trade_message_m_d_entries_group_index)
+-- Dissect Fields: Trade Md Entries Group
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.fields = function(buffer, offset, packet, parent, trade_md_entries_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Trade Message M D Entries Group Index
-  if market_data_incremental_trade_message_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_group_index, market_data_incremental_trade_message_m_d_entries_group_index)
+  -- Implicit Trade Md Entries Group Index
+  if trade_md_entries_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_group_index, trade_md_entries_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8975,21 +8972,21 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_en
   return index
 end
 
--- Dissect: Market Data Incremental Trade Message M D Entries Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_trade_message_m_d_entries_group_index)
+-- Dissect: Trade Md Entries Group
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.dissect = function(buffer, offset, packet, parent, trade_md_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.fields(buffer, offset, packet, parent, market_data_incremental_trade_message_m_d_entries_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.fields(buffer, offset, packet, parent, trade_md_entries_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.fields(buffer, offset, packet, parent, market_data_incremental_trade_message_m_d_entries_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.fields(buffer, offset, packet, parent, trade_md_entries_group_index)
   end
 end
 
@@ -9040,30 +9037,30 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_32_encoding.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Trade Message M D Entries Groups: MDEntries Block
+-- Trade Md Entries Groups: MDEntries Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups = {}
 
--- Calculate size of: Market Data Incremental Trade Message M D Entries Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Trade Md Entries Groups
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.group_size_32_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_trade_message_m_d_entries_group_count = buffer(offset + index - 4, 4):le_uint()
-  index = index + market_data_incremental_trade_message_m_d_entries_group_count * 25
+  local trade_md_entries_group_count = buffer(offset + index - 4, 4):le_uint()
+  index = index + trade_md_entries_group_count * 25
 
   return index
 end
 
--- Display: Market Data Incremental Trade Message M D Entries Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Trade Md Entries Groups
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Trade Message M D Entries Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Trade Md Entries Groups
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 32 Encoding: Struct of 2 fields
@@ -9072,29 +9069,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_en
   -- Dependency element: Num In Group uint 32
   local num_in_group_uint_32 = buffer(index - 4, 4):le_uint()
 
-  -- Repeating: Market Data Incremental Trade Message M D Entries Group
-  for market_data_incremental_trade_message_m_d_entries_group_index = 1, num_in_group_uint_32 do
-    index, market_data_incremental_trade_message_m_d_entries_group = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group.dissect(buffer, index, packet, parent, market_data_incremental_trade_message_m_d_entries_group_index)
+  -- Repeating: Trade Md Entries Group
+  for trade_md_entries_group_index = 1, num_in_group_uint_32 do
+    index, trade_md_entries_group = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_group.dissect(buffer, index, packet, parent, trade_md_entries_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Trade Message M D Entries Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Trade Md Entries Groups
+binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_incremental_trade_message_m_d_entries_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_md_entries_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -9113,7 +9110,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message.size =
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.symbol.size(buffer, offset + index)
 
@@ -9152,8 +9149,8 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message.fields
     binance_binancespot_fixapi_sbe_v1_1.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Market Data Incremental Trade Message M D Entries Groups: Struct of 2 fields
-  index, market_data_incremental_trade_message_m_d_entries_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Trade Md Entries Groups: Struct of 2 fields
+  index, trade_md_entries_groups = binance_binancespot_fixapi_sbe_v1_1.trade_md_entries_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_fixapi_sbe_v1_1.symbol.dissect(buffer, index, packet, parent)
@@ -9180,27 +9177,27 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message.dissec
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Message M D Entries Asks Group: MDEntriesAsks
+-- Snapshot Md Entries Asks Group: MDEntriesAsks
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group = {}
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group = {}
 
--- Size: Market Data Snapshot Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.size =
+-- Size: Snapshot Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size.size
 
--- Display: Market Data Snapshot Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.display = function(packet, parent, length)
+-- Display: Snapshot Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.fields = function(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_asks_group_index)
+-- Dissect Fields: Snapshot Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.fields = function(buffer, offset, packet, parent, snapshot_md_entries_asks_group_index)
   local index = offset
 
-  -- Implicit Market Data Snapshot Message M D Entries Asks Group Index
-  if market_data_snapshot_message_m_d_entries_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_group_index, market_data_snapshot_message_m_d_entries_asks_group_index)
+  -- Implicit Snapshot Md Entries Asks Group Index
+  if snapshot_md_entries_asks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_group_index, snapshot_md_entries_asks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9213,49 +9210,49 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_ask
   return index
 end
 
--- Dissect: Market Data Snapshot Message M D Entries Asks Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_asks_group_index)
+-- Dissect: Snapshot Md Entries Asks Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.dissect = function(buffer, offset, packet, parent, snapshot_md_entries_asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_asks_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.fields(buffer, offset, packet, parent, snapshot_md_entries_asks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.fields(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_asks_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.fields(buffer, offset, packet, parent, snapshot_md_entries_asks_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Message M D Entries Asks Groups: MDEntriesAsks Block
+-- Snapshot Md Entries Asks Groups: MDEntriesAsks Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups = {}
 
--- Calculate size of: Market Data Snapshot Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.size = function(buffer, offset)
+-- Calculate size of: Snapshot Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.size
 
   -- Calculate field size from count
-  local market_data_snapshot_message_m_d_entries_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + market_data_snapshot_message_m_d_entries_asks_group_count * 16
+  local snapshot_md_entries_asks_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + snapshot_md_entries_asks_group_count * 16
 
   return index
 end
 
--- Display: Market Data Snapshot Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.display = function(packet, parent, length)
+-- Display: Snapshot Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Snapshot Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 16 Encoding: Struct of 2 fields
@@ -9264,54 +9261,54 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_ask
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Market Data Snapshot Message M D Entries Asks Group
-  for market_data_snapshot_message_m_d_entries_asks_group_index = 1, num_in_group_uint_16 do
-    index, market_data_snapshot_message_m_d_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group.dissect(buffer, index, packet, parent, market_data_snapshot_message_m_d_entries_asks_group_index)
+  -- Repeating: Snapshot Md Entries Asks Group
+  for snapshot_md_entries_asks_group_index = 1, num_in_group_uint_16 do
+    index, snapshot_md_entries_asks_group = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_group.dissect(buffer, index, packet, parent, snapshot_md_entries_asks_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Snapshot Message M D Entries Asks Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Snapshot Md Entries Asks Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_asks_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_asks_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Message M D Entries Bids Group: MDEntriesBids
+-- Snapshot Md Entries Bids Group: MDEntriesBids
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group = {}
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group = {}
 
--- Size: Market Data Snapshot Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.size =
+-- Size: Snapshot Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size + 
   binance_binancespot_fixapi_sbe_v1_1.md_entry_size.size
 
--- Display: Market Data Snapshot Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.display = function(packet, parent, length)
+-- Display: Snapshot Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.fields = function(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_bids_group_index)
+-- Dissect Fields: Snapshot Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.fields = function(buffer, offset, packet, parent, snapshot_md_entries_bids_group_index)
   local index = offset
 
-  -- Implicit Market Data Snapshot Message M D Entries Bids Group Index
-  if market_data_snapshot_message_m_d_entries_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_group_index, market_data_snapshot_message_m_d_entries_bids_group_index)
+  -- Implicit Snapshot Md Entries Bids Group Index
+  if snapshot_md_entries_bids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_group_index, snapshot_md_entries_bids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9324,49 +9321,49 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bid
   return index
 end
 
--- Dissect: Market Data Snapshot Message M D Entries Bids Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_bids_group_index)
+-- Dissect: Snapshot Md Entries Bids Group
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.dissect = function(buffer, offset, packet, parent, snapshot_md_entries_bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_bids_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.fields(buffer, offset, packet, parent, snapshot_md_entries_bids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.fields(buffer, offset, packet, parent, market_data_snapshot_message_m_d_entries_bids_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.fields(buffer, offset, packet, parent, snapshot_md_entries_bids_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Message M D Entries Bids Groups: MDEntriesBids Block
+-- Snapshot Md Entries Bids Groups: MDEntriesBids Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups = {}
 
--- Calculate size of: Market Data Snapshot Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.size = function(buffer, offset)
+-- Calculate size of: Snapshot Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.size
 
   -- Calculate field size from count
-  local market_data_snapshot_message_m_d_entries_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + market_data_snapshot_message_m_d_entries_bids_group_count * 16
+  local snapshot_md_entries_bids_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + snapshot_md_entries_bids_group_count * 16
 
   return index
 end
 
--- Display: Market Data Snapshot Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.display = function(packet, parent, length)
+-- Display: Snapshot Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Snapshot Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 16 Encoding: Struct of 2 fields
@@ -9375,29 +9372,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bid
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Market Data Snapshot Message M D Entries Bids Group
-  for market_data_snapshot_message_m_d_entries_bids_group_index = 1, num_in_group_uint_16 do
-    index, market_data_snapshot_message_m_d_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group.dissect(buffer, index, packet, parent, market_data_snapshot_message_m_d_entries_bids_group_index)
+  -- Repeating: Snapshot Md Entries Bids Group
+  for snapshot_md_entries_bids_group_index = 1, num_in_group_uint_16 do
+    index, snapshot_md_entries_bids_group = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_group.dissect(buffer, index, packet, parent, snapshot_md_entries_bids_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Snapshot Message M D Entries Bids Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Snapshot Md Entries Bids Groups
+binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_snapshot_message_m_d_entries_bids_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.snapshot_md_entries_bids_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -9416,9 +9413,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message.size = function
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.symbol.size(buffer, offset + index)
 
@@ -9457,11 +9454,11 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message.fields = functi
     binance_binancespot_fixapi_sbe_v1_1.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Market Data Snapshot Message M D Entries Bids Groups: Struct of 2 fields
-  index, market_data_snapshot_message_m_d_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups.dissect(buffer, index, packet, parent)
+  -- Snapshot Md Entries Bids Groups: Struct of 2 fields
+  index, snapshot_md_entries_bids_groups = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_bids_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Snapshot Message M D Entries Asks Groups: Struct of 2 fields
-  index, market_data_snapshot_message_m_d_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups.dissect(buffer, index, packet, parent)
+  -- Snapshot Md Entries Asks Groups: Struct of 2 fields
+  index, snapshot_md_entries_asks_groups = binance_binancespot_fixapi_sbe_v1_1.snapshot_md_entries_asks_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_fixapi_sbe_v1_1.symbol.dissect(buffer, index, packet, parent)
@@ -9696,26 +9693,26 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_reject_message.dissect =
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message M D Entry Types Group: MDEntryTypes
+-- Md Entry Types Group: MDEntryTypes
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group = {}
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group = {}
 
--- Size: Market Data Request Message M D Entry Types Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.size =
+-- Size: Md Entry Types Group
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.size =
   binance_binancespot_fixapi_sbe_v1_1.md_entry_type.size
 
--- Display: Market Data Request Message M D Entry Types Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.display = function(packet, parent, length)
+-- Display: Md Entry Types Group
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message M D Entry Types Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.fields = function(buffer, offset, packet, parent, market_data_request_message_m_d_entry_types_group_index)
+-- Dissect Fields: Md Entry Types Group
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.fields = function(buffer, offset, packet, parent, md_entry_types_group_index)
   local index = offset
 
-  -- Implicit Market Data Request Message M D Entry Types Group Index
-  if market_data_request_message_m_d_entry_types_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_group_index, market_data_request_message_m_d_entry_types_group_index)
+  -- Implicit Md Entry Types Group Index
+  if md_entry_types_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_group_index, md_entry_types_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9725,49 +9722,49 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_
   return index
 end
 
--- Dissect: Market Data Request Message M D Entry Types Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_m_d_entry_types_group_index)
+-- Dissect: Md Entry Types Group
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.dissect = function(buffer, offset, packet, parent, md_entry_types_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.fields(buffer, offset, packet, parent, market_data_request_message_m_d_entry_types_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.fields(buffer, offset, packet, parent, md_entry_types_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.fields(buffer, offset, packet, parent, market_data_request_message_m_d_entry_types_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.fields(buffer, offset, packet, parent, md_entry_types_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message M D Entry Types Groups: MDEntryTypes Block
+-- Md Entry Types Groups: MDEntryTypes Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups = {}
 
--- Calculate size of: Market Data Request Message M D Entry Types Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.size = function(buffer, offset)
+-- Calculate size of: Md Entry Types Groups
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local market_data_request_message_m_d_entry_types_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + market_data_request_message_m_d_entry_types_group_count * 1
+  local md_entry_types_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + md_entry_types_group_count * 1
 
   return index
 end
 
--- Display: Market Data Request Message M D Entry Types Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.display = function(packet, parent, length)
+-- Display: Md Entry Types Groups
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message M D Entry Types Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Entry Types Groups
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -9776,39 +9773,39 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Market Data Request Message M D Entry Types Group
-  for market_data_request_message_m_d_entry_types_group_index = 1, num_in_group_uint_8 do
-    index, market_data_request_message_m_d_entry_types_group = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group.dissect(buffer, index, packet, parent, market_data_request_message_m_d_entry_types_group_index)
+  -- Repeating: Md Entry Types Group
+  for md_entry_types_group_index = 1, num_in_group_uint_8 do
+    index, md_entry_types_group = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_group.dissect(buffer, index, packet, parent, md_entry_types_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Request Message M D Entry Types Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Entry Types Groups
+binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_m_d_entry_types_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_types_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message Related Sym Group: RelatedSym
+-- Market Data Request Related Sym Group: RelatedSym
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group = {}
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group = {}
 
--- Calculate size of: Market Data Request Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.size = function(buffer, offset)
+-- Calculate size of: Market Data Request Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.symbol.size(buffer, offset + index)
@@ -9816,18 +9813,18 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_grou
   return index
 end
 
--- Display: Market Data Request Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.display = function(packet, parent, length)
+-- Display: Market Data Request Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.fields = function(buffer, offset, packet, parent, market_data_request_message_related_sym_group_index)
+-- Dissect Fields: Market Data Request Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.fields = function(buffer, offset, packet, parent, market_data_request_related_sym_group_index)
   local index = offset
 
-  -- Implicit Market Data Request Message Related Sym Group Index
-  if market_data_request_message_related_sym_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_group_index, market_data_request_message_related_sym_group_index)
+  -- Implicit Market Data Request Related Sym Group Index
+  if market_data_request_related_sym_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_group_index, market_data_request_related_sym_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9837,21 +9834,21 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_grou
   return index
 end
 
--- Dissect: Market Data Request Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_related_sym_group_index)
+-- Dissect: Market Data Request Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.dissect = function(buffer, offset, packet, parent, market_data_request_related_sym_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.fields(buffer, offset, packet, parent, market_data_request_message_related_sym_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.fields(buffer, offset, packet, parent, market_data_request_related_sym_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.fields(buffer, offset, packet, parent, market_data_request_message_related_sym_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.fields(buffer, offset, packet, parent, market_data_request_related_sym_group_index)
   end
 end
 
@@ -9902,31 +9899,31 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_16_encoding.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message Related Sym Groups: RelatedSym Block
+-- Market Data Request Related Sym Groups: RelatedSym Block
 
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups = {}
 
--- Calculate size of: Market Data Request Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.size = function(buffer, offset)
+-- Calculate size of: Market Data Request Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local market_data_request_message_related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
-  for i = 1, market_data_request_message_related_sym_group_count do
-    index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.size(buffer, offset + index)
+  local market_data_request_related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
+  for i = 1, market_data_request_related_sym_group_count do
+    index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Market Data Request Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.display = function(packet, parent, length)
+-- Display: Market Data Request Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Market Data Request Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -9935,29 +9932,29 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_grou
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Market Data Request Message Related Sym Group
-  for market_data_request_message_related_sym_group_index = 1, num_in_group_uint_16 do
-    index, market_data_request_message_related_sym_group = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group.dissect(buffer, index, packet, parent, market_data_request_message_related_sym_group_index)
+  -- Repeating: Market Data Request Related Sym Group
+  for market_data_request_related_sym_group_index = 1, num_in_group_uint_16 do
+    index, market_data_request_related_sym_group = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_group.dissect(buffer, index, packet, parent, market_data_request_related_sym_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Request Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Market Data Request Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_message_related_sym_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_data_request_related_sym_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -9976,9 +9973,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message.size = function(
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.aggregated_book.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.md_req_id.size(buffer, offset + index)
 
@@ -10003,11 +10000,11 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message.fields = functio
   -- Aggregated Book: boolEnum
   index, aggregated_book = binance_binancespot_fixapi_sbe_v1_1.aggregated_book.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Message Related Sym Groups: Struct of 2 fields
-  index, market_data_request_message_related_sym_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups.dissect(buffer, index, packet, parent)
+  -- Market Data Request Related Sym Groups: Struct of 2 fields
+  index, market_data_request_related_sym_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_request_related_sym_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Message M D Entry Types Groups: Struct of 2 fields
-  index, market_data_request_message_m_d_entry_types_groups = binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups.dissect(buffer, index, packet, parent)
+  -- Md Entry Types Groups: Struct of 2 fields
+  index, md_entry_types_groups = binance_binancespot_fixapi_sbe_v1_1.md_entry_types_groups.dissect(buffer, index, packet, parent)
 
   -- Md Req Id: Struct of 2 fields
   index, md_req_id = binance_binancespot_fixapi_sbe_v1_1.md_req_id.dissect(buffer, index, packet, parent)
@@ -10180,12 +10177,12 @@ binance_binancespot_fixapi_sbe_v1_1.currency.dissect = function(buffer, offset, 
 end
 
 -----------------------------------------------------------------------
--- Instrument List Message Related Sym Group: RelatedSym
+-- Instrument List Related Sym Group: RelatedSym
 
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group = {}
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group = {}
 
--- Calculate size of: Instrument List Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.size = function(buffer, offset)
+-- Calculate size of: Instrument List Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.price_exponent.size
@@ -10217,18 +10214,18 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.si
   return index
 end
 
--- Display: Instrument List Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.display = function(packet, parent, length)
+-- Display: Instrument List Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument List Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.fields = function(buffer, offset, packet, parent, instrument_list_message_related_sym_group_index)
+-- Dissect Fields: Instrument List Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.fields = function(buffer, offset, packet, parent, instrument_list_related_sym_group_index)
   local index = offset
 
-  -- Implicit Instrument List Message Related Sym Group Index
-  if instrument_list_message_related_sym_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_group_index, instrument_list_message_related_sym_group_index)
+  -- Implicit Instrument List Related Sym Group Index
+  if instrument_list_related_sym_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_group_index, instrument_list_related_sym_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10288,50 +10285,50 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.fi
   return index
 end
 
--- Dissect: Instrument List Message Related Sym Group
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.dissect = function(buffer, offset, packet, parent, instrument_list_message_related_sym_group_index)
+-- Dissect: Instrument List Related Sym Group
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.dissect = function(buffer, offset, packet, parent, instrument_list_related_sym_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.fields(buffer, offset, packet, parent, instrument_list_message_related_sym_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.fields(buffer, offset, packet, parent, instrument_list_related_sym_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.fields(buffer, offset, packet, parent, instrument_list_message_related_sym_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.fields(buffer, offset, packet, parent, instrument_list_related_sym_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Instrument List Message Related Sym Groups: RelatedSym Block
+-- Instrument List Related Sym Groups: RelatedSym Block
 
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups = {}
 
--- Calculate size of: Instrument List Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.size = function(buffer, offset)
+-- Calculate size of: Instrument List Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local instrument_list_message_related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
-  for i = 1, instrument_list_message_related_sym_group_count do
-    index = index + binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.size(buffer, offset + index)
+  local instrument_list_related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
+  for i = 1, instrument_list_related_sym_group_count do
+    index = index + binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Instrument List Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.display = function(packet, parent, length)
+-- Display: Instrument List Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument List Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Instrument List Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -10340,29 +10337,29 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.f
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Instrument List Message Related Sym Group
-  for instrument_list_message_related_sym_group_index = 1, num_in_group_uint_16 do
-    index, instrument_list_message_related_sym_group = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.dissect(buffer, index, packet, parent, instrument_list_message_related_sym_group_index)
+  -- Repeating: Instrument List Related Sym Group
+  for instrument_list_related_sym_group_index = 1, num_in_group_uint_16 do
+    index, instrument_list_related_sym_group = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_group.dissect(buffer, index, packet, parent, instrument_list_related_sym_group_index)
   end
 
   return index
 end
 
--- Dissect: Instrument List Message Related Sym Groups
-binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Instrument List Related Sym Groups
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_message_related_sym_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_related_sym_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10375,7 +10372,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message = {}
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_message.size = function(buffer, offset)
   local index = 0
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.instrument_req_id.size(buffer, offset + index)
 
@@ -10391,8 +10388,8 @@ end
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Instrument List Message Related Sym Groups: Struct of 2 fields
-  index, instrument_list_message_related_sym_groups = binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.dissect(buffer, index, packet, parent)
+  -- Instrument List Related Sym Groups: Struct of 2 fields
+  index, instrument_list_related_sym_groups = binance_binancespot_fixapi_sbe_v1_1.instrument_list_related_sym_groups.dissect(buffer, index, packet, parent)
 
   -- Instrument Req Id: Struct of 2 fields
   index, instrument_req_id = binance_binancespot_fixapi_sbe_v1_1.instrument_req_id.dissect(buffer, index, packet, parent)
@@ -10549,30 +10546,30 @@ binance_binancespot_fixapi_sbe_v1_1.req_id.dissect = function(buffer, offset, pa
 end
 
 -----------------------------------------------------------------------
--- Limit Response Message Limit Indicators Group: LimitIndicators
+-- Limit Indicators Group: LimitIndicators
 
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group = {}
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group = {}
 
--- Size: Limit Response Message Limit Indicators Group
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.size =
+-- Size: Limit Indicators Group
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.size =
   binance_binancespot_fixapi_sbe_v1_1.limit_type.size + 
   binance_binancespot_fixapi_sbe_v1_1.limit_count.size + 
   binance_binancespot_fixapi_sbe_v1_1.limit_max.size + 
   binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.size + 
   binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval_resolution.size
 
--- Display: Limit Response Message Limit Indicators Group
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.display = function(packet, parent, length)
+-- Display: Limit Indicators Group
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Limit Response Message Limit Indicators Group
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.fields = function(buffer, offset, packet, parent, limit_response_message_limit_indicators_group_index)
+-- Dissect Fields: Limit Indicators Group
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.fields = function(buffer, offset, packet, parent, limit_indicators_group_index)
   local index = offset
 
-  -- Implicit Limit Response Message Limit Indicators Group Index
-  if limit_response_message_limit_indicators_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_group_index, limit_response_message_limit_indicators_group_index)
+  -- Implicit Limit Indicators Group Index
+  if limit_indicators_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_group_index, limit_indicators_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10594,49 +10591,49 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_grou
   return index
 end
 
--- Dissect: Limit Response Message Limit Indicators Group
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.dissect = function(buffer, offset, packet, parent, limit_response_message_limit_indicators_group_index)
+-- Dissect: Limit Indicators Group
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.dissect = function(buffer, offset, packet, parent, limit_indicators_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.fields(buffer, offset, packet, parent, limit_response_message_limit_indicators_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.fields(buffer, offset, packet, parent, limit_indicators_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.fields(buffer, offset, packet, parent, limit_response_message_limit_indicators_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.fields(buffer, offset, packet, parent, limit_indicators_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Limit Response Message Limit Indicators Groups: LimitIndicators Block
+-- Limit Indicators Groups: LimitIndicators Block
 
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups = {}
 
--- Calculate size of: Limit Response Message Limit Indicators Groups
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.size = function(buffer, offset)
+-- Calculate size of: Limit Indicators Groups
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local limit_response_message_limit_indicators_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + limit_response_message_limit_indicators_group_count * 22
+  local limit_indicators_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + limit_indicators_group_count * 22
 
   return index
 end
 
--- Display: Limit Response Message Limit Indicators Groups
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.display = function(packet, parent, length)
+-- Display: Limit Indicators Groups
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Limit Response Message Limit Indicators Groups
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Limit Indicators Groups
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -10645,29 +10642,29 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_grou
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Limit Response Message Limit Indicators Group
-  for limit_response_message_limit_indicators_group_index = 1, num_in_group_uint_8 do
-    index, limit_response_message_limit_indicators_group = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group.dissect(buffer, index, packet, parent, limit_response_message_limit_indicators_group_index)
+  -- Repeating: Limit Indicators Group
+  for limit_indicators_group_index = 1, num_in_group_uint_8 do
+    index, limit_indicators_group = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_group.dissect(buffer, index, packet, parent, limit_indicators_group_index)
   end
 
   return index
 end
 
--- Dissect: Limit Response Message Limit Indicators Groups
-binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Limit Indicators Groups
+binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_response_message_limit_indicators_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_indicators_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10680,7 +10677,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message = {}
 binance_binancespot_fixapi_sbe_v1_1.limit_response_message.size = function(buffer, offset)
   local index = 0
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.req_id.size(buffer, offset + index)
 
@@ -10696,8 +10693,8 @@ end
 binance_binancespot_fixapi_sbe_v1_1.limit_response_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Limit Response Message Limit Indicators Groups: Struct of 2 fields
-  index, limit_response_message_limit_indicators_groups = binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups.dissect(buffer, index, packet, parent)
+  -- Limit Indicators Groups: Struct of 2 fields
+  index, limit_indicators_groups = binance_binancespot_fixapi_sbe_v1_1.limit_indicators_groups.dissect(buffer, index, packet, parent)
 
   -- Req Id: Struct of 2 fields
   index, req_id = binance_binancespot_fixapi_sbe_v1_1.req_id.dissect(buffer, index, packet, parent)
@@ -11443,28 +11440,28 @@ binance_binancespot_fixapi_sbe_v1_1.cl_list_id.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- List Status Message List Triggering Instructions Group: ListTriggeringInstructions
+-- List Triggering Instructions Group: ListTriggeringInstructions
 
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group = {}
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group = {}
 
--- Size: List Status Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.size =
+-- Size: List Triggering Instructions Group
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.size =
   binance_binancespot_fixapi_sbe_v1_1.list_trigger_type.size + 
   binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.size + 
   binance_binancespot_fixapi_sbe_v1_1.list_trigger_action.size
 
--- Display: List Status Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.display = function(packet, parent, length)
+-- Display: List Triggering Instructions Group
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: List Status Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.fields = function(buffer, offset, packet, parent, list_status_message_list_triggering_instructions_group_index)
+-- Dissect Fields: List Triggering Instructions Group
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.fields = function(buffer, offset, packet, parent, list_triggering_instructions_group_index)
   local index = offset
 
-  -- Implicit List Status Message List Triggering Instructions Group Index
-  if list_status_message_list_triggering_instructions_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_group_index, list_status_message_list_triggering_instructions_group_index)
+  -- Implicit List Triggering Instructions Group Index
+  if list_triggering_instructions_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_group_index, list_triggering_instructions_group_index)
     tree.set_generated(iteration)
   end
 
@@ -11480,49 +11477,49 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instruct
   return index
 end
 
--- Dissect: List Status Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.dissect = function(buffer, offset, packet, parent, list_status_message_list_triggering_instructions_group_index)
+-- Dissect: List Triggering Instructions Group
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.dissect = function(buffer, offset, packet, parent, list_triggering_instructions_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.fields(buffer, offset, packet, parent, list_status_message_list_triggering_instructions_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.fields(buffer, offset, packet, parent, list_triggering_instructions_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.fields(buffer, offset, packet, parent, list_status_message_list_triggering_instructions_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.fields(buffer, offset, packet, parent, list_triggering_instructions_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- List Status Message List Triggering Instructions Groups: ListTriggeringInstructions Block
+-- List Triggering Instructions Groups: ListTriggeringInstructions Block
 
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups = {}
 
--- Calculate size of: List Status Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.size = function(buffer, offset)
+-- Calculate size of: List Triggering Instructions Groups
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local list_status_message_list_triggering_instructions_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + list_status_message_list_triggering_instructions_group_count * 3
+  local list_triggering_instructions_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + list_triggering_instructions_group_count * 3
 
   return index
 end
 
--- Display: List Status Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.display = function(packet, parent, length)
+-- Display: List Triggering Instructions Groups
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: List Status Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: List Triggering Instructions Groups
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -11531,39 +11528,39 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instruct
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: List Status Message List Triggering Instructions Group
-  for list_status_message_list_triggering_instructions_group_index = 1, num_in_group_uint_8 do
-    index, list_status_message_list_triggering_instructions_group = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group.dissect(buffer, index, packet, parent, list_status_message_list_triggering_instructions_group_index)
+  -- Repeating: List Triggering Instructions Group
+  for list_triggering_instructions_group_index = 1, num_in_group_uint_8 do
+    index, list_triggering_instructions_group = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_group.dissect(buffer, index, packet, parent, list_triggering_instructions_group_index)
   end
 
   return index
 end
 
--- Dissect: List Status Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: List Triggering Instructions Groups
+binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_list_triggering_instructions_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_triggering_instructions_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- List Status Message Orders Group: Orders
+-- List Status Orders Group: Orders
 
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group = {}
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group = {}
 
--- Calculate size of: List Status Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.size = function(buffer, offset)
+-- Calculate size of: List Status Orders Group
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.order_id.size
@@ -11572,7 +11569,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.size = func
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.error_code_optional.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.size(buffer, offset + index)
 
@@ -11583,18 +11580,18 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.size = func
   return index
 end
 
--- Display: List Status Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.display = function(packet, parent, length)
+-- Display: List Status Orders Group
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: List Status Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.fields = function(buffer, offset, packet, parent, list_status_message_orders_group_index)
+-- Dissect Fields: List Status Orders Group
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.fields = function(buffer, offset, packet, parent, list_status_orders_group_index)
   local index = offset
 
-  -- Implicit List Status Message Orders Group Index
-  if list_status_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_group_index, list_status_message_orders_group_index)
+  -- Implicit List Status Orders Group Index
+  if list_status_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_group_index, list_status_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -11607,8 +11604,8 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.fields = fu
   -- Error Code Optional: int32
   index, error_code_optional = binance_binancespot_fixapi_sbe_v1_1.error_code_optional.dissect(buffer, index, packet, parent)
 
-  -- List Status Message List Triggering Instructions Groups: Struct of 2 fields
-  index, list_status_message_list_triggering_instructions_groups = binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups.dissect(buffer, index, packet, parent)
+  -- List Triggering Instructions Groups: Struct of 2 fields
+  index, list_triggering_instructions_groups = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: Struct of 2 fields
   index, cl_ord_id = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -11622,50 +11619,50 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.fields = fu
   return index
 end
 
--- Dissect: List Status Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.dissect = function(buffer, offset, packet, parent, list_status_message_orders_group_index)
+-- Dissect: List Status Orders Group
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.dissect = function(buffer, offset, packet, parent, list_status_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.fields(buffer, offset, packet, parent, list_status_message_orders_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.fields(buffer, offset, packet, parent, list_status_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.fields(buffer, offset, packet, parent, list_status_message_orders_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.fields(buffer, offset, packet, parent, list_status_orders_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- List Status Message Orders Groups: Orders Block
+-- List Status Orders Groups: Orders Block
 
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups = {}
 
--- Calculate size of: List Status Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: List Status Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
 
   -- Calculate field size from count
-  local list_status_message_orders_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, list_status_message_orders_group_count do
-    index = index + binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.size(buffer, offset + index)
+  local list_status_orders_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, list_status_orders_group_count do
+    index = index + binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: List Status Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.display = function(packet, parent, length)
+-- Display: List Status Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: List Status Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: List Status Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 8 Encoding: Struct of 2 fields
@@ -11674,29 +11671,29 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.fields = f
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: List Status Message Orders Group
-  for list_status_message_orders_group_index = 1, num_in_group_uint_8 do
-    index, list_status_message_orders_group = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.dissect(buffer, index, packet, parent, list_status_message_orders_group_index)
+  -- Repeating: List Status Orders Group
+  for list_status_orders_group_index = 1, num_in_group_uint_8 do
+    index, list_status_orders_group = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_group.dissect(buffer, index, packet, parent, list_status_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: List Status Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: List Status Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_message_orders_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_orders_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -11721,7 +11718,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message.size = function(buffer, 
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.cl_list_id.size(buffer, offset + index)
 
@@ -11757,8 +11754,8 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message.fields = function(buffer
   -- Transact Time Optional: utcTimestampUs
   index, transact_time_optional = binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.dissect(buffer, index, packet, parent)
 
-  -- List Status Message Orders Groups: Struct of 2 fields
-  index, list_status_message_orders_groups = binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- List Status Orders Groups: Struct of 2 fields
+  index, list_status_orders_groups = binance_binancespot_fixapi_sbe_v1_1.list_status_orders_groups.dissect(buffer, index, packet, parent)
 
   -- Cl List Id: Struct of 2 fields
   index, cl_list_id = binance_binancespot_fixapi_sbe_v1_1.cl_list_id.dissect(buffer, index, packet, parent)
@@ -11865,127 +11862,12 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_message.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- New Order List Message List Triggering Instructions Group: ListTriggeringInstructions
+-- New Order List Orders Group: Orders
 
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group = {}
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group = {}
 
--- Size: New Order List Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.size =
-  binance_binancespot_fixapi_sbe_v1_1.list_trigger_type.size + 
-  binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.size + 
-  binance_binancespot_fixapi_sbe_v1_1.list_trigger_action.size
-
--- Display: New Order List Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order List Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.fields = function(buffer, offset, packet, parent, new_order_list_message_list_triggering_instructions_group_index)
-  local index = offset
-
-  -- Implicit New Order List Message List Triggering Instructions Group Index
-  if new_order_list_message_list_triggering_instructions_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_group_index, new_order_list_message_list_triggering_instructions_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- List Trigger Type: listTriggerType
-  index, list_trigger_type = binance_binancespot_fixapi_sbe_v1_1.list_trigger_type.dissect(buffer, index, packet, parent)
-
-  -- List Trigger Trigger Index: uint8
-  index, list_trigger_trigger_index = binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.dissect(buffer, index, packet, parent)
-
-  -- List Trigger Action: listTriggerAction
-  index, list_trigger_action = binance_binancespot_fixapi_sbe_v1_1.list_trigger_action.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: New Order List Message List Triggering Instructions Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.dissect = function(buffer, offset, packet, parent, new_order_list_message_list_triggering_instructions_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.fields(buffer, offset, packet, parent, new_order_list_message_list_triggering_instructions_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.fields(buffer, offset, packet, parent, new_order_list_message_list_triggering_instructions_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- New Order List Message List Triggering Instructions Groups: ListTriggeringInstructions Block
-
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups = {}
-
--- Calculate size of: New Order List Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.size
-
-  -- Calculate field size from count
-  local new_order_list_message_list_triggering_instructions_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + new_order_list_message_list_triggering_instructions_group_count * 3
-
-  return index
-end
-
--- Display: New Order List Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order List Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Small Group Size 8 Encoding: Struct of 2 fields
-  index, small_group_size_8_encoding = binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group uint 8
-  local num_in_group_uint_8 = buffer(index - 1, 1):uint()
-
-  -- Repeating: New Order List Message List Triggering Instructions Group
-  for new_order_list_message_list_triggering_instructions_group_index = 1, num_in_group_uint_8 do
-    index, new_order_list_message_list_triggering_instructions_group = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group.dissect(buffer, index, packet, parent, new_order_list_message_list_triggering_instructions_group_index)
-  end
-
-  return index
-end
-
--- Dissect: New Order List Message List Triggering Instructions Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_list_triggering_instructions_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- New Order List Message Orders Group: Orders
-
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group = {}
-
--- Calculate size of: New Order List Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.size = function(buffer, offset)
+-- Calculate size of: New Order List Orders Group
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.price_exponent.size
@@ -12034,7 +11916,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.size = f
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.self_trade_prevention_mode.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.size(buffer, offset + index)
 
@@ -12043,18 +11925,18 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.size = f
   return index
 end
 
--- Display: New Order List Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.display = function(packet, parent, length)
+-- Display: New Order List Orders Group
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order List Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.fields = function(buffer, offset, packet, parent, new_order_list_message_orders_group_index)
+-- Dissect Fields: New Order List Orders Group
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.fields = function(buffer, offset, packet, parent, new_order_list_orders_group_index)
   local index = offset
 
-  -- Implicit New Order List Message Orders Group Index
-  if new_order_list_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_group_index, new_order_list_message_orders_group_index)
+  -- Implicit New Order List Orders Group Index
+  if new_order_list_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_group_index, new_order_list_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12141,8 +12023,8 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.fields =
   -- Self Trade Prevention Mode: selfTradePreventionMode
   index, self_trade_prevention_mode = binance_binancespot_fixapi_sbe_v1_1.self_trade_prevention_mode.dissect(buffer, index, packet, parent)
 
-  -- New Order List Message List Triggering Instructions Groups: Struct of 2 fields
-  index, new_order_list_message_list_triggering_instructions_groups = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups.dissect(buffer, index, packet, parent)
+  -- List Triggering Instructions Groups: Struct of 2 fields
+  index, list_triggering_instructions_groups = binance_binancespot_fixapi_sbe_v1_1.list_triggering_instructions_groups.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: Struct of 2 fields
   index, cl_ord_id = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -12153,21 +12035,21 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.fields =
   return index
 end
 
--- Dissect: New Order List Message Orders Group
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.dissect = function(buffer, offset, packet, parent, new_order_list_message_orders_group_index)
+-- Dissect: New Order List Orders Group
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.dissect = function(buffer, offset, packet, parent, new_order_list_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.fields(buffer, offset, packet, parent, new_order_list_message_orders_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.fields(buffer, offset, packet, parent, new_order_list_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.fields(buffer, offset, packet, parent, new_order_list_message_orders_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.fields(buffer, offset, packet, parent, new_order_list_orders_group_index)
   end
 end
 
@@ -12218,31 +12100,31 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_8_encoding.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- New Order List Message Orders Groups: Orders Block
+-- New Order List Orders Groups: Orders Block
 
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups = {}
 
--- Calculate size of: New Order List Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: New Order List Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.group_size_8_encoding.size
 
   -- Calculate field size from count
-  local new_order_list_message_orders_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, new_order_list_message_orders_group_count do
-    index = index + binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.size(buffer, offset + index)
+  local new_order_list_orders_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, new_order_list_orders_group_count do
+    index = index + binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: New Order List Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.display = function(packet, parent, length)
+-- Display: New Order List Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order List Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: New Order List Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 8 Encoding: Struct of 2 fields
@@ -12251,29 +12133,29 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.fields 
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: New Order List Message Orders Group
-  for new_order_list_message_orders_group_index = 1, num_in_group_uint_8 do
-    index, new_order_list_message_orders_group = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.dissect(buffer, index, packet, parent, new_order_list_message_orders_group_index)
+  -- Repeating: New Order List Orders Group
+  for new_order_list_orders_group_index = 1, num_in_group_uint_8 do
+    index, new_order_list_orders_group = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_group.dissect(buffer, index, packet, parent, new_order_list_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: New Order List Message Orders Groups
-binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: New Order List Orders Groups
+binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_message_orders_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.new_order_list_orders_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12290,7 +12172,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message.size = function(buffe
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.opo.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.cl_list_id.size(buffer, offset + index)
 
@@ -12312,8 +12194,8 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message.fields = function(buf
   -- Opo: boolEnum
   index, opo = binance_binancespot_fixapi_sbe_v1_1.opo.dissect(buffer, index, packet, parent)
 
-  -- New Order List Message Orders Groups: Struct of 2 fields
-  index, new_order_list_message_orders_groups = binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- New Order List Orders Groups: Struct of 2 fields
+  index, new_order_list_orders_groups = binance_binancespot_fixapi_sbe_v1_1.new_order_list_orders_groups.dissect(buffer, index, packet, parent)
 
   -- Cl List Id: Struct of 2 fields
   index, cl_list_id = binance_binancespot_fixapi_sbe_v1_1.cl_list_id.dissect(buffer, index, packet, parent)
@@ -13650,12 +13532,12 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Execution Report Message Misc Fees Group: MiscFees
+-- Misc Fees Group: MiscFees
 
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group = {}
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_group = {}
 
--- Calculate size of: Execution Report Message Misc Fees Group
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.size = function(buffer, offset)
+-- Calculate size of: Misc Fees Group
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.exponent.size
@@ -13669,18 +13551,18 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.siz
   return index
 end
 
--- Display: Execution Report Message Misc Fees Group
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.display = function(packet, parent, length)
+-- Display: Misc Fees Group
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Execution Report Message Misc Fees Group
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.fields = function(buffer, offset, packet, parent, execution_report_message_misc_fees_group_index)
+-- Dissect Fields: Misc Fees Group
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.fields = function(buffer, offset, packet, parent, misc_fees_group_index)
   local index = offset
 
-  -- Implicit Execution Report Message Misc Fees Group Index
-  if execution_report_message_misc_fees_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_group_index, execution_report_message_misc_fees_group_index)
+  -- Implicit Misc Fees Group Index
+  if misc_fees_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_group_index, misc_fees_group_index)
     tree.set_generated(iteration)
   end
 
@@ -13706,50 +13588,50 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.fie
   return index
 end
 
--- Dissect: Execution Report Message Misc Fees Group
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.dissect = function(buffer, offset, packet, parent, execution_report_message_misc_fees_group_index)
+-- Dissect: Misc Fees Group
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.dissect = function(buffer, offset, packet, parent, misc_fees_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_group, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.fields(buffer, offset, packet, parent, execution_report_message_misc_fees_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_group, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.fields(buffer, offset, packet, parent, misc_fees_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.fields(buffer, offset, packet, parent, execution_report_message_misc_fees_group_index)
+    return binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.fields(buffer, offset, packet, parent, misc_fees_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Execution Report Message Misc Fees Groups: MiscFees Block
+-- Misc Fees Groups: MiscFees Block
 
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups = {}
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups = {}
 
--- Calculate size of: Execution Report Message Misc Fees Groups
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.size = function(buffer, offset)
+-- Calculate size of: Misc Fees Groups
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.size
 
   -- Calculate field size from count
-  local execution_report_message_misc_fees_group_count = buffer(offset + index - 2, 2):le_uint()
-  for i = 1, execution_report_message_misc_fees_group_count do
-    index = index + binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.size(buffer, offset + index)
+  local misc_fees_group_count = buffer(offset + index - 2, 2):le_uint()
+  for i = 1, misc_fees_group_count do
+    index = index + binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Execution Report Message Misc Fees Groups
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.display = function(packet, parent, length)
+-- Display: Misc Fees Groups
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Execution Report Message Misc Fees Groups
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Misc Fees Groups
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Small Group Size 16 Encoding: Struct of 2 fields
@@ -13758,29 +13640,29 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.fi
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Execution Report Message Misc Fees Group
-  for execution_report_message_misc_fees_group_index = 1, num_in_group_uint_16 do
-    index, execution_report_message_misc_fees_group = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.dissect(buffer, index, packet, parent, execution_report_message_misc_fees_group_index)
+  -- Repeating: Misc Fees Group
+  for misc_fees_group_index = 1, num_in_group_uint_16 do
+    index, misc_fees_group = binance_binancespot_fixapi_sbe_v1_1.misc_fees_group.dissect(buffer, index, packet, parent, misc_fees_group_index)
   end
 
   return index
 end
 
--- Dissect: Execution Report Message Misc Fees Groups
-binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Misc Fees Groups
+binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_message_misc_fees_groups, buffer(offset, 0))
-    local index = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fees_groups, buffer(offset, 0))
+    local index = binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.display(packet, parent, length)
+    local display = binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -13909,7 +13791,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message.size = function(buf
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.expiry_reason.size
 
-  index = index + binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.size(buffer, offset + index)
 
@@ -14123,8 +14005,8 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message.fields = function(b
   -- Expiry Reason: expiryReason
   index, expiry_reason = binance_binancespot_fixapi_sbe_v1_1.expiry_reason.dissect(buffer, index, packet, parent)
 
-  -- Execution Report Message Misc Fees Groups: Struct of 2 fields
-  index, execution_report_message_misc_fees_groups = binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.dissect(buffer, index, packet, parent)
+  -- Misc Fees Groups: Struct of 2 fields
+  index, misc_fees_groups = binance_binancespot_fixapi_sbe_v1_1.misc_fees_groups.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: Struct of 2 fields
   index, cl_ord_id = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.dissect(buffer, index, packet, parent)

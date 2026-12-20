@@ -38,18 +38,14 @@ local okx_okxdigital_marketdata_sbe_v1_0 = {}
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_ord_count = ProtoField.new("Ask Ord Count", "okx.okxdigital.marketdata.sbe.v1.0.askordcount", ftypes.INT32, nil, nil, nil, "askOrdCount")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_px_mantissa = ProtoField.new("Ask Px Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.askpxmantissa", ftypes.INT64, nil, nil, nil, "askPxMantissa")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_sz_mantissa = ProtoField.new("Ask Sz Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.askszmantissa", ftypes.INT64, nil, nil, nil, "askSzMantissa")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_group = ProtoField.new("Asks Group", "okx.okxdigital.marketdata.sbe.v1.0.asksgroup", ftypes.STRING, nil, nil, nil, "asks")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_groups = ProtoField.new("Asks Groups", "okx.okxdigital.marketdata.sbe.v1.0.asksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_ord_count = ProtoField.new("Bid Ord Count", "okx.okxdigital.marketdata.sbe.v1.0.bidordcount", ftypes.INT32, nil, nil, nil, "bidOrdCount")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_px_mantissa = ProtoField.new("Bid Px Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.bidpxmantissa", ftypes.INT64, nil, nil, nil, "bidPxMantissa")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_sz_mantissa = ProtoField.new("Bid Sz Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.bidszmantissa", ftypes.INT64, nil, nil, nil, "bidSzMantissa")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_group = ProtoField.new("Bids Group", "okx.okxdigital.marketdata.sbe.v1.0.bidsgroup", ftypes.STRING, nil, nil, nil, "bids")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_groups = ProtoField.new("Bids Groups", "okx.okxdigital.marketdata.sbe.v1.0.bidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.block_length = ProtoField.new("Block Length", "okx.okxdigital.marketdata.sbe.v1.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group = ProtoField.new("Books L 2 Tbt Channel Event Message Asks Group", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessageasksgroup", ftypes.STRING, nil, nil, nil, "asks")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_groups = ProtoField.new("Books L 2 Tbt Channel Event Message Asks Groups", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessageasksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group = ProtoField.new("Books L 2 Tbt Channel Event Message Bids Group", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessagebidsgroup", ftypes.STRING, nil, nil, nil, "bids")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_groups = ProtoField.new("Books L 2 Tbt Channel Event Message Bids Groups", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessagebidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Asks Group", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessageasksgroup", ftypes.STRING, nil, nil, nil, "asks")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_groups = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Asks Groups", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessageasksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Bids Group", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessagebidsgroup", ftypes.STRING, nil, nil, nil, "bids")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_groups = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Bids Groups", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessagebidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.count = ProtoField.new("Count", "okx.okxdigital.marketdata.sbe.v1.0.count", ftypes.INT16)
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.group_size_16_encoding = ProtoField.new("Group Size 16 Encoding", "okx.okxdigital.marketdata.sbe.v1.0.groupsize16encoding", ftypes.STRING, nil, nil, nil, "groupSize16Encoding")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.inst_id_code = ProtoField.new("Inst Id Code", "okx.okxdigital.marketdata.sbe.v1.0.instidcode", ftypes.INT64, nil, nil, nil, "instIdCode")
@@ -63,10 +59,6 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_mantissa = ProtoField.new("Px M
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.schema_id = ProtoField.new("Schema Id", "okx.okxdigital.marketdata.sbe.v1.0.schemaid", ftypes.UINT16, nil, nil, nil, "Identifier of the schema the message belongs to")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.seq_id = ProtoField.new("Seq Id", "okx.okxdigital.marketdata.sbe.v1.0.seqid", ftypes.INT64, nil, nil, nil, "seqId")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.side = ProtoField.new("Side", "okx.okxdigital.marketdata.sbe.v1.0.side", ftypes.INT8)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group = ProtoField.new("Snapshot Depth Response Event Message Asks Group", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessageasksgroup", ftypes.STRING, nil, nil, nil, "asks")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_groups = ProtoField.new("Snapshot Depth Response Event Message Asks Groups", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessageasksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group = ProtoField.new("Snapshot Depth Response Event Message Bids Group", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessagebidsgroup", ftypes.STRING, nil, nil, nil, "bids")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_groups = ProtoField.new("Snapshot Depth Response Event Message Bids Groups", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessagebidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.source = ProtoField.new("Source", "okx.okxdigital.marketdata.sbe.v1.0.source", ftypes.INT8)
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_exponent = ProtoField.new("Sz Exponent", "okx.okxdigital.marketdata.sbe.v1.0.szexponent", ftypes.INT8, nil, nil, nil, "szExponent")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_mantissa = ProtoField.new("Sz Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.szmantissa", ftypes.INT64, nil, nil, nil, "szMantissa")
@@ -91,12 +83,8 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_mess
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trades_channel_event_message = ProtoField.new("Trades Channel Event Message", "okx.okxdigital.marketdata.sbe.v1.0.tradeschanneleventmessage", ftypes.STRING, nil, nil, nil, "TradesChannelEventMessage")
 
 -- Okx OkxDigital MarketData Sbe 1.0 Generated Fields
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group_index = ProtoField.new("Books L 2 Tbt Channel Event Message Asks Group Index", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessageasksgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group_index = ProtoField.new("Books L 2 Tbt Channel Event Message Bids Group Index", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtchanneleventmessagebidsgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group_index = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Asks Group Index", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessageasksgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group_index = ProtoField.new("Books L 2 Tbt Elp Channel Event Message Bids Group Index", "okx.okxdigital.marketdata.sbe.v1.0.booksl2tbtelpchanneleventmessagebidsgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group_index = ProtoField.new("Snapshot Depth Response Event Message Asks Group Index", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessageasksgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group_index = ProtoField.new("Snapshot Depth Response Event Message Bids Group Index", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessagebidsgroupindex", ftypes.UINT16)
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_group_index = ProtoField.new("Asks Group Index", "okx.okxdigital.marketdata.sbe.v1.0.asksgroupindex", ftypes.UINT16)
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_group_index = ProtoField.new("Bids Group Index", "okx.okxdigital.marketdata.sbe.v1.0.bidsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Okx OkxDigital MarketData Sbe 1.0 Formatting
@@ -119,16 +107,16 @@ okx_okxdigital_marketdata_sbe_v1_0.timestamp_format = 3
 local show = {}
 
 -- Okx OkxDigital MarketData Sbe 1.0 Element Dissection Options
-show.application_messages = true
 show.repeating_groups = true
 show.headers = true
+show.application_messages = true
 show.structs = true
 show.indexes = true
 
 -- Register Okx OkxDigital MarketData Sbe 1.0 Show Options
-omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
@@ -911,28 +899,28 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Snapshot Depth Response Event Message Bids Group: bids
+-- Bids Group: bids
 
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group = {}
+okx_okxdigital_marketdata_sbe_v1_0.bids_group = {}
 
--- Size: Snapshot Depth Response Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.size =
+-- Size: Bids Group
+okx_okxdigital_marketdata_sbe_v1_0.bids_group.size =
   okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
   okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
   okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
 
--- Display: Snapshot Depth Response Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.display = function(packet, parent, length)
+-- Display: Bids Group
+okx_okxdigital_marketdata_sbe_v1_0.bids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Snapshot Depth Response Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.fields = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
+-- Dissect Fields: Bids Group
+okx_okxdigital_marketdata_sbe_v1_0.bids_group.fields = function(buffer, offset, packet, parent, bids_group_index)
   local index = offset
 
-  -- Implicit Snapshot Depth Response Event Message Bids Group Index
-  if snapshot_depth_response_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group_index, snapshot_depth_response_event_message_bids_group_index)
+  -- Implicit Bids Group Index
+  if bids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_group_index, bids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -948,21 +936,21 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   return index
 end
 
--- Dissect: Snapshot Depth Response Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.dissect = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
+-- Dissect: Bids Group
+okx_okxdigital_marketdata_sbe_v1_0.bids_group.dissect = function(buffer, offset, packet, parent, bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_group, buffer(offset, 0))
+    local index = okx_okxdigital_marketdata_sbe_v1_0.bids_group.fields(buffer, offset, packet, parent, bids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.display(packet, parent, length)
+    local display = okx_okxdigital_marketdata_sbe_v1_0.bids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_bids_group_index)
+    return okx_okxdigital_marketdata_sbe_v1_0.bids_group.fields(buffer, offset, packet, parent, bids_group_index)
   end
 end
 
@@ -1013,30 +1001,30 @@ okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Snapshot Depth Response Event Message Bids Groups: bids Block
+-- Bids Groups: bids Block
 
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups = {}
+okx_okxdigital_marketdata_sbe_v1_0.bids_groups = {}
 
--- Calculate size of: Snapshot Depth Response Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.size = function(buffer, offset)
+-- Calculate size of: Bids Groups
+okx_okxdigital_marketdata_sbe_v1_0.bids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local snapshot_depth_response_event_message_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + snapshot_depth_response_event_message_bids_group_count * 20
+  local bids_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + bids_group_count * 20
 
   return index
 end
 
--- Display: Snapshot Depth Response Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.display = function(packet, parent, length)
+-- Display: Bids Groups
+okx_okxdigital_marketdata_sbe_v1_0.bids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Snapshot Depth Response Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Bids Groups
+okx_okxdigital_marketdata_sbe_v1_0.bids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -1045,55 +1033,55 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Snapshot Depth Response Event Message Bids Group
-  for snapshot_depth_response_event_message_bids_group_index = 1, num_in_group do
-    index, snapshot_depth_response_event_message_bids_group = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group.dissect(buffer, index, packet, parent, snapshot_depth_response_event_message_bids_group_index)
+  -- Repeating: Bids Group
+  for bids_group_index = 1, num_in_group do
+    index, bids_group = okx_okxdigital_marketdata_sbe_v1_0.bids_group.dissect(buffer, index, packet, parent, bids_group_index)
   end
 
   return index
 end
 
--- Dissect: Snapshot Depth Response Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Bids Groups
+okx_okxdigital_marketdata_sbe_v1_0.bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bids_groups, buffer(offset, 0))
+    local index = okx_okxdigital_marketdata_sbe_v1_0.bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.display(packet, parent, length)
+    local display = okx_okxdigital_marketdata_sbe_v1_0.bids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_marketdata_sbe_v1_0.bids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Snapshot Depth Response Event Message Asks Group: asks
+-- Asks Group: asks
 
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group = {}
+okx_okxdigital_marketdata_sbe_v1_0.asks_group = {}
 
--- Size: Snapshot Depth Response Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.size =
+-- Size: Asks Group
+okx_okxdigital_marketdata_sbe_v1_0.asks_group.size =
   okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
   okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
   okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
 
--- Display: Snapshot Depth Response Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.display = function(packet, parent, length)
+-- Display: Asks Group
+okx_okxdigital_marketdata_sbe_v1_0.asks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Snapshot Depth Response Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.fields = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
+-- Dissect Fields: Asks Group
+okx_okxdigital_marketdata_sbe_v1_0.asks_group.fields = function(buffer, offset, packet, parent, asks_group_index)
   local index = offset
 
-  -- Implicit Snapshot Depth Response Event Message Asks Group Index
-  if snapshot_depth_response_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group_index, snapshot_depth_response_event_message_asks_group_index)
+  -- Implicit Asks Group Index
+  if asks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_group_index, asks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1109,49 +1097,49 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   return index
 end
 
--- Dissect: Snapshot Depth Response Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.dissect = function(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
+-- Dissect: Asks Group
+okx_okxdigital_marketdata_sbe_v1_0.asks_group.dissect = function(buffer, offset, packet, parent, asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_group, buffer(offset, 0))
+    local index = okx_okxdigital_marketdata_sbe_v1_0.asks_group.fields(buffer, offset, packet, parent, asks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.display(packet, parent, length)
+    local display = okx_okxdigital_marketdata_sbe_v1_0.asks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.fields(buffer, offset, packet, parent, snapshot_depth_response_event_message_asks_group_index)
+    return okx_okxdigital_marketdata_sbe_v1_0.asks_group.fields(buffer, offset, packet, parent, asks_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Snapshot Depth Response Event Message Asks Groups: asks Block
+-- Asks Groups: asks Block
 
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups = {}
+okx_okxdigital_marketdata_sbe_v1_0.asks_groups = {}
 
--- Calculate size of: Snapshot Depth Response Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.size = function(buffer, offset)
+-- Calculate size of: Asks Groups
+okx_okxdigital_marketdata_sbe_v1_0.asks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local snapshot_depth_response_event_message_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + snapshot_depth_response_event_message_asks_group_count * 20
+  local asks_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + asks_group_count * 20
 
   return index
 end
 
--- Display: Snapshot Depth Response Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.display = function(packet, parent, length)
+-- Display: Asks Groups
+okx_okxdigital_marketdata_sbe_v1_0.asks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Snapshot Depth Response Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Asks Groups
+okx_okxdigital_marketdata_sbe_v1_0.asks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -1160,29 +1148,29 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Snapshot Depth Response Event Message Asks Group
-  for snapshot_depth_response_event_message_asks_group_index = 1, num_in_group do
-    index, snapshot_depth_response_event_message_asks_group = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group.dissect(buffer, index, packet, parent, snapshot_depth_response_event_message_asks_group_index)
+  -- Repeating: Asks Group
+  for asks_group_index = 1, num_in_group do
+    index, asks_group = okx_okxdigital_marketdata_sbe_v1_0.asks_group.dissect(buffer, index, packet, parent, asks_group_index)
   end
 
   return index
 end
 
--- Dissect: Snapshot Depth Response Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Asks Groups
+okx_okxdigital_marketdata_sbe_v1_0.asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_asks_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.asks_groups, buffer(offset, 0))
+    local index = okx_okxdigital_marketdata_sbe_v1_0.asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.display(packet, parent, length)
+    local display = okx_okxdigital_marketdata_sbe_v1_0.asks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_marketdata_sbe_v1_0.asks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1205,9 +1193,9 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.size = 
 
   index = index + okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.size
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.asks_groups.size(buffer, offset + index)
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.bids_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1236,11 +1224,11 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.fields 
   -- Sz Exponent: int8
   index, sz_exponent = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect(buffer, index, packet, parent)
 
-  -- Snapshot Depth Response Event Message Asks Groups: Struct of 2 fields
-  index, snapshot_depth_response_event_message_asks_groups = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups.dissect(buffer, index, packet, parent)
+  -- Asks Groups: Struct of 2 fields
+  index, asks_groups = okx_okxdigital_marketdata_sbe_v1_0.asks_groups.dissect(buffer, index, packet, parent)
 
-  -- Snapshot Depth Response Event Message Bids Groups: Struct of 2 fields
-  index, snapshot_depth_response_event_message_bids_groups = okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups.dissect(buffer, index, packet, parent)
+  -- Bids Groups: Struct of 2 fields
+  index, bids_groups = okx_okxdigital_marketdata_sbe_v1_0.bids_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1416,236 +1404,6 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_messa
 end
 
 -----------------------------------------------------------------------
--- Books L 2 Tbt Elp Channel Event Message Bids Group: bids
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group = {}
-
--- Size: Books L 2 Tbt Elp Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.size =
-  okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
-
--- Display: Books L 2 Tbt Elp Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Elp Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.fields = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-  local index = offset
-
-  -- Implicit Books L 2 Tbt Elp Channel Event Message Bids Group Index
-  if books_l_2_tbt_elp_channel_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group_index, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Px Mantissa: int64
-  index, px_mantissa = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Sz Mantissa: int64
-  index, sz_mantissa = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Ord Count: int32
-  index, ord_count = okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Elp Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Elp Channel Event Message Bids Groups: bids Block
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups = {}
-
--- Calculate size of: Books L 2 Tbt Elp Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local books_l_2_tbt_elp_channel_event_message_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + books_l_2_tbt_elp_channel_event_message_bids_group_count * 20
-
-  return index
-end
-
--- Display: Books L 2 Tbt Elp Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Elp Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Books L 2 Tbt Elp Channel Event Message Bids Group
-  for books_l_2_tbt_elp_channel_event_message_bids_group_index = 1, num_in_group do
-    index, books_l_2_tbt_elp_channel_event_message_bids_group = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group.dissect(buffer, index, packet, parent, books_l_2_tbt_elp_channel_event_message_bids_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Elp Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_bids_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Elp Channel Event Message Asks Group: asks
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group = {}
-
--- Size: Books L 2 Tbt Elp Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.size =
-  okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
-
--- Display: Books L 2 Tbt Elp Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Elp Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.fields = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-  local index = offset
-
-  -- Implicit Books L 2 Tbt Elp Channel Event Message Asks Group Index
-  if books_l_2_tbt_elp_channel_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group_index, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Px Mantissa: int64
-  index, px_mantissa = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Sz Mantissa: int64
-  index, sz_mantissa = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Ord Count: int32
-  index, ord_count = okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Elp Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Elp Channel Event Message Asks Groups: asks Block
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups = {}
-
--- Calculate size of: Books L 2 Tbt Elp Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local books_l_2_tbt_elp_channel_event_message_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + books_l_2_tbt_elp_channel_event_message_asks_group_count * 20
-
-  return index
-end
-
--- Display: Books L 2 Tbt Elp Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Elp Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Books L 2 Tbt Elp Channel Event Message Asks Group
-  for books_l_2_tbt_elp_channel_event_message_asks_group_index = 1, num_in_group do
-    index, books_l_2_tbt_elp_channel_event_message_asks_group = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group.dissect(buffer, index, packet, parent, books_l_2_tbt_elp_channel_event_message_asks_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Elp Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_elp_channel_event_message_asks_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message = {}
@@ -1668,9 +1426,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.size 
 
   index = index + okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.size
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.asks_groups.size(buffer, offset + index)
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.bids_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1705,11 +1463,11 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.field
   -- Sz Exponent: int8
   index, sz_exponent = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect(buffer, index, packet, parent)
 
-  -- Books L 2 Tbt Elp Channel Event Message Asks Groups: Struct of 2 fields
-  index, books_l_2_tbt_elp_channel_event_message_asks_groups = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups.dissect(buffer, index, packet, parent)
+  -- Asks Groups: Struct of 2 fields
+  index, asks_groups = okx_okxdigital_marketdata_sbe_v1_0.asks_groups.dissect(buffer, index, packet, parent)
 
-  -- Books L 2 Tbt Elp Channel Event Message Bids Groups: Struct of 2 fields
-  index, books_l_2_tbt_elp_channel_event_message_bids_groups = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups.dissect(buffer, index, packet, parent)
+  -- Bids Groups: Struct of 2 fields
+  index, bids_groups = okx_okxdigital_marketdata_sbe_v1_0.bids_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1799,236 +1557,6 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.d
 end
 
 -----------------------------------------------------------------------
--- Books L 2 Tbt Channel Event Message Bids Group: bids
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group = {}
-
--- Size: Books L 2 Tbt Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.size =
-  okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
-
--- Display: Books L 2 Tbt Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.fields = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
-  local index = offset
-
-  -- Implicit Books L 2 Tbt Channel Event Message Bids Group Index
-  if books_l_2_tbt_channel_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group_index, books_l_2_tbt_channel_event_message_bids_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Px Mantissa: int64
-  index, px_mantissa = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Sz Mantissa: int64
-  index, sz_mantissa = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Ord Count: int32
-  index, ord_count = okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Channel Event Message Bids Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Channel Event Message Bids Groups: bids Block
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups = {}
-
--- Calculate size of: Books L 2 Tbt Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local books_l_2_tbt_channel_event_message_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + books_l_2_tbt_channel_event_message_bids_group_count * 20
-
-  return index
-end
-
--- Display: Books L 2 Tbt Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Books L 2 Tbt Channel Event Message Bids Group
-  for books_l_2_tbt_channel_event_message_bids_group_index = 1, num_in_group do
-    index, books_l_2_tbt_channel_event_message_bids_group = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group.dissect(buffer, index, packet, parent, books_l_2_tbt_channel_event_message_bids_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Channel Event Message Bids Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_bids_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Channel Event Message Asks Group: asks
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group = {}
-
--- Size: Books L 2 Tbt Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.size =
-  okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size + 
-  okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
-
--- Display: Books L 2 Tbt Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.fields = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
-  local index = offset
-
-  -- Implicit Books L 2 Tbt Channel Event Message Asks Group Index
-  if books_l_2_tbt_channel_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group_index, books_l_2_tbt_channel_event_message_asks_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Px Mantissa: int64
-  index, px_mantissa = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Sz Mantissa: int64
-  index, sz_mantissa = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect(buffer, index, packet, parent)
-
-  -- Ord Count: int32
-  index, ord_count = okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Channel Event Message Asks Group
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.dissect = function(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_group, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.fields(buffer, offset, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Books L 2 Tbt Channel Event Message Asks Groups: asks Block
-
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups = {}
-
--- Calculate size of: Books L 2 Tbt Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local books_l_2_tbt_channel_event_message_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + books_l_2_tbt_channel_event_message_asks_group_count * 20
-
-  return index
-end
-
--- Display: Books L 2 Tbt Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Books L 2 Tbt Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Books L 2 Tbt Channel Event Message Asks Group
-  for books_l_2_tbt_channel_event_message_asks_group_index = 1, num_in_group do
-    index, books_l_2_tbt_channel_event_message_asks_group = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group.dissect(buffer, index, packet, parent, books_l_2_tbt_channel_event_message_asks_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Books L 2 Tbt Channel Event Message Asks Groups
-okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_marketdata_sbe_v1_0.fields.books_l_2_tbt_channel_event_message_asks_groups, buffer(offset, 0))
-    local index = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message = {}
@@ -2051,9 +1579,9 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.size = fu
 
   index = index + okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.size
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.asks_groups.size(buffer, offset + index)
 
-  index = index + okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_marketdata_sbe_v1_0.bids_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2088,11 +1616,11 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.fields = 
   -- Sz Exponent: int8
   index, sz_exponent = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect(buffer, index, packet, parent)
 
-  -- Books L 2 Tbt Channel Event Message Asks Groups: Struct of 2 fields
-  index, books_l_2_tbt_channel_event_message_asks_groups = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups.dissect(buffer, index, packet, parent)
+  -- Asks Groups: Struct of 2 fields
+  index, asks_groups = okx_okxdigital_marketdata_sbe_v1_0.asks_groups.dissect(buffer, index, packet, parent)
 
-  -- Books L 2 Tbt Channel Event Message Bids Groups: Struct of 2 fields
-  index, books_l_2_tbt_channel_event_message_bids_groups = okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups.dissect(buffer, index, packet, parent)
+  -- Bids Groups: Struct of 2 fields
+  index, bids_groups = okx_okxdigital_marketdata_sbe_v1_0.bids_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

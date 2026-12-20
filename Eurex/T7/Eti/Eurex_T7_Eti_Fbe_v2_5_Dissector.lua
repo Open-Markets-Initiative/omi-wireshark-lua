@@ -813,13 +813,13 @@ eurex_t7_eti_fbe_v2_5.appl_id.display = function(value)
     return "Appl Id: News (2)"
   end
   if value == 3 then
-    return "Appl Id: Serviceavailability (3)"
+    return "Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Appl Id: Sessiondata (4)"
+    return "Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Appl Id: Listenerdata (5)"
+    return "Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Appl Id: Risk Control (6)"
@@ -857,7 +857,7 @@ eurex_t7_eti_fbe_v2_5.appl_id_status.parse = TvbRange.le_uint
 -- Display: Appl Id Status
 eurex_t7_eti_fbe_v2_5.appl_id_status.display = function(value)
   if value == 105 then
-    return "Appl Id Status: Outboundconversionerror (105)"
+    return "Appl Id Status: Outbound Conversion Error (105)"
   end
   if value == 0xFFFFFFFF then
     return "Appl Id Status: No Value"
@@ -2121,7 +2121,7 @@ eurex_t7_eti_fbe_v2_5.exec_type.display = function(value)
     return "Exec Type: Replaced (5)"
   end
   if value == "6" then
-    return "Exec Type: Pending Cancele (6)"
+    return "Exec Type: Pending Cancel (6)"
   end
   if value == "9" then
     return "Exec Type: Suspended (9)"
@@ -2853,10 +2853,10 @@ eurex_t7_eti_fbe_v2_5.implied_market_indicator.parse = TvbRange.uint
 -- Display: Implied Market Indicator
 eurex_t7_eti_fbe_v2_5.implied_market_indicator.display = function(value)
   if value == 0 then
-    return "Implied Market Indicator: Notimplied (0)"
+    return "Implied Market Indicator: Not Implied (0)"
   end
   if value == 3 then
-    return "Implied Market Indicator: Impliedinout (3)"
+    return "Implied Market Indicator: Implied In Out (3)"
   end
   if value == 0xFF then
     return "Implied Market Indicator: No Value"
@@ -3712,7 +3712,7 @@ eurex_t7_eti_fbe_v2_5.mass_action_reason.display = function(value)
     return "Mass Action Reason: Volatility Interruption (110)"
   end
   if value == 111 then
-    return "Mass Action Reason: Producttemporarilynottradeable (111)"
+    return "Mass Action Reason: Product Temporarily Not Tradeable (111)"
   end
   if value == 0xFF then
     return "Mass Action Reason: No Value"
@@ -3782,10 +3782,10 @@ eurex_t7_eti_fbe_v2_5.mass_action_type.parse = TvbRange.uint
 -- Display: Mass Action Type
 eurex_t7_eti_fbe_v2_5.mass_action_type.display = function(value)
   if value == 1 then
-    return "Mass Action Type: Suspendquotes (1)"
+    return "Mass Action Type: Suspend Quotes (1)"
   end
   if value == 2 then
-    return "Mass Action Type: Releasequotes (2)"
+    return "Mass Action Type: Release Quotes (2)"
   end
   if value == 0xFF then
     return "Mass Action Type: No Value"
@@ -3903,7 +3903,7 @@ eurex_t7_eti_fbe_v2_5.match_type.display = function(value)
     return "Match Type: Confirmed Trade Report (3)"
   end
   if value == 4 then
-    return "Match Type: Automatchincoming (4)"
+    return "Match Type: Auto Match Incoming (4)"
   end
   if value == 5 then
     return "Match Type: Cross Auction (5)"
@@ -3912,7 +3912,7 @@ eurex_t7_eti_fbe_v2_5.match_type.display = function(value)
     return "Match Type: Call Auction (7)"
   end
   if value == 11 then
-    return "Match Type: Automatchresting (11)"
+    return "Match Type: Auto Match Resting (11)"
   end
   if value == 0xFF then
     return "Match Type: No Value"
@@ -4089,10 +4089,10 @@ eurex_t7_eti_fbe_v2_5.multi_leg_reporting_type.parse = TvbRange.uint
 -- Display: Multi Leg Reporting Type
 eurex_t7_eti_fbe_v2_5.multi_leg_reporting_type.display = function(value)
   if value == 1 then
-    return "Multi Leg Reporting Type: Singlesecurity (1)"
+    return "Multi Leg Reporting Type: Single Security (1)"
   end
   if value == 2 then
-    return "Multi Leg Reporting Type: Individuallegofamultilegsecurity (2)"
+    return "Multi Leg Reporting Type: Individual Leg Of A Multileg Security (2)"
   end
   if value == 0xFF then
     return "Multi Leg Reporting Type: No Value"
@@ -4130,7 +4130,7 @@ eurex_t7_eti_fbe_v2_5.multileg_model.display = function(value)
     return "Multileg Model: Predefined Multileg Security (0)"
   end
   if value == 1 then
-    return "Multileg Model: Userdefined Multleg (1)"
+    return "Multileg Model: User Defined Multileg (1)"
   end
   if value == 0xFF then
     return "Multileg Model: No Value"
@@ -4911,7 +4911,7 @@ eurex_t7_eti_fbe_v2_5.ord_status.display = function(value)
     return "Ord Status: New (0)"
   end
   if value == "1" then
-    return "Ord Status: Partiallyfilled (1)"
+    return "Ord Status: Partially Filled (1)"
   end
   if value == "2" then
     return "Ord Status: Filled (2)"
@@ -5302,10 +5302,10 @@ eurex_t7_eti_fbe_v2_5.ownership_indicator.parse = TvbRange.uint
 -- Display: Ownership Indicator
 eurex_t7_eti_fbe_v2_5.ownership_indicator.display = function(value)
   if value == 0 then
-    return "Ownership Indicator: No Changeof Ownership (0)"
+    return "Ownership Indicator: No Change Of Ownership (0)"
   end
   if value == 1 then
-    return "Ownership Indicator: Changeto Executing Trader (1)"
+    return "Ownership Indicator: Change To Executing Trader (1)"
   end
   if value == 0xFF then
     return "Ownership Indicator: No Value"
@@ -6442,28 +6442,28 @@ eurex_t7_eti_fbe_v2_5.product_complex.parse = TvbRange.uint
 -- Display: Product Complex
 eurex_t7_eti_fbe_v2_5.product_complex.display = function(value)
   if value == 1 then
-    return "Product Complex: Simpleinstrument (1)"
+    return "Product Complex: Simple Instrument (1)"
   end
   if value == 2 then
-    return "Product Complex: Standardoptionstrategy (2)"
+    return "Product Complex: Standard Option Strategy (2)"
   end
   if value == 3 then
-    return "Product Complex: Nonstandardoptionstrategy (3)"
+    return "Product Complex: Non Standard Option Strategy (3)"
   end
   if value == 4 then
-    return "Product Complex: Volatilitystrategy (4)"
+    return "Product Complex: Volatility Strategy (4)"
   end
   if value == 5 then
     return "Product Complex: Futures Spread (5)"
   end
   if value == 6 then
-    return "Product Complex: Interproductspread (6)"
+    return "Product Complex: Inter Product Spread (6)"
   end
   if value == 7 then
-    return "Product Complex: Standardfuturestrategy (7)"
+    return "Product Complex: Standard Future Strategy (7)"
   end
   if value == 8 then
-    return "Product Complex: Packandbundle (8)"
+    return "Product Complex: Pack And Bundle (8)"
   end
   if value == 9 then
     return "Product Complex: Strip (9)"
@@ -6593,7 +6593,7 @@ eurex_t7_eti_fbe_v2_5.quote_entry_status.display = function(value)
     return "Quote Entry Status: Rejected (5)"
   end
   if value == 6 then
-    return "Quote Entry Status: Removedand Rejected (6)"
+    return "Quote Entry Status: Removed And Rejected (6)"
   end
   if value == 10 then
     return "Quote Entry Status: Pending (10)"
@@ -6812,10 +6812,10 @@ eurex_t7_eti_fbe_v2_5.quote_event_reason.parse = TvbRange.uint
 -- Display: Quote Event Reason
 eurex_t7_eti_fbe_v2_5.quote_event_reason.display = function(value)
   if value == 14 then
-    return "Quote Event Reason: Pendingcancellationexecuted (14)"
+    return "Quote Event Reason: Pending Cancellation Executed (14)"
   end
   if value == 15 then
-    return "Quote Event Reason: Invalidprice (15)"
+    return "Quote Event Reason: Invalid Price (15)"
   end
   if value == 0xFF then
     return "Quote Event Reason: No Value"
@@ -6888,10 +6888,10 @@ eurex_t7_eti_fbe_v2_5.quote_event_type.parse = TvbRange.uint
 -- Display: Quote Event Type
 eurex_t7_eti_fbe_v2_5.quote_event_type.display = function(value)
   if value == 3 then
-    return "Quote Event Type: Removedquoteside (3)"
+    return "Quote Event Type: Removed Quote Side (3)"
   end
   if value == 4 then
-    return "Quote Event Type: Partiallyfilled (4)"
+    return "Quote Event Type: Partially Filled (4)"
   end
   if value == 5 then
     return "Quote Event Type: Filled (5)"
@@ -7074,13 +7074,13 @@ eurex_t7_eti_fbe_v2_5.ref_appl_id.display = function(value)
     return "Ref Appl Id: News (2)"
   end
   if value == 3 then
-    return "Ref Appl Id: Serviceavailability (3)"
+    return "Ref Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Ref Appl Id: Sessiondata (4)"
+    return "Ref Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Ref Appl Id: Listenerdata (5)"
+    return "Ref Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Ref Appl Id: Risk Control (6)"
@@ -7217,25 +7217,25 @@ eurex_t7_eti_fbe_v2_5.related_product_complex.parse = TvbRange.uint
 -- Display: Related Product Complex
 eurex_t7_eti_fbe_v2_5.related_product_complex.display = function(value)
   if value == 2 then
-    return "Related Product Complex: Standardoptionstrategy (2)"
+    return "Related Product Complex: Standard Option Strategy (2)"
   end
   if value == 3 then
-    return "Related Product Complex: Nonstandardoptionstrategy (3)"
+    return "Related Product Complex: Non Standard Option Strategy (3)"
   end
   if value == 4 then
-    return "Related Product Complex: Volatilitystrategy (4)"
+    return "Related Product Complex: Volatility Strategy (4)"
   end
   if value == 5 then
     return "Related Product Complex: Futures Spread (5)"
   end
   if value == 6 then
-    return "Related Product Complex: Interproductspread (6)"
+    return "Related Product Complex: Inter Product Spread (6)"
   end
   if value == 7 then
-    return "Related Product Complex: Standardfuturestrategy (7)"
+    return "Related Product Complex: Standard Future Strategy (7)"
   end
   if value == 8 then
-    return "Related Product Complex: Packandbundle (8)"
+    return "Related Product Complex: Pack And Bundle (8)"
   end
   if value == 9 then
     return "Related Product Complex: Strip (9)"
@@ -8388,16 +8388,16 @@ eurex_t7_eti_fbe_v2_5.session_reject_reason.display = function(value)
     return "Session Reject Reason: Required Tag Missing (1)"
   end
   if value == 5 then
-    return "Session Reject Reason: Valueisincorrect (5)"
+    return "Session Reject Reason: Value Is Incorrect (5)"
   end
   if value == 7 then
-    return "Session Reject Reason: Decryptionproblem (7)"
+    return "Session Reject Reason: Decryption Problem (7)"
   end
   if value == 11 then
     return "Session Reject Reason: Invalid Msg Id (11)"
   end
   if value == 16 then
-    return "Session Reject Reason: Incorrect Num In Groupcount (16)"
+    return "Session Reject Reason: Incorrect Num In Group Count (16)"
   end
   if value == 99 then
     return "Session Reject Reason: Other (99)"
@@ -8418,13 +8418,13 @@ eurex_t7_eti_fbe_v2_5.session_reject_reason.display = function(value)
     return "Session Reject Reason: Result Of Transaction Unknown (104)"
   end
   if value == 105 then
-    return "Session Reject Reason: Outboundconversionerror (105)"
+    return "Session Reject Reason: Outbound Conversion Error (105)"
   end
   if value == 152 then
     return "Session Reject Reason: Heartbeat Violation (152)"
   end
   if value == 200 then
-    return "Session Reject Reason: Internaltechnicalerror (200)"
+    return "Session Reject Reason: Internal Technical Error (200)"
   end
   if value == 210 then
     return "Session Reject Reason: Validation Error (210)"
@@ -8524,13 +8524,13 @@ eurex_t7_eti_fbe_v2_5.session_sub_mode.parse = TvbRange.uint
 -- Display: Session Sub Mode
 eurex_t7_eti_fbe_v2_5.session_sub_mode.display = function(value)
   if value == 0 then
-    return "Session Sub Mode: Regulartradingsession (0)"
+    return "Session Sub Mode: Regular Trading Session (0)"
   end
   if value == 1 then
-    return "Session Sub Mode: Fi Xtradingsession (1)"
+    return "Session Sub Mode: Fix Trading Session (1)"
   end
   if value == 2 then
-    return "Session Sub Mode: Regular Back Officesession (2)"
+    return "Session Sub Mode: Regular Back Office Session (2)"
   end
   if value == 0xFF then
     return "Session Sub Mode: No Value"
@@ -9408,16 +9408,16 @@ eurex_t7_eti_fbe_v2_5.trad_ses_event.parse = TvbRange.uint
 -- Display: Trad Ses Event
 eurex_t7_eti_fbe_v2_5.trad_ses_event.display = function(value)
   if value == 101 then
-    return "Trad Ses Event: Startof Service (101)"
+    return "Trad Ses Event: Start Of Service (101)"
   end
   if value == 102 then
     return "Trad Ses Event: Market Reset (102)"
   end
   if value == 103 then
-    return "Trad Ses Event: Endof Restatement (103)"
+    return "Trad Ses Event: End Of Restatement (103)"
   end
   if value == 104 then
-    return "Trad Ses Event: Endof Day Service (104)"
+    return "Trad Ses Event: End Of Day Service (104)"
   end
   if value == 105 then
     return "Trad Ses Event: Service Resumed (105)"
@@ -9727,7 +9727,7 @@ eurex_t7_eti_fbe_v2_5.trading_session_sub_id.parse = TvbRange.uint
 -- Display: Trading Session Sub Id
 eurex_t7_eti_fbe_v2_5.trading_session_sub_id.display = function(value)
   if value == 4 then
-    return "Trading Session Sub Id: Closingauction (4)"
+    return "Trading Session Sub Id: Closing Auction (4)"
   end
   if value == 0xFF then
     return "Trading Session Sub Id: No Value"
@@ -10008,7 +10008,7 @@ eurex_t7_eti_fbe_v2_5.triggered.parse = TvbRange.uint
 -- Display: Triggered
 eurex_t7_eti_fbe_v2_5.triggered.display = function(value)
   if value == 0 then
-    return "Triggered: Nottriggered (0)"
+    return "Triggered: Not Triggered (0)"
   end
   if value == 1 then
     return "Triggered: Triggered Stop (1)"
@@ -10049,10 +10049,10 @@ eurex_t7_eti_fbe_v2_5.user_status.parse = TvbRange.uint
 -- Display: User Status
 eurex_t7_eti_fbe_v2_5.user_status.display = function(value)
   if value == 10 then
-    return "User Status: Userstopped (10)"
+    return "User Status: User Stopped (10)"
   end
   if value == 11 then
-    return "User Status: Userreleased (11)"
+    return "User Status: User Released (11)"
   end
   if value == 0xFF then
     return "User Status: No Value"

@@ -14,7 +14,7 @@
 
 | Division | [Protocol][Omi.Okx.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Okx.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [OkxDigital][OkxDigital.Exchange] | [MarketData][Okx.OkxDigital.MarketData] | [Sbe][Omi.Encoding.Sbe] | [1.0][Okx.OkxDigital.MarketData.Sbe.v1.0.Dissector] | 11/6/2025 | 2493 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Okx.OkxDigital.MarketData.Sbe.v1.0.Url] |
+| [OkxDigital][OkxDigital.Exchange] | [MarketData][Okx.OkxDigital.MarketData] | [Sbe][Omi.Encoding.Sbe] | [1.0][Okx.OkxDigital.MarketData.Sbe.v1.0.Dissector] | 11/6/2025 | 2021 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Okx.OkxDigital.MarketData.Sbe.v1.0.Url] |
 
 
 ### Order Entry

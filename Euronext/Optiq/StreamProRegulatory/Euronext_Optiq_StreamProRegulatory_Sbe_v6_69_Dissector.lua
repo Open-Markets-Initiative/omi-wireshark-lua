@@ -380,31 +380,31 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.parse = TvbRange.uint
 -- Display: Channel Type
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.display = function(value)
   if value == 1 then
-    return "Channel Type: Full Order Book Order Updatemessage (1)"
+    return "Channel Type: Full Order Book Order Update Message (1)"
   end
   if value == 2 then
-    return "Channel Type: Full Order Book Market Updatemessage (2)"
+    return "Channel Type: Full Order Book Market Update Message (2)"
   end
   if value == 3 then
-    return "Channel Type: Indicesandreferentialchannel (3)"
+    return "Channel Type: Indices And Referential Channel (3)"
   end
   if value == 4 then
-    return "Channel Type: Tradesandreferentialchannel (4)"
+    return "Channel Type: Trades And Referential Channel (4)"
   end
   if value == 5 then
-    return "Channel Type: Best Bidand Best Offerchannel (5)"
+    return "Channel Type: Best Bid And Best Offer Channel (5)"
   end
   if value == 6 then
-    return "Channel Type: Apasi Quoteschannel (6)"
+    return "Channel Type: Apa Si Quotes Channel (6)"
   end
   if value == 7 then
-    return "Channel Type: Apa Trade Publicationchannel (7)"
+    return "Channel Type: Apa Trade Publication Channel (7)"
   end
   if value == 8 then
-    return "Channel Type: Synapse Tradeschannel (8)"
+    return "Channel Type: Synapse Trades Channel (8)"
   end
   if value == 9 then
-    return "Channel Type: Blockchannel (9)"
+    return "Channel Type: Block Channel (9)"
   end
   if value == 255 then
     return "Channel Type: No Value"
@@ -1090,10 +1090,10 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.display = function(va
     return "Optiq Segment: Fixed Income (3)"
   end
   if value == 4 then
-    return "Optiq Segment: Warrantsand Certificates (4)"
+    return "Optiq Segment: Warrants And Certificates (4)"
   end
   if value == 5 then
-    return "Optiq Segment: Boursede Luxembourg (5)"
+    return "Optiq Segment: Bourse De Luxembourg (5)"
   end
   if value == 6 then
     return "Optiq Segment: Options (6)"
@@ -1108,7 +1108,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.display = function(va
     return "Optiq Segment: Indices (9)"
   end
   if value == 10 then
-    return "Optiq Segment: Trade Reportingand Publication (10)"
+    return "Optiq Segment: Trade Reporting And Publication (10)"
   end
   if value == 14 then
     return "Optiq Segment: Block (14)"

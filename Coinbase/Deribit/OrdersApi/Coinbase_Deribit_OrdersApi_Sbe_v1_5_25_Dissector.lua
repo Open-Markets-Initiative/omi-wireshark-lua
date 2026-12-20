@@ -35,11 +35,9 @@ local coinbase_deribit_ordersapi_sbe_v1_5_25 = {}
 -----------------------------------------------------------------------
 
 -- Coinbase Deribit OrdersApi Sbe 1.5.25 Fields
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_group = ProtoField.new("Amend Order Response Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_groups = ProtoField.new("Amend Order Response Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_group = ProtoField.new("Amend Order Response Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_groups = ProtoField.new("Amend Order Response Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_filled_qty = ProtoField.new("Ask Filled Qty", "coinbase.deribit.ordersapi.sbe.v1.5.25.askfilledqty", ftypes.STRING, nil, nil, nil, "quotes")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_group = ProtoField.new("Ask Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.askfillsgroup", ftypes.STRING, nil, nil, nil, "askFills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_groups = ProtoField.new("Ask Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.askfillsgroups", ftypes.STRING, nil, nil, nil, "askFills Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_flags = ProtoField.new("Ask Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.askflags", ftypes.STRING, nil, nil, nil, "OrderFlags bit set")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_order_id = ProtoField.new("Ask Order Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.askorderid", ftypes.INT64, nil, nil, nil, "askOrderId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_price = ProtoField.new("Ask Price", "coinbase.deribit.ordersapi.sbe.v1.5.25.askprice", ftypes.DOUBLE, nil, nil, nil, "askPrice")
@@ -48,6 +46,8 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_qty = ProtoField.new("Ask 
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_reject_reason = ProtoField.new("Ask Reject Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.askrejectreason", ftypes.INT8, nil, nil, nil, "askRejectReason")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_status = ProtoField.new("Ask Status", "coinbase.deribit.ordersapi.sbe.v1.5.25.askstatus", ftypes.INT8, nil, nil, nil, "askStatus")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_filled_qty = ProtoField.new("Bid Filled Qty", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidfilledqty", ftypes.STRING, nil, nil, nil, "quotes")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_group = ProtoField.new("Bid Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidfillsgroup", ftypes.STRING, nil, nil, nil, "bidFills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_groups = ProtoField.new("Bid Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidfillsgroups", ftypes.STRING, nil, nil, nil, "bidFills Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_flags = ProtoField.new("Bid Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidflags", ftypes.STRING, nil, nil, nil, "OrderFlags bit set")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_order_id = ProtoField.new("Bid Order Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidorderid", ftypes.INT64, nil, nil, nil, "bidOrderId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_price = ProtoField.new("Bid Price", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidprice", ftypes.DOUBLE, nil, nil, nil, "bidPrice")
@@ -63,6 +63,10 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.cancel_order_reject_reason = P
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.cancel_reason = ProtoField.new("Cancel Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.cancelreason", ftypes.INT8, nil, nil, nil, "cancelReason")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.client_id = ProtoField.new("Client Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.clientid", ftypes.STRING, nil, nil, nil, "clientId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.client_order_id = ProtoField.new("Client Order Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.clientorderid", ftypes.INT64, nil, nil, nil, "clientOrderId")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_group = ProtoField.new("Continued Ask Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedaskfillsgroup", ftypes.STRING, nil, nil, nil, "askFills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_groups = ProtoField.new("Continued Ask Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedaskfillsgroups", ftypes.STRING, nil, nil, nil, "askFills Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_group = ProtoField.new("Continued Bid Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedbidfillsgroup", ftypes.STRING, nil, nil, nil, "bidFills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_groups = ProtoField.new("Continued Bid Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedbidfillsgroups", ftypes.STRING, nil, nil, nil, "bidFills Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.correlation_id = ProtoField.new("Correlation Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.correlationid", ftypes.INT64, nil, nil, nil, "correlationId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.correlation_id_optional = ProtoField.new("Correlation Id Optional", "coinbase.deribit.ordersapi.sbe.v1.5.25.correlationidoptional", ftypes.INT64, nil, nil, nil, "correlationId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.currency_pair_id = ProtoField.new("Currency Pair Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.currencypairid", ftypes.INT64, nil, nil, nil, "currencyPairId")
@@ -75,6 +79,8 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.exponent = ProtoField.new("Exp
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fill_id = ProtoField.new("Fill Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillid", ftypes.INT64, nil, nil, nil, "instrumentId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fill_price = ProtoField.new("Fill Price", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillprice", ftypes.DOUBLE, nil, nil, nil, "fillPrice")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fill_qty = ProtoField.new("Fill Qty", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillqty", ftypes.STRING, nil, nil, nil, "fills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_group = ProtoField.new("Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillsgroup", ftypes.STRING, nil, nil, nil, "fills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_groups = ProtoField.new("Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.flags_cancel_flags = ProtoField.new("Flags Cancel Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.flagscancelflags", ftypes.STRING, nil, nil, nil, "CancelFlags bit set")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.flags_fill_flags = ProtoField.new("Flags Fill Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.flagsfillflags", ftypes.STRING, nil, nil, nil, "FillFlags bit set")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.flags_mass_quote_flags = ProtoField.new("Flags Mass Quote Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.flagsmassquoteflags", ftypes.STRING, nil, nil, nil, "MassQuoteFlags bit set")
@@ -97,63 +103,35 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.is_quote = ProtoField.new("Is 
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.is_resend = ProtoField.new("Is Resend", "coinbase.deribit.ordersapi.sbe.v1.5.25.isresend", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Possibly resent message indicator")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.last_processed_seq_no = ProtoField.new("Last Processed Seq No", "coinbase.deribit.ordersapi.sbe.v1.5.25.lastprocessedseqno", ftypes.INT64, nil, nil, nil, "Highest sequence number the sender has processed from the counterparty")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.leg_side = ProtoField.new("Leg Side", "coinbase.deribit.ordersapi.sbe.v1.5.25.legside", ftypes.INT8, nil, nil, nil, "legSide")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_group = ProtoField.new("Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.legsgroup", ftypes.STRING, nil, nil, nil, "legs")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_groups = ProtoField.new("Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.legsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.liquidation_notifications = ProtoField.new("Liquidation Notifications", "coinbase.deribit.ordersapi.sbe.v1.5.25.liquidationnotifications", ftypes.INT8, nil, nil, nil, "liquidationNotifications")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mantissa = ProtoField.new("Mantissa", "coinbase.deribit.ordersapi.sbe.v1.5.25.mantissa", ftypes.INT64)
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mantissa_optional = ProtoField.new("Mantissa Optional", "coinbase.deribit.ordersapi.sbe.v1.5.25.mantissaoptional", ftypes.INT64, nil, nil, nil, "mantissa")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.market_limit = ProtoField.new("Market Limit", "coinbase.deribit.ordersapi.sbe.v1.5.25.marketlimit", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "marketLimit")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.masscancelrejectreason", ftypes.INT8, nil, nil, nil, "reason")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_group = ProtoField.new("Mass Quote Fills Continued Message Ask Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessageaskfillsgroup", ftypes.STRING, nil, nil, nil, "askFills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_groups = ProtoField.new("Mass Quote Fills Continued Message Ask Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessageaskfillsgroups", ftypes.STRING, nil, nil, nil, "askFills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_group = ProtoField.new("Mass Quote Fills Continued Message Bid Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagebidfillsgroup", ftypes.STRING, nil, nil, nil, "bidFills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_groups = ProtoField.new("Mass Quote Fills Continued Message Bid Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagebidfillsgroups", ftypes.STRING, nil, nil, nil, "bidFills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_group = ProtoField.new("Mass Quote Fills Continued Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_groups = ProtoField.new("Mass Quote Fills Continued Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_group = ProtoField.new("Mass Quote Orders Placed Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_groups = ProtoField.new("Mass Quote Orders Placed Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_group = ProtoField.new("Mass Quote Orders Placed Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_groups = ProtoField.new("Mass Quote Orders Placed Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_group = ProtoField.new("Mass Quote Orders Placed Message Orders Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessageordersgroup", ftypes.STRING, nil, nil, nil, "orders")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_groups = ProtoField.new("Mass Quote Orders Placed Message Orders Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessageordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_reject_reason = ProtoField.new("Mass Quote Reject Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoterejectreason", ftypes.INT8, nil, nil, nil, "reason")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_group = ProtoField.new("Mass Quote Request Message Quotes Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoterequestmessagequotesgroup", ftypes.STRING, nil, nil, nil, "quotes")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_groups = ProtoField.new("Mass Quote Request Message Quotes Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoterequestmessagequotesgroups", ftypes.STRING, nil, nil, nil, "quotes Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_group = ProtoField.new("Mass Quote Response Message Ask Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessageaskfillsgroup", ftypes.STRING, nil, nil, nil, "askFills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_groups = ProtoField.new("Mass Quote Response Message Ask Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessageaskfillsgroups", ftypes.STRING, nil, nil, nil, "askFills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_group = ProtoField.new("Mass Quote Response Message Bid Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagebidfillsgroup", ftypes.STRING, nil, nil, nil, "bidFills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_groups = ProtoField.new("Mass Quote Response Message Bid Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagebidfillsgroups", ftypes.STRING, nil, nil, nil, "bidFills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_group = ProtoField.new("Mass Quote Response Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_groups = ProtoField.new("Mass Quote Response Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_group = ProtoField.new("Mass Quote Response Message Quotes Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagequotesgroup", ftypes.STRING, nil, nil, nil, "quotes")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_groups = ProtoField.new("Mass Quote Response Message Quotes Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagequotesgroups", ftypes.STRING, nil, nil, nil, "quotes Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.match_id = ProtoField.new("Match Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.matchid", ftypes.INT64, nil, nil, nil, "matchId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.message_flags = ProtoField.new("Message Flags", "coinbase.deribit.ordersapi.sbe.v1.5.25.messageflags", ftypes.STRING, nil, nil, nil, "MultiPartEventFlags bit set")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.message_length = ProtoField.new("Message Length", "coinbase.deribit.ordersapi.sbe.v1.5.25.messagelength", ftypes.UINT16, nil, nil, nil, "Total message length in bytes including this header")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mmp = ProtoField.new("Mmp", "coinbase.deribit.ordersapi.sbe.v1.5.25.mmp", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010)
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mmp_group_id = ProtoField.new("Mmp Group Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.mmpgroupid", ftypes.INT64, nil, nil, nil, "mmpGroupId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mmp_status_reject_reason = ProtoField.new("Mmp Status Reject Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.mmpstatusrejectreason", ftypes.INT8, nil, nil, nil, "reason")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_group = ProtoField.new("New Order Response Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_groups = ProtoField.new("New Order Response Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_group = ProtoField.new("New Order Response Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_groups = ProtoField.new("New Order Response Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_sequence_number = ProtoField.new("New Sequence Number", "coinbase.deribit.ordersapi.sbe.v1.5.25.newsequencenumber", ftypes.INT64, nil, nil, nil, "newSequenceNumber")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.num_in_group = ProtoField.new("Num In Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.numingroup", ftypes.UINT16, nil, nil, nil, "numInGroup")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_group = ProtoField.new("Order Filled Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_groups = ProtoField.new("Order Filled Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_group = ProtoField.new("Order Filled Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_groups = ProtoField.new("Order Filled Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_group = ProtoField.new("Order Fills Continued Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_groups = ProtoField.new("Order Fills Continued Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_group = ProtoField.new("Order Fills Continued Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_groups = ProtoField.new("Order Fills Continued Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_group = ProtoField.new("Order Filled Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledfillsgroup", ftypes.STRING, nil, nil, nil, "fills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_groups = ProtoField.new("Order Filled Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledfillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_group = ProtoField.new("Order Filled Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledlegsgroup", ftypes.STRING, nil, nil, nil, "legs")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_groups = ProtoField.new("Order Filled Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledlegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_id = ProtoField.new("Order Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderid", ftypes.INT64, nil, nil, nil, "orderId")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_id_optional = ProtoField.new("Order Id Optional", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderidoptional", ftypes.INT64, nil, nil, nil, "orderId")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_group = ProtoField.new("Order Placed Message Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagefillsgroup", ftypes.STRING, nil, nil, nil, "fills")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_groups = ProtoField.new("Order Placed Message Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagefillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_group = ProtoField.new("Order Placed Message Legs Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_groups = ProtoField.new("Order Placed Message Legs Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_reject_reason = ProtoField.new("Order Reject Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderrejectreason", ftypes.INT8, nil, nil, nil, "reason")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_group = ProtoField.new("Orders Canceled Message Orders Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledmessageordersgroup", ftypes.STRING, nil, nil, nil, "orders")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_groups = ProtoField.new("Orders Canceled Message Orders Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledmessageordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_group = ProtoField.new("Orders Canceled Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledgroup", ftypes.STRING, nil, nil, nil, "orders")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_groups = ProtoField.new("Orders Canceled Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledgroups", ftypes.STRING, nil, nil, nil, "orders Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_group = ProtoField.new("Orders Placed Fills Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedfillsgroup", ftypes.STRING, nil, nil, nil, "fills")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_groups = ProtoField.new("Orders Placed Fills Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedfillsgroups", ftypes.STRING, nil, nil, nil, "fills Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_group = ProtoField.new("Orders Placed Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedgroup", ftypes.STRING, nil, nil, nil, "orders")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_groups = ProtoField.new("Orders Placed Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedgroups", ftypes.STRING, nil, nil, nil, "orders Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.padding = ProtoField.new("Padding", "coinbase.deribit.ordersapi.sbe.v1.5.25.padding", ftypes.BYTES, nil, nil, nil, "Tcp sbe alignment padding")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.padding_3 = ProtoField.new("Padding 3", "coinbase.deribit.ordersapi.sbe.v1.5.25.padding3", ftypes.BYTES, nil, nil, nil, "padding3")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.position_move_reason = ProtoField.new("Position Move Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.positionmovereason", ftypes.INT8, nil, nil, nil, "reason")
@@ -165,6 +143,10 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.protocol_id = ProtoField.new("
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quantity = ProtoField.new("Quantity", "coinbase.deribit.ordersapi.sbe.v1.5.25.quantity", ftypes.STRING, nil, nil, nil, "NewOrderRequestMessage")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quantity_level = ProtoField.new("Quantity Level", "coinbase.deribit.ordersapi.sbe.v1.5.25.quantitylevel", ftypes.DOUBLE, nil, nil, nil, "quantityLevel")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_id = ProtoField.new("Quote Id", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoteid", ftypes.INT64, nil, nil, nil, "quoteId")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_group = ProtoField.new("Quote Request Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoterequestgroup", ftypes.STRING, nil, nil, nil, "quotes")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_groups = ProtoField.new("Quote Request Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoterequestgroups", ftypes.STRING, nil, nil, nil, "quotes Block")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_group = ProtoField.new("Quote Response Group", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoteresponsegroup", ftypes.STRING, nil, nil, nil, "quotes")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_groups = ProtoField.new("Quote Response Groups", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoteresponsegroups", ftypes.STRING, nil, nil, nil, "quotes Block")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.reason = ProtoField.new("Reason", "coinbase.deribit.ordersapi.sbe.v1.5.25.reason", ftypes.STRING, nil, nil, nil, "reason data struct")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.reason_data = ProtoField.new("Reason Data", "coinbase.deribit.ordersapi.sbe.v1.5.25.reasondata", ftypes.STRING)
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.reason_length = ProtoField.new("Reason Length", "coinbase.deribit.ordersapi.sbe.v1.5.25.reasonlength", ftypes.UINT8)
@@ -255,28 +237,19 @@ omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.resend_request_message = Proto
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.test_request_message = ProtoField.new("Test Request Message", "coinbase.deribit.ordersapi.sbe.v1.5.25.testrequestmessage", ftypes.STRING, nil, nil, nil, "TestRequestMessage")
 
 -- Coinbase Deribit OrdersApi Sbe 1.5.25 Generated Fields
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_group_index = ProtoField.new("Amend Order Response Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_group_index = ProtoField.new("Amend Order Response Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.amendorderresponsemessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_group_index = ProtoField.new("Mass Quote Fills Continued Message Ask Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessageaskfillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_group_index = ProtoField.new("Mass Quote Fills Continued Message Bid Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagebidfillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_group_index = ProtoField.new("Mass Quote Fills Continued Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquotefillscontinuedmessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_group_index = ProtoField.new("Mass Quote Orders Placed Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_group_index = ProtoField.new("Mass Quote Orders Placed Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_group_index = ProtoField.new("Mass Quote Orders Placed Message Orders Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteordersplacedmessageordersgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_group_index = ProtoField.new("Mass Quote Request Message Quotes Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoterequestmessagequotesgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_group_index = ProtoField.new("Mass Quote Response Message Ask Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessageaskfillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_group_index = ProtoField.new("Mass Quote Response Message Bid Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagebidfillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_group_index = ProtoField.new("Mass Quote Response Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_group_index = ProtoField.new("Mass Quote Response Message Quotes Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.massquoteresponsemessagequotesgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_group_index = ProtoField.new("New Order Response Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_group_index = ProtoField.new("New Order Response Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.neworderresponsemessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_group_index = ProtoField.new("Order Filled Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_group_index = ProtoField.new("Order Filled Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledmessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_group_index = ProtoField.new("Order Fills Continued Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_group_index = ProtoField.new("Order Fills Continued Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfillscontinuedmessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_group_index = ProtoField.new("Order Placed Message Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagefillsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_group_index = ProtoField.new("Order Placed Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderplacedmessagelegsgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_group_index = ProtoField.new("Orders Canceled Message Orders Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledmessageordersgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_group_index = ProtoField.new("Ask Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.askfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_group_index = ProtoField.new("Bid Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.bidfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_group_index = ProtoField.new("Continued Ask Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedaskfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_group_index = ProtoField.new("Continued Bid Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.continuedbidfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_group_index = ProtoField.new("Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.fillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_group_index = ProtoField.new("Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.legsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_group_index = ProtoField.new("Order Filled Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_group_index = ProtoField.new("Order Filled Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderfilledlegsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_group_index = ProtoField.new("Orders Canceled Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.orderscanceledgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_group_index = ProtoField.new("Orders Placed Fills Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedfillsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_group_index = ProtoField.new("Orders Placed Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.ordersplacedgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_group_index = ProtoField.new("Quote Request Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoterequestgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_group_index = ProtoField.new("Quote Response Group Index", "coinbase.deribit.ordersapi.sbe.v1.5.25.quoteresponsegroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -308,17 +281,17 @@ local show = {}
 
 -- Coinbase Deribit OrdersApi Sbe 1.5.25 Element Dissection Options
 show.application_messages = true
+show.structs = true
 show.repeating_groups = true
 show.headers = true
-show.structs = true
 show.padding = false
 show.indexes = true
 
 -- Register Coinbase Deribit OrdersApi Sbe 1.5.25 Show Options
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_coinbase_deribit_ordersapi_sbe_v1_5_25.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
@@ -3546,30 +3519,30 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Legs Group: legs
+-- Legs Group: legs
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group = {}
 
--- Size: Mass Quote Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.size =
+-- Size: Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
 
--- Display: Mass Quote Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.display = function(packet, parent, length)
+-- Display: Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.fields = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_legs_group_index)
+-- Dissect Fields: Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.fields = function(buffer, offset, packet, parent, legs_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Fills Continued Message Legs Group Index
-  if mass_quote_fills_continued_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_group_index, mass_quote_fills_continued_message_legs_group_index)
+  -- Implicit Legs Group Index
+  if legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_group_index, legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3591,21 +3564,21 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_g
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.dissect = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_legs_group_index)
+-- Dissect: Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.dissect = function(buffer, offset, packet, parent, legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_legs_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_legs_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
   end
 end
 
@@ -3656,30 +3629,30 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Legs Groups: legs Block
+-- Legs Groups: legs Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups = {}
 
--- Calculate size of: Mass Quote Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_fills_continued_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_fills_continued_message_legs_group_count * 34
+  local legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + legs_group_count * 34
 
   return index
 end
 
--- Display: Mass Quote Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.display = function(packet, parent, length)
+-- Display: Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -3688,57 +3661,57 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_g
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Fills Continued Message Legs Group
-  for mass_quote_fills_continued_message_legs_group_index = 1, num_in_group do
-    index, mass_quote_fills_continued_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_group.dissect(buffer, index, packet, parent, mass_quote_fills_continued_message_legs_group_index)
+  -- Repeating: Legs Group
+  for legs_group_index = 1, num_in_group do
+    index, legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_group.dissect(buffer, index, packet, parent, legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.legs_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Ask Fills Group: askFills
+-- Continued Ask Fills Group: askFills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group = {}
 
--- Size: Mass Quote Fills Continued Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.size =
+-- Size: Continued Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Mass Quote Fills Continued Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.display = function(packet, parent, length)
+-- Display: Continued Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.fields = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_ask_fills_group_index)
+-- Dissect Fields: Continued Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.fields = function(buffer, offset, packet, parent, continued_ask_fills_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Fills Continued Message Ask Fills Group Index
-  if mass_quote_fills_continued_message_ask_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_group_index, mass_quote_fills_continued_message_ask_fills_group_index)
+  -- Implicit Continued Ask Fills Group Index
+  if continued_ask_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_group_index, continued_ask_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3760,49 +3733,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fi
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_ask_fills_group_index)
+-- Dissect: Continued Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.dissect = function(buffer, offset, packet, parent, continued_ask_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_ask_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.fields(buffer, offset, packet, parent, continued_ask_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_ask_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.fields(buffer, offset, packet, parent, continued_ask_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Ask Fills Groups: askFills Block
+-- Continued Ask Fills Groups: askFills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups = {}
 
--- Calculate size of: Mass Quote Fills Continued Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Continued Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_fills_continued_message_ask_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_fills_continued_message_ask_fills_group_count * 41
+  local continued_ask_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + continued_ask_fills_group_count * 41
 
   return index
 end
 
--- Display: Mass Quote Fills Continued Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.display = function(packet, parent, length)
+-- Display: Continued Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Continued Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -3811,57 +3784,57 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fi
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Fills Continued Message Ask Fills Group
-  for mass_quote_fills_continued_message_ask_fills_group_index = 1, num_in_group do
-    index, mass_quote_fills_continued_message_ask_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_group.dissect(buffer, index, packet, parent, mass_quote_fills_continued_message_ask_fills_group_index)
+  -- Repeating: Continued Ask Fills Group
+  for continued_ask_fills_group_index = 1, num_in_group do
+    index, continued_ask_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_group.dissect(buffer, index, packet, parent, continued_ask_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Continued Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_ask_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_ask_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Bid Fills Group: bidFills
+-- Continued Bid Fills Group: bidFills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group = {}
 
--- Size: Mass Quote Fills Continued Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.size =
+-- Size: Continued Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Mass Quote Fills Continued Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.display = function(packet, parent, length)
+-- Display: Continued Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.fields = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_bid_fills_group_index)
+-- Dissect Fields: Continued Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.fields = function(buffer, offset, packet, parent, continued_bid_fills_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Fills Continued Message Bid Fills Group Index
-  if mass_quote_fills_continued_message_bid_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_group_index, mass_quote_fills_continued_message_bid_fills_group_index)
+  -- Implicit Continued Bid Fills Group Index
+  if continued_bid_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_group_index, continued_bid_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3883,49 +3856,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fi
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_fills_continued_message_bid_fills_group_index)
+-- Dissect: Continued Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.dissect = function(buffer, offset, packet, parent, continued_bid_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_bid_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.fields(buffer, offset, packet, parent, continued_bid_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.fields(buffer, offset, packet, parent, mass_quote_fills_continued_message_bid_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.fields(buffer, offset, packet, parent, continued_bid_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Fills Continued Message Bid Fills Groups: bidFills Block
+-- Continued Bid Fills Groups: bidFills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups = {}
 
--- Calculate size of: Mass Quote Fills Continued Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Continued Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_fills_continued_message_bid_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_fills_continued_message_bid_fills_group_count * 41
+  local continued_bid_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + continued_bid_fills_group_count * 41
 
   return index
 end
 
--- Display: Mass Quote Fills Continued Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.display = function(packet, parent, length)
+-- Display: Continued Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Fills Continued Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Continued Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -3934,29 +3907,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fi
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Fills Continued Message Bid Fills Group
-  for mass_quote_fills_continued_message_bid_fills_group_index = 1, num_in_group do
-    index, mass_quote_fills_continued_message_bid_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_group.dissect(buffer, index, packet, parent, mass_quote_fills_continued_message_bid_fills_group_index)
+  -- Repeating: Continued Bid Fills Group
+  for continued_bid_fills_group_index = 1, num_in_group do
+    index, continued_bid_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_group.dissect(buffer, index, packet, parent, continued_bid_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Fills Continued Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Continued Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_fills_continued_message_bid_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.continued_bid_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4027,11 +4000,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message.size =
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.size
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -4060,14 +4033,14 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message.fields
   -- Message Flags: Struct of 2 fields
   index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Fills Continued Message Bid Fills Groups: Struct of 2 fields
-  index, mass_quote_fills_continued_message_bid_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_bid_fills_groups.dissect(buffer, index, packet, parent)
+  -- Continued Bid Fills Groups: Struct of 2 fields
+  index, continued_bid_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_bid_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Fills Continued Message Ask Fills Groups: Struct of 2 fields
-  index, mass_quote_fills_continued_message_ask_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_ask_fills_groups.dissect(buffer, index, packet, parent)
+  -- Continued Ask Fills Groups: Struct of 2 fields
+  index, continued_ask_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.continued_ask_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Fills Continued Message Legs Groups: Struct of 2 fields
-  index, mass_quote_fills_continued_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4091,151 +4064,28 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_fills_continued_message.dissec
 end
 
 -----------------------------------------------------------------------
--- Order Fills Continued Message Legs Group: legs
+-- Fills Group: fills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group = {}
 
--- Size: Order Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: Order Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.fields = function(buffer, offset, packet, parent, order_fills_continued_message_legs_group_index)
-  local index = offset
-
-  -- Implicit Order Fills Continued Message Legs Group Index
-  if order_fills_continued_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_group_index, order_fills_continued_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Order Fills Continued Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.dissect = function(buffer, offset, packet, parent, order_fills_continued_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.fields(buffer, offset, packet, parent, order_fills_continued_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.fields(buffer, offset, packet, parent, order_fills_continued_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Order Fills Continued Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups = {}
-
--- Calculate size of: Order Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local order_fills_continued_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_fills_continued_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: Order Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Order Fills Continued Message Legs Group
-  for order_fills_continued_message_legs_group_index = 1, num_in_group do
-    index, order_fills_continued_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_group.dissect(buffer, index, packet, parent, order_fills_continued_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Order Fills Continued Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Order Fills Continued Message Fills Group: fills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group = {}
-
--- Size: Order Fills Continued Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.size =
+-- Size: Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Order Fills Continued Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.display = function(packet, parent, length)
+-- Display: Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Fills Continued Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.fields = function(buffer, offset, packet, parent, order_fills_continued_message_fills_group_index)
+-- Dissect Fields: Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.fields = function(buffer, offset, packet, parent, fills_group_index)
   local index = offset
 
-  -- Implicit Order Fills Continued Message Fills Group Index
-  if order_fills_continued_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_group_index, order_fills_continued_message_fills_group_index)
+  -- Implicit Fills Group Index
+  if fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_group_index, fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4251,49 +4101,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group
   return index
 end
 
--- Dissect: Order Fills Continued Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.dissect = function(buffer, offset, packet, parent, order_fills_continued_message_fills_group_index)
+-- Dissect: Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.dissect = function(buffer, offset, packet, parent, fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.fields(buffer, offset, packet, parent, order_fills_continued_message_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.fields(buffer, offset, packet, parent, fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.fields(buffer, offset, packet, parent, order_fills_continued_message_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.fields(buffer, offset, packet, parent, fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Order Fills Continued Message Fills Groups: fills Block
+-- Fills Groups: fills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups = {}
 
--- Calculate size of: Order Fills Continued Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local order_fills_continued_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_fills_continued_message_fills_group_count * 25
+  local fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + fills_group_count * 25
 
   return index
 end
 
--- Display: Order Fills Continued Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.display = function(packet, parent, length)
+-- Display: Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Fills Continued Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -4302,29 +4152,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Order Fills Continued Message Fills Group
-  for order_fills_continued_message_fills_group_index = 1, num_in_group do
-    index, order_fills_continued_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_group.dissect(buffer, index, packet, parent, order_fills_continued_message_fills_group_index)
+  -- Repeating: Fills Group
+  for fills_group_index = 1, num_in_group do
+    index, fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_group.dissect(buffer, index, packet, parent, fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Order Fills Continued Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_fills_continued_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4351,9 +4201,9 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message.size = func
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.size
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -4388,11 +4238,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message.fields = fu
   -- Message Flags: Struct of 2 fields
   index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
 
-  -- Order Fills Continued Message Fills Groups: Struct of 2 fields
-  index, order_fills_continued_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Fills Groups: Struct of 2 fields
+  index, fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Order Fills Continued Message Legs Groups: Struct of 2 fields
-  index, order_fills_continued_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4416,152 +4266,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_fills_continued_message.dissect = f
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Orders Placed Message Legs Group: legs
+-- Orders Placed Fills Group: fills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group = {}
 
--- Size: Mass Quote Orders Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: Mass Quote Orders Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Mass Quote Orders Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.fields = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
-  local index = offset
-
-  -- Implicit Mass Quote Orders Placed Message Legs Group Index
-  if mass_quote_orders_placed_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_group_index, mass_quote_orders_placed_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Mass Quote Orders Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Mass Quote Orders Placed Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups = {}
-
--- Calculate size of: Mass Quote Orders Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local mass_quote_orders_placed_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_orders_placed_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: Mass Quote Orders Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Mass Quote Orders Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Mass Quote Orders Placed Message Legs Group
-  for mass_quote_orders_placed_message_legs_group_index = 1, num_in_group do
-    index, mass_quote_orders_placed_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_group.dissect(buffer, index, packet, parent, mass_quote_orders_placed_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Mass Quote Orders Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Mass Quote Orders Placed Message Fills Group: fills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group = {}
-
--- Size: Mass Quote Orders Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.size =
+-- Size: Orders Placed Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Mass Quote Orders Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.display = function(packet, parent, length)
+-- Display: Orders Placed Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Orders Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.fields = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
+-- Dissect Fields: Orders Placed Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.fields = function(buffer, offset, packet, parent, orders_placed_fills_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Orders Placed Message Fills Group Index
-  if mass_quote_orders_placed_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_group_index, mass_quote_orders_placed_message_fills_group_index)
+  -- Implicit Orders Placed Fills Group Index
+  if orders_placed_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_group_index, orders_placed_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4580,49 +4307,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_gr
   return index
 end
 
--- Dissect: Mass Quote Orders Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
+-- Dissect: Orders Placed Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.dissect = function(buffer, offset, packet, parent, orders_placed_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.fields(buffer, offset, packet, parent, orders_placed_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.fields(buffer, offset, packet, parent, orders_placed_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Orders Placed Message Fills Groups: fills Block
+-- Orders Placed Fills Groups: fills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups = {}
 
--- Calculate size of: Mass Quote Orders Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Orders Placed Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_orders_placed_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_orders_placed_message_fills_group_count * 33
+  local orders_placed_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + orders_placed_fills_group_count * 33
 
   return index
 end
 
--- Display: Mass Quote Orders Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.display = function(packet, parent, length)
+-- Display: Orders Placed Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Orders Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Orders Placed Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -4631,29 +4358,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_gr
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Orders Placed Message Fills Group
-  for mass_quote_orders_placed_message_fills_group_index = 1, num_in_group do
-    index, mass_quote_orders_placed_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_group.dissect(buffer, index, packet, parent, mass_quote_orders_placed_message_fills_group_index)
+  -- Repeating: Orders Placed Fills Group
+  for orders_placed_fills_group_index = 1, num_in_group do
+    index, orders_placed_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_group.dissect(buffer, index, packet, parent, orders_placed_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Orders Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Orders Placed Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4764,12 +4491,12 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.total_filled.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Orders Placed Message Orders Group: orders
+-- Orders Placed Group: orders
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group = {}
 
--- Size: Mass Quote Orders Placed Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.size =
+-- Size: Orders Placed Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.client_order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
@@ -4781,18 +4508,18 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_g
   coinbase_deribit_ordersapi_sbe_v1_5_25.status.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.cancel_reason.size
 
--- Display: Mass Quote Orders Placed Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.display = function(packet, parent, length)
+-- Display: Orders Placed Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Orders Placed Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.fields = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
+-- Dissect Fields: Orders Placed Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.fields = function(buffer, offset, packet, parent, orders_placed_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Orders Placed Message Orders Group Index
-  if mass_quote_orders_placed_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_group_index, mass_quote_orders_placed_message_orders_group_index)
+  -- Implicit Orders Placed Group Index
+  if orders_placed_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_group_index, orders_placed_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4829,49 +4556,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_g
   return index
 end
 
--- Dissect: Mass Quote Orders Placed Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.dissect = function(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
+-- Dissect: Orders Placed Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.dissect = function(buffer, offset, packet, parent, orders_placed_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.fields(buffer, offset, packet, parent, orders_placed_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.fields(buffer, offset, packet, parent, mass_quote_orders_placed_message_orders_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.fields(buffer, offset, packet, parent, orders_placed_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Orders Placed Message Orders Groups: orders Block
+-- Orders Placed Groups: orders Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups = {}
 
--- Calculate size of: Mass Quote Orders Placed Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Orders Placed Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_orders_placed_message_orders_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_orders_placed_message_orders_group_count * 62
+  local orders_placed_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + orders_placed_group_count * 62
 
   return index
 end
 
--- Display: Mass Quote Orders Placed Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.display = function(packet, parent, length)
+-- Display: Orders Placed Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Orders Placed Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Orders Placed Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -4880,29 +4607,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_g
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Orders Placed Message Orders Group
-  for mass_quote_orders_placed_message_orders_group_index = 1, num_in_group do
-    index, mass_quote_orders_placed_message_orders_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_group.dissect(buffer, index, packet, parent, mass_quote_orders_placed_message_orders_group_index)
+  -- Repeating: Orders Placed Group
+  for orders_placed_group_index = 1, num_in_group do
+    index, orders_placed_group = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_group.dissect(buffer, index, packet, parent, orders_placed_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Orders Placed Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Orders Placed Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_orders_placed_message_orders_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_placed_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4928,11 +4655,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message.size = f
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -4969,14 +4696,14 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message.fields =
     index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
   end
 
-  -- Mass Quote Orders Placed Message Orders Groups: Struct of 2 fields
-  index, mass_quote_orders_placed_message_orders_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- Orders Placed Groups: Struct of 2 fields
+  index, orders_placed_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Orders Placed Message Fills Groups: Struct of 2 fields
-  index, mass_quote_orders_placed_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Orders Placed Fills Groups: Struct of 2 fields
+  index, orders_placed_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_placed_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Orders Placed Message Legs Groups: Struct of 2 fields
-  index, mass_quote_orders_placed_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4996,244 +4723,6 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message.dissect 
   else
     -- Skip element, add fields directly
     return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_orders_placed_message.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Order Placed Message Legs Group: legs
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group = {}
-
--- Size: Order Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: Order Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.fields = function(buffer, offset, packet, parent, order_placed_message_legs_group_index)
-  local index = offset
-
-  -- Implicit Order Placed Message Legs Group Index
-  if order_placed_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_group_index, order_placed_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Order Placed Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.dissect = function(buffer, offset, packet, parent, order_placed_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.fields(buffer, offset, packet, parent, order_placed_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.fields(buffer, offset, packet, parent, order_placed_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Order Placed Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups = {}
-
--- Calculate size of: Order Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local order_placed_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_placed_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: Order Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Order Placed Message Legs Group
-  for order_placed_message_legs_group_index = 1, num_in_group do
-    index, order_placed_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_group.dissect(buffer, index, packet, parent, order_placed_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Order Placed Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Order Placed Message Fills Group: fills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group = {}
-
--- Size: Order Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
-
--- Display: Order Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.fields = function(buffer, offset, packet, parent, order_placed_message_fills_group_index)
-  local index = offset
-
-  -- Implicit Order Placed Message Fills Group Index
-  if order_placed_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_group_index, order_placed_message_fills_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Order Placed Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.dissect = function(buffer, offset, packet, parent, order_placed_message_fills_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.fields(buffer, offset, packet, parent, order_placed_message_fills_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.fields(buffer, offset, packet, parent, order_placed_message_fills_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Order Placed Message Fills Groups: fills Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups = {}
-
--- Calculate size of: Order Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local order_placed_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_placed_message_fills_group_count * 25
-
-  return index
-end
-
--- Display: Order Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Order Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Order Placed Message Fills Group
-  for order_placed_message_fills_group_index = 1, num_in_group do
-    index, order_placed_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_group.dissect(buffer, index, packet, parent, order_placed_message_fills_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Order Placed Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_placed_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -5279,9 +4768,9 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message.size = function(buff
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -5352,11 +4841,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message.fields = function(bu
     index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
   end
 
-  -- Order Placed Message Fills Groups: Struct of 2 fields
-  index, order_placed_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Fills Groups: Struct of 2 fields
+  index, fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Order Placed Message Legs Groups: Struct of 2 fields
-  index, order_placed_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_placed_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5428,12 +4917,12 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.flags_cancel_flags.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Orders Canceled Message Orders Group: orders
+-- Orders Canceled Group: orders
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group = {}
 
--- Size: Orders Canceled Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.size =
+-- Size: Orders Canceled Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.client_order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
@@ -5441,18 +4930,18 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.size
   coinbase_deribit_ordersapi_sbe_v1_5_25.cancel_reason.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.flags_cancel_flags.size
 
--- Display: Orders Canceled Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.display = function(packet, parent, length)
+-- Display: Orders Canceled Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Orders Canceled Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.fields = function(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
+-- Dissect Fields: Orders Canceled Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.fields = function(buffer, offset, packet, parent, orders_canceled_group_index)
   local index = offset
 
-  -- Implicit Orders Canceled Message Orders Group Index
-  if orders_canceled_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_group_index, orders_canceled_message_orders_group_index)
+  -- Implicit Orders Canceled Group Index
+  if orders_canceled_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_group_index, orders_canceled_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5477,49 +4966,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.fiel
   return index
 end
 
--- Dissect: Orders Canceled Message Orders Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.dissect = function(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
+-- Dissect: Orders Canceled Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.dissect = function(buffer, offset, packet, parent, orders_canceled_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.fields(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.fields(buffer, offset, packet, parent, orders_canceled_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.fields(buffer, offset, packet, parent, orders_canceled_message_orders_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.fields(buffer, offset, packet, parent, orders_canceled_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Orders Canceled Message Orders Groups: orders Block
+-- Orders Canceled Groups: orders Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups = {}
 
--- Calculate size of: Orders Canceled Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Orders Canceled Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local orders_canceled_message_orders_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + orders_canceled_message_orders_group_count * 35
+  local orders_canceled_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + orders_canceled_group_count * 35
 
   return index
 end
 
--- Display: Orders Canceled Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.display = function(packet, parent, length)
+-- Display: Orders Canceled Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Orders Canceled Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Orders Canceled Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -5528,29 +5017,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.fie
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Orders Canceled Message Orders Group
-  for orders_canceled_message_orders_group_index = 1, num_in_group do
-    index, orders_canceled_message_orders_group = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_group.dissect(buffer, index, packet, parent, orders_canceled_message_orders_group_index)
+  -- Repeating: Orders Canceled Group
+  for orders_canceled_group_index = 1, num_in_group do
+    index, orders_canceled_group = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_group.dissect(buffer, index, packet, parent, orders_canceled_group_index)
   end
 
   return index
 end
 
--- Dissect: Orders Canceled Message Orders Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Orders Canceled Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_message_orders_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.orders_canceled_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -5631,7 +5120,7 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message.size = function(b
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.size(buffer, offset + index)
 
   return index
 end
@@ -5675,8 +5164,8 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message.fields = function
     index, cancel_api_key_id = coinbase_deribit_ordersapi_sbe_v1_5_25.cancel_api_key_id.dissect(buffer, index, packet, parent)
   end
 
-  -- Orders Canceled Message Orders Groups: Struct of 2 fields
-  index, orders_canceled_message_orders_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- Orders Canceled Groups: Struct of 2 fields
+  index, orders_canceled_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5700,30 +5189,30 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.orders_canceled_message.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Order Filled Message Legs Group: legs
+-- Order Filled Legs Group: legs
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group = {}
 
--- Size: Order Filled Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.size =
+-- Size: Order Filled Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
 
--- Display: Order Filled Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.display = function(packet, parent, length)
+-- Display: Order Filled Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Filled Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.fields = function(buffer, offset, packet, parent, order_filled_message_legs_group_index)
+-- Dissect Fields: Order Filled Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.fields = function(buffer, offset, packet, parent, order_filled_legs_group_index)
   local index = offset
 
-  -- Implicit Order Filled Message Legs Group Index
-  if order_filled_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_group_index, order_filled_message_legs_group_index)
+  -- Implicit Order Filled Legs Group Index
+  if order_filled_legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_group_index, order_filled_legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5745,49 +5234,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.fields = 
   return index
 end
 
--- Dissect: Order Filled Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.dissect = function(buffer, offset, packet, parent, order_filled_message_legs_group_index)
+-- Dissect: Order Filled Legs Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.dissect = function(buffer, offset, packet, parent, order_filled_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.fields(buffer, offset, packet, parent, order_filled_message_legs_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.fields(buffer, offset, packet, parent, order_filled_legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.fields(buffer, offset, packet, parent, order_filled_message_legs_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.fields(buffer, offset, packet, parent, order_filled_legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Order Filled Message Legs Groups: legs Block
+-- Order Filled Legs Groups: legs Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups = {}
 
--- Calculate size of: Order Filled Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Order Filled Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local order_filled_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_filled_message_legs_group_count * 34
+  local order_filled_legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + order_filled_legs_group_count * 34
 
   return index
 end
 
--- Display: Order Filled Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.display = function(packet, parent, length)
+-- Display: Order Filled Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Filled Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Order Filled Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -5796,29 +5285,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Order Filled Message Legs Group
-  for order_filled_message_legs_group_index = 1, num_in_group do
-    index, order_filled_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_group.dissect(buffer, index, packet, parent, order_filled_message_legs_group_index)
+  -- Repeating: Order Filled Legs Group
+  for order_filled_legs_group_index = 1, num_in_group do
+    index, order_filled_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_group.dissect(buffer, index, packet, parent, order_filled_legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Order Filled Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Order Filled Legs Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_legs_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -5885,12 +5374,12 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.flags_fill_flags.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Order Filled Message Fills Group: fills
+-- Order Filled Fills Group: fills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group = {}
 
--- Size: Order Filled Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.size =
+-- Size: Order Filled Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.client_order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
@@ -5901,18 +5390,18 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.side.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.flags_fill_flags.size
 
--- Display: Order Filled Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.display = function(packet, parent, length)
+-- Display: Order Filled Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Filled Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.fields = function(buffer, offset, packet, parent, order_filled_message_fills_group_index)
+-- Dissect Fields: Order Filled Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.fields = function(buffer, offset, packet, parent, order_filled_fills_group_index)
   local index = offset
 
-  -- Implicit Order Filled Message Fills Group Index
-  if order_filled_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_group_index, order_filled_message_fills_group_index)
+  -- Implicit Order Filled Fills Group Index
+  if order_filled_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_group_index, order_filled_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5946,49 +5435,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.fields =
   return index
 end
 
--- Dissect: Order Filled Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.dissect = function(buffer, offset, packet, parent, order_filled_message_fills_group_index)
+-- Dissect: Order Filled Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.dissect = function(buffer, offset, packet, parent, order_filled_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.fields(buffer, offset, packet, parent, order_filled_message_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.fields(buffer, offset, packet, parent, order_filled_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.fields(buffer, offset, packet, parent, order_filled_message_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.fields(buffer, offset, packet, parent, order_filled_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Order Filled Message Fills Groups: fills Block
+-- Order Filled Fills Groups: fills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups = {}
 
--- Calculate size of: Order Filled Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Order Filled Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local order_filled_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + order_filled_message_fills_group_count * 60
+  local order_filled_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + order_filled_fills_group_count * 60
 
   return index
 end
 
--- Display: Order Filled Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.display = function(packet, parent, length)
+-- Display: Order Filled Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Order Filled Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Order Filled Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -5997,29 +5486,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.fields 
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Order Filled Message Fills Group
-  for order_filled_message_fills_group_index = 1, num_in_group do
-    index, order_filled_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_group.dissect(buffer, index, packet, parent, order_filled_message_fills_group_index)
+  -- Repeating: Order Filled Fills Group
+  for order_filled_fills_group_index = 1, num_in_group do
+    index, order_filled_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_group.dissect(buffer, index, packet, parent, order_filled_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Order Filled Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Order Filled Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.order_filled_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -6036,9 +5525,9 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message.size = function(buff
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.exec_id.size
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -6058,11 +5547,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message.fields = function(bu
   -- Exec Id: EventId
   index, exec_id = coinbase_deribit_ordersapi_sbe_v1_5_25.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Order Filled Message Fills Groups: Struct of 2 fields
-  index, order_filled_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Order Filled Fills Groups: Struct of 2 fields
+  index, order_filled_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Order Filled Message Legs Groups: Struct of 2 fields
-  index, order_filled_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Order Filled Legs Groups: Struct of 2 fields
+  index, order_filled_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.order_filled_legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -6569,152 +6058,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_reject_message.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Legs Group: legs
+-- Ask Fills Group: askFills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group = {}
 
--- Size: Mass Quote Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: Mass Quote Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Mass Quote Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.fields = function(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
-  local index = offset
-
-  -- Implicit Mass Quote Response Message Legs Group Index
-  if mass_quote_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_group_index, mass_quote_response_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Mass Quote Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.fields(buffer, offset, packet, parent, mass_quote_response_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Mass Quote Response Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups = {}
-
--- Calculate size of: Mass Quote Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local mass_quote_response_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_response_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: Mass Quote Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Mass Quote Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Mass Quote Response Message Legs Group
-  for mass_quote_response_message_legs_group_index = 1, num_in_group do
-    index, mass_quote_response_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_group.dissect(buffer, index, packet, parent, mass_quote_response_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Mass Quote Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Mass Quote Response Message Ask Fills Group: askFills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group = {}
-
--- Size: Mass Quote Response Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.size =
+-- Size: Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Mass Quote Response Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.display = function(packet, parent, length)
+-- Display: Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.fields = function(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
+-- Dissect Fields: Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.fields = function(buffer, offset, packet, parent, ask_fills_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Response Message Ask Fills Group Index
-  if mass_quote_response_message_ask_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_group_index, mass_quote_response_message_ask_fills_group_index)
+  -- Implicit Ask Fills Group Index
+  if ask_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_group_index, ask_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6733,49 +6099,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_gro
   return index
 end
 
--- Dissect: Mass Quote Response Message Ask Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
+-- Dissect: Ask Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.dissect = function(buffer, offset, packet, parent, ask_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.fields(buffer, offset, packet, parent, ask_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_ask_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.fields(buffer, offset, packet, parent, ask_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Ask Fills Groups: askFills Block
+-- Ask Fills Groups: askFills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups = {}
 
--- Calculate size of: Mass Quote Response Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_response_message_ask_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_response_message_ask_fills_group_count * 33
+  local ask_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + ask_fills_group_count * 33
 
   return index
 end
 
--- Display: Mass Quote Response Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.display = function(packet, parent, length)
+-- Display: Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -6784,56 +6150,56 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_gro
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Response Message Ask Fills Group
-  for mass_quote_response_message_ask_fills_group_index = 1, num_in_group do
-    index, mass_quote_response_message_ask_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_group.dissect(buffer, index, packet, parent, mass_quote_response_message_ask_fills_group_index)
+  -- Repeating: Ask Fills Group
+  for ask_fills_group_index = 1, num_in_group do
+    index, ask_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_group.dissect(buffer, index, packet, parent, ask_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Response Message Ask Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Ask Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_ask_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.ask_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Bid Fills Group: bidFills
+-- Bid Fills Group: bidFills
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group = {}
 
--- Size: Mass Quote Response Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.size =
+-- Size: Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
 
--- Display: Mass Quote Response Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.display = function(packet, parent, length)
+-- Display: Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.fields = function(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
+-- Dissect Fields: Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.fields = function(buffer, offset, packet, parent, bid_fills_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Response Message Bid Fills Group Index
-  if mass_quote_response_message_bid_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_group_index, mass_quote_response_message_bid_fills_group_index)
+  -- Implicit Bid Fills Group Index
+  if bid_fills_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_group_index, bid_fills_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6852,49 +6218,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_gro
   return index
 end
 
--- Dissect: Mass Quote Response Message Bid Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
+-- Dissect: Bid Fills Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.dissect = function(buffer, offset, packet, parent, bid_fills_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.fields(buffer, offset, packet, parent, bid_fills_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.fields(buffer, offset, packet, parent, mass_quote_response_message_bid_fills_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.fields(buffer, offset, packet, parent, bid_fills_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Bid Fills Groups: bidFills Block
+-- Bid Fills Groups: bidFills Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups = {}
 
--- Calculate size of: Mass Quote Response Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.size = function(buffer, offset)
+-- Calculate size of: Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_response_message_bid_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_response_message_bid_fills_group_count * 33
+  local bid_fills_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + bid_fills_group_count * 33
 
   return index
 end
 
--- Display: Mass Quote Response Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.display = function(packet, parent, length)
+-- Display: Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -6903,29 +6269,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_gro
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Response Message Bid Fills Group
-  for mass_quote_response_message_bid_fills_group_index = 1, num_in_group do
-    index, mass_quote_response_message_bid_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_group.dissect(buffer, index, packet, parent, mass_quote_response_message_bid_fills_group_index)
+  -- Repeating: Bid Fills Group
+  for bid_fills_group_index = 1, num_in_group do
+    index, bid_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_group.dissect(buffer, index, packet, parent, bid_fills_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Response Message Bid Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Bid Fills Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_bid_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.bid_fills_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -7142,12 +6508,12 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.bid_qty.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Quotes Group: quotes
+-- Quote Response Group: quotes
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group = {}
 
--- Size: Mass Quote Response Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.size =
+-- Size: Quote Response Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.bid_order_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.ask_order_id.size + 
@@ -7162,18 +6528,18 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.
   coinbase_deribit_ordersapi_sbe_v1_5_25.bid_reject_reason.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.ask_reject_reason.size
 
--- Display: Mass Quote Response Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.display = function(packet, parent, length)
+-- Display: Quote Response Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.fields = function(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
+-- Dissect Fields: Quote Response Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.fields = function(buffer, offset, packet, parent, quote_response_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Response Message Quotes Group Index
-  if mass_quote_response_message_quotes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_group_index, mass_quote_response_message_quotes_group_index)
+  -- Implicit Quote Response Group Index
+  if quote_response_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_group_index, quote_response_group_index)
     tree.set_generated(iteration)
   end
 
@@ -7219,49 +6585,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.
   return index
 end
 
--- Dissect: Mass Quote Response Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.dissect = function(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
+-- Dissect: Quote Response Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.dissect = function(buffer, offset, packet, parent, quote_response_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.fields(buffer, offset, packet, parent, quote_response_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_response_message_quotes_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.fields(buffer, offset, packet, parent, quote_response_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Response Message Quotes Groups: quotes Block
+-- Quote Response Groups: quotes Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups = {}
 
--- Calculate size of: Mass Quote Response Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.size = function(buffer, offset)
+-- Calculate size of: Quote Response Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_response_message_quotes_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_response_message_quotes_group_count * 80
+  local quote_response_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + quote_response_group_count * 80
 
   return index
 end
 
--- Display: Mass Quote Response Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.display = function(packet, parent, length)
+-- Display: Quote Response Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Response Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Quote Response Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -7270,29 +6636,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Response Message Quotes Group
-  for mass_quote_response_message_quotes_group_index = 1, num_in_group do
-    index, mass_quote_response_message_quotes_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_group.dissect(buffer, index, packet, parent, mass_quote_response_message_quotes_group_index)
+  -- Repeating: Quote Response Group
+  for quote_response_group_index = 1, num_in_group do
+    index, quote_response_group = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_group.dissect(buffer, index, packet, parent, quote_response_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Response Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Quote Response Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_response_message_quotes_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_response_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -7324,13 +6690,13 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message.size = functi
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -7376,17 +6742,17 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message.fields = func
     index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
   end
 
-  -- Mass Quote Response Message Quotes Groups: Struct of 2 fields
-  index, mass_quote_response_message_quotes_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_quotes_groups.dissect(buffer, index, packet, parent)
+  -- Quote Response Groups: Struct of 2 fields
+  index, quote_response_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_response_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Response Message Bid Fills Groups: Struct of 2 fields
-  index, mass_quote_response_message_bid_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_bid_fills_groups.dissect(buffer, index, packet, parent)
+  -- Bid Fills Groups: Struct of 2 fields
+  index, bid_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.bid_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Response Message Ask Fills Groups: Struct of 2 fields
-  index, mass_quote_response_message_ask_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_ask_fills_groups.dissect(buffer, index, packet, parent)
+  -- Ask Fills Groups: Struct of 2 fields
+  index, ask_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.ask_fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Response Message Legs Groups: Struct of 2 fields
-  index, mass_quote_response_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_response_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -7660,244 +7026,6 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_reject_message.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Amend Order Response Message Legs Group: legs
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group = {}
-
--- Size: Amend Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: Amend Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Amend Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.fields = function(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
-  local index = offset
-
-  -- Implicit Amend Order Response Message Legs Group Index
-  if amend_order_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_group_index, amend_order_response_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Amend Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.dissect = function(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.fields(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.fields(buffer, offset, packet, parent, amend_order_response_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Amend Order Response Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups = {}
-
--- Calculate size of: Amend Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local amend_order_response_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + amend_order_response_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: Amend Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Amend Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Amend Order Response Message Legs Group
-  for amend_order_response_message_legs_group_index = 1, num_in_group do
-    index, amend_order_response_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_group.dissect(buffer, index, packet, parent, amend_order_response_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Amend Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Amend Order Response Message Fills Group: fills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group = {}
-
--- Size: Amend Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
-
--- Display: Amend Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Amend Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.fields = function(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
-  local index = offset
-
-  -- Implicit Amend Order Response Message Fills Group Index
-  if amend_order_response_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_group_index, amend_order_response_message_fills_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Amend Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.dissect = function(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.fields(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.fields(buffer, offset, packet, parent, amend_order_response_message_fills_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Amend Order Response Message Fills Groups: fills Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups = {}
-
--- Calculate size of: Amend Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local amend_order_response_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + amend_order_response_message_fills_group_count * 25
-
-  return index
-end
-
--- Display: Amend Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Amend Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Amend Order Response Message Fills Group
-  for amend_order_response_message_fills_group_index = 1, num_in_group do
-    index, amend_order_response_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_group.dissect(buffer, index, packet, parent, amend_order_response_message_fills_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Amend Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.amend_order_response_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Amend Order Response Message
 
 coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message = {}
@@ -7939,9 +7067,9 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message.size = funct
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -8008,11 +7136,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message.fields = fun
     index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
   end
 
-  -- Amend Order Response Message Fills Groups: Struct of 2 fields
-  index, amend_order_response_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Fills Groups: Struct of 2 fields
+  index, fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.dissect(buffer, index, packet, parent)
 
-  -- Amend Order Response Message Legs Groups: Struct of 2 fields
-  index, amend_order_response_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.amend_order_response_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -8114,244 +7242,6 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_reject_message.dissect = functi
   else
     -- Skip element, add fields directly
     return coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_reject_message.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- New Order Response Message Legs Group: legs
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group = {}
-
--- Size: New Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.size
-
--- Display: New Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.fields = function(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
-  local index = offset
-
-  -- Implicit New Order Response Message Legs Group Index
-  if new_order_response_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_group_index, new_order_response_message_legs_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Id: FillId
-  index, fill_id = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  -- Leg Side: Side
-  index, leg_side = coinbase_deribit_ordersapi_sbe_v1_5_25.leg_side.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: New Order Response Message Legs Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.dissect = function(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.fields(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.fields(buffer, offset, packet, parent, new_order_response_message_legs_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- New Order Response Message Legs Groups: legs Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups = {}
-
--- Calculate size of: New Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local new_order_response_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + new_order_response_message_legs_group_count * 34
-
-  return index
-end
-
--- Display: New Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: New Order Response Message Legs Group
-  for new_order_response_message_legs_group_index = 1, num_in_group do
-    index, new_order_response_message_legs_group = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_group.dissect(buffer, index, packet, parent, new_order_response_message_legs_group_index)
-  end
-
-  return index
-end
-
--- Dissect: New Order Response Message Legs Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- New Order Response Message Fills Group: fills
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group = {}
-
--- Size: New Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.size =
-  coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.size + 
-  coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.size
-
--- Display: New Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.fields = function(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
-  local index = offset
-
-  -- Implicit New Order Response Message Fills Group Index
-  if new_order_response_message_fills_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_group_index, new_order_response_message_fills_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Match Id: FillId
-  index, match_id = coinbase_deribit_ordersapi_sbe_v1_5_25.match_id.dissect(buffer, index, packet, parent)
-
-  -- Fill Price: Price9
-  index, fill_price = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_price.dissect(buffer, index, packet, parent)
-
-  -- Fill Qty: Struct of 2 fields
-  index, fill_qty = coinbase_deribit_ordersapi_sbe_v1_5_25.fill_qty.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: New Order Response Message Fills Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.dissect = function(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.fields(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.fields(buffer, offset, packet, parent, new_order_response_message_fills_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- New Order Response Message Fills Groups: fills Block
-
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups = {}
-
--- Calculate size of: New Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
-
-  -- Calculate field size from count
-  local new_order_response_message_fills_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + new_order_response_message_fills_group_count * 25
-
-  return index
-end
-
--- Display: New Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: New Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: New Order Response Message Fills Group
-  for new_order_response_message_fills_group_index = 1, num_in_group do
-    index, new_order_response_message_fills_group = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_group.dissect(buffer, index, packet, parent, new_order_response_message_fills_group_index)
-  end
-
-  return index
-end
-
--- Dissect: New Order Response Message Fills Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.new_order_response_message_fills_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8489,9 +7379,9 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message.size = functio
 
   end
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -8572,11 +7462,11 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message.fields = funct
     index, message_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.message_flags.dissect(buffer, index, packet, parent)
   end
 
-  -- New Order Response Message Fills Groups: Struct of 2 fields
-  index, new_order_response_message_fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_fills_groups.dissect(buffer, index, packet, parent)
+  -- Fills Groups: Struct of 2 fields
+  index, fills_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.fills_groups.dissect(buffer, index, packet, parent)
 
-  -- New Order Response Message Legs Groups: Struct of 2 fields
-  index, new_order_response_message_legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.new_order_response_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -8966,12 +7856,12 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.bid_flags.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Request Message Quotes Group: quotes
+-- Quote Request Group: quotes
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group = {}
 
--- Size: Mass Quote Request Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.size =
+-- Size: Quote Request Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.size =
   coinbase_deribit_ordersapi_sbe_v1_5_25.instrument_id.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.bid_price_optional.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.ask_price_optional.size + 
@@ -8980,18 +7870,18 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.s
   coinbase_deribit_ordersapi_sbe_v1_5_25.bid_flags.size + 
   coinbase_deribit_ordersapi_sbe_v1_5_25.ask_flags.size
 
--- Display: Mass Quote Request Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.display = function(packet, parent, length)
+-- Display: Quote Request Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Request Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.fields = function(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
+-- Dissect Fields: Quote Request Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.fields = function(buffer, offset, packet, parent, quote_request_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Request Message Quotes Group Index
-  if mass_quote_request_message_quotes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_group_index, mass_quote_request_message_quotes_group_index)
+  -- Implicit Quote Request Group Index
+  if quote_request_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_group_index, quote_request_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9019,49 +7909,49 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.f
   return index
 end
 
--- Dissect: Mass Quote Request Message Quotes Group
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.dissect = function(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
+-- Dissect: Quote Request Group
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.dissect = function(buffer, offset, packet, parent, quote_request_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_group, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_group, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.fields(buffer, offset, packet, parent, quote_request_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.fields(buffer, offset, packet, parent, mass_quote_request_message_quotes_group_index)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.fields(buffer, offset, packet, parent, quote_request_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Request Message Quotes Groups: quotes Block
+-- Quote Request Groups: quotes Block
 
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups = {}
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups = {}
 
--- Calculate size of: Mass Quote Request Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.size = function(buffer, offset)
+-- Calculate size of: Quote Request Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_request_message_quotes_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_request_message_quotes_group_count * 46
+  local quote_request_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + quote_request_group_count * 46
 
   return index
 end
 
--- Display: Mass Quote Request Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.display = function(packet, parent, length)
+-- Display: Quote Request Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Request Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Quote Request Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -9070,29 +7960,29 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Request Message Quotes Group
-  for mass_quote_request_message_quotes_group_index = 1, num_in_group do
-    index, mass_quote_request_message_quotes_group = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_group.dissect(buffer, index, packet, parent, mass_quote_request_message_quotes_group_index)
+  -- Repeating: Quote Request Group
+  for quote_request_group_index = 1, num_in_group do
+    index, quote_request_group = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_group.dissect(buffer, index, packet, parent, quote_request_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Request Message Quotes Groups
-coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Quote Request Groups
+coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.mass_quote_request_message_quotes_groups, buffer(offset, 0))
-    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_ordersapi_sbe_v1_5_25.fields.quote_request_groups, buffer(offset, 0))
+    local index = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.display(packet, parent, length)
+    local display = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -9163,7 +8053,7 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message.size = functio
 
   index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.flags_mass_quote_flags.size
 
-  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.size(buffer, offset + index)
 
   return index
 end
@@ -9192,8 +8082,8 @@ coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message.fields = funct
   -- Flags Mass Quote Flags: Struct of 2 fields
   index, flags_mass_quote_flags = coinbase_deribit_ordersapi_sbe_v1_5_25.flags_mass_quote_flags.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Request Message Quotes Groups: Struct of 2 fields
-  index, mass_quote_request_message_quotes_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.mass_quote_request_message_quotes_groups.dissect(buffer, index, packet, parent)
+  -- Quote Request Groups: Struct of 2 fields
+  index, quote_request_groups = coinbase_deribit_ordersapi_sbe_v1_5_25.quote_request_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

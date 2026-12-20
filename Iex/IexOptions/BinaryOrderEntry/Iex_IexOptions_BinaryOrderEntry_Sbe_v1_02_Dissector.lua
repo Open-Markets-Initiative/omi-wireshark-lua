@@ -54,8 +54,6 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.block_length = ProtoField.n
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.block_length_short = ProtoField.new("Block Length Short", "iex.iexoptions.binaryorderentry.sbe.v1.02.blocklengthshort", ftypes.UINT8, nil, nil, nil, "blockLength")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.blocked_by_breach_indicator = ProtoField.new("Blocked By Breach Indicator", "iex.iexoptions.binaryorderentry.sbe.v1.02.blockedbybreachindicator", ftypes.INT8, nil, nil, nil, "blockedByBreachIndicator")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_action = ProtoField.new("Bulk Action", "iex.iexoptions.binaryorderentry.sbe.v1.02.bulkaction", ftypes.UINT8, nil, nil, nil, "bulkAction")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_group = ProtoField.new("Bulk Quote Ack Message Quote Acks Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.bulkquoteackmessagequoteacksgroup", ftypes.STRING, nil, nil, nil, "quoteAcks")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_groups = ProtoField.new("Bulk Quote Ack Message Quote Acks Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.bulkquoteackmessagequoteacksgroups", ftypes.STRING, nil, nil, nil, "quoteAcks Block")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bust_or_correction = ProtoField.new("Bust Or Correction", "iex.iexoptions.binaryorderentry.sbe.v1.02.bustorcorrection", ftypes.INT8, nil, nil, nil, "bustOrCorrection")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_count = ProtoField.new("Cancel Count", "iex.iexoptions.binaryorderentry.sbe.v1.02.cancelcount", ftypes.UINT32, nil, nil, nil, "cancelCount")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_instead_of_slide = ProtoField.new("Cancel Instead Of Slide", "iex.iexoptions.binaryorderentry.sbe.v1.02.cancelinsteadofslide", ftypes.INT8, nil, nil, nil, "cancelInsteadOfSlide")
@@ -78,7 +76,9 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cust_capacity_weight = Prot
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cust_capacity_weight_optional = ProtoField.new("Cust Capacity Weight Optional", "iex.iexoptions.binaryorderentry.sbe.v1.02.custcapacityweightoptional", ftypes.UINT8, nil, nil, nil, "custCapacityWeight")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_id = ProtoField.new("Custom Group Id", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupid", ftypes.UINT16, nil, nil, nil, "customGroupId")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_id_optional = ProtoField.new("Custom Group Id Optional", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupidoptional", ftypes.UINT16, nil, nil, nil, "customGroupId")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_group = ProtoField.new("Custom Group Ids Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupidsgroup", ftypes.STRING, nil, nil, nil, "customGroupIds")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_group_encoding = ProtoField.new("Custom Group Ids Group Encoding", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupidsgroupencoding", ftypes.STRING, nil, nil, nil, "customGroupIdsGroupEncoding")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_groups = ProtoField.new("Custom Group Ids Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupidsgroups", ftypes.STRING, nil, nil, nil, "customGroupIds Block")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.customer_or_firm = ProtoField.new("Customer Or Firm", "iex.iexoptions.binaryorderentry.sbe.v1.02.customerorfirm", ftypes.INT8, nil, nil, nil, "customerOrFirm")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.default_account = ProtoField.new("Default Account", "iex.iexoptions.binaryorderentry.sbe.v1.02.defaultaccount", ftypes.STRING, nil, nil, nil, "defaultAccount")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.default_attributed_quote = ProtoField.new("Default Attributed Quote", "iex.iexoptions.binaryorderentry.sbe.v1.02.defaultattributedquote", ftypes.INT8, nil, nil, nil, "defaultAttributedQuote")
@@ -114,8 +114,6 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mic = ProtoField.new("Mic",
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpid_filter = ProtoField.new("Mpid Filter", "iex.iexoptions.binaryorderentry.sbe.v1.02.mpidfilter", ftypes.UINT8, nil, nil, nil, "mpidFilter")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpid_status = ProtoField.new("Mpid Status", "iex.iexoptions.binaryorderentry.sbe.v1.02.mpidstatus", ftypes.INT8, nil, nil, nil, "mpidStatus")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpv_group = ProtoField.new("Mpv Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.mpvgroup", ftypes.INT8, nil, nil, nil, "mpvGroup")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_group = ProtoField.new("New Bulk Quote Message Quote Updates Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.newbulkquotemessagequoteupdatesgroup", ftypes.STRING, nil, nil, nil, "quoteUpdates")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_groups = ProtoField.new("New Bulk Quote Message Quote Updates Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.newbulkquotemessagequoteupdatesgroups", ftypes.STRING, nil, nil, nil, "quoteUpdates Block")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.next_seq_no = ProtoField.new("Next Seq No", "iex.iexoptions.binaryorderentry.sbe.v1.02.nextseqno", ftypes.UINT32, nil, nil, nil, "nextSeqNo")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.notification_reason = ProtoField.new("Notification Reason", "iex.iexoptions.binaryorderentry.sbe.v1.02.notificationreason", ftypes.INT8, nil, nil, nil, "notificationReason")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.num_in_group = ProtoField.new("Num In Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
@@ -136,15 +134,15 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.percentage_limit = ProtoFie
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.price_price_4 = ProtoField.new("Price Price 4", "iex.iexoptions.binaryorderentry.sbe.v1.02.priceprice4", ftypes.DOUBLE, nil, nil, nil, "price")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.price_price_4_optional = ProtoField.new("Price Price 4 Optional", "iex.iexoptions.binaryorderentry.sbe.v1.02.priceprice4optional", ftypes.DOUBLE, nil, nil, nil, "Order price")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.price_price_8 = ProtoField.new("Price Price 8", "iex.iexoptions.binaryorderentry.sbe.v1.02.priceprice8", ftypes.DOUBLE, nil, nil, nil, "price")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_group = ProtoField.new("Purge Ack Message Custom Group Ids Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgeackmessagecustomgroupidsgroup", ftypes.STRING, nil, nil, nil, "customGroupIds")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_groups = ProtoField.new("Purge Ack Message Custom Group Ids Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgeackmessagecustomgroupidsgroups", ftypes.STRING, nil, nil, nil, "customGroupIds Block")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_group = ProtoField.new("Purge Request Message Custom Group Ids Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgerequestmessagecustomgroupidsgroup", ftypes.STRING, nil, nil, nil, "customGroupIds")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_groups = ProtoField.new("Purge Request Message Custom Group Ids Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgerequestmessagecustomgroupidsgroups", ftypes.STRING, nil, nil, nil, "customGroupIds Block")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_group = ProtoField.new("Quote Acks Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteacksgroup", ftypes.STRING, nil, nil, nil, "quoteAcks")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_group_encoding = ProtoField.new("Quote Acks Group Encoding", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteacksgroupencoding", ftypes.STRING, nil, nil, nil, "quoteAcksGroupEncoding")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_groups = ProtoField.new("Quote Acks Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteacksgroups", ftypes.STRING, nil, nil, nil, "quoteAcks Block")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_relief_mult = ProtoField.new("Quote Relief Mult", "iex.iexoptions.binaryorderentry.sbe.v1.02.quotereliefmult", ftypes.UINT32, nil, nil, nil, "quoteReliefMult")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_type = ProtoField.new("Quote Type", "iex.iexoptions.binaryorderentry.sbe.v1.02.quotetype", ftypes.INT8, nil, nil, nil, "Type of quote")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_unsolicited_ack_subscription = ProtoField.new("Quote Unsolicited Ack Subscription", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteunsolicitedacksubscription", ftypes.UINT8, nil, nil, nil, "quoteUnsolicitedAckSubscription")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_group = ProtoField.new("Quote Updates Group", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteupdatesgroup", ftypes.STRING, nil, nil, nil, "quoteUpdates")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_group_encoding = ProtoField.new("Quote Updates Group Encoding", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteupdatesgroupencoding", ftypes.STRING, nil, nil, nil, "quoteUpdatesGroupEncoding")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_groups = ProtoField.new("Quote Updates Groups", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteupdatesgroups", ftypes.STRING, nil, nil, nil, "quoteUpdates Block")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reason = ProtoField.new("Reason", "iex.iexoptions.binaryorderentry.sbe.v1.02.reason", ftypes.UINT8)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reason_code = ProtoField.new("Reason Code", "iex.iexoptions.binaryorderentry.sbe.v1.02.reasoncode", ftypes.UINT8, nil, nil, nil, "reasonCode")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reject_type = ProtoField.new("Reject Type", "iex.iexoptions.binaryorderentry.sbe.v1.02.rejecttype", ftypes.INT8, nil, nil, nil, "rejectType")
@@ -246,10 +244,9 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.client_heartbeat_message = 
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.logout_request_message = ProtoField.new("Logout Request Message", "iex.iexoptions.binaryorderentry.sbe.v1.02.logoutrequestmessage", ftypes.BYTES, nil, nil, nil, "LogoutRequestMessage")
 
 -- Iex IexOptions BinaryOrderEntry Sbe 1.02 Generated Fields
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_group_index = ProtoField.new("Bulk Quote Ack Message Quote Acks Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.bulkquoteackmessagequoteacksgroupindex", ftypes.UINT16)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_group_index = ProtoField.new("New Bulk Quote Message Quote Updates Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.newbulkquotemessagequoteupdatesgroupindex", ftypes.UINT16)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_group_index = ProtoField.new("Purge Ack Message Custom Group Ids Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgeackmessagecustomgroupidsgroupindex", ftypes.UINT16)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_group_index = ProtoField.new("Purge Request Message Custom Group Ids Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgerequestmessagecustomgroupidsgroupindex", ftypes.UINT16)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_group_index = ProtoField.new("Custom Group Ids Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.customgroupidsgroupindex", ftypes.UINT16)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_group_index = ProtoField.new("Quote Acks Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteacksgroupindex", ftypes.UINT16)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_group_index = ProtoField.new("Quote Updates Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.quoteupdatesgroupindex", ftypes.UINT16)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.sub_sessions_group_index = ProtoField.new("Sub Sessions Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.subsessionsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
@@ -289,10 +286,10 @@ local show = {}
 
 -- Iex IexOptions BinaryOrderEntry Sbe 1.02 Element Dissection Options
 show.application_messages = true
-show.repeating_groups = true
-show.headers = true
 show.schema_messages = true
 show.structs = true
+show.repeating_groups = true
+show.headers = true
 show.indexes = true
 
 -- Register Iex IexOptions BinaryOrderEntry Sbe 1.02 Show Options
@@ -300,10 +297,10 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.acceptor_port = Pref.uint("A
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_schema_messages = Pref.bool("Show Schema Messages", show.schema_messages, "Parse and add Schema Messages to protocol tree")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -6148,26 +6145,26 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.execution_report_message.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Purge Ack Message Custom Group Ids Group: customGroupIds
+-- Custom Group Ids Group: customGroupIds
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group = {}
 
--- Size: Purge Ack Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.size =
+-- Size: Custom Group Ids Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.size =
   iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.size
 
--- Display: Purge Ack Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.display = function(packet, parent, length)
+-- Display: Custom Group Ids Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Purge Ack Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.fields = function(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
+-- Dissect Fields: Custom Group Ids Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.fields = function(buffer, offset, packet, parent, custom_group_ids_group_index)
   local index = offset
 
-  -- Implicit Purge Ack Message Custom Group Ids Group Index
-  if purge_ack_message_custom_group_ids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_group_index, purge_ack_message_custom_group_ids_group_index)
+  -- Implicit Custom Group Ids Group Index
+  if custom_group_ids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_group_index, custom_group_ids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6177,21 +6174,21 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_gro
   return index
 end
 
--- Dissect: Purge Ack Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.dissect = function(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
+-- Dissect: Custom Group Ids Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.dissect = function(buffer, offset, packet, parent, custom_group_ids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_group, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_group, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.fields(buffer, offset, packet, parent, custom_group_ids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_ack_message_custom_group_ids_group_index)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.fields(buffer, offset, packet, parent, custom_group_ids_group_index)
   end
 end
 
@@ -6242,30 +6239,30 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group_encoding.dissec
 end
 
 -----------------------------------------------------------------------
--- Purge Ack Message Custom Group Ids Groups: customGroupIds Block
+-- Custom Group Ids Groups: customGroupIds Block
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups = {}
 
--- Calculate size of: Purge Ack Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.size = function(buffer, offset)
+-- Calculate size of: Custom Group Ids Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group_encoding.size
 
   -- Calculate field size from count
-  local purge_ack_message_custom_group_ids_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + purge_ack_message_custom_group_ids_group_count * 2
+  local custom_group_ids_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + custom_group_ids_group_count * 2
 
   return index
 end
 
--- Display: Purge Ack Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.display = function(packet, parent, length)
+-- Display: Custom Group Ids Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Purge Ack Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Custom Group Ids Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Custom Group Ids Group Encoding: Struct of 2 fields
@@ -6274,29 +6271,29 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_gro
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Purge Ack Message Custom Group Ids Group
-  for purge_ack_message_custom_group_ids_group_index = 1, num_in_group do
-    index, purge_ack_message_custom_group_ids_group = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_group.dissect(buffer, index, packet, parent, purge_ack_message_custom_group_ids_group_index)
+  -- Repeating: Custom Group Ids Group
+  for custom_group_ids_group_index = 1, num_in_group do
+    index, custom_group_ids_group = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group.dissect(buffer, index, packet, parent, custom_group_ids_group_index)
   end
 
   return index
 end
 
--- Dissect: Purge Ack Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Custom Group Ids Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_group_ids_groups, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_ids_groups, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -6325,7 +6322,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message.size = function(buff
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.size
 
-  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.size(buffer, offset + index)
+  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.size(buffer, offset + index)
 
   return index
 end
@@ -6363,8 +6360,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message.fields = function(bu
   -- Throttle Indicator: ThrottleIndicator
   index, throttle_indicator = iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.dissect(buffer, index, packet, parent)
 
-  -- Purge Ack Message Custom Group Ids Groups: Struct of 2 fields
-  index, purge_ack_message_custom_group_ids_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_ack_message_custom_group_ids_groups.dissect(buffer, index, packet, parent)
+  -- Custom Group Ids Groups: Struct of 2 fields
+  index, custom_group_ids_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -6630,12 +6627,12 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_ioc_quote_ack_message.dissect = fu
 end
 
 -----------------------------------------------------------------------
--- Bulk Quote Ack Message Quote Acks Group: quoteAcks
+-- Quote Acks Group: quoteAcks
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group = {}
 
--- Size: Bulk Quote Ack Message Quote Acks Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.size =
+-- Size: Quote Acks Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.size =
   iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.side.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.size + 
@@ -6644,18 +6641,18 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_grou
   iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.size
 
--- Display: Bulk Quote Ack Message Quote Acks Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.display = function(packet, parent, length)
+-- Display: Quote Acks Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Bulk Quote Ack Message Quote Acks Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.fields = function(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
+-- Dissect Fields: Quote Acks Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.fields = function(buffer, offset, packet, parent, quote_acks_group_index)
   local index = offset
 
-  -- Implicit Bulk Quote Ack Message Quote Acks Group Index
-  if bulk_quote_ack_message_quote_acks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_group_index, bulk_quote_ack_message_quote_acks_group_index)
+  -- Implicit Quote Acks Group Index
+  if quote_acks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_group_index, quote_acks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6683,21 +6680,21 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_grou
   return index
 end
 
--- Dissect: Bulk Quote Ack Message Quote Acks Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.dissect = function(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
+-- Dissect: Quote Acks Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.dissect = function(buffer, offset, packet, parent, quote_acks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_group, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.fields(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_group, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.fields(buffer, offset, packet, parent, quote_acks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.fields(buffer, offset, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.fields(buffer, offset, packet, parent, quote_acks_group_index)
   end
 end
 
@@ -6748,30 +6745,30 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group_encoding.dissect = fu
 end
 
 -----------------------------------------------------------------------
--- Bulk Quote Ack Message Quote Acks Groups: quoteAcks Block
+-- Quote Acks Groups: quoteAcks Block
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups = {}
 
--- Calculate size of: Bulk Quote Ack Message Quote Acks Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.size = function(buffer, offset)
+-- Calculate size of: Quote Acks Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group_encoding.size
 
   -- Calculate field size from count
-  local bulk_quote_ack_message_quote_acks_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + bulk_quote_ack_message_quote_acks_group_count * 23
+  local quote_acks_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + quote_acks_group_count * 23
 
   return index
 end
 
--- Display: Bulk Quote Ack Message Quote Acks Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.display = function(packet, parent, length)
+-- Display: Quote Acks Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Bulk Quote Ack Message Quote Acks Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Quote Acks Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Quote Acks Group Encoding: Struct of 2 fields
@@ -6780,29 +6777,29 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_grou
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Bulk Quote Ack Message Quote Acks Group
-  for bulk_quote_ack_message_quote_acks_group_index = 1, num_in_group do
-    index, bulk_quote_ack_message_quote_acks_group = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_group.dissect(buffer, index, packet, parent, bulk_quote_ack_message_quote_acks_group_index)
+  -- Repeating: Quote Acks Group
+  for quote_acks_group_index = 1, num_in_group do
+    index, quote_acks_group = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_group.dissect(buffer, index, packet, parent, quote_acks_group_index)
   end
 
   return index
 end
 
--- Dissect: Bulk Quote Ack Message Quote Acks Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Quote Acks Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_quote_ack_message_quote_acks_groups, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_acks_groups, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.fields(buffer, offset, packet, parent)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -6829,7 +6826,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message.size = function
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.size
 
-  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.size(buffer, offset + index)
+  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.size(buffer, offset + index)
 
   return index
 end
@@ -6864,8 +6861,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message.fields = functi
   -- Throttle Indicator: ThrottleIndicator
   index, throttle_indicator = iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.dissect(buffer, index, packet, parent)
 
-  -- Bulk Quote Ack Message Quote Acks Groups: Struct of 2 fields
-  index, bulk_quote_ack_message_quote_acks_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_quote_ack_message_quote_acks_groups.dissect(buffer, index, packet, parent)
+  -- Quote Acks Groups: Struct of 2 fields
+  index, quote_acks_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_acks_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -8268,113 +8265,6 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_limit_update_request_message.diss
 end
 
 -----------------------------------------------------------------------
--- Purge Request Message Custom Group Ids Group: customGroupIds
-
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group = {}
-
--- Size: Purge Request Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.size =
-  iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.size
-
--- Display: Purge Request Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Purge Request Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.fields = function(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
-  local index = offset
-
-  -- Implicit Purge Request Message Custom Group Ids Group Index
-  if purge_request_message_custom_group_ids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_group_index, purge_request_message_custom_group_ids_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Custom Group Id: uint16
-  index, custom_group_id = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Purge Request Message Custom Group Ids Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.dissect = function(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_group, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.fields(buffer, offset, packet, parent, purge_request_message_custom_group_ids_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Purge Request Message Custom Group Ids Groups: customGroupIds Block
-
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups = {}
-
--- Calculate size of: Purge Request Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group_encoding.size
-
-  -- Calculate field size from count
-  local purge_request_message_custom_group_ids_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + purge_request_message_custom_group_ids_group_count * 2
-
-  return index
-end
-
--- Display: Purge Request Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Purge Request Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Custom Group Ids Group Encoding: Struct of 2 fields
-  index, custom_group_ids_group_encoding = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_group_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Purge Request Message Custom Group Ids Group
-  for purge_request_message_custom_group_ids_group_index = 1, num_in_group do
-    index, purge_request_message_custom_group_ids_group = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_group.dissect(buffer, index, packet, parent, purge_request_message_custom_group_ids_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Purge Request Message Custom Group Ids Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_groups, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Purge Request Message
 
 iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message = {}
@@ -8395,7 +8285,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message.size = function(
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.size
 
-  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.size(buffer, offset + index)
+  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.size(buffer, offset + index)
 
   return index
 end
@@ -8427,8 +8317,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message.fields = functio
   -- Bulk Action: BulkAction
   index, bulk_action = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.dissect(buffer, index, packet, parent)
 
-  -- Purge Request Message Custom Group Ids Groups: Struct of 2 fields
-  index, purge_request_message_custom_group_ids_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.purge_request_message_custom_group_ids_groups.dissect(buffer, index, packet, parent)
+  -- Custom Group Ids Groups: Struct of 2 fields
+  index, custom_group_ids_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_ids_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -8518,12 +8408,12 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.mass_cancel_request_message.dissect = 
 end
 
 -----------------------------------------------------------------------
--- New Bulk Quote Message Quote Updates Group: quoteUpdates
+-- Quote Updates Group: quoteUpdates
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group = {}
 
--- Size: New Bulk Quote Message Quote Updates Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.size =
+-- Size: Quote Updates Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.size =
   iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.side.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.size + 
@@ -8531,18 +8421,18 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_g
   iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.size + 
   iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.size
 
--- Display: New Bulk Quote Message Quote Updates Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.display = function(packet, parent, length)
+-- Display: Quote Updates Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Bulk Quote Message Quote Updates Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.fields = function(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
+-- Dissect Fields: Quote Updates Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.fields = function(buffer, offset, packet, parent, quote_updates_group_index)
   local index = offset
 
-  -- Implicit New Bulk Quote Message Quote Updates Group Index
-  if new_bulk_quote_message_quote_updates_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_group_index, new_bulk_quote_message_quote_updates_group_index)
+  -- Implicit Quote Updates Group Index
+  if quote_updates_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_group_index, quote_updates_group_index)
     tree.set_generated(iteration)
   end
 
@@ -8567,21 +8457,21 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_g
   return index
 end
 
--- Dissect: New Bulk Quote Message Quote Updates Group
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.dissect = function(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
+-- Dissect: Quote Updates Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.dissect = function(buffer, offset, packet, parent, quote_updates_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_group, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.fields(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_group, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.fields(buffer, offset, packet, parent, quote_updates_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.fields(buffer, offset, packet, parent, new_bulk_quote_message_quote_updates_group_index)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.fields(buffer, offset, packet, parent, quote_updates_group_index)
   end
 end
 
@@ -8632,30 +8522,30 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group_encoding.dissect =
 end
 
 -----------------------------------------------------------------------
--- New Bulk Quote Message Quote Updates Groups: quoteUpdates Block
+-- Quote Updates Groups: quoteUpdates Block
 
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups = {}
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups = {}
 
--- Calculate size of: New Bulk Quote Message Quote Updates Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.size = function(buffer, offset)
+-- Calculate size of: Quote Updates Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group_encoding.size
 
   -- Calculate field size from count
-  local new_bulk_quote_message_quote_updates_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + new_bulk_quote_message_quote_updates_group_count * 15
+  local quote_updates_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + quote_updates_group_count * 15
 
   return index
 end
 
--- Display: New Bulk Quote Message Quote Updates Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.display = function(packet, parent, length)
+-- Display: Quote Updates Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Bulk Quote Message Quote Updates Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Quote Updates Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Quote Updates Group Encoding: Struct of 2 fields
@@ -8664,29 +8554,29 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_g
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: New Bulk Quote Message Quote Updates Group
-  for new_bulk_quote_message_quote_updates_group_index = 1, num_in_group do
-    index, new_bulk_quote_message_quote_updates_group = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_group.dissect(buffer, index, packet, parent, new_bulk_quote_message_quote_updates_group_index)
+  -- Repeating: Quote Updates Group
+  for quote_updates_group_index = 1, num_in_group do
+    index, quote_updates_group = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_group.dissect(buffer, index, packet, parent, quote_updates_group_index)
   end
 
   return index
 end
 
--- Dissect: New Bulk Quote Message Quote Updates Groups
-iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Quote Updates Groups
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.new_bulk_quote_message_quote_updates_groups, buffer(offset, 0))
-    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_updates_groups, buffer(offset, 0))
+    local index = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.display(packet, parent, length)
+    local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.fields(buffer, offset, packet, parent)
+    return iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8715,7 +8605,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message.size = function
 
   index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.size
 
-  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.size(buffer, offset + index)
+  index = index + iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.size(buffer, offset + index)
 
   return index
 end
@@ -8753,8 +8643,8 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message.fields = functi
   -- Time In Force: TimeInForce
   index, time_in_force = iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- New Bulk Quote Message Quote Updates Groups: Struct of 2 fields
-  index, new_bulk_quote_message_quote_updates_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.new_bulk_quote_message_quote_updates_groups.dissect(buffer, index, packet, parent)
+  -- Quote Updates Groups: Struct of 2 fields
+  index, quote_updates_groups = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_updates_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

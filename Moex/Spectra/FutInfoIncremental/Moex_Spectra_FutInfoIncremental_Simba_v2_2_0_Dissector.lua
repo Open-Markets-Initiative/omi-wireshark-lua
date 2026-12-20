@@ -39,8 +39,8 @@ local moex_spectra_futinfoincremental_simba_v2_2_0 = {}
 -- Moex Spectra FutInfoIncremental Simba 2.2.0 Fields
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.auction_id = ProtoField.new("Auction Id", "moex.spectra.futinfoincremental.simba.v2.2.0.auctionid", ftypes.INT64, nil, nil, nil, "AuctionID")
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.block_length = ProtoField.new("Block Length", "moex.spectra.futinfoincremental.simba.v2.2.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
-omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_group = ProtoField.new("Discrete Auction Message No Underlyings Group", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionmessagenounderlyingsgroup", ftypes.STRING, nil, nil, nil, "NoUnderlyings")
-omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_groups = ProtoField.new("Discrete Auction Message No Underlyings Groups", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionmessagenounderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
+omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_group = ProtoField.new("Discrete Auction Underlyings Group", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionunderlyingsgroup", ftypes.STRING, nil, nil, nil, "NoUnderlyings")
+omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_groups = ProtoField.new("Discrete Auction Underlyings Groups", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionunderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.end_of_snapshot = ProtoField.new("End Of Snapshot", "moex.spectra.futinfoincremental.simba.v2.2.0.endofsnapshot", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "EndOfSnapshot")
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.event_id_close = ProtoField.new("Event Id Close", "moex.spectra.futinfoincremental.simba.v2.2.0.eventidclose", ftypes.INT32, nil, nil, nil, "EventIDClose")
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.event_id_open = ProtoField.new("Event Id Open", "moex.spectra.futinfoincremental.simba.v2.2.0.eventidopen", ftypes.INT32, nil, nil, nil, "EventIDOpen")
@@ -108,7 +108,7 @@ omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.trading_session_status_m
 omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "moex.spectra.futinfoincremental.simba.v2.2.0.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "HeartbeatMessage")
 
 -- Moex Spectra FutInfoIncremental Simba 2.2.0 Generated Fields
-omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_group_index = ProtoField.new("Discrete Auction Message No Underlyings Group Index", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionmessagenounderlyingsgroupindex", ftypes.UINT16)
+omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_group_index = ProtoField.new("Discrete Auction Underlyings Group Index", "moex.spectra.futinfoincremental.simba.v2.2.0.discreteauctionunderlyingsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Moex Spectra FutInfoIncremental Simba 2.2.0 Formatting
@@ -1551,12 +1551,12 @@ moex_spectra_futinfoincremental_simba_v2_2_0.underlying_symbol_text.dissect = fu
 end
 
 -----------------------------------------------------------------------
--- Discrete Auction Message No Underlyings Group: NoUnderlyings
+-- Discrete Auction Underlyings Group: NoUnderlyings
 
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group = {}
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group = {}
 
--- Calculate size of: Discrete Auction Message No Underlyings Group
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.size = function(buffer, offset)
+-- Calculate size of: Discrete Auction Underlyings Group
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_futinfoincremental_simba_v2_2_0.underlying_symbol_text.size(buffer, offset + index)
@@ -1564,18 +1564,18 @@ moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underly
   return index
 end
 
--- Display: Discrete Auction Message No Underlyings Group
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.display = function(packet, parent, length)
+-- Display: Discrete Auction Underlyings Group
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Discrete Auction Message No Underlyings Group
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.fields = function(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
+-- Dissect Fields: Discrete Auction Underlyings Group
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.fields = function(buffer, offset, packet, parent, discrete_auction_underlyings_group_index)
   local index = offset
 
-  -- Implicit Discrete Auction Message No Underlyings Group Index
-  if discrete_auction_message_no_underlyings_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_group_index, discrete_auction_message_no_underlyings_group_index)
+  -- Implicit Discrete Auction Underlyings Group Index
+  if discrete_auction_underlyings_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_group_index, discrete_auction_underlyings_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1585,21 +1585,21 @@ moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underly
   return index
 end
 
--- Dissect: Discrete Auction Message No Underlyings Group
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.dissect = function(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
+-- Dissect: Discrete Auction Underlyings Group
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.dissect = function(buffer, offset, packet, parent, discrete_auction_underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_group, buffer(offset, 0))
-    local index = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.fields(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_group, buffer(offset, 0))
+    local index = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.fields(buffer, offset, packet, parent, discrete_auction_underlyings_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.display(packet, parent, length)
+    local display = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.fields(buffer, offset, packet, parent, discrete_auction_message_no_underlyings_group_index)
+    return moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.fields(buffer, offset, packet, parent, discrete_auction_underlyings_group_index)
   end
 end
 
@@ -1650,31 +1650,31 @@ moex_spectra_futinfoincremental_simba_v2_2_0.group_size.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Discrete Auction Message No Underlyings Groups: NoUnderlyings Block
+-- Discrete Auction Underlyings Groups: NoUnderlyings Block
 
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups = {}
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups = {}
 
--- Calculate size of: Discrete Auction Message No Underlyings Groups
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.size = function(buffer, offset)
+-- Calculate size of: Discrete Auction Underlyings Groups
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_futinfoincremental_simba_v2_2_0.group_size.size
 
   -- Calculate field size from count
-  local discrete_auction_message_no_underlyings_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, discrete_auction_message_no_underlyings_group_count do
-    index = index + moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.size(buffer, offset + index)
+  local discrete_auction_underlyings_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, discrete_auction_underlyings_group_count do
+    index = index + moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Discrete Auction Message No Underlyings Groups
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.display = function(packet, parent, length)
+-- Display: Discrete Auction Underlyings Groups
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Discrete Auction Message No Underlyings Groups
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Discrete Auction Underlyings Groups
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -1683,29 +1683,29 @@ moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underly
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Discrete Auction Message No Underlyings Group
-  for discrete_auction_message_no_underlyings_group_index = 1, num_in_group do
-    index, discrete_auction_message_no_underlyings_group = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_group.dissect(buffer, index, packet, parent, discrete_auction_message_no_underlyings_group_index)
+  -- Repeating: Discrete Auction Underlyings Group
+  for discrete_auction_underlyings_group_index = 1, num_in_group do
+    index, discrete_auction_underlyings_group = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_group.dissect(buffer, index, packet, parent, discrete_auction_underlyings_group_index)
   end
 
   return index
 end
 
--- Dissect: Discrete Auction Message No Underlyings Groups
-moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Discrete Auction Underlyings Groups
+moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_message_no_underlyings_groups, buffer(offset, 0))
-    local index = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_futinfoincremental_simba_v2_2_0.fields.discrete_auction_underlyings_groups, buffer(offset, 0))
+    local index = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.display(packet, parent, length)
+    local display = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1732,7 +1732,7 @@ moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message.size = fun
 
   index = index + moex_spectra_futinfoincremental_simba_v2_2_0.event_id_close.size
 
-  index = index + moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.size(buffer, offset + index)
+  index = index + moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1767,8 +1767,8 @@ moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message.fields = f
   -- Event Id Close: Int32
   index, event_id_close = moex_spectra_futinfoincremental_simba_v2_2_0.event_id_close.dissect(buffer, index, packet, parent)
 
-  -- Discrete Auction Message No Underlyings Groups: Struct of 2 fields
-  index, discrete_auction_message_no_underlyings_groups = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_message_no_underlyings_groups.dissect(buffer, index, packet, parent)
+  -- Discrete Auction Underlyings Groups: Struct of 2 fields
+  index, discrete_auction_underlyings_groups = moex_spectra_futinfoincremental_simba_v2_2_0.discrete_auction_underlyings_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

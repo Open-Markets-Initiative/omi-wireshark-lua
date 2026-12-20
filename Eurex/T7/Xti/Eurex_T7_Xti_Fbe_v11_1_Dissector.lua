@@ -1250,13 +1250,13 @@ eurex_t7_xti_fbe_v11_1.appl_id.display = function(value)
     return "Appl Id: News (2)"
   end
   if value == 3 then
-    return "Appl Id: Serviceavailability (3)"
+    return "Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Appl Id: Sessiondata (4)"
+    return "Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Appl Id: Listenerdata (5)"
+    return "Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Appl Id: Risk Control (6)"
@@ -1309,7 +1309,7 @@ eurex_t7_xti_fbe_v11_1.appl_id_status.parse = TvbRange.le_uint
 -- Display: Appl Id Status
 eurex_t7_xti_fbe_v11_1.appl_id_status.display = function(value)
   if value == 105 then
-    return "Appl Id Status: Outboundconversionerror (105)"
+    return "Appl Id Status: Outbound Conversion Error (105)"
   end
   if value == 0xFFFFFFFF then
     return "Appl Id Status: No Value"
@@ -2489,10 +2489,10 @@ eurex_t7_xti_fbe_v11_1.clearing_instruction.parse = TvbRange.uint
 -- Display: Clearing Instruction
 eurex_t7_xti_fbe_v11_1.clearing_instruction.display = function(value)
   if value == 2 then
-    return "Clearing Instruction: Bilateralnettingonly (2)"
+    return "Clearing Instruction: Bilateral Netting Only (2)"
   end
   if value == 13 then
-    return "Clearing Instruction: Selfclearing (13)"
+    return "Clearing Instruction: Self Clearing (13)"
   end
   if value == 0xFF then
     return "Clearing Instruction: No Value"
@@ -2606,10 +2606,10 @@ eurex_t7_xti_fbe_v11_1.crossed_indicator.parse = TvbRange.uint
 -- Display: Crossed Indicator
 eurex_t7_xti_fbe_v11_1.crossed_indicator.display = function(value)
   if value == 0 then
-    return "Crossed Indicator: Nocrossing (0)"
+    return "Crossed Indicator: No Crossing (0)"
   end
   if value == 1 then
-    return "Crossed Indicator: Crossrejected (1)"
+    return "Crossed Indicator: Cross Rejected (1)"
   end
   if value == 0xFF then
     return "Crossed Indicator: No Value"
@@ -2896,7 +2896,7 @@ eurex_t7_xti_fbe_v11_1.delete_reason.parse = TvbRange.uint
 -- Display: Delete Reason
 eurex_t7_xti_fbe_v11_1.delete_reason.display = function(value)
   if value == 100 then
-    return "Delete Reason: Nospecialreason (100)"
+    return "Delete Reason: No Special Reason (100)"
   end
   if value == 101 then
     return "Delete Reason: Tas Change (101)"
@@ -3306,7 +3306,7 @@ eurex_t7_xti_fbe_v11_1.event_type.display = function(value)
     return "Event Type: Pre Call (113)"
   end
   if value == 114 then
-    return "Event Type: Endof Restatement (114)"
+    return "Event Type: End Of Restatement (114)"
   end
   if value == 0xFF then
     return "Event Type: No Value"
@@ -3450,10 +3450,10 @@ eurex_t7_xti_fbe_v11_1.exec_restatement_reason.display = function(value)
     return "Exec Restatement Reason: Book Order Executed (108)"
   end
   if value == 114 then
-    return "Exec Restatement Reason: Changedto Ioc (114)"
+    return "Exec Restatement Reason: Changed To Ioc (114)"
   end
   if value == 119 then
-    return "Exec Restatement Reason: Changeof Specialist (119)"
+    return "Exec Restatement Reason: Change Of Specialist (119)"
   end
   if value == 122 then
     return "Exec Restatement Reason: Instrument State Change (122)"
@@ -3616,7 +3616,7 @@ eurex_t7_xti_fbe_v11_1.exec_type.display = function(value)
     return "Exec Type: Replaced (5)"
   end
   if value == "6" then
-    return "Exec Type: Pending Cancele (6)"
+    return "Exec Type: Pending Cancel (6)"
   end
   if value == "9" then
     return "Exec Type: Suspended (9)"
@@ -4551,19 +4551,19 @@ eurex_t7_xti_fbe_v11_1.last_coupon_deviation_indicator.display = function(value)
     return "Last Coupon Deviation Indicator: None (0)"
   end
   if value == 1 then
-    return "Last Coupon Deviation Indicator: Shortperiod (1)"
+    return "Last Coupon Deviation Indicator: Short Period (1)"
   end
   if value == 2 then
-    return "Last Coupon Deviation Indicator: Longperiod (2)"
+    return "Last Coupon Deviation Indicator: Long Period (2)"
   end
   if value == 3 then
-    return "Last Coupon Deviation Indicator: Onlyonecoupon (3)"
+    return "Last Coupon Deviation Indicator: Only One Coupon (3)"
   end
   if value == 4 then
-    return "Last Coupon Deviation Indicator: Shorttwointerestpaymentsdue (4)"
+    return "Last Coupon Deviation Indicator: Short Two Interest Payments Due (4)"
   end
   if value == 5 then
-    return "Last Coupon Deviation Indicator: Longtwointerestpaymentsdue (5)"
+    return "Last Coupon Deviation Indicator: Long Two Interest Payments Due (5)"
   end
   if value == 6 then
     return "Last Coupon Deviation Indicator: Perpetual (6)"
@@ -5066,7 +5066,7 @@ eurex_t7_xti_fbe_v11_1.mass_action_reason.display = function(value)
     return "Mass Action Reason: Volatility Interruption (110)"
   end
   if value == 111 then
-    return "Mass Action Reason: Producttemporarilynottradeable (111)"
+    return "Mass Action Reason: Product Temporarily Not Tradeable (111)"
   end
   if value == 113 then
     return "Mass Action Reason: Instrument Stopped (113)"
@@ -5078,7 +5078,7 @@ eurex_t7_xti_fbe_v11_1.mass_action_reason.display = function(value)
     return "Mass Action Reason: Instrument Sold Out (116)"
   end
   if value == 117 then
-    return "Mass Action Reason: Memberdisable (117)"
+    return "Mass Action Reason: Member Disable (117)"
   end
   if value == 118 then
     return "Mass Action Reason: Instrument Knock Out Reverted (118)"
@@ -5157,10 +5157,10 @@ eurex_t7_xti_fbe_v11_1.mass_action_type.parse = TvbRange.uint
 -- Display: Mass Action Type
 eurex_t7_xti_fbe_v11_1.mass_action_type.display = function(value)
   if value == 1 then
-    return "Mass Action Type: Suspendquotes (1)"
+    return "Mass Action Type: Suspend Quotes (1)"
   end
   if value == 2 then
-    return "Mass Action Type: Releasequotes (2)"
+    return "Mass Action Type: Release Quotes (2)"
   end
   if value == 0xFF then
     return "Mass Action Type: No Value"
@@ -5276,7 +5276,7 @@ eurex_t7_xti_fbe_v11_1.match_sub_type.display = function(value)
     return "Match Sub Type: Circuit Breaker Auction (4)"
   end
   if value == 5 then
-    return "Match Sub Type: Tradeatclose (5)"
+    return "Match Sub Type: Trade At Close (5)"
   end
   if value == 0xFF then
     return "Match Sub Type: No Value"
@@ -5314,7 +5314,7 @@ eurex_t7_xti_fbe_v11_1.match_type.display = function(value)
     return "Match Type: Confirmed Trade Report (3)"
   end
   if value == 4 then
-    return "Match Type: Automatchincoming (4)"
+    return "Match Type: Auto Match Incoming (4)"
   end
   if value == 5 then
     return "Match Type: Cross Auction (5)"
@@ -5323,10 +5323,10 @@ eurex_t7_xti_fbe_v11_1.match_type.display = function(value)
     return "Match Type: Call Auction (7)"
   end
   if value == 11 then
-    return "Match Type: Automatchresting (11)"
+    return "Match Type: Auto Match Resting (11)"
   end
   if value == 12 then
-    return "Match Type: Automatchatmidpoint (12)"
+    return "Match Type: Auto Match At Mid Point (12)"
   end
   if value == 14 then
     return "Match Type: Continuous Auction (14)"
@@ -5513,16 +5513,16 @@ eurex_t7_xti_fbe_v11_1.message_event_source.display = function(value)
   end
 
   if value == "I" then
-    return "Message Event Source: Broadcastto Initiator (I)"
+    return "Message Event Source: Broadcast To Initiator (I)"
   end
   if value == "A" then
-    return "Message Event Source: Broadcastto Approver (A)"
+    return "Message Event Source: Broadcast To Approver (A)"
   end
   if value == "R" then
-    return "Message Event Source: Broadcastto Requester (R)"
+    return "Message Event Source: Broadcast To Requester (R)"
   end
   if value == "Q" then
-    return "Message Event Source: Broadcastto Quote Submitter (Q)"
+    return "Message Event Source: Broadcast To Quote Submitter (Q)"
   end
 
   return "Message Event Source: Unknown("..value..")"
@@ -6699,7 +6699,7 @@ eurex_t7_xti_fbe_v11_1.ord_status.display = function(value)
     return "Ord Status: New (0)"
   end
   if value == "1" then
-    return "Ord Status: Partiallyfilled (1)"
+    return "Ord Status: Partially Filled (1)"
   end
   if value == "2" then
     return "Ord Status: Filled (2)"
@@ -7040,7 +7040,7 @@ eurex_t7_xti_fbe_v11_1.order_event_type.parse = TvbRange.uint
 -- Display: Order Event Type
 eurex_t7_xti_fbe_v11_1.order_event_type.display = function(value)
   if value == 100 then
-    return "Order Event Type: Pendingrequestsdiscarded (100)"
+    return "Order Event Type: Pending Requests Discarded (100)"
   end
   if value == 0xFF then
     return "Order Event Type: No Value"
@@ -7141,7 +7141,7 @@ eurex_t7_xti_fbe_v11_1.order_origination.parse = TvbRange.uint
 -- Display: Order Origination
 eurex_t7_xti_fbe_v11_1.order_origination.display = function(value)
   if value == 5 then
-    return "Order Origination: Directaccessorsponsoredaccesscustomer (5)"
+    return "Order Origination: Direct Access Or Sponsored Access Customer (5)"
   end
   if value == 0xFF then
     return "Order Origination: No Value"
@@ -7366,10 +7366,10 @@ eurex_t7_xti_fbe_v11_1.ownership_indicator.parse = TvbRange.uint
 -- Display: Ownership Indicator
 eurex_t7_xti_fbe_v11_1.ownership_indicator.display = function(value)
   if value == 0 then
-    return "Ownership Indicator: No Changeof Ownership (0)"
+    return "Ownership Indicator: No Change Of Ownership (0)"
   end
   if value == 1 then
-    return "Ownership Indicator: Changeto Executing Trader (1)"
+    return "Ownership Indicator: Change To Executing Trader (1)"
   end
   if value == 0xFF then
     return "Ownership Indicator: No Value"
@@ -9000,37 +9000,37 @@ eurex_t7_xti_fbe_v11_1.quote_entry_reject_reason.display = function(value)
     return "Quote Entry Reject Reason: Invalid Quote Type (134)"
   end
   if value == 135 then
-    return "Quote Entry Reject Reason: Pwt Quotenotallowedincurrentstate (135)"
+    return "Quote Entry Reject Reason: Pwt Quote Not Allowed In Current State (135)"
   end
   if value == 136 then
-    return "Quote Entry Reject Reason: Standard Quotenotallowedincurrentstate (136)"
+    return "Quote Entry Reject Reason: Standard Quote Not Allowed In Current State (136)"
   end
   if value == 137 then
-    return "Quote Entry Reject Reason: Pwt Quotenotallowedwithcrossedbook (137)"
+    return "Quote Entry Reject Reason: Pwt Quote Not Allowed With Crossed Book (137)"
   end
   if value == 138 then
-    return "Quote Entry Reject Reason: Asksidequotenotallowed (138)"
+    return "Quote Entry Reject Reason: Ask Side Quote Not Allowed (138)"
   end
   if value == 139 then
-    return "Quote Entry Reject Reason: Asksidequotewithqtynotallowed (139)"
+    return "Quote Entry Reject Reason: Ask Side Quote With Qty Not Allowed (139)"
   end
   if value == 140 then
-    return "Quote Entry Reject Reason: Invalidchange L Psession (140)"
+    return "Quote Entry Reject Reason: Invalid Change Lp Session (140)"
   end
   if value == 144 then
-    return "Quote Entry Reject Reason: On Book Tradingdisabledfor Instrument Type (144)"
+    return "Quote Entry Reject Reason: On Book Trading Disabled For Instrument Type (144)"
   end
   if value == 145 then
-    return "Quote Entry Reject Reason: L Plicencenotassigned (145)"
+    return "Quote Entry Reject Reason: Lp Licence Not Assigned (145)"
   end
   if value == 146 then
-    return "Quote Entry Reject Reason: S Plicencenotassigned (146)"
+    return "Quote Entry Reject Reason: Sp Licence Not Assigned (146)"
   end
   if value == 147 then
-    return "Quote Entry Reject Reason: Liquidityproviderprotectionbidsidecancelled (147)"
+    return "Quote Entry Reject Reason: Liquidity Provider Protection Bid Side Cancelled (147)"
   end
   if value == 148 then
-    return "Quote Entry Reject Reason: Liquidityproviderprotectionasksidecancelled (148)"
+    return "Quote Entry Reject Reason: Liquidity Provider Protection Ask Side Cancelled (148)"
   end
   if value == 149 then
     return "Quote Entry Reject Reason: Quantity Limit Exceeded Instrument (149)"
@@ -9057,16 +9057,16 @@ eurex_t7_xti_fbe_v11_1.quote_entry_reject_reason.display = function(value)
     return "Quote Entry Reject Reason: Quantity Limit Exceeds Tsl (161)"
   end
   if value == 162 then
-    return "Quote Entry Reject Reason: Invalid Trading Session Sub I Dfor Instrument (162)"
+    return "Quote Entry Reject Reason: Invalid Trading Session Sub Id For Instrument (162)"
   end
   if value == 163 then
-    return "Quote Entry Reject Reason: Too Many Ordersand Quotesin Order Book (163)"
+    return "Quote Entry Reject Reason: Too Many Orders And Quotes In Order Book (163)"
   end
   if value == 164 then
     return "Quote Entry Reject Reason: Inactive Cover (164)"
   end
   if value == 165 then
-    return "Quote Entry Reject Reason: Indicative Quotenotallowedincurrentstate (165)"
+    return "Quote Entry Reject Reason: Indicative Quote Not Allowed In Current State (165)"
   end
   if value == 0xFFFFFFFF then
     return "Quote Entry Reject Reason: No Value"
@@ -9107,7 +9107,7 @@ eurex_t7_xti_fbe_v11_1.quote_entry_status.display = function(value)
     return "Quote Entry Status: Rejected (5)"
   end
   if value == 6 then
-    return "Quote Entry Status: Removedand Rejected (6)"
+    return "Quote Entry Status: Removed And Rejected (6)"
   end
   if value == 10 then
     return "Quote Entry Status: Pending (10)"
@@ -9340,19 +9340,19 @@ eurex_t7_xti_fbe_v11_1.quote_event_reason.parse = TvbRange.uint
 -- Display: Quote Event Reason
 eurex_t7_xti_fbe_v11_1.quote_event_reason.display = function(value)
   if value == 14 then
-    return "Quote Event Reason: Pendingcancellationexecuted (14)"
+    return "Quote Event Reason: Pending Cancellation Executed (14)"
   end
   if value == 15 then
-    return "Quote Event Reason: Invalidprice (15)"
+    return "Quote Event Reason: Invalid Price (15)"
   end
   if value == 16 then
-    return "Quote Event Reason: Crossrejected (16)"
+    return "Quote Event Reason: Cross Rejected (16)"
   end
   if value == 18 then
     return "Quote Event Reason: Plp (18)"
   end
   if value == 19 then
-    return "Quote Event Reason: Pricenot Topof Book (19)"
+    return "Quote Event Reason: Price Not Top Of Book (19)"
   end
   if value == 20 then
     return "Quote Event Reason: Random Selection (20)"
@@ -9431,13 +9431,13 @@ eurex_t7_xti_fbe_v11_1.quote_event_type.parse = TvbRange.uint
 -- Display: Quote Event Type
 eurex_t7_xti_fbe_v11_1.quote_event_type.display = function(value)
   if value == 2 then
-    return "Quote Event Type: Modifiedquoteside (2)"
+    return "Quote Event Type: Modified Quote Side (2)"
   end
   if value == 3 then
-    return "Quote Event Type: Removedquoteside (3)"
+    return "Quote Event Type: Removed Quote Side (3)"
   end
   if value == 4 then
-    return "Quote Event Type: Partiallyfilled (4)"
+    return "Quote Event Type: Partially Filled (4)"
   end
   if value == 5 then
     return "Quote Event Type: Filled (5)"
@@ -9579,28 +9579,28 @@ eurex_t7_xti_fbe_v11_1.quote_request_reject_reason.parse = TvbRange.uint
 -- Display: Quote Request Reject Reason
 eurex_t7_xti_fbe_v11_1.quote_request_reject_reason.display = function(value)
   if value == 2 then
-    return "Quote Request Reject Reason: Exchangeclosed (2)"
+    return "Quote Request Reject Reason: Exchange Closed (2)"
   end
   if value == 99 then
     return "Quote Request Reject Reason: Other (99)"
   end
   if value == 100 then
-    return "Quote Request Reject Reason: Requestedsizetoosmall (100)"
+    return "Quote Request Reject Reason: Requested Size Too Small (100)"
   end
   if value == 101 then
-    return "Quote Request Reject Reason: Requestedsizetoobig (101)"
+    return "Quote Request Reject Reason: Requested Size Too Big (101)"
   end
   if value == 102 then
-    return "Quote Request Reject Reason: Novalidquotefromissuer (102)"
+    return "Quote Request Reject Reason: No Valid Quote From Issuer (102)"
   end
   if value == 103 then
-    return "Quote Request Reject Reason: Soldout (103)"
+    return "Quote Request Reject Reason: Sold Out (103)"
   end
   if value == 104 then
-    return "Quote Request Reject Reason: Tradingrestriction (104)"
+    return "Quote Request Reject Reason: Trading Restriction (104)"
   end
   if value == 105 then
-    return "Quote Request Reject Reason: Pendingrequesttimedout (105)"
+    return "Quote Request Reject Reason: Pending Request Timed Out (105)"
   end
   if value == 0xFF then
     return "Quote Request Reject Reason: No Value"
@@ -9723,7 +9723,7 @@ eurex_t7_xti_fbe_v11_1.quote_type.display = function(value)
     return "Quote Type: Special Auction (103)"
   end
   if value == 104 then
-    return "Quote Type: Pw Twithin Special Auction (104)"
+    return "Quote Type: Pwt Within Special Auction (104)"
   end
   if value == 0xFF then
     return "Quote Type: No Value"
@@ -9808,7 +9808,7 @@ eurex_t7_xti_fbe_v11_1.quoting_status.display = function(value)
     return "Quoting Status: Open Not Responded (4)"
   end
   if value == 5 then
-    return "Quoting Status: Pre Fundingnotsufficient (5)"
+    return "Quoting Status: Pre Funding Not Sufficient (5)"
   end
   if value == 0xFF then
     return "Quoting Status: No Value"
@@ -9849,13 +9849,13 @@ eurex_t7_xti_fbe_v11_1.ref_appl_id.display = function(value)
     return "Ref Appl Id: News (2)"
   end
   if value == 3 then
-    return "Ref Appl Id: Serviceavailability (3)"
+    return "Ref Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Ref Appl Id: Sessiondata (4)"
+    return "Ref Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Ref Appl Id: Listenerdata (5)"
+    return "Ref Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Ref Appl Id: Risk Control (6)"
@@ -10399,13 +10399,13 @@ eurex_t7_xti_fbe_v11_1.respondent_type.parse = TvbRange.uint
 -- Display: Respondent Type
 eurex_t7_xti_fbe_v11_1.respondent_type.display = function(value)
   if value == 2 then
-    return "Respondent Type: Specifiedmarketparticipants (2)"
+    return "Respondent Type: Specified Market Participants (2)"
   end
   if value == 100 then
-    return "Respondent Type: Specifiedand Smart Rf Qselectedparticipants (100)"
+    return "Respondent Type: Specified And Smart Rfq Selected Participants (100)"
   end
   if value == 101 then
-    return "Respondent Type: Smart Rf Qselectedparticipants (101)"
+    return "Respondent Type: Smart Rfq Selected Participants (101)"
   end
   if value == 0xFF then
     return "Respondent Type: No Value"
@@ -10481,13 +10481,13 @@ eurex_t7_xti_fbe_v11_1.rfq_publish_indicator.display = function(value)
     return "Rfq Publish Indicator: Designated Sponsor (2)"
   end
   if value == 3 then
-    return "Rfq Publish Indicator: Market Dataand Designated Sponsor (3)"
+    return "Rfq Publish Indicator: Market Data And Designated Sponsor (3)"
   end
   if value == 4 then
-    return "Rfq Publish Indicator: Market Makerand Designated Sponsor (4)"
+    return "Rfq Publish Indicator: Market Maker And Designated Sponsor (4)"
   end
   if value == 5 then
-    return "Rfq Publish Indicator: Market Dataand Market Makerand Designated Sponsor (5)"
+    return "Rfq Publish Indicator: Market Data And Market Maker And Designated Sponsor (5)"
   end
   if value == 6 then
     return "Rfq Publish Indicator: Specialist (6)"
@@ -10801,13 +10801,13 @@ eurex_t7_xti_fbe_v11_1.risk_limit_requesting_party_role.parse = TvbRange.uint
 -- Display: Risk Limit Requesting Party Role
 eurex_t7_xti_fbe_v11_1.risk_limit_requesting_party_role.display = function(value)
   if value == 4 then
-    return "Risk Limit Requesting Party Role: Clearingfirm (4)"
+    return "Risk Limit Requesting Party Role: Clearing Firm (4)"
   end
   if value == 22 then
     return "Risk Limit Requesting Party Role: Exchange (22)"
   end
   if value == 59 then
-    return "Risk Limit Requesting Party Role: Executingunit (59)"
+    return "Risk Limit Requesting Party Role: Executing Unit (59)"
   end
   if value == 0xFF then
     return "Risk Limit Requesting Party Role: No Value"
@@ -10842,10 +10842,10 @@ eurex_t7_xti_fbe_v11_1.risk_limit_type.parse = TvbRange.uint
 -- Display: Risk Limit Type
 eurex_t7_xti_fbe_v11_1.risk_limit_type.display = function(value)
   if value == 4 then
-    return "Risk Limit Type: Longlimit (4)"
+    return "Risk Limit Type: Long Limit (4)"
   end
   if value == 5 then
-    return "Risk Limit Type: Shortlimit (5)"
+    return "Risk Limit Type: Short Limit (5)"
   end
   if value == 0xFF then
     return "Risk Limit Type: No Value"
@@ -11952,13 +11952,13 @@ eurex_t7_xti_fbe_v11_1.security_status.parse = TvbRange.uint
 -- Display: Security Status
 eurex_t7_xti_fbe_v11_1.security_status.display = function(value)
   if value == 6 then
-    return "Security Status: Knockedout (6)"
+    return "Security Status: Knocked Out (6)"
   end
   if value == 7 then
-    return "Security Status: Knockoutrevoked (7)"
+    return "Security Status: Knock Out Revoked (7)"
   end
   if value == 12 then
-    return "Security Status: Knockedoutandsuspend (12)"
+    return "Security Status: Knocked Out And Suspend (12)"
   end
   if value == 0xFF then
     return "Security Status: No Value"
@@ -12279,16 +12279,16 @@ eurex_t7_xti_fbe_v11_1.session_mode.parse = TvbRange.uint
 -- Display: Session Mode
 eurex_t7_xti_fbe_v11_1.session_mode.display = function(value)
   if value == 1 then
-    return "Session Mode: Etihf (1)"
+    return "Session Mode: Eti Hf (1)"
   end
   if value == 2 then
-    return "Session Mode: Etilf (2)"
+    return "Session Mode: Eti Lf (2)"
   end
   if value == 3 then
     return "Session Mode: Gui (3)"
   end
   if value == 4 then
-    return "Session Mode: Fixlf (4)"
+    return "Session Mode: Fix Lf (4)"
   end
   if value == 0xFF then
     return "Session Mode: No Value"
@@ -12326,16 +12326,16 @@ eurex_t7_xti_fbe_v11_1.session_reject_reason.display = function(value)
     return "Session Reject Reason: Required Tag Missing (1)"
   end
   if value == 5 then
-    return "Session Reject Reason: Valueisincorrect (5)"
+    return "Session Reject Reason: Value Is Incorrect (5)"
   end
   if value == 7 then
-    return "Session Reject Reason: Decryptionproblem (7)"
+    return "Session Reject Reason: Decryption Problem (7)"
   end
   if value == 11 then
     return "Session Reject Reason: Invalid Msg Id (11)"
   end
   if value == 16 then
-    return "Session Reject Reason: Incorrect Num In Groupcount (16)"
+    return "Session Reject Reason: Incorrect Num In Group Count (16)"
   end
   if value == 99 then
     return "Session Reject Reason: Other (99)"
@@ -12353,13 +12353,13 @@ eurex_t7_xti_fbe_v11_1.session_reject_reason.display = function(value)
     return "Session Reject Reason: Service Not Available (103)"
   end
   if value == 105 then
-    return "Session Reject Reason: Outboundconversionerror (105)"
+    return "Session Reject Reason: Outbound Conversion Error (105)"
   end
   if value == 152 then
     return "Session Reject Reason: Heartbeat Violation (152)"
   end
   if value == 200 then
-    return "Session Reject Reason: Internaltechnicalerror (200)"
+    return "Session Reject Reason: Internal Technical Error (200)"
   end
   if value == 210 then
     return "Session Reject Reason: Validation Error (210)"
@@ -12419,7 +12419,7 @@ eurex_t7_xti_fbe_v11_1.session_reject_reason.display = function(value)
     return "Session Reject Reason: Transaction Not Allowed In Current State (10011)"
   end
   if value == 10012 then
-    return "Session Reject Reason: Ordernotacceptedin Volatility Freeze (10012)"
+    return "Session Reject Reason: Order Not Accepted In Volatility Freeze (10012)"
   end
   if value == 0xFFFFFFFF then
     return "Session Reject Reason: No Value"
@@ -12492,10 +12492,10 @@ eurex_t7_xti_fbe_v11_1.session_sub_mode.parse = TvbRange.uint
 -- Display: Session Sub Mode
 eurex_t7_xti_fbe_v11_1.session_sub_mode.display = function(value)
   if value == 0 then
-    return "Session Sub Mode: Regulartradingsession (0)"
+    return "Session Sub Mode: Regular Trading Session (0)"
   end
   if value == 2 then
-    return "Session Sub Mode: Regular Back Officesession (2)"
+    return "Session Sub Mode: Regular Back Office Session (2)"
   end
   if value == 0xFF then
     return "Session Sub Mode: No Value"
@@ -12954,10 +12954,10 @@ eurex_t7_xti_fbe_v11_1.sold_out_indicator.parse = TvbRange.uint
 -- Display: Sold Out Indicator
 eurex_t7_xti_fbe_v11_1.sold_out_indicator.display = function(value)
   if value == 0 then
-    return "Sold Out Indicator: Revertsoldout (0)"
+    return "Sold Out Indicator: Revert Sold Out (0)"
   end
   if value == 1 then
-    return "Sold Out Indicator: Soldout (1)"
+    return "Sold Out Indicator: Sold Out (1)"
   end
   if value == 0xFF then
     return "Sold Out Indicator: No Value"
@@ -13069,7 +13069,7 @@ eurex_t7_xti_fbe_v11_1.stop_px_indicator.parse = TvbRange.uint
 -- Display: Stop Px Indicator
 eurex_t7_xti_fbe_v11_1.stop_px_indicator.display = function(value)
   if value == 0 then
-    return "Stop Px Indicator: Donotoverwrite (0)"
+    return "Stop Px Indicator: Do Not Overwrite (0)"
   end
   if value == 1 then
     return "Stop Px Indicator: Overwrite (1)"
@@ -14175,16 +14175,16 @@ eurex_t7_xti_fbe_v11_1.trad_ses_event.parse = TvbRange.uint
 -- Display: Trad Ses Event
 eurex_t7_xti_fbe_v11_1.trad_ses_event.display = function(value)
   if value == 101 then
-    return "Trad Ses Event: Startof Service (101)"
+    return "Trad Ses Event: Start Of Service (101)"
   end
   if value == 102 then
     return "Trad Ses Event: Market Reset (102)"
   end
   if value == 103 then
-    return "Trad Ses Event: Endof Restatement (103)"
+    return "Trad Ses Event: End Of Restatement (103)"
   end
   if value == 104 then
-    return "Trad Ses Event: Endof Day Service (104)"
+    return "Trad Ses Event: End Of Day Service (104)"
   end
   if value == 105 then
     return "Trad Ses Event: Service Resumed (105)"
@@ -14697,7 +14697,7 @@ eurex_t7_xti_fbe_v11_1.trading_capacity.display = function(value)
     return "Trading Capacity: Customer (1)"
   end
   if value == 3 then
-    return "Trading Capacity: Brokerdealer (3)"
+    return "Trading Capacity: Broker Dealer (3)"
   end
   if value == 5 then
     return "Trading Capacity: Principal (5)"
@@ -14741,10 +14741,10 @@ eurex_t7_xti_fbe_v11_1.trading_session_sub_id.parse = TvbRange.uint
 -- Display: Trading Session Sub Id
 eurex_t7_xti_fbe_v11_1.trading_session_sub_id.display = function(value)
   if value == 2 then
-    return "Trading Session Sub Id: Openingauction (2)"
+    return "Trading Session Sub Id: Opening Auction (2)"
   end
   if value == 4 then
-    return "Trading Session Sub Id: Closingauction (4)"
+    return "Trading Session Sub Id: Closing Auction (4)"
   end
   if value == 6 then
     return "Trading Session Sub Id: Intraday Auction (6)"
@@ -14858,7 +14858,7 @@ eurex_t7_xti_fbe_v11_1.transaction_delay_indicator.parse = TvbRange.uint
 -- Display: Transaction Delay Indicator
 eurex_t7_xti_fbe_v11_1.transaction_delay_indicator.display = function(value)
   if value == 0 then
-    return "Transaction Delay Indicator: Notdelayed (0)"
+    return "Transaction Delay Indicator: Not Delayed (0)"
   end
   if value == 1 then
     return "Transaction Delay Indicator: Delayed (1)"
@@ -15233,7 +15233,7 @@ eurex_t7_xti_fbe_v11_1.triggered.parse = TvbRange.uint
 -- Display: Triggered
 eurex_t7_xti_fbe_v11_1.triggered.display = function(value)
   if value == 0 then
-    return "Triggered: Nottriggered (0)"
+    return "Triggered: Not Triggered (0)"
   end
   if value == 1 then
     return "Triggered: Triggered Stop (1)"
@@ -15274,13 +15274,13 @@ eurex_t7_xti_fbe_v11_1.user_status.parse = TvbRange.uint
 -- Display: User Status
 eurex_t7_xti_fbe_v11_1.user_status.display = function(value)
   if value == 7 then
-    return "User Status: Userforcedlogout (7)"
+    return "User Status: User Forced Logout (7)"
   end
   if value == 10 then
-    return "User Status: Userstopped (10)"
+    return "User Status: User Stopped (10)"
   end
   if value == 11 then
-    return "User Status: Userreleased (11)"
+    return "User Status: User Released (11)"
   end
   if value == 0xFF then
     return "User Status: No Value"
@@ -15383,7 +15383,7 @@ eurex_t7_xti_fbe_v11_1.value_check_type_quantity.parse = TvbRange.uint
 -- Display: Value Check Type Quantity
 eurex_t7_xti_fbe_v11_1.value_check_type_quantity.display = function(value)
   if value == 0 then
-    return "Value Check Type Quantity: Donotcheck (0)"
+    return "Value Check Type Quantity: Do Not Check (0)"
   end
   if value == 1 then
     return "Value Check Type Quantity: Check (1)"
@@ -15421,7 +15421,7 @@ eurex_t7_xti_fbe_v11_1.value_check_type_value.parse = TvbRange.uint
 -- Display: Value Check Type Value
 eurex_t7_xti_fbe_v11_1.value_check_type_value.display = function(value)
   if value == 0 then
-    return "Value Check Type Value: Donotcheck (0)"
+    return "Value Check Type Value: Do Not Check (0)"
   end
   if value == 1 then
     return "Value Check Type Value: Check (1)"

@@ -636,10 +636,10 @@ eurex_t7_edci_fbe_v13_0.crossed_indicator.parse = TvbRange.uint
 -- Display: Crossed Indicator
 eurex_t7_edci_fbe_v13_0.crossed_indicator.display = function(value)
   if value == 0 then
-    return "Crossed Indicator: Nocrossing (0)"
+    return "Crossed Indicator: No Crossing (0)"
   end
   if value == 1 then
-    return "Crossed Indicator: Crossrejected (1)"
+    return "Crossed Indicator: Cross Rejected (1)"
   end
   if value == 0xFF then
     return "Crossed Indicator: No Value"
@@ -997,7 +997,7 @@ eurex_t7_edci_fbe_v13_0.exec_type.display = function(value)
     return "Exec Type: Replaced (5)"
   end
   if value == "6" then
-    return "Exec Type: Pending Cancele (6)"
+    return "Exec Type: Pending Cancel (6)"
   end
   if value == "9" then
     return "Exec Type: Suspended (9)"
@@ -1671,7 +1671,7 @@ eurex_t7_edci_fbe_v13_0.match_type.parse = TvbRange.uint
 -- Display: Match Type
 eurex_t7_edci_fbe_v13_0.match_type.display = function(value)
   if value == 4 then
-    return "Match Type: Automatchincoming (4)"
+    return "Match Type: Auto Match Incoming (4)"
   end
   if value == 5 then
     return "Match Type: Cross Auction (5)"
@@ -1680,7 +1680,7 @@ eurex_t7_edci_fbe_v13_0.match_type.display = function(value)
     return "Match Type: Call Auction (7)"
   end
   if value == 11 then
-    return "Match Type: Automatchresting (11)"
+    return "Match Type: Auto Match Resting (11)"
   end
   if value == 13 then
     return "Match Type: Liquidity Improvement Cross (13)"
@@ -1888,7 +1888,7 @@ eurex_t7_edci_fbe_v13_0.ord_status.display = function(value)
     return "Ord Status: New (0)"
   end
   if value == "1" then
-    return "Ord Status: Partiallyfilled (1)"
+    return "Ord Status: Partially Filled (1)"
   end
   if value == "2" then
     return "Ord Status: Filled (2)"
@@ -2658,34 +2658,34 @@ eurex_t7_edci_fbe_v13_0.product_complex.parse = TvbRange.uint
 -- Display: Product Complex
 eurex_t7_edci_fbe_v13_0.product_complex.display = function(value)
   if value == 1 then
-    return "Product Complex: Simpleinstrument (1)"
+    return "Product Complex: Simple Instrument (1)"
   end
   if value == 2 then
-    return "Product Complex: Standardoptionstrategy (2)"
+    return "Product Complex: Standard Option Strategy (2)"
   end
   if value == 3 then
-    return "Product Complex: Nonstandardoptionstrategy (3)"
+    return "Product Complex: Non Standard Option Strategy (3)"
   end
   if value == 4 then
-    return "Product Complex: Volatilitystrategy (4)"
+    return "Product Complex: Volatility Strategy (4)"
   end
   if value == 5 then
     return "Product Complex: Futures Spread (5)"
   end
   if value == 6 then
-    return "Product Complex: Interproductspread (6)"
+    return "Product Complex: Inter Product Spread (6)"
   end
   if value == 7 then
-    return "Product Complex: Standardfuturestrategy (7)"
+    return "Product Complex: Standard Future Strategy (7)"
   end
   if value == 8 then
-    return "Product Complex: Packandbundle (8)"
+    return "Product Complex: Pack And Bundle (8)"
   end
   if value == 9 then
     return "Product Complex: Strip (9)"
   end
   if value == 13 then
-    return "Product Complex: Nonstandardvolatilitystrategy (13)"
+    return "Product Complex: Non Standard Volatility Strategy (13)"
   end
   if value == 0xFF then
     return "Product Complex: No Value"
@@ -2856,16 +2856,16 @@ eurex_t7_edci_fbe_v13_0.session_mode.parse = TvbRange.uint
 -- Display: Session Mode
 eurex_t7_edci_fbe_v13_0.session_mode.display = function(value)
   if value == 1 then
-    return "Session Mode: Etihf (1)"
+    return "Session Mode: Eti Hf (1)"
   end
   if value == 2 then
-    return "Session Mode: Etilf (2)"
+    return "Session Mode: Eti Lf (2)"
   end
   if value == 3 then
     return "Session Mode: Gui (3)"
   end
   if value == 4 then
-    return "Session Mode: Fixlf (4)"
+    return "Session Mode: Fix Lf (4)"
   end
   if value == 0xFF then
     return "Session Mode: No Value"
@@ -2903,16 +2903,16 @@ eurex_t7_edci_fbe_v13_0.session_reject_reason.display = function(value)
     return "Session Reject Reason: Required Tag Missing (1)"
   end
   if value == 5 then
-    return "Session Reject Reason: Valueisincorrect (5)"
+    return "Session Reject Reason: Value Is Incorrect (5)"
   end
   if value == 7 then
-    return "Session Reject Reason: Decryptionproblem (7)"
+    return "Session Reject Reason: Decryption Problem (7)"
   end
   if value == 11 then
     return "Session Reject Reason: Invalid Msg Id (11)"
   end
   if value == 16 then
-    return "Session Reject Reason: Incorrect Num In Groupcount (16)"
+    return "Session Reject Reason: Incorrect Num In Group Count (16)"
   end
   if value == 99 then
     return "Session Reject Reason: Other (99)"
@@ -2924,13 +2924,13 @@ eurex_t7_edci_fbe_v13_0.session_reject_reason.display = function(value)
     return "Session Reject Reason: Service Not Available (103)"
   end
   if value == 105 then
-    return "Session Reject Reason: Outboundconversionerror (105)"
+    return "Session Reject Reason: Outbound Conversion Error (105)"
   end
   if value == 152 then
     return "Session Reject Reason: Heartbeat Violation (152)"
   end
   if value == 200 then
-    return "Session Reject Reason: Internaltechnicalerror (200)"
+    return "Session Reject Reason: Internal Technical Error (200)"
   end
   if value == 210 then
     return "Session Reject Reason: Validation Error (210)"
@@ -3215,19 +3215,19 @@ eurex_t7_edci_fbe_v13_0.trad_ses_event.parse = TvbRange.uint
 -- Display: Trad Ses Event
 eurex_t7_edci_fbe_v13_0.trad_ses_event.display = function(value)
   if value == 103 then
-    return "Trad Ses Event: Endof Restatement (103)"
+    return "Trad Ses Event: End Of Restatement (103)"
   end
   if value == 104 then
-    return "Trad Ses Event: Endof Day Service (104)"
+    return "Trad Ses Event: End Of Day Service (104)"
   end
   if value == 107 then
-    return "Trad Ses Event: Endof Orderbooksynch (107)"
+    return "Trad Ses Event: End Of Order Book Synch (107)"
   end
   if value == 108 then
-    return "Trad Ses Event: Startof Orderbooksynch (108)"
+    return "Trad Ses Event: Start Of Order Book Synch (108)"
   end
   if value == 109 then
-    return "Trad Ses Event: Orderbookreset (109)"
+    return "Trad Ses Event: Order Book Reset (109)"
   end
   if value == 0xFF then
     return "Trad Ses Event: No Value"
@@ -3386,10 +3386,10 @@ eurex_t7_edci_fbe_v13_0.trading_session_sub_id.parse = TvbRange.uint
 -- Display: Trading Session Sub Id
 eurex_t7_edci_fbe_v13_0.trading_session_sub_id.display = function(value)
   if value == 2 then
-    return "Trading Session Sub Id: Openingauction (2)"
+    return "Trading Session Sub Id: Opening Auction (2)"
   end
   if value == 4 then
-    return "Trading Session Sub Id: Closingauction (4)"
+    return "Trading Session Sub Id: Closing Auction (4)"
   end
   if value == 8 then
     return "Trading Session Sub Id: Any Auction (8)"
@@ -3427,7 +3427,7 @@ eurex_t7_edci_fbe_v13_0.triggered.parse = TvbRange.uint
 -- Display: Triggered
 eurex_t7_edci_fbe_v13_0.triggered.display = function(value)
   if value == 0 then
-    return "Triggered: Nottriggered (0)"
+    return "Triggered: Not Triggered (0)"
   end
   if value == 1 then
     return "Triggered: Triggered Stop (1)"

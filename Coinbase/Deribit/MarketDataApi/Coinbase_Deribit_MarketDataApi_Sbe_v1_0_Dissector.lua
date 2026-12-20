@@ -64,10 +64,6 @@ omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_timestamp = Proto
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_update = ProtoField.new("Incremental Update", "coinbase.deribit.marketdataapi.sbe.v1.0.incrementalupdate", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "Incremental update packet indicator (Bit 0)")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_id = ProtoField.new("Index Id", "coinbase.deribit.marketdataapi.sbe.v1.0.indexid", ftypes.INT64, nil, nil, nil, "indexId")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_price = ProtoField.new("Index Price", "coinbase.deribit.marketdataapi.sbe.v1.0.indexprice", ftypes.DOUBLE, nil, nil, nil, "indexPrice")
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group = ProtoField.new("Instrument Definition Message Large Tick Sizes Group", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelargeticksizesgroup", ftypes.STRING, nil, nil, nil, "largeTickSizes")
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_groups = ProtoField.new("Instrument Definition Message Large Tick Sizes Groups", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelargeticksizesgroups", ftypes.STRING, nil, nil, nil, "largeTickSizes Block")
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group = ProtoField.new("Instrument Definition Message Legs Group", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelegsgroup", ftypes.STRING, nil, nil, nil, "legs")
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_groups = ProtoField.new("Instrument Definition Message Legs Groups", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelegsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_id = ProtoField.new("Instrument Id", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentid", ftypes.INT64, nil, nil, nil, "instrumentId")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_liquidation = ProtoField.new("Is Liquidation", "coinbase.deribit.marketdataapi.sbe.v1.0.isliquidation", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000002, "isLiquidation")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_perpetual = ProtoField.new("Is Perpetual", "coinbase.deribit.marketdataapi.sbe.v1.0.isperpetual", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "isPerpetual")
@@ -75,7 +71,11 @@ omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_put_option = ProtoField.ne
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_reversed = ProtoField.new("Is Reversed", "coinbase.deribit.marketdataapi.sbe.v1.0.isreversed", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "isReversed")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.is_sell = ProtoField.new("Is Sell", "coinbase.deribit.marketdataapi.sbe.v1.0.issell", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000001, "isSell")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_size = ProtoField.new("Large Tick Size", "coinbase.deribit.marketdataapi.sbe.v1.0.largeticksize", ftypes.DOUBLE, nil, nil, nil, "largeTickSize")
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_group = ProtoField.new("Large Tick Sizes Group", "coinbase.deribit.marketdataapi.sbe.v1.0.largeticksizesgroup", ftypes.STRING, nil, nil, nil, "largeTickSizes")
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_groups = ProtoField.new("Large Tick Sizes Groups", "coinbase.deribit.marketdataapi.sbe.v1.0.largeticksizesgroups", ftypes.STRING, nil, nil, nil, "largeTickSizes Block")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.leg_instrument_id = ProtoField.new("Leg Instrument Id", "coinbase.deribit.marketdataapi.sbe.v1.0.leginstrumentid", ftypes.INT64, nil, nil, nil, "legInstrumentId")
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_group = ProtoField.new("Legs Group", "coinbase.deribit.marketdataapi.sbe.v1.0.legsgroup", ftypes.STRING, nil, nil, nil, "legs")
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_groups = ProtoField.new("Legs Groups", "coinbase.deribit.marketdataapi.sbe.v1.0.legsgroups", ftypes.STRING, nil, nil, nil, "legs Block")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_flags = ProtoField.new("Maker Flags", "coinbase.deribit.marketdataapi.sbe.v1.0.makerflags", ftypes.STRING, nil, nil, nil, "TradeFlags bit set")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_order_id = ProtoField.new("Maker Order Id", "coinbase.deribit.marketdataapi.sbe.v1.0.makerorderid", ftypes.INT64, nil, nil, nil, "makerOrderId")
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.mark_price = ProtoField.new("Mark Price", "coinbase.deribit.marketdataapi.sbe.v1.0.markprice", ftypes.DOUBLE, nil, nil, nil, "markPrice")
@@ -166,8 +166,8 @@ omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_summary_message = Proto
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.empty_packet = ProtoField.new("Empty Packet", "coinbase.deribit.marketdataapi.sbe.v1.0.emptypacket", ftypes.BYTES, nil, nil, nil, "A packet header with no messages behind it, message count zero")
 
 -- Coinbase Deribit MarketDataApi Sbe 1.0 Generated Fields
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group_index = ProtoField.new("Instrument Definition Message Large Tick Sizes Group Index", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelargeticksizesgroupindex", ftypes.UINT16)
-omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group_index = ProtoField.new("Instrument Definition Message Legs Group Index", "coinbase.deribit.marketdataapi.sbe.v1.0.instrumentdefinitionmessagelegsgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_group_index = ProtoField.new("Large Tick Sizes Group Index", "coinbase.deribit.marketdataapi.sbe.v1.0.largeticksizesgroupindex", ftypes.UINT16)
+omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_group_index = ProtoField.new("Legs Group Index", "coinbase.deribit.marketdataapi.sbe.v1.0.legsgroupindex", ftypes.UINT16)
 omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.md_message_index = ProtoField.new("Md Message Index", "coinbase.deribit.marketdataapi.sbe.v1.0.mdmessageindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
@@ -3570,27 +3570,27 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Instrument Definition Message Legs Group: legs
+-- Legs Group: legs
 
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group = {}
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_group = {}
 
--- Size: Instrument Definition Message Legs Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.size =
+-- Size: Legs Group
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.size =
   coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.size + 
   coinbase_deribit_marketdataapi_sbe_v1_0.ratio.size
 
--- Display: Instrument Definition Message Legs Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.display = function(packet, parent, length)
+-- Display: Legs Group
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument Definition Message Legs Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.fields = function(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
+-- Dissect Fields: Legs Group
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.fields = function(buffer, offset, packet, parent, legs_group_index)
   local index = offset
 
-  -- Implicit Instrument Definition Message Legs Group Index
-  if instrument_definition_message_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group_index, instrument_definition_message_legs_group_index)
+  -- Implicit Legs Group Index
+  if legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_group_index, legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3603,21 +3603,21 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   return index
 end
 
--- Dissect: Instrument Definition Message Legs Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.dissect = function(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
+-- Dissect: Legs Group
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.dissect = function(buffer, offset, packet, parent, legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_group, buffer(offset, 0))
-    local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.fields(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_group, buffer(offset, 0))
+    local index = coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.display(packet, parent, length)
+    local display = coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.fields(buffer, offset, packet, parent, instrument_definition_message_legs_group_index)
+    return coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
   end
 end
 
@@ -3668,30 +3668,30 @@ coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Instrument Definition Message Legs Groups: legs Block
+-- Legs Groups: legs Block
 
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups = {}
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups = {}
 
--- Calculate size of: Instrument Definition Message Legs Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Legs Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local instrument_definition_message_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + instrument_definition_message_legs_group_count * 9
+  local legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + legs_group_count * 9
 
   return index
 end
 
--- Display: Instrument Definition Message Legs Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.display = function(packet, parent, length)
+-- Display: Legs Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument Definition Message Legs Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Legs Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -3700,54 +3700,54 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Instrument Definition Message Legs Group
-  for instrument_definition_message_legs_group_index = 1, num_in_group do
-    index, instrument_definition_message_legs_group = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group.dissect(buffer, index, packet, parent, instrument_definition_message_legs_group_index)
+  -- Repeating: Legs Group
+  for legs_group_index = 1, num_in_group do
+    index, legs_group = coinbase_deribit_marketdataapi_sbe_v1_0.legs_group.dissect(buffer, index, packet, parent, legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Instrument Definition Message Legs Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Legs Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_legs_groups, buffer(offset, 0))
-    local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.legs_groups, buffer(offset, 0))
+    local index = coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.display(packet, parent, length)
+    local display = coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Instrument Definition Message Large Tick Sizes Group: largeTickSizes
+-- Large Tick Sizes Group: largeTickSizes
 
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group = {}
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group = {}
 
--- Size: Instrument Definition Message Large Tick Sizes Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.size =
+-- Size: Large Tick Sizes Group
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.size =
   coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.size + 
   coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.size
 
--- Display: Instrument Definition Message Large Tick Sizes Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.display = function(packet, parent, length)
+-- Display: Large Tick Sizes Group
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument Definition Message Large Tick Sizes Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.fields = function(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
+-- Dissect Fields: Large Tick Sizes Group
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.fields = function(buffer, offset, packet, parent, large_tick_sizes_group_index)
   local index = offset
 
-  -- Implicit Instrument Definition Message Large Tick Sizes Group Index
-  if instrument_definition_message_large_tick_sizes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group_index, instrument_definition_message_large_tick_sizes_group_index)
+  -- Implicit Large Tick Sizes Group Index
+  if large_tick_sizes_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_group_index, large_tick_sizes_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3760,49 +3760,49 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   return index
 end
 
--- Dissect: Instrument Definition Message Large Tick Sizes Group
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.dissect = function(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
+-- Dissect: Large Tick Sizes Group
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.dissect = function(buffer, offset, packet, parent, large_tick_sizes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_group, buffer(offset, 0))
-    local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.fields(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_group, buffer(offset, 0))
+    local index = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.fields(buffer, offset, packet, parent, large_tick_sizes_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.display(packet, parent, length)
+    local display = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.fields(buffer, offset, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
+    return coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.fields(buffer, offset, packet, parent, large_tick_sizes_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Instrument Definition Message Large Tick Sizes Groups: largeTickSizes Block
+-- Large Tick Sizes Groups: largeTickSizes Block
 
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups = {}
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups = {}
 
--- Calculate size of: Instrument Definition Message Large Tick Sizes Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.size = function(buffer, offset)
+-- Calculate size of: Large Tick Sizes Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local instrument_definition_message_large_tick_sizes_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + instrument_definition_message_large_tick_sizes_group_count * 16
+  local large_tick_sizes_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + large_tick_sizes_group_count * 16
 
   return index
 end
 
--- Display: Instrument Definition Message Large Tick Sizes Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.display = function(packet, parent, length)
+-- Display: Large Tick Sizes Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Instrument Definition Message Large Tick Sizes Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Large Tick Sizes Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -3811,29 +3811,29 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Instrument Definition Message Large Tick Sizes Group
-  for instrument_definition_message_large_tick_sizes_group_index = 1, num_in_group do
-    index, instrument_definition_message_large_tick_sizes_group = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group.dissect(buffer, index, packet, parent, instrument_definition_message_large_tick_sizes_group_index)
+  -- Repeating: Large Tick Sizes Group
+  for large_tick_sizes_group_index = 1, num_in_group do
+    index, large_tick_sizes_group = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_group.dissect(buffer, index, packet, parent, large_tick_sizes_group_index)
   end
 
   return index
 end
 
--- Dissect: Instrument Definition Message Large Tick Sizes Groups
-coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Large Tick Sizes Groups
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_definition_message_large_tick_sizes_groups, buffer(offset, 0))
-    local index = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.large_tick_sizes_groups, buffer(offset, 0))
+    local index = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.display(packet, parent, length)
+    local display = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.fields(buffer, offset, packet, parent)
+    return coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3936,9 +3936,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.size = fun
 
   index = index + coinbase_deribit_marketdataapi_sbe_v1_0.status.size
 
-  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.size(buffer, offset + index)
 
-  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.size(buffer, offset + index)
+  index = index + coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -3994,11 +3994,11 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.fields = f
   -- Status: InstrumentStatus
   index, status = coinbase_deribit_marketdataapi_sbe_v1_0.status.dissect(buffer, index, packet, parent)
 
-  -- Instrument Definition Message Large Tick Sizes Groups: Struct of 2 fields
-  index, instrument_definition_message_large_tick_sizes_groups = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups.dissect(buffer, index, packet, parent)
+  -- Large Tick Sizes Groups: Struct of 2 fields
+  index, large_tick_sizes_groups = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_sizes_groups.dissect(buffer, index, packet, parent)
 
-  -- Instrument Definition Message Legs Groups: Struct of 2 fields
-  index, instrument_definition_message_legs_groups = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = coinbase_deribit_marketdataapi_sbe_v1_0.legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

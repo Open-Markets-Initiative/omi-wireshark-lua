@@ -63,6 +63,8 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ex_destination = ProtoField.new(
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.fixing_date = ProtoField.new("Fixing Date", "lseg.ndfmatching.marketdata.sbe.v1.6.fixingdate", ftypes.UINT16, nil, nil, nil, "FixingDate")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.flow = ProtoField.new("Flow", "lseg.ndfmatching.marketdata.sbe.v1.6.flow", ftypes.STRING)
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.group_size_encoding = ProtoField.new("Group Size Encoding", "lseg.ndfmatching.marketdata.sbe.v1.6.groupsizeencoding", ftypes.STRING, nil, nil, nil, "groupSizeEncoding")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_group = ProtoField.new("Iceberg Tip Delay Group", "lseg.ndfmatching.marketdata.sbe.v1.6.icebergtipdelaygroup", ftypes.STRING, nil, nil, nil, "IcebergTipDelayGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_groups = ProtoField.new("Iceberg Tip Delay Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.icebergtipdelaygroups", ftypes.STRING, nil, nil, nil, "IcebergTipDelayGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_id = ProtoField.new("Iceberg Tip Delay Id", "lseg.ndfmatching.marketdata.sbe.v1.6.icebergtipdelayid", ftypes.STRING, nil, nil, nil, "IcebergTipDelayID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.keep_alive_interval = ProtoField.new("Keep Alive Interval", "lseg.ndfmatching.marketdata.sbe.v1.6.keepaliveinterval", ftypes.UINT32, nil, nil, nil, "KeepAliveInterval")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_fragment = ProtoField.new("Last Fragment", "lseg.ndfmatching.marketdata.sbe.v1.6.lastfragment", ftypes.UINT8, nil, nil, nil, "LastFragment")
@@ -73,23 +75,15 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id = ProtoField.new
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id_source = ProtoField.new("Leg Security Id Source", "lseg.ndfmatching.marketdata.sbe.v1.6.legsecurityidsource", ftypes.STRING, nil, nil, nil, "LegSecurityIDSource")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_date = ProtoField.new("Leg Settl Date", "lseg.ndfmatching.marketdata.sbe.v1.6.legsettldate", ftypes.UINT16, nil, nil, nil, "LegSettlDate")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_type = ProtoField.new("Leg Settl Type", "lseg.ndfmatching.marketdata.sbe.v1.6.legsettltype", ftypes.STRING, nil, nil, nil, "LegSettlType")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_group = ProtoField.new("Legs Group", "lseg.ndfmatching.marketdata.sbe.v1.6.legsgroup", ftypes.STRING, nil, nil, nil, "LegsGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_groups = ProtoField.new("Legs Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.legsgroups", ftypes.STRING, nil, nil, nil, "LegsGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.lot_size = ProtoField.new("Lot Size", "lseg.ndfmatching.marketdata.sbe.v1.6.lotsize", ftypes.DOUBLE, nil, nil, nil, "LotSize")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group = ProtoField.new("Market Data Incremental Refresh Message M D Inc Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagemdincgrpgroup", ftypes.STRING, nil, nil, nil, "MDIncGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_groups = ProtoField.new("Market Data Incremental Refresh Message M D Inc Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagemdincgrpgroups", ftypes.STRING, nil, nil, nil, "MDIncGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group = ProtoField.new("Market Data Incremental Refresh Message Parties Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagepartiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_groups = ProtoField.new("Market Data Incremental Refresh Message Parties Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagepartiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group = ProtoField.new("Market Data Request Message M D Entry Type Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagemdentrytypegrpgroup", ftypes.STRING, nil, nil, nil, "MDEntryTypeGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_groups = ProtoField.new("Market Data Request Message M D Entry Type Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagemdentrytypegrpgroups", ftypes.STRING, nil, nil, nil, "MDEntryTypeGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group = ProtoField.new("Market Data Request Message Related Sym Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagerelatedsymgrpgroup", ftypes.STRING, nil, nil, nil, "RelatedSymGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_groups = ProtoField.new("Market Data Request Message Related Sym Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagerelatedsymgrpgroups", ftypes.STRING, nil, nil, nil, "RelatedSymGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group = ProtoField.new("Market Data Snapshot Full Refresh Message M D Entries Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagemdentriesgroup", ftypes.STRING, nil, nil, nil, "MDEntries")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_groups = ProtoField.new("Market Data Snapshot Full Refresh Message M D Entries Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagemdentriesgroups", ftypes.STRING, nil, nil, nil, "MDEntries Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group = ProtoField.new("Market Data Snapshot Full Refresh Message Parties Group", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagepartiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_groups = ProtoField.new("Market Data Snapshot Full Refresh Message Parties Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagepartiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_segment_id = ProtoField.new("Market Segment Id", "lseg.ndfmatching.marketdata.sbe.v1.6.marketsegmentid", ftypes.UINT8, nil, nil, nil, "MarketSegmentID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_iceberg_order_tip_size = ProtoField.new("Max Iceberg Order Tip Size", "lseg.ndfmatching.marketdata.sbe.v1.6.maxicebergordertipsize", ftypes.DOUBLE, nil, nil, nil, "MaxIcebergOrderTipSize")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_replenish_delay = ProtoField.new("Max Replenish Delay", "lseg.ndfmatching.marketdata.sbe.v1.6.maxreplenishdelay", ftypes.INT32, nil, nil, nil, "MaxReplenishDelay")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.maximum_value = ProtoField.new("Maximum Value", "lseg.ndfmatching.marketdata.sbe.v1.6.maximumvalue", ftypes.DOUBLE, nil, nil, nil, "MaximumValue")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_group = ProtoField.new("Md Entries Group", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentriesgroup", ftypes.STRING, nil, nil, nil, "MDEntries")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_groups = ProtoField.new("Md Entries Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentriesgroups", ftypes.STRING, nil, nil, nil, "MDEntries Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_calculation_period = ProtoField.new("Md Entry Calculation Period", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrycalculationperiod", ftypes.INT32, nil, nil, nil, "MDEntryCalculationPeriod")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_closing_time_utc = ProtoField.new("Md Entry Closing Time", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentryclosingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "MDEntryClosingTime")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_closing_time = ProtoField.new("Md Entry Closing Time", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentryclosingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "MDEntryClosingTime")
@@ -100,8 +94,12 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_size = ProtoField.new("
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_time_utc = ProtoField.new("Md Entry Time", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "MDEntryTime")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_time = ProtoField.new("Md Entry Time", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "MDEntryTime")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type = ProtoField.new("Md Entry Type", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytype", ftypes.STRING, nil, nil, nil, "MDEntryType")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_group = ProtoField.new("Md Entry Type Group", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytypegroup", ftypes.STRING, nil, nil, nil, "MDEntryTypeGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_groups = ProtoField.new("Md Entry Type Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytypegroups", ftypes.STRING, nil, nil, nil, "MDEntryTypeGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_optional = ProtoField.new("Md Entry Type Optional", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytypeoptional", ftypes.STRING, nil, nil, nil, "MDEntryType")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_halt_reason = ProtoField.new("Md Halt Reason", "lseg.ndfmatching.marketdata.sbe.v1.6.mdhaltreason", ftypes.UINT8, nil, nil, nil, "MDHaltReason")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_group = ProtoField.new("Md Inc Group", "lseg.ndfmatching.marketdata.sbe.v1.6.mdincgroup", ftypes.STRING, nil, nil, nil, "MDIncGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_groups = ProtoField.new("Md Inc Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.mdincgroups", ftypes.STRING, nil, nil, nil, "MDIncGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_instance_id = ProtoField.new("Md Instance Id", "lseg.ndfmatching.marketdata.sbe.v1.6.mdinstanceid", ftypes.UINT8, nil, nil, nil, "MDInstanceID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_partition_id = ProtoField.new("Md Partition Id", "lseg.ndfmatching.marketdata.sbe.v1.6.mdpartitionid", ftypes.UINT8, nil, nil, nil, "MDPartitionID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_price_level = ProtoField.new("Md Price Level", "lseg.ndfmatching.marketdata.sbe.v1.6.mdpricelevel", ftypes.UINT32, nil, nil, nil, "MDPriceLevel")
@@ -132,29 +130,29 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_in_group = ProtoField.new("N
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_var_data_fields = ProtoField.new("Num Var Data Fields", "lseg.ndfmatching.marketdata.sbe.v1.6.numvardatafields", ftypes.UINT16, nil, nil, nil, "numVarDataFields")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.number_of_orders = ProtoField.new("Number Of Orders", "lseg.ndfmatching.marketdata.sbe.v1.6.numberoforders", ftypes.UINT32, nil, nil, nil, "NumberOfOrders")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ord_p_fill = ProtoField.new("Ord P Fill", "lseg.ndfmatching.marketdata.sbe.v1.6.ordpfill", ftypes.UINT8, nil, nil, nil, "OrdPFill")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_group = ProtoField.new("Parties Group", "lseg.ndfmatching.marketdata.sbe.v1.6.partiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_groups = ProtoField.new("Parties Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.partiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id = ProtoField.new("Party Id", "lseg.ndfmatching.marketdata.sbe.v1.6.partyid", ftypes.STRING, nil, nil, nil, "PartyID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id_source = ProtoField.new("Party Id Source", "lseg.ndfmatching.marketdata.sbe.v1.6.partyidsource", ftypes.STRING, nil, nil, nil, "PartyIDSource")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_role = ProtoField.new("Party Role", "lseg.ndfmatching.marketdata.sbe.v1.6.partyrole", ftypes.UINT8, nil, nil, nil, "PartyRole")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.password = ProtoField.new("Password", "lseg.ndfmatching.marketdata.sbe.v1.6.password", ftypes.STRING)
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision = ProtoField.new("Rate Precision", "lseg.ndfmatching.marketdata.sbe.v1.6.rateprecision", ftypes.INT64, nil, nil, nil, "RatePrecision")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_group = ProtoField.new("Rate Precision Group", "lseg.ndfmatching.marketdata.sbe.v1.6.rateprecisiongroup", ftypes.STRING, nil, nil, nil, "RatePrecisionGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_groups = ProtoField.new("Rate Precision Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.rateprecisiongroups", ftypes.STRING, nil, nil, nil, "RatePrecisionGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason = ProtoField.new("Reason", "lseg.ndfmatching.marketdata.sbe.v1.6.reason", ftypes.STRING, nil, nil, nil, "Reason data struct")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_data = ProtoField.new("Reason Data", "lseg.ndfmatching.marketdata.sbe.v1.6.reasondata", ftypes.STRING)
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_length = ProtoField.new("Reason Length", "lseg.ndfmatching.marketdata.sbe.v1.6.reasonlength", ftypes.UINT16)
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reject_code = ProtoField.new("Reject Code", "lseg.ndfmatching.marketdata.sbe.v1.6.rejectcode", ftypes.STRING, nil, nil, nil, "RejectCode")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_group = ProtoField.new("Related Sym Group", "lseg.ndfmatching.marketdata.sbe.v1.6.relatedsymgroup", ftypes.STRING, nil, nil, nil, "RelatedSymGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_groups = ProtoField.new("Related Sym Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.relatedsymgroups", ftypes.STRING, nil, nil, nil, "RelatedSymGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.right_dps = ProtoField.new("Right Dps", "lseg.ndfmatching.marketdata.sbe.v1.6.rightdps", ftypes.UINT8, nil, nil, nil, "RightDps")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.schema_id = ProtoField.new("Schema Id", "lseg.ndfmatching.marketdata.sbe.v1.6.schemaid", ftypes.UINT16, nil, nil, nil, "Specific to the XML schema file")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_request_type = ProtoField.new("Screened Md Request Type", "lseg.ndfmatching.marketdata.sbe.v1.6.screenedmdrequesttype", ftypes.UINT8, nil, nil, nil, "ScreenedMDRequestType")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_type = ProtoField.new("Screened Md Type", "lseg.ndfmatching.marketdata.sbe.v1.6.screenedmdtype", ftypes.UINT8, nil, nil, nil, "ScreenedMDType")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_group = ProtoField.new("Sec Alt Id Group", "lseg.ndfmatching.marketdata.sbe.v1.6.secaltidgroup", ftypes.STRING, nil, nil, nil, "SecAltIDGrp")
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_groups = ProtoField.new("Sec Alt Id Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.secaltidgroups", ftypes.STRING, nil, nil, nil, "SecAltIDGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id = ProtoField.new("Security Alt Id", "lseg.ndfmatching.marketdata.sbe.v1.6.securityaltid", ftypes.STRING, nil, nil, nil, "SecurityAltID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id_source = ProtoField.new("Security Alt Id Source", "lseg.ndfmatching.marketdata.sbe.v1.6.securityaltidsource", ftypes.STRING, nil, nil, nil, "SecurityAltIDSource")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group = ProtoField.new("Security Definition Message Iceberg Tip Delay Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessageicebergtipdelaygrpgroup", ftypes.STRING, nil, nil, nil, "IcebergTipDelayGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_groups = ProtoField.new("Security Definition Message Iceberg Tip Delay Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessageicebergtipdelaygrpgroups", ftypes.STRING, nil, nil, nil, "IcebergTipDelayGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group = ProtoField.new("Security Definition Message Legs Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagelegsgrpgroup", ftypes.STRING, nil, nil, nil, "LegsGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_groups = ProtoField.new("Security Definition Message Legs Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagelegsgrpgroups", ftypes.STRING, nil, nil, nil, "LegsGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group = ProtoField.new("Security Definition Message Rate Precision Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagerateprecisiongrpgroup", ftypes.STRING, nil, nil, nil, "RatePrecisionGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_groups = ProtoField.new("Security Definition Message Rate Precision Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagerateprecisiongrpgroups", ftypes.STRING, nil, nil, nil, "RatePrecisionGrp Block")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group = ProtoField.new("Security Definition Message Sec Alt I D Grp Group", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagesecaltidgrpgroup", ftypes.STRING, nil, nil, nil, "SecAltIDGrp")
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_groups = ProtoField.new("Security Definition Message Sec Alt I D Grp Groups", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagesecaltidgrpgroups", ftypes.STRING, nil, nil, nil, "SecAltIDGrp Block")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id = ProtoField.new("Security Id", "lseg.ndfmatching.marketdata.sbe.v1.6.securityid", ftypes.STRING, nil, nil, nil, "SecurityID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id_optional = ProtoField.new("Security Id Optional", "lseg.ndfmatching.marketdata.sbe.v1.6.securityidoptional", ftypes.STRING, nil, nil, nil, "SecurityID")
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_reject_reason = ProtoField.new("Security Reject Reason", "lseg.ndfmatching.marketdata.sbe.v1.6.securityrejectreason", ftypes.STRING, nil, nil, nil, "SecurityRejectReason")
@@ -206,16 +204,15 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.terminate_message = ProtoField.n
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.topic_message = ProtoField.new("Topic Message", "lseg.ndfmatching.marketdata.sbe.v1.6.topicmessage", ftypes.STRING, nil, nil, nil, "TopicMessage")
 
 -- Lseg NdfMatching MarketData Sbe 1.6 Generated Fields
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group_index = ProtoField.new("Market Data Incremental Refresh Message M D Inc Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagemdincgrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group_index = ProtoField.new("Market Data Incremental Refresh Message Parties Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdataincrementalrefreshmessagepartiesgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group_index = ProtoField.new("Market Data Request Message M D Entry Type Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagemdentrytypegrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group_index = ProtoField.new("Market Data Request Message Related Sym Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatarequestmessagerelatedsymgrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group_index = ProtoField.new("Market Data Snapshot Full Refresh Message M D Entries Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagemdentriesgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group_index = ProtoField.new("Market Data Snapshot Full Refresh Message Parties Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.marketdatasnapshotfullrefreshmessagepartiesgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group_index = ProtoField.new("Security Definition Message Iceberg Tip Delay Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessageicebergtipdelaygrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group_index = ProtoField.new("Security Definition Message Legs Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagelegsgrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group_index = ProtoField.new("Security Definition Message Rate Precision Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagerateprecisiongrpgroupindex", ftypes.UINT16)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group_index = ProtoField.new("Security Definition Message Sec Alt I D Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagesecaltidgrpgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_group_index = ProtoField.new("Iceberg Tip Delay Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.icebergtipdelaygroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_group_index = ProtoField.new("Legs Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.legsgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_group_index = ProtoField.new("Md Entries Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentriesgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_group_index = ProtoField.new("Md Entry Type Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.mdentrytypegroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_group_index = ProtoField.new("Md Inc Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.mdincgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_group_index = ProtoField.new("Parties Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.partiesgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_group_index = ProtoField.new("Rate Precision Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.rateprecisiongroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_group_index = ProtoField.new("Related Sym Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.relatedsymgroupindex", ftypes.UINT16)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_group_index = ProtoField.new("Sec Alt Id Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.secaltidgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -3741,7 +3738,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source.display = function(v
     return "Security Alt Id Source: Isin (4)"
   end
   if value == "8" then
-    return "Security Alt Id Source: Instrumentidentifier (8)"
+    return "Security Alt Id Source: Instrument Identifier (8)"
   end
   if value == 0 then
     return "Security Alt Id Source: No Value"
@@ -3981,7 +3978,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_request_type.display = function(va
   end
 
   if value == "8" then
-    return "Security Request Type: Allsecurities (8)"
+    return "Security Request Type: All Securities (8)"
   end
 
   return "Security Request Type: Unknown("..value..")"
@@ -5045,28 +5042,28 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_status_message.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Refresh Message Parties Group: Parties
+-- Parties Group: Parties
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_group = {}
 
--- Size: Market Data Incremental Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.size =
+-- Size: Parties Group
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.party_id.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.party_role.size
 
--- Display: Market Data Incremental Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.display = function(packet, parent, length)
+-- Display: Parties Group
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.fields = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
+-- Dissect Fields: Parties Group
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.fields = function(buffer, offset, packet, parent, parties_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Refresh Message Parties Group Index
-  if market_data_incremental_refresh_message_parties_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group_index, market_data_incremental_refresh_message_parties_group_index)
+  -- Implicit Parties Group Index
+  if parties_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_group_index, parties_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5082,21 +5079,21 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_par
   return index
 end
 
--- Dissect: Market Data Incremental Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
+-- Dissect: Parties Group
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.dissect = function(buffer, offset, packet, parent, parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.fields(buffer, offset, packet, parent, parties_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_parties_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.fields(buffer, offset, packet, parent, parties_group_index)
   end
 end
 
@@ -5155,30 +5152,30 @@ lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Refresh Message Parties Groups: Parties Block
+-- Parties Groups: Parties Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups = {}
 
--- Calculate size of: Market Data Incremental Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.size = function(buffer, offset)
+-- Calculate size of: Parties Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_refresh_message_parties_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + market_data_incremental_refresh_message_parties_group_count * 10
+  local parties_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + parties_group_count * 10
 
   return index
 end
 
--- Display: Market Data Incremental Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.display = function(packet, parent, length)
+-- Display: Parties Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Parties Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -5187,39 +5184,39 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_par
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Market Data Incremental Refresh Message Parties Group
-  for market_data_incremental_refresh_message_parties_group_index = 1, num_in_group do
-    index, market_data_incremental_refresh_message_parties_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_group.dissect(buffer, index, packet, parent, market_data_incremental_refresh_message_parties_group_index)
+  -- Repeating: Parties Group
+  for parties_group_index = 1, num_in_group do
+    index, parties_group = lseg_ndfmatching_marketdata_sbe_v1_6.parties_group.dissect(buffer, index, packet, parent, parties_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Parties Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_parties_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.parties_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Refresh Message M D Inc Grp Group: MDIncGrp
+-- Md Inc Group: MDIncGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group = {}
 
--- Calculate size of: Market Data Incremental Refresh Message M D Inc Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.size = function(buffer, offset)
+-- Calculate size of: Md Inc Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_update_action.size
@@ -5256,23 +5253,23 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.size(buffer, offset + index)
 
   return index
 end
 
--- Display: Market Data Incremental Refresh Message M D Inc Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.display = function(packet, parent, length)
+-- Display: Md Inc Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Refresh Message M D Inc Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.fields = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+-- Dissect Fields: Md Inc Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.fields = function(buffer, offset, packet, parent, md_inc_group_index)
   local index = offset
 
-  -- Implicit Market Data Incremental Refresh Message M D Inc Grp Group Index
-  if market_data_incremental_refresh_message_m_d_inc_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group_index, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+  -- Implicit Md Inc Group Index
+  if md_inc_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_group_index, md_inc_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5327,56 +5324,56 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
   -- Credit Code: string4
   index, credit_code = lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.dissect(buffer, index, packet, parent)
 
-  -- Market Data Incremental Refresh Message Parties Groups: Struct of 2 fields
-  index, market_data_incremental_refresh_message_parties_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_parties_groups.dissect(buffer, index, packet, parent)
+  -- Parties Groups: Struct of 2 fields
+  index, parties_groups = lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Market Data Incremental Refresh Message M D Inc Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.dissect = function(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+-- Dissect: Md Inc Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.dissect = function(buffer, offset, packet, parent, md_inc_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.fields(buffer, offset, packet, parent, md_inc_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.fields(buffer, offset, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.fields(buffer, offset, packet, parent, md_inc_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Incremental Refresh Message M D Inc Grp Groups: MDIncGrp Block
+-- Md Inc Groups: MDIncGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups = {}
 
--- Calculate size of: Market Data Incremental Refresh Message M D Inc Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Md Inc Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local market_data_incremental_refresh_message_m_d_inc_grp_group_count = buffer(offset + index - 6, 2):uint()
-  for i = 1, market_data_incremental_refresh_message_m_d_inc_grp_group_count do
-    index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.size(buffer, offset + index)
+  local md_inc_group_count = buffer(offset + index - 6, 2):uint()
+  for i = 1, md_inc_group_count do
+    index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Market Data Incremental Refresh Message M D Inc Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.display = function(packet, parent, length)
+-- Display: Md Inc Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Incremental Refresh Message M D Inc Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Inc Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -5385,29 +5382,29 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Market Data Incremental Refresh Message M D Inc Grp Group
-  for market_data_incremental_refresh_message_m_d_inc_grp_group_index = 1, num_in_group do
-    index, market_data_incremental_refresh_message_m_d_inc_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_group.dissect(buffer, index, packet, parent, market_data_incremental_refresh_message_m_d_inc_grp_group_index)
+  -- Repeating: Md Inc Group
+  for md_inc_group_index = 1, num_in_group do
+    index, md_inc_group = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_group.dissect(buffer, index, packet, parent, md_inc_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Incremental Refresh Message M D Inc Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Inc Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_incremental_refresh_message_m_d_inc_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_inc_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -5430,7 +5427,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.siz
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.size(buffer, offset + index)
 
   return index
 end
@@ -5459,8 +5456,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.fie
   -- Message Event Source: messageEventSourceEnum
   index, message_event_source = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Market Data Incremental Refresh Message M D Inc Grp Groups: Struct of 2 fields
-  index, market_data_incremental_refresh_message_m_d_inc_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message_m_d_inc_grp_groups.dissect(buffer, index, packet, parent)
+  -- Md Inc Groups: Struct of 2 fields
+  index, md_inc_groups = lseg_ndfmatching_marketdata_sbe_v1_6.md_inc_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5484,127 +5481,12 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_incremental_refresh_message.dis
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Full Refresh Message Parties Group: Parties
+-- Md Entries Group: MDEntries
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group = {}
 
--- Size: Market Data Snapshot Full Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.size =
-  lseg_ndfmatching_marketdata_sbe_v1_6.party_id.size + 
-  lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.size + 
-  lseg_ndfmatching_marketdata_sbe_v1_6.party_role.size
-
--- Display: Market Data Snapshot Full Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Snapshot Full Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.fields = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
-  local index = offset
-
-  -- Implicit Market Data Snapshot Full Refresh Message Parties Group Index
-  if market_data_snapshot_full_refresh_message_parties_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group_index, market_data_snapshot_full_refresh_message_parties_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Party Id: string8
-  index, party_id = lseg_ndfmatching_marketdata_sbe_v1_6.party_id.dissect(buffer, index, packet, parent)
-
-  -- Party Id Source: partyIDSourceEnum
-  index, party_id_source = lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.dissect(buffer, index, packet, parent)
-
-  -- Party Role: partyRoleEnum
-  index, party_role = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Market Data Snapshot Full Refresh Message Parties Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Market Data Snapshot Full Refresh Message Parties Groups: Parties Block
-
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups = {}
-
--- Calculate size of: Market Data Snapshot Full Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
-
-  -- Calculate field size from count
-  local market_data_snapshot_full_refresh_message_parties_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + market_data_snapshot_full_refresh_message_parties_group_count * 10
-
-  return index
-end
-
--- Display: Market Data Snapshot Full Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Snapshot Full Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 4 fields
-  index, group_size_encoding = lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 6, 2):uint()
-
-  -- Repeating: Market Data Snapshot Full Refresh Message Parties Group
-  for market_data_snapshot_full_refresh_message_parties_group_index = 1, num_in_group do
-    index, market_data_snapshot_full_refresh_message_parties_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_group.dissect(buffer, index, packet, parent, market_data_snapshot_full_refresh_message_parties_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Market Data Snapshot Full Refresh Message Parties Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_parties_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Market Data Snapshot Full Refresh Message M D Entries Group: MDEntries
-
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group = {}
-
--- Calculate size of: Market Data Snapshot Full Refresh Message M D Entries Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.size = function(buffer, offset)
+-- Calculate size of: Md Entries Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type.size
@@ -5635,23 +5517,23 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.size(buffer, offset + index)
 
   return index
 end
 
--- Display: Market Data Snapshot Full Refresh Message M D Entries Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Md Entries Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Full Refresh Message M D Entries Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.fields = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+-- Dissect Fields: Md Entries Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.fields = function(buffer, offset, packet, parent, md_entries_group_index)
   local index = offset
 
-  -- Implicit Market Data Snapshot Full Refresh Message M D Entries Group Index
-  if market_data_snapshot_full_refresh_message_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group_index, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+  -- Implicit Md Entries Group Index
+  if md_entries_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_group_index, md_entries_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5697,56 +5579,56 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
   -- Credit Code: string4
   index, credit_code = lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.dissect(buffer, index, packet, parent)
 
-  -- Market Data Snapshot Full Refresh Message Parties Groups: Struct of 2 fields
-  index, market_data_snapshot_full_refresh_message_parties_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_parties_groups.dissect(buffer, index, packet, parent)
+  -- Parties Groups: Struct of 2 fields
+  index, parties_groups = lseg_ndfmatching_marketdata_sbe_v1_6.parties_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Market Data Snapshot Full Refresh Message M D Entries Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.dissect = function(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+-- Dissect: Md Entries Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.dissect = function(buffer, offset, packet, parent, md_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.fields(buffer, offset, packet, parent, md_entries_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.fields(buffer, offset, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.fields(buffer, offset, packet, parent, md_entries_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Snapshot Full Refresh Message M D Entries Groups: MDEntries Block
+-- Md Entries Groups: MDEntries Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups = {}
 
--- Calculate size of: Market Data Snapshot Full Refresh Message M D Entries Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Md Entries Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local market_data_snapshot_full_refresh_message_m_d_entries_group_count = buffer(offset + index - 6, 2):uint()
-  for i = 1, market_data_snapshot_full_refresh_message_m_d_entries_group_count do
-    index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.size(buffer, offset + index)
+  local md_entries_group_count = buffer(offset + index - 6, 2):uint()
+  for i = 1, md_entries_group_count do
+    index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Market Data Snapshot Full Refresh Message M D Entries Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Md Entries Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Snapshot Full Refresh Message M D Entries Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Entries Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -5755,29 +5637,29 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Market Data Snapshot Full Refresh Message M D Entries Group
-  for market_data_snapshot_full_refresh_message_m_d_entries_group_index = 1, num_in_group do
-    index, market_data_snapshot_full_refresh_message_m_d_entries_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_group.dissect(buffer, index, packet, parent, market_data_snapshot_full_refresh_message_m_d_entries_group_index)
+  -- Repeating: Md Entries Group
+  for md_entries_group_index = 1, num_in_group do
+    index, md_entries_group = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_group.dissect(buffer, index, packet, parent, md_entries_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Snapshot Full Refresh Message M D Entries Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Entries Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_snapshot_full_refresh_message_m_d_entries_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entries_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -5812,7 +5694,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.s
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.size(buffer, offset + index)
 
   return index
 end
@@ -5859,8 +5741,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.f
   -- Message Event Source: messageEventSourceEnum
   index, message_event_source = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Market Data Snapshot Full Refresh Message M D Entries Groups: Struct of 2 fields
-  index, market_data_snapshot_full_refresh_message_m_d_entries_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Md Entries Groups: Struct of 2 fields
+  index, md_entries_groups = lseg_ndfmatching_marketdata_sbe_v1_6.md_entries_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5884,28 +5766,28 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_snapshot_full_refresh_message.d
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Iceberg Tip Delay Grp Group: IcebergTipDelayGrp
+-- Iceberg Tip Delay Group: IcebergTipDelayGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group = {}
 
--- Size: Security Definition Message Iceberg Tip Delay Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.size =
+-- Size: Iceberg Tip Delay Group
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_id.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.size
 
--- Display: Security Definition Message Iceberg Tip Delay Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.display = function(packet, parent, length)
+-- Display: Iceberg Tip Delay Group
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Iceberg Tip Delay Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.fields = function(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
+-- Dissect Fields: Iceberg Tip Delay Group
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.fields = function(buffer, offset, packet, parent, iceberg_tip_delay_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message Iceberg Tip Delay Grp Group Index
-  if security_definition_message_iceberg_tip_delay_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group_index, security_definition_message_iceberg_tip_delay_grp_group_index)
+  -- Implicit Iceberg Tip Delay Group Index
+  if iceberg_tip_delay_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_group_index, iceberg_tip_delay_group_index)
     tree.set_generated(iteration)
   end
 
@@ -5921,49 +5803,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_del
   return index
 end
 
--- Dissect: Security Definition Message Iceberg Tip Delay Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
+-- Dissect: Iceberg Tip Delay Group
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.dissect = function(buffer, offset, packet, parent, iceberg_tip_delay_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.fields(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.fields(buffer, offset, packet, parent, iceberg_tip_delay_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.fields(buffer, offset, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.fields(buffer, offset, packet, parent, iceberg_tip_delay_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Iceberg Tip Delay Grp Groups: IcebergTipDelayGrp Block
+-- Iceberg Tip Delay Groups: IcebergTipDelayGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups = {}
 
--- Calculate size of: Security Definition Message Iceberg Tip Delay Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Iceberg Tip Delay Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_message_iceberg_tip_delay_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + security_definition_message_iceberg_tip_delay_grp_group_count * 18
+  local iceberg_tip_delay_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + iceberg_tip_delay_group_count * 18
 
   return index
 end
 
--- Display: Security Definition Message Iceberg Tip Delay Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.display = function(packet, parent, length)
+-- Display: Iceberg Tip Delay Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Iceberg Tip Delay Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Iceberg Tip Delay Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -5972,57 +5854,57 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_del
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Security Definition Message Iceberg Tip Delay Grp Group
-  for security_definition_message_iceberg_tip_delay_grp_group_index = 1, num_in_group do
-    index, security_definition_message_iceberg_tip_delay_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_group.dissect(buffer, index, packet, parent, security_definition_message_iceberg_tip_delay_grp_group_index)
+  -- Repeating: Iceberg Tip Delay Group
+  for iceberg_tip_delay_group_index = 1, num_in_group do
+    index, iceberg_tip_delay_group = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_group.dissect(buffer, index, packet, parent, iceberg_tip_delay_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message Iceberg Tip Delay Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Iceberg Tip Delay Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_iceberg_tip_delay_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Legs Grp Group: LegsGrp
+-- Legs Group: LegsGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_group = {}
 
--- Size: Security Definition Message Legs Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.size =
+-- Size: Legs Group
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_type.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id_source.size
 
--- Display: Security Definition Message Legs Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.display = function(packet, parent, length)
+-- Display: Legs Group
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Legs Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.fields = function(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
+-- Dissect Fields: Legs Group
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.fields = function(buffer, offset, packet, parent, legs_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message Legs Grp Group Index
-  if security_definition_message_legs_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group_index, security_definition_message_legs_grp_group_index)
+  -- Implicit Legs Group Index
+  if legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_group_index, legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6044,49 +5926,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.
   return index
 end
 
--- Dissect: Security Definition Message Legs Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
+-- Dissect: Legs Group
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.dissect = function(buffer, offset, packet, parent, legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.fields(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.fields(buffer, offset, packet, parent, security_definition_message_legs_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Legs Grp Groups: LegsGrp Block
+-- Legs Groups: LegsGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups = {}
 
--- Calculate size of: Security Definition Message Legs Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Legs Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_message_legs_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + security_definition_message_legs_grp_group_count * 20
+  local legs_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + legs_group_count * 20
 
   return index
 end
 
--- Display: Security Definition Message Legs Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.display = function(packet, parent, length)
+-- Display: Legs Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Legs Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Legs Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -6095,54 +5977,54 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Security Definition Message Legs Grp Group
-  for security_definition_message_legs_grp_group_index = 1, num_in_group do
-    index, security_definition_message_legs_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_group.dissect(buffer, index, packet, parent, security_definition_message_legs_grp_group_index)
+  -- Repeating: Legs Group
+  for legs_group_index = 1, num_in_group do
+    index, legs_group = lseg_ndfmatching_marketdata_sbe_v1_6.legs_group.dissect(buffer, index, packet, parent, legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message Legs Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Legs Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.legs_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Sec Alt I D Grp Group: SecAltIDGrp
+-- Sec Alt Id Group: SecAltIDGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group = {}
 
--- Size: Security Definition Message Sec Alt I D Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.size =
+-- Size: Sec Alt Id Group
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source.size
 
--- Display: Security Definition Message Sec Alt I D Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.display = function(packet, parent, length)
+-- Display: Sec Alt Id Group
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Sec Alt I D Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.fields = function(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
+-- Dissect Fields: Sec Alt Id Group
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.fields = function(buffer, offset, packet, parent, sec_alt_id_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message Sec Alt I D Grp Group Index
-  if security_definition_message_sec_alt_i_d_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group_index, security_definition_message_sec_alt_i_d_grp_group_index)
+  -- Implicit Sec Alt Id Group Index
+  if sec_alt_id_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_group_index, sec_alt_id_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6155,49 +6037,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp
   return index
 end
 
--- Dissect: Security Definition Message Sec Alt I D Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
+-- Dissect: Sec Alt Id Group
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.dissect = function(buffer, offset, packet, parent, sec_alt_id_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.fields(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.fields(buffer, offset, packet, parent, sec_alt_id_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.fields(buffer, offset, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.fields(buffer, offset, packet, parent, sec_alt_id_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Sec Alt I D Grp Groups: SecAltIDGrp Block
+-- Sec Alt Id Groups: SecAltIDGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups = {}
 
--- Calculate size of: Security Definition Message Sec Alt I D Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Sec Alt Id Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_message_sec_alt_i_d_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + security_definition_message_sec_alt_i_d_grp_group_count * 13
+  local sec_alt_id_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + sec_alt_id_group_count * 13
 
   return index
 end
 
--- Display: Security Definition Message Sec Alt I D Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.display = function(packet, parent, length)
+-- Display: Sec Alt Id Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Sec Alt I D Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Sec Alt Id Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -6206,56 +6088,56 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Security Definition Message Sec Alt I D Grp Group
-  for security_definition_message_sec_alt_i_d_grp_group_index = 1, num_in_group do
-    index, security_definition_message_sec_alt_i_d_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_group.dissect(buffer, index, packet, parent, security_definition_message_sec_alt_i_d_grp_group_index)
+  -- Repeating: Sec Alt Id Group
+  for sec_alt_id_group_index = 1, num_in_group do
+    index, sec_alt_id_group = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_group.dissect(buffer, index, packet, parent, sec_alt_id_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message Sec Alt I D Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Sec Alt Id Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.sec_alt_id_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Rate Precision Grp Group: RatePrecisionGrp
+-- Rate Precision Group: RatePrecisionGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group = {}
 
--- Size: Security Definition Message Rate Precision Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.size =
+-- Size: Rate Precision Group
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.size
 
--- Display: Security Definition Message Rate Precision Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.display = function(packet, parent, length)
+-- Display: Rate Precision Group
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Rate Precision Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.fields = function(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
+-- Dissect Fields: Rate Precision Group
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.fields = function(buffer, offset, packet, parent, rate_precision_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message Rate Precision Grp Group Index
-  if security_definition_message_rate_precision_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group_index, security_definition_message_rate_precision_grp_group_index)
+  -- Implicit Rate Precision Group Index
+  if rate_precision_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_group_index, rate_precision_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6274,49 +6156,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_
   return index
 end
 
--- Dissect: Security Definition Message Rate Precision Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.dissect = function(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
+-- Dissect: Rate Precision Group
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.dissect = function(buffer, offset, packet, parent, rate_precision_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.fields(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.fields(buffer, offset, packet, parent, rate_precision_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.fields(buffer, offset, packet, parent, security_definition_message_rate_precision_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.fields(buffer, offset, packet, parent, rate_precision_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message Rate Precision Grp Groups: RatePrecisionGrp Block
+-- Rate Precision Groups: RatePrecisionGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups = {}
 
--- Calculate size of: Security Definition Message Rate Precision Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Rate Precision Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_message_rate_precision_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + security_definition_message_rate_precision_grp_group_count * 25
+  local rate_precision_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + rate_precision_group_count * 25
 
   return index
 end
 
--- Display: Security Definition Message Rate Precision Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.display = function(packet, parent, length)
+-- Display: Rate Precision Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message Rate Precision Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Rate Precision Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -6325,29 +6207,29 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Security Definition Message Rate Precision Grp Group
-  for security_definition_message_rate_precision_grp_group_index = 1, num_in_group do
-    index, security_definition_message_rate_precision_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_group.dissect(buffer, index, packet, parent, security_definition_message_rate_precision_grp_group_index)
+  -- Repeating: Rate Precision Group
+  for rate_precision_group_index = 1, num_in_group do
+    index, rate_precision_group = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_group.dissect(buffer, index, packet, parent, rate_precision_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message Rate Precision Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Rate Precision Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -6414,13 +6296,13 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.size = function
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.size(buffer, offset + index)
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.size(buffer, offset + index)
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.size(buffer, offset + index)
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.size(buffer, offset + index)
 
   return index
 end
@@ -6515,17 +6397,17 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message.fields = functi
   -- Max Iceberg Order Tip Size: qtyEncoding
   index, max_iceberg_order_tip_size = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message Rate Precision Grp Groups: Struct of 2 fields
-  index, security_definition_message_rate_precision_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_rate_precision_grp_groups.dissect(buffer, index, packet, parent)
+  -- Rate Precision Groups: Struct of 2 fields
+  index, rate_precision_groups = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message Sec Alt I D Grp Groups: Struct of 2 fields
-  index, security_definition_message_sec_alt_i_d_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_sec_alt_i_d_grp_groups.dissect(buffer, index, packet, parent)
+  -- Sec Alt Id Groups: Struct of 2 fields
+  index, sec_alt_id_groups = lseg_ndfmatching_marketdata_sbe_v1_6.sec_alt_id_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message Legs Grp Groups: Struct of 2 fields
-  index, security_definition_message_legs_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_legs_grp_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = lseg_ndfmatching_marketdata_sbe_v1_6.legs_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message Iceberg Tip Delay Grp Groups: Struct of 2 fields
-  index, security_definition_message_iceberg_tip_delay_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.security_definition_message_iceberg_tip_delay_grp_groups.dissect(buffer, index, packet, parent)
+  -- Iceberg Tip Delay Groups: Struct of 2 fields
+  index, iceberg_tip_delay_groups = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -6674,27 +6556,27 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_rejection_message.disse
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message Related Sym Grp Group: RelatedSymGrp
+-- Related Sym Group: RelatedSymGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group = {}
 
--- Size: Market Data Request Message Related Sym Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.size =
+-- Size: Related Sym Group
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.security_id_optional.size + 
   lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.size
 
--- Display: Market Data Request Message Related Sym Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.display = function(packet, parent, length)
+-- Display: Related Sym Group
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message Related Sym Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.fields = function(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
+-- Dissect Fields: Related Sym Group
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.fields = function(buffer, offset, packet, parent, related_sym_group_index)
   local index = offset
 
-  -- Implicit Market Data Request Message Related Sym Grp Group Index
-  if market_data_request_message_related_sym_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group_index, market_data_request_message_related_sym_grp_group_index)
+  -- Implicit Related Sym Group Index
+  if related_sym_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_group_index, related_sym_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6707,49 +6589,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp
   return index
 end
 
--- Dissect: Market Data Request Message Related Sym Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
+-- Dissect: Related Sym Group
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.dissect = function(buffer, offset, packet, parent, related_sym_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.fields(buffer, offset, packet, parent, related_sym_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_related_sym_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.fields(buffer, offset, packet, parent, related_sym_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message Related Sym Grp Groups: RelatedSymGrp Block
+-- Related Sym Groups: RelatedSymGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups = {}
 
--- Calculate size of: Market Data Request Message Related Sym Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Related Sym Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local market_data_request_message_related_sym_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + market_data_request_message_related_sym_grp_group_count * 11
+  local related_sym_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + related_sym_group_count * 11
 
   return index
 end
 
--- Display: Market Data Request Message Related Sym Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.display = function(packet, parent, length)
+-- Display: Related Sym Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message Related Sym Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Related Sym Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -6758,53 +6640,53 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Market Data Request Message Related Sym Grp Group
-  for market_data_request_message_related_sym_grp_group_index = 1, num_in_group do
-    index, market_data_request_message_related_sym_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_group.dissect(buffer, index, packet, parent, market_data_request_message_related_sym_grp_group_index)
+  -- Repeating: Related Sym Group
+  for related_sym_group_index = 1, num_in_group do
+    index, related_sym_group = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_group.dissect(buffer, index, packet, parent, related_sym_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Request Message Related Sym Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Related Sym Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_related_sym_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.related_sym_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message M D Entry Type Grp Group: MDEntryTypeGrp
+-- Md Entry Type Group: MDEntryTypeGrp
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group = {}
 
--- Size: Market Data Request Message M D Entry Type Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.size =
+-- Size: Md Entry Type Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.size =
   lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_optional.size
 
--- Display: Market Data Request Message M D Entry Type Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.display = function(packet, parent, length)
+-- Display: Md Entry Type Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message M D Entry Type Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.fields = function(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
+-- Dissect Fields: Md Entry Type Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.fields = function(buffer, offset, packet, parent, md_entry_type_group_index)
   local index = offset
 
-  -- Implicit Market Data Request Message M D Entry Type Grp Group Index
-  if market_data_request_message_m_d_entry_type_grp_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group_index, market_data_request_message_m_d_entry_type_grp_group_index)
+  -- Implicit Md Entry Type Group Index
+  if md_entry_type_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_group_index, md_entry_type_group_index)
     tree.set_generated(iteration)
   end
 
@@ -6814,49 +6696,49 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_
   return index
 end
 
--- Dissect: Market Data Request Message M D Entry Type Grp Group
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.dissect = function(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
+-- Dissect: Md Entry Type Group
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.dissect = function(buffer, offset, packet, parent, md_entry_type_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_group, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_group, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.fields(buffer, offset, packet, parent, md_entry_type_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.fields(buffer, offset, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.fields(buffer, offset, packet, parent, md_entry_type_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Message M D Entry Type Grp Groups: MDEntryTypeGrp Block
+-- Md Entry Type Groups: MDEntryTypeGrp Block
 
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups = {}
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups = {}
 
--- Calculate size of: Market Data Request Message M D Entry Type Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.size = function(buffer, offset)
+-- Calculate size of: Md Entry Type Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.group_size_encoding.size
 
   -- Calculate field size from count
-  local market_data_request_message_m_d_entry_type_grp_group_count = buffer(offset + index - 6, 2):uint()
-  index = index + market_data_request_message_m_d_entry_type_grp_group_count * 1
+  local md_entry_type_group_count = buffer(offset + index - 6, 2):uint()
+  index = index + md_entry_type_group_count * 1
 
   return index
 end
 
--- Display: Market Data Request Message M D Entry Type Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.display = function(packet, parent, length)
+-- Display: Md Entry Type Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Market Data Request Message M D Entry Type Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Entry Type Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 4 fields
@@ -6865,29 +6747,29 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 6, 2):uint()
 
-  -- Repeating: Market Data Request Message M D Entry Type Grp Group
-  for market_data_request_message_m_d_entry_type_grp_group_index = 1, num_in_group do
-    index, market_data_request_message_m_d_entry_type_grp_group = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_group.dissect(buffer, index, packet, parent, market_data_request_message_m_d_entry_type_grp_group_index)
+  -- Repeating: Md Entry Type Group
+  for md_entry_type_group_index = 1, num_in_group do
+    index, md_entry_type_group = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_group.dissect(buffer, index, packet, parent, md_entry_type_group_index)
   end
 
   return index
 end
 
--- Dissect: Market Data Request Message M D Entry Type Grp Groups
-lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Entry Type Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_data_request_message_m_d_entry_type_grp_groups, buffer(offset, 0))
-    local index = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_groups, buffer(offset, 0))
+    local index = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.display(packet, parent, length)
+    local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.fields(buffer, offset, packet, parent)
+    return lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -6904,9 +6786,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.size = function
 
   index = index + lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum.size
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.size(buffer, offset + index)
 
-  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.size(buffer, offset + index)
+  index = index + lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.size(buffer, offset + index)
 
   return index
 end
@@ -6926,11 +6808,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message.fields = functi
   -- Subscription Request Type Subscription Request Type Enum: subscriptionRequestTypeEnum
   index, subscription_request_type_subscription_request_type_enum = lseg_ndfmatching_marketdata_sbe_v1_6.subscription_request_type_subscription_request_type_enum.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Message M D Entry Type Grp Groups: Struct of 2 fields
-  index, market_data_request_message_m_d_entry_type_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_m_d_entry_type_grp_groups.dissect(buffer, index, packet, parent)
+  -- Md Entry Type Groups: Struct of 2 fields
+  index, md_entry_type_groups = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Message Related Sym Grp Groups: Struct of 2 fields
-  index, market_data_request_message_related_sym_grp_groups = lseg_ndfmatching_marketdata_sbe_v1_6.market_data_request_message_related_sym_grp_groups.dissect(buffer, index, packet, parent)
+  -- Related Sym Groups: Struct of 2 fields
+  index, related_sym_groups = lseg_ndfmatching_marketdata_sbe_v1_6.related_sym_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

@@ -55,11 +55,11 @@ omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.msg_size = ProtoField.ne
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.new_seq_no = ProtoField.new("New Seq No", "moex.spectra.optinfoincremental.simba.v5.0.0.newseqno", ftypes.UINT32, nil, nil, nil, "NewSeqNo")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.num_in_group_uint_16 = ProtoField.new("Num In Group uint 16", "moex.spectra.optinfoincremental.simba.v5.0.0.numingroupuint16", ftypes.UINT16, nil, nil, nil, "numInGroup")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.poss_dup_flag = ProtoField.new("Poss Dup Flag", "moex.spectra.optinfoincremental.simba.v5.0.0.possdupflag", ftypes.UINT16, {[0]="Online Updates", [1]="Full Order Books"}, base.DEC, 0x0010, "PossDupFlag")
+omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_group = ProtoField.new("Related Sym Group", "moex.spectra.optinfoincremental.simba.v5.0.0.relatedsymgroup", ftypes.STRING, nil, nil, nil, "NoRelatedSym")
+omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_groups = ProtoField.new("Related Sym Groups", "moex.spectra.optinfoincremental.simba.v5.0.0.relatedsymgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.reserved_6_to_16 = ProtoField.new("Reserved 6 To 16", "moex.spectra.optinfoincremental.simba.v5.0.0.reserved6to16", ftypes.UINT16, nil, base.DEC, 0xFFE0, "11 reserved bits")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.schema_id = ProtoField.new("Schema Id", "moex.spectra.optinfoincremental.simba.v5.0.0.schemaid", ftypes.UINT16, nil, nil, nil, "Message schema identifier")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_id = ProtoField.new("Security Id", "moex.spectra.optinfoincremental.simba.v5.0.0.securityid", ftypes.INT32, nil, nil, nil, "SecurityID")
-omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_group = ProtoField.new("Security Mass Status Message No Related Sym Group", "moex.spectra.optinfoincremental.simba.v5.0.0.securitymassstatusmessagenorelatedsymgroup", ftypes.STRING, nil, nil, nil, "NoRelatedSym")
-omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_groups = ProtoField.new("Security Mass Status Message No Related Sym Groups", "moex.spectra.optinfoincremental.simba.v5.0.0.securitymassstatusmessagenorelatedsymgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_trading_status = ProtoField.new("Security Trading Status", "moex.spectra.optinfoincremental.simba.v5.0.0.securitytradingstatus", ftypes.UINT8, nil, nil, nil, "SecurityTradingStatus")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.sending_time_utc = ProtoField.new("Sending Time", "moex.spectra.optinfoincremental.simba.v5.0.0.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "SendingTime")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.sending_time = ProtoField.new("Sending Time", "moex.spectra.optinfoincremental.simba.v5.0.0.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "SendingTime")
@@ -100,7 +100,7 @@ omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.sequence_reset_message =
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.trading_session_status_message = ProtoField.new("Trading Session Status Message", "moex.spectra.optinfoincremental.simba.v5.0.0.tradingsessionstatusmessage", ftypes.STRING, nil, nil, nil, "TradingSessionStatusMessage")
 
 -- Moex Spectra OptInfoIncremental Simba 5.0.0 Generated Fields
-omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_group_index = ProtoField.new("Security Mass Status Message No Related Sym Group Index", "moex.spectra.optinfoincremental.simba.v5.0.0.securitymassstatusmessagenorelatedsymgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_group_index = ProtoField.new("Related Sym Group Index", "moex.spectra.optinfoincremental.simba.v5.0.0.relatedsymgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Moex Spectra OptInfoIncremental Simba 5.0.0 Formatting
@@ -125,15 +125,15 @@ local show = {}
 -- Moex Spectra OptInfoIncremental Simba 5.0.0 Element Dissection Options
 show.structs = true
 show.headers = true
-show.application_messages = true
 show.repeating_groups = true
+show.application_messages = true
 show.indexes = true
 
 -- Register Moex Spectra OptInfoIncremental Simba 5.0.0 Show Options
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_moex_spectra_optinfoincremental_simba_v5_0_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -1344,27 +1344,27 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Security Mass Status Message No Related Sym Group: NoRelatedSym
+-- Related Sym Group: NoRelatedSym
 
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group = {}
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group = {}
 
--- Size: Security Mass Status Message No Related Sym Group
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.size =
+-- Size: Related Sym Group
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.size =
   moex_spectra_optinfoincremental_simba_v5_0_0.security_id.size + 
   moex_spectra_optinfoincremental_simba_v5_0_0.security_trading_status.size
 
--- Display: Security Mass Status Message No Related Sym Group
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.display = function(packet, parent, length)
+-- Display: Related Sym Group
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Mass Status Message No Related Sym Group
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.fields = function(buffer, offset, packet, parent, security_mass_status_message_no_related_sym_group_index)
+-- Dissect Fields: Related Sym Group
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.fields = function(buffer, offset, packet, parent, related_sym_group_index)
   local index = offset
 
-  -- Implicit Security Mass Status Message No Related Sym Group Index
-  if security_mass_status_message_no_related_sym_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_group_index, security_mass_status_message_no_related_sym_group_index)
+  -- Implicit Related Sym Group Index
+  if related_sym_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_group_index, related_sym_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1377,21 +1377,21 @@ moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_rel
   return index
 end
 
--- Dissect: Security Mass Status Message No Related Sym Group
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.dissect = function(buffer, offset, packet, parent, security_mass_status_message_no_related_sym_group_index)
+-- Dissect: Related Sym Group
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.dissect = function(buffer, offset, packet, parent, related_sym_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_group, buffer(offset, 0))
-    local index = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.fields(buffer, offset, packet, parent, security_mass_status_message_no_related_sym_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_group, buffer(offset, 0))
+    local index = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.fields(buffer, offset, packet, parent, related_sym_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.display(packet, parent, length)
+    local display = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.fields(buffer, offset, packet, parent, security_mass_status_message_no_related_sym_group_index)
+    return moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.fields(buffer, offset, packet, parent, related_sym_group_index)
   end
 end
 
@@ -1442,30 +1442,30 @@ moex_spectra_optinfoincremental_simba_v5_0_0.group_size_2.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Security Mass Status Message No Related Sym Groups: NoRelatedSym Block
+-- Related Sym Groups: NoRelatedSym Block
 
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups = {}
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups = {}
 
--- Calculate size of: Security Mass Status Message No Related Sym Groups
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.size = function(buffer, offset)
+-- Calculate size of: Related Sym Groups
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinfoincremental_simba_v5_0_0.group_size_2.size
 
   -- Calculate field size from count
-  local security_mass_status_message_no_related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_mass_status_message_no_related_sym_group_count * 5
+  local related_sym_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + related_sym_group_count * 5
 
   return index
 end
 
--- Display: Security Mass Status Message No Related Sym Groups
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.display = function(packet, parent, length)
+-- Display: Related Sym Groups
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Mass Status Message No Related Sym Groups
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Related Sym Groups
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 2: Struct of 2 fields
@@ -1474,29 +1474,29 @@ moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_rel
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Security Mass Status Message No Related Sym Group
-  for security_mass_status_message_no_related_sym_group_index = 1, num_in_group_uint_16 do
-    index, security_mass_status_message_no_related_sym_group = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group.dissect(buffer, index, packet, parent, security_mass_status_message_no_related_sym_group_index)
+  -- Repeating: Related Sym Group
+  for related_sym_group_index = 1, num_in_group_uint_16 do
+    index, related_sym_group = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_group.dissect(buffer, index, packet, parent, related_sym_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Mass Status Message No Related Sym Groups
-moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Related Sym Groups
+moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.security_mass_status_message_no_related_sym_groups, buffer(offset, 0))
-    local index = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinfoincremental_simba_v5_0_0.fields.related_sym_groups, buffer(offset, 0))
+    local index = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.display(packet, parent, length)
+    local display = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1509,7 +1509,7 @@ moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message = {}
 moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message.size = function(buffer, offset)
   local index = 0
 
-  index = index + moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1523,8 +1523,8 @@ end
 moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Mass Status Message No Related Sym Groups: Struct of 2 fields
-  index, security_mass_status_message_no_related_sym_groups = moex_spectra_optinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups.dissect(buffer, index, packet, parent)
+  -- Related Sym Groups: Struct of 2 fields
+  index, related_sym_groups = moex_spectra_optinfoincremental_simba_v5_0_0.related_sym_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

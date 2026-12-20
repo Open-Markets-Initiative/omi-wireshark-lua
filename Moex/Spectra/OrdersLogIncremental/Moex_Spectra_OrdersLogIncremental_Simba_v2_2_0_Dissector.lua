@@ -38,8 +38,8 @@ local moex_spectra_orderslogincremental_simba_v2_2_0 = {}
 
 -- Moex Spectra OrdersLogIncremental Simba 2.2.0 Fields
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.active_side = ProtoField.new("Active Side", "moex.spectra.orderslogincremental.simba.v2.2.0.activeside", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000020000000000, "ActiveSide")
-omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_group = ProtoField.new("Best Prices Message No Md Entries Group", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmessagenomdentriesgroup", ftypes.STRING, nil, nil, nil, "NoMDEntries")
-omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_groups = ProtoField.new("Best Prices Message No Md Entries Groups", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmessagenomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
+omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_group = ProtoField.new("Best Prices Md Entries Group", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmdentriesgroup", ftypes.STRING, nil, nil, nil, "NoMDEntries")
+omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_groups = ProtoField.new("Best Prices Md Entries Groups", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.bid_empty_book = ProtoField.new("Bid Empty Book", "moex.spectra.orderslogincremental.simba.v2.2.0.bidemptybook", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "BidEmptyBook")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.block_length = ProtoField.new("Block Length", "moex.spectra.orderslogincremental.simba.v2.2.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.boc = ProtoField.new("Boc", "moex.spectra.orderslogincremental.simba.v2.2.0.boc", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x1000000000000000)
@@ -131,7 +131,7 @@ omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.sequence_reset_message
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "moex.spectra.orderslogincremental.simba.v2.2.0.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "HeartbeatMessage")
 
 -- Moex Spectra OrdersLogIncremental Simba 2.2.0 Generated Fields
-omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_group_index = ProtoField.new("Best Prices Message No Md Entries Group Index", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmessagenomdentriesgroupindex", ftypes.UINT16)
+omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_group_index = ProtoField.new("Best Prices Md Entries Group Index", "moex.spectra.orderslogincremental.simba.v2.2.0.bestpricesmdentriesgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Moex Spectra OrdersLogIncremental Simba 2.2.0 Formatting
@@ -154,16 +154,16 @@ moex_spectra_orderslogincremental_simba_v2_2_0.timestamp_format = 3
 local show = {}
 
 -- Moex Spectra OrdersLogIncremental Simba 2.2.0 Element Dissection Options
-show.application_messages = true
 show.repeating_groups = true
 show.headers = true
+show.application_messages = true
 show.structs = true
 show.indexes = true
 
 -- Register Moex Spectra OrdersLogIncremental Simba 2.2.0 Show Options
-omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_moex_spectra_orderslogincremental_simba_v2_2_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
@@ -1544,29 +1544,29 @@ moex_spectra_orderslogincremental_simba_v2_2_0.bp_flags.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Best Prices Message No Md Entries Group: NoMDEntries
+-- Best Prices Md Entries Group: NoMDEntries
 
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group = {}
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group = {}
 
--- Size: Best Prices Message No Md Entries Group
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.size =
+-- Size: Best Prices Md Entries Group
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.size =
   moex_spectra_orderslogincremental_simba_v2_2_0.mkt_bid_px.size + 
   moex_spectra_orderslogincremental_simba_v2_2_0.mkt_offer_px.size + 
   moex_spectra_orderslogincremental_simba_v2_2_0.bp_flags.size + 
   moex_spectra_orderslogincremental_simba_v2_2_0.security_id.size
 
--- Display: Best Prices Message No Md Entries Group
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.display = function(packet, parent, length)
+-- Display: Best Prices Md Entries Group
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Best Prices Message No Md Entries Group
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.fields = function(buffer, offset, packet, parent, best_prices_message_no_md_entries_group_index)
+-- Dissect Fields: Best Prices Md Entries Group
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.fields = function(buffer, offset, packet, parent, best_prices_md_entries_group_index)
   local index = offset
 
-  -- Implicit Best Prices Message No Md Entries Group Index
-  if best_prices_message_no_md_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_group_index, best_prices_message_no_md_entries_group_index)
+  -- Implicit Best Prices Md Entries Group Index
+  if best_prices_md_entries_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_group_index, best_prices_md_entries_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1585,21 +1585,21 @@ moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries
   return index
 end
 
--- Dissect: Best Prices Message No Md Entries Group
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.dissect = function(buffer, offset, packet, parent, best_prices_message_no_md_entries_group_index)
+-- Dissect: Best Prices Md Entries Group
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.dissect = function(buffer, offset, packet, parent, best_prices_md_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_group, buffer(offset, 0))
-    local index = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.fields(buffer, offset, packet, parent, best_prices_message_no_md_entries_group_index)
+    parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_group, buffer(offset, 0))
+    local index = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.fields(buffer, offset, packet, parent, best_prices_md_entries_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.display(packet, parent, length)
+    local display = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.fields(buffer, offset, packet, parent, best_prices_message_no_md_entries_group_index)
+    return moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.fields(buffer, offset, packet, parent, best_prices_md_entries_group_index)
   end
 end
 
@@ -1650,30 +1650,30 @@ moex_spectra_orderslogincremental_simba_v2_2_0.group_size.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Best Prices Message No Md Entries Groups: NoMDEntries Block
+-- Best Prices Md Entries Groups: NoMDEntries Block
 
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups = {}
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups = {}
 
--- Calculate size of: Best Prices Message No Md Entries Groups
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Best Prices Md Entries Groups
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_orderslogincremental_simba_v2_2_0.group_size.size
 
   -- Calculate field size from count
-  local best_prices_message_no_md_entries_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + best_prices_message_no_md_entries_group_count * 21
+  local best_prices_md_entries_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + best_prices_md_entries_group_count * 21
 
   return index
 end
 
--- Display: Best Prices Message No Md Entries Groups
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.display = function(packet, parent, length)
+-- Display: Best Prices Md Entries Groups
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Best Prices Message No Md Entries Groups
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Best Prices Md Entries Groups
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -1682,29 +1682,29 @@ moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Best Prices Message No Md Entries Group
-  for best_prices_message_no_md_entries_group_index = 1, num_in_group do
-    index, best_prices_message_no_md_entries_group = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_group.dissect(buffer, index, packet, parent, best_prices_message_no_md_entries_group_index)
+  -- Repeating: Best Prices Md Entries Group
+  for best_prices_md_entries_group_index = 1, num_in_group do
+    index, best_prices_md_entries_group = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_group.dissect(buffer, index, packet, parent, best_prices_md_entries_group_index)
   end
 
   return index
 end
 
--- Dissect: Best Prices Message No Md Entries Groups
-moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Best Prices Md Entries Groups
+moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_message_no_md_entries_groups, buffer(offset, 0))
-    local index = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_orderslogincremental_simba_v2_2_0.fields.best_prices_md_entries_groups, buffer(offset, 0))
+    local index = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.display(packet, parent, length)
+    local display = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1717,7 +1717,7 @@ moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message = {}
 moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message.size = function(buffer, offset)
   local index = 0
 
-  index = index + moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.size(buffer, offset + index)
+  index = index + moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1731,8 +1731,8 @@ end
 moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Best Prices Message No Md Entries Groups: Struct of 2 fields
-  index, best_prices_message_no_md_entries_groups = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_message_no_md_entries_groups.dissect(buffer, index, packet, parent)
+  -- Best Prices Md Entries Groups: Struct of 2 fields
+  index, best_prices_md_entries_groups = moex_spectra_orderslogincremental_simba_v2_2_0.best_prices_md_entries_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

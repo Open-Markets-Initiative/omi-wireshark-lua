@@ -44,24 +44,22 @@ omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_1 = ProtoField.new("Cur
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.currency_2 = ProtoField.new("Currency 2", "lseg.fxmatching.marketdata.sbe.v1.12.currency2", ftypes.STRING, nil, nil, nil, "Identifies currency used for price")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.day = ProtoField.new("Day", "lseg.fxmatching.marketdata.sbe.v1.12.day", ftypes.UINT8, nil, nil, nil, "DD")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.depth_of_book = ProtoField.new("Depth Of Book", "lseg.fxmatching.marketdata.sbe.v1.12.depthofbook", ftypes.UINT8, nil, nil, nil, "the number of the price levels to be displayed in the Book for the instrument")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_group = ProtoField.new("Full Refresh Group", "lseg.fxmatching.marketdata.sbe.v1.12.fullrefreshgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_groups = ProtoField.new("Full Refresh Groups", "lseg.fxmatching.marketdata.sbe.v1.12.fullrefreshgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.global_seq_num = ProtoField.new("Global Seq Num", "lseg.fxmatching.marketdata.sbe.v1.12.globalseqnum", ftypes.INT32)
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.group_size = ProtoField.new("Group Size", "lseg.fxmatching.marketdata.sbe.v1.12.groupsize", ftypes.STRING, nil, nil, nil, "Repeating group dimensions")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_len = ProtoField.new("Hdr Len", "lseg.fxmatching.marketdata.sbe.v1.12.hdrlen", ftypes.UINT8, nil, nil, nil, "Length of the binary packet header, 20")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hdr_ver = ProtoField.new("Hdr Ver", "lseg.fxmatching.marketdata.sbe.v1.12.hdrver", ftypes.UINT8, nil, nil, nil, "Version of the binary packet header, 1")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.hour = ProtoField.new("Hour", "lseg.fxmatching.marketdata.sbe.v1.12.hour", ftypes.UINT8, nil, nil, nil, "HH")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.inc_refresh_conflation_interval = ProtoField.new("Inc Refresh Conflation Interval", "lseg.fxmatching.marketdata.sbe.v1.12.increfreshconflationinterval", ftypes.STRING, nil, nil, nil, "Instrument list and definition")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_group = ProtoField.new("Incremental Refresh Group", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_groups = ProtoField.new("Incremental Refresh Groups", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_group = ProtoField.new("Incremental Refresh Trades Group", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshtradesgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_groups = ProtoField.new("Incremental Refresh Trades Groups", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshtradesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_msg_seq_num_processed = ProtoField.new("Last Msg Seq Num Processed", "lseg.fxmatching.marketdata.sbe.v1.12.lastmsgseqnumprocessed", ftypes.UINT64, nil, nil, nil, "incremental refresh reference sequence number")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_update_time_utc = ProtoField.new("Last Update Time", "lseg.fxmatching.marketdata.sbe.v1.12.lastupdatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date and Time of the Last Security Definition Add/Modify or Delete for the instrument")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_update_time = ProtoField.new("Last Update Time", "lseg.fxmatching.marketdata.sbe.v1.12.lastupdatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date and Time of the Last Security Definition Add/Modify or Delete for the instrument")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.left_dps = ProtoField.new("Left Dps", "lseg.fxmatching.marketdata.sbe.v1.12.leftdps", ftypes.UINT8, nil, nil, nil, "The maximum number of permitted left decimal places")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group = ProtoField.new("M D Full Refresh No M D Entries Group", "lseg.fxmatching.marketdata.sbe.v1.12.mdfullrefreshnomdentriesgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_groups = ProtoField.new("M D Full Refresh No M D Entries Groups", "lseg.fxmatching.marketdata.sbe.v1.12.mdfullrefreshnomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group = ProtoField.new("M D Incremental Refresh No M D Entries Group", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshnomdentriesgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_groups = ProtoField.new("M D Incremental Refresh No M D Entries Groups", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshnomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group = ProtoField.new("M D Incremental Refresh Trades No M D Entries Group", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshtradesnomdentriesgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_groups = ProtoField.new("M D Incremental Refresh Trades No M D Entries Groups", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshtradesnomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group = ProtoField.new("M D Statistic No M D Entries Group", "lseg.fxmatching.marketdata.sbe.v1.12.mdstatisticnomdentriesgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_groups = ProtoField.new("M D Statistic No M D Entries Groups", "lseg.fxmatching.marketdata.sbe.v1.12.mdstatisticnomdentriesgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_px = ProtoField.new("Md Entry Px", "lseg.fxmatching.marketdata.sbe.v1.12.mdentrypx", ftypes.DOUBLE, nil, nil, nil, "Market Data entry price")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_size = ProtoField.new("Md Entry Size", "lseg.fxmatching.marketdata.sbe.v1.12.mdentrysize", ftypes.INT64, nil, nil, nil, "Market Data entry size")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_entry_type = ProtoField.new("Md Entry Type", "lseg.fxmatching.marketdata.sbe.v1.12.mdentrytype", ftypes.STRING, nil, nil, nil, "Market Data entry type")
@@ -92,6 +90,8 @@ omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sending_time = ProtoField.new("S
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sequence_number = ProtoField.new("Sequence Number", "lseg.fxmatching.marketdata.sbe.v1.12.sequencenumber", ftypes.UINT64, nil, nil, nil, "Instrument sequence number")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.settl_date = ProtoField.new("Settl Date", "lseg.fxmatching.marketdata.sbe.v1.12.settldate", ftypes.STRING, nil, nil, nil, "Instrument list and definition")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.snapshot_conflation_interval = ProtoField.new("Snapshot Conflation Interval", "lseg.fxmatching.marketdata.sbe.v1.12.snapshotconflationinterval", ftypes.STRING, nil, nil, nil, "Instrument list and definition")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_group = ProtoField.new("Statistic Group", "lseg.fxmatching.marketdata.sbe.v1.12.statisticgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_groups = ProtoField.new("Statistic Groups", "lseg.fxmatching.marketdata.sbe.v1.12.statisticgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.symbol = ProtoField.new("Symbol", "lseg.fxmatching.marketdata.sbe.v1.12.symbol", ftypes.STRING, nil, nil, nil, "Instrument Name or Symbol")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.template_id = ProtoField.new("Template Id", "lseg.fxmatching.marketdata.sbe.v1.12.templateid", ftypes.UINT16, nil, nil, nil, "Template ID used to encode the message")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.trade_date = ProtoField.new("Trade Date", "lseg.fxmatching.marketdata.sbe.v1.12.tradedate", ftypes.STRING, nil, nil, nil, "Trade")
@@ -117,10 +117,10 @@ omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic = ProtoField.new("M
 omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.security_definition = ProtoField.new("Security Definition", "lseg.fxmatching.marketdata.sbe.v1.12.securitydefinition", ftypes.STRING, nil, nil, nil, "Instrument list and definition")
 
 -- Lseg FxMatching MarketData Sbe 1.12 Generated Fields
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group_index = ProtoField.new("M D Full Refresh No M D Entries Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.mdfullrefreshnomdentriesgroupindex", ftypes.UINT16)
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group_index = ProtoField.new("M D Incremental Refresh No M D Entries Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshnomdentriesgroupindex", ftypes.UINT16)
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group_index = ProtoField.new("M D Incremental Refresh Trades No M D Entries Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.mdincrementalrefreshtradesnomdentriesgroupindex", ftypes.UINT16)
-omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group_index = ProtoField.new("M D Statistic No M D Entries Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.mdstatisticnomdentriesgroupindex", ftypes.UINT16)
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_group_index = ProtoField.new("Full Refresh Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.fullrefreshgroupindex", ftypes.UINT16)
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_group_index = ProtoField.new("Incremental Refresh Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshgroupindex", ftypes.UINT16)
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_group_index = ProtoField.new("Incremental Refresh Trades Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.incrementalrefreshtradesgroupindex", ftypes.UINT16)
+omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_group_index = ProtoField.new("Statistic Group Index", "lseg.fxmatching.marketdata.sbe.v1.12.statisticgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Lseg FxMatching MarketData Sbe 1.12 Formatting
@@ -144,15 +144,15 @@ local show = {}
 
 -- Lseg FxMatching MarketData Sbe 1.12 Element Dissection Options
 show.headers = true
-show.structs = true
 show.repeating_groups = true
+show.structs = true
 show.application_messages = true
 show.indexes = true
 
 -- Register Lseg FxMatching MarketData Sbe 1.12 Show Options
 omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_lseg_fxmatching_marketdata_sbe_v1_12.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
@@ -768,49 +768,49 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.display = function(value)
     return "Md Entry Type: Trade (2)"
   end
   if value == "4" then
-    return "Md Entry Type: Openingprice (4)"
+    return "Md Entry Type: Opening Price (4)"
   end
   if value == "6" then
-    return "Md Entry Type: Settlementprice (6)"
+    return "Md Entry Type: Settlement Price (6)"
   end
   if value == "7" then
-    return "Md Entry Type: Tradingsessionhighprice (7)"
+    return "Md Entry Type: Trading Session High Price (7)"
   end
   if value == "8" then
-    return "Md Entry Type: Tradingsessionlowprice (8)"
+    return "Md Entry Type: Trading Session Low Price (8)"
   end
   if value == "9" then
-    return "Md Entry Type: Tradingsessionvwap (9)"
+    return "Md Entry Type: Trading Session Vwap (9)"
   end
   if value == "B" then
-    return "Md Entry Type: Tradevolume (B)"
+    return "Md Entry Type: Trade Volume (B)"
   end
   if value == "C" then
-    return "Md Entry Type: Openinterest (C)"
+    return "Md Entry Type: Open Interest (C)"
   end
   if value == "E" then
-    return "Md Entry Type: Impliedbid (E)"
+    return "Md Entry Type: Implied Bid (E)"
   end
   if value == "F" then
-    return "Md Entry Type: Impliedoffer (F)"
+    return "Md Entry Type: Implied Offer (F)"
   end
   if value == "J" then
-    return "Md Entry Type: Emptybook (J)"
+    return "Md Entry Type: Empty Book (J)"
   end
   if value == "N" then
-    return "Md Entry Type: Sessionhighbid (N)"
+    return "Md Entry Type: Session High Bid (N)"
   end
   if value == "O" then
-    return "Md Entry Type: Sessionlowoffer (O)"
+    return "Md Entry Type: Session Low Offer (O)"
   end
   if value == "W" then
-    return "Md Entry Type: Fixingprice (W)"
+    return "Md Entry Type: Fixing Price (W)"
   end
   if value == "e" then
-    return "Md Entry Type: Electronicvolume (e)"
+    return "Md Entry Type: Electronic Volume (e)"
   end
   if value == "g" then
-    return "Md Entry Type: Thresholdlimitsandpricebandvariation (g)"
+    return "Md Entry Type: Threshold Limits And Price Band Variation (g)"
   end
 
   return "Md Entry Type: Unknown("..value..")"
@@ -1628,30 +1628,30 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- M D Statistic No M D Entries Group: Number of entries in Market Data message
+-- Statistic Group: Number of entries in Market Data message
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group = {}
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_group = {}
 
--- Size: M D Statistic No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.size =
+-- Size: Statistic Group
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.size =
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.transact_time.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.no_trades.size
 
--- Display: M D Statistic No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Statistic Group
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Statistic No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields = function(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
+-- Dissect Fields: Statistic Group
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.fields = function(buffer, offset, packet, parent, statistic_group_index)
   local index = offset
 
-  -- Implicit M D Statistic No M D Entries Group Index
-  if m_d_statistic_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group_index, m_d_statistic_no_m_d_entries_group_index)
+  -- Implicit Statistic Group Index
+  if statistic_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_group_index, statistic_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1673,21 +1673,21 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields =
   return index
 end
 
--- Dissect: M D Statistic No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
+-- Dissect: Statistic Group
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.dissect = function(buffer, offset, packet, parent, statistic_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_group, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_group, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.fields(buffer, offset, packet, parent, statistic_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_statistic_no_m_d_entries_group_index)
+    return lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.fields(buffer, offset, packet, parent, statistic_group_index)
   end
 end
 
@@ -1738,30 +1738,30 @@ lseg_fxmatching_marketdata_sbe_v1_12.group_size.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- M D Statistic No M D Entries Groups: NoMDEntries Block
+-- Statistic Groups: NoMDEntries Block
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups = {}
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups = {}
 
--- Calculate size of: M D Statistic No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Statistic Groups
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.group_size.size
 
   -- Calculate field size from count
-  local m_d_statistic_no_m_d_entries_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + m_d_statistic_no_m_d_entries_group_count * 29
+  local statistic_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + statistic_group_count * 29
 
   return index
 end
 
--- Display: M D Statistic No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Statistic Groups
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Statistic No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Statistic Groups
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -1770,29 +1770,29 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.fields 
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: M D Statistic No M D Entries Group
-  for m_d_statistic_no_m_d_entries_group_index = 1, num_in_group do
-    index, m_d_statistic_no_m_d_entries_group = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.dissect(buffer, index, packet, parent, m_d_statistic_no_m_d_entries_group_index)
+  -- Repeating: Statistic Group
+  for statistic_group_index = 1, num_in_group do
+    index, statistic_group = lseg_fxmatching_marketdata_sbe_v1_12.statistic_group.dissect(buffer, index, packet, parent, statistic_group_index)
   end
 
   return index
 end
 
--- Dissect: M D Statistic No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Statistic Groups
+lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_statistic_no_m_d_entries_groups, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.statistic_groups, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1867,7 +1867,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.size = function(buffer, offset
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date.size
 
-  index = index + lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.size(buffer, offset + index)
+  index = index + lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1899,8 +1899,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.fields = function(buffer, offs
   -- Md Statistic End Date: int64
   index, md_statistic_end_date = lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date.dissect(buffer, index, packet, parent)
 
-  -- M D Statistic No M D Entries Groups: Struct of 2 fields
-  index, m_d_statistic_no_m_d_entries_groups = lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Statistic Groups: Struct of 2 fields
+  index, statistic_groups = lseg_fxmatching_marketdata_sbe_v1_12.statistic_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2254,30 +2254,30 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_definition.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- M D Incremental Refresh Trades No M D Entries Group: Number of entries in Market Data message
+-- Incremental Refresh Trades Group: Number of entries in Market Data message
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group = {}
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group = {}
 
--- Size: M D Incremental Refresh Trades No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.size =
+-- Size: Incremental Refresh Trades Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.size =
   lseg_fxmatching_marketdata_sbe_v1_12.transact_time.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.settl_date.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side.size
 
--- Display: M D Incremental Refresh Trades No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Incremental Refresh Trades Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Incremental Refresh Trades No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.fields = function(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+-- Dissect Fields: Incremental Refresh Trades Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.fields = function(buffer, offset, packet, parent, incremental_refresh_trades_group_index)
   local index = offset
 
-  -- Implicit M D Incremental Refresh Trades No M D Entries Group Index
-  if m_d_incremental_refresh_trades_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group_index, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+  -- Implicit Incremental Refresh Trades Group Index
+  if incremental_refresh_trades_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_group_index, incremental_refresh_trades_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2299,49 +2299,49 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   return index
 end
 
--- Dissect: M D Incremental Refresh Trades No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+-- Dissect: Incremental Refresh Trades Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_trades_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_group, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_group, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.fields(buffer, offset, packet, parent, incremental_refresh_trades_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+    return lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.fields(buffer, offset, packet, parent, incremental_refresh_trades_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- M D Incremental Refresh Trades No M D Entries Groups: NoMDEntries Block
+-- Incremental Refresh Trades Groups: NoMDEntries Block
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups = {}
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups = {}
 
--- Calculate size of: M D Incremental Refresh Trades No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Incremental Refresh Trades Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.group_size.size
 
   -- Calculate field size from count
-  local m_d_incremental_refresh_trades_no_m_d_entries_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + m_d_incremental_refresh_trades_no_m_d_entries_group_count * 29
+  local incremental_refresh_trades_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + incremental_refresh_trades_group_count * 29
 
   return index
 end
 
--- Display: M D Incremental Refresh Trades No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Incremental Refresh Trades Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Incremental Refresh Trades No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Incremental Refresh Trades Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -2350,29 +2350,29 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: M D Incremental Refresh Trades No M D Entries Group
-  for m_d_incremental_refresh_trades_no_m_d_entries_group_index = 1, num_in_group do
-    index, m_d_incremental_refresh_trades_no_m_d_entries_group = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group.dissect(buffer, index, packet, parent, m_d_incremental_refresh_trades_no_m_d_entries_group_index)
+  -- Repeating: Incremental Refresh Trades Group
+  for incremental_refresh_trades_group_index = 1, num_in_group do
+    index, incremental_refresh_trades_group = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_group.dissect(buffer, index, packet, parent, incremental_refresh_trades_group_index)
   end
 
   return index
 end
 
--- Dissect: M D Incremental Refresh Trades No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Incremental Refresh Trades Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_trades_no_m_d_entries_groups, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_trades_groups, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2441,7 +2441,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.size = functi
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.size
 
-  index = index + lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.size(buffer, offset + index)
+  index = index + lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2464,8 +2464,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.fields = func
   -- Global Seq Num: GlobalSeqNum
   index, global_seq_num = lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.dissect(buffer, index, packet, parent)
 
-  -- M D Incremental Refresh Trades No M D Entries Groups: Struct of 2 fields
-  index, m_d_incremental_refresh_trades_no_m_d_entries_groups = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Incremental Refresh Trades Groups: Struct of 2 fields
+  index, incremental_refresh_trades_groups = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_trades_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2489,30 +2489,30 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- M D Incremental Refresh No M D Entries Group: Number of entries in Market Data message
+-- Incremental Refresh Group: Number of entries in Market Data message
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group = {}
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group = {}
 
--- Size: M D Incremental Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.size =
+-- Size: Incremental Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.size =
   lseg_fxmatching_marketdata_sbe_v1_12.md_update_action.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.size
 
--- Display: M D Incremental Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Incremental Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Incremental Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.fields = function(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
+-- Dissect Fields: Incremental Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.fields = function(buffer, offset, packet, parent, incremental_refresh_group_index)
   local index = offset
 
-  -- Implicit M D Incremental Refresh No M D Entries Group Index
-  if m_d_incremental_refresh_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group_index, m_d_incremental_refresh_no_m_d_entries_group_index)
+  -- Implicit Incremental Refresh Group Index
+  if incremental_refresh_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_group_index, incremental_refresh_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2534,49 +2534,49 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   return index
 end
 
--- Dissect: M D Incremental Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
+-- Dissect: Incremental Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_group, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_group, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.fields(buffer, offset, packet, parent, incremental_refresh_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
+    return lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.fields(buffer, offset, packet, parent, incremental_refresh_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- M D Incremental Refresh No M D Entries Groups: NoMDEntries Block
+-- Incremental Refresh Groups: NoMDEntries Block
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups = {}
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups = {}
 
--- Calculate size of: M D Incremental Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Incremental Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.group_size.size
 
   -- Calculate field size from count
-  local m_d_incremental_refresh_no_m_d_entries_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + m_d_incremental_refresh_no_m_d_entries_group_count * 19
+  local incremental_refresh_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + incremental_refresh_group_count * 19
 
   return index
 end
 
--- Display: M D Incremental Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Incremental Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Incremental Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Incremental Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -2585,29 +2585,29 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: M D Incremental Refresh No M D Entries Group
-  for m_d_incremental_refresh_no_m_d_entries_group_index = 1, num_in_group do
-    index, m_d_incremental_refresh_no_m_d_entries_group = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group.dissect(buffer, index, packet, parent, m_d_incremental_refresh_no_m_d_entries_group_index)
+  -- Repeating: Incremental Refresh Group
+  for incremental_refresh_group_index = 1, num_in_group do
+    index, incremental_refresh_group = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_group.dissect(buffer, index, packet, parent, incremental_refresh_group_index)
   end
 
   return index
 end
 
--- Dissect: M D Incremental Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Incremental Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_incremental_refresh_no_m_d_entries_groups, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.incremental_refresh_groups, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2628,7 +2628,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.size = function(buff
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.size
 
-  index = index + lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.size(buffer, offset + index)
+  index = index + lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2654,8 +2654,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.fields = function(bu
   -- Global Seq Num: GlobalSeqNum
   index, global_seq_num = lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.dissect(buffer, index, packet, parent)
 
-  -- M D Incremental Refresh No M D Entries Groups: Struct of 2 fields
-  index, m_d_incremental_refresh_no_m_d_entries_groups = lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Incremental Refresh Groups: Struct of 2 fields
+  index, incremental_refresh_groups = lseg_fxmatching_marketdata_sbe_v1_12.incremental_refresh_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2679,29 +2679,29 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- M D Full Refresh No M D Entries Group: Number of entries in Market Data message
+-- Full Refresh Group: Number of entries in Market Data message
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group = {}
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group = {}
 
--- Size: M D Full Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.size =
+-- Size: Full Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.size =
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.size + 
   lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.size
 
--- Display: M D Full Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.display = function(packet, parent, length)
+-- Display: Full Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Full Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.fields = function(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
+-- Dissect Fields: Full Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.fields = function(buffer, offset, packet, parent, full_refresh_group_index)
   local index = offset
 
-  -- Implicit M D Full Refresh No M D Entries Group Index
-  if m_d_full_refresh_no_m_d_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group_index, m_d_full_refresh_no_m_d_entries_group_index)
+  -- Implicit Full Refresh Group Index
+  if full_refresh_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_group_index, full_refresh_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2720,49 +2720,49 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.field
   return index
 end
 
--- Dissect: M D Full Refresh No M D Entries Group
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.dissect = function(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
+-- Dissect: Full Refresh Group
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.dissect = function(buffer, offset, packet, parent, full_refresh_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_group, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_group, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.fields(buffer, offset, packet, parent, full_refresh_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.fields(buffer, offset, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
+    return lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.fields(buffer, offset, packet, parent, full_refresh_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- M D Full Refresh No M D Entries Groups: NoMDEntries Block
+-- Full Refresh Groups: NoMDEntries Block
 
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups = {}
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups = {}
 
--- Calculate size of: M D Full Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Full Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.group_size.size
 
   -- Calculate field size from count
-  local m_d_full_refresh_no_m_d_entries_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + m_d_full_refresh_no_m_d_entries_group_count * 18
+  local full_refresh_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + full_refresh_group_count * 18
 
   return index
 end
 
--- Display: M D Full Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.display = function(packet, parent, length)
+-- Display: Full Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: M D Full Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Full Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -2771,29 +2771,29 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.fiel
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: M D Full Refresh No M D Entries Group
-  for m_d_full_refresh_no_m_d_entries_group_index = 1, num_in_group do
-    index, m_d_full_refresh_no_m_d_entries_group = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.dissect(buffer, index, packet, parent, m_d_full_refresh_no_m_d_entries_group_index)
+  -- Repeating: Full Refresh Group
+  for full_refresh_group_index = 1, num_in_group do
+    index, full_refresh_group = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_group.dissect(buffer, index, packet, parent, full_refresh_group_index)
   end
 
   return index
 end
 
--- Dissect: M D Full Refresh No M D Entries Groups
-lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Full Refresh Groups
+lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.m_d_full_refresh_no_m_d_entries_groups, buffer(offset, 0))
-    local index = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.full_refresh_groups, buffer(offset, 0))
+    local index = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.display(packet, parent, length)
+    local display = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.fields(buffer, offset, packet, parent)
+    return lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2818,7 +2818,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.size = function(buffer, off
 
   index = index + lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.size
 
-  index = index + lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.size(buffer, offset + index)
+  index = index + lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2850,8 +2850,8 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.fields = function(buffer, o
   -- Global Seq Num: GlobalSeqNum
   index, global_seq_num = lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.dissect(buffer, index, packet, parent)
 
-  -- M D Full Refresh No M D Entries Groups: Struct of 2 fields
-  index, m_d_full_refresh_no_m_d_entries_groups = lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.dissect(buffer, index, packet, parent)
+  -- Full Refresh Groups: Struct of 2 fields
+  index, full_refresh_groups = lseg_fxmatching_marketdata_sbe_v1_12.full_refresh_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

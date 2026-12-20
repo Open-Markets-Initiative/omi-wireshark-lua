@@ -55,6 +55,8 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.event_date = ProtoField.new(
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.event_time_utc = ProtoField.new("Event Time", "moex.spectra.optinforeplay.simba.v9.12.0.eventtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time of event")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.event_time = ProtoField.new("Event Time", "moex.spectra.optinforeplay.simba.v9.12.0.eventtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time of event")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.event_type = ProtoField.new("Event Type", "moex.spectra.optinforeplay.simba.v9.12.0.eventtype", ftypes.INT32, nil, nil, nil, "Code to represent the type of event")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_group = ProtoField.new("Events Group", "moex.spectra.optinforeplay.simba.v9.12.0.eventsgroup", ftypes.STRING, nil, nil, nil, "NoEvents")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_groups = ProtoField.new("Events Groups", "moex.spectra.optinforeplay.simba.v9.12.0.eventsgroups", ftypes.STRING, nil, nil, nil, "NoEvents Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.exchange_trading_session_id_int_32_null_optional = ProtoField.new("Exchange Trading Session Id Int 32 Null Optional", "moex.spectra.optinforeplay.simba.v9.12.0.exchangetradingsessionidint32nulloptional", ftypes.INT32, nil, nil, nil, "ExchangeTradingSessionID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.fixed_spot_discount = ProtoField.new("Fixed Spot Discount", "moex.spectra.optinforeplay.simba.v9.12.0.fixedspotdiscount", ftypes.DOUBLE, nil, nil, nil, "FixedSpotDiscount")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.flags = ProtoField.new("Flags", "moex.spectra.optinforeplay.simba.v9.12.0.flags", ftypes.STRING, nil, nil, nil, "FlagsSet bit set")
@@ -68,6 +70,8 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.incremental_packet = ProtoFi
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.initial_margin_on_buy = ProtoField.new("Initial Margin On Buy", "moex.spectra.optinforeplay.simba.v9.12.0.initialmarginonbuy", ftypes.DOUBLE, nil, nil, nil, "InitialMarginOnBuy")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.initial_margin_on_sell = ProtoField.new("Initial Margin On Sell", "moex.spectra.optinforeplay.simba.v9.12.0.initialmarginonsell", ftypes.DOUBLE, nil, nil, nil, "InitialMarginOnSell")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.initial_margin_syntetic = ProtoField.new("Initial Margin Syntetic", "moex.spectra.optinforeplay.simba.v9.12.0.initialmarginsyntetic", ftypes.DOUBLE, nil, nil, nil, "InitialMarginSyntetic")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_group = ProtoField.new("Instr Attrib Group", "moex.spectra.optinforeplay.simba.v9.12.0.instrattribgroup", ftypes.STRING, nil, nil, nil, "NoInstrAttrib")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_groups = ProtoField.new("Instr Attrib Groups", "moex.spectra.optinforeplay.simba.v9.12.0.instrattribgroups", ftypes.STRING, nil, nil, nil, "NoInstrAttrib Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_type = ProtoField.new("Instr Attrib Type", "moex.spectra.optinforeplay.simba.v9.12.0.instrattribtype", ftypes.INT32, nil, nil, nil, "Code to represent the type of instrument attribute")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_value = ProtoField.new("Instr Attrib Value", "moex.spectra.optinforeplay.simba.v9.12.0.instrattribvalue", ftypes.STRING, nil, nil, nil, "Attribute value appropriate to tag 87-InstrAttribType")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.interest_rate_2_risk_down = ProtoField.new("Interest Rate 2 Risk Down", "moex.spectra.optinforeplay.simba.v9.12.0.interestrate2riskdown", ftypes.DOUBLE, nil, nil, nil, "InterestRate2RiskDown")
@@ -79,12 +83,16 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.last_fragment = ProtoField.n
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.leg_ratio_qty = ProtoField.new("Leg Ratio Qty", "moex.spectra.optinforeplay.simba.v9.12.0.legratioqty", ftypes.INT32, nil, nil, nil, "The ratio of quantity for this individual leg relative to the entire multileg security")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.leg_security_id = ProtoField.new("Leg Security Id", "moex.spectra.optinforeplay.simba.v9.12.0.legsecurityid", ftypes.INT32, nil, nil, nil, "Multileg instrument's individual security's SecurityID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.leg_symbol = ProtoField.new("Leg Symbol", "moex.spectra.optinforeplay.simba.v9.12.0.legsymbol", ftypes.STRING, nil, nil, nil, "Multileg instrument's individual security's Symbol")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_group = ProtoField.new("Legs Group", "moex.spectra.optinforeplay.simba.v9.12.0.legsgroup", ftypes.STRING, nil, nil, nil, "NoLegs")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_groups = ProtoField.new("Legs Groups", "moex.spectra.optinforeplay.simba.v9.12.0.legsgroups", ftypes.STRING, nil, nil, nil, "NoLegs Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.low_limit_px = ProtoField.new("Low Limit Px", "moex.spectra.optinforeplay.simba.v9.12.0.lowlimitpx", ftypes.DOUBLE, nil, nil, nil, "LowLimitPx")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.low_limit_px_weekend = ProtoField.new("Low Limit Px Weekend", "moex.spectra.optinforeplay.simba.v9.12.0.lowlimitpxweekend", ftypes.DOUBLE, nil, nil, nil, "LowLimitPxWeekend")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.market_depth = ProtoField.new("Market Depth", "moex.spectra.optinforeplay.simba.v9.12.0.marketdepth", ftypes.UINT32, nil, nil, nil, "Order-book depth")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.market_segment_id = ProtoField.new("Market Segment Id", "moex.spectra.optinforeplay.simba.v9.12.0.marketsegmentid", ftypes.STRING, nil, nil, nil, "MarketSegmentID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_book_type = ProtoField.new("Md Book Type", "moex.spectra.optinforeplay.simba.v9.12.0.mdbooktype", ftypes.UINT32, nil, nil, nil, "Order-book type")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_type = ProtoField.new("Md Feed Type", "moex.spectra.optinforeplay.simba.v9.12.0.mdfeedtype", ftypes.STRING, nil, nil, nil, "Feed type")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_group = ProtoField.new("Md Feed Types Group", "moex.spectra.optinforeplay.simba.v9.12.0.mdfeedtypesgroup", ftypes.STRING, nil, nil, nil, "NoMDFeedTypes")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_groups = ProtoField.new("Md Feed Types Groups", "moex.spectra.optinforeplay.simba.v9.12.0.mdfeedtypesgroups", ftypes.STRING, nil, nil, nil, "NoMDFeedTypes Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.min_price_increment = ProtoField.new("Min Price Increment", "moex.spectra.optinforeplay.simba.v9.12.0.minpriceincrement", ftypes.DOUBLE, nil, nil, nil, "MinPriceIncrement")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.min_price_increment_amount = ProtoField.new("Min Price Increment Amount", "moex.spectra.optinforeplay.simba.v9.12.0.minpriceincrementamount", ftypes.DOUBLE, nil, nil, nil, "MinPriceIncrementAmount")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.min_price_increment_amount_curr = ProtoField.new("Min Price Increment Amount Curr", "moex.spectra.optinforeplay.simba.v9.12.0.minpriceincrementamountcurr", ftypes.DOUBLE, nil, nil, nil, "MinPriceIncrementAmountCurr")
@@ -112,16 +120,6 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.section_id = ProtoField.new(
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.section_id_optional = ProtoField.new("Section Id Optional", "moex.spectra.optinforeplay.simba.v9.12.0.sectionidoptional", ftypes.INT32, nil, nil, nil, "SectionID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_alt_id = ProtoField.new("Security Alt Id", "moex.spectra.optinforeplay.simba.v9.12.0.securityaltid", ftypes.STRING, nil, nil, nil, "SecurityAltID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_alt_id_source = ProtoField.new("Security Alt Id Source", "moex.spectra.optinforeplay.simba.v9.12.0.securityaltidsource", ftypes.STRING, nil, nil, nil, "SecurityAltIDSource")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_group = ProtoField.new("Security Definition Message No Events Group", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoeventsgroup", ftypes.STRING, nil, nil, nil, "NoEvents")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_groups = ProtoField.new("Security Definition Message No Events Groups", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoeventsgroups", ftypes.STRING, nil, nil, nil, "NoEvents Block")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_group = ProtoField.new("Security Definition Message No Instr Attrib Group", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoinstrattribgroup", ftypes.STRING, nil, nil, nil, "NoInstrAttrib")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_groups = ProtoField.new("Security Definition Message No Instr Attrib Groups", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoinstrattribgroups", ftypes.STRING, nil, nil, nil, "NoInstrAttrib Block")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_group = ProtoField.new("Security Definition Message No Legs Group", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenolegsgroup", ftypes.STRING, nil, nil, nil, "NoLegs")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_groups = ProtoField.new("Security Definition Message No Legs Groups", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenolegsgroups", ftypes.STRING, nil, nil, nil, "NoLegs Block")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_group = ProtoField.new("Security Definition Message No Md Feed Types Group", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenomdfeedtypesgroup", ftypes.STRING, nil, nil, nil, "NoMDFeedTypes")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_groups = ProtoField.new("Security Definition Message No Md Feed Types Groups", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenomdfeedtypesgroups", ftypes.STRING, nil, nil, nil, "NoMDFeedTypes Block")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_group = ProtoField.new("Security Definition Message No Underlyings Group", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenounderlyingsgroup", ftypes.STRING, nil, nil, nil, "NoUnderlyings")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_groups = ProtoField.new("Security Definition Message No Underlyings Groups", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenounderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_desc = ProtoField.new("Security Desc", "moex.spectra.optinforeplay.simba.v9.12.0.securitydesc", ftypes.STRING, nil, nil, nil, "SecurityDesc data struct")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_desc_data = ProtoField.new("Security Desc Data", "moex.spectra.optinforeplay.simba.v9.12.0.securitydescdata", ftypes.STRING)
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_desc_length = ProtoField.new("Security Desc Length", "moex.spectra.optinforeplay.simba.v9.12.0.securitydesclength", ftypes.UINT16)
@@ -162,6 +160,8 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlying_future_id = Proto
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlying_qty = ProtoField.new("Underlying Qty", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingqty", ftypes.DOUBLE, nil, nil, nil, "UnderlyingQty")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlying_security_id = ProtoField.new("Underlying Security Id", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingsecurityid", ftypes.INT32, nil, nil, nil, "Futures instrument ID")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying asset code")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_group = ProtoField.new("Underlyings Group", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingsgroup", ftypes.STRING, nil, nil, nil, "NoUnderlyings")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_groups = ProtoField.new("Underlyings Groups", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.unused_bits_1_to_4 = ProtoField.new("Unused Bits 1 To 4", "moex.spectra.optinforeplay.simba.v9.12.0.unusedbits1to4", ftypes.UINT64, nil, base.DEC, 0x000000000000000F, "4 unused bits")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.unused_bits_10_to_18 = ProtoField.new("Unused Bits 10 To 18", "moex.spectra.optinforeplay.simba.v9.12.0.unusedbits10to18", ftypes.UINT64, nil, base.DEC, 0x000000000003FE00, "9 unused bits")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.unused_bits_7_to_8 = ProtoField.new("Unused Bits 7 To 8", "moex.spectra.optinforeplay.simba.v9.12.0.unusedbits7to8", ftypes.UINT64, nil, base.DEC, 0x00000000000000C0, "2 unused bits")
@@ -186,11 +186,11 @@ omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.sequence_reset_message = Pro
 omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.trading_session_status_message = ProtoField.new("Trading Session Status Message", "moex.spectra.optinforeplay.simba.v9.12.0.tradingsessionstatusmessage", ftypes.STRING, nil, nil, nil, "TradingSessionStatusMessage")
 
 -- Moex Spectra OptInfoReplay Simba 9.12.0 Generated Fields
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_group_index = ProtoField.new("Security Definition Message No Events Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoeventsgroupindex", ftypes.UINT16)
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_group_index = ProtoField.new("Security Definition Message No Instr Attrib Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenoinstrattribgroupindex", ftypes.UINT16)
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_group_index = ProtoField.new("Security Definition Message No Legs Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenolegsgroupindex", ftypes.UINT16)
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_group_index = ProtoField.new("Security Definition Message No Md Feed Types Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenomdfeedtypesgroupindex", ftypes.UINT16)
-omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_group_index = ProtoField.new("Security Definition Message No Underlyings Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.securitydefinitionmessagenounderlyingsgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_group_index = ProtoField.new("Events Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.eventsgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_group_index = ProtoField.new("Instr Attrib Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.instrattribgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_group_index = ProtoField.new("Legs Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.legsgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_group_index = ProtoField.new("Md Feed Types Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.mdfeedtypesgroupindex", ftypes.UINT16)
+omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_group_index = ProtoField.new("Underlyings Group Index", "moex.spectra.optinforeplay.simba.v9.12.0.underlyingsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Moex Spectra OptInfoReplay Simba 9.12.0 Formatting
@@ -213,17 +213,17 @@ moex_spectra_optinforeplay_simba_v9_12_0.timestamp_format = 3
 local show = {}
 
 -- Moex Spectra OptInfoReplay Simba 9.12.0 Element Dissection Options
-show.structs = true
-show.headers = true
-show.application_messages = true
 show.repeating_groups = true
+show.headers = true
+show.structs = true
+show.application_messages = true
 show.indexes = true
 
 -- Register Moex Spectra OptInfoReplay Simba 9.12.0 Show Options
-omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_moex_spectra_optinforeplay_simba_v9_12_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -3843,28 +3843,28 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_desc.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Events Group: NoEvents
+-- Events Group: NoEvents
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group = {}
+moex_spectra_optinforeplay_simba_v9_12_0.events_group = {}
 
--- Size: Security Definition Message No Events Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.size =
+-- Size: Events Group
+moex_spectra_optinforeplay_simba_v9_12_0.events_group.size =
   moex_spectra_optinforeplay_simba_v9_12_0.event_type.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.event_date.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.event_time.size
 
--- Display: Security Definition Message No Events Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.display = function(packet, parent, length)
+-- Display: Events Group
+moex_spectra_optinforeplay_simba_v9_12_0.events_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Events Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.fields = function(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
+-- Dissect Fields: Events Group
+moex_spectra_optinforeplay_simba_v9_12_0.events_group.fields = function(buffer, offset, packet, parent, events_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message No Events Group Index
-  if security_definition_message_no_events_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_group_index, security_definition_message_no_events_group_index)
+  -- Implicit Events Group Index
+  if events_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_group_index, events_group_index)
     tree.set_generated(iteration)
   end
 
@@ -3880,21 +3880,21 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_g
   return index
 end
 
--- Dissect: Security Definition Message No Events Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
+-- Dissect: Events Group
+moex_spectra_optinforeplay_simba_v9_12_0.events_group.dissect = function(buffer, offset, packet, parent, events_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_group, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.fields(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_group, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.events_group.fields(buffer, offset, packet, parent, events_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.events_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.fields(buffer, offset, packet, parent, security_definition_message_no_events_group_index)
+    return moex_spectra_optinforeplay_simba_v9_12_0.events_group.fields(buffer, offset, packet, parent, events_group_index)
   end
 end
 
@@ -3945,30 +3945,30 @@ moex_spectra_optinforeplay_simba_v9_12_0.group_size.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Events Groups: NoEvents Block
+-- Events Groups: NoEvents Block
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups = {}
+moex_spectra_optinforeplay_simba_v9_12_0.events_groups = {}
 
--- Calculate size of: Security Definition Message No Events Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.size = function(buffer, offset)
+-- Calculate size of: Events Groups
+moex_spectra_optinforeplay_simba_v9_12_0.events_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.group_size.size
 
   -- Calculate field size from count
-  local security_definition_message_no_events_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_definition_message_no_events_group_count * 16
+  local events_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + events_group_count * 16
 
   return index
 end
 
--- Display: Security Definition Message No Events Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.display = function(packet, parent, length)
+-- Display: Events Groups
+moex_spectra_optinforeplay_simba_v9_12_0.events_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Events Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Events Groups
+moex_spectra_optinforeplay_simba_v9_12_0.events_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -3977,54 +3977,54 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_g
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Definition Message No Events Group
-  for security_definition_message_no_events_group_index = 1, num_in_group_uint_8 do
-    index, security_definition_message_no_events_group = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group.dissect(buffer, index, packet, parent, security_definition_message_no_events_group_index)
+  -- Repeating: Events Group
+  for events_group_index = 1, num_in_group_uint_8 do
+    index, events_group = moex_spectra_optinforeplay_simba_v9_12_0.events_group.dissect(buffer, index, packet, parent, events_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message No Events Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Events Groups
+moex_spectra_optinforeplay_simba_v9_12_0.events_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_events_groups, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.events_groups, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.events_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.events_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinforeplay_simba_v9_12_0.events_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Instr Attrib Group: NoInstrAttrib
+-- Instr Attrib Group: NoInstrAttrib
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group = {}
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group = {}
 
--- Size: Security Definition Message No Instr Attrib Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.size =
+-- Size: Instr Attrib Group
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.size =
   moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_type.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_value.size
 
--- Display: Security Definition Message No Instr Attrib Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.display = function(packet, parent, length)
+-- Display: Instr Attrib Group
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Instr Attrib Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.fields = function(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
+-- Dissect Fields: Instr Attrib Group
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.fields = function(buffer, offset, packet, parent, instr_attrib_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message No Instr Attrib Group Index
-  if security_definition_message_no_instr_attrib_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_group_index, security_definition_message_no_instr_attrib_group_index)
+  -- Implicit Instr Attrib Group Index
+  if instr_attrib_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_group_index, instr_attrib_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4037,49 +4037,49 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_at
   return index
 end
 
--- Dissect: Security Definition Message No Instr Attrib Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
+-- Dissect: Instr Attrib Group
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.dissect = function(buffer, offset, packet, parent, instr_attrib_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_group, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.fields(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_group, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.fields(buffer, offset, packet, parent, instr_attrib_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.fields(buffer, offset, packet, parent, security_definition_message_no_instr_attrib_group_index)
+    return moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.fields(buffer, offset, packet, parent, instr_attrib_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Instr Attrib Groups: NoInstrAttrib Block
+-- Instr Attrib Groups: NoInstrAttrib Block
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups = {}
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups = {}
 
--- Calculate size of: Security Definition Message No Instr Attrib Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.size = function(buffer, offset)
+-- Calculate size of: Instr Attrib Groups
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.group_size.size
 
   -- Calculate field size from count
-  local security_definition_message_no_instr_attrib_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_definition_message_no_instr_attrib_group_count * 35
+  local instr_attrib_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + instr_attrib_group_count * 35
 
   return index
 end
 
--- Display: Security Definition Message No Instr Attrib Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.display = function(packet, parent, length)
+-- Display: Instr Attrib Groups
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Instr Attrib Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Instr Attrib Groups
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -4088,55 +4088,55 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_at
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Definition Message No Instr Attrib Group
-  for security_definition_message_no_instr_attrib_group_index = 1, num_in_group_uint_8 do
-    index, security_definition_message_no_instr_attrib_group = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group.dissect(buffer, index, packet, parent, security_definition_message_no_instr_attrib_group_index)
+  -- Repeating: Instr Attrib Group
+  for instr_attrib_group_index = 1, num_in_group_uint_8 do
+    index, instr_attrib_group = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_group.dissect(buffer, index, packet, parent, instr_attrib_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message No Instr Attrib Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Instr Attrib Groups
+moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_instr_attrib_groups, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.instr_attrib_groups, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Legs Group: NoLegs
+-- Legs Group: NoLegs
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group = {}
+moex_spectra_optinforeplay_simba_v9_12_0.legs_group = {}
 
--- Size: Security Definition Message No Legs Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.size =
+-- Size: Legs Group
+moex_spectra_optinforeplay_simba_v9_12_0.legs_group.size =
   moex_spectra_optinforeplay_simba_v9_12_0.leg_symbol.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.leg_security_id.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.leg_ratio_qty.size
 
--- Display: Security Definition Message No Legs Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.display = function(packet, parent, length)
+-- Display: Legs Group
+moex_spectra_optinforeplay_simba_v9_12_0.legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Legs Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.fields = function(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
+-- Dissect Fields: Legs Group
+moex_spectra_optinforeplay_simba_v9_12_0.legs_group.fields = function(buffer, offset, packet, parent, legs_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message No Legs Group Index
-  if security_definition_message_no_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_group_index, security_definition_message_no_legs_group_index)
+  -- Implicit Legs Group Index
+  if legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_group_index, legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4152,49 +4152,49 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_gro
   return index
 end
 
--- Dissect: Security Definition Message No Legs Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
+-- Dissect: Legs Group
+moex_spectra_optinforeplay_simba_v9_12_0.legs_group.dissect = function(buffer, offset, packet, parent, legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_group, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_group, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_message_no_legs_group_index)
+    return moex_spectra_optinforeplay_simba_v9_12_0.legs_group.fields(buffer, offset, packet, parent, legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Legs Groups: NoLegs Block
+-- Legs Groups: NoLegs Block
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups = {}
+moex_spectra_optinforeplay_simba_v9_12_0.legs_groups = {}
 
--- Calculate size of: Security Definition Message No Legs Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Legs Groups
+moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.group_size.size
 
   -- Calculate field size from count
-  local security_definition_message_no_legs_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_definition_message_no_legs_group_count * 33
+  local legs_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + legs_group_count * 33
 
   return index
 end
 
--- Display: Security Definition Message No Legs Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.display = function(packet, parent, length)
+-- Display: Legs Groups
+moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Legs Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Legs Groups
+moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -4203,56 +4203,56 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_gro
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Definition Message No Legs Group
-  for security_definition_message_no_legs_group_index = 1, num_in_group_uint_8 do
-    index, security_definition_message_no_legs_group = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group.dissect(buffer, index, packet, parent, security_definition_message_no_legs_group_index)
+  -- Repeating: Legs Group
+  for legs_group_index = 1, num_in_group_uint_8 do
+    index, legs_group = moex_spectra_optinforeplay_simba_v9_12_0.legs_group.dissect(buffer, index, packet, parent, legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message No Legs Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Legs Groups
+moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_legs_groups, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.legs_groups, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Underlyings Group: NoUnderlyings
+-- Underlyings Group: NoUnderlyings
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group = {}
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group = {}
 
--- Size: Security Definition Message No Underlyings Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.size =
+-- Size: Underlyings Group
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.size =
   moex_spectra_optinforeplay_simba_v9_12_0.underlying_symbol.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.underlying_board.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.underlying_security_id.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.underlying_future_id.size
 
--- Display: Security Definition Message No Underlyings Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.display = function(packet, parent, length)
+-- Display: Underlyings Group
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Underlyings Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.fields = function(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
+-- Dissect Fields: Underlyings Group
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.fields = function(buffer, offset, packet, parent, underlyings_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message No Underlyings Group Index
-  if security_definition_message_no_underlyings_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_group_index, security_definition_message_no_underlyings_group_index)
+  -- Implicit Underlyings Group Index
+  if underlyings_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_group_index, underlyings_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4271,49 +4271,49 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyi
   return index
 end
 
--- Dissect: Security Definition Message No Underlyings Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
+-- Dissect: Underlyings Group
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.dissect = function(buffer, offset, packet, parent, underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_group, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.fields(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_group, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.fields(buffer, offset, packet, parent, underlyings_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.fields(buffer, offset, packet, parent, security_definition_message_no_underlyings_group_index)
+    return moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.fields(buffer, offset, packet, parent, underlyings_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Underlyings Groups: NoUnderlyings Block
+-- Underlyings Groups: NoUnderlyings Block
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups = {}
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups = {}
 
--- Calculate size of: Security Definition Message No Underlyings Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.size = function(buffer, offset)
+-- Calculate size of: Underlyings Groups
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.group_size.size
 
   -- Calculate field size from count
-  local security_definition_message_no_underlyings_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_definition_message_no_underlyings_group_count * 37
+  local underlyings_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + underlyings_group_count * 37
 
   return index
 end
 
--- Display: Security Definition Message No Underlyings Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.display = function(packet, parent, length)
+-- Display: Underlyings Groups
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Underlyings Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Underlyings Groups
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -4322,55 +4322,55 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyi
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Definition Message No Underlyings Group
-  for security_definition_message_no_underlyings_group_index = 1, num_in_group_uint_8 do
-    index, security_definition_message_no_underlyings_group = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group.dissect(buffer, index, packet, parent, security_definition_message_no_underlyings_group_index)
+  -- Repeating: Underlyings Group
+  for underlyings_group_index = 1, num_in_group_uint_8 do
+    index, underlyings_group = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_group.dissect(buffer, index, packet, parent, underlyings_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message No Underlyings Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Underlyings Groups
+moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_underlyings_groups, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.underlyings_groups, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Md Feed Types Group: NoMDFeedTypes
+-- Md Feed Types Group: NoMDFeedTypes
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group = {}
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group = {}
 
--- Size: Security Definition Message No Md Feed Types Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.size =
+-- Size: Md Feed Types Group
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.size =
   moex_spectra_optinforeplay_simba_v9_12_0.md_feed_type.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.market_depth.size + 
   moex_spectra_optinforeplay_simba_v9_12_0.md_book_type.size
 
--- Display: Security Definition Message No Md Feed Types Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.display = function(packet, parent, length)
+-- Display: Md Feed Types Group
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Md Feed Types Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.fields = function(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
+-- Dissect Fields: Md Feed Types Group
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.fields = function(buffer, offset, packet, parent, md_feed_types_group_index)
   local index = offset
 
-  -- Implicit Security Definition Message No Md Feed Types Group Index
-  if security_definition_message_no_md_feed_types_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_group_index, security_definition_message_no_md_feed_types_group_index)
+  -- Implicit Md Feed Types Group Index
+  if md_feed_types_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_group_index, md_feed_types_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4386,49 +4386,49 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_
   return index
 end
 
--- Dissect: Security Definition Message No Md Feed Types Group
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.dissect = function(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
+-- Dissect: Md Feed Types Group
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.dissect = function(buffer, offset, packet, parent, md_feed_types_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_group, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.fields(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_group, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.fields(buffer, offset, packet, parent, md_feed_types_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.fields(buffer, offset, packet, parent, security_definition_message_no_md_feed_types_group_index)
+    return moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.fields(buffer, offset, packet, parent, md_feed_types_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Message No Md Feed Types Groups: NoMDFeedTypes Block
+-- Md Feed Types Groups: NoMDFeedTypes Block
 
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups = {}
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups = {}
 
--- Calculate size of: Security Definition Message No Md Feed Types Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.size = function(buffer, offset)
+-- Calculate size of: Md Feed Types Groups
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.group_size.size
 
   -- Calculate field size from count
-  local security_definition_message_no_md_feed_types_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_definition_message_no_md_feed_types_group_count * 33
+  local md_feed_types_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + md_feed_types_group_count * 33
 
   return index
 end
 
--- Display: Security Definition Message No Md Feed Types Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.display = function(packet, parent, length)
+-- Display: Md Feed Types Groups
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Message No Md Feed Types Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Feed Types Groups
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -4437,29 +4437,29 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_
   -- Dependency element: Num In Group uint 8
   local num_in_group_uint_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Definition Message No Md Feed Types Group
-  for security_definition_message_no_md_feed_types_group_index = 1, num_in_group_uint_8 do
-    index, security_definition_message_no_md_feed_types_group = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group.dissect(buffer, index, packet, parent, security_definition_message_no_md_feed_types_group_index)
+  -- Repeating: Md Feed Types Group
+  for md_feed_types_group_index = 1, num_in_group_uint_8 do
+    index, md_feed_types_group = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_group.dissect(buffer, index, packet, parent, md_feed_types_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Message No Md Feed Types Groups
-moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Feed Types Groups
+moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.security_definition_message_no_md_feed_types_groups, buffer(offset, 0))
-    local index = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_moex_spectra_optinforeplay_simba_v9_12_0.fields.md_feed_types_groups, buffer(offset, 0))
+    local index = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.display(packet, parent, length)
+    local display = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.fields(buffer, offset, packet, parent)
+    return moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4726,15 +4726,15 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message.size = func
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.clearing_settl_price.size
 
-  index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.size(buffer, offset + index)
 
-  index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.size(buffer, offset + index)
 
-  index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.size(buffer, offset + index)
 
-  index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.size(buffer, offset + index)
 
-  index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.size(buffer, offset + index)
+  index = index + moex_spectra_optinforeplay_simba_v9_12_0.events_groups.size(buffer, offset + index)
 
   index = index + moex_spectra_optinforeplay_simba_v9_12_0.security_desc.size(buffer, offset + index)
 
@@ -4902,20 +4902,20 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message.fields = fu
   -- Clearing Settl Price: Decimal5NULL
   index, clearing_settl_price = moex_spectra_optinforeplay_simba_v9_12_0.clearing_settl_price.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message No Md Feed Types Groups: Struct of 2 fields
-  index, security_definition_message_no_md_feed_types_groups = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups.dissect(buffer, index, packet, parent)
+  -- Md Feed Types Groups: Struct of 2 fields
+  index, md_feed_types_groups = moex_spectra_optinforeplay_simba_v9_12_0.md_feed_types_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message No Underlyings Groups: Struct of 2 fields
-  index, security_definition_message_no_underlyings_groups = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups.dissect(buffer, index, packet, parent)
+  -- Underlyings Groups: Struct of 2 fields
+  index, underlyings_groups = moex_spectra_optinforeplay_simba_v9_12_0.underlyings_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message No Legs Groups: Struct of 2 fields
-  index, security_definition_message_no_legs_groups = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups.dissect(buffer, index, packet, parent)
+  -- Legs Groups: Struct of 2 fields
+  index, legs_groups = moex_spectra_optinforeplay_simba_v9_12_0.legs_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message No Instr Attrib Groups: Struct of 2 fields
-  index, security_definition_message_no_instr_attrib_groups = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups.dissect(buffer, index, packet, parent)
+  -- Instr Attrib Groups: Struct of 2 fields
+  index, instr_attrib_groups = moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Message No Events Groups: Struct of 2 fields
-  index, security_definition_message_no_events_groups = moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups.dissect(buffer, index, packet, parent)
+  -- Events Groups: Struct of 2 fields
+  index, events_groups = moex_spectra_optinforeplay_simba_v9_12_0.events_groups.dissect(buffer, index, packet, parent)
 
   -- Security Desc: Struct of 2 fields
   index, security_desc = moex_spectra_optinforeplay_simba_v9_12_0.security_desc.dissect(buffer, index, packet, parent)

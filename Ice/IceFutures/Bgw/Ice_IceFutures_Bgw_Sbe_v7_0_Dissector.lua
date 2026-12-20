@@ -49,6 +49,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.benchmark_price = ProtoField.new("Benchma
 omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_px = ProtoField.new("Bid Px", "ice.icefutures.bgw.sbe.v7.0.bidpx", ftypes.DOUBLE, nil, nil, nil, "bidPx")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_sz = ProtoField.new("Bid Sz", "ice.icefutures.bgw.sbe.v7.0.bidsz", ftypes.DOUBLE, nil, nil, nil, "bidSz")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_block_type = ProtoField.new("Block Details Block Type", "ice.icefutures.bgw.sbe.v7.0.blockdetailsblocktype", ftypes.UINT8, nil, nil, nil, "blockDetailsBlockType")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_group = ProtoField.new("Block Details Group", "ice.icefutures.bgw.sbe.v7.0.blockdetailsgroup", ftypes.STRING, nil, nil, nil, "noBlockDetails")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_groups = ProtoField.new("Block Details Groups", "ice.icefutures.bgw.sbe.v7.0.blockdetailsgroups", ftypes.STRING, nil, nil, nil, "noBlockDetails Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_min_qty = ProtoField.new("Block Details Min Qty", "ice.icefutures.bgw.sbe.v7.0.blockdetailsminqty", ftypes.DOUBLE, nil, nil, nil, "blockDetailsMinQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_trade_type = ProtoField.new("Block Details Trade Type", "ice.icefutures.bgw.sbe.v7.0.blockdetailstradetype", ftypes.STRING, nil, nil, nil, "blockDetailsTradeType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_length = ProtoField.new("Block Length", "ice.icefutures.bgw.sbe.v7.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
@@ -71,8 +73,14 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.client_id_code = ProtoField.new("Client I
 omi_ice_icefutures_bgw_sbe_v7_0.fields.commodity_deriv_indicator = ProtoField.new("Commodity Deriv Indicator", "ice.icefutures.bgw.sbe.v7.0.commodityderivindicator", ftypes.UINT8, nil, nil, nil, "commodityDerivIndicator")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.contract_multiplier = ProtoField.new("Contract Multiplier", "ice.icefutures.bgw.sbe.v7.0.contractmultiplier", ftypes.INT32, nil, nil, nil, "contractMultiplier")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.contract_size = ProtoField.new("Contract Size", "ice.icefutures.bgw.sbe.v7.0.contractsize", ftypes.INT32, nil, nil, nil, "contractSize")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_i_d_optional = ProtoField.new("Cross I D Optional", "ice.icefutures.bgw.sbe.v7.0.crossidoptional", ftypes.INT64, nil, nil, nil, "crossID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_group = ProtoField.new("Create Strategy Legs Group", "ice.icefutures.bgw.sbe.v7.0.createstrategylegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_groups = ProtoField.new("Create Strategy Legs Groups", "ice.icefutures.bgw.sbe.v7.0.createstrategylegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_id = ProtoField.new("Cross Id", "ice.icefutures.bgw.sbe.v7.0.crossid", ftypes.INT64, nil, nil, nil, "crossID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_id_optional = ProtoField.new("Cross Id Optional", "ice.icefutures.bgw.sbe.v7.0.crossidoptional", ftypes.INT64, nil, nil, nil, "crossID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_group = ProtoField.new("Cross Legs Group", "ice.icefutures.bgw.sbe.v7.0.crosslegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_groups = ProtoField.new("Cross Legs Groups", "ice.icefutures.bgw.sbe.v7.0.crosslegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_group = ProtoField.new("Cross Sides Group", "ice.icefutures.bgw.sbe.v7.0.crosssidesgroup", ftypes.STRING, nil, nil, nil, "noSides")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_groups = ProtoField.new("Cross Sides Groups", "ice.icefutures.bgw.sbe.v7.0.crosssidesgroups", ftypes.STRING, nil, nil, nil, "noSides Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_type = ProtoField.new("Cross Type", "ice.icefutures.bgw.sbe.v7.0.crosstype", ftypes.STRING, nil, nil, nil, "crossType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_type_optional = ProtoField.new("Cross Type Optional", "ice.icefutures.bgw.sbe.v7.0.crosstypeoptional", ftypes.STRING, nil, nil, nil, "crossType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.crossing_order_futures_allowed = ProtoField.new("Crossing Order Futures Allowed", "ice.icefutures.bgw.sbe.v7.0.crossingorderfuturesallowed", ftypes.UINT8, nil, nil, nil, "crossingOrderFuturesAllowed")
@@ -93,8 +101,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.end_date = ProtoField.new("End Date", "ic
 omi_ice_icefutures_bgw_sbe_v7_0.fields.end_seq_no = ProtoField.new("End Seq No", "ice.icefutures.bgw.sbe.v7.0.endseqno", ftypes.UINT32, nil, nil, nil, "endSeqNo")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.exchange_code = ProtoField.new("Exchange Code", "ice.icefutures.bgw.sbe.v7.0.exchangecode", ftypes.INT32, nil, nil, nil, "exchangeCode")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.exchange_silo = ProtoField.new("Exchange Silo", "ice.icefutures.bgw.sbe.v7.0.exchangesilo", ftypes.UINT8, nil, nil, nil, "exchangeSilo")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_i_d_int_64 = ProtoField.new("Exec I D int 64", "ice.icefutures.bgw.sbe.v7.0.execidint64", ftypes.INT64, nil, nil, nil, "execID")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_i_d_order_exec_id = ProtoField.new("Exec I D order Exec Id", "ice.icefutures.bgw.sbe.v7.0.execidorderexecid", ftypes.STRING, nil, nil, nil, "ExecutionReport_NewMessage")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_id_int_64 = ProtoField.new("Exec Id int 64", "ice.icefutures.bgw.sbe.v7.0.execidint64", ftypes.INT64, nil, nil, nil, "execID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_id_order_exec_id = ProtoField.new("Exec Id order Exec Id", "ice.icefutures.bgw.sbe.v7.0.execidorderexecid", ftypes.STRING, nil, nil, nil, "ExecutionReport_NewMessage")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_inst = ProtoField.new("Exec Inst", "ice.icefutures.bgw.sbe.v7.0.execinst", ftypes.STRING, nil, nil, nil, "execInst")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_ref_id = ProtoField.new("Exec Ref Id", "ice.icefutures.bgw.sbe.v7.0.execrefid", ftypes.INT64, nil, nil, nil, "execRefID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_restatement_reason = ProtoField.new("Exec Restatement Reason", "ice.icefutures.bgw.sbe.v7.0.execrestatementreason", ftypes.UINT8, nil, nil, nil, "execRestatementReason")
@@ -124,16 +132,16 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_id = ProtoField.new("Hub Id", "ice.ic
 omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_name = ProtoField.new("Hub Name", "ice.icefutures.bgw.sbe.v7.0.hubname", ftypes.STRING, nil, nil, nil, "hubName data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_name_data = ProtoField.new("Hub Name Data", "ice.icefutures.bgw.sbe.v7.0.hubnamedata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_name_length = ProtoField.new("Hub Name Length", "ice.icefutures.bgw.sbe.v7.0.hubnamelength", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_group = ProtoField.new("I P Report Message No Users Group", "ice.icefutures.bgw.sbe.v7.0.ipreportmessagenousersgroup", ftypes.STRING, nil, nil, nil, "noUsers")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_groups = ProtoField.new("I P Report Message No Users Groups", "ice.icefutures.bgw.sbe.v7.0.ipreportmessagenousersgroups", ftypes.STRING, nil, nil, nil, "noUsers Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_group = ProtoField.new("I P Request Message No Users Group", "ice.icefutures.bgw.sbe.v7.0.iprequestmessagenousersgroup", ftypes.STRING, nil, nil, nil, "noUsers")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_groups = ProtoField.new("I P Request Message No Users Groups", "ice.icefutures.bgw.sbe.v7.0.iprequestmessagenousersgroups", ftypes.STRING, nil, nil, nil, "noUsers Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.implied_type = ProtoField.new("Implied Type", "ice.icefutures.bgw.sbe.v7.0.impliedtype", ftypes.STRING, nil, nil, nil, "impliedType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_price = ProtoField.new("Increment Price", "ice.icefutures.bgw.sbe.v7.0.incrementprice", ftypes.DOUBLE, nil, nil, nil, "incrementPrice")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_qty = ProtoField.new("Increment Qty", "ice.icefutures.bgw.sbe.v7.0.incrementqty", ftypes.DOUBLE, nil, nil, nil, "incrementQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.initial_margin = ProtoField.new("Initial Margin", "ice.icefutures.bgw.sbe.v7.0.initialmargin", ftypes.INT32, nil, nil, nil, "initialMargin")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.investment_decision = ProtoField.new("Investment Decision", "ice.icefutures.bgw.sbe.v7.0.investmentdecision", ftypes.INT64, nil, nil, nil, "investmentDecision")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_address = ProtoField.new("Ip Address", "ice.icefutures.bgw.sbe.v7.0.ipaddress", ftypes.STRING, nil, nil, nil, "ipAddress")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_group = ProtoField.new("Ip Report Users Group", "ice.icefutures.bgw.sbe.v7.0.ipreportusersgroup", ftypes.STRING, nil, nil, nil, "noUsers")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_groups = ProtoField.new("Ip Report Users Groups", "ice.icefutures.bgw.sbe.v7.0.ipreportusersgroups", ftypes.STRING, nil, nil, nil, "noUsers Block")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_group = ProtoField.new("Ip Request Users Group", "ice.icefutures.bgw.sbe.v7.0.iprequestusersgroup", ftypes.STRING, nil, nil, nil, "noUsers")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_groups = ProtoField.new("Ip Request Users Groups", "ice.icefutures.bgw.sbe.v7.0.iprequestusersgroups", ftypes.STRING, nil, nil, nil, "noUsers Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_session_token = ProtoField.new("Ip Session Token", "ice.icefutures.bgw.sbe.v7.0.ipsessiontoken", ftypes.STRING, nil, nil, nil, "ipSessionToken")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.is_dividend_adjusted = ProtoField.new("Is Dividend Adjusted", "ice.icefutures.bgw.sbe.v7.0.isdividendadjusted", ftypes.UINT8, nil, nil, nil, "isDividendAdjusted")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.last_par_px = ProtoField.new("Last Par Px", "ice.icefutures.bgw.sbe.v7.0.lastparpx", ftypes.DOUBLE, nil, nil, nil, "lastParPx")
@@ -168,15 +176,11 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier = ProtoField.new("Lot
 omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier_optional = ProtoField.new("Lot Size Multiplier Optional", "ice.icefutures.bgw.sbe.v7.0.lotsizemultiplieroptional", ftypes.DOUBLE, nil, nil, nil, "lotSizeMultiplier")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.manual_order_indicator = ProtoField.new("Manual Order Indicator", "ice.icefutures.bgw.sbe.v7.0.manualorderindicator", ftypes.UINT8, nil, nil, nil, "manualOrderIndicator")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.market_transparency_type = ProtoField.new("Market Transparency Type", "ice.icefutures.bgw.sbe.v7.0.markettransparencytype", ftypes.UINT8, nil, nil, nil, "marketTransparencyType")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_i_d_optional = ProtoField.new("Market Type I D Optional", "ice.icefutures.bgw.sbe.v7.0.markettypeidoptional", ftypes.INT32, nil, nil, nil, "marketTypeID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_id = ProtoField.new("Market Type Id", "ice.icefutures.bgw.sbe.v7.0.markettypeid", ftypes.INT32, nil, nil, nil, "marketTypeID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_id_optional = ProtoField.new("Market Type Id Optional", "ice.icefutures.bgw.sbe.v7.0.markettypeidoptional", ftypes.INT32, nil, nil, nil, "marketTypeID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "ice.icefutures.bgw.sbe.v7.0.masscancelrejectreason", ftypes.UINT8, nil, nil, nil, "massCancelRejectReason")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_request_type = ProtoField.new("Mass Cancel Request Type", "ice.icefutures.bgw.sbe.v7.0.masscancelrequesttype", ftypes.UINT8, nil, nil, nil, "massCancelRequestType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_response = ProtoField.new("Mass Cancel Response", "ice.icefutures.bgw.sbe.v7.0.masscancelresponse", ftypes.UINT8, nil, nil, nil, "massCancelResponse")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_group = ProtoField.new("Mass Quote Report Message No Quote Sets Group", "ice.icefutures.bgw.sbe.v7.0.massquotereportmessagenoquotesetsgroup", ftypes.STRING, nil, nil, nil, "noQuoteSets")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_groups = ProtoField.new("Mass Quote Report Message No Quote Sets Groups", "ice.icefutures.bgw.sbe.v7.0.massquotereportmessagenoquotesetsgroups", ftypes.STRING, nil, nil, nil, "noQuoteSets Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_group = ProtoField.new("Mass Quote Request Message No Quote Sets Group", "ice.icefutures.bgw.sbe.v7.0.massquoterequestmessagenoquotesetsgroup", ftypes.STRING, nil, nil, nil, "noQuoteSets")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_groups = ProtoField.new("Mass Quote Request Message No Quote Sets Groups", "ice.icefutures.bgw.sbe.v7.0.massquoterequestmessagenoquotesetsgroups", ftypes.STRING, nil, nil, nil, "noQuoteSets Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quotes_allowed = ProtoField.new("Mass Quotes Allowed", "ice.icefutures.bgw.sbe.v7.0.massquotesallowed", ftypes.UINT8, nil, nil, nil, "massQuotesAllowed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.maturity_date = ProtoField.new("Maturity Date", "ice.icefutures.bgw.sbe.v7.0.maturitydate", ftypes.UINT16, nil, nil, nil, "maturityDate")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.max_price = ProtoField.new("Max Price", "ice.icefutures.bgw.sbe.v7.0.maxprice", ftypes.DOUBLE, nil, nil, nil, "maxPrice")
@@ -191,10 +195,6 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_id = ProtoField.new("Mifid Id", "ic
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market = ProtoField.new("Mifid Regulated Market", "ice.icefutures.bgw.sbe.v7.0.mifidregulatedmarket", ftypes.UINT8, nil, nil, nil, "mifidRegulatedMarket")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market_optional = ProtoField.new("Mifid Regulated Market Optional", "ice.icefutures.bgw.sbe.v7.0.mifidregulatedmarketoptional", ftypes.UINT8, nil, nil, nil, "mifidRegulatedMarket")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.min_price = ProtoField.new("Min Price", "ice.icefutures.bgw.sbe.v7.0.minprice", ftypes.DOUBLE, nil, nil, nil, "minPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_group = ProtoField.new("New Order Cross Request Message No Legs Group", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenolegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_groups = ProtoField.new("New Order Cross Request Message No Legs Groups", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenolegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_group = ProtoField.new("New Order Cross Request Message No Sides Group", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenosidesgroup", ftypes.STRING, nil, nil, nil, "noSides")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_groups = ProtoField.new("New Order Cross Request Message No Sides Groups", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenosidesgroups", ftypes.STRING, nil, nil, nil, "noSides Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.new_seq_no = ProtoField.new("New Seq No", "ice.icefutures.bgw.sbe.v7.0.newseqno", ftypes.UINT32, nil, nil, nil, "newSeqNo")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.no_leg_executions = ProtoField.new("No Leg Executions", "ice.icefutures.bgw.sbe.v7.0.nolegexecutions", ftypes.INT16, nil, nil, nil, "noLegExecutions")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.no_rpts = ProtoField.new("No Rpts", "ice.icefutures.bgw.sbe.v7.0.norpts", ftypes.INT32, nil, nil, nil, "noRpts")
@@ -213,10 +213,10 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty_optional = Pro
 omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_px = ProtoField.new("Offer Px", "ice.icefutures.bgw.sbe.v7.0.offerpx", ftypes.DOUBLE, nil, nil, nil, "offerPx")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_sz = ProtoField.new("Offer Sz", "ice.icefutures.bgw.sbe.v7.0.offersz", ftypes.DOUBLE, nil, nil, nil, "offerSz")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_comp_id = ProtoField.new("On Behalf Of Comp Id", "ice.icefutures.bgw.sbe.v7.0.onbehalfofcompid", ftypes.STRING, nil, nil, nil, "onBehalfOfCompId")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_i_d_optional = ProtoField.new("On Behalf Of Location I D Optional", "ice.icefutures.bgw.sbe.v7.0.onbehalfoflocationidoptional", ftypes.STRING, nil, nil, nil, "onBehalfOfLocationID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_id = ProtoField.new("On Behalf Of Location Id", "ice.icefutures.bgw.sbe.v7.0.onbehalfoflocationid", ftypes.STRING, nil, nil, nil, "onBehalfOfLocationID")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_i_d_optional = ProtoField.new("On Behalf Of Sub I D Optional", "ice.icefutures.bgw.sbe.v7.0.onbehalfofsubidoptional", ftypes.STRING, nil, nil, nil, "onBehalfOfSubID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_id_optional = ProtoField.new("On Behalf Of Location Id Optional", "ice.icefutures.bgw.sbe.v7.0.onbehalfoflocationidoptional", ftypes.STRING, nil, nil, nil, "onBehalfOfLocationID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_id = ProtoField.new("On Behalf Of Sub Id", "ice.icefutures.bgw.sbe.v7.0.onbehalfofsubid", ftypes.STRING, nil, nil, nil, "onBehalfOfSubID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_id_optional = ProtoField.new("On Behalf Of Sub Id Optional", "ice.icefutures.bgw.sbe.v7.0.onbehalfofsubidoptional", ftypes.STRING, nil, nil, nil, "onBehalfOfSubID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.options_allowed = ProtoField.new("Options Allowed", "ice.icefutures.bgw.sbe.v7.0.optionsallowed", ftypes.UINT8, nil, nil, nil, "optionsAllowed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type = ProtoField.new("Ord Type", "ice.icefutures.bgw.sbe.v7.0.ordtype", ftypes.UINT8, nil, nil, nil, "ordType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type_optional = ProtoField.new("Ord Type Optional", "ice.icefutures.bgw.sbe.v7.0.ordtypeoptional", ftypes.UINT8, nil, nil, nil, "ordType")
@@ -226,8 +226,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty = ProtoField.new("Order Qty", "
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty_optional = ProtoField.new("Order Qty Optional", "ice.icefutures.bgw.sbe.v7.0.orderqtyoptional", ftypes.DOUBLE, nil, nil, nil, "orderQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_state = ProtoField.new("Order State", "ice.icefutures.bgw.sbe.v7.0.orderstate", ftypes.UINT8, nil, nil, nil, "orderState")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_status = ProtoField.new("Order Status", "ice.icefutures.bgw.sbe.v7.0.orderstatus", ftypes.UINT8, nil, nil, nil, "orderStatus")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_i_d_optional = ProtoField.new("Orig Cl Ord I D Optional", "ice.icefutures.bgw.sbe.v7.0.origclordidoptional", ftypes.INT64, nil, nil, nil, "origClOrdID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_id = ProtoField.new("Orig Cl Ord Id", "ice.icefutures.bgw.sbe.v7.0.origclordid", ftypes.INT64, nil, nil, nil, "origClOrdID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_id_optional = ProtoField.new("Orig Cl Ord Id Optional", "ice.icefutures.bgw.sbe.v7.0.origclordidoptional", ftypes.INT64, nil, nil, nil, "origClOrdID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_order_id = ProtoField.new("Orig Order Id", "ice.icefutures.bgw.sbe.v7.0.origorderid", ftypes.STRING, nil, nil, nil, "ExecutionReport_NewMessage")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.original_creation_timestamp = ProtoField.new("Original Creation Timestamp", "ice.icefutures.bgw.sbe.v7.0.originalcreationtimestamp", ftypes.UINT64, nil, nil, nil, "originalCreationTimestamp")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.original_system_id = ProtoField.new("Original System Id", "ice.icefutures.bgw.sbe.v7.0.originalsystemid", ftypes.INT64, nil, nil, nil, "originalSystemID")
@@ -255,17 +255,17 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.product_desc_length = ProtoField.new("Pro
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_group = ProtoField.new("Product Group", "ice.icefutures.bgw.sbe.v7.0.productgroup", ftypes.STRING, nil, nil, nil, "productGroup data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_group_data = ProtoField.new("Product Group Data", "ice.icefutures.bgw.sbe.v7.0.productgroupdata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_group_length = ProtoField.new("Product Group Length", "ice.icefutures.bgw.sbe.v7.0.productgrouplength", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.product_i_d_optional = ProtoField.new("Product I D Optional", "ice.icefutures.bgw.sbe.v7.0.productidoptional", ftypes.INT32, nil, nil, nil, "productID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_id = ProtoField.new("Product Id", "ice.icefutures.bgw.sbe.v7.0.productid", ftypes.INT32, nil, nil, nil, "productID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.product_id_optional = ProtoField.new("Product Id Optional", "ice.icefutures.bgw.sbe.v7.0.productidoptional", ftypes.INT32, nil, nil, nil, "productID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_name = ProtoField.new("Product Name", "ice.icefutures.bgw.sbe.v7.0.productname", ftypes.STRING, nil, nil, nil, "productName data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_name_data = ProtoField.new("Product Name Data", "ice.icefutures.bgw.sbe.v7.0.productnamedata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_name_length = ProtoField.new("Product Name Length", "ice.icefutures.bgw.sbe.v7.0.productnamelength", ftypes.UINT16)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.product_type = ProtoField.new("Product Type", "ice.icefutures.bgw.sbe.v7.0.producttype", ftypes.STRING, nil, nil, nil, "productType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.put_or_call = ProtoField.new("Put Or Call", "ice.icefutures.bgw.sbe.v7.0.putorcall", ftypes.UINT8, nil, nil, nil, "putOrCall")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_ack_status = ProtoField.new("Quote Ack Status", "ice.icefutures.bgw.sbe.v7.0.quoteackstatus", ftypes.UINT16, nil, nil, nil, "quoteAckStatus")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_group = ProtoField.new("Quote Cancel Request Message No Quote Entries Group", "ice.icefutures.bgw.sbe.v7.0.quotecancelrequestmessagenoquoteentriesgroup", ftypes.STRING, nil, nil, nil, "noQuoteEntries")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_groups = ProtoField.new("Quote Cancel Request Message No Quote Entries Groups", "ice.icefutures.bgw.sbe.v7.0.quotecancelrequestmessagenoquoteentriesgroups", ftypes.STRING, nil, nil, nil, "noQuoteEntries Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_type = ProtoField.new("Quote Cancel Type", "ice.icefutures.bgw.sbe.v7.0.quotecanceltype", ftypes.UINT8, nil, nil, nil, "quoteCancelType")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_group = ProtoField.new("Quote Entries Group", "ice.icefutures.bgw.sbe.v7.0.quoteentriesgroup", ftypes.STRING, nil, nil, nil, "noQuoteEntries")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_groups = ProtoField.new("Quote Entries Groups", "ice.icefutures.bgw.sbe.v7.0.quoteentriesgroups", ftypes.STRING, nil, nil, nil, "noQuoteEntries Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_exchange_code = ProtoField.new("Quote Entry Exchange Code", "ice.icefutures.bgw.sbe.v7.0.quoteentryexchangecode", ftypes.INT32, nil, nil, nil, "quoteEntryExchangeCode")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_id = ProtoField.new("Quote Entry Id", "ice.icefutures.bgw.sbe.v7.0.quoteentryid", ftypes.INT32, nil, nil, nil, "quoteEntryID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_reject_reason = ProtoField.new("Quote Entry Reject Reason", "ice.icefutures.bgw.sbe.v7.0.quoteentryrejectreason", ftypes.UINT8, nil, nil, nil, "quoteEntryRejectReason")
@@ -278,6 +278,12 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.ref_sequence_id = ProtoField.new("Ref Seq
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ref_sprd_product_id = ProtoField.new("Ref Sprd Product Id", "ice.icefutures.bgw.sbe.v7.0.refsprdproductid", ftypes.INT32, nil, nil, nil, "refSprdProductID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.reject_reason = ProtoField.new("Reject Reason", "ice.icefutures.bgw.sbe.v7.0.rejectreason", ftypes.UINT8, nil, nil, nil, "rejectReason")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.reject_response_to = ProtoField.new("Reject Response To", "ice.icefutures.bgw.sbe.v7.0.rejectresponseto", ftypes.UINT8, nil, nil, nil, "rejectResponseTo")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_group = ProtoField.new("Report Quote Sets Group", "ice.icefutures.bgw.sbe.v7.0.reportquotesetsgroup", ftypes.STRING, nil, nil, nil, "noQuoteSets")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_groups = ProtoField.new("Report Quote Sets Groups", "ice.icefutures.bgw.sbe.v7.0.reportquotesetsgroups", ftypes.STRING, nil, nil, nil, "noQuoteSets Block")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_group = ProtoField.new("Report Strategy Legs Group", "ice.icefutures.bgw.sbe.v7.0.reportstrategylegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_groups = ProtoField.new("Report Strategy Legs Groups", "ice.icefutures.bgw.sbe.v7.0.reportstrategylegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_group = ProtoField.new("Request Quote Sets Group", "ice.icefutures.bgw.sbe.v7.0.requestquotesetsgroup", ftypes.STRING, nil, nil, nil, "noQuoteSets")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_groups = ProtoField.new("Request Quote Sets Groups", "ice.icefutures.bgw.sbe.v7.0.requestquotesetsgroups", ftypes.STRING, nil, nil, nil, "noQuoteSets Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.reserved_3_to_8 = ProtoField.new("Reserved 3 To 8", "ice.icefutures.bgw.sbe.v7.0.reserved3to8", ftypes.UINT8, nil, base.DEC, 0xFC, "6 reserved bits")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.reserved_bits = ProtoField.new("Reserved Bits", "ice.icefutures.bgw.sbe.v7.0.reservedbits", ftypes.UINT8, nil, base.DEC, 0xFC, "Bits reserved for future use")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.rfc_status = ProtoField.new("Rfc Status", "ice.icefutures.bgw.sbe.v7.0.rfcstatus", ftypes.UINT8, nil, nil, nil, "rfcStatus")
@@ -291,19 +297,9 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_last_trade_date = ProtoField.new("
 omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_tick_value = ProtoField.new("Screen Tick Value", "ice.icefutures.bgw.sbe.v7.0.screentickvalue", ftypes.DOUBLE, nil, nil, nil, "screenTickValue")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.secondary_exec_id = ProtoField.new("Secondary Exec Id", "ice.icefutures.bgw.sbe.v7.0.secondaryexecid", ftypes.INT64, nil, nil, nil, "secondaryExecID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id = ProtoField.new("Security Alt Id", "ice.icefutures.bgw.sbe.v7.0.securityaltid", ftypes.STRING, nil, nil, nil, "ISIN of equity related market if securityAltIDSource is 4 or as required by MiFID if securityAltIDSource is U4")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_group = ProtoField.new("Security Alt Id Group", "ice.icefutures.bgw.sbe.v7.0.securityaltidgroup", ftypes.STRING, nil, nil, nil, "noSecurityAltID")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_groups = ProtoField.new("Security Alt Id Groups", "ice.icefutures.bgw.sbe.v7.0.securityaltidgroups", ftypes.STRING, nil, nil, nil, "noSecurityAltID Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_source = ProtoField.new("Security Alt Id Source", "ice.icefutures.bgw.sbe.v7.0.securityaltidsource", ftypes.STRING, nil, nil, nil, "securityAltIDSource")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_group = ProtoField.new("Security Definition Report Message No Block Details Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenoblockdetailsgroup", ftypes.STRING, nil, nil, nil, "noBlockDetails")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_groups = ProtoField.new("Security Definition Report Message No Block Details Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenoblockdetailsgroups", ftypes.STRING, nil, nil, nil, "noBlockDetails Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_group = ProtoField.new("Security Definition Report Message No Security Alt I D Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenosecurityaltidgroup", ftypes.STRING, nil, nil, nil, "noSecurityAltID")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_groups = ProtoField.new("Security Definition Report Message No Security Alt I D Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenosecurityaltidgroups", ftypes.STRING, nil, nil, nil, "noSecurityAltID Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_group = ProtoField.new("Security Definition Report Strategy Message No Block Details Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenoblockdetailsgroup", ftypes.STRING, nil, nil, nil, "noBlockDetails")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_groups = ProtoField.new("Security Definition Report Strategy Message No Block Details Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenoblockdetailsgroups", ftypes.STRING, nil, nil, nil, "noBlockDetails Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_group = ProtoField.new("Security Definition Report Strategy Message No Legs Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenolegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_groups = ProtoField.new("Security Definition Report Strategy Message No Legs Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenolegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_group = ProtoField.new("Security Definition Report Strategy Message No Security Alt I D Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenosecurityaltidgroup", ftypes.STRING, nil, nil, nil, "noSecurityAltID")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_groups = ProtoField.new("Security Definition Report Strategy Message No Security Alt I D Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenosecurityaltidgroups", ftypes.STRING, nil, nil, nil, "noSecurityAltID Block")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_group = ProtoField.new("Security Definition Request Create Strategy Message No Legs Group", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionrequestcreatestrategymessagenolegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_groups = ProtoField.new("Security Definition Request Create Strategy Message No Legs Groups", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionrequestcreatestrategymessagenolegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_desc = ProtoField.new("Security Desc", "ice.icefutures.bgw.sbe.v7.0.securitydesc", ftypes.STRING, nil, nil, nil, "securityDesc data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_desc_data = ProtoField.new("Security Desc Data", "ice.icefutures.bgw.sbe.v7.0.securitydescdata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_desc_length = ProtoField.new("Security Desc Length", "ice.icefutures.bgw.sbe.v7.0.securitydesclength", ftypes.UINT16)
@@ -443,19 +439,17 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.trader_logout_report_message = ProtoField
 omi_ice_icefutures_bgw_sbe_v7_0.fields.trader_logout_request_message = ProtoField.new("Trader Logout Request Message", "ice.icefutures.bgw.sbe.v7.0.traderlogoutrequestmessage", ftypes.STRING, nil, nil, nil, "TraderLogoutRequestMessage")
 
 -- Ice IceFutures Bgw Sbe 7.0 Generated Fields
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_group_index = ProtoField.new("I P Report Message No Users Group Index", "ice.icefutures.bgw.sbe.v7.0.ipreportmessagenousersgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_group_index = ProtoField.new("I P Request Message No Users Group Index", "ice.icefutures.bgw.sbe.v7.0.iprequestmessagenousersgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_group_index = ProtoField.new("Mass Quote Report Message No Quote Sets Group Index", "ice.icefutures.bgw.sbe.v7.0.massquotereportmessagenoquotesetsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_group_index = ProtoField.new("Mass Quote Request Message No Quote Sets Group Index", "ice.icefutures.bgw.sbe.v7.0.massquoterequestmessagenoquotesetsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_group_index = ProtoField.new("New Order Cross Request Message No Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenolegsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_group_index = ProtoField.new("New Order Cross Request Message No Sides Group Index", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenosidesgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_group_index = ProtoField.new("Quote Cancel Request Message No Quote Entries Group Index", "ice.icefutures.bgw.sbe.v7.0.quotecancelrequestmessagenoquoteentriesgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_group_index = ProtoField.new("Security Definition Report Message No Block Details Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenoblockdetailsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_group_index = ProtoField.new("Security Definition Report Message No Security Alt I D Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportmessagenosecurityaltidgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_group_index = ProtoField.new("Security Definition Report Strategy Message No Block Details Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenoblockdetailsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_group_index = ProtoField.new("Security Definition Report Strategy Message No Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenolegsgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_group_index = ProtoField.new("Security Definition Report Strategy Message No Security Alt I D Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionreportstrategymessagenosecurityaltidgroupindex", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_group_index = ProtoField.new("Security Definition Request Create Strategy Message No Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.securitydefinitionrequestcreatestrategymessagenolegsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_group_index = ProtoField.new("Block Details Group Index", "ice.icefutures.bgw.sbe.v7.0.blockdetailsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_group_index = ProtoField.new("Create Strategy Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.createstrategylegsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_group_index = ProtoField.new("Cross Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.crosslegsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_group_index = ProtoField.new("Cross Sides Group Index", "ice.icefutures.bgw.sbe.v7.0.crosssidesgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_group_index = ProtoField.new("Ip Report Users Group Index", "ice.icefutures.bgw.sbe.v7.0.ipreportusersgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_group_index = ProtoField.new("Ip Request Users Group Index", "ice.icefutures.bgw.sbe.v7.0.iprequestusersgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_group_index = ProtoField.new("Quote Entries Group Index", "ice.icefutures.bgw.sbe.v7.0.quoteentriesgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_group_index = ProtoField.new("Report Quote Sets Group Index", "ice.icefutures.bgw.sbe.v7.0.reportquotesetsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_group_index = ProtoField.new("Report Strategy Legs Group Index", "ice.icefutures.bgw.sbe.v7.0.reportstrategylegsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_group_index = ProtoField.new("Request Quote Sets Group Index", "ice.icefutures.bgw.sbe.v7.0.requestquotesetsgroupindex", ftypes.UINT16)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_group_index = ProtoField.new("Security Alt Id Group Index", "ice.icefutures.bgw.sbe.v7.0.securityaltidgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -486,19 +480,19 @@ ice_icefutures_bgw_sbe_v7_0.timestamp_format = 3
 local show = {}
 
 -- Ice IceFutures Bgw Sbe 7.0 Element Dissection Options
+show.repeating_groups = true
+show.headers = true
 show.application_messages = true
 show.structs = true
 show.session_messages = true
-show.repeating_groups = true
-show.headers = true
 show.indexes = true
 
 -- Register Ice IceFutures Bgw Sbe 7.0 Show Options
+omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
-omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
-omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_ice_icefutures_bgw_sbe_v7_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_ice_icefutures_bgw_sbe_v7_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -1794,39 +1788,6 @@ ice_icefutures_bgw_sbe_v7_0.contract_size.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Cross I D Optional: crossID
-
-ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional = {}
-
--- Size: Cross I D Optional
-ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size = 8
-
--- Parse: Cross I D Optional
-ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.parse = TvbRange.le_int64
-
--- Display: Cross I D Optional
-ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
-    return "Cross I D Optional: No Value"
-  end
-
-  return "Cross I D Optional: "..value
-end
-
--- Dissect: Cross I D Optional
-ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size
-  local range = buffer(offset, length)
-  local value = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.parse(range)
-  local display = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_i_d_optional, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Cross Id
 
 ice_icefutures_bgw_sbe_v7_0.cross_id = {}
@@ -1850,6 +1811,39 @@ ice_icefutures_bgw_sbe_v7_0.cross_id.dissect = function(buffer, offset, packet, 
   local display = ice_icefutures_bgw_sbe_v7_0.cross_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Cross Id Optional: crossID
+
+ice_icefutures_bgw_sbe_v7_0.cross_id_optional = {}
+
+-- Size: Cross Id Optional
+ice_icefutures_bgw_sbe_v7_0.cross_id_optional.size = 8
+
+-- Parse: Cross Id Optional
+ice_icefutures_bgw_sbe_v7_0.cross_id_optional.parse = TvbRange.le_int64
+
+-- Display: Cross Id Optional
+ice_icefutures_bgw_sbe_v7_0.cross_id_optional.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Cross Id Optional: No Value"
+  end
+
+  return "Cross Id Optional: "..value
+end
+
+-- Dissect: Cross Id Optional
+ice_icefutures_bgw_sbe_v7_0.cross_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.cross_id_optional.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_bgw_sbe_v7_0.cross_id_optional.parse(range)
+  local display = ice_icefutures_bgw_sbe_v7_0.cross_id_optional.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -2512,29 +2506,29 @@ ice_icefutures_bgw_sbe_v7_0.exchange_silo.dissect = function(buffer, offset, pac
 end
 
 -----------------------------------------------------------------------
--- Exec I D int 64: execID
+-- Exec Id int 64: execID
 
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64 = {}
+ice_icefutures_bgw_sbe_v7_0.exec_id_int_64 = {}
 
--- Size: Exec I D int 64
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.size = 8
+-- Size: Exec Id int 64
+ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.size = 8
 
--- Parse: Exec I D int 64
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.parse = TvbRange.le_int64
+-- Parse: Exec Id int 64
+ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.parse = TvbRange.le_int64
 
--- Display: Exec I D int 64
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.display = function(value)
-  return "Exec I D int 64: "..value
+-- Display: Exec Id int 64
+ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.display = function(value)
+  return "Exec Id int 64: "..value
 end
 
--- Dissect: Exec I D int 64
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.size
+-- Dissect: Exec Id int 64
+ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.size
   local range = buffer(offset, length)
-  local value = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.parse(range)
-  local display = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.display(value, buffer, offset, packet, parent)
+  local value = ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.parse(range)
+  local display = ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_i_d_int_64, range, value, display)
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_id_int_64, range, value, display)
 
   return offset + length, value
 end
@@ -4728,39 +4722,6 @@ ice_icefutures_bgw_sbe_v7_0.market_transparency_type.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Market Type I D Optional: marketTypeID
-
-ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional = {}
-
--- Size: Market Type I D Optional
-ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size = 4
-
--- Parse: Market Type I D Optional
-ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.parse = TvbRange.le_int
-
--- Display: Market Type I D Optional
-ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.display = function(value)
-  -- Check if field has value
-  if value == -2147483648 then
-    return "Market Type I D Optional: No Value"
-  end
-
-  return "Market Type I D Optional: "..value
-end
-
--- Dissect: Market Type I D Optional
-ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size
-  local range = buffer(offset, length)
-  local value = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.parse(range)
-  local display = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_i_d_optional, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Market Type Id
 
 ice_icefutures_bgw_sbe_v7_0.market_type_id = {}
@@ -4784,6 +4745,39 @@ ice_icefutures_bgw_sbe_v7_0.market_type_id.dissect = function(buffer, offset, pa
   local display = ice_icefutures_bgw_sbe_v7_0.market_type_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Market Type Id Optional: marketTypeID
+
+ice_icefutures_bgw_sbe_v7_0.market_type_id_optional = {}
+
+-- Size: Market Type Id Optional
+ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.size = 4
+
+-- Parse: Market Type Id Optional
+ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.parse = TvbRange.le_int
+
+-- Display: Market Type Id Optional
+ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Market Type Id Optional: No Value"
+  end
+
+  return "Market Type Id Optional: "..value
+end
+
+-- Dissect: Market Type Id Optional
+ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.parse(range)
+  local display = ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -5932,52 +5926,6 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- On Behalf Of Location I D Optional: onBehalfOfLocationID
-
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional = {}
-
--- Size: On Behalf Of Location I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.size = 41
-
--- Display: On Behalf Of Location I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "On Behalf Of Location I D Optional: No Value"
-  end
-
-  return "On Behalf Of Location I D Optional: "..value
-end
-
--- Dissect: On Behalf Of Location I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.size
-  local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
-  local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "On Behalf Of Location I D Optional: No Value"
-  end
-
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_i_d_optional, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- On Behalf Of Location Id
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id = {}
@@ -6019,26 +5967,26 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- On Behalf Of Sub I D Optional: onBehalfOfSubID
+-- On Behalf Of Location Id Optional: onBehalfOfLocationID
 
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional = {}
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional = {}
 
--- Size: On Behalf Of Sub I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.size = 41
+-- Size: On Behalf Of Location Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.size = 41
 
--- Display: On Behalf Of Sub I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.display = function(value)
+-- Display: On Behalf Of Location Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.display = function(value)
   -- Check if field has value
   if value == nil or value == '' then
-    return "On Behalf Of Sub I D Optional: No Value"
+    return "On Behalf Of Location Id Optional: No Value"
   end
 
-  return "On Behalf Of Sub I D Optional: "..value
+  return "On Behalf Of Location Id Optional: "..value
 end
 
--- Dissect: On Behalf Of Sub I D Optional
-ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.size
+-- Dissect: On Behalf Of Location Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.size
   local range = buffer(offset, length)
 
   -- parse last octet
@@ -6052,14 +6000,14 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect = function(buf
     value = range:string()
   end
 
-  local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.display(value, buffer, offset, packet, parent)
+  local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a null character
   if range:range(0, 1):uint() == 0 then
-    display = "On Behalf Of Sub I D Optional: No Value"
+    display = "On Behalf Of Location Id Optional: No Value"
   end
 
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_i_d_optional, range, value, display)
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -6101,6 +6049,52 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id.dissect = function(buffer, offse
   local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- On Behalf Of Sub Id Optional: onBehalfOfSubID
+
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional = {}
+
+-- Size: On Behalf Of Sub Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.size = 41
+
+-- Display: On Behalf Of Sub Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "On Behalf Of Sub Id Optional: No Value"
+  end
+
+  return "On Behalf Of Sub Id Optional: "..value
+end
+
+-- Dissect: On Behalf Of Sub Id Optional
+ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "On Behalf Of Sub Id Optional: No Value"
+  end
+
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -6426,39 +6420,6 @@ ice_icefutures_bgw_sbe_v7_0.order_status.dissect = function(buffer, offset, pack
 end
 
 -----------------------------------------------------------------------
--- Orig Cl Ord I D Optional: origClOrdID
-
-ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional = {}
-
--- Size: Orig Cl Ord I D Optional
-ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size = 8
-
--- Parse: Orig Cl Ord I D Optional
-ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.parse = TvbRange.le_int64
-
--- Display: Orig Cl Ord I D Optional
-ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
-    return "Orig Cl Ord I D Optional: No Value"
-  end
-
-  return "Orig Cl Ord I D Optional: "..value
-end
-
--- Dissect: Orig Cl Ord I D Optional
-ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size
-  local range = buffer(offset, length)
-  local value = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.parse(range)
-  local display = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_i_d_optional, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Orig Cl Ord Id
 
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id = {}
@@ -6482,6 +6443,39 @@ ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.dissect = function(buffer, offset, pa
   local display = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Orig Cl Ord Id Optional: origClOrdID
+
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional = {}
+
+-- Size: Orig Cl Ord Id Optional
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.size = 8
+
+-- Parse: Orig Cl Ord Id Optional
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.parse = TvbRange.le_int64
+
+-- Display: Orig Cl Ord Id Optional
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Orig Cl Ord Id Optional: No Value"
+  end
+
+  return "Orig Cl Ord Id Optional: "..value
+end
+
+-- Dissect: Orig Cl Ord Id Optional
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.parse(range)
+  local display = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -7081,39 +7075,6 @@ ice_icefutures_bgw_sbe_v7_0.product_group_length.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Product I D Optional: productID
-
-ice_icefutures_bgw_sbe_v7_0.product_i_d_optional = {}
-
--- Size: Product I D Optional
-ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size = 4
-
--- Parse: Product I D Optional
-ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.parse = TvbRange.le_int
-
--- Display: Product I D Optional
-ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.display = function(value)
-  -- Check if field has value
-  if value == -2147483648 then
-    return "Product I D Optional: No Value"
-  end
-
-  return "Product I D Optional: "..value
-end
-
--- Dissect: Product I D Optional
-ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size
-  local range = buffer(offset, length)
-  local value = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.parse(range)
-  local display = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.product_i_d_optional, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Product Id
 
 ice_icefutures_bgw_sbe_v7_0.product_id = {}
@@ -7137,6 +7098,39 @@ ice_icefutures_bgw_sbe_v7_0.product_id.dissect = function(buffer, offset, packet
   local display = ice_icefutures_bgw_sbe_v7_0.product_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.product_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Product Id Optional: productID
+
+ice_icefutures_bgw_sbe_v7_0.product_id_optional = {}
+
+-- Size: Product Id Optional
+ice_icefutures_bgw_sbe_v7_0.product_id_optional.size = 4
+
+-- Parse: Product Id Optional
+ice_icefutures_bgw_sbe_v7_0.product_id_optional.parse = TvbRange.le_int
+
+-- Display: Product Id Optional
+ice_icefutures_bgw_sbe_v7_0.product_id_optional.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Product Id Optional: No Value"
+  end
+
+  return "Product Id Optional: "..value
+end
+
+-- Dissect: Product Id Optional
+ice_icefutures_bgw_sbe_v7_0.product_id_optional.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_bgw_sbe_v7_0.product_id_optional.size
+  local range = buffer(offset, length)
+  local value = ice_icefutures_bgw_sbe_v7_0.product_id_optional.parse(range)
+  local display = ice_icefutures_bgw_sbe_v7_0.product_id_optional.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.product_id_optional, range, value, display)
 
   return offset + length, value
 end
@@ -10799,12 +10793,12 @@ ice_icefutures_bgw_sbe_v7_0.resend_request_message.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Report Message No Quote Sets Group: noQuoteSets
+-- Report Quote Sets Group: noQuoteSets
 
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group = {}
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group = {}
 
--- Size: Mass Quote Report Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.size =
+-- Size: Report Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.size =
   ice_icefutures_bgw_sbe_v7_0.quote_set_id.size + 
   ice_icefutures_bgw_sbe_v7_0.underlying_symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.quote_entry_id.size + 
@@ -10813,18 +10807,18 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.size =
   ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.size + 
   ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason_text.size
 
--- Display: Mass Quote Report Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.display = function(packet, parent, length)
+-- Display: Report Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Report Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.fields = function(buffer, offset, packet, parent, mass_quote_report_message_no_quote_sets_group_index)
+-- Dissect Fields: Report Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.fields = function(buffer, offset, packet, parent, report_quote_sets_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Report Message No Quote Sets Group Index
-  if mass_quote_report_message_no_quote_sets_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_group_index, mass_quote_report_message_no_quote_sets_group_index)
+  -- Implicit Report Quote Sets Group Index
+  if report_quote_sets_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_group_index, report_quote_sets_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10852,21 +10846,21 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.fields
   return index
 end
 
--- Dissect: Mass Quote Report Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.dissect = function(buffer, offset, packet, parent, mass_quote_report_message_no_quote_sets_group_index)
+-- Dissect: Report Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.dissect = function(buffer, offset, packet, parent, report_quote_sets_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.fields(buffer, offset, packet, parent, mass_quote_report_message_no_quote_sets_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.fields(buffer, offset, packet, parent, report_quote_sets_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.fields(buffer, offset, packet, parent, mass_quote_report_message_no_quote_sets_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.fields(buffer, offset, packet, parent, report_quote_sets_group_index)
   end
 end
 
@@ -10917,30 +10911,30 @@ ice_icefutures_bgw_sbe_v7_0.group_size_encoding.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Report Message No Quote Sets Groups: noQuoteSets Block
+-- Report Quote Sets Groups: noQuoteSets Block
 
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups = {}
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups = {}
 
--- Calculate size of: Mass Quote Report Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.size = function(buffer, offset)
+-- Calculate size of: Report Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_report_message_no_quote_sets_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_report_message_no_quote_sets_group_count * 121
+  local report_quote_sets_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + report_quote_sets_group_count * 121
 
   return index
 end
 
--- Display: Mass Quote Report Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.display = function(packet, parent, length)
+-- Display: Report Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Report Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Report Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -10949,29 +10943,29 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.field
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Report Message No Quote Sets Group
-  for mass_quote_report_message_no_quote_sets_group_index = 1, num_in_group do
-    index, mass_quote_report_message_no_quote_sets_group = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.dissect(buffer, index, packet, parent, mass_quote_report_message_no_quote_sets_group_index)
+  -- Repeating: Report Quote Sets Group
+  for report_quote_sets_group_index = 1, num_in_group do
+    index, report_quote_sets_group = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_group.dissect(buffer, index, packet, parent, report_quote_sets_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Report Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Report Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_report_message_no_quote_sets_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_quote_sets_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -11002,7 +10996,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message.size = function(buffer, of
 
   index = index + ice_icefutures_bgw_sbe_v7_0.text.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.size(buffer, offset + index)
 
   return index
 end
@@ -11043,8 +11037,8 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message.fields = function(buffer, 
   -- Text: string100NULL
   index, text = ice_icefutures_bgw_sbe_v7_0.text.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Report Message No Quote Sets Groups: Struct of 2 fields
-  index, mass_quote_report_message_no_quote_sets_groups = ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.dissect(buffer, index, packet, parent)
+  -- Report Quote Sets Groups: Struct of 2 fields
+  index, report_quote_sets_groups = ice_icefutures_bgw_sbe_v7_0.report_quote_sets_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -11078,7 +11072,7 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_report_message.size =
   ice_icefutures_bgw_sbe_v7_0.symbol_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.transact_time.size + 
-  ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.size + 
   ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.size + 
   ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.size + 
@@ -11106,8 +11100,8 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_report_message.fields = function(b
   -- Transact Time: UTCTimestamp
   index, transact_time = ice_icefutures_bgw_sbe_v7_0.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Market Type I D Optional: int32NULL
-  index, market_type_i_d_optional = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Market Type Id Optional: int32NULL
+  index, market_type_id_optional = ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.dissect(buffer, index, packet, parent)
 
   -- Mass Cancel Request Type: MassCancelRequestTypeEnum
   index, mass_cancel_request_type = ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.dissect(buffer, index, packet, parent)
@@ -11394,7 +11388,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message = {}
 -- Size: Execution Report Trade Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type.size + 
@@ -11419,7 +11413,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.size =
   ice_icefutures_bgw_sbe_v7_0.last_par_px.size + 
   ice_icefutures_bgw_sbe_v7_0.delivery_start_date.size + 
   ice_icefutures_bgw_sbe_v7_0.delivery_end_date.size + 
-  ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.cross_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.cross_type_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.waiver_indicator.size + 
   ice_icefutures_bgw_sbe_v7_0.trade_type.size
@@ -11436,8 +11430,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.fields = function(buf
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D int 64: int64
-  index, exec_i_d_int_64 = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.dissect(buffer, index, packet, parent)
+  -- Exec Id int 64: int64
+  index, exec_id_int_64 = ice_icefutures_bgw_sbe_v7_0.exec_id_int_64.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -11511,8 +11505,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.fields = function(buf
   -- Delivery End Date: UTCTimestampNULL
   index, delivery_end_date = ice_icefutures_bgw_sbe_v7_0.delivery_end_date.dissect(buffer, index, packet, parent)
 
-  -- Cross I D Optional: int64NULL
-  index, cross_i_d_optional = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Cross Id Optional: int64NULL
+  index, cross_id_optional = ice_icefutures_bgw_sbe_v7_0.cross_id_optional.dissect(buffer, index, packet, parent)
 
   -- Cross Type Optional: CrossTypeEnumNULL
   index, cross_type_optional = ice_icefutures_bgw_sbe_v7_0.cross_type_optional.dissect(buffer, index, packet, parent)
@@ -11545,23 +11539,23 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Exec I D order Exec Id: ExecutionReport_NewMessage
+-- Exec Id order Exec Id: ExecutionReport_NewMessage
 
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id = {}
+ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id = {}
 
--- Size: Exec I D order Exec Id
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size =
+-- Size: Exec Id order Exec Id
+ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size =
   ice_icefutures_bgw_sbe_v7_0.system_id.size + 
   ice_icefutures_bgw_sbe_v7_0.system_sequence_id.size + 
   ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.size
 
--- Display: Exec I D order Exec Id
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.display = function(packet, parent, length)
+-- Display: Exec Id order Exec Id
+ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Exec I D order Exec Id
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Exec Id order Exec Id
+ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- System Id: int64
@@ -11576,21 +11570,21 @@ ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.fields = function(buffer, off
   return index
 end
 
--- Dissect: Exec I D order Exec Id
-ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Exec Id order Exec Id
+ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_i_d_order_exec_id, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_id_order_exec_id, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -11602,7 +11596,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message = {}
 -- Size: Execution Report Snapshot Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type.size + 
@@ -11640,8 +11634,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.size =
   ice_icefutures_bgw_sbe_v7_0.memo.size + 
   ice_icefutures_bgw_sbe_v7_0.allocation_account.size + 
   ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.size + 
-  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.size
+  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.size
 
 -- Display: Execution Report Snapshot Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.display = function(packet, parent, length)
@@ -11655,8 +11649,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.fields = function(
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D order Exec Id: Struct of 3 fields
-  index, exec_i_d_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect(buffer, index, packet, parent)
+  -- Exec Id order Exec Id: Struct of 3 fields
+  index, exec_id_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -11769,11 +11763,11 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.fields = function(
   -- On Behalf Of Comp Id: string41NULL
   index, on_behalf_of_comp_id = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.dissect(buffer, index, packet, parent)
 
-  -- On Behalf Of Sub I D Optional: string41NULL
-  index, on_behalf_of_sub_i_d_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect(buffer, index, packet, parent)
+  -- On Behalf Of Sub Id Optional: string41NULL
+  index, on_behalf_of_sub_id_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.dissect(buffer, index, packet, parent)
 
-  -- On Behalf Of Location I D Optional: string41NULL
-  index, on_behalf_of_location_i_d_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.dissect(buffer, index, packet, parent)
+  -- On Behalf Of Location Id Optional: string41NULL
+  index, on_behalf_of_location_id_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id_optional.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -11804,13 +11798,13 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message = {}
 -- Size: Execution Report Reject Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.side.size + 
   ice_icefutures_bgw_sbe_v7_0.orig_order_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.order_status.size + 
   ice_icefutures_bgw_sbe_v7_0.reject_response_to.size + 
   ice_icefutures_bgw_sbe_v7_0.reject_reason.size + 
@@ -11830,8 +11824,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message.fields = function(bu
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D order Exec Id: Struct of 3 fields
-  index, exec_i_d_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect(buffer, index, packet, parent)
+  -- Exec Id order Exec Id: Struct of 3 fields
+  index, exec_id_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -11848,8 +11842,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message.fields = function(bu
   -- Orig Order Id: Struct of 2 fields
   index, orig_order_id = ice_icefutures_bgw_sbe_v7_0.orig_order_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord I D Optional: int64NULL
-  index, orig_cl_ord_i_d_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Orig Cl Ord Id Optional: int64NULL
+  index, orig_cl_ord_id_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.dissect(buffer, index, packet, parent)
 
   -- Order Status: OrderStatusEnumNULL
   index, order_status = ice_icefutures_bgw_sbe_v7_0.order_status.dissect(buffer, index, packet, parent)
@@ -11898,17 +11892,17 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message = {}
 -- Size: Execution Report Cancel Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type.size + 
   ice_icefutures_bgw_sbe_v7_0.side.size + 
   ice_icefutures_bgw_sbe_v7_0.orig_order_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.size + 
   ice_icefutures_bgw_sbe_v7_0.exchange_code.size + 
   ice_icefutures_bgw_sbe_v7_0.cancel_reason.size + 
-  ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.cross_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.text.size
 
 -- Display: Execution Report Cancel Message
@@ -11923,8 +11917,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message.fields = function(bu
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D order Exec Id: Struct of 3 fields
-  index, exec_i_d_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect(buffer, index, packet, parent)
+  -- Exec Id order Exec Id: Struct of 3 fields
+  index, exec_id_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -11941,8 +11935,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message.fields = function(bu
   -- Orig Order Id: Struct of 2 fields
   index, orig_order_id = ice_icefutures_bgw_sbe_v7_0.orig_order_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord I D Optional: int64NULL
-  index, orig_cl_ord_i_d_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Orig Cl Ord Id Optional: int64NULL
+  index, orig_cl_ord_id_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.dissect(buffer, index, packet, parent)
 
   -- Me Acceptance Time: UTCTimestamp
   index, me_acceptance_time = ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.dissect(buffer, index, packet, parent)
@@ -11953,8 +11947,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message.fields = function(bu
   -- Cancel Reason: CancelReasonEnumNULL
   index, cancel_reason = ice_icefutures_bgw_sbe_v7_0.cancel_reason.dissect(buffer, index, packet, parent)
 
-  -- Cross I D Optional: int64NULL
-  index, cross_i_d_optional = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Cross Id Optional: int64NULL
+  index, cross_id_optional = ice_icefutures_bgw_sbe_v7_0.cross_id_optional.dissect(buffer, index, packet, parent)
 
   -- Text: string100NULL
   index, text = ice_icefutures_bgw_sbe_v7_0.text.dissect(buffer, index, packet, parent)
@@ -12043,13 +12037,13 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message = {}
 -- Size: Execution Report Modify Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type.size + 
   ice_icefutures_bgw_sbe_v7_0.side.size + 
   ice_icefutures_bgw_sbe_v7_0.orig_order_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.leaves_qty.size + 
   ice_icefutures_bgw_sbe_v7_0.cum_qty.size + 
   ice_icefutures_bgw_sbe_v7_0.price_optional.size + 
@@ -12074,8 +12068,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message.fields = function(bu
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D order Exec Id: Struct of 3 fields
-  index, exec_i_d_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect(buffer, index, packet, parent)
+  -- Exec Id order Exec Id: Struct of 3 fields
+  index, exec_id_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -12092,8 +12086,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message.fields = function(bu
   -- Orig Order Id: Struct of 2 fields
   index, orig_order_id = ice_icefutures_bgw_sbe_v7_0.orig_order_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord I D Optional: int64NULL
-  index, orig_cl_ord_i_d_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Orig Cl Ord Id Optional: int64NULL
+  index, orig_cl_ord_id_optional = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id_optional.dissect(buffer, index, packet, parent)
 
   -- Leaves Qty: Decimal9
   index, leaves_qty = ice_icefutures_bgw_sbe_v7_0.leaves_qty.dissect(buffer, index, packet, parent)
@@ -12157,7 +12151,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_new_message = {}
 -- Size: Execution Report New Message
 ice_icefutures_bgw_sbe_v7_0.execution_report_new_message.size =
   ice_icefutures_bgw_sbe_v7_0.originator_user_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.size + 
+  ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.ord_type.size + 
@@ -12182,8 +12176,8 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_new_message.fields = function(buffe
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Exec I D order Exec Id: Struct of 3 fields
-  index, exec_i_d_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect(buffer, index, packet, parent)
+  -- Exec Id order Exec Id: Struct of 3 fields
+  index, exec_id_order_exec_id = ice_icefutures_bgw_sbe_v7_0.exec_id_order_exec_id.dissect(buffer, index, packet, parent)
 
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
@@ -12251,7 +12245,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_flex_message.size
   ice_icefutures_bgw_sbe_v7_0.market_type_id.size + 
   ice_icefutures_bgw_sbe_v7_0.security_type.size + 
   ice_icefutures_bgw_sbe_v7_0.maturity_date.size + 
-  ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.product_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.strike_price.size
 
@@ -12279,8 +12273,8 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_flex_message.fiel
   -- Maturity Date: UTCDateOnlyNULL
   index, maturity_date = ice_icefutures_bgw_sbe_v7_0.maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Product I D Optional: int32NULL
-  index, product_i_d_optional = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Product Id Optional: int32NULL
+  index, product_id_optional = ice_icefutures_bgw_sbe_v7_0.product_id_optional.dissect(buffer, index, packet, parent)
 
   -- Symbol Optional: int32NULL
   index, symbol_optional = ice_icefutures_bgw_sbe_v7_0.symbol_optional.dissect(buffer, index, packet, parent)
@@ -12310,12 +12304,12 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_flex_message.diss
 end
 
 -----------------------------------------------------------------------
--- Security Definition Request Create Strategy Message No Legs Group: noLegs
+-- Create Strategy Legs Group: noLegs
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group = {}
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group = {}
 
--- Size: Security Definition Request Create Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.size =
+-- Size: Create Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.size =
   ice_icefutures_bgw_sbe_v7_0.leg_symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_security_type.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_side.size + 
@@ -12324,18 +12318,18 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_
   ice_icefutures_bgw_sbe_v7_0.leg_price.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_option_delta.size
 
--- Display: Security Definition Request Create Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.display = function(packet, parent, length)
+-- Display: Create Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Request Create Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.fields = function(buffer, offset, packet, parent, security_definition_request_create_strategy_message_no_legs_group_index)
+-- Dissect Fields: Create Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.fields = function(buffer, offset, packet, parent, create_strategy_legs_group_index)
   local index = offset
 
-  -- Implicit Security Definition Request Create Strategy Message No Legs Group Index
-  if security_definition_request_create_strategy_message_no_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_group_index, security_definition_request_create_strategy_message_no_legs_group_index)
+  -- Implicit Create Strategy Legs Group Index
+  if create_strategy_legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_group_index, create_strategy_legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12363,49 +12357,49 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_
   return index
 end
 
--- Dissect: Security Definition Request Create Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.dissect = function(buffer, offset, packet, parent, security_definition_request_create_strategy_message_no_legs_group_index)
+-- Dissect: Create Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.dissect = function(buffer, offset, packet, parent, create_strategy_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_request_create_strategy_message_no_legs_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.fields(buffer, offset, packet, parent, create_strategy_legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_request_create_strategy_message_no_legs_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.fields(buffer, offset, packet, parent, create_strategy_legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Request Create Strategy Message No Legs Groups: noLegs Block
+-- Create Strategy Legs Groups: noLegs Block
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups = {}
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups = {}
 
--- Calculate size of: Security Definition Request Create Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Create Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_request_create_strategy_message_no_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_request_create_strategy_message_no_legs_group_count * 22
+  local create_strategy_legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + create_strategy_legs_group_count * 22
 
   return index
 end
 
--- Display: Security Definition Request Create Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.display = function(packet, parent, length)
+-- Display: Create Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Request Create Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Create Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -12414,29 +12408,29 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Security Definition Request Create Strategy Message No Legs Group
-  for security_definition_request_create_strategy_message_no_legs_group_index = 1, num_in_group do
-    index, security_definition_request_create_strategy_message_no_legs_group = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group.dissect(buffer, index, packet, parent, security_definition_request_create_strategy_message_no_legs_group_index)
+  -- Repeating: Create Strategy Legs Group
+  for create_strategy_legs_group_index = 1, num_in_group do
+    index, create_strategy_legs_group = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_group.dissect(buffer, index, packet, parent, create_strategy_legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Request Create Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Create Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strategy_message_no_legs_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.create_strategy_legs_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12458,7 +12452,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
 
   index = index + ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size
+  index = index + ice_icefutures_bgw_sbe_v7_0.product_id_optional.size
 
   index = index + ice_icefutures_bgw_sbe_v7_0.start_date.size
 
@@ -12466,7 +12460,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
 
   index = index + ice_icefutures_bgw_sbe_v7_0.security_type.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -12492,8 +12486,8 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
   -- Security Sub Type Optional: int16NULL
   index, security_sub_type_optional = ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.dissect(buffer, index, packet, parent)
 
-  -- Product I D Optional: int32NULL
-  index, product_i_d_optional = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Product Id Optional: int32NULL
+  index, product_id_optional = ice_icefutures_bgw_sbe_v7_0.product_id_optional.dissect(buffer, index, packet, parent)
 
   -- Start Date: UTCDateOnlyNULL
   index, start_date = ice_icefutures_bgw_sbe_v7_0.start_date.dissect(buffer, index, packet, parent)
@@ -12504,8 +12498,8 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
   -- Security Type: SecurityTypeEnum
   index, security_type = ice_icefutures_bgw_sbe_v7_0.security_type.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Request Create Strategy Message No Legs Groups: Struct of 2 fields
-  index, security_definition_request_create_strategy_message_no_legs_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups.dissect(buffer, index, packet, parent)
+  -- Create Strategy Legs Groups: Struct of 2 fields
+  index, create_strategy_legs_groups = ice_icefutures_bgw_sbe_v7_0.create_strategy_legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -12529,28 +12523,28 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
 end
 
 -----------------------------------------------------------------------
--- Quote Cancel Request Message No Quote Entries Group: noQuoteEntries
+-- Quote Entries Group: noQuoteEntries
 
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group = {}
+ice_icefutures_bgw_sbe_v7_0.quote_entries_group = {}
 
--- Size: Quote Cancel Request Message No Quote Entries Group
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.size =
+-- Size: Quote Entries Group
+ice_icefutures_bgw_sbe_v7_0.quote_entries_group.size =
   ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.underlying_security_id.size + 
   ice_icefutures_bgw_sbe_v7_0.underlying_product.size
 
--- Display: Quote Cancel Request Message No Quote Entries Group
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.display = function(packet, parent, length)
+-- Display: Quote Entries Group
+ice_icefutures_bgw_sbe_v7_0.quote_entries_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Quote Cancel Request Message No Quote Entries Group
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.fields = function(buffer, offset, packet, parent, quote_cancel_request_message_no_quote_entries_group_index)
+-- Dissect Fields: Quote Entries Group
+ice_icefutures_bgw_sbe_v7_0.quote_entries_group.fields = function(buffer, offset, packet, parent, quote_entries_group_index)
   local index = offset
 
-  -- Implicit Quote Cancel Request Message No Quote Entries Group Index
-  if quote_cancel_request_message_no_quote_entries_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_group_index, quote_cancel_request_message_no_quote_entries_group_index)
+  -- Implicit Quote Entries Group Index
+  if quote_entries_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_group_index, quote_entries_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12566,49 +12560,49 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.
   return index
 end
 
--- Dissect: Quote Cancel Request Message No Quote Entries Group
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.dissect = function(buffer, offset, packet, parent, quote_cancel_request_message_no_quote_entries_group_index)
+-- Dissect: Quote Entries Group
+ice_icefutures_bgw_sbe_v7_0.quote_entries_group.dissect = function(buffer, offset, packet, parent, quote_entries_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.fields(buffer, offset, packet, parent, quote_cancel_request_message_no_quote_entries_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.quote_entries_group.fields(buffer, offset, packet, parent, quote_entries_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.quote_entries_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.fields(buffer, offset, packet, parent, quote_cancel_request_message_no_quote_entries_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.quote_entries_group.fields(buffer, offset, packet, parent, quote_entries_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Quote Cancel Request Message No Quote Entries Groups: noQuoteEntries Block
+-- Quote Entries Groups: noQuoteEntries Block
 
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups = {}
+ice_icefutures_bgw_sbe_v7_0.quote_entries_groups = {}
 
--- Calculate size of: Quote Cancel Request Message No Quote Entries Groups
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.size = function(buffer, offset)
+-- Calculate size of: Quote Entries Groups
+ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local quote_cancel_request_message_no_quote_entries_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + quote_cancel_request_message_no_quote_entries_group_count * 12
+  local quote_entries_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + quote_entries_group_count * 12
 
   return index
 end
 
--- Display: Quote Cancel Request Message No Quote Entries Groups
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.display = function(packet, parent, length)
+-- Display: Quote Entries Groups
+ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Quote Cancel Request Message No Quote Entries Groups
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Quote Entries Groups
+ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -12617,29 +12611,29 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Quote Cancel Request Message No Quote Entries Group
-  for quote_cancel_request_message_no_quote_entries_group_index = 1, num_in_group do
-    index, quote_cancel_request_message_no_quote_entries_group = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.dissect(buffer, index, packet, parent, quote_cancel_request_message_no_quote_entries_group_index)
+  -- Repeating: Quote Entries Group
+  for quote_entries_group_index = 1, num_in_group do
+    index, quote_entries_group = ice_icefutures_bgw_sbe_v7_0.quote_entries_group.dissect(buffer, index, packet, parent, quote_entries_group_index)
   end
 
   return index
 end
 
--- Dissect: Quote Cancel Request Message No Quote Entries Groups
-ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Quote Entries Groups
+ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_request_message_no_quote_entries_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entries_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12658,7 +12652,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message.size = function(buffer,
 
   index = index + ice_icefutures_bgw_sbe_v7_0.originator_user_id.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.size(buffer, offset + index)
 
   return index
 end
@@ -12681,8 +12675,8 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message.fields = function(buffe
   -- Originator User Id: string20
   index, originator_user_id = ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Cancel Request Message No Quote Entries Groups: Struct of 2 fields
-  index, quote_cancel_request_message_no_quote_entries_groups = ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups.dissect(buffer, index, packet, parent)
+  -- Quote Entries Groups: Struct of 2 fields
+  index, quote_entries_groups = ice_icefutures_bgw_sbe_v7_0.quote_entries_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -12706,12 +12700,12 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Request Message No Quote Sets Group: noQuoteSets
+-- Request Quote Sets Group: noQuoteSets
 
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group = {}
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group = {}
 
--- Size: Mass Quote Request Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.size =
+-- Size: Request Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.size =
   ice_icefutures_bgw_sbe_v7_0.quote_set_id.size + 
   ice_icefutures_bgw_sbe_v7_0.underlying_symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.quote_entry_id.size + 
@@ -12721,18 +12715,18 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.size 
   ice_icefutures_bgw_sbe_v7_0.bid_sz.size + 
   ice_icefutures_bgw_sbe_v7_0.offer_sz.size
 
--- Display: Mass Quote Request Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.display = function(packet, parent, length)
+-- Display: Request Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Request Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.fields = function(buffer, offset, packet, parent, mass_quote_request_message_no_quote_sets_group_index)
+-- Dissect Fields: Request Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.fields = function(buffer, offset, packet, parent, request_quote_sets_group_index)
   local index = offset
 
-  -- Implicit Mass Quote Request Message No Quote Sets Group Index
-  if mass_quote_request_message_no_quote_sets_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_group_index, mass_quote_request_message_no_quote_sets_group_index)
+  -- Implicit Request Quote Sets Group Index
+  if request_quote_sets_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_group_index, request_quote_sets_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12763,49 +12757,49 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.field
   return index
 end
 
--- Dissect: Mass Quote Request Message No Quote Sets Group
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.dissect = function(buffer, offset, packet, parent, mass_quote_request_message_no_quote_sets_group_index)
+-- Dissect: Request Quote Sets Group
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.dissect = function(buffer, offset, packet, parent, request_quote_sets_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.fields(buffer, offset, packet, parent, mass_quote_request_message_no_quote_sets_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.fields(buffer, offset, packet, parent, request_quote_sets_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.fields(buffer, offset, packet, parent, mass_quote_request_message_no_quote_sets_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.fields(buffer, offset, packet, parent, request_quote_sets_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Mass Quote Request Message No Quote Sets Groups: noQuoteSets Block
+-- Request Quote Sets Groups: noQuoteSets Block
 
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups = {}
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups = {}
 
--- Calculate size of: Mass Quote Request Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.size = function(buffer, offset)
+-- Calculate size of: Request Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local mass_quote_request_message_no_quote_sets_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + mass_quote_request_message_no_quote_sets_group_count * 48
+  local request_quote_sets_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + request_quote_sets_group_count * 48
 
   return index
 end
 
--- Display: Mass Quote Request Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.display = function(packet, parent, length)
+-- Display: Request Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Mass Quote Request Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Request Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -12814,29 +12808,29 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.fiel
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Mass Quote Request Message No Quote Sets Group
-  for mass_quote_request_message_no_quote_sets_group_index = 1, num_in_group do
-    index, mass_quote_request_message_no_quote_sets_group = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.dissect(buffer, index, packet, parent, mass_quote_request_message_no_quote_sets_group_index)
+  -- Repeating: Request Quote Sets Group
+  for request_quote_sets_group_index = 1, num_in_group do
+    index, request_quote_sets_group = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_group.dissect(buffer, index, packet, parent, request_quote_sets_group_index)
   end
 
   return index
 end
 
--- Dissect: Mass Quote Request Message No Quote Sets Groups
-ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Request Quote Sets Groups
+ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.request_quote_sets_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12875,7 +12869,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message.size = function(buffer, o
 
   index = index + ice_icefutures_bgw_sbe_v7_0.mifid_id.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.size(buffer, offset + index)
 
   return index
 end
@@ -12928,8 +12922,8 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message.fields = function(buffer,
   -- Mifid Id: int64NULL
   index, mifid_id = ice_icefutures_bgw_sbe_v7_0.mifid_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Quote Request Message No Quote Sets Groups: Struct of 2 fields
-  index, mass_quote_request_message_no_quote_sets_groups = ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.dissect(buffer, index, packet, parent)
+  -- Request Quote Sets Groups: Struct of 2 fields
+  index, request_quote_sets_groups = ice_icefutures_bgw_sbe_v7_0.request_quote_sets_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -12964,11 +12958,11 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.size =
   ice_icefutures_bgw_sbe_v7_0.side_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.symbol_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size + 
+  ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.price_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.size + 
   ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.size + 
-  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.size
+  ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.size
 
 -- Display: Order Mass Cancel Request Message
 ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.display = function(packet, parent, length)
@@ -12994,8 +12988,8 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.fields = function(
   -- Cl Ord Id: int64
   index, cl_ord_id = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Market Type I D Optional: int32NULL
-  index, market_type_i_d_optional = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.dissect(buffer, index, packet, parent)
+  -- Market Type Id Optional: int32NULL
+  index, market_type_id_optional = ice_icefutures_bgw_sbe_v7_0.market_type_id_optional.dissect(buffer, index, packet, parent)
 
   -- Price Optional: Decimal9NULL
   index, price_optional = ice_icefutures_bgw_sbe_v7_0.price_optional.dissect(buffer, index, packet, parent)
@@ -13006,8 +13000,8 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.fields = function(
   -- Time In Force Optional: TimeInForceEnumNULL
   index, time_in_force_optional = ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.dissect(buffer, index, packet, parent)
 
-  -- On Behalf Of Sub I D Optional: string41NULL
-  index, on_behalf_of_sub_i_d_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect(buffer, index, packet, parent)
+  -- On Behalf Of Sub Id Optional: string41NULL
+  index, on_behalf_of_sub_id_optional = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id_optional.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -13031,12 +13025,12 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.dissect = function
 end
 
 -----------------------------------------------------------------------
--- New Order Cross Request Message No Legs Group: noLegs
+-- Cross Legs Group: noLegs
 
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group = {}
+ice_icefutures_bgw_sbe_v7_0.cross_legs_group = {}
 
--- Size: New Order Cross Request Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.size =
+-- Size: Cross Legs Group
+ice_icefutures_bgw_sbe_v7_0.cross_legs_group.size =
   ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.size + 
@@ -13046,18 +13040,18 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.size =
   ice_icefutures_bgw_sbe_v7_0.leg_memo_field.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_security_id.size
 
--- Display: New Order Cross Request Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.display = function(packet, parent, length)
+-- Display: Cross Legs Group
+ice_icefutures_bgw_sbe_v7_0.cross_legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order Cross Request Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.fields = function(buffer, offset, packet, parent, new_order_cross_request_message_no_legs_group_index)
+-- Dissect Fields: Cross Legs Group
+ice_icefutures_bgw_sbe_v7_0.cross_legs_group.fields = function(buffer, offset, packet, parent, cross_legs_group_index)
   local index = offset
 
-  -- Implicit New Order Cross Request Message No Legs Group Index
-  if new_order_cross_request_message_no_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_group_index, new_order_cross_request_message_no_legs_group_index)
+  -- Implicit Cross Legs Group Index
+  if cross_legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_group_index, cross_legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -13088,49 +13082,49 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.fields
   return index
 end
 
--- Dissect: New Order Cross Request Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.dissect = function(buffer, offset, packet, parent, new_order_cross_request_message_no_legs_group_index)
+-- Dissect: Cross Legs Group
+ice_icefutures_bgw_sbe_v7_0.cross_legs_group.dissect = function(buffer, offset, packet, parent, cross_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.fields(buffer, offset, packet, parent, new_order_cross_request_message_no_legs_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.cross_legs_group.fields(buffer, offset, packet, parent, cross_legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.cross_legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.fields(buffer, offset, packet, parent, new_order_cross_request_message_no_legs_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.cross_legs_group.fields(buffer, offset, packet, parent, cross_legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- New Order Cross Request Message No Legs Groups: noLegs Block
+-- Cross Legs Groups: noLegs Block
 
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups = {}
+ice_icefutures_bgw_sbe_v7_0.cross_legs_groups = {}
 
--- Calculate size of: New Order Cross Request Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Cross Legs Groups
+ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local new_order_cross_request_message_no_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + new_order_cross_request_message_no_legs_group_count * 113
+  local cross_legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + cross_legs_group_count * 113
 
   return index
 end
 
--- Display: New Order Cross Request Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.display = function(packet, parent, length)
+-- Display: Cross Legs Groups
+ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order Cross Request Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Cross Legs Groups
+ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -13139,39 +13133,39 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.field
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: New Order Cross Request Message No Legs Group
-  for new_order_cross_request_message_no_legs_group_index = 1, num_in_group do
-    index, new_order_cross_request_message_no_legs_group = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.dissect(buffer, index, packet, parent, new_order_cross_request_message_no_legs_group_index)
+  -- Repeating: Cross Legs Group
+  for cross_legs_group_index = 1, num_in_group do
+    index, cross_legs_group = ice_icefutures_bgw_sbe_v7_0.cross_legs_group.dissect(buffer, index, packet, parent, cross_legs_group_index)
   end
 
   return index
 end
 
--- Dissect: New Order Cross Request Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Cross Legs Groups
+ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_legs_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- New Order Cross Request Message No Sides Group: noSides
+-- Cross Sides Group: noSides
 
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group = {}
+ice_icefutures_bgw_sbe_v7_0.cross_sides_group = {}
 
--- Size: New Order Cross Request Message No Sides Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.size =
+-- Size: Cross Sides Group
+ice_icefutures_bgw_sbe_v7_0.cross_sides_group.size =
   ice_icefutures_bgw_sbe_v7_0.side.size + 
   ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size + 
   ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.size + 
@@ -13198,18 +13192,18 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.size 
   ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id.size + 
   ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id.size
 
--- Display: New Order Cross Request Message No Sides Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.display = function(packet, parent, length)
+-- Display: Cross Sides Group
+ice_icefutures_bgw_sbe_v7_0.cross_sides_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order Cross Request Message No Sides Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.fields = function(buffer, offset, packet, parent, new_order_cross_request_message_no_sides_group_index)
+-- Dissect Fields: Cross Sides Group
+ice_icefutures_bgw_sbe_v7_0.cross_sides_group.fields = function(buffer, offset, packet, parent, cross_sides_group_index)
   local index = offset
 
-  -- Implicit New Order Cross Request Message No Sides Group Index
-  if new_order_cross_request_message_no_sides_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_group_index, new_order_cross_request_message_no_sides_group_index)
+  -- Implicit Cross Sides Group Index
+  if cross_sides_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_group_index, cross_sides_group_index)
     tree.set_generated(iteration)
   end
 
@@ -13291,49 +13285,49 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.field
   return index
 end
 
--- Dissect: New Order Cross Request Message No Sides Group
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.dissect = function(buffer, offset, packet, parent, new_order_cross_request_message_no_sides_group_index)
+-- Dissect: Cross Sides Group
+ice_icefutures_bgw_sbe_v7_0.cross_sides_group.dissect = function(buffer, offset, packet, parent, cross_sides_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.fields(buffer, offset, packet, parent, new_order_cross_request_message_no_sides_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.cross_sides_group.fields(buffer, offset, packet, parent, cross_sides_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.cross_sides_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.fields(buffer, offset, packet, parent, new_order_cross_request_message_no_sides_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.cross_sides_group.fields(buffer, offset, packet, parent, cross_sides_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- New Order Cross Request Message No Sides Groups: noSides Block
+-- Cross Sides Groups: noSides Block
 
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups = {}
+ice_icefutures_bgw_sbe_v7_0.cross_sides_groups = {}
 
--- Calculate size of: New Order Cross Request Message No Sides Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.size = function(buffer, offset)
+-- Calculate size of: Cross Sides Groups
+ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local new_order_cross_request_message_no_sides_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + new_order_cross_request_message_no_sides_group_count * 265
+  local cross_sides_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + cross_sides_group_count * 265
 
   return index
 end
 
--- Display: New Order Cross Request Message No Sides Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.display = function(packet, parent, length)
+-- Display: Cross Sides Groups
+ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: New Order Cross Request Message No Sides Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Cross Sides Groups
+ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -13342,29 +13336,29 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.fiel
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: New Order Cross Request Message No Sides Group
-  for new_order_cross_request_message_no_sides_group_index = 1, num_in_group do
-    index, new_order_cross_request_message_no_sides_group = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.dissect(buffer, index, packet, parent, new_order_cross_request_message_no_sides_group_index)
+  -- Repeating: Cross Sides Group
+  for cross_sides_group_index = 1, num_in_group do
+    index, cross_sides_group = ice_icefutures_bgw_sbe_v7_0.cross_sides_group.dissect(buffer, index, packet, parent, cross_sides_group_index)
   end
 
   return index
 end
 
--- Dissect: New Order Cross Request Message No Sides Groups
-ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Cross Sides Groups
+ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_sides_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -13411,9 +13405,9 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message.size = function(buff
 
   index = index + ice_icefutures_bgw_sbe_v7_0.transact_time.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.size(buffer, offset + index)
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.size(buffer, offset + index)
 
   return index
 end
@@ -13478,11 +13472,11 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message.fields = function(bu
   -- Transact Time: UTCTimestamp
   index, transact_time = ice_icefutures_bgw_sbe_v7_0.transact_time.dissect(buffer, index, packet, parent)
 
-  -- New Order Cross Request Message No Sides Groups: Struct of 2 fields
-  index, new_order_cross_request_message_no_sides_groups = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.dissect(buffer, index, packet, parent)
+  -- Cross Sides Groups: Struct of 2 fields
+  index, cross_sides_groups = ice_icefutures_bgw_sbe_v7_0.cross_sides_groups.dissect(buffer, index, packet, parent)
 
-  -- New Order Cross Request Message No Legs Groups: Struct of 2 fields
-  index, new_order_cross_request_message_no_legs_groups = ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.dissect(buffer, index, packet, parent)
+  -- Cross Legs Groups: Struct of 2 fields
+  index, cross_legs_groups = ice_icefutures_bgw_sbe_v7_0.cross_legs_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -14226,30 +14220,30 @@ ice_icefutures_bgw_sbe_v7_0.trader_logon_request_message.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- I P Report Message No Users Group: noUsers
+-- Ip Report Users Group: noUsers
 
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group = {}
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_group = {}
 
--- Size: I P Report Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.size =
+-- Size: Ip Report Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.size =
   ice_icefutures_bgw_sbe_v7_0.user_id.size + 
   ice_icefutures_bgw_sbe_v7_0.success.size + 
   ice_icefutures_bgw_sbe_v7_0.ip_address.size + 
   ice_icefutures_bgw_sbe_v7_0.port.size + 
   ice_icefutures_bgw_sbe_v7_0.ip_session_token.size
 
--- Display: I P Report Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.display = function(packet, parent, length)
+-- Display: Ip Report Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: I P Report Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.fields = function(buffer, offset, packet, parent, i_p_report_message_no_users_group_index)
+-- Dissect Fields: Ip Report Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.fields = function(buffer, offset, packet, parent, ip_report_users_group_index)
   local index = offset
 
-  -- Implicit I P Report Message No Users Group Index
-  if i_p_report_message_no_users_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_group_index, i_p_report_message_no_users_group_index)
+  -- Implicit Ip Report Users Group Index
+  if ip_report_users_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_group_index, ip_report_users_group_index)
     tree.set_generated(iteration)
   end
 
@@ -14271,49 +14265,49 @@ ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.fields = function(
   return index
 end
 
--- Dissect: I P Report Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.dissect = function(buffer, offset, packet, parent, i_p_report_message_no_users_group_index)
+-- Dissect: Ip Report Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.dissect = function(buffer, offset, packet, parent, ip_report_users_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.fields(buffer, offset, packet, parent, i_p_report_message_no_users_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.fields(buffer, offset, packet, parent, ip_report_users_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.fields(buffer, offset, packet, parent, i_p_report_message_no_users_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.fields(buffer, offset, packet, parent, ip_report_users_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- I P Report Message No Users Groups: noUsers Block
+-- Ip Report Users Groups: noUsers Block
 
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups = {}
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups = {}
 
--- Calculate size of: I P Report Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.size = function(buffer, offset)
+-- Calculate size of: Ip Report Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local i_p_report_message_no_users_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + i_p_report_message_no_users_group_count * 88
+  local ip_report_users_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + ip_report_users_group_count * 88
 
   return index
 end
 
--- Display: I P Report Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.display = function(packet, parent, length)
+-- Display: Ip Report Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: I P Report Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Ip Report Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -14322,29 +14316,29 @@ ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.fields = function
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: I P Report Message No Users Group
-  for i_p_report_message_no_users_group_index = 1, num_in_group do
-    index, i_p_report_message_no_users_group = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.dissect(buffer, index, packet, parent, i_p_report_message_no_users_group_index)
+  -- Repeating: Ip Report Users Group
+  for ip_report_users_group_index = 1, num_in_group do
+    index, ip_report_users_group = ice_icefutures_bgw_sbe_v7_0.ip_report_users_group.dissect(buffer, index, packet, parent, ip_report_users_group_index)
   end
 
   return index
 end
 
--- Dissect: I P Report Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Ip Report Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_report_users_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -14361,7 +14355,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_report_message.size = function(buffer, offset)
 
   index = index + ice_icefutures_bgw_sbe_v7_0.text.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.size(buffer, offset + index)
 
   return index
 end
@@ -14381,8 +14375,8 @@ ice_icefutures_bgw_sbe_v7_0.ip_report_message.fields = function(buffer, offset, 
   -- Text: string100NULL
   index, text = ice_icefutures_bgw_sbe_v7_0.text.dissect(buffer, index, packet, parent)
 
-  -- I P Report Message No Users Groups: Struct of 2 fields
-  index, i_p_report_message_no_users_groups = ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.dissect(buffer, index, packet, parent)
+  -- Ip Report Users Groups: Struct of 2 fields
+  index, ip_report_users_groups = ice_icefutures_bgw_sbe_v7_0.ip_report_users_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -14406,26 +14400,26 @@ ice_icefutures_bgw_sbe_v7_0.ip_report_message.dissect = function(buffer, offset,
 end
 
 -----------------------------------------------------------------------
--- I P Request Message No Users Group: noUsers
+-- Ip Request Users Group: noUsers
 
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group = {}
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_group = {}
 
--- Size: I P Request Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.size =
+-- Size: Ip Request Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.size =
   ice_icefutures_bgw_sbe_v7_0.user_id.size
 
--- Display: I P Request Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.display = function(packet, parent, length)
+-- Display: Ip Request Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: I P Request Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.fields = function(buffer, offset, packet, parent, i_p_request_message_no_users_group_index)
+-- Dissect Fields: Ip Request Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.fields = function(buffer, offset, packet, parent, ip_request_users_group_index)
   local index = offset
 
-  -- Implicit I P Request Message No Users Group Index
-  if i_p_request_message_no_users_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_group_index, i_p_request_message_no_users_group_index)
+  -- Implicit Ip Request Users Group Index
+  if ip_request_users_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_group_index, ip_request_users_group_index)
     tree.set_generated(iteration)
   end
 
@@ -14435,49 +14429,49 @@ ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.fields = function
   return index
 end
 
--- Dissect: I P Request Message No Users Group
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.dissect = function(buffer, offset, packet, parent, i_p_request_message_no_users_group_index)
+-- Dissect: Ip Request Users Group
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.dissect = function(buffer, offset, packet, parent, ip_request_users_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.fields(buffer, offset, packet, parent, i_p_request_message_no_users_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.fields(buffer, offset, packet, parent, ip_request_users_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.fields(buffer, offset, packet, parent, i_p_request_message_no_users_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.fields(buffer, offset, packet, parent, ip_request_users_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- I P Request Message No Users Groups: noUsers Block
+-- Ip Request Users Groups: noUsers Block
 
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups = {}
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups = {}
 
--- Calculate size of: I P Request Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.size = function(buffer, offset)
+-- Calculate size of: Ip Request Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local i_p_request_message_no_users_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + i_p_request_message_no_users_group_count * 20
+  local ip_request_users_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + ip_request_users_group_count * 20
 
   return index
 end
 
--- Display: I P Request Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.display = function(packet, parent, length)
+-- Display: Ip Request Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: I P Request Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Ip Request Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -14486,29 +14480,29 @@ ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.fields = functio
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: I P Request Message No Users Group
-  for i_p_request_message_no_users_group_index = 1, num_in_group do
-    index, i_p_request_message_no_users_group = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.dissect(buffer, index, packet, parent, i_p_request_message_no_users_group_index)
+  -- Repeating: Ip Request Users Group
+  for ip_request_users_group_index = 1, num_in_group do
+    index, ip_request_users_group = ice_icefutures_bgw_sbe_v7_0.ip_request_users_group.dissect(buffer, index, packet, parent, ip_request_users_group_index)
   end
 
   return index
 end
 
--- Dissect: I P Request Message No Users Groups
-ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Ip Request Users Groups
+ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_request_users_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -14523,7 +14517,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_request_message.size = function(buffer, offset)
 
   index = index + ice_icefutures_bgw_sbe_v7_0.client_id.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.size(buffer, offset + index)
 
   return index
 end
@@ -14540,8 +14534,8 @@ ice_icefutures_bgw_sbe_v7_0.ip_request_message.fields = function(buffer, offset,
   -- Client Id: int32
   index, client_id = ice_icefutures_bgw_sbe_v7_0.client_id.dissect(buffer, index, packet, parent)
 
-  -- I P Request Message No Users Groups: Struct of 2 fields
-  index, i_p_request_message_no_users_groups = ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.dissect(buffer, index, packet, parent)
+  -- Ip Request Users Groups: Struct of 2 fields
+  index, ip_request_users_groups = ice_icefutures_bgw_sbe_v7_0.ip_request_users_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -15933,27 +15927,27 @@ ice_icefutures_bgw_sbe_v7_0.security_id.dissect = function(buffer, offset, packe
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Message No Security Alt I D Group: noSecurityAltID
+-- Security Alt Id Group: noSecurityAltID
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group = {}
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_group = {}
 
--- Size: Security Definition Report Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.size =
+-- Size: Security Alt Id Group
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.size =
   ice_icefutures_bgw_sbe_v7_0.security_alt_id.size + 
   ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.size
 
--- Display: Security Definition Report Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.display = function(packet, parent, length)
+-- Display: Security Alt Id Group
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.fields = function(buffer, offset, packet, parent, security_definition_report_message_no_security_alt_i_d_group_index)
+-- Dissect Fields: Security Alt Id Group
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.fields = function(buffer, offset, packet, parent, security_alt_id_group_index)
   local index = offset
 
-  -- Implicit Security Definition Report Message No Security Alt I D Group Index
-  if security_definition_report_message_no_security_alt_i_d_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_group_index, security_definition_report_message_no_security_alt_i_d_group_index)
+  -- Implicit Security Alt Id Group Index
+  if security_alt_id_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_group_index, security_alt_id_group_index)
     tree.set_generated(iteration)
   end
 
@@ -15966,49 +15960,49 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i
   return index
 end
 
--- Dissect: Security Definition Report Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.dissect = function(buffer, offset, packet, parent, security_definition_report_message_no_security_alt_i_d_group_index)
+-- Dissect: Security Alt Id Group
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.dissect = function(buffer, offset, packet, parent, security_alt_id_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.fields(buffer, offset, packet, parent, security_definition_report_message_no_security_alt_i_d_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.fields(buffer, offset, packet, parent, security_alt_id_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.fields(buffer, offset, packet, parent, security_definition_report_message_no_security_alt_i_d_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.fields(buffer, offset, packet, parent, security_alt_id_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Message No Security Alt I D Groups: noSecurityAltID Block
+-- Security Alt Id Groups: noSecurityAltID Block
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups = {}
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups = {}
 
--- Calculate size of: Security Definition Report Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.size = function(buffer, offset)
+-- Calculate size of: Security Alt Id Groups
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_report_message_no_security_alt_i_d_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_report_message_no_security_alt_i_d_group_count * 33
+  local security_alt_id_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + security_alt_id_group_count * 33
 
   return index
 end
 
--- Display: Security Definition Report Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.display = function(packet, parent, length)
+-- Display: Security Alt Id Groups
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Security Alt Id Groups
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -16017,55 +16011,55 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Security Definition Report Message No Security Alt I D Group
-  for security_definition_report_message_no_security_alt_i_d_group_index = 1, num_in_group do
-    index, security_definition_report_message_no_security_alt_i_d_group = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group.dissect(buffer, index, packet, parent, security_definition_report_message_no_security_alt_i_d_group_index)
+  -- Repeating: Security Alt Id Group
+  for security_alt_id_group_index = 1, num_in_group do
+    index, security_alt_id_group = ice_icefutures_bgw_sbe_v7_0.security_alt_id_group.dissect(buffer, index, packet, parent, security_alt_id_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Report Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Security Alt Id Groups
+ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_security_alt_i_d_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Message No Block Details Group: noBlockDetails
+-- Block Details Group: noBlockDetails
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group = {}
+ice_icefutures_bgw_sbe_v7_0.block_details_group = {}
 
--- Size: Security Definition Report Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.size =
+-- Size: Block Details Group
+ice_icefutures_bgw_sbe_v7_0.block_details_group.size =
   ice_icefutures_bgw_sbe_v7_0.block_details_block_type.size + 
   ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.size + 
   ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.size
 
--- Display: Security Definition Report Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.display = function(packet, parent, length)
+-- Display: Block Details Group
+ice_icefutures_bgw_sbe_v7_0.block_details_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.fields = function(buffer, offset, packet, parent, security_definition_report_message_no_block_details_group_index)
+-- Dissect Fields: Block Details Group
+ice_icefutures_bgw_sbe_v7_0.block_details_group.fields = function(buffer, offset, packet, parent, block_details_group_index)
   local index = offset
 
-  -- Implicit Security Definition Report Message No Block Details Group Index
-  if security_definition_report_message_no_block_details_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_group_index, security_definition_report_message_no_block_details_group_index)
+  -- Implicit Block Details Group Index
+  if block_details_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_group_index, block_details_group_index)
     tree.set_generated(iteration)
   end
 
@@ -16081,49 +16075,49 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_
   return index
 end
 
--- Dissect: Security Definition Report Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.dissect = function(buffer, offset, packet, parent, security_definition_report_message_no_block_details_group_index)
+-- Dissect: Block Details Group
+ice_icefutures_bgw_sbe_v7_0.block_details_group.dissect = function(buffer, offset, packet, parent, block_details_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.fields(buffer, offset, packet, parent, security_definition_report_message_no_block_details_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.block_details_group.fields(buffer, offset, packet, parent, block_details_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.block_details_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.fields(buffer, offset, packet, parent, security_definition_report_message_no_block_details_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.block_details_group.fields(buffer, offset, packet, parent, block_details_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Message No Block Details Groups: noBlockDetails Block
+-- Block Details Groups: noBlockDetails Block
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups = {}
+ice_icefutures_bgw_sbe_v7_0.block_details_groups = {}
 
--- Calculate size of: Security Definition Report Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.size = function(buffer, offset)
+-- Calculate size of: Block Details Groups
+ice_icefutures_bgw_sbe_v7_0.block_details_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_report_message_no_block_details_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_report_message_no_block_details_group_count * 12
+  local block_details_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + block_details_group_count * 12
 
   return index
 end
 
--- Display: Security Definition Report Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.display = function(packet, parent, length)
+-- Display: Block Details Groups
+ice_icefutures_bgw_sbe_v7_0.block_details_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Block Details Groups
+ice_icefutures_bgw_sbe_v7_0.block_details_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -16132,29 +16126,29 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Security Definition Report Message No Block Details Group
-  for security_definition_report_message_no_block_details_group_index = 1, num_in_group do
-    index, security_definition_report_message_no_block_details_group = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group.dissect(buffer, index, packet, parent, security_definition_report_message_no_block_details_group_index)
+  -- Repeating: Block Details Group
+  for block_details_group_index = 1, num_in_group do
+    index, block_details_group = ice_icefutures_bgw_sbe_v7_0.block_details_group.dissect(buffer, index, packet, parent, block_details_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Report Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Block Details Groups
+ice_icefutures_bgw_sbe_v7_0.block_details_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_message_no_block_details_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.block_details_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.block_details_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.block_details_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -16293,9 +16287,9 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message.size = function(b
 
   index = index + ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.block_details_groups.size(buffer, offset + index)
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.size(buffer, offset + index)
 
   index = index + ice_icefutures_bgw_sbe_v7_0.security_id.size(buffer, offset + index)
 
@@ -16522,11 +16516,11 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message.fields = function
   -- Non Commoditized Market: BooleanEnumNULL
   index, non_commoditized_market = ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Report Message No Block Details Groups: Struct of 2 fields
-  index, security_definition_report_message_no_block_details_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups.dissect(buffer, index, packet, parent)
+  -- Block Details Groups: Struct of 2 fields
+  index, block_details_groups = ice_icefutures_bgw_sbe_v7_0.block_details_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Report Message No Security Alt I D Groups: Struct of 2 fields
-  index, security_definition_report_message_no_security_alt_i_d_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups.dissect(buffer, index, packet, parent)
+  -- Security Alt Id Groups: Struct of 2 fields
+  index, security_alt_id_groups = ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.dissect(buffer, index, packet, parent)
 
   -- Security Id: Struct of 2 fields
   index, security_id = ice_icefutures_bgw_sbe_v7_0.security_id.dissect(buffer, index, packet, parent)
@@ -16659,12 +16653,12 @@ ice_icefutures_bgw_sbe_v7_0.strategy_security_id.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Strategy Message No Legs Group: noLegs
+-- Report Strategy Legs Group: noLegs
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group = {}
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group = {}
 
--- Size: Security Definition Report Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.size =
+-- Size: Report Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.size =
   ice_icefutures_bgw_sbe_v7_0.leg_symbol.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_security_type.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.size + 
@@ -16676,18 +16670,18 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_
   ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.size + 
   ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.size
 
--- Display: Security Definition Report Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.display = function(packet, parent, length)
+-- Display: Report Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.fields = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_legs_group_index)
+-- Dissect Fields: Report Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.fields = function(buffer, offset, packet, parent, report_strategy_legs_group_index)
   local index = offset
 
-  -- Implicit Security Definition Report Strategy Message No Legs Group Index
-  if security_definition_report_strategy_message_no_legs_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_group_index, security_definition_report_strategy_message_no_legs_group_index)
+  -- Implicit Report Strategy Legs Group Index
+  if report_strategy_legs_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_group_index, report_strategy_legs_group_index)
     tree.set_generated(iteration)
   end
 
@@ -16724,49 +16718,49 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_
   return index
 end
 
--- Dissect: Security Definition Report Strategy Message No Legs Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.dissect = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_legs_group_index)
+-- Dissect: Report Strategy Legs Group
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.dissect = function(buffer, offset, packet, parent, report_strategy_legs_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_legs_group_index)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_group, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.fields(buffer, offset, packet, parent, report_strategy_legs_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_legs_group_index)
+    return ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.fields(buffer, offset, packet, parent, report_strategy_legs_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Definition Report Strategy Message No Legs Groups: noLegs Block
+-- Report Strategy Legs Groups: noLegs Block
 
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups = {}
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups = {}
 
--- Calculate size of: Security Definition Report Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.size = function(buffer, offset)
+-- Calculate size of: Report Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local security_definition_report_strategy_message_no_legs_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_report_strategy_message_no_legs_group_count * 28
+  local report_strategy_legs_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + report_strategy_legs_group_count * 28
 
   return index
 end
 
--- Display: Security Definition Report Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.display = function(packet, parent, length)
+-- Display: Report Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Definition Report Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Report Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -16775,255 +16769,29 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Security Definition Report Strategy Message No Legs Group
-  for security_definition_report_strategy_message_no_legs_group_index = 1, num_in_group do
-    index, security_definition_report_strategy_message_no_legs_group = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group.dissect(buffer, index, packet, parent, security_definition_report_strategy_message_no_legs_group_index)
+  -- Repeating: Report Strategy Legs Group
+  for report_strategy_legs_group_index = 1, num_in_group do
+    index, report_strategy_legs_group = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_group.dissect(buffer, index, packet, parent, report_strategy_legs_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Definition Report Strategy Message No Legs Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Report Strategy Legs Groups
+ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_legs_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.report_strategy_legs_groups, buffer(offset, 0))
+    local index = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.display(packet, parent, length)
+    local display = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Security Definition Report Strategy Message No Security Alt I D Group: noSecurityAltID
-
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group = {}
-
--- Size: Security Definition Report Strategy Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.size =
-  ice_icefutures_bgw_sbe_v7_0.security_alt_id.size + 
-  ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.size
-
--- Display: Security Definition Report Strategy Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security Definition Report Strategy Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.fields = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-  local index = offset
-
-  -- Implicit Security Definition Report Strategy Message No Security Alt I D Group Index
-  if security_definition_report_strategy_message_no_security_alt_i_d_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_group_index, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Security Alt Id: string30NULL
-  index, security_alt_id = ice_icefutures_bgw_sbe_v7_0.security_alt_id.dissect(buffer, index, packet, parent)
-
-  -- Security Alt Id Source: string3NULL
-  index, security_alt_id_source = ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Security Definition Report Strategy Message No Security Alt I D Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.dissect = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Security Definition Report Strategy Message No Security Alt I D Groups: noSecurityAltID Block
-
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups = {}
-
--- Calculate size of: Security Definition Report Strategy Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
-
-  -- Calculate field size from count
-  local security_definition_report_strategy_message_no_security_alt_i_d_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_report_strategy_message_no_security_alt_i_d_group_count * 33
-
-  return index
-end
-
--- Display: Security Definition Report Strategy Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security Definition Report Strategy Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = ice_icefutures_bgw_sbe_v7_0.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Security Definition Report Strategy Message No Security Alt I D Group
-  for security_definition_report_strategy_message_no_security_alt_i_d_group_index = 1, num_in_group do
-    index, security_definition_report_strategy_message_no_security_alt_i_d_group = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group.dissect(buffer, index, packet, parent, security_definition_report_strategy_message_no_security_alt_i_d_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Security Definition Report Strategy Message No Security Alt I D Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_security_alt_i_d_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Security Definition Report Strategy Message No Block Details Group: noBlockDetails
-
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group = {}
-
--- Size: Security Definition Report Strategy Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.size =
-  ice_icefutures_bgw_sbe_v7_0.block_details_block_type.size + 
-  ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.size + 
-  ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.size
-
--- Display: Security Definition Report Strategy Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security Definition Report Strategy Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.fields = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_block_details_group_index)
-  local index = offset
-
-  -- Implicit Security Definition Report Strategy Message No Block Details Group Index
-  if security_definition_report_strategy_message_no_block_details_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_group_index, security_definition_report_strategy_message_no_block_details_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Block Details Block Type: BlockTypeEnum
-  index, block_details_block_type = ice_icefutures_bgw_sbe_v7_0.block_details_block_type.dissect(buffer, index, packet, parent)
-
-  -- Block Details Trade Type: string3NULL
-  index, block_details_trade_type = ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.dissect(buffer, index, packet, parent)
-
-  -- Block Details Min Qty: Decimal9
-  index, block_details_min_qty = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Security Definition Report Strategy Message No Block Details Group
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.dissect = function(buffer, offset, packet, parent, security_definition_report_strategy_message_no_block_details_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_group, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_block_details_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.fields(buffer, offset, packet, parent, security_definition_report_strategy_message_no_block_details_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Security Definition Report Strategy Message No Block Details Groups: noBlockDetails Block
-
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups = {}
-
--- Calculate size of: Security Definition Report Strategy Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + ice_icefutures_bgw_sbe_v7_0.group_size_encoding.size
-
-  -- Calculate field size from count
-  local security_definition_report_strategy_message_no_block_details_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + security_definition_report_strategy_message_no_block_details_group_count * 12
-
-  return index
-end
-
--- Display: Security Definition Report Strategy Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security Definition Report Strategy Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = ice_icefutures_bgw_sbe_v7_0.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Security Definition Report Strategy Message No Block Details Group
-  for security_definition_report_strategy_message_no_block_details_group_index = 1, num_in_group do
-    index, security_definition_report_strategy_message_no_block_details_group = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group.dissect(buffer, index, packet, parent, security_definition_report_strategy_message_no_block_details_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Security Definition Report Strategy Message No Block Details Groups
-ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_report_strategy_message_no_block_details_groups, buffer(offset, 0))
-    local index = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.fields(buffer, offset, packet, parent)
+    return ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -17114,11 +16882,11 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message.size = f
 
   index = index + ice_icefutures_bgw_sbe_v7_0.block_tick_value.size
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.block_details_groups.size(buffer, offset + index)
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.size(buffer, offset + index)
 
-  index = index + ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.size(buffer, offset + index)
+  index = index + ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.size(buffer, offset + index)
 
   index = index + ice_icefutures_bgw_sbe_v7_0.security_id.size(buffer, offset + index)
 
@@ -17273,14 +17041,14 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message.fields =
   -- Block Tick Value: Decimal9
   index, block_tick_value = ice_icefutures_bgw_sbe_v7_0.block_tick_value.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Report Strategy Message No Block Details Groups: Struct of 2 fields
-  index, security_definition_report_strategy_message_no_block_details_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups.dissect(buffer, index, packet, parent)
+  -- Block Details Groups: Struct of 2 fields
+  index, block_details_groups = ice_icefutures_bgw_sbe_v7_0.block_details_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Report Strategy Message No Security Alt I D Groups: Struct of 2 fields
-  index, security_definition_report_strategy_message_no_security_alt_i_d_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups.dissect(buffer, index, packet, parent)
+  -- Security Alt Id Groups: Struct of 2 fields
+  index, security_alt_id_groups = ice_icefutures_bgw_sbe_v7_0.security_alt_id_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Definition Report Strategy Message No Legs Groups: Struct of 2 fields
-  index, security_definition_report_strategy_message_no_legs_groups = ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups.dissect(buffer, index, packet, parent)
+  -- Report Strategy Legs Groups: Struct of 2 fields
+  index, report_strategy_legs_groups = ice_icefutures_bgw_sbe_v7_0.report_strategy_legs_groups.dissect(buffer, index, packet, parent)
 
   -- Security Id: Struct of 2 fields
   index, security_id = ice_icefutures_bgw_sbe_v7_0.security_id.dissect(buffer, index, packet, parent)

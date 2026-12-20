@@ -43,14 +43,16 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.appl_id = ProtoField.new("Appl Id", "
 omi_cme_globex_streamlined_sbe_v5_8.fields.batch_total_messages = ProtoField.new("Batch Total Messages", "cme.globex.streamlined.sbe.v5.8.batchtotalmessages", ftypes.UINT16, nil, nil, nil, "Total number of messages contained within batch which is defined by match event indicator (5799)")
 omi_cme_globex_streamlined_sbe_v5_8.fields.batch_total_messages_optional = ProtoField.new("Batch Total Messages Optional", "cme.globex.streamlined.sbe.v5.8.batchtotalmessagesoptional", ftypes.UINT16, nil, nil, nil, "Total number of messages contained within batch which is defined by match event indicator (5799)")
 omi_cme_globex_streamlined_sbe_v5_8.fields.block_length = ProtoField.new("Block Length", "cme.globex.streamlined.sbe.v5.8.blocklength", ftypes.UINT16)
+omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_group = ProtoField.new("Block Underlyings Group", "cme.globex.streamlined.sbe.v5.8.blockunderlyingsgroup", ftypes.STRING, nil, nil, nil, "Number of underlying legs that make up the security")
+omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_groups = ProtoField.new("Block Underlyings Groups", "cme.globex.streamlined.sbe.v5.8.blockunderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
 omi_cme_globex_streamlined_sbe_v5_8.fields.cal_fut_px = ProtoField.new("Cal Fut Px", "cme.globex.streamlined.sbe.v5.8.calfutpx", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.cal_fut_px_optional = ProtoField.new("Cal Fut Px Optional", "cme.globex.streamlined.sbe.v5.8.calfutpxoptional", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.coupon_rate = ProtoField.new("Coupon Rate", "cme.globex.streamlined.sbe.v5.8.couponrate", ftypes.DOUBLE, nil, nil, nil, "Coupon Rate of the Swap.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.coupon_rate_optional = ProtoField.new("Coupon Rate Optional", "cme.globex.streamlined.sbe.v5.8.couponrateoptional", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.currency = ProtoField.new("Currency", "cme.globex.streamlined.sbe.v5.8.currency", ftypes.STRING, nil, nil, nil, "Identifies the currency for the instrument traded.")
-omi_cme_globex_streamlined_sbe_v5_8.fields.d_v_01 = ProtoField.new("D V 01", "cme.globex.streamlined.sbe.v5.8.dv01", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.daily_incremental_eris_pai = ProtoField.new("Daily Incremental Eris Pai", "cme.globex.streamlined.sbe.v5.8.dailyincrementalerispai", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.day = ProtoField.new("Day", "cme.globex.streamlined.sbe.v5.8.day", ftypes.UINT8, nil, nil, nil, "DD")
+omi_cme_globex_streamlined_sbe_v5_8.fields.dv_01 = ProtoField.new("Dv 01", "cme.globex.streamlined.sbe.v5.8.dv01", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.encoding_type = ProtoField.new("Encoding Type", "cme.globex.streamlined.sbe.v5.8.encodingtype", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.end_of_event = ProtoField.new("End Of Event", "cme.globex.streamlined.sbe.v5.8.endofevent", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "EndOfEvent")
 omi_cme_globex_streamlined_sbe_v5_8.fields.eris_feed_types_group = ProtoField.new("Eris Feed Types Group", "cme.globex.streamlined.sbe.v5.8.erisfeedtypesgroup", ftypes.STRING, nil, nil, nil, "Number of feed type repeating group entries.")
@@ -192,9 +194,6 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.otc_original_group = ProtoField.new("
 omi_cme_globex_streamlined_sbe_v5_8.fields.otc_original_groups = ProtoField.new("Otc Original Groups", "cme.globex.streamlined.sbe.v5.8.otcoriginalgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_globex_streamlined_sbe_v5_8.fields.otc_security_alt_id_group = ProtoField.new("Otc Security Alt Id Group", "cme.globex.streamlined.sbe.v5.8.otcsecurityaltidgroup", ftypes.STRING, nil, nil, nil, "Number of entries in AltID group.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.otc_security_alt_id_groups = ProtoField.new("Otc Security Alt Id Groups", "cme.globex.streamlined.sbe.v5.8.otcsecurityaltidgroups", ftypes.STRING, nil, nil, nil, "NoSecurityAltID Block")
-omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_group = ProtoField.new("Otc Underlyings Group", "cme.globex.streamlined.sbe.v5.8.otcunderlyingsgroup", ftypes.STRING, nil, nil, nil, "Number of underlying legs that make up the security")
-omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_groups = ProtoField.new("Otc Underlyings Groups", "cme.globex.streamlined.sbe.v5.8.otcunderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
-omi_cme_globex_streamlined_sbe_v5_8.fields.p_v_01 = ProtoField.new("P V 01", "cme.globex.streamlined.sbe.v5.8.pv01", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.packet_sequence_number = ProtoField.new("Packet Sequence Number", "cme.globex.streamlined.sbe.v5.8.packetsequencenumber", ftypes.UINT32)
 omi_cme_globex_streamlined_sbe_v5_8.fields.party_id = ProtoField.new("Party Id", "cme.globex.streamlined.sbe.v5.8.partyid", ftypes.STRING, nil, nil, nil, "Party identifier/code")
 omi_cme_globex_streamlined_sbe_v5_8.fields.party_role = ProtoField.new("Party Role", "cme.globex.streamlined.sbe.v5.8.partyrole", ftypes.STRING, nil, nil, nil, "Identifies the type or role of the PartyID specified")
@@ -207,6 +206,7 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.product = ProtoField.new("Product", "
 omi_cme_globex_streamlined_sbe_v5_8.fields.product_complex = ProtoField.new("Product Complex", "cme.globex.streamlined.sbe.v5.8.productcomplex", ftypes.STRING, nil, nil, nil, "Identifies an entire suite of products for a given market.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.product_optional = ProtoField.new("Product Optional", "cme.globex.streamlined.sbe.v5.8.productoptional", ftypes.UINT8, nil, nil, nil, "Identifies the type of product.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.put_or_call = ProtoField.new("Put Or Call", "cme.globex.streamlined.sbe.v5.8.putorcall", ftypes.UINT8, nil, nil, nil, "Indicates whether an option instrument is a put or call")
+omi_cme_globex_streamlined_sbe_v5_8.fields.pv_01 = ProtoField.new("Pv 01", "cme.globex.streamlined.sbe.v5.8.pv01", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.quote_condition = ProtoField.new("Quote Condition", "cme.globex.streamlined.sbe.v5.8.quotecondition", ftypes.STRING, nil, nil, nil, "Condition describing a quote")
 omi_cme_globex_streamlined_sbe_v5_8.fields.quote_req_id = ProtoField.new("Quote Req Id", "cme.globex.streamlined.sbe.v5.8.quotereqid", ftypes.STRING, nil, nil, nil, "Quote request ID defined by the exchange.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.quote_request_related_sym_group = ProtoField.new("Quote Request Related Sym Group", "cme.globex.streamlined.sbe.v5.8.quoterequestrelatedsymgroup", ftypes.STRING, nil, nil, nil, "Specifies the number of repeating symbols specified.")
@@ -266,8 +266,6 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_original_legs_group = Pr
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_original_legs_groups = ProtoField.new("Trade Blocks Original Legs Groups", "cme.globex.streamlined.sbe.v5.8.tradeblocksoriginallegsgroups", ftypes.STRING, nil, nil, nil, "NoLegs Block")
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_party_ids_group = ProtoField.new("Trade Blocks Party Ids Group", "cme.globex.streamlined.sbe.v5.8.tradeblockspartyidsgroup", ftypes.STRING, nil, nil, nil, "Number of party roles")
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_party_ids_groups = ProtoField.new("Trade Blocks Party Ids Groups", "cme.globex.streamlined.sbe.v5.8.tradeblockspartyidsgroups", ftypes.STRING, nil, nil, nil, "NoPartyIDs Block")
-omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_group = ProtoField.new("Trade Blocks Underlyings Group", "cme.globex.streamlined.sbe.v5.8.tradeblocksunderlyingsgroup", ftypes.STRING, nil, nil, nil, "Number of underlying legs that make up the security")
-omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_groups = ProtoField.new("Trade Blocks Underlyings Groups", "cme.globex.streamlined.sbe.v5.8.tradeblocksunderlyingsgroups", ftypes.STRING, nil, nil, nil, "NoUnderlyings Block")
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_date = ProtoField.new("Trade Date", "cme.globex.streamlined.sbe.v5.8.tradedate", ftypes.UINT16, nil, nil, nil, "Indicates date of trade referenced in this message in YYYYMMDD format (expressed in local time at place of trade). Returned only in trade and trade cancel execution reports.")
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_id = ProtoField.new("Trade Id", "cme.globex.streamlined.sbe.v5.8.tradeid", ftypes.INT32, nil, nil, nil, "Unique Trade Entry ID per Instrument and Trading Date")
 omi_cme_globex_streamlined_sbe_v5_8.fields.trading_reference_date = ProtoField.new("Trading Reference Date", "cme.globex.streamlined.sbe.v5.8.tradingreferencedate", ftypes.UINT16, nil, nil, nil, "Indicates the business date for previous settlement price")
@@ -309,19 +307,20 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.admin_heartbeat = ProtoField.new("Adm
 -- Cme Globex Streamlined 5.8 Application Messages
 omi_cme_globex_streamlined_sbe_v5_8.fields.admin_login = ProtoField.new("Admin Login", "cme.globex.streamlined.sbe.v5.8.adminlogin", ftypes.STRING, nil, nil, nil, "AdminLogin")
 omi_cme_globex_streamlined_sbe_v5_8.fields.admin_logout = ProtoField.new("Admin Logout", "cme.globex.streamlined.sbe.v5.8.adminlogout", ftypes.STRING, nil, nil, nil, "AdminLogout")
-omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_351 = ProtoField.new("Md Incremental Refresh Eris 351", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefresheris351", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshEris")
-omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_353 = ProtoField.new("Md Incremental Refresh Eris 353", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefresheris353", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshEris")
+omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris = ProtoField.new("Md Incremental Refresh Eris", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefresheris", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshEris")
+omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_original = ProtoField.new("Md Incremental Refresh Eris Original", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefresherisoriginal", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshEris")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_reference_data_and_daily_statistics = ProtoField.new("Md Incremental Refresh Eris Reference Data And Daily Statistics", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefresherisreferencedataanddailystatistics", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshErisReferenceDataAndDailyStatistics")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_indices = ProtoField.new("Md Incremental Refresh Indices", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshindices", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshIndices")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_otc = ProtoField.new("Md Incremental Refresh Otc", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshotc", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshOTC")
-omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_340 = ProtoField.new("Md Incremental Refresh Trade Blocks 340", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshtradeblocks340", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshTradeBlocks")
-omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_349 = ProtoField.new("Md Incremental Refresh Trade Blocks 349", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshtradeblocks349", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshTradeBlocks")
+omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_legacy = ProtoField.new("Md Incremental Refresh Trade Blocks Legacy", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshtradeblockslegacy", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshTradeBlocks")
+omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_original = ProtoField.new("Md Incremental Refresh Trade Blocks Original", "cme.globex.streamlined.sbe.v5.8.mdincrementalrefreshtradeblocksoriginal", ftypes.STRING, nil, nil, nil, "MDIncrementalRefreshTradeBlocks")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_instrument_definition_eris = ProtoField.new("Md Instrument Definition Eris", "cme.globex.streamlined.sbe.v5.8.mdinstrumentdefinitioneris", ftypes.STRING, nil, nil, nil, "MDInstrumentDefinitionEris")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_instrument_definition_indices = ProtoField.new("Md Instrument Definition Indices", "cme.globex.streamlined.sbe.v5.8.mdinstrumentdefinitionindices", ftypes.STRING, nil, nil, nil, "MDInstrumentDefinitionIndices")
 omi_cme_globex_streamlined_sbe_v5_8.fields.md_news_indices = ProtoField.new("Md News Indices", "cme.globex.streamlined.sbe.v5.8.mdnewsindices", ftypes.STRING, nil, nil, nil, "MDNewsIndices")
 omi_cme_globex_streamlined_sbe_v5_8.fields.quote_request = ProtoField.new("Quote Request", "cme.globex.streamlined.sbe.v5.8.quoterequest", ftypes.STRING, nil, nil, nil, "QuoteRequest")
 
 -- Cme Globex Streamlined Sbe 5.8 Generated Fields
+omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_group_index = ProtoField.new("Block Underlyings Group Index", "cme.globex.streamlined.sbe.v5.8.blockunderlyingsgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.eris_feed_types_group_index = ProtoField.new("Eris Feed Types Group Index", "cme.globex.streamlined.sbe.v5.8.erisfeedtypesgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.eris_group_index = ProtoField.new("Eris Group Index", "cme.globex.streamlined.sbe.v5.8.erisgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.eris_leg_security_alt_id_group_index = ProtoField.new("Eris Leg Security Alt Id Group Index", "cme.globex.streamlined.sbe.v5.8.erislegsecurityaltidgroupindex", ftypes.UINT16)
@@ -340,13 +339,11 @@ omi_cme_globex_streamlined_sbe_v5_8.fields.lines_of_text_group_index = ProtoFiel
 omi_cme_globex_streamlined_sbe_v5_8.fields.news_indices_related_sym_group_index = ProtoField.new("News Indices Related Sym Group Index", "cme.globex.streamlined.sbe.v5.8.newsindicesrelatedsymgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.otc_original_group_index = ProtoField.new("Otc Original Group Index", "cme.globex.streamlined.sbe.v5.8.otcoriginalgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.otc_security_alt_id_group_index = ProtoField.new("Otc Security Alt Id Group Index", "cme.globex.streamlined.sbe.v5.8.otcsecurityaltidgroupindex", ftypes.UINT16)
-omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_group_index = ProtoField.new("Otc Underlyings Group Index", "cme.globex.streamlined.sbe.v5.8.otcunderlyingsgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.quote_request_related_sym_group_index = ProtoField.new("Quote Request Related Sym Group Index", "cme.globex.streamlined.sbe.v5.8.quoterequestrelatedsymgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_legacy_group_index = ProtoField.new("Trade Blocks Legacy Group Index", "cme.globex.streamlined.sbe.v5.8.tradeblockslegacygroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_original_group_index = ProtoField.new("Trade Blocks Original Group Index", "cme.globex.streamlined.sbe.v5.8.tradeblocksoriginalgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_original_legs_group_index = ProtoField.new("Trade Blocks Original Legs Group Index", "cme.globex.streamlined.sbe.v5.8.tradeblocksoriginallegsgroupindex", ftypes.UINT16)
 omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_party_ids_group_index = ProtoField.new("Trade Blocks Party Ids Group Index", "cme.globex.streamlined.sbe.v5.8.tradeblockspartyidsgroupindex", ftypes.UINT16)
-omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_group_index = ProtoField.new("Trade Blocks Underlyings Group Index", "cme.globex.streamlined.sbe.v5.8.tradeblocksunderlyingsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -7002,29 +6999,29 @@ cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Otc Underlyings Group: Number of underlying legs that make up the security
+-- Block Underlyings Group: Number of underlying legs that make up the security
 
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_group = {}
+cme_globex_streamlined_sbe_v5_8.block_underlyings_group = {}
 
--- Size: Otc Underlyings Group
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.size =
+-- Size: Block Underlyings Group
+cme_globex_streamlined_sbe_v5_8.block_underlyings_group.size =
   cme_globex_streamlined_sbe_v5_8.underlying_symbol.size + 
   cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year.size + 
   cme_globex_streamlined_sbe_v5_8.underlying_security_type.size + 
   cme_globex_streamlined_sbe_v5_8.underlying_security_exchange.size
 
--- Display: Otc Underlyings Group
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.display = function(packet, parent, length)
+-- Display: Block Underlyings Group
+cme_globex_streamlined_sbe_v5_8.block_underlyings_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Otc Underlyings Group
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.fields = function(buffer, offset, packet, parent, otc_underlyings_group_index)
+-- Dissect Fields: Block Underlyings Group
+cme_globex_streamlined_sbe_v5_8.block_underlyings_group.fields = function(buffer, offset, packet, parent, block_underlyings_group_index)
   local index = offset
 
-  -- Implicit Otc Underlyings Group Index
-  if otc_underlyings_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_group_index, otc_underlyings_group_index)
+  -- Implicit Block Underlyings Group Index
+  if block_underlyings_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_group_index, block_underlyings_group_index)
     tree.set_generated(iteration)
   end
 
@@ -7043,49 +7040,49 @@ cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.fields = function(buffer, 
   return index
 end
 
--- Dissect: Otc Underlyings Group
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.dissect = function(buffer, offset, packet, parent, otc_underlyings_group_index)
+-- Dissect: Block Underlyings Group
+cme_globex_streamlined_sbe_v5_8.block_underlyings_group.dissect = function(buffer, offset, packet, parent, block_underlyings_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_group, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.fields(buffer, offset, packet, parent, otc_underlyings_group_index)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_group, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.block_underlyings_group.fields(buffer, offset, packet, parent, block_underlyings_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.block_underlyings_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.fields(buffer, offset, packet, parent, otc_underlyings_group_index)
+    return cme_globex_streamlined_sbe_v5_8.block_underlyings_group.fields(buffer, offset, packet, parent, block_underlyings_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Otc Underlyings Groups: NoUnderlyings Block
+-- Block Underlyings Groups: NoUnderlyings Block
 
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups = {}
+cme_globex_streamlined_sbe_v5_8.block_underlyings_groups = {}
 
--- Calculate size of: Otc Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.size = function(buffer, offset)
+-- Calculate size of: Block Underlyings Groups
+cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_streamlined_sbe_v5_8.group_size.size
 
   -- Calculate field size from count
-  local otc_underlyings_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + otc_underlyings_group_count * 68
+  local block_underlyings_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + block_underlyings_group_count * 68
 
   return index
 end
 
--- Display: Otc Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.display = function(packet, parent, length)
+-- Display: Block Underlyings Groups
+cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Otc Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Block Underlyings Groups
+cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -7094,29 +7091,29 @@ cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.fields = function(buffer,
   -- Dependency element: Num In Group 8
   local num_in_group_8 = buffer(index - 1, 1):uint()
 
-  -- Repeating: Otc Underlyings Group
-  for otc_underlyings_group_index = 1, num_in_group_8 do
-    index, otc_underlyings_group = cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.dissect(buffer, index, packet, parent, otc_underlyings_group_index)
+  -- Repeating: Block Underlyings Group
+  for block_underlyings_group_index = 1, num_in_group_8 do
+    index, block_underlyings_group = cme_globex_streamlined_sbe_v5_8.block_underlyings_group.dissect(buffer, index, packet, parent, block_underlyings_group_index)
   end
 
   return index
 end
 
--- Dissect: Otc Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Block Underlyings Groups
+cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.otc_underlyings_groups, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.block_underlyings_groups, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -7424,7 +7421,7 @@ cme_globex_streamlined_sbe_v5_8.otc_original_group.size = function(buffer, offse
 
   index = index + cme_globex_streamlined_sbe_v5_8.reference_id_100.size
 
-  index = index + cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.size(buffer, offset + index)
+  index = index + cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.size(buffer, offset + index)
 
   index = index + cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_groups.size(buffer, offset + index)
 
@@ -7542,8 +7539,8 @@ cme_globex_streamlined_sbe_v5_8.otc_original_group.fields = function(buffer, off
   -- Reference Id 100: String100
   index, reference_id_100 = cme_globex_streamlined_sbe_v5_8.reference_id_100.dissect(buffer, index, packet, parent)
 
-  -- Otc Underlyings Groups: Struct of 2 fields
-  index, otc_underlyings_groups = cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.dissect(buffer, index, packet, parent)
+  -- Block Underlyings Groups: Struct of 2 fields
+  index, block_underlyings_groups = cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.dissect(buffer, index, packet, parent)
 
   -- Otc Security Alt Id Groups: Struct of 2 fields
   index, otc_security_alt_id_groups = cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_groups.dissect(buffer, index, packet, parent)
@@ -8218,12 +8215,12 @@ cme_globex_streamlined_sbe_v5_8.eris_groups.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Md Incremental Refresh Eris 353: MDIncrementalRefreshEris
+-- Md Incremental Refresh Eris
 
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353 = {}
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris = {}
 
--- Calculate size of: Md Incremental Refresh Eris 353
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.size = function(buffer, offset)
+-- Calculate size of: Md Incremental Refresh Eris
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_streamlined_sbe_v5_8.transact_time.size
@@ -8237,13 +8234,13 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.size = function(
   return index
 end
 
--- Display: Md Incremental Refresh Eris 353
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.display = function(packet, parent, length)
+-- Display: Md Incremental Refresh Eris
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Md Incremental Refresh Eris 353
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Incremental Refresh Eris
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Transact Time: uInt64
@@ -8261,21 +8258,21 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.fields = functio
   return index
 end
 
--- Dissect: Md Incremental Refresh Eris 353
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Incremental Refresh Eris
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_353, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8483,12 +8480,12 @@ cme_globex_streamlined_sbe_v5_8.eris_original_groups.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Md Incremental Refresh Eris 351: MDIncrementalRefreshEris
+-- Md Incremental Refresh Eris Original: MDIncrementalRefreshEris
 
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351 = {}
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original = {}
 
--- Calculate size of: Md Incremental Refresh Eris 351
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.size = function(buffer, offset)
+-- Calculate size of: Md Incremental Refresh Eris Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_streamlined_sbe_v5_8.transact_time.size
@@ -8502,13 +8499,13 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.size = function(
   return index
 end
 
--- Display: Md Incremental Refresh Eris 351
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.display = function(packet, parent, length)
+-- Display: Md Incremental Refresh Eris Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Md Incremental Refresh Eris 351
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Incremental Refresh Eris Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Transact Time: uInt64
@@ -8526,21 +8523,21 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.fields = functio
   return index
 end
 
--- Dissect: Md Incremental Refresh Eris 351
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Incremental Refresh Eris Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_351, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_eris_original, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -8882,125 +8879,6 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Trade Blocks Underlyings Group: Number of underlying legs that make up the security
-
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group = {}
-
--- Size: Trade Blocks Underlyings Group
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.size =
-  cme_globex_streamlined_sbe_v5_8.underlying_symbol.size + 
-  cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year.size + 
-  cme_globex_streamlined_sbe_v5_8.underlying_security_type.size + 
-  cme_globex_streamlined_sbe_v5_8.underlying_security_exchange.size
-
--- Display: Trade Blocks Underlyings Group
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Trade Blocks Underlyings Group
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.fields = function(buffer, offset, packet, parent, trade_blocks_underlyings_group_index)
-  local index = offset
-
-  -- Implicit Trade Blocks Underlyings Group Index
-  if trade_blocks_underlyings_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_group_index, trade_blocks_underlyings_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Underlying Symbol: StringLength50
-  index, underlying_symbol = cme_globex_streamlined_sbe_v5_8.underlying_symbol.dissect(buffer, index, packet, parent)
-
-  -- Underlying Maturity Month Year: Struct of 4 fields
-  index, underlying_maturity_month_year = cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year.dissect(buffer, index, packet, parent)
-
-  -- Underlying Security Type: StringLength9
-  index, underlying_security_type = cme_globex_streamlined_sbe_v5_8.underlying_security_type.dissect(buffer, index, packet, parent)
-
-  -- Underlying Security Exchange: String4
-  index, underlying_security_exchange = cme_globex_streamlined_sbe_v5_8.underlying_security_exchange.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Trade Blocks Underlyings Group
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.dissect = function(buffer, offset, packet, parent, trade_blocks_underlyings_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_group, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.fields(buffer, offset, packet, parent, trade_blocks_underlyings_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.fields(buffer, offset, packet, parent, trade_blocks_underlyings_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Trade Blocks Underlyings Groups: NoUnderlyings Block
-
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups = {}
-
--- Calculate size of: Trade Blocks Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_streamlined_sbe_v5_8.group_size.size
-
-  -- Calculate field size from count
-  local trade_blocks_underlyings_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + trade_blocks_underlyings_group_count * 68
-
-  return index
-end
-
--- Display: Trade Blocks Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Trade Blocks Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_streamlined_sbe_v5_8.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group 8
-  local num_in_group_8 = buffer(index - 1, 1):uint()
-
-  -- Repeating: Trade Blocks Underlyings Group
-  for trade_blocks_underlyings_group_index = 1, num_in_group_8 do
-    index, trade_blocks_underlyings_group = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.dissect(buffer, index, packet, parent, trade_blocks_underlyings_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Trade Blocks Underlyings Groups
-cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.trade_blocks_underlyings_groups, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Trade Blocks Legacy Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_group = {}
@@ -9067,7 +8945,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_group.size = function(buffer
 
   index = index + cme_globex_streamlined_sbe_v5_8.leg_ref_id.size
 
-  index = index + cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.size(buffer, offset + index)
+  index = index + cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.size(buffer, offset + index)
 
   index = index + cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.size(buffer, offset + index)
 
@@ -9178,8 +9056,8 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_group.fields = function(buff
   -- Leg Ref Id: StringLength17
   index, leg_ref_id = cme_globex_streamlined_sbe_v5_8.leg_ref_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Blocks Underlyings Groups: Struct of 2 fields
-  index, trade_blocks_underlyings_groups = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.dissect(buffer, index, packet, parent)
+  -- Block Underlyings Groups: Struct of 2 fields
+  index, block_underlyings_groups = cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.dissect(buffer, index, packet, parent)
 
   -- Trade Blocks Party Ids Groups: Struct of 2 fields
   index, trade_blocks_party_ids_groups = cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.dissect(buffer, index, packet, parent)
@@ -9269,12 +9147,12 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_groups.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Md Incremental Refresh Trade Blocks 349: MDIncrementalRefreshTradeBlocks
+-- Md Incremental Refresh Trade Blocks Legacy: MDIncrementalRefreshTradeBlocks
 
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349 = {}
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy = {}
 
--- Calculate size of: Md Incremental Refresh Trade Blocks 349
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.size = function(buffer, offset)
+-- Calculate size of: Md Incremental Refresh Trade Blocks Legacy
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_streamlined_sbe_v5_8.transact_time_optional.size
@@ -9290,13 +9168,13 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.size = f
   return index
 end
 
--- Display: Md Incremental Refresh Trade Blocks 349
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.display = function(packet, parent, length)
+-- Display: Md Incremental Refresh Trade Blocks Legacy
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Md Incremental Refresh Trade Blocks 349
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Incremental Refresh Trade Blocks Legacy
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Transact Time Optional: uInt64NULL
@@ -9317,21 +9195,21 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.fields =
   return index
 end
 
--- Dissect: Md Incremental Refresh Trade Blocks 349
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Incremental Refresh Trade Blocks Legacy
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_349, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_legacy, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10431,7 +10309,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_group.size = function(buff
 
   index = index + cme_globex_streamlined_sbe_v5_8.leg_ref_id.size
 
-  index = index + cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.size(buffer, offset + index)
+  index = index + cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.size(buffer, offset + index)
 
   index = index + cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.size(buffer, offset + index)
 
@@ -10542,8 +10420,8 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_group.fields = function(bu
   -- Leg Ref Id: StringLength17
   index, leg_ref_id = cme_globex_streamlined_sbe_v5_8.leg_ref_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Blocks Underlyings Groups: Struct of 2 fields
-  index, trade_blocks_underlyings_groups = cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.dissect(buffer, index, packet, parent)
+  -- Block Underlyings Groups: Struct of 2 fields
+  index, block_underlyings_groups = cme_globex_streamlined_sbe_v5_8.block_underlyings_groups.dissect(buffer, index, packet, parent)
 
   -- Trade Blocks Party Ids Groups: Struct of 2 fields
   index, trade_blocks_party_ids_groups = cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.dissect(buffer, index, packet, parent)
@@ -10633,12 +10511,12 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_groups.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Md Incremental Refresh Trade Blocks 340: MDIncrementalRefreshTradeBlocks
+-- Md Incremental Refresh Trade Blocks Original: MDIncrementalRefreshTradeBlocks
 
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340 = {}
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original = {}
 
--- Calculate size of: Md Incremental Refresh Trade Blocks 340
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.size = function(buffer, offset)
+-- Calculate size of: Md Incremental Refresh Trade Blocks Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_streamlined_sbe_v5_8.transact_time.size
@@ -10652,13 +10530,13 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.size = f
   return index
 end
 
--- Display: Md Incremental Refresh Trade Blocks 340
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.display = function(packet, parent, length)
+-- Display: Md Incremental Refresh Trade Blocks Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Md Incremental Refresh Trade Blocks 340
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Md Incremental Refresh Trade Blocks Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Transact Time: uInt64
@@ -10676,21 +10554,21 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.fields =
   return index
 end
 
--- Dissect: Md Incremental Refresh Trade Blocks 340
-cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Md Incremental Refresh Trade Blocks Original
+cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_340, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.md_incremental_refresh_trade_blocks_original, buffer(offset, 0))
+    local index = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -11314,17 +11192,17 @@ cme_globex_streamlined_sbe_v5_8.settlement_npv.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- D V 01: Number of entries in Market Data message.
+-- Dv 01: Number of entries in Market Data message.
 
-cme_globex_streamlined_sbe_v5_8.d_v_01 = {}
+cme_globex_streamlined_sbe_v5_8.dv_01 = {}
 
--- Size: D V 01
-cme_globex_streamlined_sbe_v5_8.d_v_01.size =
+-- Size: Dv 01
+cme_globex_streamlined_sbe_v5_8.dv_01.size =
   cme_globex_streamlined_sbe_v5_8.mantissa.size + 
   cme_globex_streamlined_sbe_v5_8.exponent_optional.size
 
--- Display: D V 01
-cme_globex_streamlined_sbe_v5_8.d_v_01.display = function(packet, parent, value, length)
+-- Display: Dv 01
+cme_globex_streamlined_sbe_v5_8.dv_01.display = function(packet, parent, value, length)
   if value == nil then
     return "No Value"
   end
@@ -11332,8 +11210,8 @@ cme_globex_streamlined_sbe_v5_8.d_v_01.display = function(packet, parent, value,
   return tostring(value)
 end
 
--- Dissect Fields: D V 01
-cme_globex_streamlined_sbe_v5_8.d_v_01.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Dv 01
+cme_globex_streamlined_sbe_v5_8.dv_01.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Mantissa: int64
@@ -11343,44 +11221,44 @@ cme_globex_streamlined_sbe_v5_8.d_v_01.fields = function(buffer, offset, packet,
   index, exponent_optional = cme_globex_streamlined_sbe_v5_8.exponent_optional.dissect(buffer, index, packet, parent)
 
   -- Composite value
-  local d_v_01 = mantissa:tonumber() * 10 ^ exponent_optional
+  local dv_01 = mantissa:tonumber() * 10 ^ exponent_optional
 
   -- Null check (composite is null when child is null sentinel)
-  if mantissa == Int64(0xFFFFFFFF, 0x7FFFFFFF) then d_v_01 = nil end
+  if mantissa == Int64(0xFFFFFFFF, 0x7FFFFFFF) then dv_01 = nil end
 
-  return index, d_v_01
+  return index, dv_01
 end
 
--- Dissect: D V 01
-cme_globex_streamlined_sbe_v5_8.d_v_01.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Dv 01
+cme_globex_streamlined_sbe_v5_8.dv_01.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.d_v_01, buffer(offset, 0))
-    local index, value = cme_globex_streamlined_sbe_v5_8.d_v_01.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.dv_01, buffer(offset, 0))
+    local index, value = cme_globex_streamlined_sbe_v5_8.dv_01.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.d_v_01.display(packet, parent, value, length)
+    local display = cme_globex_streamlined_sbe_v5_8.dv_01.display(packet, parent, value, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.d_v_01.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.dv_01.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- P V 01: Number of entries in Market Data message.
+-- Pv 01: Number of entries in Market Data message.
 
-cme_globex_streamlined_sbe_v5_8.p_v_01 = {}
+cme_globex_streamlined_sbe_v5_8.pv_01 = {}
 
--- Size: P V 01
-cme_globex_streamlined_sbe_v5_8.p_v_01.size =
+-- Size: Pv 01
+cme_globex_streamlined_sbe_v5_8.pv_01.size =
   cme_globex_streamlined_sbe_v5_8.mantissa.size + 
   cme_globex_streamlined_sbe_v5_8.exponent_optional.size
 
--- Display: P V 01
-cme_globex_streamlined_sbe_v5_8.p_v_01.display = function(packet, parent, value, length)
+-- Display: Pv 01
+cme_globex_streamlined_sbe_v5_8.pv_01.display = function(packet, parent, value, length)
   if value == nil then
     return "No Value"
   end
@@ -11388,8 +11266,8 @@ cme_globex_streamlined_sbe_v5_8.p_v_01.display = function(packet, parent, value,
   return tostring(value)
 end
 
--- Dissect Fields: P V 01
-cme_globex_streamlined_sbe_v5_8.p_v_01.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Pv 01
+cme_globex_streamlined_sbe_v5_8.pv_01.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Mantissa: int64
@@ -11399,29 +11277,29 @@ cme_globex_streamlined_sbe_v5_8.p_v_01.fields = function(buffer, offset, packet,
   index, exponent_optional = cme_globex_streamlined_sbe_v5_8.exponent_optional.dissect(buffer, index, packet, parent)
 
   -- Composite value
-  local p_v_01 = mantissa:tonumber() * 10 ^ exponent_optional
+  local pv_01 = mantissa:tonumber() * 10 ^ exponent_optional
 
   -- Null check (composite is null when child is null sentinel)
-  if mantissa == Int64(0xFFFFFFFF, 0x7FFFFFFF) then p_v_01 = nil end
+  if mantissa == Int64(0xFFFFFFFF, 0x7FFFFFFF) then pv_01 = nil end
 
-  return index, p_v_01
+  return index, pv_01
 end
 
--- Dissect: P V 01
-cme_globex_streamlined_sbe_v5_8.p_v_01.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Pv 01
+cme_globex_streamlined_sbe_v5_8.pv_01.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.p_v_01, buffer(offset, 0))
-    local index, value = cme_globex_streamlined_sbe_v5_8.p_v_01.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_streamlined_sbe_v5_8.fields.pv_01, buffer(offset, 0))
+    local index, value = cme_globex_streamlined_sbe_v5_8.pv_01.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_streamlined_sbe_v5_8.p_v_01.display(packet, parent, value, length)
+    local display = cme_globex_streamlined_sbe_v5_8.pv_01.display(packet, parent, value, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_streamlined_sbe_v5_8.p_v_01.fields(buffer, offset, packet, parent)
+    return cme_globex_streamlined_sbe_v5_8.pv_01.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12647,9 +12525,9 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_group.size = function(buffer
 
   index = index + cme_globex_streamlined_sbe_v5_8.next_floating_payment_date.size
 
-  index = index + cme_globex_streamlined_sbe_v5_8.p_v_01.size
+  index = index + cme_globex_streamlined_sbe_v5_8.pv_01.size
 
-  index = index + cme_globex_streamlined_sbe_v5_8.d_v_01.size
+  index = index + cme_globex_streamlined_sbe_v5_8.dv_01.size
 
   index = index + cme_globex_streamlined_sbe_v5_8.settlement_npv.size
 
@@ -12801,11 +12679,11 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_group.fields = function(buff
   -- Next Floating Payment Date: LocalMktDate
   index, next_floating_payment_date = cme_globex_streamlined_sbe_v5_8.next_floating_payment_date.dissect(buffer, index, packet, parent)
 
-  -- P V 01: Struct of 2 fields
-  index, p_v_01 = cme_globex_streamlined_sbe_v5_8.p_v_01.dissect(buffer, index, packet, parent)
+  -- Pv 01: Struct of 2 fields
+  index, pv_01 = cme_globex_streamlined_sbe_v5_8.pv_01.dissect(buffer, index, packet, parent)
 
-  -- D V 01: Struct of 2 fields
-  index, d_v_01 = cme_globex_streamlined_sbe_v5_8.d_v_01.dissect(buffer, index, packet, parent)
+  -- Dv 01: Struct of 2 fields
+  index, dv_01 = cme_globex_streamlined_sbe_v5_8.dv_01.dissect(buffer, index, packet, parent)
 
   -- Settlement Npv: Struct of 2 fields
   index, settlement_npv = cme_globex_streamlined_sbe_v5_8.settlement_npv.dissect(buffer, index, packet, parent)
@@ -13083,13 +12961,13 @@ cme_globex_streamlined_sbe_v5_8.payload.dispatch = {
   [316] = cme_globex_streamlined_sbe_v5_8.admin_logout.dissect,
   [333] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_reference_data_and_daily_statistics.dissect,
   [339] = cme_globex_streamlined_sbe_v5_8.md_news_indices.dissect,
-  [340] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.dissect,
+  [340] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_original.dissect,
   [345] = cme_globex_streamlined_sbe_v5_8.quote_request.dissect,
   [347] = cme_globex_streamlined_sbe_v5_8.md_instrument_definition_indices.dissect,
   [348] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_indices.dissect,
-  [349] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.dissect,
-  [351] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.dissect,
-  [353] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.dissect,
+  [349] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_legacy.dissect,
+  [351] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_original.dissect,
+  [353] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris.dissect,
   [356] = cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_otc.dissect,
   [363] = cme_globex_streamlined_sbe_v5_8.md_instrument_definition_eris.dissect,
 }
@@ -13660,7 +13538,7 @@ cme_globex_streamlined_sbe_v5_8.udp_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Md Incremental Refresh Trade Blocks 340
+  -- Md Incremental Refresh Trade Blocks Original
   if template_id == 340 then
     return true
   end
@@ -13680,17 +13558,17 @@ cme_globex_streamlined_sbe_v5_8.udp_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Md Incremental Refresh Trade Blocks 349
+  -- Md Incremental Refresh Trade Blocks Legacy
   if template_id == 349 then
     return true
   end
 
-  -- Md Incremental Refresh Eris 351
+  -- Md Incremental Refresh Eris Original
   if template_id == 351 then
     return true
   end
 
-  -- Md Incremental Refresh Eris 353
+  -- Md Incremental Refresh Eris
   if template_id == 353 then
     return true
   end
@@ -13741,7 +13619,7 @@ cme_globex_streamlined_sbe_v5_8.tcp_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Md Incremental Refresh Trade Blocks 340
+  -- Md Incremental Refresh Trade Blocks Original
   if template_id == 340 then
     return true
   end
@@ -13761,17 +13639,17 @@ cme_globex_streamlined_sbe_v5_8.tcp_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Md Incremental Refresh Trade Blocks 349
+  -- Md Incremental Refresh Trade Blocks Legacy
   if template_id == 349 then
     return true
   end
 
-  -- Md Incremental Refresh Eris 351
+  -- Md Incremental Refresh Eris Original
   if template_id == 351 then
     return true
   end
 
-  -- Md Incremental Refresh Eris 353
+  -- Md Incremental Refresh Eris
   if template_id == 353 then
     return true
   end

@@ -68,6 +68,8 @@ omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message = ProtoField.new("Message
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_data = ProtoField.new("Message Data", "iex.iexoptions.marketdata.sbe.v1.03.messagedata", ftypes.BYTES)
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_length = ProtoField.new("Message Length", "iex.iexoptions.marketdata.sbe.v1.03.messagelength", ftypes.UINT16)
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_list_group_encoding = ProtoField.new("Message List Group Encoding", "iex.iexoptions.marketdata.sbe.v1.03.messagelistgroupencoding", ftypes.STRING, nil, nil, nil, "messageListGroupEncoding")
+omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_group = ProtoField.new("Messages Group", "iex.iexoptions.marketdata.sbe.v1.03.messagesgroup", ftypes.STRING, nil, nil, nil, "messages")
+omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_groups = ProtoField.new("Messages Groups", "iex.iexoptions.marketdata.sbe.v1.03.messagesgroups", ftypes.STRING, nil, nil, nil, "messages Block")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mod_flag = ProtoField.new("Mod Flag", "iex.iexoptions.marketdata.sbe.v1.03.modflag", ftypes.INT8, nil, nil, nil, "modFlag")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mpv_group = ProtoField.new("Mpv Group", "iex.iexoptions.marketdata.sbe.v1.03.mpvgroup", ftypes.INT8, nil, nil, nil, "mpvGroup")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.num_in_group = ProtoField.new("Num In Group", "iex.iexoptions.marketdata.sbe.v1.03.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
@@ -85,8 +87,6 @@ omi_iex_iexoptions_marketdata_sbe_v1_03.fields.request_id = ProtoField.new("Requ
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sbe_message = ProtoField.new("Sbe Message", "iex.iexoptions.marketdata.sbe.v1.03.sbemessage", ftypes.STRING, nil, nil, nil, "Iex Options length-framed Sbe Message")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.schema_id = ProtoField.new("Schema Id", "iex.iexoptions.marketdata.sbe.v1.03.schemaid", ftypes.UINT16, nil, nil, nil, "Identifier of the schema publishing the message (10000 market data, 20000 session, 20001 order entry business)")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequence_number = ProtoField.new("Sequence Number", "iex.iexoptions.marketdata.sbe.v1.03.sequencenumber", ftypes.UINT64, nil, nil, nil, "sequenceNumber")
-omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group = ProtoField.new("Sequenced Packet Message Messages Group", "iex.iexoptions.marketdata.sbe.v1.03.sequencedpacketmessagemessagesgroup", ftypes.STRING, nil, nil, nil, "messages")
-omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_groups = ProtoField.new("Sequenced Packet Message Messages Groups", "iex.iexoptions.marketdata.sbe.v1.03.sequencedpacketmessagemessagesgroups", ftypes.STRING, nil, nil, nil, "messages Block")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.side = ProtoField.new("Side", "iex.iexoptions.marketdata.sbe.v1.03.side", ftypes.INT8)
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_id = ProtoField.new("Snapshot Id", "iex.iexoptions.marketdata.sbe.v1.03.snapshotid", ftypes.UINT32, nil, nil, nil, "snapshotId")
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_retransmission_status_type = ProtoField.new("Status Retransmission Status Type", "iex.iexoptions.marketdata.sbe.v1.03.statusretransmissionstatustype", ftypes.UINT8, nil, nil, nil, "status")
@@ -141,7 +141,7 @@ omi_iex_iexoptions_marketdata_sbe_v1_03.fields.client_heartbeat_message = ProtoF
 omi_iex_iexoptions_marketdata_sbe_v1_03.fields.server_heartbeat_message = ProtoField.new("Server Heartbeat Message", "iex.iexoptions.marketdata.sbe.v1.03.serverheartbeatmessage", ftypes.BYTES, nil, nil, nil, "ServerHeartbeatMessage")
 
 -- Iex IexOptions MarketData Sbe 1.03 Generated Fields
-omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group_index = ProtoField.new("Sequenced Packet Message Messages Group Index", "iex.iexoptions.marketdata.sbe.v1.03.sequencedpacketmessagemessagesgroupindex", ftypes.UINT16)
+omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_group_index = ProtoField.new("Messages Group Index", "iex.iexoptions.marketdata.sbe.v1.03.messagesgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -2518,12 +2518,12 @@ iex_iexoptions_marketdata_sbe_v1_03.message.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Sequenced Packet Message Messages Group: messages
+-- Messages Group: messages
 
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group = {}
+iex_iexoptions_marketdata_sbe_v1_03.messages_group = {}
 
--- Calculate size of: Sequenced Packet Message Messages Group
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.size = function(buffer, offset)
+-- Calculate size of: Messages Group
+iex_iexoptions_marketdata_sbe_v1_03.messages_group.size = function(buffer, offset)
   local index = 0
 
   index = index + iex_iexoptions_marketdata_sbe_v1_03.message.size(buffer, offset + index)
@@ -2531,18 +2531,18 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.size
   return index
 end
 
--- Display: Sequenced Packet Message Messages Group
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.display = function(packet, parent, length)
+-- Display: Messages Group
+iex_iexoptions_marketdata_sbe_v1_03.messages_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Sequenced Packet Message Messages Group
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fields = function(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
+-- Dissect Fields: Messages Group
+iex_iexoptions_marketdata_sbe_v1_03.messages_group.fields = function(buffer, offset, packet, parent, messages_group_index)
   local index = offset
 
-  -- Implicit Sequenced Packet Message Messages Group Index
-  if sequenced_packet_message_messages_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group_index, sequenced_packet_message_messages_group_index)
+  -- Implicit Messages Group Index
+  if messages_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_group_index, messages_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2552,21 +2552,21 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fiel
   return index
 end
 
--- Dissect: Sequenced Packet Message Messages Group
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.dissect = function(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
+-- Dissect: Messages Group
+iex_iexoptions_marketdata_sbe_v1_03.messages_group.dissect = function(buffer, offset, packet, parent, messages_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_group, buffer(offset, 0))
-    local index = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fields(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_group, buffer(offset, 0))
+    local index = iex_iexoptions_marketdata_sbe_v1_03.messages_group.fields(buffer, offset, packet, parent, messages_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.display(packet, parent, length)
+    local display = iex_iexoptions_marketdata_sbe_v1_03.messages_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.fields(buffer, offset, packet, parent, sequenced_packet_message_messages_group_index)
+    return iex_iexoptions_marketdata_sbe_v1_03.messages_group.fields(buffer, offset, packet, parent, messages_group_index)
   end
 end
 
@@ -2617,31 +2617,31 @@ iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Sequenced Packet Message Messages Groups: messages Block
+-- Messages Groups: messages Block
 
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups = {}
+iex_iexoptions_marketdata_sbe_v1_03.messages_groups = {}
 
--- Calculate size of: Sequenced Packet Message Messages Groups
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.size = function(buffer, offset)
+-- Calculate size of: Messages Groups
+iex_iexoptions_marketdata_sbe_v1_03.messages_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.size
 
   -- Calculate field size from count
-  local sequenced_packet_message_messages_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, sequenced_packet_message_messages_group_count do
-    index = index + iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.size(buffer, offset + index)
+  local messages_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, messages_group_count do
+    index = index + iex_iexoptions_marketdata_sbe_v1_03.messages_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Sequenced Packet Message Messages Groups
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.display = function(packet, parent, length)
+-- Display: Messages Groups
+iex_iexoptions_marketdata_sbe_v1_03.messages_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Sequenced Packet Message Messages Groups
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Messages Groups
+iex_iexoptions_marketdata_sbe_v1_03.messages_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Message List Group Encoding: Struct of 2 fields
@@ -2650,29 +2650,29 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.fie
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Sequenced Packet Message Messages Group
-  for sequenced_packet_message_messages_group_index = 1, num_in_group do
-    index, sequenced_packet_message_messages_group = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.dissect(buffer, index, packet, parent, sequenced_packet_message_messages_group_index)
+  -- Repeating: Messages Group
+  for messages_group_index = 1, num_in_group do
+    index, messages_group = iex_iexoptions_marketdata_sbe_v1_03.messages_group.dissect(buffer, index, packet, parent, messages_group_index)
   end
 
   return index
 end
 
--- Dissect: Sequenced Packet Message Messages Groups
-iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Messages Groups
+iex_iexoptions_marketdata_sbe_v1_03.messages_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages_groups, buffer(offset, 0))
-    local index = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_iex_iexoptions_marketdata_sbe_v1_03.fields.messages_groups, buffer(offset, 0))
+    local index = iex_iexoptions_marketdata_sbe_v1_03.messages_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.display(packet, parent, length)
+    local display = iex_iexoptions_marketdata_sbe_v1_03.messages_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.fields(buffer, offset, packet, parent)
+    return iex_iexoptions_marketdata_sbe_v1_03.messages_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2689,7 +2689,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.size = function(buf
 
   index = index + iex_iexoptions_marketdata_sbe_v1_03.sequence_number.size
 
-  index = index + iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.size(buffer, offset + index)
+  index = index + iex_iexoptions_marketdata_sbe_v1_03.messages_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2709,8 +2709,8 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.fields = function(b
   -- Sequence Number: SequenceNumber
   index, sequence_number = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.dissect(buffer, index, packet, parent)
 
-  -- Sequenced Packet Message Messages Groups: Struct of 2 fields
-  index, sequenced_packet_message_messages_groups = iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.dissect(buffer, index, packet, parent)
+  -- Messages Groups: Struct of 2 fields
+  index, messages_groups = iex_iexoptions_marketdata_sbe_v1_03.messages_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

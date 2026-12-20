@@ -37,18 +37,14 @@ local binance_binancespot_marketdata_sbe_v1_0 = {}
 -- Binance BinanceSpot MarketData Sbe 1.0 Fields
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price = ProtoField.new("Ask Price", "binance.binancespot.marketdata.sbe.v1.0.askprice", ftypes.INT64, nil, nil, nil, "askPrice")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty = ProtoField.new("Ask Qty", "binance.binancespot.marketdata.sbe.v1.0.askqty", ftypes.INT64, nil, nil, nil, "askQty")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_group = ProtoField.new("Asks Group", "binance.binancespot.marketdata.sbe.v1.0.asksgroup", ftypes.STRING, nil, nil, nil, "asks")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_groups = ProtoField.new("Asks Groups", "binance.binancespot.marketdata.sbe.v1.0.asksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price = ProtoField.new("Bid Price", "binance.binancespot.marketdata.sbe.v1.0.bidprice", ftypes.INT64, nil, nil, nil, "bidPrice")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_qty = ProtoField.new("Bid Qty", "binance.binancespot.marketdata.sbe.v1.0.bidqty", ftypes.INT64, nil, nil, nil, "bidQty")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_group = ProtoField.new("Bids Group", "binance.binancespot.marketdata.sbe.v1.0.bidsgroup", ftypes.STRING, nil, nil, nil, "bids")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_groups = ProtoField.new("Bids Groups", "binance.binancespot.marketdata.sbe.v1.0.bidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.block_length = ProtoField.new("Block Length", "binance.binancespot.marketdata.sbe.v1.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.book_update_id = ProtoField.new("Book Update Id", "binance.binancespot.marketdata.sbe.v1.0.bookupdateid", ftypes.INT64, nil, nil, nil, "bookUpdateId")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group = ProtoField.new("Depth Diff Stream Event Message Asks Group", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessageasksgroup", ftypes.STRING, nil, nil, nil, "asks")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_groups = ProtoField.new("Depth Diff Stream Event Message Asks Groups", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessageasksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group = ProtoField.new("Depth Diff Stream Event Message Bids Group", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessagebidsgroup", ftypes.STRING, nil, nil, nil, "bids")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_groups = ProtoField.new("Depth Diff Stream Event Message Bids Groups", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessagebidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group = ProtoField.new("Depth Snapshot Stream Event Message Asks Group", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessageasksgroup", ftypes.STRING, nil, nil, nil, "asks")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_groups = ProtoField.new("Depth Snapshot Stream Event Message Asks Groups", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessageasksgroups", ftypes.STRING, nil, nil, nil, "asks Block")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group = ProtoField.new("Depth Snapshot Stream Event Message Bids Group", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessagebidsgroup", ftypes.STRING, nil, nil, nil, "bids")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_groups = ProtoField.new("Depth Snapshot Stream Event Message Bids Groups", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessagebidsgroups", ftypes.STRING, nil, nil, nil, "bids Block")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.event_time_utc = ProtoField.new("Event Time", "binance.binancespot.marketdata.sbe.v1.0.eventtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "eventTime")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.event_time = ProtoField.new("Event Time", "binance.binancespot.marketdata.sbe.v1.0.eventtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "eventTime")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.first_book_update_id = ProtoField.new("First Book Update Id", "binance.binancespot.marketdata.sbe.v1.0.firstbookupdateid", ftypes.INT64, nil, nil, nil, "firstBookUpdateId")
@@ -68,8 +64,8 @@ omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol = ProtoField.new("Symb
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_data = ProtoField.new("Symbol Data", "binance.binancespot.marketdata.sbe.v1.0.symboldata", ftypes.STRING)
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_length = ProtoField.new("Symbol Length", "binance.binancespot.marketdata.sbe.v1.0.symbollength", ftypes.UINT8)
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.template_id = ProtoField.new("Template Id", "binance.binancespot.marketdata.sbe.v1.0.templateid", ftypes.UINT16, nil, nil, nil, "Template id of the message")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group = ProtoField.new("Trades Stream Event Message Trades Group", "binance.binancespot.marketdata.sbe.v1.0.tradesstreameventmessagetradesgroup", ftypes.STRING, nil, nil, nil, "trades")
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_groups = ProtoField.new("Trades Stream Event Message Trades Groups", "binance.binancespot.marketdata.sbe.v1.0.tradesstreameventmessagetradesgroups", ftypes.STRING, nil, nil, nil, "trades Block")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_group = ProtoField.new("Trades Group", "binance.binancespot.marketdata.sbe.v1.0.tradesgroup", ftypes.STRING, nil, nil, nil, "trades")
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_groups = ProtoField.new("Trades Groups", "binance.binancespot.marketdata.sbe.v1.0.tradesgroups", ftypes.STRING, nil, nil, nil, "trades Block")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.transact_time_utc = ProtoField.new("Transact Time", "binance.binancespot.marketdata.sbe.v1.0.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "transactTime")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.transact_time = ProtoField.new("Transact Time", "binance.binancespot.marketdata.sbe.v1.0.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "transactTime")
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.version = ProtoField.new("Version", "binance.binancespot.marketdata.sbe.v1.0.version", ftypes.UINT16, nil, nil, nil, "Schema version")
@@ -86,11 +82,9 @@ omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_m
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message = ProtoField.new("Trades Stream Event Message", "binance.binancespot.marketdata.sbe.v1.0.tradesstreameventmessage", ftypes.STRING, nil, nil, nil, "TradesStreamEventMessage")
 
 -- Binance BinanceSpot MarketData Sbe 1.0 Generated Fields
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group_index = ProtoField.new("Depth Diff Stream Event Message Asks Group Index", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessageasksgroupindex", ftypes.UINT16)
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group_index = ProtoField.new("Depth Diff Stream Event Message Bids Group Index", "binance.binancespot.marketdata.sbe.v1.0.depthdiffstreameventmessagebidsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group_index = ProtoField.new("Depth Snapshot Stream Event Message Asks Group Index", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessageasksgroupindex", ftypes.UINT16)
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group_index = ProtoField.new("Depth Snapshot Stream Event Message Bids Group Index", "binance.binancespot.marketdata.sbe.v1.0.depthsnapshotstreameventmessagebidsgroupindex", ftypes.UINT16)
-omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group_index = ProtoField.new("Trades Stream Event Message Trades Group Index", "binance.binancespot.marketdata.sbe.v1.0.tradesstreameventmessagetradesgroupindex", ftypes.UINT16)
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_group_index = ProtoField.new("Asks Group Index", "binance.binancespot.marketdata.sbe.v1.0.asksgroupindex", ftypes.UINT16)
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_group_index = ProtoField.new("Bids Group Index", "binance.binancespot.marketdata.sbe.v1.0.bidsgroupindex", ftypes.UINT16)
+omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_group_index = ProtoField.new("Trades Group Index", "binance.binancespot.marketdata.sbe.v1.0.tradesgroupindex", ftypes.UINT16)
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "binance.binancespot.marketdata.sbe.v1.0.askpricecalculate", ftypes.DOUBLE)
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.ask_qty_calculate = ProtoField.new("Ask Qty Calculate", "binance.binancespot.marketdata.sbe.v1.0.askqtycalculate", ftypes.DOUBLE)
 omi_binance_binancespot_marketdata_sbe_v1_0.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "binance.binancespot.marketdata.sbe.v1.0.bidpricecalculate", ftypes.DOUBLE)
@@ -122,16 +116,16 @@ binance_binancespot_marketdata_sbe_v1_0.format_decimals = true
 local show = {}
 
 -- Binance BinanceSpot MarketData Sbe 1.0 Element Dissection Options
-show.application_messages = true
 show.repeating_groups = true
 show.headers = true
+show.application_messages = true
 show.structs = true
 show.indexes = true
 
 -- Register Binance BinanceSpot MarketData Sbe 1.0 Show Options
-omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_binance_binancespot_marketdata_sbe_v1_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 omi_binance_binancespot_marketdata_sbe_v1_0.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
@@ -1216,27 +1210,27 @@ binance_binancespot_marketdata_sbe_v1_0.symbol.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Depth Diff Stream Event Message Asks Group: asks
+-- Asks Group: asks
 
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group = {}
+binance_binancespot_marketdata_sbe_v1_0.asks_group = {}
 
--- Size: Depth Diff Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.size =
+-- Size: Asks Group
+binance_binancespot_marketdata_sbe_v1_0.asks_group.size =
   binance_binancespot_marketdata_sbe_v1_0.price.size + 
   binance_binancespot_marketdata_sbe_v1_0.qty.size
 
--- Display: Depth Diff Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.display = function(packet, parent, length)
+-- Display: Asks Group
+binance_binancespot_marketdata_sbe_v1_0.asks_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Depth Diff Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.fields = function(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
+-- Dissect Fields: Asks Group
+binance_binancespot_marketdata_sbe_v1_0.asks_group.fields = function(buffer, offset, packet, parent, asks_group_index)
   local index = offset
 
-  -- Implicit Depth Diff Stream Event Message Asks Group Index
-  if depth_diff_stream_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group_index, depth_diff_stream_event_message_asks_group_index)
+  -- Implicit Asks Group Index
+  if asks_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_group_index, asks_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1249,21 +1243,21 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   return index
 end
 
--- Dissect: Depth Diff Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.dissect = function(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
+-- Dissect: Asks Group
+binance_binancespot_marketdata_sbe_v1_0.asks_group.dissect = function(buffer, offset, packet, parent, asks_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_group, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_group, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.asks_group.fields(buffer, offset, packet, parent, asks_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.asks_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_asks_group_index)
+    return binance_binancespot_marketdata_sbe_v1_0.asks_group.fields(buffer, offset, packet, parent, asks_group_index)
   end
 end
 
@@ -1314,30 +1308,30 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Depth Diff Stream Event Message Asks Groups: asks Block
+-- Asks Groups: asks Block
 
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups = {}
+binance_binancespot_marketdata_sbe_v1_0.asks_groups = {}
 
--- Calculate size of: Depth Diff Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.size = function(buffer, offset)
+-- Calculate size of: Asks Groups
+binance_binancespot_marketdata_sbe_v1_0.asks_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local depth_diff_stream_event_message_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + depth_diff_stream_event_message_asks_group_count * 16
+  local asks_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + asks_group_count * 16
 
   return index
 end
 
--- Display: Depth Diff Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.display = function(packet, parent, length)
+-- Display: Asks Groups
+binance_binancespot_marketdata_sbe_v1_0.asks_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Depth Diff Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Asks Groups
+binance_binancespot_marketdata_sbe_v1_0.asks_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -1346,54 +1340,54 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Depth Diff Stream Event Message Asks Group
-  for depth_diff_stream_event_message_asks_group_index = 1, num_in_group_uint_16 do
-    index, depth_diff_stream_event_message_asks_group = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group.dissect(buffer, index, packet, parent, depth_diff_stream_event_message_asks_group_index)
+  -- Repeating: Asks Group
+  for asks_group_index = 1, num_in_group_uint_16 do
+    index, asks_group = binance_binancespot_marketdata_sbe_v1_0.asks_group.dissect(buffer, index, packet, parent, asks_group_index)
   end
 
   return index
 end
 
--- Dissect: Depth Diff Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Asks Groups
+binance_binancespot_marketdata_sbe_v1_0.asks_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_asks_groups, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.asks_groups, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.asks_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.asks_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_marketdata_sbe_v1_0.asks_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Depth Diff Stream Event Message Bids Group: bids
+-- Bids Group: bids
 
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group = {}
+binance_binancespot_marketdata_sbe_v1_0.bids_group = {}
 
--- Size: Depth Diff Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.size =
+-- Size: Bids Group
+binance_binancespot_marketdata_sbe_v1_0.bids_group.size =
   binance_binancespot_marketdata_sbe_v1_0.price.size + 
   binance_binancespot_marketdata_sbe_v1_0.qty.size
 
--- Display: Depth Diff Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.display = function(packet, parent, length)
+-- Display: Bids Group
+binance_binancespot_marketdata_sbe_v1_0.bids_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Depth Diff Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.fields = function(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
+-- Dissect Fields: Bids Group
+binance_binancespot_marketdata_sbe_v1_0.bids_group.fields = function(buffer, offset, packet, parent, bids_group_index)
   local index = offset
 
-  -- Implicit Depth Diff Stream Event Message Bids Group Index
-  if depth_diff_stream_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group_index, depth_diff_stream_event_message_bids_group_index)
+  -- Implicit Bids Group Index
+  if bids_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_group_index, bids_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1406,49 +1400,49 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   return index
 end
 
--- Dissect: Depth Diff Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.dissect = function(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
+-- Dissect: Bids Group
+binance_binancespot_marketdata_sbe_v1_0.bids_group.dissect = function(buffer, offset, packet, parent, bids_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_group, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_group, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.bids_group.fields(buffer, offset, packet, parent, bids_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.bids_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_diff_stream_event_message_bids_group_index)
+    return binance_binancespot_marketdata_sbe_v1_0.bids_group.fields(buffer, offset, packet, parent, bids_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Depth Diff Stream Event Message Bids Groups: bids Block
+-- Bids Groups: bids Block
 
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups = {}
+binance_binancespot_marketdata_sbe_v1_0.bids_groups = {}
 
--- Calculate size of: Depth Diff Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.size = function(buffer, offset)
+-- Calculate size of: Bids Groups
+binance_binancespot_marketdata_sbe_v1_0.bids_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.size
 
   -- Calculate field size from count
-  local depth_diff_stream_event_message_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + depth_diff_stream_event_message_bids_group_count * 16
+  local bids_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + bids_group_count * 16
 
   return index
 end
 
--- Display: Depth Diff Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.display = function(packet, parent, length)
+-- Display: Bids Groups
+binance_binancespot_marketdata_sbe_v1_0.bids_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Depth Diff Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Bids Groups
+binance_binancespot_marketdata_sbe_v1_0.bids_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 16 Encoding: Struct of 2 fields
@@ -1457,29 +1451,29 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   -- Dependency element: Num In Group uint 16
   local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Depth Diff Stream Event Message Bids Group
-  for depth_diff_stream_event_message_bids_group_index = 1, num_in_group_uint_16 do
-    index, depth_diff_stream_event_message_bids_group = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group.dissect(buffer, index, packet, parent, depth_diff_stream_event_message_bids_group_index)
+  -- Repeating: Bids Group
+  for bids_group_index = 1, num_in_group_uint_16 do
+    index, bids_group = binance_binancespot_marketdata_sbe_v1_0.bids_group.dissect(buffer, index, packet, parent, bids_group_index)
   end
 
   return index
 end
 
--- Dissect: Depth Diff Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Bids Groups
+binance_binancespot_marketdata_sbe_v1_0.bids_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_diff_stream_event_message_bids_groups, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.bids_groups, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.bids_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.bids_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_marketdata_sbe_v1_0.bids_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1502,9 +1496,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.size = f
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.qty_exponent.size
 
-  index = index + binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_marketdata_sbe_v1_0.bids_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_marketdata_sbe_v1_0.asks_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.symbol.size(buffer, offset + index)
 
@@ -1549,11 +1543,11 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.fields =
     binance_binancespot_marketdata_sbe_v1_0.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Depth Diff Stream Event Message Bids Groups: Struct of 2 fields
-  index, depth_diff_stream_event_message_bids_groups = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups.dissect(buffer, index, packet, parent)
+  -- Bids Groups: Struct of 2 fields
+  index, bids_groups = binance_binancespot_marketdata_sbe_v1_0.bids_groups.dissect(buffer, index, packet, parent)
 
-  -- Depth Diff Stream Event Message Asks Groups: Struct of 2 fields
-  index, depth_diff_stream_event_message_asks_groups = binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups.dissect(buffer, index, packet, parent)
+  -- Asks Groups: Struct of 2 fields
+  index, asks_groups = binance_binancespot_marketdata_sbe_v1_0.asks_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_marketdata_sbe_v1_0.symbol.dissect(buffer, index, packet, parent)
@@ -1580,228 +1574,6 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.dissect 
 end
 
 -----------------------------------------------------------------------
--- Depth Snapshot Stream Event Message Asks Group: asks
-
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group = {}
-
--- Size: Depth Snapshot Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.size =
-  binance_binancespot_marketdata_sbe_v1_0.price.size + 
-  binance_binancespot_marketdata_sbe_v1_0.qty.size
-
--- Display: Depth Snapshot Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Depth Snapshot Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.fields = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
-  local index = offset
-
-  -- Implicit Depth Snapshot Stream Event Message Asks Group Index
-  if depth_snapshot_stream_event_message_asks_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group_index, depth_snapshot_stream_event_message_asks_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Price: mantissa64
-  index, price = binance_binancespot_marketdata_sbe_v1_0.price_calculate.dissect(buffer, index, packet, parent)
-
-  -- Qty: mantissa64
-  index, qty = binance_binancespot_marketdata_sbe_v1_0.qty_calculate.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Depth Snapshot Stream Event Message Asks Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.dissect = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_group, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Depth Snapshot Stream Event Message Asks Groups: asks Block
-
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups = {}
-
--- Calculate size of: Depth Snapshot Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local depth_snapshot_stream_event_message_asks_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + depth_snapshot_stream_event_message_asks_group_count * 16
-
-  return index
-end
-
--- Display: Depth Snapshot Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Depth Snapshot Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group uint 16
-  local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Depth Snapshot Stream Event Message Asks Group
-  for depth_snapshot_stream_event_message_asks_group_index = 1, num_in_group_uint_16 do
-    index, depth_snapshot_stream_event_message_asks_group = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group.dissect(buffer, index, packet, parent, depth_snapshot_stream_event_message_asks_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Depth Snapshot Stream Event Message Asks Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_asks_groups, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Depth Snapshot Stream Event Message Bids Group: bids
-
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group = {}
-
--- Size: Depth Snapshot Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.size =
-  binance_binancespot_marketdata_sbe_v1_0.price.size + 
-  binance_binancespot_marketdata_sbe_v1_0.qty.size
-
--- Display: Depth Snapshot Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Depth Snapshot Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.fields = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
-  local index = offset
-
-  -- Implicit Depth Snapshot Stream Event Message Bids Group Index
-  if depth_snapshot_stream_event_message_bids_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group_index, depth_snapshot_stream_event_message_bids_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Price: mantissa64
-  index, price = binance_binancespot_marketdata_sbe_v1_0.price_calculate.dissect(buffer, index, packet, parent)
-
-  -- Qty: mantissa64
-  index, qty = binance_binancespot_marketdata_sbe_v1_0.qty_calculate.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Depth Snapshot Stream Event Message Bids Group
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.dissect = function(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_group, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.fields(buffer, offset, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Depth Snapshot Stream Event Message Bids Groups: bids Block
-
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups = {}
-
--- Calculate size of: Depth Snapshot Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.size
-
-  -- Calculate field size from count
-  local depth_snapshot_stream_event_message_bids_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + depth_snapshot_stream_event_message_bids_group_count * 16
-
-  return index
-end
-
--- Display: Depth Snapshot Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Depth Snapshot Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 16 Encoding: Struct of 2 fields
-  index, group_size_16_encoding = binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group uint 16
-  local num_in_group_uint_16 = buffer(index - 2, 2):le_uint()
-
-  -- Repeating: Depth Snapshot Stream Event Message Bids Group
-  for depth_snapshot_stream_event_message_bids_group_index = 1, num_in_group_uint_16 do
-    index, depth_snapshot_stream_event_message_bids_group = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group.dissect(buffer, index, packet, parent, depth_snapshot_stream_event_message_bids_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Depth Snapshot Stream Event Message Bids Groups
-binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.depth_snapshot_stream_event_message_bids_groups, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message = {}
@@ -1818,9 +1590,9 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.size
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.qty_exponent.size
 
-  index = index + binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_marketdata_sbe_v1_0.bids_groups.size(buffer, offset + index)
 
-  index = index + binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_marketdata_sbe_v1_0.asks_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.symbol.size(buffer, offset + index)
 
@@ -1862,11 +1634,11 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.fiel
     binance_binancespot_marketdata_sbe_v1_0.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Depth Snapshot Stream Event Message Bids Groups: Struct of 2 fields
-  index, depth_snapshot_stream_event_message_bids_groups = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups.dissect(buffer, index, packet, parent)
+  -- Bids Groups: Struct of 2 fields
+  index, bids_groups = binance_binancespot_marketdata_sbe_v1_0.bids_groups.dissect(buffer, index, packet, parent)
 
-  -- Depth Snapshot Stream Event Message Asks Groups: Struct of 2 fields
-  index, depth_snapshot_stream_event_message_asks_groups = binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups.dissect(buffer, index, packet, parent)
+  -- Asks Groups: Struct of 2 fields
+  index, asks_groups = binance_binancespot_marketdata_sbe_v1_0.asks_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_marketdata_sbe_v1_0.symbol.dissect(buffer, index, packet, parent)
@@ -1994,29 +1766,29 @@ binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.dissec
 end
 
 -----------------------------------------------------------------------
--- Trades Stream Event Message Trades Group: trades
+-- Trades Group: trades
 
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group = {}
+binance_binancespot_marketdata_sbe_v1_0.trades_group = {}
 
--- Size: Trades Stream Event Message Trades Group
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.size =
+-- Size: Trades Group
+binance_binancespot_marketdata_sbe_v1_0.trades_group.size =
   binance_binancespot_marketdata_sbe_v1_0.id.size + 
   binance_binancespot_marketdata_sbe_v1_0.price.size + 
   binance_binancespot_marketdata_sbe_v1_0.qty.size + 
   binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker.size
 
--- Display: Trades Stream Event Message Trades Group
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.display = function(packet, parent, length)
+-- Display: Trades Group
+binance_binancespot_marketdata_sbe_v1_0.trades_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Trades Stream Event Message Trades Group
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.fields = function(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
+-- Dissect Fields: Trades Group
+binance_binancespot_marketdata_sbe_v1_0.trades_group.fields = function(buffer, offset, packet, parent, trades_group_index)
   local index = offset
 
-  -- Implicit Trades Stream Event Message Trades Group Index
-  if trades_stream_event_message_trades_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group_index, trades_stream_event_message_trades_group_index)
+  -- Implicit Trades Group Index
+  if trades_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_group_index, trades_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2035,21 +1807,21 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   return index
 end
 
--- Dissect: Trades Stream Event Message Trades Group
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.dissect = function(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
+-- Dissect: Trades Group
+binance_binancespot_marketdata_sbe_v1_0.trades_group.dissect = function(buffer, offset, packet, parent, trades_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_group, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.fields(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_group, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.trades_group.fields(buffer, offset, packet, parent, trades_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.trades_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.fields(buffer, offset, packet, parent, trades_stream_event_message_trades_group_index)
+    return binance_binancespot_marketdata_sbe_v1_0.trades_group.fields(buffer, offset, packet, parent, trades_group_index)
   end
 end
 
@@ -2100,30 +1872,30 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Trades Stream Event Message Trades Groups: trades Block
+-- Trades Groups: trades Block
 
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups = {}
+binance_binancespot_marketdata_sbe_v1_0.trades_groups = {}
 
--- Calculate size of: Trades Stream Event Message Trades Groups
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.size = function(buffer, offset)
+-- Calculate size of: Trades Groups
+binance_binancespot_marketdata_sbe_v1_0.trades_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local trades_stream_event_message_trades_group_count = buffer(offset + index - 4, 4):le_uint()
-  index = index + trades_stream_event_message_trades_group_count * 25
+  local trades_group_count = buffer(offset + index - 4, 4):le_uint()
+  index = index + trades_group_count * 25
 
   return index
 end
 
--- Display: Trades Stream Event Message Trades Groups
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.display = function(packet, parent, length)
+-- Display: Trades Groups
+binance_binancespot_marketdata_sbe_v1_0.trades_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Trades Stream Event Message Trades Groups
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Trades Groups
+binance_binancespot_marketdata_sbe_v1_0.trades_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -2132,29 +1904,29 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   -- Dependency element: Num In Group uint 32
   local num_in_group_uint_32 = buffer(index - 4, 4):le_uint()
 
-  -- Repeating: Trades Stream Event Message Trades Group
-  for trades_stream_event_message_trades_group_index = 1, num_in_group_uint_32 do
-    index, trades_stream_event_message_trades_group = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group.dissect(buffer, index, packet, parent, trades_stream_event_message_trades_group_index)
+  -- Repeating: Trades Group
+  for trades_group_index = 1, num_in_group_uint_32 do
+    index, trades_group = binance_binancespot_marketdata_sbe_v1_0.trades_group.dissect(buffer, index, packet, parent, trades_group_index)
   end
 
   return index
 end
 
--- Dissect: Trades Stream Event Message Trades Groups
-binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Trades Groups
+binance_binancespot_marketdata_sbe_v1_0.trades_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_stream_event_message_trades_groups, buffer(offset, 0))
-    local index = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_binance_binancespot_marketdata_sbe_v1_0.fields.trades_groups, buffer(offset, 0))
+    local index = binance_binancespot_marketdata_sbe_v1_0.trades_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.display(packet, parent, length)
+    local display = binance_binancespot_marketdata_sbe_v1_0.trades_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.fields(buffer, offset, packet, parent)
+    return binance_binancespot_marketdata_sbe_v1_0.trades_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2175,7 +1947,7 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.size = funct
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.qty_exponent.size
 
-  index = index + binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.size(buffer, offset + index)
+  index = index + binance_binancespot_marketdata_sbe_v1_0.trades_groups.size(buffer, offset + index)
 
   index = index + binance_binancespot_marketdata_sbe_v1_0.symbol.size(buffer, offset + index)
 
@@ -2217,8 +1989,8 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.fields = fun
     binance_binancespot_marketdata_sbe_v1_0.conversation.current.qty_exponent.last = qty_exponent
   end
 
-  -- Trades Stream Event Message Trades Groups: Struct of 2 fields
-  index, trades_stream_event_message_trades_groups = binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups.dissect(buffer, index, packet, parent)
+  -- Trades Groups: Struct of 2 fields
+  index, trades_groups = binance_binancespot_marketdata_sbe_v1_0.trades_groups.dissect(buffer, index, packet, parent)
 
   -- Symbol: Struct of 2 fields
   index, symbol = binance_binancespot_marketdata_sbe_v1_0.symbol.dissect(buffer, index, packet, parent)

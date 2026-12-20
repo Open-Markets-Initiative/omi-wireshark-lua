@@ -35,15 +35,15 @@ local okx_okxdigital_trade_sbe_v1_0 = {}
 -----------------------------------------------------------------------
 
 -- Okx OkxDigital Trade Sbe 1.0 Fields
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group = ProtoField.new("Amend Orders Message Orders Group", "okx.okxdigital.trade.sbe.v1.0.amendordersmessageordersgroup", ftypes.STRING, nil, nil, nil, "orders")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_groups = ProtoField.new("Amend Orders Message Orders Groups", "okx.okxdigital.trade.sbe.v1.0.amendordersmessageordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group = ProtoField.new("Amend Orders Response Message Data Group", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsemessagedatagroup", ftypes.STRING, nil, nil, nil, "data")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_groups = ProtoField.new("Amend Orders Response Message Data Groups", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsemessagedatagroups", ftypes.STRING, nil, nil, nil, "data Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_group = ProtoField.new("Amend Orders Group", "okx.okxdigital.trade.sbe.v1.0.amendordersgroup", ftypes.STRING, nil, nil, nil, "orders")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_groups = ProtoField.new("Amend Orders Groups", "okx.okxdigital.trade.sbe.v1.0.amendordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_group = ProtoField.new("Amend Orders Response Group", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsegroup", ftypes.STRING, nil, nil, nil, "data")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_groups = ProtoField.new("Amend Orders Response Groups", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsegroups", ftypes.STRING, nil, nil, nil, "data Block")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.block_length = ProtoField.new("Block Length", "okx.okxdigital.trade.sbe.v1.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group = ProtoField.new("Cancel Orders Message Orders Group", "okx.okxdigital.trade.sbe.v1.0.cancelordersmessageordersgroup", ftypes.STRING, nil, nil, nil, "orders")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_groups = ProtoField.new("Cancel Orders Message Orders Groups", "okx.okxdigital.trade.sbe.v1.0.cancelordersmessageordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group = ProtoField.new("Cancel Orders Response Message Data Group", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsemessagedatagroup", ftypes.STRING, nil, nil, nil, "data")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_groups = ProtoField.new("Cancel Orders Response Message Data Groups", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsemessagedatagroups", ftypes.STRING, nil, nil, nil, "data Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_group = ProtoField.new("Cancel Orders Group", "okx.okxdigital.trade.sbe.v1.0.cancelordersgroup", ftypes.STRING, nil, nil, nil, "orders")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_groups = ProtoField.new("Cancel Orders Groups", "okx.okxdigital.trade.sbe.v1.0.cancelordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_group = ProtoField.new("Cancel Orders Response Group", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsegroup", ftypes.STRING, nil, nil, nil, "data")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_groups = ProtoField.new("Cancel Orders Response Groups", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsegroups", ftypes.STRING, nil, nil, nil, "data Block")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.cl_ord_id = ProtoField.new("Cl Ord Id", "okx.okxdigital.trade.sbe.v1.0.clordid", ftypes.INT64, nil, nil, nil, "clOrdId")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.code = ProtoField.new("Code", "okx.okxdigital.trade.sbe.v1.0.code", ftypes.INT32)
 omi_okx_okxdigital_trade_sbe_v1_0.fields.code_optional = ProtoField.new("Code Optional", "okx.okxdigital.trade.sbe.v1.0.codeoptional", ftypes.INT32, nil, nil, nil, "code")
@@ -63,10 +63,10 @@ omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_id = ProtoField.new("Ord Id", "okx.
 omi_okx_okxdigital_trade_sbe_v1_0.fields.ord_type = ProtoField.new("Ord Type", "okx.okxdigital.trade.sbe.v1.0.ordtype", ftypes.INT8, nil, nil, nil, "ordType")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.out_time_utc = ProtoField.new("Out Time", "okx.okxdigital.trade.sbe.v1.0.outtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "outTime")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.out_time = ProtoField.new("Out Time", "okx.okxdigital.trade.sbe.v1.0.outtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "outTime")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group = ProtoField.new("Place Orders Message Orders Group", "okx.okxdigital.trade.sbe.v1.0.placeordersmessageordersgroup", ftypes.STRING, nil, nil, nil, "orders")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_groups = ProtoField.new("Place Orders Message Orders Groups", "okx.okxdigital.trade.sbe.v1.0.placeordersmessageordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group = ProtoField.new("Place Orders Response Message Data Group", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsemessagedatagroup", ftypes.STRING, nil, nil, nil, "data")
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_groups = ProtoField.new("Place Orders Response Message Data Groups", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsemessagedatagroups", ftypes.STRING, nil, nil, nil, "data Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_group = ProtoField.new("Place Orders Group", "okx.okxdigital.trade.sbe.v1.0.placeordersgroup", ftypes.STRING, nil, nil, nil, "orders")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_groups = ProtoField.new("Place Orders Groups", "okx.okxdigital.trade.sbe.v1.0.placeordersgroups", ftypes.STRING, nil, nil, nil, "orders Block")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_group = ProtoField.new("Place Orders Response Group", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsegroup", ftypes.STRING, nil, nil, nil, "data")
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_groups = ProtoField.new("Place Orders Response Groups", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsegroups", ftypes.STRING, nil, nil, nil, "data Block")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.px_exponent = ProtoField.new("Px Exponent", "okx.okxdigital.trade.sbe.v1.0.pxexponent", ftypes.INT8, nil, nil, nil, "pxExponent")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.px_mantissa = ProtoField.new("Px Mantissa", "okx.okxdigital.trade.sbe.v1.0.pxmantissa", ftypes.INT64, nil, nil, nil, "pxMantissa")
 omi_okx_okxdigital_trade_sbe_v1_0.fields.req_id = ProtoField.new("Req Id", "okx.okxdigital.trade.sbe.v1.0.reqid", ftypes.INT64, nil, nil, nil, "reqId")
@@ -106,12 +106,12 @@ omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message = ProtoField.new("
 omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message = ProtoField.new("Place Orders Response Message", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsemessage", ftypes.STRING, nil, nil, nil, "PlaceOrdersResponseMessage")
 
 -- Okx OkxDigital Trade Sbe 1.0 Generated Fields
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group_index = ProtoField.new("Amend Orders Message Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.amendordersmessageordersgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group_index = ProtoField.new("Amend Orders Response Message Data Group Index", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsemessagedatagroupindex", ftypes.UINT16)
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group_index = ProtoField.new("Cancel Orders Message Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.cancelordersmessageordersgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group_index = ProtoField.new("Cancel Orders Response Message Data Group Index", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsemessagedatagroupindex", ftypes.UINT16)
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group_index = ProtoField.new("Place Orders Message Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.placeordersmessageordersgroupindex", ftypes.UINT16)
-omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group_index = ProtoField.new("Place Orders Response Message Data Group Index", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsemessagedatagroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_group_index = ProtoField.new("Amend Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.amendordersgroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_group_index = ProtoField.new("Amend Orders Response Group Index", "okx.okxdigital.trade.sbe.v1.0.amendordersresponsegroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_group_index = ProtoField.new("Cancel Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.cancelordersgroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_group_index = ProtoField.new("Cancel Orders Response Group Index", "okx.okxdigital.trade.sbe.v1.0.cancelordersresponsegroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_group_index = ProtoField.new("Place Orders Group Index", "okx.okxdigital.trade.sbe.v1.0.placeordersgroupindex", ftypes.UINT16)
+omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_group_index = ProtoField.new("Place Orders Response Group Index", "okx.okxdigital.trade.sbe.v1.0.placeordersresponsegroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Okx OkxDigital Trade Sbe 1.0 Formatting
@@ -1209,12 +1209,12 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Cancel Orders Response Message Data Group: data
+-- Cancel Orders Response Group: data
 
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group = {}
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group = {}
 
--- Size: Cancel Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.size =
+-- Size: Cancel Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.size =
   okx_okxdigital_trade_sbe_v1_0.s_code.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_id.size + 
   okx_okxdigital_trade_sbe_v1_0.ts_optional.size + 
@@ -1222,18 +1222,18 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.size =
   okx_okxdigital_trade_sbe_v1_0.in_time.size + 
   okx_okxdigital_trade_sbe_v1_0.out_time.size
 
--- Display: Cancel Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.display = function(packet, parent, length)
+-- Display: Cancel Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Cancel Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields = function(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
+-- Dissect Fields: Cancel Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.fields = function(buffer, offset, packet, parent, cancel_orders_response_group_index)
   local index = offset
 
-  -- Implicit Cancel Orders Response Message Data Group Index
-  if cancel_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group_index, cancel_orders_response_message_data_group_index)
+  -- Implicit Cancel Orders Response Group Index
+  if cancel_orders_response_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_group_index, cancel_orders_response_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1258,21 +1258,21 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields =
   return index
 end
 
--- Dissect: Cancel Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
+-- Dissect: Cancel Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.dissect = function(buffer, offset, packet, parent, cancel_orders_response_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.fields(buffer, offset, packet, parent, cancel_orders_response_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.fields(buffer, offset, packet, parent, cancel_orders_response_message_data_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.fields(buffer, offset, packet, parent, cancel_orders_response_group_index)
   end
 end
 
@@ -1323,30 +1323,30 @@ okx_okxdigital_trade_sbe_v1_0.group_size_encoding.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Cancel Orders Response Message Data Groups: data Block
+-- Cancel Orders Response Groups: data Block
 
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups = {}
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups = {}
 
--- Calculate size of: Cancel Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.size = function(buffer, offset)
+-- Calculate size of: Cancel Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local cancel_orders_response_message_data_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + cancel_orders_response_message_data_group_count * 44
+  local cancel_orders_response_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + cancel_orders_response_group_count * 44
 
   return index
 end
 
--- Display: Cancel Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.display = function(packet, parent, length)
+-- Display: Cancel Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Cancel Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Cancel Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -1355,29 +1355,29 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.fields 
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Cancel Orders Response Message Data Group
-  for cancel_orders_response_message_data_group_index = 1, num_in_group do
-    index, cancel_orders_response_message_data_group = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.dissect(buffer, index, packet, parent, cancel_orders_response_message_data_group_index)
+  -- Repeating: Cancel Orders Response Group
+  for cancel_orders_response_group_index = 1, num_in_group do
+    index, cancel_orders_response_group = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_group.dissect(buffer, index, packet, parent, cancel_orders_response_group_index)
   end
 
   return index
 end
 
--- Dissect: Cancel Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Cancel Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_message_data_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_response_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1394,7 +1394,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.size = function(buf
 
   index = index + okx_okxdigital_trade_sbe_v1_0.code_optional.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1414,8 +1414,8 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.fields = function(b
   -- Code Optional: int32
   index, code_optional = okx_okxdigital_trade_sbe_v1_0.code_optional.dissect(buffer, index, packet, parent)
 
-  -- Cancel Orders Response Message Data Groups: Struct of 2 fields
-  index, cancel_orders_response_message_data_groups = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.dissect(buffer, index, packet, parent)
+  -- Cancel Orders Response Groups: Struct of 2 fields
+  index, cancel_orders_response_groups = okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1439,28 +1439,28 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Cancel Orders Message Orders Group: orders
+-- Cancel Orders Group: orders
 
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group = {}
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_group = {}
 
--- Size: Cancel Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.size =
+-- Size: Cancel Orders Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.size =
   okx_okxdigital_trade_sbe_v1_0.inst_id_code.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_id.size + 
   okx_okxdigital_trade_sbe_v1_0.cl_ord_id.size
 
--- Display: Cancel Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.display = function(packet, parent, length)
+-- Display: Cancel Orders Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Cancel Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields = function(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
+-- Dissect Fields: Cancel Orders Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.fields = function(buffer, offset, packet, parent, cancel_orders_group_index)
   local index = offset
 
-  -- Implicit Cancel Orders Message Orders Group Index
-  if cancel_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group_index, cancel_orders_message_orders_group_index)
+  -- Implicit Cancel Orders Group Index
+  if cancel_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_group_index, cancel_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1476,49 +1476,49 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields = functi
   return index
 end
 
--- Dissect: Cancel Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
+-- Dissect: Cancel Orders Group
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.dissect = function(buffer, offset, packet, parent, cancel_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.fields(buffer, offset, packet, parent, cancel_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.fields(buffer, offset, packet, parent, cancel_orders_message_orders_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.fields(buffer, offset, packet, parent, cancel_orders_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Cancel Orders Message Orders Groups: orders Block
+-- Cancel Orders Groups: orders Block
 
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups = {}
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups = {}
 
--- Calculate size of: Cancel Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Cancel Orders Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local cancel_orders_message_orders_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + cancel_orders_message_orders_group_count * 24
+  local cancel_orders_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + cancel_orders_group_count * 24
 
   return index
 end
 
--- Display: Cancel Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.display = function(packet, parent, length)
+-- Display: Cancel Orders Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Cancel Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Cancel Orders Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -1527,29 +1527,29 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.fields = funct
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Cancel Orders Message Orders Group
-  for cancel_orders_message_orders_group_index = 1, num_in_group do
-    index, cancel_orders_message_orders_group = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.dissect(buffer, index, packet, parent, cancel_orders_message_orders_group_index)
+  -- Repeating: Cancel Orders Group
+  for cancel_orders_group_index = 1, num_in_group do
+    index, cancel_orders_group = okx_okxdigital_trade_sbe_v1_0.cancel_orders_group.dissect(buffer, index, packet, parent, cancel_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: Cancel Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Cancel Orders Groups
+okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_message_orders_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.cancel_orders_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1564,7 +1564,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.size = function(buffer, offs
 
   index = index + okx_okxdigital_trade_sbe_v1_0.id.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1581,8 +1581,8 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.fields = function(buffer, of
   -- Id: int64
   index, id = okx_okxdigital_trade_sbe_v1_0.id.dissect(buffer, index, packet, parent)
 
-  -- Cancel Orders Message Orders Groups: Struct of 2 fields
-  index, cancel_orders_message_orders_groups = okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- Cancel Orders Groups: Struct of 2 fields
+  index, cancel_orders_groups = okx_okxdigital_trade_sbe_v1_0.cancel_orders_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1726,12 +1726,12 @@ okx_okxdigital_trade_sbe_v1_0.cancel_order_message.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Amend Orders Response Message Data Group: data
+-- Amend Orders Response Group: data
 
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group = {}
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group = {}
 
--- Size: Amend Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.size =
+-- Size: Amend Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.size =
   okx_okxdigital_trade_sbe_v1_0.s_code.size + 
   okx_okxdigital_trade_sbe_v1_0.sub_code.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_id.size + 
@@ -1741,18 +1741,18 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.size =
   okx_okxdigital_trade_sbe_v1_0.in_time.size + 
   okx_okxdigital_trade_sbe_v1_0.out_time.size
 
--- Display: Amend Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.display = function(packet, parent, length)
+-- Display: Amend Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Amend Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields = function(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
+-- Dissect Fields: Amend Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.fields = function(buffer, offset, packet, parent, amend_orders_response_group_index)
   local index = offset
 
-  -- Implicit Amend Orders Response Message Data Group Index
-  if amend_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group_index, amend_orders_response_message_data_group_index)
+  -- Implicit Amend Orders Response Group Index
+  if amend_orders_response_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_group_index, amend_orders_response_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1783,49 +1783,49 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields = 
   return index
 end
 
--- Dissect: Amend Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
+-- Dissect: Amend Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.dissect = function(buffer, offset, packet, parent, amend_orders_response_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.fields(buffer, offset, packet, parent, amend_orders_response_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.fields(buffer, offset, packet, parent, amend_orders_response_message_data_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.fields(buffer, offset, packet, parent, amend_orders_response_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Amend Orders Response Message Data Groups: data Block
+-- Amend Orders Response Groups: data Block
 
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups = {}
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups = {}
 
--- Calculate size of: Amend Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.size = function(buffer, offset)
+-- Calculate size of: Amend Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local amend_orders_response_message_data_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + amend_orders_response_message_data_group_count * 56
+  local amend_orders_response_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + amend_orders_response_group_count * 56
 
   return index
 end
 
--- Display: Amend Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.display = function(packet, parent, length)
+-- Display: Amend Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Amend Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Amend Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -1834,29 +1834,29 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Amend Orders Response Message Data Group
-  for amend_orders_response_message_data_group_index = 1, num_in_group do
-    index, amend_orders_response_message_data_group = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.dissect(buffer, index, packet, parent, amend_orders_response_message_data_group_index)
+  -- Repeating: Amend Orders Response Group
+  for amend_orders_response_group_index = 1, num_in_group do
+    index, amend_orders_response_group = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_group.dissect(buffer, index, packet, parent, amend_orders_response_group_index)
   end
 
   return index
 end
 
--- Dissect: Amend Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Amend Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_message_data_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_response_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -1873,7 +1873,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.size = function(buff
 
   index = index + okx_okxdigital_trade_sbe_v1_0.code_optional.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.size(buffer, offset + index)
 
   return index
 end
@@ -1893,8 +1893,8 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.fields = function(bu
   -- Code Optional: int32
   index, code_optional = okx_okxdigital_trade_sbe_v1_0.code_optional.dissect(buffer, index, packet, parent)
 
-  -- Amend Orders Response Message Data Groups: Struct of 2 fields
-  index, amend_orders_response_message_data_groups = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.dissect(buffer, index, packet, parent)
+  -- Amend Orders Response Groups: Struct of 2 fields
+  index, amend_orders_response_groups = okx_okxdigital_trade_sbe_v1_0.amend_orders_response_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1918,12 +1918,12 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Amend Orders Message Orders Group: orders
+-- Amend Orders Group: orders
 
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group = {}
+okx_okxdigital_trade_sbe_v1_0.amend_orders_group = {}
 
--- Size: Amend Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.size =
+-- Size: Amend Orders Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_group.size =
   okx_okxdigital_trade_sbe_v1_0.inst_id_code.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_id.size + 
   okx_okxdigital_trade_sbe_v1_0.cl_ord_id.size + 
@@ -1934,18 +1934,18 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.size =
   okx_okxdigital_trade_sbe_v1_0.req_id.size + 
   okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.size
 
--- Display: Amend Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.display = function(packet, parent, length)
+-- Display: Amend Orders Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Amend Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields = function(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
+-- Dissect Fields: Amend Orders Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_group.fields = function(buffer, offset, packet, parent, amend_orders_group_index)
   local index = offset
 
-  -- Implicit Amend Orders Message Orders Group Index
-  if amend_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group_index, amend_orders_message_orders_group_index)
+  -- Implicit Amend Orders Group Index
+  if amend_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_group_index, amend_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -1979,49 +1979,49 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields = functio
   return index
 end
 
--- Dissect: Amend Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
+-- Dissect: Amend Orders Group
+okx_okxdigital_trade_sbe_v1_0.amend_orders_group.dissect = function(buffer, offset, packet, parent, amend_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_group.fields(buffer, offset, packet, parent, amend_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.fields(buffer, offset, packet, parent, amend_orders_message_orders_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.amend_orders_group.fields(buffer, offset, packet, parent, amend_orders_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Amend Orders Message Orders Groups: orders Block
+-- Amend Orders Groups: orders Block
 
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups = {}
+okx_okxdigital_trade_sbe_v1_0.amend_orders_groups = {}
 
--- Calculate size of: Amend Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Amend Orders Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local amend_orders_message_orders_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + amend_orders_message_orders_group_count * 51
+  local amend_orders_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + amend_orders_group_count * 51
 
   return index
 end
 
--- Display: Amend Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.display = function(packet, parent, length)
+-- Display: Amend Orders Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Amend Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Amend Orders Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -2030,29 +2030,29 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.fields = functi
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Amend Orders Message Orders Group
-  for amend_orders_message_orders_group_index = 1, num_in_group do
-    index, amend_orders_message_orders_group = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.dissect(buffer, index, packet, parent, amend_orders_message_orders_group_index)
+  -- Repeating: Amend Orders Group
+  for amend_orders_group_index = 1, num_in_group do
+    index, amend_orders_group = okx_okxdigital_trade_sbe_v1_0.amend_orders_group.dissect(buffer, index, packet, parent, amend_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: Amend Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Amend Orders Groups
+okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_message_orders_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.amend_orders_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2069,7 +2069,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message.size = function(buffer, offse
 
   index = index + okx_okxdigital_trade_sbe_v1_0.exp_time.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2089,8 +2089,8 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message.fields = function(buffer, off
   -- Exp Time: int64
   index, exp_time = okx_okxdigital_trade_sbe_v1_0.exp_time.dissect(buffer, index, packet, parent)
 
-  -- Amend Orders Message Orders Groups: Struct of 2 fields
-  index, amend_orders_message_orders_groups = okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- Amend Orders Groups: Struct of 2 fields
+  index, amend_orders_groups = okx_okxdigital_trade_sbe_v1_0.amend_orders_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2270,12 +2270,12 @@ okx_okxdigital_trade_sbe_v1_0.amend_order_message.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Place Orders Response Message Data Group: data
+-- Place Orders Response Group: data
 
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group = {}
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_group = {}
 
--- Size: Place Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.size =
+-- Size: Place Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.size =
   okx_okxdigital_trade_sbe_v1_0.s_code.size + 
   okx_okxdigital_trade_sbe_v1_0.sub_code.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_id.size + 
@@ -2286,18 +2286,18 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.size =
   okx_okxdigital_trade_sbe_v1_0.in_time.size + 
   okx_okxdigital_trade_sbe_v1_0.out_time.size
 
--- Display: Place Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.display = function(packet, parent, length)
+-- Display: Place Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Place Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields = function(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
+-- Dissect Fields: Place Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.fields = function(buffer, offset, packet, parent, place_orders_response_group_index)
   local index = offset
 
-  -- Implicit Place Orders Response Message Data Group Index
-  if place_orders_response_message_data_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group_index, place_orders_response_message_data_group_index)
+  -- Implicit Place Orders Response Group Index
+  if place_orders_response_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_group_index, place_orders_response_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2331,49 +2331,49 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields = 
   return index
 end
 
--- Dissect: Place Orders Response Message Data Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.dissect = function(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
+-- Dissect: Place Orders Response Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.dissect = function(buffer, offset, packet, parent, place_orders_response_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.fields(buffer, offset, packet, parent, place_orders_response_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.fields(buffer, offset, packet, parent, place_orders_response_message_data_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.fields(buffer, offset, packet, parent, place_orders_response_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Place Orders Response Message Data Groups: data Block
+-- Place Orders Response Groups: data Block
 
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups = {}
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups = {}
 
--- Calculate size of: Place Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.size = function(buffer, offset)
+-- Calculate size of: Place Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local place_orders_response_message_data_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + place_orders_response_message_data_group_count * 64
+  local place_orders_response_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + place_orders_response_group_count * 64
 
   return index
 end
 
--- Display: Place Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.display = function(packet, parent, length)
+-- Display: Place Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Place Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Place Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -2382,29 +2382,29 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Place Orders Response Message Data Group
-  for place_orders_response_message_data_group_index = 1, num_in_group do
-    index, place_orders_response_message_data_group = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.dissect(buffer, index, packet, parent, place_orders_response_message_data_group_index)
+  -- Repeating: Place Orders Response Group
+  for place_orders_response_group_index = 1, num_in_group do
+    index, place_orders_response_group = okx_okxdigital_trade_sbe_v1_0.place_orders_response_group.dissect(buffer, index, packet, parent, place_orders_response_group_index)
   end
 
   return index
 end
 
--- Dissect: Place Orders Response Message Data Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Place Orders Response Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_message_data_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_response_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2421,7 +2421,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.size = function(buff
 
   index = index + okx_okxdigital_trade_sbe_v1_0.code.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2441,8 +2441,8 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.fields = function(bu
   -- Code: int32
   index, code = okx_okxdigital_trade_sbe_v1_0.code.dissect(buffer, index, packet, parent)
 
-  -- Place Orders Response Message Data Groups: Struct of 2 fields
-  index, place_orders_response_message_data_groups = okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.dissect(buffer, index, packet, parent)
+  -- Place Orders Response Groups: Struct of 2 fields
+  index, place_orders_response_groups = okx_okxdigital_trade_sbe_v1_0.place_orders_response_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2466,12 +2466,12 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Place Orders Message Orders Group: orders
+-- Place Orders Group: orders
 
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group = {}
+okx_okxdigital_trade_sbe_v1_0.place_orders_group = {}
 
--- Size: Place Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.size =
+-- Size: Place Orders Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_group.size =
   okx_okxdigital_trade_sbe_v1_0.inst_id_code.size + 
   okx_okxdigital_trade_sbe_v1_0.side.size + 
   okx_okxdigital_trade_sbe_v1_0.ord_type.size + 
@@ -2484,18 +2484,18 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.size =
   okx_okxdigital_trade_sbe_v1_0.tag.size + 
   okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.size
 
--- Display: Place Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.display = function(packet, parent, length)
+-- Display: Place Orders Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Place Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields = function(buffer, offset, packet, parent, place_orders_message_orders_group_index)
+-- Dissect Fields: Place Orders Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_group.fields = function(buffer, offset, packet, parent, place_orders_group_index)
   local index = offset
 
-  -- Implicit Place Orders Message Orders Group Index
-  if place_orders_message_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group_index, place_orders_message_orders_group_index)
+  -- Implicit Place Orders Group Index
+  if place_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_group_index, place_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -2535,49 +2535,49 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields = functio
   return index
 end
 
--- Dissect: Place Orders Message Orders Group
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.dissect = function(buffer, offset, packet, parent, place_orders_message_orders_group_index)
+-- Dissect: Place Orders Group
+okx_okxdigital_trade_sbe_v1_0.place_orders_group.dissect = function(buffer, offset, packet, parent, place_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_group, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields(buffer, offset, packet, parent, place_orders_message_orders_group_index)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_group, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_group.fields(buffer, offset, packet, parent, place_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.fields(buffer, offset, packet, parent, place_orders_message_orders_group_index)
+    return okx_okxdigital_trade_sbe_v1_0.place_orders_group.fields(buffer, offset, packet, parent, place_orders_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Place Orders Message Orders Groups: orders Block
+-- Place Orders Groups: orders Block
 
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups = {}
+okx_okxdigital_trade_sbe_v1_0.place_orders_groups = {}
 
--- Calculate size of: Place Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Place Orders Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + okx_okxdigital_trade_sbe_v1_0.group_size_encoding.size
 
   -- Calculate field size from count
-  local place_orders_message_orders_group_count = buffer(offset + index - 2, 2):le_uint()
-  index = index + place_orders_message_orders_group_count * 46
+  local place_orders_group_count = buffer(offset + index - 2, 2):le_uint()
+  index = index + place_orders_group_count * 46
 
   return index
 end
 
--- Display: Place Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.display = function(packet, parent, length)
+-- Display: Place Orders Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Place Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Place Orders Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -2586,29 +2586,29 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.fields = functi
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 2, 2):le_uint()
 
-  -- Repeating: Place Orders Message Orders Group
-  for place_orders_message_orders_group_index = 1, num_in_group do
-    index, place_orders_message_orders_group = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.dissect(buffer, index, packet, parent, place_orders_message_orders_group_index)
+  -- Repeating: Place Orders Group
+  for place_orders_group_index = 1, num_in_group do
+    index, place_orders_group = okx_okxdigital_trade_sbe_v1_0.place_orders_group.dissect(buffer, index, packet, parent, place_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: Place Orders Message Orders Groups
-okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Place Orders Groups
+okx_okxdigital_trade_sbe_v1_0.place_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_message_orders_groups, buffer(offset, 0))
-    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_okx_okxdigital_trade_sbe_v1_0.fields.place_orders_groups, buffer(offset, 0))
+    local index = okx_okxdigital_trade_sbe_v1_0.place_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.display(packet, parent, length)
+    local display = okx_okxdigital_trade_sbe_v1_0.place_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.fields(buffer, offset, packet, parent)
+    return okx_okxdigital_trade_sbe_v1_0.place_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2625,7 +2625,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message.size = function(buffer, offse
 
   index = index + okx_okxdigital_trade_sbe_v1_0.exp_time.size
 
-  index = index + okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.size(buffer, offset + index)
+  index = index + okx_okxdigital_trade_sbe_v1_0.place_orders_groups.size(buffer, offset + index)
 
   return index
 end
@@ -2645,8 +2645,8 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message.fields = function(buffer, off
   -- Exp Time: int64
   index, exp_time = okx_okxdigital_trade_sbe_v1_0.exp_time.dissect(buffer, index, packet, parent)
 
-  -- Place Orders Message Orders Groups: Struct of 2 fields
-  index, place_orders_message_orders_groups = okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.dissect(buffer, index, packet, parent)
+  -- Place Orders Groups: Struct of 2 fields
+  index, place_orders_groups = okx_okxdigital_trade_sbe_v1_0.place_orders_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

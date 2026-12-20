@@ -1033,13 +1033,13 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id.display = function(value)
     return "Appl Id: News (2)"
   end
   if value == 3 then
-    return "Appl Id: Serviceavailability (3)"
+    return "Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Appl Id: Sessiondata (4)"
+    return "Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Appl Id: Listenerdata (5)"
+    return "Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Appl Id: Risk Control (6)"
@@ -1080,7 +1080,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id_status.parse = TvbRange.le_uint
 -- Display: Appl Id Status
 bse_bseindia_eti_fbe_v1_6_14.appl_id_status.display = function(value)
   if value == 105 then
-    return "Appl Id Status: Outboundconversionerror (105)"
+    return "Appl Id Status: Outbound Conversion Error (105)"
   end
   if value == 0xFFFFFFFF then
     return "Appl Id Status: No Value"
@@ -2635,7 +2635,7 @@ bse_bseindia_eti_fbe_v1_6_14.exec_type.display = function(value)
     return "Exec Type: Replaced (5)"
   end
   if value == "6" then
-    return "Exec Type: Pending Cancele (6)"
+    return "Exec Type: Pending Cancel (6)"
   end
   if value == "9" then
     return "Exec Type: Suspended (9)"
@@ -4244,7 +4244,7 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.display = function(value)
     return "Mass Action Reason: Volatility Interruption (110)"
   end
   if value == 111 then
-    return "Mass Action Reason: Producttemporarilynottradable (111)"
+    return "Mass Action Reason: Product Temporarily Not Tradable (111)"
   end
   if value == 114 then
     return "Mass Action Reason: Product State Closing (114)"
@@ -4253,10 +4253,10 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.display = function(value)
     return "Mass Action Reason: Product State Eod (115)"
   end
   if value == 116 then
-    return "Mass Action Reason: Coolingoff (116)"
+    return "Mass Action Reason: Cooling Off (116)"
   end
   if value == 117 then
-    return "Mass Action Reason: Mwplrrm (117)"
+    return "Mass Action Reason: Mwpl Rrm (117)"
   end
   if value == 0xFF then
     return "Mass Action Reason: No Value"
@@ -4400,13 +4400,13 @@ bse_bseindia_eti_fbe_v1_6_14.match_type.parse = TvbRange.uint
 -- Display: Match Type
 bse_bseindia_eti_fbe_v1_6_14.match_type.display = function(value)
   if value == 4 then
-    return "Match Type: Automatchincoming (4)"
+    return "Match Type: Auto Match Incoming (4)"
   end
   if value == 7 then
     return "Match Type: Call Auction (7)"
   end
   if value == 11 then
-    return "Match Type: Automatchresting (11)"
+    return "Match Type: Auto Match Resting (11)"
   end
   if value == 0xFF then
     return "Match Type: No Value"
@@ -4699,10 +4699,10 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.parse = TvbRange.uint
 -- Display: Multi Leg Reporting Type
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.display = function(value)
   if value == 1 then
-    return "Multi Leg Reporting Type: Singlesecurity (1)"
+    return "Multi Leg Reporting Type: Single Security (1)"
   end
   if value == 2 then
-    return "Multi Leg Reporting Type: Individuallegofamultilegsecurity (2)"
+    return "Multi Leg Reporting Type: Individual Leg Of A Multileg Security (2)"
   end
   if value == 0xFF then
     return "Multi Leg Reporting Type: No Value"
@@ -5461,7 +5461,7 @@ bse_bseindia_eti_fbe_v1_6_14.ord_status.display = function(value)
     return "Ord Status: New (0)"
   end
   if value == "1" then
-    return "Ord Status: Partiallyfilled (1)"
+    return "Ord Status: Partially Filled (1)"
   end
   if value == "2" then
     return "Ord Status: Filled (2)"
@@ -5522,7 +5522,7 @@ bse_bseindia_eti_fbe_v1_6_14.ord_type.display = function(value)
     return "Ord Type: Stop Limit (4)"
   end
   if value == 5 then
-    return "Ord Type: Marketto Limit (5)"
+    return "Ord Type: Market To Limit (5)"
   end
   if value == 6 then
     return "Ord Type: Block Deal (6)"
@@ -5731,7 +5731,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_side.display = function(value)
     return "Order Side: Recall (3)"
   end
   if value == 4 then
-    return "Order Side: Earlyreturn (4)"
+    return "Order Side: Early Return (4)"
   end
   if value == 0xFF then
     return "Order Side: No Value"
@@ -6740,10 +6740,10 @@ bse_bseindia_eti_fbe_v1_6_14.product_complex.parse = TvbRange.uint
 -- Display: Product Complex
 bse_bseindia_eti_fbe_v1_6_14.product_complex.display = function(value)
   if value == 1 then
-    return "Product Complex: Simpleinstrument (1)"
+    return "Product Complex: Simple Instrument (1)"
   end
   if value == 2 then
-    return "Product Complex: Standardoptionstrategy (2)"
+    return "Product Complex: Standard Option Strategy (2)"
   end
   if value == 5 then
     return "Product Complex: Futures Spread (5)"
@@ -6892,7 +6892,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.display = function(value)
     return "Quote Entry Reject Reason: Price Band Not Set (151)"
   end
   if value == 152 then
-    return "Quote Entry Reject Reason: Tick Size Notset (152)"
+    return "Quote Entry Reject Reason: Tick Size Not Set (152)"
   end
   if value == 153 then
     return "Quote Entry Reject Reason: Client Type Not Allowed (153)"
@@ -6904,7 +6904,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.display = function(value)
     return "Quote Entry Reject Reason: Client Code Not Allowed To Trade In Trading Restriction Window Pit (155)"
   end
   if value == 156 then
-    return "Quote Entry Reject Reason: Deactivatedvide Seb Icirdtd 290722 (156)"
+    return "Quote Entry Reject Reason: Deactivated Vide Sebi Cir Dtd 29 07 22 (156)"
   end
   if value == 157 then
     return "Quote Entry Reject Reason: Bid Price Not In Lpp Range (157)"
@@ -6954,7 +6954,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.display = function(value)
     return "Quote Entry Status: Rejected (5)"
   end
   if value == 6 then
-    return "Quote Entry Status: Removedand Rejected (6)"
+    return "Quote Entry Status: Removed And Rejected (6)"
   end
   if value == 10 then
     return "Quote Entry Status: Pending (10)"
@@ -7173,19 +7173,19 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.parse = TvbRange.uint
 -- Display: Quote Event Reason
 bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.display = function(value)
   if value == 14 then
-    return "Quote Event Reason: Pendingcancellationexecuted (14)"
+    return "Quote Event Reason: Pending Cancellation Executed (14)"
   end
   if value == 15 then
-    return "Quote Event Reason: Invalidprice (15)"
+    return "Quote Event Reason: Invalid Price (15)"
   end
   if value == 16 then
-    return "Quote Event Reason: Selftradequotedeleted (16)"
+    return "Quote Event Reason: Self Trade Quote Deleted (16)"
   end
   if value == 17 then
-    return "Quote Event Reason: Reversetradequotedeleted (17)"
+    return "Quote Event Reason: Reverse Trade Quote Deleted (17)"
   end
   if value == 18 then
-    return "Quote Event Reason: Client Rrm Quotedeleted (18)"
+    return "Quote Event Reason: Client Rrm Quote Deleted (18)"
   end
   if value == 20 then
     return "Quote Event Reason: Price Level Quantity Exceeded (20)"
@@ -7264,10 +7264,10 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_type.parse = TvbRange.uint
 -- Display: Quote Event Type
 bse_bseindia_eti_fbe_v1_6_14.quote_event_type.display = function(value)
   if value == 3 then
-    return "Quote Event Type: Removedquoteside (3)"
+    return "Quote Event Type: Removed Quote Side (3)"
   end
   if value == 4 then
-    return "Quote Event Type: Partiallyfilled (4)"
+    return "Quote Event Type: Partially Filled (4)"
   end
   if value == 5 then
     return "Quote Event Type: Filled (5)"
@@ -7453,13 +7453,13 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.display = function(value)
     return "Ref Appl Id: News (2)"
   end
   if value == 3 then
-    return "Ref Appl Id: Serviceavailability (3)"
+    return "Ref Appl Id: Service Availability (3)"
   end
   if value == 4 then
-    return "Ref Appl Id: Sessiondata (4)"
+    return "Ref Appl Id: Session Data (4)"
   end
   if value == 5 then
-    return "Ref Appl Id: Listenerdata (5)"
+    return "Ref Appl Id: Listener Data (5)"
   end
   if value == 6 then
     return "Ref Appl Id: Risk Control (6)"
@@ -7667,7 +7667,7 @@ bse_bseindia_eti_fbe_v1_6_14.related_product_complex.parse = TvbRange.uint
 -- Display: Related Product Complex
 bse_bseindia_eti_fbe_v1_6_14.related_product_complex.display = function(value)
   if value == 2 then
-    return "Related Product Complex: Standardoptionstrategy (2)"
+    return "Related Product Complex: Standard Option Strategy (2)"
   end
   if value == 5 then
     return "Related Product Complex: Futures Spread (5)"
@@ -8511,31 +8511,31 @@ bse_bseindia_eti_fbe_v1_6_14.scope_identifier.parse = TvbRange.uint
 -- Display: Scope Identifier
 bse_bseindia_eti_fbe_v1_6_14.scope_identifier.display = function(value)
   if value == 1 then
-    return "Scope Identifier: Membersuspension (1)"
+    return "Scope Identifier: Member Suspension (1)"
   end
   if value == 2 then
-    return "Scope Identifier: Positionlimitsuspension (2)"
+    return "Scope Identifier: Position Limit Suspension (2)"
   end
   if value == 3 then
-    return "Scope Identifier: Collateralsuspension (3)"
+    return "Scope Identifier: Collateral Suspension (3)"
   end
   if value == 4 then
-    return "Scope Identifier: Coolingoffsuspension (4)"
+    return "Scope Identifier: Cooling Off Suspension (4)"
   end
   if value == 5 then
-    return "Scope Identifier: Positionlimitrrm (5)"
+    return "Scope Identifier: Position Limit Rrm (5)"
   end
   if value == 6 then
     return "Scope Identifier: Market (6)"
   end
   if value == 7 then
-    return "Scope Identifier: Coolingoffrrm (7)"
+    return "Scope Identifier: Cooling Off Rrm (7)"
   end
   if value == 8 then
-    return "Scope Identifier: Collateralrrm (8)"
+    return "Scope Identifier: Collateral Rrm (8)"
   end
   if value == 9 then
-    return "Scope Identifier: Positionlimitrrmnear (9)"
+    return "Scope Identifier: Position Limit Rrm Near (9)"
   end
   if value == 0xFF then
     return "Scope Identifier: No Value"
@@ -8959,16 +8959,16 @@ bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.display = function(value)
     return "Session Reject Reason: Required Tag Missing (1)"
   end
   if value == 5 then
-    return "Session Reject Reason: Valueisincorrect (5)"
+    return "Session Reject Reason: Value Is Incorrect (5)"
   end
   if value == 7 then
-    return "Session Reject Reason: Decryptionproblem (7)"
+    return "Session Reject Reason: Decryption Problem (7)"
   end
   if value == 11 then
     return "Session Reject Reason: Invalid Msg Id (11)"
   end
   if value == 16 then
-    return "Session Reject Reason: Incorrect Num In Groupcount (16)"
+    return "Session Reject Reason: Incorrect Num In Group Count (16)"
   end
   if value == 99 then
     return "Session Reject Reason: Other (99)"
@@ -8989,13 +8989,13 @@ bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.display = function(value)
     return "Session Reject Reason: Result Of Transaction Unknown (104)"
   end
   if value == 105 then
-    return "Session Reject Reason: Outboundconversionerror (105)"
+    return "Session Reject Reason: Outbound Conversion Error (105)"
   end
   if value == 152 then
     return "Session Reject Reason: Heartbeat Violation (152)"
   end
   if value == 200 then
-    return "Session Reject Reason: Internaltechnicalerror (200)"
+    return "Session Reject Reason: Internal Technical Error (200)"
   end
   if value == 210 then
     return "Session Reject Reason: Validation Error (210)"
@@ -9095,13 +9095,13 @@ bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.parse = TvbRange.uint
 -- Display: Session Sub Mode
 bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.display = function(value)
   if value == 0 then
-    return "Session Sub Mode: Regulartradingsession (0)"
+    return "Session Sub Mode: Regular Trading Session (0)"
   end
   if value == 1 then
-    return "Session Sub Mode: Fi Xtradingsession (1)"
+    return "Session Sub Mode: Fix Trading Session (1)"
   end
   if value == 2 then
-    return "Session Sub Mode: Regular Back Officesession (2)"
+    return "Session Sub Mode: Regular Back Office Session (2)"
   end
   if value == 0xFF then
     return "Session Sub Mode: No Value"
@@ -9181,7 +9181,7 @@ bse_bseindia_eti_fbe_v1_6_14.side.display = function(value)
     return "Side: Recall (3)"
   end
   if value == 4 then
-    return "Side: Earlyreturn (4)"
+    return "Side: Early Return (4)"
   end
   if value == 0xFF then
     return "Side: No Value"
@@ -10125,16 +10125,16 @@ bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.parse = TvbRange.uint
 -- Display: Trad Ses Event
 bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.display = function(value)
   if value == 101 then
-    return "Trad Ses Event: Startof Service (101)"
+    return "Trad Ses Event: Start Of Service (101)"
   end
   if value == 102 then
     return "Trad Ses Event: Market Reset (102)"
   end
   if value == 103 then
-    return "Trad Ses Event: Endof Restatement (103)"
+    return "Trad Ses Event: End Of Restatement (103)"
   end
   if value == 104 then
-    return "Trad Ses Event: Endof Day Service (104)"
+    return "Trad Ses Event: End Of Day Service (104)"
   end
   if value == 0xFF then
     return "Trad Ses Event: No Value"
@@ -10704,7 +10704,7 @@ bse_bseindia_eti_fbe_v1_6_14.triggered.parse = TvbRange.uint
 -- Display: Triggered
 bse_bseindia_eti_fbe_v1_6_14.triggered.display = function(value)
   if value == 0 then
-    return "Triggered: Nottriggered (0)"
+    return "Triggered: Not Triggered (0)"
   end
   if value == 1 then
     return "Triggered: Triggered Stop (1)"

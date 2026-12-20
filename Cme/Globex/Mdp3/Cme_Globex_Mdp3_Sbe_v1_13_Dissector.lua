@@ -119,8 +119,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_group = ProtoField
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_groups = ProtoField.new("Incremental Refresh Book Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbookgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_group = ProtoField.new("Incremental Refresh Book Long Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklonggroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message.")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_groups = ProtoField.new("Incremental Refresh Book Long Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklonggroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_group = ProtoField.new("Incremental Refresh Book Long Order Id Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklongorderidgroup", ftypes.STRING, nil, nil, nil, "Number of OrderID entries")
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_groups = ProtoField.new("Incremental Refresh Book Long Order Id Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklongorderidgroups", ftypes.STRING, nil, nil, nil, "NoOrderIDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group = ProtoField.new("Incremental Refresh Book Order Id Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbookorderidgroup", ftypes.STRING, nil, nil, nil, "Number of OrderID entries")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_groups = ProtoField.new("Incremental Refresh Book Order Id Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbookorderidgroups", ftypes.STRING, nil, nil, nil, "NoOrderIDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_daily_statistics_group = ProtoField.new("Incremental Refresh Daily Statistics Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshdailystatisticsgroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
@@ -137,8 +135,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_group = P
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_groups = ProtoField.new("Incremental Refresh Trade Summary Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarygroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_group = ProtoField.new("Incremental Refresh Trade Summary Long Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylonggroup", ftypes.STRING, nil, nil, nil, "Number of Trade Summary entries")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_groups = ProtoField.new("Incremental Refresh Trade Summary Long Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylonggroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_group = ProtoField.new("Incremental Refresh Trade Summary Long Order Id Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylongorderidgroup", ftypes.STRING, nil, nil, nil, "Number of OrderID and LastQty entries in Trade Summary message")
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_groups = ProtoField.new("Incremental Refresh Trade Summary Long Order Id Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylongorderidgroups", ftypes.STRING, nil, nil, nil, "NoOrderIDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group = ProtoField.new("Incremental Refresh Trade Summary Order Id Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummaryorderidgroup", ftypes.STRING, nil, nil, nil, "Number of OrderID entries")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_groups = ProtoField.new("Incremental Refresh Trade Summary Order Id Groups", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummaryorderidgroups", ftypes.STRING, nil, nil, nil, "NoOrderIDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_volume_group = ProtoField.new("Incremental Refresh Volume Group", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshvolumegroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
@@ -178,10 +174,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.lot_type_rules_group = ProtoField.new("Lot 
 omi_cme_globex_mdp3_sbe_v1_13.fields.lot_type_rules_groups = ProtoField.new("Lot Type Rules Groups", "cme.globex.mdp3.sbe.v1.13.lottyperulesgroups", ftypes.STRING, nil, nil, nil, "NoLotTypeRules Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.low_limit_price = ProtoField.new("Low Limit Price", "cme.globex.mdp3.sbe.v1.13.lowlimitprice", ftypes.DOUBLE, nil, nil, nil, "Lower price threshold for the instrument")
 omi_cme_globex_mdp3_sbe_v1_13.fields.main_fraction = ProtoField.new("Main Fraction", "cme.globex.mdp3.sbe.v1.13.mainfraction", ftypes.UINT8, nil, nil, nil, "Price Denominator of Main Fraction")
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_group = ProtoField.new("Market Data Request Related Symbol Group", "cme.globex.mdp3.sbe.v1.13.marketdatarequestrelatedsymbolgroup", ftypes.STRING, nil, nil, nil, "Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0")
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_groups = ProtoField.new("Market Data Request Related Symbol Groups", "cme.globex.mdp3.sbe.v1.13.marketdatarequestrelatedsymbolgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_group = ProtoField.new("Market Data Request Security Group", "cme.globex.mdp3.sbe.v1.13.marketdatarequestsecuritygroup", ftypes.STRING, nil, nil, nil, "Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription")
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_groups = ProtoField.new("Market Data Request Security Groups", "cme.globex.mdp3.sbe.v1.13.marketdatarequestsecuritygroups", ftypes.STRING, nil, nil, nil, "NoSecurityGroups Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.market_depth = ProtoField.new("Market Depth", "cme.globex.mdp3.sbe.v1.13.marketdepth", ftypes.INT8, nil, nil, nil, "Book depth")
 omi_cme_globex_mdp3_sbe_v1_13.fields.market_segment_id = ProtoField.new("Market Segment Id", "cme.globex.mdp3.sbe.v1.13.marketsegmentid", ftypes.UINT8, nil, nil, nil, "Identifies the market segment, populated for all CME Globex instruments")
 omi_cme_globex_mdp3_sbe_v1_13.fields.market_set = ProtoField.new("Market Set", "cme.globex.mdp3.sbe.v1.13.marketset", ftypes.STRING, nil, nil, nil, "Market Set defines the bilateral relationship and Self Match Prevention configuration for eligible markets")
@@ -280,6 +272,8 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.related_security_id = ProtoField.new("Relat
 omi_cme_globex_mdp3_sbe_v1_13.fields.related_sym_group = ProtoField.new("Related Sym Group", "cme.globex.mdp3.sbe.v1.13.relatedsymgroup", ftypes.STRING, nil, nil, nil, "Indicates the number of repeating symbols specified")
 omi_cme_globex_mdp3_sbe_v1_13.fields.related_sym_groups = ProtoField.new("Related Sym Groups", "cme.globex.mdp3.sbe.v1.13.relatedsymgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol = ProtoField.new("Related Symbol", "cme.globex.mdp3.sbe.v1.13.relatedsymbol", ftypes.STRING, nil, nil, nil, "Related instrument Symbol")
+omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_group = ProtoField.new("Related Symbol Group", "cme.globex.mdp3.sbe.v1.13.relatedsymbolgroup", ftypes.STRING, nil, nil, nil, "Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0")
+omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_groups = ProtoField.new("Related Symbol Groups", "cme.globex.mdp3.sbe.v1.13.relatedsymbolgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.repo_related_instruments_group = ProtoField.new("Repo Related Instruments Group", "cme.globex.mdp3.sbe.v1.13.reporelatedinstrumentsgroup", ftypes.STRING, nil, nil, nil, "Number of related instruments group")
 omi_cme_globex_mdp3_sbe_v1_13.fields.repo_related_instruments_groups = ProtoField.new("Repo Related Instruments Groups", "cme.globex.mdp3.sbe.v1.13.reporelatedinstrumentsgroups", ftypes.STRING, nil, nil, nil, "NoRelatedInstruments Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.repo_sub_type = ProtoField.new("Repo Sub Type", "cme.globex.mdp3.sbe.v1.13.reposubtype", ftypes.UINT8, nil, nil, nil, "Repo Sub Security Type")
@@ -291,6 +285,8 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.request_ack_security_group = ProtoField.new
 omi_cme_globex_mdp3_sbe_v1_13.fields.request_ack_security_groups = ProtoField.new("Request Ack Security Groups", "cme.globex.mdp3.sbe.v1.13.requestacksecuritygroups", ftypes.STRING, nil, nil, nil, "NoSecurityGroups Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.request_timestamp_utc = ProtoField.new("Request Timestamp", "cme.globex.mdp3.sbe.v1.13.requesttimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time of request, recommended to use timestamp as number of nanoseconds since Unix epoch")
 omi_cme_globex_mdp3_sbe_v1_13.fields.request_timestamp = ProtoField.new("Request Timestamp", "cme.globex.mdp3.sbe.v1.13.requesttimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time of request, recommended to use timestamp as number of nanoseconds since Unix epoch")
+omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_group = ProtoField.new("Requested Security Group", "cme.globex.mdp3.sbe.v1.13.requestedsecuritygroup", ftypes.STRING, nil, nil, nil, "Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription")
+omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_groups = ProtoField.new("Requested Security Groups", "cme.globex.mdp3.sbe.v1.13.requestedsecuritygroups", ftypes.STRING, nil, nil, nil, "NoSecurityGroups Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.reserved_29_to_32 = ProtoField.new("Reserved 29 To 32", "cme.globex.mdp3.sbe.v1.13.reserved29to32", ftypes.UINT32, nil, base.DEC, 0xF0000000, "4 reserved bits")
 omi_cme_globex_mdp3_sbe_v1_13.fields.reserved_5_to_7 = ProtoField.new("Reserved 5 To 7", "cme.globex.mdp3.sbe.v1.13.reserved5to7", ftypes.UINT8, nil, base.DEC, 0x70, "3 reserved bits")
 omi_cme_globex_mdp3_sbe_v1_13.fields.reserved_7 = ProtoField.new("Reserved 7", "cme.globex.mdp3.sbe.v1.13.reserved7", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "1 reserved bit")
@@ -306,14 +302,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.security_exchange = ProtoField.new("Securit
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_group = ProtoField.new("Security Group", "cme.globex.mdp3.sbe.v1.13.securitygroup", ftypes.STRING)
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_id = ProtoField.new("Security Id", "cme.globex.mdp3.sbe.v1.13.securityid", ftypes.INT32)
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_id_optional = ProtoField.new("Security Id Optional", "cme.globex.mdp3.sbe.v1.13.securityidoptional", ftypes.INT32, nil, nil, nil, "If this tag is present, 35=f message is sent for the instrument")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_group = ProtoField.new("Security List Request Related Symbol Group", "cme.globex.mdp3.sbe.v1.13.securitylistrequestrelatedsymbolgroup", ftypes.STRING, nil, nil, nil, "Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_groups = ProtoField.new("Security List Request Related Symbol Groups", "cme.globex.mdp3.sbe.v1.13.securitylistrequestrelatedsymbolgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_group = ProtoField.new("Security List Request Security Group", "cme.globex.mdp3.sbe.v1.13.securitylistrequestsecuritygroup", ftypes.STRING, nil, nil, nil, "Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_groups = ProtoField.new("Security List Request Security Groups", "cme.globex.mdp3.sbe.v1.13.securitylistrequestsecuritygroups", ftypes.STRING, nil, nil, nil, "NoSecurityGroups Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_group = ProtoField.new("Security Status Request Related Symbol Group", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestrelatedsymbolgroup", ftypes.STRING, nil, nil, nil, "Number of instruments requested. When NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_groups = ProtoField.new("Security Status Request Related Symbol Groups", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestrelatedsymbolgroups", ftypes.STRING, nil, nil, nil, "NoRelatedSym Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_group = ProtoField.new("Security Status Request Security Group", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestsecuritygroup", ftypes.STRING, nil, nil, nil, "Number of SecurityGroups specified in subscription request. Should be equal 0, when subscription is requested for all groups on the segment or individual Security IDs are listed in the criteria for subscription")
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_groups = ProtoField.new("Security Status Request Security Groups", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestsecuritygroups", ftypes.STRING, nil, nil, nil, "NoSecurityGroups Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_workup_group = ProtoField.new("Security Status Workup Group", "cme.globex.mdp3.sbe.v1.13.securitystatusworkupgroup", ftypes.STRING, nil, nil, nil, "Number of OrderID entries")
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_workup_groups = ProtoField.new("Security Status Workup Groups", "cme.globex.mdp3.sbe.v1.13.securitystatusworkupgroups", ftypes.STRING, nil, nil, nil, "NoOrderIDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_sub_type = ProtoField.new("Security Sub Type", "cme.globex.mdp3.sbe.v1.13.securitysubtype", ftypes.STRING, nil, nil, nil, "Strategy type")
@@ -344,8 +332,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_tcp_group = ProtoFiel
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_tcp_groups = ProtoField.new("Snapshot Full Refresh Tcp Groups", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshtcpgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_refresh_top_orders_group = ProtoField.new("Snapshot Refresh Top Orders Group", "cme.globex.mdp3.sbe.v1.13.snapshotrefreshtopordersgroup", ftypes.STRING, nil, nil, nil, "Number of data blocks following")
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_refresh_top_orders_groups = ProtoField.new("Snapshot Refresh Top Orders Groups", "cme.globex.mdp3.sbe.v1.13.snapshotrefreshtopordersgroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
-omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_group = ProtoField.new("Snapshotfull Refresh Tcp Long Group", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshtcplonggroup", ftypes.STRING, nil, nil, nil, "Number of entries in Market Data message")
-omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_groups = ProtoField.new("Snapshotfull Refresh Tcp Long Groups", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshtcplonggroups", ftypes.STRING, nil, nil, nil, "NoMDEntries Block")
 omi_cme_globex_mdp3_sbe_v1_13.fields.start_date = ProtoField.new("Start Date", "cme.globex.mdp3.sbe.v1.13.startdate", ftypes.UINT16, nil, nil, nil, "Start date of a financing deal, i.e. the date the buyer pays the seller cash and takes control of the collateral")
 omi_cme_globex_mdp3_sbe_v1_13.fields.strike_currency = ProtoField.new("Strike Currency", "cme.globex.mdp3.sbe.v1.13.strikecurrency", ftypes.STRING, nil, nil, nil, "Currency in which the StrikePrice is denominated")
 omi_cme_globex_mdp3_sbe_v1_13.fields.strike_price = ProtoField.new("Strike Price", "cme.globex.mdp3.sbe.v1.13.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike Price for an option instrument")
@@ -471,7 +457,6 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.feed_types_group_index = ProtoField.new("Fe
 omi_cme_globex_mdp3_sbe_v1_13.fields.fx_lot_type_rules_group_index = ProtoField.new("Fx Lot Type Rules Group Index", "cme.globex.mdp3.sbe.v1.13.fxlottyperulesgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_group_index = ProtoField.new("Incremental Refresh Book Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbookgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_group_index = ProtoField.new("Incremental Refresh Book Long Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklonggroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_group_index = ProtoField.new("Incremental Refresh Book Long Order Id Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbooklongorderidgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group_index = ProtoField.new("Incremental Refresh Book Order Id Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshbookorderidgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_daily_statistics_group_index = ProtoField.new("Incremental Refresh Daily Statistics Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshdailystatisticsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_limits_banding_group_index = ProtoField.new("Incremental Refresh Limits Banding Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshlimitsbandinggroupindex", ftypes.UINT16)
@@ -480,33 +465,27 @@ omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_session_statistics_grou
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_session_statistics_long_group_index = ProtoField.new("Incremental Refresh Session Statistics Long Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshsessionstatisticslonggroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_group_index = ProtoField.new("Incremental Refresh Trade Summary Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarygroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_group_index = ProtoField.new("Incremental Refresh Trade Summary Long Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylonggroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_group_index = ProtoField.new("Incremental Refresh Trade Summary Long Order Id Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummarylongorderidgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group_index = ProtoField.new("Incremental Refresh Trade Summary Order Id Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshtradesummaryorderidgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_volume_group_index = ProtoField.new("Incremental Refresh Volume Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshvolumegroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_volume_long_group_index = ProtoField.new("Incremental Refresh Volume Long Group Index", "cme.globex.mdp3.sbe.v1.13.incrementalrefreshvolumelonggroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.inst_attrib_group_index = ProtoField.new("Inst Attrib Group Index", "cme.globex.mdp3.sbe.v1.13.instattribgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.legs_group_index = ProtoField.new("Legs Group Index", "cme.globex.mdp3.sbe.v1.13.legsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.lot_type_rules_group_index = ProtoField.new("Lot Type Rules Group Index", "cme.globex.mdp3.sbe.v1.13.lottyperulesgroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_group_index = ProtoField.new("Market Data Request Related Symbol Group Index", "cme.globex.mdp3.sbe.v1.13.marketdatarequestrelatedsymbolgroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_group_index = ProtoField.new("Market Data Request Security Group Index", "cme.globex.mdp3.sbe.v1.13.marketdatarequestsecuritygroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.option_related_instruments_group_index = ProtoField.new("Option Related Instruments Group Index", "cme.globex.mdp3.sbe.v1.13.optionrelatedinstrumentsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.option_underlyings_group_index = ProtoField.new("Option Underlyings Group Index", "cme.globex.mdp3.sbe.v1.13.optionunderlyingsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.related_sym_group_index = ProtoField.new("Related Sym Group Index", "cme.globex.mdp3.sbe.v1.13.relatedsymgroupindex", ftypes.UINT16)
+omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_group_index = ProtoField.new("Related Symbol Group Index", "cme.globex.mdp3.sbe.v1.13.relatedsymbolgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.repo_related_instruments_group_index = ProtoField.new("Repo Related Instruments Group Index", "cme.globex.mdp3.sbe.v1.13.reporelatedinstrumentsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.repo_underlyings_group_index = ProtoField.new("Repo Underlyings Group Index", "cme.globex.mdp3.sbe.v1.13.repounderlyingsgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.request_ack_related_symbol_group_index = ProtoField.new("Request Ack Related Symbol Group Index", "cme.globex.mdp3.sbe.v1.13.requestackrelatedsymbolgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.request_ack_security_group_index = ProtoField.new("Request Ack Security Group Index", "cme.globex.mdp3.sbe.v1.13.requestacksecuritygroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_group_index = ProtoField.new("Security List Request Related Symbol Group Index", "cme.globex.mdp3.sbe.v1.13.securitylistrequestrelatedsymbolgroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_group_index = ProtoField.new("Security List Request Security Group Index", "cme.globex.mdp3.sbe.v1.13.securitylistrequestsecuritygroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_group_index = ProtoField.new("Security Status Request Related Symbol Group Index", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestrelatedsymbolgroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_group_index = ProtoField.new("Security Status Request Security Group Index", "cme.globex.mdp3.sbe.v1.13.securitystatusrequestsecuritygroupindex", ftypes.UINT16)
+omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_group_index = ProtoField.new("Requested Security Group Index", "cme.globex.mdp3.sbe.v1.13.requestedsecuritygroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_workup_group_index = ProtoField.new("Security Status Workup Group Index", "cme.globex.mdp3.sbe.v1.13.securitystatusworkupgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_group_index = ProtoField.new("Snapshot Full Refresh Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_long_group_index = ProtoField.new("Snapshot Full Refresh Long Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshlonggroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_order_book_group_index = ProtoField.new("Snapshot Full Refresh Order Book Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshorderbookgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_full_refresh_tcp_group_index = ProtoField.new("Snapshot Full Refresh Tcp Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshtcpgroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.snapshot_refresh_top_orders_group_index = ProtoField.new("Snapshot Refresh Top Orders Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotrefreshtopordersgroupindex", ftypes.UINT16)
-omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_group_index = ProtoField.new("Snapshotfull Refresh Tcp Long Group Index", "cme.globex.mdp3.sbe.v1.13.snapshotfullrefreshtcplonggroupindex", ftypes.UINT16)
 omi_cme_globex_mdp3_sbe_v1_13.fields.trading_sessions_group_index = ProtoField.new("Trading Sessions Group Index", "cme.globex.mdp3.sbe.v1.13.tradingsessionsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
@@ -4898,7 +4877,7 @@ cme_globex_mdp3_sbe_v1_13.open_close_settl_flag.display = function(value)
     return "Open Close Settl Flag: Intraday Vwap (100)"
   end
   if value == 101 then
-    return "Open Close Settl Flag: Repo Average 830 Am (101)"
+    return "Open Close Settl Flag: Repo Average 8 30 Am (101)"
   end
   if value == 102 then
     return "Open Close Settl Flag: Repo Average 10 Am (102)"
@@ -9296,133 +9275,6 @@ cme_globex_mdp3_sbe_v1_13.snapshot_full_refresh_long_qty.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Snapshotfull Refresh Tcp Long Group: Number of entries in Market Data message
-
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group = {}
-
--- Size: Snapshotfull Refresh Tcp Long Group
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.size =
-  cme_globex_mdp3_sbe_v1_13.md_entry_px_optional_ex.size + 
-  cme_globex_mdp3_sbe_v1_13.md_entry_size_optional.size + 
-  cme_globex_mdp3_sbe_v1_13.number_of_orders_optional.size + 
-  cme_globex_mdp3_sbe_v1_13.md_price_level_unsigned_optional.size + 
-  cme_globex_mdp3_sbe_v1_13.open_close_settl_flag.size + 
-  cme_globex_mdp3_sbe_v1_13.md_entry_type.size
-
--- Display: Snapshotfull Refresh Tcp Long Group
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Snapshotfull Refresh Tcp Long Group
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.fields = function(buffer, offset, packet, parent, snapshotfull_refresh_tcp_long_group_index)
-  local index = offset
-
-  -- Implicit Snapshotfull Refresh Tcp Long Group Index
-  if snapshotfull_refresh_tcp_long_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_group_index, snapshotfull_refresh_tcp_long_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Md Entry Px Optional Ex: PRICENULL9
-  index, md_entry_px_optional_ex = cme_globex_mdp3_sbe_v1_13.md_entry_px_optional_ex.dissect(buffer, index, packet, parent)
-
-  -- Md Entry Size Optional: uInt64NULL
-  index, md_entry_size_optional = cme_globex_mdp3_sbe_v1_13.md_entry_size_optional.dissect(buffer, index, packet, parent)
-
-  -- Number Of Orders Optional: Int32NULL
-  index, number_of_orders_optional = cme_globex_mdp3_sbe_v1_13.number_of_orders_optional.dissect(buffer, index, packet, parent)
-
-  -- Md Price Level Unsigned Optional: uInt8NULL
-  index, md_price_level_unsigned_optional = cme_globex_mdp3_sbe_v1_13.md_price_level_unsigned_optional.dissect(buffer, index, packet, parent)
-
-  -- Open Close Settl Flag: OpenCloseSettlFlag
-  index, open_close_settl_flag = cme_globex_mdp3_sbe_v1_13.open_close_settl_flag.dissect(buffer, index, packet, parent)
-
-  -- Md Entry Type: MDEntryType
-  index, md_entry_type = cme_globex_mdp3_sbe_v1_13.md_entry_type.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Snapshotfull Refresh Tcp Long Group
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.dissect = function(buffer, offset, packet, parent, snapshotfull_refresh_tcp_long_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.fields(buffer, offset, packet, parent, snapshotfull_refresh_tcp_long_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.fields(buffer, offset, packet, parent, snapshotfull_refresh_tcp_long_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Snapshotfull Refresh Tcp Long Groups: NoMDEntries Block
-
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups = {}
-
--- Calculate size of: Snapshotfull Refresh Tcp Long Groups
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
-
-  -- Calculate field size from count
-  local snapshotfull_refresh_tcp_long_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + snapshotfull_refresh_tcp_long_group_count * 23
-
-  return index
-end
-
--- Display: Snapshotfull Refresh Tcp Long Groups
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Snapshotfull Refresh Tcp Long Groups
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_mdp3_sbe_v1_13.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Snapshotfull Refresh Tcp Long Group
-  for snapshotfull_refresh_tcp_long_group_index = 1, num_in_group do
-    index, snapshotfull_refresh_tcp_long_group = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_group.dissect(buffer, index, packet, parent, snapshotfull_refresh_tcp_long_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Snapshotfull Refresh Tcp Long Groups
-cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.snapshotfull_refresh_tcp_long_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Match Event Indicator: MatchEventIndicator bit set
 
 cme_globex_mdp3_sbe_v1_13.match_event_indicator = {}
@@ -9533,7 +9385,7 @@ cme_globex_mdp3_sbe_v1_13.snapshot_full_refresh_tcp_long_qty.size = function(buf
 
   index = index + cme_globex_mdp3_sbe_v1_13.max_price_variation.size
 
-  index = index + cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.snapshot_full_refresh_long_groups.size(buffer, offset + index)
 
   return index
 end
@@ -9565,8 +9417,8 @@ cme_globex_mdp3_sbe_v1_13.snapshot_full_refresh_tcp_long_qty.fields = function(b
   -- Max Price Variation: PRICENULL9
   index, max_price_variation = cme_globex_mdp3_sbe_v1_13.max_price_variation.dissect(buffer, index, packet, parent)
 
-  -- Snapshotfull Refresh Tcp Long Groups: Struct of 2 fields
-  index, snapshotfull_refresh_tcp_long_groups = cme_globex_mdp3_sbe_v1_13.snapshotfull_refresh_tcp_long_groups.dissect(buffer, index, packet, parent)
+  -- Snapshot Full Refresh Long Groups: Struct of 2 fields
+  index, snapshot_full_refresh_long_groups = cme_globex_mdp3_sbe_v1_13.snapshot_full_refresh_long_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -9988,29 +9840,28 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_volume_long_qty.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Incremental Refresh Trade Summary Long Order Id Group: Number of OrderID and LastQty entries in
--- Trade Summary message
+-- Incremental Refresh Trade Summary Order Id Group: Number of OrderID entries
 
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group = {}
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group = {}
 
--- Size: Incremental Refresh Trade Summary Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.size =
+-- Size: Incremental Refresh Trade Summary Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.size =
   cme_globex_mdp3_sbe_v1_13.order_id.size + 
   cme_globex_mdp3_sbe_v1_13.last_qty.size + 
   cme_globex_mdp3_sbe_v1_13.padding_4.size
 
--- Display: Incremental Refresh Trade Summary Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.display = function(packet, parent, length)
+-- Display: Incremental Refresh Trade Summary Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Incremental Refresh Trade Summary Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_long_order_id_group_index)
+-- Dissect Fields: Incremental Refresh Trade Summary Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
   local index = offset
 
-  -- Implicit Incremental Refresh Trade Summary Long Order Id Group Index
-  if incremental_refresh_trade_summary_long_order_id_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_group_index, incremental_refresh_trade_summary_long_order_id_group_index)
+  -- Implicit Incremental Refresh Trade Summary Order Id Group Index
+  if incremental_refresh_trade_summary_order_id_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group_index, incremental_refresh_trade_summary_order_id_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10030,21 +9881,21 @@ cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.
   return index
 end
 
--- Dissect: Incremental Refresh Trade Summary Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_long_order_id_group_index)
+-- Dissect: Incremental Refresh Trade Summary Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_long_order_id_group_index)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_long_order_id_group_index)
+    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
   end
 end
 
@@ -10103,30 +9954,30 @@ cme_globex_mdp3_sbe_v1_13.group_size_8_byte.dissect = function(buffer, offset, p
 end
 
 -----------------------------------------------------------------------
--- Incremental Refresh Trade Summary Long Order Id Groups: NoOrderIDEntries Block
+-- Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
 
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups = {}
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups = {}
 
--- Calculate size of: Incremental Refresh Trade Summary Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.size = function(buffer, offset)
+-- Calculate size of: Incremental Refresh Trade Summary Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_mdp3_sbe_v1_13.group_size_8_byte.size
 
   -- Calculate field size from count
-  local incremental_refresh_trade_summary_long_order_id_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + incremental_refresh_trade_summary_long_order_id_group_count * 16
+  local incremental_refresh_trade_summary_order_id_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + incremental_refresh_trade_summary_order_id_group_count * 16
 
   return index
 end
 
--- Display: Incremental Refresh Trade Summary Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.display = function(packet, parent, length)
+-- Display: Incremental Refresh Trade Summary Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Incremental Refresh Trade Summary Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Incremental Refresh Trade Summary Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 8 Byte: Struct of 3 fields
@@ -10135,29 +9986,29 @@ cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Incremental Refresh Trade Summary Long Order Id Group
-  for incremental_refresh_trade_summary_long_order_id_group_index = 1, num_in_group do
-    index, incremental_refresh_trade_summary_long_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_trade_summary_long_order_id_group_index)
+  -- Repeating: Incremental Refresh Trade Summary Order Id Group
+  for incremental_refresh_trade_summary_order_id_group_index = 1, num_in_group do
+    index, incremental_refresh_trade_summary_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
   end
 
   return index
 end
 
--- Dissect: Incremental Refresh Trade Summary Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Incremental Refresh Trade Summary Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_long_order_id_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_groups, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.fields(buffer, offset, packet, parent)
+    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10321,7 +10172,7 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_trade_summary_long_qty.size = f
 
   index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_groups.size(buffer, offset + index)
 
-  index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.size(buffer, offset + index)
 
   return index
 end
@@ -10351,8 +10202,8 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_trade_summary_long_qty.fields =
   -- Incremental Refresh Trade Summary Long Groups: Struct of 2 fields
   index, incremental_refresh_trade_summary_long_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_groups.dissect(buffer, index, packet, parent)
 
-  -- Incremental Refresh Trade Summary Long Order Id Groups: Struct of 2 fields
-  index, incremental_refresh_trade_summary_long_order_id_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_long_order_id_groups.dissect(buffer, index, packet, parent)
+  -- Incremental Refresh Trade Summary Order Id Groups: Struct of 2 fields
+  index, incremental_refresh_trade_summary_order_id_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -10376,12 +10227,12 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_trade_summary_long_qty.dissect 
 end
 
 -----------------------------------------------------------------------
--- Incremental Refresh Book Long Order Id Group: Number of OrderID entries
+-- Incremental Refresh Book Order Id Group: Number of OrderID entries
 
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group = {}
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group = {}
 
--- Size: Incremental Refresh Book Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.size =
+-- Size: Incremental Refresh Book Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.size =
   cme_globex_mdp3_sbe_v1_13.order_id.size + 
   cme_globex_mdp3_sbe_v1_13.md_order_priority_optional.size + 
   cme_globex_mdp3_sbe_v1_13.md_display_qty_optional.size + 
@@ -10389,18 +10240,18 @@ cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.size =
   cme_globex_mdp3_sbe_v1_13.order_update_action.size + 
   cme_globex_mdp3_sbe_v1_13.padding_2.size
 
--- Display: Incremental Refresh Book Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.display = function(packet, parent, length)
+-- Display: Incremental Refresh Book Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Incremental Refresh Book Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_book_long_order_id_group_index)
+-- Dissect Fields: Incremental Refresh Book Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
   local index = offset
 
-  -- Implicit Incremental Refresh Book Long Order Id Group Index
-  if incremental_refresh_book_long_order_id_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_group_index, incremental_refresh_book_long_order_id_group_index)
+  -- Implicit Incremental Refresh Book Order Id Group Index
+  if incremental_refresh_book_order_id_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group_index, incremental_refresh_book_order_id_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10429,49 +10280,49 @@ cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.fields = 
   return index
 end
 
--- Dissect: Incremental Refresh Book Long Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_book_long_order_id_group_index)
+-- Dissect: Incremental Refresh Book Order Id Group
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_long_order_id_group_index)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_long_order_id_group_index)
+    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Incremental Refresh Book Long Order Id Groups: NoOrderIDEntries Block
+-- Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
 
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups = {}
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups = {}
 
--- Calculate size of: Incremental Refresh Book Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.size = function(buffer, offset)
+-- Calculate size of: Incremental Refresh Book Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_mdp3_sbe_v1_13.group_size_8_byte.size
 
   -- Calculate field size from count
-  local incremental_refresh_book_long_order_id_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + incremental_refresh_book_long_order_id_group_count * 24
+  local incremental_refresh_book_order_id_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + incremental_refresh_book_order_id_group_count * 24
 
   return index
 end
 
--- Display: Incremental Refresh Book Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.display = function(packet, parent, length)
+-- Display: Incremental Refresh Book Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Incremental Refresh Book Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Incremental Refresh Book Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size 8 Byte: Struct of 3 fields
@@ -10480,29 +10331,29 @@ cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Incremental Refresh Book Long Order Id Group
-  for incremental_refresh_book_long_order_id_group_index = 1, num_in_group do
-    index, incremental_refresh_book_long_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_book_long_order_id_group_index)
+  -- Repeating: Incremental Refresh Book Order Id Group
+  for incremental_refresh_book_order_id_group_index = 1, num_in_group do
+    index, incremental_refresh_book_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_book_order_id_group_index)
   end
 
   return index
 end
 
--- Dissect: Incremental Refresh Book Long Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Incremental Refresh Book Order Id Groups
+cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_long_order_id_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_groups, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.fields(buffer, offset, packet, parent)
+    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10666,7 +10517,7 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_book_long_qty.size = function(b
 
   index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_groups.size(buffer, offset + index)
 
-  index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.size(buffer, offset + index)
 
   return index
 end
@@ -10696,8 +10547,8 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_book_long_qty.fields = function
   -- Incremental Refresh Book Long Groups: Struct of 2 fields
   index, incremental_refresh_book_long_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_groups.dissect(buffer, index, packet, parent)
 
-  -- Incremental Refresh Book Long Order Id Groups: Struct of 2 fields
-  index, incremental_refresh_book_long_order_id_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_long_order_id_groups.dissect(buffer, index, packet, parent)
+  -- Incremental Refresh Book Order Id Groups: Struct of 2 fields
+  index, incremental_refresh_book_order_id_groups = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -16125,125 +15976,6 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_daily_statistics.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Incremental Refresh Trade Summary Order Id Group: Number of OrderID entries
-
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group = {}
-
--- Size: Incremental Refresh Trade Summary Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.size =
-  cme_globex_mdp3_sbe_v1_13.order_id.size + 
-  cme_globex_mdp3_sbe_v1_13.last_qty.size + 
-  cme_globex_mdp3_sbe_v1_13.padding_4.size
-
--- Display: Incremental Refresh Trade Summary Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Incremental Refresh Trade Summary Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
-  local index = offset
-
-  -- Implicit Incremental Refresh Trade Summary Order Id Group Index
-  if incremental_refresh_trade_summary_order_id_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group_index, incremental_refresh_trade_summary_order_id_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Order Id: uInt64
-  index, order_id = cme_globex_mdp3_sbe_v1_13.order_id.dissect(buffer, index, packet, parent)
-
-  -- Last Qty: Int32
-  index, last_qty = cme_globex_mdp3_sbe_v1_13.last_qty.dissect(buffer, index, packet, parent)
-
-  -- Padding 4: 4 Byte
-  if show.padding then
-    index, padding_4 = cme_globex_mdp3_sbe_v1_13.padding_4.dissect(buffer, index, packet, parent)
-  else
-    index = index + cme_globex_mdp3_sbe_v1_13.padding_4.size
-  end
-
-  return index
-end
-
--- Dissect: Incremental Refresh Trade Summary Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
-
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups = {}
-
--- Calculate size of: Incremental Refresh Trade Summary Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size_8_byte.size
-
-  -- Calculate field size from count
-  local incremental_refresh_trade_summary_order_id_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + incremental_refresh_trade_summary_order_id_group_count * 16
-
-  return index
-end
-
--- Display: Incremental Refresh Trade Summary Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Incremental Refresh Trade Summary Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 8 Byte: Struct of 3 fields
-  index, group_size_8_byte = cme_globex_mdp3_sbe_v1_13.group_size_8_byte.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Incremental Refresh Trade Summary Order Id Group
-  for incremental_refresh_trade_summary_order_id_group_index = 1, num_in_group do
-    index, incremental_refresh_trade_summary_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_trade_summary_order_id_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Incremental Refresh Trade Summary Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_trade_summary_order_id_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_order_id_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Incremental Refresh Trade Summary Group: Number of Trade Summary entries
 
 cme_globex_mdp3_sbe_v1_13.incremental_refresh_trade_summary_group = {}
@@ -16659,137 +16391,6 @@ cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_order_book.dissect = function(b
   else
     -- Skip element, add fields directly
     return cme_globex_mdp3_sbe_v1_13.md_incremental_refresh_order_book.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Incremental Refresh Book Order Id Group: Number of OrderID entries
-
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group = {}
-
--- Size: Incremental Refresh Book Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.size =
-  cme_globex_mdp3_sbe_v1_13.order_id.size + 
-  cme_globex_mdp3_sbe_v1_13.md_order_priority_optional.size + 
-  cme_globex_mdp3_sbe_v1_13.md_display_qty_optional.size + 
-  cme_globex_mdp3_sbe_v1_13.reference_id.size + 
-  cme_globex_mdp3_sbe_v1_13.order_update_action.size + 
-  cme_globex_mdp3_sbe_v1_13.padding_2.size
-
--- Display: Incremental Refresh Book Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Incremental Refresh Book Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields = function(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
-  local index = offset
-
-  -- Implicit Incremental Refresh Book Order Id Group Index
-  if incremental_refresh_book_order_id_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group_index, incremental_refresh_book_order_id_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Order Id: uInt64
-  index, order_id = cme_globex_mdp3_sbe_v1_13.order_id.dissect(buffer, index, packet, parent)
-
-  -- Md Order Priority Optional: uInt64NULL
-  index, md_order_priority_optional = cme_globex_mdp3_sbe_v1_13.md_order_priority_optional.dissect(buffer, index, packet, parent)
-
-  -- Md Display Qty Optional: Int32NULL
-  index, md_display_qty_optional = cme_globex_mdp3_sbe_v1_13.md_display_qty_optional.dissect(buffer, index, packet, parent)
-
-  -- Reference Id: uInt8NULL
-  index, reference_id = cme_globex_mdp3_sbe_v1_13.reference_id.dissect(buffer, index, packet, parent)
-
-  -- Order Update Action: OrderUpdateAction
-  index, order_update_action = cme_globex_mdp3_sbe_v1_13.order_update_action.dissect(buffer, index, packet, parent)
-
-  -- Padding 2: 2 Byte
-  if show.padding then
-    index, padding_2 = cme_globex_mdp3_sbe_v1_13.padding_2.dissect(buffer, index, packet, parent)
-  else
-    index = index + cme_globex_mdp3_sbe_v1_13.padding_2.size
-  end
-
-  return index
-end
-
--- Dissect: Incremental Refresh Book Order Id Group
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.dissect = function(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.fields(buffer, offset, packet, parent, incremental_refresh_book_order_id_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
-
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups = {}
-
--- Calculate size of: Incremental Refresh Book Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size_8_byte.size
-
-  -- Calculate field size from count
-  local incremental_refresh_book_order_id_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + incremental_refresh_book_order_id_group_count * 24
-
-  return index
-end
-
--- Display: Incremental Refresh Book Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Incremental Refresh Book Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size 8 Byte: Struct of 3 fields
-  index, group_size_8_byte = cme_globex_mdp3_sbe_v1_13.group_size_8_byte.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Incremental Refresh Book Order Id Group
-  for incremental_refresh_book_order_id_group_index = 1, num_in_group do
-    index, incremental_refresh_book_order_id_group = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_group.dissect(buffer, index, packet, parent, incremental_refresh_book_order_id_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Incremental Refresh Book Order Id Groups
-cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.incremental_refresh_book_order_id_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.incremental_refresh_book_order_id_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -18154,27 +17755,27 @@ cme_globex_mdp3_sbe_v1_13.subscriber_heartbeat.dissect = function(buffer, offset
 end
 
 -----------------------------------------------------------------------
--- Security Status Request Related Symbol Group: Number of instruments requested. When
--- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
+-- Related Symbol Group: Number of instruments requested. When NoSecurityGroups > 0 specified in the
+-- request, the NoRelatedSym should be equal 0
 
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group = {}
+cme_globex_mdp3_sbe_v1_13.related_symbol_group = {}
 
--- Size: Security Status Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.size =
+-- Size: Related Symbol Group
+cme_globex_mdp3_sbe_v1_13.related_symbol_group.size =
   cme_globex_mdp3_sbe_v1_13.security_id.size
 
--- Display: Security Status Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.display = function(packet, parent, length)
+-- Display: Related Symbol Group
+cme_globex_mdp3_sbe_v1_13.related_symbol_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Status Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.fields = function(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
+-- Dissect Fields: Related Symbol Group
+cme_globex_mdp3_sbe_v1_13.related_symbol_group.fields = function(buffer, offset, packet, parent, related_symbol_group_index)
   local index = offset
 
-  -- Implicit Security Status Request Related Symbol Group Index
-  if security_status_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_group_index, security_status_request_related_symbol_group_index)
+  -- Implicit Related Symbol Group Index
+  if related_symbol_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_group_index, related_symbol_group_index)
     tree.set_generated(iteration)
   end
 
@@ -18184,49 +17785,49 @@ cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.fields = 
   return index
 end
 
--- Dissect: Security Status Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
+-- Dissect: Related Symbol Group
+cme_globex_mdp3_sbe_v1_13.related_symbol_group.dissect = function(buffer, offset, packet, parent, related_symbol_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.fields(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_group, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.related_symbol_group.fields(buffer, offset, packet, parent, related_symbol_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.related_symbol_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.fields(buffer, offset, packet, parent, security_status_request_related_symbol_group_index)
+    return cme_globex_mdp3_sbe_v1_13.related_symbol_group.fields(buffer, offset, packet, parent, related_symbol_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Status Request Related Symbol Groups: NoRelatedSym Block
+-- Related Symbol Groups: NoRelatedSym Block
 
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups = {}
+cme_globex_mdp3_sbe_v1_13.related_symbol_groups = {}
 
--- Calculate size of: Security Status Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.size = function(buffer, offset)
+-- Calculate size of: Related Symbol Groups
+cme_globex_mdp3_sbe_v1_13.related_symbol_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
 
   -- Calculate field size from count
-  local security_status_request_related_symbol_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_status_request_related_symbol_group_count * 4
+  local related_symbol_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + related_symbol_group_count * 4
 
   return index
 end
 
--- Display: Security Status Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.display = function(packet, parent, length)
+-- Display: Related Symbol Groups
+cme_globex_mdp3_sbe_v1_13.related_symbol_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Status Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Related Symbol Groups
+cme_globex_mdp3_sbe_v1_13.related_symbol_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -18235,55 +17836,55 @@ cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Status Request Related Symbol Group
-  for security_status_request_related_symbol_group_index = 1, num_in_group do
-    index, security_status_request_related_symbol_group = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_group.dissect(buffer, index, packet, parent, security_status_request_related_symbol_group_index)
+  -- Repeating: Related Symbol Group
+  for related_symbol_group_index = 1, num_in_group do
+    index, related_symbol_group = cme_globex_mdp3_sbe_v1_13.related_symbol_group.dissect(buffer, index, packet, parent, related_symbol_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Status Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Related Symbol Groups
+cme_globex_mdp3_sbe_v1_13.related_symbol_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_related_symbol_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.related_symbol_groups, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.related_symbol_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.related_symbol_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.fields(buffer, offset, packet, parent)
+    return cme_globex_mdp3_sbe_v1_13.related_symbol_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Status Request Security Group: Number of SecurityGroups specified in subscription
--- request. Should be equal 0, when subscription is requested for all groups on the segment or
--- individual Security IDs are listed in the criteria for subscription
+-- Requested Security Group: Number of SecurityGroups specified in subscription request. Should be
+-- equal 0, when subscription is requested for all groups on the segment or individual Security IDs
+-- are listed in the criteria for subscription
 
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_group = {}
+cme_globex_mdp3_sbe_v1_13.requested_security_group = {}
 
--- Size: Security Status Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.size =
+-- Size: Requested Security Group
+cme_globex_mdp3_sbe_v1_13.requested_security_group.size =
   cme_globex_mdp3_sbe_v1_13.security_group.size
 
--- Display: Security Status Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.display = function(packet, parent, length)
+-- Display: Requested Security Group
+cme_globex_mdp3_sbe_v1_13.requested_security_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Status Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.fields = function(buffer, offset, packet, parent, security_status_request_security_group_index)
+-- Dissect Fields: Requested Security Group
+cme_globex_mdp3_sbe_v1_13.requested_security_group.fields = function(buffer, offset, packet, parent, requested_security_group_index)
   local index = offset
 
-  -- Implicit Security Status Request Security Group Index
-  if security_status_request_security_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_group_index, security_status_request_security_group_index)
+  -- Implicit Requested Security Group Index
+  if requested_security_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_group_index, requested_security_group_index)
     tree.set_generated(iteration)
   end
 
@@ -18293,49 +17894,49 @@ cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.fields = functi
   return index
 end
 
--- Dissect: Security Status Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.dissect = function(buffer, offset, packet, parent, security_status_request_security_group_index)
+-- Dissect: Requested Security Group
+cme_globex_mdp3_sbe_v1_13.requested_security_group.dissect = function(buffer, offset, packet, parent, requested_security_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.fields(buffer, offset, packet, parent, security_status_request_security_group_index)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_group, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.requested_security_group.fields(buffer, offset, packet, parent, requested_security_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.requested_security_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.fields(buffer, offset, packet, parent, security_status_request_security_group_index)
+    return cme_globex_mdp3_sbe_v1_13.requested_security_group.fields(buffer, offset, packet, parent, requested_security_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Security Status Request Security Groups: NoSecurityGroups Block
+-- Requested Security Groups: NoSecurityGroups Block
 
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups = {}
+cme_globex_mdp3_sbe_v1_13.requested_security_groups = {}
 
--- Calculate size of: Security Status Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.size = function(buffer, offset)
+-- Calculate size of: Requested Security Groups
+cme_globex_mdp3_sbe_v1_13.requested_security_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
 
   -- Calculate field size from count
-  local security_status_request_security_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_status_request_security_group_count * 6
+  local requested_security_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + requested_security_group_count * 6
 
   return index
 end
 
--- Display: Security Status Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.display = function(packet, parent, length)
+-- Display: Requested Security Groups
+cme_globex_mdp3_sbe_v1_13.requested_security_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Security Status Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Requested Security Groups
+cme_globex_mdp3_sbe_v1_13.requested_security_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size: Struct of 2 fields
@@ -18344,29 +17945,29 @@ cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.fields = funct
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Security Status Request Security Group
-  for security_status_request_security_group_index = 1, num_in_group do
-    index, security_status_request_security_group = cme_globex_mdp3_sbe_v1_13.security_status_request_security_group.dissect(buffer, index, packet, parent, security_status_request_security_group_index)
+  -- Repeating: Requested Security Group
+  for requested_security_group_index = 1, num_in_group do
+    index, requested_security_group = cme_globex_mdp3_sbe_v1_13.requested_security_group.dissect(buffer, index, packet, parent, requested_security_group_index)
   end
 
   return index
 end
 
--- Dissect: Security Status Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Requested Security Groups
+cme_globex_mdp3_sbe_v1_13.requested_security_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_status_request_security_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.requested_security_groups, buffer(offset, 0))
+    local index = cme_globex_mdp3_sbe_v1_13.requested_security_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.display(packet, parent, length)
+    local display = cme_globex_mdp3_sbe_v1_13.requested_security_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.fields(buffer, offset, packet, parent)
+    return cme_globex_mdp3_sbe_v1_13.requested_security_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -18383,9 +17984,9 @@ cme_globex_mdp3_sbe_v1_13.security_status_request.size = function(buffer, offset
 
   index = index + cme_globex_mdp3_sbe_v1_13.subscription_req_type.size
 
-  index = index + cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.requested_security_groups.size(buffer, offset + index)
 
-  index = index + cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.related_symbol_groups.size(buffer, offset + index)
 
   return index
 end
@@ -18405,11 +18006,11 @@ cme_globex_mdp3_sbe_v1_13.security_status_request.fields = function(buffer, offs
   -- Subscription Req Type: SubscriptionReqType
   index, subscription_req_type = cme_globex_mdp3_sbe_v1_13.subscription_req_type.dissect(buffer, index, packet, parent)
 
-  -- Security Status Request Security Groups: Struct of 2 fields
-  index, security_status_request_security_groups = cme_globex_mdp3_sbe_v1_13.security_status_request_security_groups.dissect(buffer, index, packet, parent)
+  -- Requested Security Groups: Struct of 2 fields
+  index, requested_security_groups = cme_globex_mdp3_sbe_v1_13.requested_security_groups.dissect(buffer, index, packet, parent)
 
-  -- Security Status Request Related Symbol Groups: Struct of 2 fields
-  index, security_status_request_related_symbol_groups = cme_globex_mdp3_sbe_v1_13.security_status_request_related_symbol_groups.dissect(buffer, index, packet, parent)
+  -- Related Symbol Groups: Struct of 2 fields
+  index, related_symbol_groups = cme_globex_mdp3_sbe_v1_13.related_symbol_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -18433,223 +18034,6 @@ cme_globex_mdp3_sbe_v1_13.security_status_request.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Security List Request Related Symbol Group: Number of instruments requested. When
--- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
-
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group = {}
-
--- Size: Security List Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.size =
-  cme_globex_mdp3_sbe_v1_13.security_id.size
-
--- Display: Security List Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security List Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.fields = function(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
-  local index = offset
-
-  -- Implicit Security List Request Related Symbol Group Index
-  if security_list_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_group_index, security_list_request_related_symbol_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Security Id: Int32
-  index, security_id = cme_globex_mdp3_sbe_v1_13.security_id.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Security List Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.fields(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.fields(buffer, offset, packet, parent, security_list_request_related_symbol_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Security List Request Related Symbol Groups: NoRelatedSym Block
-
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups = {}
-
--- Calculate size of: Security List Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
-
-  -- Calculate field size from count
-  local security_list_request_related_symbol_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_list_request_related_symbol_group_count * 4
-
-  return index
-end
-
--- Display: Security List Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security List Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_mdp3_sbe_v1_13.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Security List Request Related Symbol Group
-  for security_list_request_related_symbol_group_index = 1, num_in_group do
-    index, security_list_request_related_symbol_group = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_group.dissect(buffer, index, packet, parent, security_list_request_related_symbol_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Security List Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_related_symbol_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Security List Request Security Group: Number of SecurityGroups specified in subscription request.
--- Should be equal 0, when subscription is requested for all groups on the segment or individual
--- Security IDs are listed in the criteria for subscription
-
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_group = {}
-
--- Size: Security List Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.size =
-  cme_globex_mdp3_sbe_v1_13.security_group.size
-
--- Display: Security List Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security List Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.fields = function(buffer, offset, packet, parent, security_list_request_security_group_index)
-  local index = offset
-
-  -- Implicit Security List Request Security Group Index
-  if security_list_request_security_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_group_index, security_list_request_security_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Security Group: SecurityGroup
-  index, security_group = cme_globex_mdp3_sbe_v1_13.security_group.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Security List Request Security Group
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.dissect = function(buffer, offset, packet, parent, security_list_request_security_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.fields(buffer, offset, packet, parent, security_list_request_security_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.fields(buffer, offset, packet, parent, security_list_request_security_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Security List Request Security Groups: NoSecurityGroups Block
-
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups = {}
-
--- Calculate size of: Security List Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
-
-  -- Calculate field size from count
-  local security_list_request_security_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + security_list_request_security_group_count * 6
-
-  return index
-end
-
--- Display: Security List Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Security List Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_mdp3_sbe_v1_13.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Security List Request Security Group
-  for security_list_request_security_group_index = 1, num_in_group do
-    index, security_list_request_security_group = cme_globex_mdp3_sbe_v1_13.security_list_request_security_group.dissect(buffer, index, packet, parent, security_list_request_security_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Security List Request Security Groups
-cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.security_list_request_security_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Security List Request
 
 cme_globex_mdp3_sbe_v1_13.security_list_request = {}
@@ -18662,9 +18046,9 @@ cme_globex_mdp3_sbe_v1_13.security_list_request.size = function(buffer, offset)
 
   index = index + cme_globex_mdp3_sbe_v1_13.subscription_req_type.size
 
-  index = index + cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.requested_security_groups.size(buffer, offset + index)
 
-  index = index + cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.related_symbol_groups.size(buffer, offset + index)
 
   return index
 end
@@ -18684,11 +18068,11 @@ cme_globex_mdp3_sbe_v1_13.security_list_request.fields = function(buffer, offset
   -- Subscription Req Type: SubscriptionReqType
   index, subscription_req_type = cme_globex_mdp3_sbe_v1_13.subscription_req_type.dissect(buffer, index, packet, parent)
 
-  -- Security List Request Security Groups: Struct of 2 fields
-  index, security_list_request_security_groups = cme_globex_mdp3_sbe_v1_13.security_list_request_security_groups.dissect(buffer, index, packet, parent)
+  -- Requested Security Groups: Struct of 2 fields
+  index, requested_security_groups = cme_globex_mdp3_sbe_v1_13.requested_security_groups.dissect(buffer, index, packet, parent)
 
-  -- Security List Request Related Symbol Groups: Struct of 2 fields
-  index, security_list_request_related_symbol_groups = cme_globex_mdp3_sbe_v1_13.security_list_request_related_symbol_groups.dissect(buffer, index, packet, parent)
+  -- Related Symbol Groups: Struct of 2 fields
+  index, related_symbol_groups = cme_globex_mdp3_sbe_v1_13.related_symbol_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -18712,223 +18096,6 @@ cme_globex_mdp3_sbe_v1_13.security_list_request.dissect = function(buffer, offse
 end
 
 -----------------------------------------------------------------------
--- Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups
--- > 0 specified in the request, the NoRelatedSym should be equal 0
-
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group = {}
-
--- Size: Market Data Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.size =
-  cme_globex_mdp3_sbe_v1_13.security_id.size
-
--- Display: Market Data Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.fields = function(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
-  local index = offset
-
-  -- Implicit Market Data Request Related Symbol Group Index
-  if market_data_request_related_symbol_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_group_index, market_data_request_related_symbol_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Security Id: Int32
-  index, security_id = cme_globex_mdp3_sbe_v1_13.security_id.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Market Data Request Related Symbol Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.dissect = function(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.fields(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.fields(buffer, offset, packet, parent, market_data_request_related_symbol_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Market Data Request Related Symbol Groups: NoRelatedSym Block
-
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups = {}
-
--- Calculate size of: Market Data Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
-
-  -- Calculate field size from count
-  local market_data_request_related_symbol_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + market_data_request_related_symbol_group_count * 4
-
-  return index
-end
-
--- Display: Market Data Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_mdp3_sbe_v1_13.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Market Data Request Related Symbol Group
-  for market_data_request_related_symbol_group_index = 1, num_in_group do
-    index, market_data_request_related_symbol_group = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_group.dissect(buffer, index, packet, parent, market_data_request_related_symbol_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Market Data Request Related Symbol Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_related_symbol_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Market Data Request Security Group: Number of SecurityGroups specified in subscription request.
--- Should be equal 0, when subscription is requested for all groups on the segment or individual
--- Security IDs are listed in the criteria for subscription
-
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_group = {}
-
--- Size: Market Data Request Security Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.size =
-  cme_globex_mdp3_sbe_v1_13.security_group.size
-
--- Display: Market Data Request Security Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Request Security Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.fields = function(buffer, offset, packet, parent, market_data_request_security_group_index)
-  local index = offset
-
-  -- Implicit Market Data Request Security Group Index
-  if market_data_request_security_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_group_index, market_data_request_security_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Security Group: SecurityGroup
-  index, security_group = cme_globex_mdp3_sbe_v1_13.security_group.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Market Data Request Security Group
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.dissect = function(buffer, offset, packet, parent, market_data_request_security_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_group, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.fields(buffer, offset, packet, parent, market_data_request_security_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.fields(buffer, offset, packet, parent, market_data_request_security_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Market Data Request Security Groups: NoSecurityGroups Block
-
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups = {}
-
--- Calculate size of: Market Data Request Security Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + cme_globex_mdp3_sbe_v1_13.group_size.size
-
-  -- Calculate field size from count
-  local market_data_request_security_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + market_data_request_security_group_count * 6
-
-  return index
-end
-
--- Display: Market Data Request Security Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Market Data Request Security Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size: Struct of 2 fields
-  index, group_size = cme_globex_mdp3_sbe_v1_13.group_size.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Market Data Request Security Group
-  for market_data_request_security_group_index = 1, num_in_group do
-    index, market_data_request_security_group = cme_globex_mdp3_sbe_v1_13.market_data_request_security_group.dissect(buffer, index, packet, parent, market_data_request_security_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Market Data Request Security Groups
-cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_cme_globex_mdp3_sbe_v1_13.fields.market_data_request_security_groups, buffer(offset, 0))
-    local index = cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
 -- Market Data Request
 
 cme_globex_mdp3_sbe_v1_13.market_data_request = {}
@@ -18941,9 +18108,9 @@ cme_globex_mdp3_sbe_v1_13.market_data_request.size = function(buffer, offset)
 
   index = index + cme_globex_mdp3_sbe_v1_13.subscription_req_type.size
 
-  index = index + cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.requested_security_groups.size(buffer, offset + index)
 
-  index = index + cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.size(buffer, offset + index)
+  index = index + cme_globex_mdp3_sbe_v1_13.related_symbol_groups.size(buffer, offset + index)
 
   return index
 end
@@ -18963,11 +18130,11 @@ cme_globex_mdp3_sbe_v1_13.market_data_request.fields = function(buffer, offset, 
   -- Subscription Req Type: SubscriptionReqType
   index, subscription_req_type = cme_globex_mdp3_sbe_v1_13.subscription_req_type.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Security Groups: Struct of 2 fields
-  index, market_data_request_security_groups = cme_globex_mdp3_sbe_v1_13.market_data_request_security_groups.dissect(buffer, index, packet, parent)
+  -- Requested Security Groups: Struct of 2 fields
+  index, requested_security_groups = cme_globex_mdp3_sbe_v1_13.requested_security_groups.dissect(buffer, index, packet, parent)
 
-  -- Market Data Request Related Symbol Groups: Struct of 2 fields
-  index, market_data_request_related_symbol_groups = cme_globex_mdp3_sbe_v1_13.market_data_request_related_symbol_groups.dissect(buffer, index, packet, parent)
+  -- Related Symbol Groups: Struct of 2 fields
+  index, related_symbol_groups = cme_globex_mdp3_sbe_v1_13.related_symbol_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

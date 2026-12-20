@@ -747,8 +747,8 @@ euronext_optiq_marketdatagateway_sbe_v4_10.action_type.labels = {
   [4] = "Action Type: Modification Of Existing Order Without Loss Of Priority (4)",
   [5] = "Action Type: Retransmission Of All Orders (5)",
   [6] = "Action Type: Modification Of Existing Order With Loss Of Priority (6)",
-  [7] = "Action Type: Rfq Answercreation (7)",
-  [8] = "Action Type: Rfq Answerdeletion (8)",
+  [7] = "Action Type: Rfq Answer Creation (7)",
+  [8] = "Action Type: Rfq Answer Deletion (8)",
 }
 
 euronext_optiq_marketdatagateway_sbe_v4_10.action_type.display = function(value)
@@ -1028,7 +1028,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.block_trade_code.display = function(v
     return "Block Trade Code: Block Trade (B)"
   end
   if value == "N" then
-    return "Block Trade Code: Regulartradeor Negotiateddeal (N)"
+    return "Block Trade Code: Regular Trade Or Negotiated Deal (N)"
   end
   if value == "-" then
     return "Block Trade Code: Undefined (-)"
@@ -1226,7 +1226,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.change_type.parse = TvbRange.uint
 euronext_optiq_marketdatagateway_sbe_v4_10.change_type.labels = {
   [0] = "Change Type: Status Changes (0)",
   [1] = "Change Type: Scheduled Event Notification (1)",
-  [2] = "Change Type: Status Changeand Scheduled Event Notification (2)",
+  [2] = "Change Type: Status Change And Scheduled Event Notification (2)",
 }
 
 euronext_optiq_marketdatagateway_sbe_v4_10.change_type.display = function(value)
@@ -1644,10 +1644,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.contract_trading_type.parse = TvbRang
 
 -- Display: Contract Trading Type
 euronext_optiq_marketdatagateway_sbe_v4_10.contract_trading_type.labels = {
-  [1] = "Contract Trading Type: Tradedasanoutright (1)",
-  [2] = "Contract Trading Type: Nottradedbutlistedincontractdata Tradersmaysubscribeto (2)",
-  [3] = "Contract Trading Type: Tradedasasimpleintercommodityspread (3)",
-  [4] = "Contract Trading Type: Tradedasanintercommodityspread (4)",
+  [1] = "Contract Trading Type: Traded As An Outright (1)",
+  [2] = "Contract Trading Type: Not Traded But Listed In Contract Data Traders May Subscribe To (2)",
+  [3] = "Contract Trading Type: Traded As A Simple Intercommodity Spread (3)",
+  [4] = "Contract Trading Type: Traded As An Intercommodity Spread (4)",
 }
 
 euronext_optiq_marketdatagateway_sbe_v4_10.contract_trading_type.display = function(value)
@@ -2543,10 +2543,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.dynamic_collar_logic.display = functi
     return "Dynamic Collar Logic: Not Active (0)"
   end
   if value == 2 then
-    return "Dynamic Collar Logic: No Haltwith Reject (2)"
+    return "Dynamic Collar Logic: No Halt With Reject (2)"
   end
   if value == 3 then
-    return "Dynamic Collar Logic: Haltwith Acceptation (3)"
+    return "Dynamic Collar Logic: Halt With Acceptation (3)"
   end
   if value == 255 then
     return "Dynamic Collar Logic: No Value"
@@ -2614,10 +2614,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.effective_date_indicator.parse = TvbR
 -- Display: Effective Date Indicator
 euronext_optiq_marketdatagateway_sbe_v4_10.effective_date_indicator.display = function(value)
   if value == 0 then
-    return "Effective Date Indicator: Sellerdeclarationisreceivedonthecurtradingsessionday (0)"
+    return "Effective Date Indicator: Seller Declaration Is Received On The Cur Trading Session Day (0)"
   end
   if value == 1 then
-    return "Effective Date Indicator: Sellerdeclarationreceivedbeforethecurtradingsessionday (1)"
+    return "Effective Date Indicator: Seller Declaration Received Before The Cur Trading Session Day (1)"
   end
   if value == 255 then
     return "Effective Date Indicator: No Value"
@@ -2766,7 +2766,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_benchmark_indicator.dis
     return "Efficient Mmt Benchmark Indicator: Rfpt (S)"
   end
   if value == "-" then
-    return "Efficient Mmt Benchmark Indicator: No Benchmarkor Reference Price Trade (-)"
+    return "Efficient Mmt Benchmark Indicator: No Benchmark Or Reference Price Trade (-)"
   end
   if value == 0 then
     return "Efficient Mmt Benchmark Indicator: No Value"
@@ -2935,13 +2935,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_market_mechanism.displa
     return "Efficient Mmt Market Mechanism: Dark Order Book (3)"
   end
   if value == 4 then
-    return "Efficient Mmt Market Mechanism: Off Bookincluding Voiceor Messaging Trading (4)"
+    return "Efficient Mmt Market Mechanism: Off Book Including Voice Or Messaging Trading (4)"
   end
   if value == 5 then
-    return "Efficient Mmt Market Mechanism: Periodic Auctionequal Uncrossing (5)"
+    return "Efficient Mmt Market Mechanism: Periodic Auction Equal Uncrossing (5)"
   end
   if value == 6 then
-    return "Efficient Mmt Market Mechanism: Requestfor Quotes (6)"
+    return "Efficient Mmt Market Mechanism: Request For Quotes (6)"
   end
   if value == 7 then
     return "Efficient Mmt Market Mechanism: Other (7)"
@@ -3114,7 +3114,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_off_book_automated_indi
     return "Efficient Mmt Off Book Automated Indicator: Off Book Automated (Q)"
   end
   if value == "-" then
-    return "Efficient Mmt Off Book Automated Indicator: Unspecifiedordoesnotapply (-)"
+    return "Efficient Mmt Off Book Automated Indicator: Unspecified Or Does Not Apply (-)"
   end
   if value == 0 then
     return "Efficient Mmt Off Book Automated Indicator: No Value"
@@ -3368,7 +3368,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_trading_mode.display = 
   end
 
   if value == "1" then
-    return "Efficient Mmt Trading Mode: Undefined Auctionequal Uncrossing (1)"
+    return "Efficient Mmt Trading Mode: Undefined Auction Equal Uncrossing (1)"
   end
   if value == "2" then
     return "Efficient Mmt Trading Mode: Continuous Trading (2)"
@@ -3377,7 +3377,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_trading_mode.display = 
     return "Efficient Mmt Trading Mode: At Market Close Trading (3)"
   end
   if value == "4" then
-    return "Efficient Mmt Trading Mode: Outof Main Session Trading (4)"
+    return "Efficient Mmt Trading Mode: Out Of Main Session Trading (4)"
   end
   if value == "5" then
     return "Efficient Mmt Trading Mode: Trade Reporting On Exchange (5)"
@@ -3389,16 +3389,16 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_trading_mode.display = 
     return "Efficient Mmt Trading Mode: Trade Reporting Systematic Internaliser (7)"
   end
   if value == "I" then
-    return "Efficient Mmt Trading Mode: Scheduled Intraday Auctionequal Uncrossing (I)"
+    return "Efficient Mmt Trading Mode: Scheduled Intraday Auction Equal Uncrossing (I)"
   end
   if value == "K" then
-    return "Efficient Mmt Trading Mode: Scheduled Closing Auctionequal Uncrossing (K)"
+    return "Efficient Mmt Trading Mode: Scheduled Closing Auction Equal Uncrossing (K)"
   end
   if value == "O" then
-    return "Efficient Mmt Trading Mode: Scheduled Opening Auctionequal Uncrossing (O)"
+    return "Efficient Mmt Trading Mode: Scheduled Opening Auction Equal Uncrossing (O)"
   end
   if value == "U" then
-    return "Efficient Mmt Trading Mode: Unscheduled Auctionequal Uncrossing (U)"
+    return "Efficient Mmt Trading Mode: Unscheduled Auction Equal Uncrossing (U)"
   end
   if value == 0 then
     return "Efficient Mmt Trading Mode: No Value"
@@ -3460,7 +3460,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.efficient_mmt_transaction_category.di
     return "Efficient Mmt Transaction Category: Tpac (Z)"
   end
   if value == "-" then
-    return "Efficient Mmt Transaction Category: Noneapply (-)"
+    return "Efficient Mmt Transaction Category: None Apply (-)"
   end
   if value == 0 then
     return "Efficient Mmt Transaction Category: No Value"
@@ -3507,14 +3507,14 @@ euronext_optiq_marketdatagateway_sbe_v4_10.emm.parse = TvbRange.uint
 
 -- Display: Emm
 euronext_optiq_marketdatagateway_sbe_v4_10.emm.labels = {
-  [1] = "Emm: Cashand Derivative Central Order Book (1)",
+  [1] = "Emm: Cash And Derivative Central Order Book (1)",
   [2] = "Emm: Nav Trading Facility (2)",
   [4] = "Emm: Derivatives Wholesales (4)",
-  [5] = "Emm: Cash On Exchange Offbook (5)",
-  [6] = "Emm: Euronextoffexchangetradereports (6)",
-  [7] = "Emm: Derivatives On Exchange Offbook (7)",
-  [8] = "Emm: Etfmtfnav Central Order Book (8)",
-  [9] = "Emm: Listednottraded (9)",
+  [5] = "Emm: Cash On Exchange Off Book (5)",
+  [6] = "Emm: Euronext Off Exchange Trade Reports (6)",
+  [7] = "Emm: Derivatives On Exchange Off Book (7)",
+  [8] = "Emm: Etf Mtf Nav Central Order Book (8)",
+  [9] = "Emm: Listed Not Traded (9)",
   [15] = "Emm: Delta Neutral Contingency Leg (15)",
   [99] = "Emm: Not Applicable (99)",
 }
@@ -3549,7 +3549,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.emm_optional.parse = TvbRange.uint
 -- Display: Emm Optional
 euronext_optiq_marketdatagateway_sbe_v4_10.emm_optional.display = function(value)
   if value == 1 then
-    return "Emm Optional: Cashand Derivative Central Order Book (1)"
+    return "Emm Optional: Cash And Derivative Central Order Book (1)"
   end
   if value == 2 then
     return "Emm Optional: Nav Trading Facility (2)"
@@ -3558,19 +3558,19 @@ euronext_optiq_marketdatagateway_sbe_v4_10.emm_optional.display = function(value
     return "Emm Optional: Derivatives Wholesales (4)"
   end
   if value == 5 then
-    return "Emm Optional: Cash On Exchange Offbook (5)"
+    return "Emm Optional: Cash On Exchange Off Book (5)"
   end
   if value == 6 then
-    return "Emm Optional: Euronextoffexchangetradereports (6)"
+    return "Emm Optional: Euronext Off Exchange Trade Reports (6)"
   end
   if value == 7 then
-    return "Emm Optional: Derivatives On Exchange Offbook (7)"
+    return "Emm Optional: Derivatives On Exchange Off Book (7)"
   end
   if value == 8 then
-    return "Emm Optional: Etfmtfnav Central Order Book (8)"
+    return "Emm Optional: Etf Mtf Nav Central Order Book (8)"
   end
   if value == 9 then
-    return "Emm Optional: Listednottraded (9)"
+    return "Emm Optional: Listed Not Traded (9)"
   end
   if value == 15 then
     return "Emm Optional: Delta Neutral Contingency Leg (15)"
@@ -4269,13 +4269,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.guarantee_indicator.parse = TvbRange.
 -- Display: Guarantee Indicator
 euronext_optiq_marketdatagateway_sbe_v4_10.guarantee_indicator.display = function(value)
   if value == 0 then
-    return "Guarantee Indicator: Thisinstrumentisnotguaranteed (0)"
+    return "Guarantee Indicator: This Instrument Is Not Guaranteed (0)"
   end
   if value == 1 then
-    return "Guarantee Indicator: Thisinstrumentisguaranteed (1)"
+    return "Guarantee Indicator: This Instrument Is Guaranteed (1)"
   end
   if value == 2 then
-    return "Guarantee Indicator: Thisinstrumentisnotclearable (2)"
+    return "Guarantee Indicator: This Instrument Is Not Clearable (2)"
   end
   if value == 8 then
     return "Guarantee Indicator: Guaranteed Cleared Borrowing Lending Service (8)"
@@ -4494,7 +4494,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.imbalance_qty_side.parse = TvbRange.u
 -- Display: Imbalance Qty Side
 euronext_optiq_marketdatagateway_sbe_v4_10.imbalance_qty_side.display = function(value)
   if value == 0 then
-    return "Imbalance Qty Side: Noimbalance (0)"
+    return "Imbalance Qty Side: No Imbalance (0)"
   end
   if value == 1 then
     return "Imbalance Qty Side: Buy (1)"
@@ -4602,9 +4602,9 @@ euronext_optiq_marketdatagateway_sbe_v4_10.index_price_code.parse = TvbRange.uin
 -- Display: Index Price Code
 euronext_optiq_marketdatagateway_sbe_v4_10.index_price_code.labels = {
   [0] = "Index Price Code: Only Index (0)",
-  [1] = "Index Price Code: Indexand Session High (1)",
-  [2] = "Index Price Code: Indexand Session Low (2)",
-  [3] = "Index Price Code: Indexand Session Highand Lowtypicallyfirstprice (3)",
+  [1] = "Index Price Code: Index And Session High (1)",
+  [2] = "Index Price Code: Index And Session Low (2)",
+  [3] = "Index Price Code: Index And Session High And Low Typically First Price (3)",
   [4] = "Index Price Code: Only Session High (4)",
   [5] = "Index Price Code: Only Session Low (5)",
   [6] = "Index Price Code: Previous Day Close (6)",
@@ -4643,13 +4643,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.inst_unit_exp.display = function(valu
     return "Inst Unit Exp: Units (1)"
   end
   if value == 2 then
-    return "Inst Unit Exp: Percentageof Nominal Excluding Accrued Interest Clean (2)"
+    return "Inst Unit Exp: Percentage Of Nominal Excluding Accrued Interest Clean (2)"
   end
   if value == 3 then
     return "Inst Unit Exp: Basis Points (3)"
   end
   if value == 5 then
-    return "Inst Unit Exp: Percentageof Nominal Including Accrued Interest Dirty (5)"
+    return "Inst Unit Exp: Percentage Of Nominal Including Accrued Interest Dirty (5)"
   end
   if value == 7 then
     return "Inst Unit Exp: Yield (7)"
@@ -4849,7 +4849,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.instrument_state.display = function(v
     return "Instrument State: Scheduled (1)"
   end
   if value == 2 then
-    return "Instrument State: Suspendeddueto Underlying (2)"
+    return "Instrument State: Suspended Due To Underlying (2)"
   end
   if value == 3 then
     return "Instrument State: Suspended Kobi (3)"
@@ -4861,7 +4861,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.instrument_state.display = function(v
     return "Instrument State: Suspended New Listing (5)"
   end
   if value == 6 then
-    return "Instrument State: Suspendedby Mo (6)"
+    return "Instrument State: Suspended By Mo (6)"
   end
   if value == 7 then
     return "Instrument State: Suspended Technical (7)"
@@ -4882,10 +4882,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.instrument_state.display = function(v
     return "Instrument State: Instrument Deletion (12)"
   end
   if value == 13 then
-    return "Instrument State: Suspended Waitingfor Bbo (13)"
+    return "Instrument State: Suspended Waiting For Bbo (13)"
   end
   if value == 14 then
-    return "Instrument State: Suspended Waitingfor Tradable State (14)"
+    return "Instrument State: Suspended Waiting For Tradable State (14)"
   end
   if value == 15 then
     return "Instrument State: Random Uncrossing Period (15)"
@@ -4897,10 +4897,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.instrument_state.display = function(v
     return "Instrument State: Uncrossing (17)"
   end
   if value == 18 then
-    return "Instrument State: Reserveddueto Leg (18)"
+    return "Instrument State: Reserved Due To Leg (18)"
   end
   if value == 19 then
-    return "Instrument State: Suspendeddueto Leg (19)"
+    return "Instrument State: Suspended Due To Leg (19)"
   end
   if value == 255 then
     return "Instrument State: No Value"
@@ -6304,7 +6304,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.message_price_notation.display = func
     return "Message Price Notation: Price (1)"
   end
   if value == 2 then
-    return "Message Price Notation: Spreadinbasispoints (2)"
+    return "Message Price Notation: Spread In Basis Points (2)"
   end
   if value == 3 then
     return "Message Price Notation: Spread (3)"
@@ -7481,13 +7481,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.mmt_market_mechanism.display = functi
     return "Mmt Market Mechanism: Dark Order Book (3)"
   end
   if value == 4 then
-    return "Mmt Market Mechanism: Off Bookincluding Voiceor Messaging Trading (4)"
+    return "Mmt Market Mechanism: Off Book Including Voice Or Messaging Trading (4)"
   end
   if value == 5 then
-    return "Mmt Market Mechanism: Periodic Auctionequal Uncrossing (5)"
+    return "Mmt Market Mechanism: Periodic Auction Equal Uncrossing (5)"
   end
   if value == 6 then
-    return "Mmt Market Mechanism: Requestfor Quotes (6)"
+    return "Mmt Market Mechanism: Request For Quotes (6)"
   end
   if value == 255 then
     return "Mmt Market Mechanism: No Value"
@@ -7663,7 +7663,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.mmt_off_book_automated_indicator.disp
     return "Mmt Off Book Automated Indicator: Off Book Automated (Q)"
   end
   if value == "-" then
-    return "Mmt Off Book Automated Indicator: Unspecifiedordoesnotapply (-)"
+    return "Mmt Off Book Automated Indicator: Unspecified Or Does Not Apply (-)"
   end
   if value == 0 then
     return "Mmt Off Book Automated Indicator: No Value"
@@ -7851,7 +7851,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.mmt_trading_mode.display = function(v
   end
 
   if value == "1" then
-    return "Mmt Trading Mode: Undefined Auctionequal Uncrossing (1)"
+    return "Mmt Trading Mode: Undefined Auction Equal Uncrossing (1)"
   end
   if value == "2" then
     return "Mmt Trading Mode: Continuous Trading (2)"
@@ -7860,7 +7860,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.mmt_trading_mode.display = function(v
     return "Mmt Trading Mode: At Market Close Trading (3)"
   end
   if value == "4" then
-    return "Mmt Trading Mode: Outof Main Session Trading (4)"
+    return "Mmt Trading Mode: Out Of Main Session Trading (4)"
   end
   if value == "5" then
     return "Mmt Trading Mode: Trade Reporting On Exchange (5)"
@@ -7872,16 +7872,16 @@ euronext_optiq_marketdatagateway_sbe_v4_10.mmt_trading_mode.display = function(v
     return "Mmt Trading Mode: Trade Reporting Systematic Internaliser (7)"
   end
   if value == "I" then
-    return "Mmt Trading Mode: Scheduled Intraday Auctionequal Uncrossing (I)"
+    return "Mmt Trading Mode: Scheduled Intraday Auction Equal Uncrossing (I)"
   end
   if value == "K" then
-    return "Mmt Trading Mode: Scheduled Closing Auctionequal Uncrossing (K)"
+    return "Mmt Trading Mode: Scheduled Closing Auction Equal Uncrossing (K)"
   end
   if value == "O" then
-    return "Mmt Trading Mode: Scheduled Opening Auctionequal Uncrossing (O)"
+    return "Mmt Trading Mode: Scheduled Opening Auction Equal Uncrossing (O)"
   end
   if value == "U" then
-    return "Mmt Trading Mode: Unscheduled Auctionequal Uncrossing (U)"
+    return "Mmt Trading Mode: Unscheduled Auction Equal Uncrossing (U)"
   end
   if value == 0 then
     return "Mmt Trading Mode: No Value"
@@ -8646,13 +8646,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.optiq_segment.labels = {
   [1] = "Optiq Segment: Equities (1)",
   [2] = "Optiq Segment: Funds (2)",
   [3] = "Optiq Segment: Fixed Income (3)",
-  [4] = "Optiq Segment: Warrantsand Certificates (4)",
-  [5] = "Optiq Segment: Boursede Luxembourg (5)",
+  [4] = "Optiq Segment: Warrants And Certificates (4)",
+  [5] = "Optiq Segment: Bourse De Luxembourg (5)",
   [6] = "Optiq Segment: Options (6)",
   [7] = "Optiq Segment: Futures (7)",
   [8] = "Optiq Segment: Commodities (8)",
   [9] = "Optiq Segment: Indices (9)",
-  [10] = "Optiq Segment: Trade Reportingand Publication (10)",
+  [10] = "Optiq Segment: Trade Reporting And Publication (10)",
   [14] = "Optiq Segment: Block (14)",
   [11] = "Optiq Segment: Index Derivatives (11)",
   [12] = "Optiq Segment: Equity Derivatives (12)",
@@ -8697,7 +8697,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.order_entry_qualifier.display = funct
     return "Order Entry Qualifier: Order Entry Cancel Modify Enabled (1)"
   end
   if value == 2 then
-    return "Order Entry Qualifier: Canceland Modify Only (2)"
+    return "Order Entry Qualifier: Cancel And Modify Only (2)"
   end
   if value == 3 then
     return "Order Entry Qualifier: Cancel Only (3)"
@@ -8881,16 +8881,16 @@ euronext_optiq_marketdatagateway_sbe_v4_10.order_type.display = function(value)
     return "Order Type: Limit (2)"
   end
   if value == 3 then
-    return "Order Type: Stopmarketor Stopmarketonquote (3)"
+    return "Order Type: Stop Market Or Stop Market On Quote (3)"
   end
   if value == 4 then
-    return "Order Type: Stoplimitor Stoplimitonquote (4)"
+    return "Order Type: Stop Limit Or Stop Limit On Quote (4)"
   end
   if value == 5 then
     return "Order Type: Primary Peg (5)"
   end
   if value == 6 then
-    return "Order Type: Markettolimit (6)"
+    return "Order Type: Market To Limit (6)"
   end
   if value == 7 then
     return "Order Type: Market Peg (7)"
@@ -9622,14 +9622,14 @@ euronext_optiq_marketdatagateway_sbe_v4_10.price_type.labels = {
   [7] = "Price Type: Provisional Intraday (7)",
   [8] = "Price Type: Official Intraday (8)",
   [9] = "Price Type: Official Ydsp (9)",
-  [10] = "Price Type: Na Vfortheinstrumentseligibletothe Nav Trading Facility (10)",
+  [10] = "Price Type: Nav For The Instruments Eligible To The Nav Trading Facility (10)",
   [12] = "Price Type: Adjusted Closing Price (12)",
   [13] = "Price Type: Subscription Price (13)",
   [14] = "Price Type: Indicative Matching Price (14)",
-  [19] = "Price Type: Min Price Outof Session Trades (19)",
-  [20] = "Price Type: Max Price Outof Session Trades (20)",
-  [21] = "Price Type: Min Price Outof Session Block Trades (21)",
-  [22] = "Price Type: Max Price Outof Session Block Trades (22)",
+  [19] = "Price Type: Min Price Out Of Session Trades (19)",
+  [20] = "Price Type: Max Price Out Of Session Trades (20)",
+  [21] = "Price Type: Min Price Out Of Session Block Trades (21)",
+  [22] = "Price Type: Max Price Out Of Session Block Trades (22)",
   [23] = "Price Type: Valuation Price (23)",
   [24] = "Price Type: Fund Subscription (24)",
   [25] = "Price Type: Fund Redemption (25)",
@@ -10141,7 +10141,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.reference_price_origin_in_continuous.
     return "Reference Price Origin In Continuous: Opening Call Price (4)"
   end
   if value == 5 then
-    return "Reference Price Origin In Continuous: Mid Bb Oor Fair Value (5)"
+    return "Reference Price Origin In Continuous: Mid Bbo Or Fair Value (5)"
   end
   if value == 6 then
     return "Reference Price Origin In Continuous: Fair Value (6)"
@@ -10194,7 +10194,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.reference_price_origin_in_opening_cal
     return "Reference Price Origin In Opening Call: Opening Call Price (4)"
   end
   if value == 5 then
-    return "Reference Price Origin In Opening Call: Mid Bb Oor Fair Value (5)"
+    return "Reference Price Origin In Opening Call: Mid Bbo Or Fair Value (5)"
   end
   if value == 6 then
     return "Reference Price Origin In Opening Call: Fair Value (6)"
@@ -10247,7 +10247,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.reference_price_origin_in_trading_int
     return "Reference Price Origin In Trading Interruption: Opening Call Price (4)"
   end
   if value == 5 then
-    return "Reference Price Origin In Trading Interruption: Mid Bb Oor Fair Value (5)"
+    return "Reference Price Origin In Trading Interruption: Mid Bbo Or Fair Value (5)"
   end
   if value == 6 then
     return "Reference Price Origin In Trading Interruption: Fair Value (6)"
@@ -10321,25 +10321,25 @@ euronext_optiq_marketdatagateway_sbe_v4_10.repo_indicator.parse = TvbRange.uint
 -- Display: Repo Indicator
 euronext_optiq_marketdatagateway_sbe_v4_10.repo_indicator.display = function(value)
   if value == 0 then
-    return "Repo Indicator: Instrneithereligiblefor Sr Dor Loanand Lending Mkt (0)"
+    return "Repo Indicator: Instr Neither Eligible For Srd Or Loan And Lending Mkt (0)"
   end
   if value == 1 then
-    return "Repo Indicator: Instreligiblefor Sr Dandfor Loanand Lending Market (1)"
+    return "Repo Indicator: Instr Eligible For Srd And For Loan And Lending Market (1)"
   end
   if value == 2 then
-    return "Repo Indicator: Instreligibleforthe Sr Dlongonly (2)"
+    return "Repo Indicator: Instr Eligible For The Srd Long Only (2)"
   end
   if value == 3 then
-    return "Repo Indicator: Instreligiblefor Loanand Lending Mktandfor Sr Dlongonly (3)"
+    return "Repo Indicator: Instr Eligible For Loan And Lending Mkt And For Srd Long Only (3)"
   end
   if value == 4 then
-    return "Repo Indicator: Easytoborrow Instreligiblefor Sr Dandfor Loanand Lending Mkt (4)"
+    return "Repo Indicator: Easy To Borrow Instr Eligible For Srd And For Loan And Lending Mkt (4)"
   end
   if value == 5 then
-    return "Repo Indicator: Instreligibleforthe Loanand Lending Market (5)"
+    return "Repo Indicator: Instr Eligible For The Loan And Lending Market (5)"
   end
   if value == 8 then
-    return "Repo Indicator: Nonsignificant (8)"
+    return "Repo Indicator: Non Significant (8)"
   end
   if value == 255 then
     return "Repo Indicator: No Value"
@@ -10483,7 +10483,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.scheduled_event.display = function(va
     return "Scheduled Event: Reopening (1)"
   end
   if value == 3 then
-    return "Scheduled Event: Resumptionoftrading (3)"
+    return "Scheduled Event: Resumption Of Trading (3)"
   end
   if value == 4 then
     return "Scheduled Event: Closed (4)"
@@ -10492,19 +10492,19 @@ euronext_optiq_marketdatagateway_sbe_v4_10.scheduled_event.display = function(va
     return "Scheduled Event: Expiry (5)"
   end
   if value == 6 then
-    return "Scheduled Event: Wholesale Largein Scale Li Stradesopenextension (6)"
+    return "Scheduled Event: Wholesale Large In Scale Lis Trades Open Extension (6)"
   end
   if value == 7 then
-    return "Scheduled Event: Wholesale Basistradesopenextension (7)"
+    return "Scheduled Event: Wholesale Basis Trades Open Extension (7)"
   end
   if value == 8 then
-    return "Scheduled Event: Wholesale Against Actualstradesopenextension (8)"
+    return "Scheduled Event: Wholesale Against Actuals Trades Open Extension (8)"
   end
   if value == 9 then
-    return "Scheduled Event: Wholesale Largein Scale Li S Packagetradesopenextension (9)"
+    return "Scheduled Event: Wholesale Large In Scale Lis Package Trades Open Extension (9)"
   end
   if value == 10 then
-    return "Scheduled Event: Wholesale Exchange For Swapstradesopenextension (10)"
+    return "Scheduled Event: Wholesale Exchange For Swaps Trades Open Extension (10)"
   end
   if value == 11 then
     return "Scheduled Event: Wholesale Trades Open Extension (11)"
@@ -10684,7 +10684,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.security_condition.display = function
     return "Security Condition: Ex Entitlement (E)"
   end
   if value == "S" then
-    return "Security Condition: Dealingstemporarilysuspended (S)"
+    return "Security Condition: Dealings Temporarily Suspended (S)"
   end
   if value == "N" then
     return "Security Condition: Not Listed (N)"
@@ -11190,34 +11190,34 @@ euronext_optiq_marketdatagateway_sbe_v4_10.status_reason.display = function(valu
     return "Status Reason: No Liquidity Provider (8)"
   end
   if value == 11 then
-    return "Status Reason: Knock Inby Issuer (11)"
+    return "Status Reason: Knock In By Issuer (11)"
   end
   if value == 12 then
-    return "Status Reason: Knock Outby Exchange (12)"
+    return "Status Reason: Knock Out By Exchange (12)"
   end
   if value == 13 then
-    return "Status Reason: Knock Outby Issuer (13)"
+    return "Status Reason: Knock Out By Issuer (13)"
   end
   if value == 15 then
-    return "Status Reason: Actionby Market Operations (15)"
+    return "Status Reason: Action By Market Operations (15)"
   end
   if value == 16 then
-    return "Status Reason: Waitingfor Tradable State (16)"
+    return "Status Reason: Waiting For Tradable State (16)"
   end
   if value == 20 then
     return "Status Reason: New Listing (20)"
   end
   if value == 21 then
-    return "Status Reason: Dueto Underlying (21)"
+    return "Status Reason: Due To Underlying (21)"
   end
   if value == 22 then
-    return "Status Reason: Outsideof L Pquotes (22)"
+    return "Status Reason: Outside Of Lp Quotes (22)"
   end
   if value == 23 then
     return "Status Reason: Technical (23)"
   end
   if value == 24 then
-    return "Status Reason: Dueto Leg (24)"
+    return "Status Reason: Due To Leg (24)"
   end
   if value == 255 then
     return "Status Reason: No Value"
@@ -11260,7 +11260,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.strategy_code.display = function(valu
     return "Strategy Code: Butterfly (B)"
   end
   if value == "C" then
-    return "Strategy Code: Callor Put Cabinet (C)"
+    return "Strategy Code: Call Or Put Cabinet (C)"
   end
   if value == "D" then
     return "Strategy Code: Spread (D)"
@@ -11275,7 +11275,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.strategy_code.display = function(valu
     return "Strategy Code: Guts (G)"
   end
   if value == "H" then
-    return "Strategy Code: Twoby One Ratio Spread (H)"
+    return "Strategy Code: Two By One Ratio Spread (H)"
   end
   if value == "I" then
     return "Strategy Code: Iron Butterfly (I)"
@@ -11326,76 +11326,76 @@ euronext_optiq_marketdatagateway_sbe_v4_10.strategy_code.display = function(valu
     return "Strategy Code: Reduced Tick Spread (Z)"
   end
   if value == "a" then
-    return "Strategy Code: Ladderversus Underlying (a)"
+    return "Strategy Code: Ladder Versus Underlying (a)"
   end
   if value == "b" then
-    return "Strategy Code: Butterflyversus Underlying (b)"
+    return "Strategy Code: Butterfly Versus Underlying (b)"
   end
   if value == "c" then
-    return "Strategy Code: Call Spreadversus Putversus Underlying (c)"
+    return "Strategy Code: Call Spread Versus Put Versus Underlying (c)"
   end
   if value == "d" then
-    return "Strategy Code: Callor Put Spreadversus Underlying (d)"
+    return "Strategy Code: Call Or Put Spread Versus Underlying (d)"
   end
   if value == "e" then
-    return "Strategy Code: Callor Put Calendar Spreadversus Underlying (e)"
+    return "Strategy Code: Call Or Put Calendar Spread Versus Underlying (e)"
   end
   if value == "f" then
-    return "Strategy Code: Call Put Diagonal Calendar Spreadversus Underlying (f)"
+    return "Strategy Code: Call Put Diagonal Calendar Spread Versus Underlying (f)"
   end
   if value == "g" then
-    return "Strategy Code: Gutsversus Underlying (g)"
+    return "Strategy Code: Guts Versus Underlying (g)"
   end
   if value == "h" then
-    return "Strategy Code: Twoby One Callor Put Ratio Spreadversus Underlying (h)"
+    return "Strategy Code: Two By One Call Or Put Ratio Spread Versus Underlying (h)"
   end
   if value == "i" then
-    return "Strategy Code: Iron Butterflyversus Underlying (i)"
+    return "Strategy Code: Iron Butterfly Versus Underlying (i)"
   end
   if value == "j" then
-    return "Strategy Code: Comboversus Underlying (j)"
+    return "Strategy Code: Combo Versus Underlying (j)"
   end
   if value == "k" then
-    return "Strategy Code: Strangleversus Underlying (k)"
+    return "Strategy Code: Strangle Versus Underlying (k)"
   end
   if value == "m" then
-    return "Strategy Code: Exchangefor Physical (m)"
+    return "Strategy Code: Exchange For Physical (m)"
   end
   if value == "n" then
-    return "Strategy Code: Straddle Calendar Spreadversus Underlying (n)"
+    return "Strategy Code: Straddle Calendar Spread Versus Underlying (n)"
   end
   if value == "p" then
-    return "Strategy Code: Put Spreadversus Callversus Underlying (p)"
+    return "Strategy Code: Put Spread Versus Call Versus Underlying (p)"
   end
   if value == "q" then
-    return "Strategy Code: Diagonal Straddle Calendar Spreadversus Underlying (q)"
+    return "Strategy Code: Diagonal Straddle Calendar Spread Versus Underlying (q)"
   end
   if value == "r" then
     return "Strategy Code: Synthetic (r)"
   end
   if value == "s" then
-    return "Strategy Code: Straddleversus Underlying (s)"
+    return "Strategy Code: Straddle Versus Underlying (s)"
   end
   if value == "t" then
-    return "Strategy Code: Condorversus Underlying (t)"
+    return "Strategy Code: Condor Versus Underlying (t)"
   end
   if value == "u" then
     return "Strategy Code: Buy Write (u)"
   end
   if value == "v" then
-    return "Strategy Code: Iron Condorversus Underlying (v)"
+    return "Strategy Code: Iron Condor Versus Underlying (v)"
   end
   if value == "w" then
     return "Strategy Code: Iron Condor (w)"
   end
   if value == "x" then
-    return "Strategy Code: Call Spreadversus Sella Put (x)"
+    return "Strategy Code: Call Spread Versus Sell A Put (x)"
   end
   if value == "y" then
-    return "Strategy Code: Put Spreadversus Sella Call (y)"
+    return "Strategy Code: Put Spread Versus Sell A Call (y)"
   end
   if value == "z" then
-    return "Strategy Code: Put Straddleversus Sella Callora Put (z)"
+    return "Strategy Code: Put Straddle Versus Sell A Call Or A Put (z)"
   end
 
   return "Strategy Code: Unknown("..value..")"
@@ -11481,10 +11481,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.strike_currency_indicator.parse = Tvb
 -- Display: Strike Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v4_10.strike_currency_indicator.display = function(value)
   if value == 0 then
-    return "Strike Currency Indicator: Changeratenotappliedtothestrikeprice (0)"
+    return "Strike Currency Indicator: Change Rate Not Applied To The Strike Price (0)"
   end
   if value == 1 then
-    return "Strike Currency Indicator: Changerateappliedtothestrikeprice (1)"
+    return "Strike Currency Indicator: Change Rate Applied To The Strike Price (1)"
   end
   if value == 255 then
     return "Strike Currency Indicator: No Value"
@@ -11679,13 +11679,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.tax_code.parse = TvbRange.uint
 -- Display: Tax Code
 euronext_optiq_marketdatagateway_sbe_v4_10.tax_code.display = function(value)
   if value == 0 then
-    return "Tax Code: Noteligibleto Pea Thestockhasneverbeena Monorystock (0)"
+    return "Tax Code: Not Eligible To Pea The Stock Has Never Been A Monory Stock (0)"
   end
   if value == 3 then
-    return "Tax Code: Eligibleto Pea (3)"
+    return "Tax Code: Eligible To Pea (3)"
   end
   if value == 9 then
-    return "Tax Code: Notprovided (9)"
+    return "Tax Code: Not Provided (9)"
   end
   if value == 255 then
     return "Tax Code: No Value"
@@ -11722,7 +11722,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.tax_description_attaching_to_a_divide
   end
 
   if value == "D" then
-    return "Tax Description Attaching To A Dividend: Deducedat Source (D)"
+    return "Tax Description Attaching To A Dividend: Deduced At Source (D)"
   end
   if value == 0 then
     return "Tax Description Attaching To A Dividend: No Value"
@@ -12041,16 +12041,16 @@ euronext_optiq_marketdatagateway_sbe_v4_10.trade_type.parse = TvbRange.uint
 -- Display: Trade Type
 euronext_optiq_marketdatagateway_sbe_v4_10.trade_type.labels = {
   [1] = "Trade Type: Conventional Trade (1)",
-  [2] = "Trade Type: Largein Scale Li S Trade (2)",
+  [2] = "Trade Type: Large In Scale Lis Trade (2)",
   [3] = "Trade Type: Basis Trade (3)",
-  [4] = "Trade Type: Largein Scale Li S Package Trade (4)",
+  [4] = "Trade Type: Large In Scale Lis Package Trade (4)",
   [5] = "Trade Type: Guaranteed Cross Trade (5)",
   [6] = "Trade Type: Against Actual Trade (6)",
   [7] = "Trade Type: Asset Allocation Trade (7)",
-  [9] = "Trade Type: Exchangefor Swap Trade (9)",
-  [10] = "Trade Type: Exchangefor Physical Trade Cash Leg (10)",
+  [9] = "Trade Type: Exchange For Swap Trade (9)",
+  [10] = "Trade Type: Exchange For Physical Trade Cash Leg (10)",
   [11] = "Trade Type: Strategy Leg Conventional Trade (11)",
-  [12] = "Trade Type: Strategy Leg Largein Scale Li S Trade (12)",
+  [12] = "Trade Type: Strategy Leg Large In Scale Lis Trade (12)",
   [13] = "Trade Type: Strategy Leg Basis Trade (13)",
   [14] = "Trade Type: Strategy Leg Guaranteed Cross Trade (14)",
   [15] = "Trade Type: Strategy Leg Against Actual Trade (15)",
@@ -12060,34 +12060,34 @@ euronext_optiq_marketdatagateway_sbe_v4_10.trade_type.labels = {
   [20] = "Trade Type: Bo B Trade (20)",
   [22] = "Trade Type: Atom X Trade (22)",
   [24] = "Trade Type: Trade Cancellation (24)",
-  [25] = "Trade Type: Outof Market Trade (25)",
+  [25] = "Trade Type: Out Of Market Trade (25)",
   [26] = "Trade Type: Delta Neutral Trade Underlying Cash Leg (26)",
   [27] = "Trade Type: Market Vwap Operation Trade (27)",
   [28] = "Trade Type: Euronext Fund Service Trade (28)",
   [29] = "Trade Type: Secondary Listing Trade (29)",
-  [30] = "Trade Type: Requestfor Cross Trade (30)",
-  [31] = "Trade Type: Requestforcrossstrategy Leg Trade (31)",
+  [30] = "Trade Type: Request For Cross Trade (30)",
+  [31] = "Trade Type: Request For Cross Strategy Leg Trade (31)",
   [32] = "Trade Type: Trade Publication (32)",
   [33] = "Trade Type: Dark Trade (33)",
   [34] = "Trade Type: Delta Neutral Trade Underlying Future Leg (34)",
   [36] = "Trade Type: Total Traded Volume (36)",
-  [37] = "Trade Type: Etfmtfnav Tradepriceinbp (37)",
-  [38] = "Trade Type: Etfmtfnav Dark Tradepriceinbp (38)",
-  [39] = "Trade Type: Guaranteed Cross Negotiateddeal Nliq (39)",
-  [40] = "Trade Type: Guaranteed Cross Negotiateddeal Oilq (40)",
-  [41] = "Trade Type: Largein Scale Trade (41)",
-  [42] = "Trade Type: Largein Scale Tradeinbasispoints (42)",
-  [43] = "Trade Type: Largein Scale Package Tradeinbasispoints (43)",
-  [44] = "Trade Type: Strategy Leg Largein Scale Tradeinbasispoints (44)",
+  [37] = "Trade Type: Etf Mtf Nav Trade Price In Bp (37)",
+  [38] = "Trade Type: Etf Mtf Nav Dark Trade Price In Bp (38)",
+  [39] = "Trade Type: Guaranteed Cross Negotiated Deal Nliq (39)",
+  [40] = "Trade Type: Guaranteed Cross Negotiated Deal Oilq (40)",
+  [41] = "Trade Type: Large In Scale Trade (41)",
+  [42] = "Trade Type: Large In Scale Trade In Basis Points (42)",
+  [43] = "Trade Type: Large In Scale Package Trade In Basis Points (43)",
+  [44] = "Trade Type: Strategy Leg Large In Scale Trade In Basis Points (44)",
   [45] = "Trade Type: Trade Reversal (45)",
   [46] = "Trade Type: Non Standard Settlement (46)",
   [47] = "Trade Type: Repurchase Agreement Repo (47)",
   [48] = "Trade Type: Exchange Granted Trade (48)",
   [49] = "Trade Type: Other (49)",
   [50] = "Trade Type: Odd Lot (50)",
-  [100] = "Trade Type: Conventional Trade Provisionalprice (100)",
-  [101] = "Trade Type: Largein Scale Li S Trade Provisionalprice (101)",
-  [102] = "Trade Type: Largein Scale Li S Package Trade Provisionalprice (102)",
+  [100] = "Trade Type: Conventional Trade Provisional Price (100)",
+  [101] = "Trade Type: Large In Scale Lis Trade Provisional Price (101)",
+  [102] = "Trade Type: Large In Scale Lis Package Trade Provisional Price (102)",
 }
 
 euronext_optiq_marketdatagateway_sbe_v4_10.trade_type.display = function(value)
@@ -12161,10 +12161,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.trading_currency_indicator.parse = Tv
 -- Display: Trading Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v4_10.trading_currency_indicator.display = function(value)
   if value == 0 then
-    return "Trading Currency Indicator: Changeratenotappliedtothetradedprice (0)"
+    return "Trading Currency Indicator: Change Rate Not Applied To The Traded Price (0)"
   end
   if value == 1 then
-    return "Trading Currency Indicator: Changerateappliedtothetradedprice (1)"
+    return "Trading Currency Indicator: Change Rate Applied To The Traded Price (1)"
   end
   if value == 255 then
     return "Trading Currency Indicator: No Value"
@@ -12491,7 +12491,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.transaction_type.display = function(v
     return "Transaction Type: Giveup Givein Trade (5)"
   end
   if value == 6 then
-    return "Transaction Type: Ex Cumdividend Trade (6)"
+    return "Transaction Type: Ex Cum Dividend Trade (6)"
   end
   if value == 7 then
     return "Transaction Type: Trade With Condition (7)"
@@ -12535,10 +12535,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.transparency_indicator.display = func
     return "Transparency Indicator: Lit Regular Trade (0)"
   end
   if value == 1 then
-    return "Transparency Indicator: Dark Tradeand Immediate Publication (1)"
+    return "Transparency Indicator: Dark Trade And Immediate Publication (1)"
   end
   if value == 2 then
-    return "Transparency Indicator: Dark Tradeand Deferred Publication (2)"
+    return "Transparency Indicator: Dark Trade And Deferred Publication (2)"
   end
   if value == 255 then
     return "Transparency Indicator: No Value"
@@ -12621,25 +12621,25 @@ euronext_optiq_marketdatagateway_sbe_v4_10.type_of_market_admission.display = fu
   end
 
   if value == "A" then
-    return "Type Of Market Admission: Instrumentstradedontheprimarymarket (A)"
+    return "Type Of Market Admission: Instruments Traded On The Primary Market (A)"
   end
   if value == "B" then
-    return "Type Of Market Admission: Instrumentstradedonthesecondarymarket (B)"
+    return "Type Of Market Admission: Instruments Traded On The Secondary Market (B)"
   end
   if value == "C" then
-    return "Type Of Market Admission: Instrumentstradedonthe New Market (C)"
+    return "Type Of Market Admission: Instruments Traded On The New Market (C)"
   end
   if value == "D" then
-    return "Type Of Market Admission: Nonregulatedmarketinstrumentstradedonthefreemarket (D)"
+    return "Type Of Market Admission: Non Regulated Market Instruments Traded On The Free Market (D)"
   end
   if value == "E" then
-    return "Type Of Market Admission: Nonregulatedmarket Alternext (E)"
+    return "Type Of Market Admission: Non Regulated Market Alternext (E)"
   end
   if value == "F" then
-    return "Type Of Market Admission: Nonlisted (F)"
+    return "Type Of Market Admission: Non Listed (F)"
   end
   if value == "G" then
-    return "Type Of Market Admission: Regulated Market Nonequities (G)"
+    return "Type Of Market Admission: Regulated Market Non Equities (G)"
   end
   if value == "H" then
     return "Type Of Market Admission: Regulated Market Equities Segment A (H)"
@@ -12651,19 +12651,19 @@ euronext_optiq_marketdatagateway_sbe_v4_10.type_of_market_admission.display = fu
     return "Type Of Market Admission: Regulated Market Equities Segment C (J)"
   end
   if value == "K" then
-    return "Type Of Market Admission: Regulated Market Allsecurities Special Segment (K)"
+    return "Type Of Market Admission: Regulated Market All Securities Special Segment (K)"
   end
   if value == "L" then
-    return "Type Of Market Admission: Regulated Market Equities Otherinstruments (L)"
+    return "Type Of Market Admission: Regulated Market Equities Other Instruments (L)"
   end
   if value == "S" then
-    return "Type Of Market Admission: Opcvmsicom Inonlisted French Investment Funds (S)"
+    return "Type Of Market Admission: Opcvm Sicomi Non Listed French Investment Funds (S)"
   end
   if value == "6" then
     return "Type Of Market Admission: Off Market (6)"
   end
   if value == "7" then
-    return "Type Of Market Admission: Gold Currenciesand Indices (7)"
+    return "Type Of Market Admission: Gold Currencies And Indices (7)"
   end
   if value == "9" then
     return "Type Of Market Admission: Foreign (9)"
@@ -13025,7 +13025,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.underlying_subtype.display = function
     return "Underlying Subtype: Fertilizer (15)"
   end
   if value == 16 then
-    return "Underlying Subtype: Industrialproducts (16)"
+    return "Underlying Subtype: Industrial Products (16)"
   end
   if value == 17 then
     return "Underlying Subtype: Inflation (17)"
@@ -13040,7 +13040,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.underlying_subtype.display = function
     return "Underlying Subtype: Energy (20)"
   end
   if value == 21 then
-    return "Underlying Subtype: Officialeconomicstatistics (21)"
+    return "Underlying Subtype: Official Economic Statistics (21)"
   end
   if value == 22 then
     return "Underlying Subtype: Other C 10 (22)"
@@ -13182,10 +13182,10 @@ euronext_optiq_marketdatagateway_sbe_v4_10.update_type.labels = {
   [7] = "Update Type: Total Traded Volume (7)",
   [8] = "Update Type: Implied Bid (8)",
   [9] = "Update Type: Implied Offer (9)",
-  [10] = "Update Type: Requestfor Quote (10)",
-  [11] = "Update Type: Requestfor Quote Bid (11)",
-  [12] = "Update Type: Requestfor Size (12)",
-  [13] = "Update Type: Requestfor Quote Offer (13)",
+  [10] = "Update Type: Request For Quote (10)",
+  [11] = "Update Type: Request For Quote Bid (11)",
+  [12] = "Update Type: Request For Size (12)",
+  [13] = "Update Type: Request For Quote Offer (13)",
   [14] = "Update Type: High Dynamic Collar (14)",
   [15] = "Update Type: Low Dynamic Collar (15)",
   [16] = "Update Type: New Bid Rlp (16)",
@@ -13193,19 +13193,19 @@ euronext_optiq_marketdatagateway_sbe_v4_10.update_type.labels = {
   [18] = "Update Type: Updated Bid Rlp (18)",
   [19] = "Update Type: Updated Offer Rlp (19)",
   [24] = "Update Type: Conventional Trade (24)",
-  [25] = "Update Type: Requestfor Cross Rfc Queued (25)",
-  [26] = "Update Type: Requestfor Cross Rfc (26)",
-  [27] = "Update Type: Largein Scale Li S Trade (27)",
+  [25] = "Update Type: Request For Cross Rfc Queued (25)",
+  [26] = "Update Type: Request For Cross Rfc (26)",
+  [27] = "Update Type: Large In Scale Lis Trade (27)",
   [28] = "Update Type: Basis Trade (28)",
-  [29] = "Update Type: Largein Scale Li S Package Trade (29)",
+  [29] = "Update Type: Large In Scale Lis Package Trade (29)",
   [30] = "Update Type: Guaranteed Cross Trade (30)",
   [31] = "Update Type: Against Actual Trade (31)",
   [32] = "Update Type: Asset Allocation Trade (32)",
-  [34] = "Update Type: Exchangefor Swap Trade (34)",
+  [34] = "Update Type: Exchange For Swap Trade (34)",
   [35] = "Update Type: Dark Trade (35)",
-  [36] = "Update Type: Exchangefor Physical Trade Cash Leg (36)",
+  [36] = "Update Type: Exchange For Physical Trade Cash Leg (36)",
   [37] = "Update Type: Strategy Leg Conventional Trade (37)",
-  [38] = "Update Type: Strategy Leg Largein Scale Li S Trade (38)",
+  [38] = "Update Type: Strategy Leg Large In Scale Lis Trade (38)",
   [39] = "Update Type: Strategy Leg Basis Trade (39)",
   [40] = "Update Type: Strategy Leg Guaranteed Cross Trade (40)",
   [41] = "Update Type: Strategy Leg Against Actual Trade (41)",
@@ -13215,13 +13215,13 @@ euronext_optiq_marketdatagateway_sbe_v4_10.update_type.labels = {
   [46] = "Update Type: Bo B Trade (46)",
   [48] = "Update Type: Atom X Trade (48)",
   [50] = "Update Type: Trade Cancellation (50)",
-  [51] = "Update Type: Outof Market Trade (51)",
+  [51] = "Update Type: Out Of Market Trade (51)",
   [52] = "Update Type: Delta Neutral Trade Underlying Cash Leg (52)",
   [53] = "Update Type: Delta Neutral Trade Underlying Future Leg (53)",
   [54] = "Update Type: Euronext Fund Service Trade (54)",
   [55] = "Update Type: Secondary Listing Trade (55)",
-  [56] = "Update Type: Requestfor Cross Trade (56)",
-  [57] = "Update Type: Requestfor Cross Strategy Leg Trade (57)",
+  [56] = "Update Type: Request For Cross Trade (56)",
+  [57] = "Update Type: Request For Cross Strategy Leg Trade (57)",
   [58] = "Update Type: New Bid With Liquidity Provider (58)",
   [59] = "Update Type: New Offer With Liquidity Provider (59)",
   [60] = "Update Type: Updated Bid With Liquidity Provider (60)",
@@ -13229,23 +13229,23 @@ euronext_optiq_marketdatagateway_sbe_v4_10.update_type.labels = {
   [63] = "Update Type: Low Static Collar (63)",
   [64] = "Update Type: High Static Collar (64)",
   [65] = "Update Type: Market Vwap Operation Trade (65)",
-  [66] = "Update Type: Requestfor Size Bid (66)",
-  [67] = "Update Type: Requestfor Size Offer (67)",
+  [66] = "Update Type: Request For Size Bid (66)",
+  [67] = "Update Type: Request For Size Offer (67)",
   [70] = "Update Type: Low Lp Collar (70)",
   [71] = "Update Type: High Lp Collar (71)",
-  [72] = "Update Type: Etfmtfnav Tradepriceinbp (72)",
-  [73] = "Update Type: Etfmtfnav Dark Tradepriceinbp (73)",
-  [74] = "Update Type: New Bidon Wholesale Rfc (74)",
-  [75] = "Update Type: New Offeron Wholesale Rfc (75)",
-  [76] = "Update Type: Updated Bidon Wholesale Rfc (76)",
-  [77] = "Update Type: Updated Offeron Wholesale Rfc (77)",
+  [72] = "Update Type: Etf Mtf Nav Trade Price In Bp (72)",
+  [73] = "Update Type: Etf Mtf Nav Dark Trade Price In Bp (73)",
+  [74] = "Update Type: New Bid On Wholesale Rfc (74)",
+  [75] = "Update Type: New Offer On Wholesale Rfc (75)",
+  [76] = "Update Type: Updated Bid On Wholesale Rfc (76)",
+  [77] = "Update Type: Updated Offer On Wholesale Rfc (77)",
   [78] = "Update Type: Clear Wholesale Rfc (78)",
-  [79] = "Update Type: Guaranteed Cross Negotiateddeal Nliq (79)",
-  [80] = "Update Type: Guaranteed Cross Negotiateddeal Oilq (80)",
-  [81] = "Update Type: Largein Scale Trade (81)",
-  [82] = "Update Type: Largein Scale Tradeinbasispoints (82)",
-  [83] = "Update Type: Largein Scale Package Tradeinbasispoints (83)",
-  [84] = "Update Type: Strategy Leg Largein Scale Tradeinbasispoints (84)",
+  [79] = "Update Type: Guaranteed Cross Negotiated Deal Nliq (79)",
+  [80] = "Update Type: Guaranteed Cross Negotiated Deal Oilq (80)",
+  [81] = "Update Type: Large In Scale Trade (81)",
+  [82] = "Update Type: Large In Scale Trade In Basis Points (82)",
+  [83] = "Update Type: Large In Scale Package Trade In Basis Points (83)",
+  [84] = "Update Type: Strategy Leg Large In Scale Trade In Basis Points (84)",
   [86] = "Update Type: New Bid Rfq Answer (86)",
   [87] = "Update Type: New Offer Rfq Answer (87)",
   [88] = "Update Type: Updated Bid Rfq Answer (88)",
@@ -13260,7 +13260,7 @@ euronext_optiq_marketdatagateway_sbe_v4_10.update_type.labels = {
   [97] = "Update Type: Offer Execution Summary (97)",
   [98] = "Update Type: Fsp Triggered (98)",
   [99] = "Update Type: Mid Point Bbo (99)",
-  [100] = "Update Type: Conventional Trade Provisionalprice (100)",
+  [100] = "Update Type: Conventional Trade Provisional Price (100)",
   [254] = "Update Type: Clear Book (254)",
 }
 

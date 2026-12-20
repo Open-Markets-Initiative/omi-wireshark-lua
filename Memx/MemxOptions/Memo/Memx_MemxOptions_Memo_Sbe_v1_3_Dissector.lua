@@ -43,12 +43,6 @@ omi_memx_memxoptions_memo_sbe_v1_3.fields.alloc_report_id = ProtoField.new("Allo
 omi_memx_memxoptions_memo_sbe_v1_3.fields.alloc_status = ProtoField.new("Alloc Status", "memx.memxoptions.memo.sbe.v1.3.allocstatus", ftypes.UINT8, nil, nil, nil, "Status of the allocation instruction.")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.alloc_trans_type = ProtoField.new("Alloc Trans Type", "memx.memxoptions.memo.sbe.v1.3.alloctranstype", ftypes.UINT8, nil, nil, nil, "Allocation transaction type.")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.alloc_type = ProtoField.new("Alloc Type", "memx.memxoptions.memo.sbe.v1.3.alloctype", ftypes.UINT8, nil, nil, nil, "Purpose or type of Allocation message.")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_group = ProtoField.new("Allocation Instruction Message Allocations Group", "memx.memxoptions.memo.sbe.v1.3.allocationinstructionmessageallocationsgroup", ftypes.STRING, nil, nil, nil, "Allocations")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_groups = ProtoField.new("Allocation Instruction Message Allocations Groups", "memx.memxoptions.memo.sbe.v1.3.allocationinstructionmessageallocationsgroups", ftypes.STRING, nil, nil, nil, "Allocations Block")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_group = ProtoField.new("Allocation Report Message Allocations Group", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessageallocationsgroup", ftypes.STRING, nil, nil, nil, "Allocations")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_groups = ProtoField.new("Allocation Report Message Allocations Groups", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessageallocationsgroups", ftypes.STRING, nil, nil, nil, "Allocations Block")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_group = ProtoField.new("Allocation Report Message Parties Group", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessagepartiesgroup", ftypes.STRING, nil, nil, nil, "Parties")
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_groups = ProtoField.new("Allocation Report Message Parties Groups", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessagepartiesgroups", ftypes.STRING, nil, nil, nil, "Parties Block")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.bid_px = ProtoField.new("Bid Px", "memx.memxoptions.memo.sbe.v1.3.bidpx", ftypes.DOUBLE, nil, nil, nil, "Bid side price of the quote. Price per unit of quantity.")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.bid_px_price_type = ProtoField.new("Bid Px Price Type", "memx.memxoptions.memo.sbe.v1.3.bidpxpricetype", ftypes.DOUBLE, nil, nil, nil, "BidPx")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.bid_size = ProtoField.new("Bid Size", "memx.memxoptions.memo.sbe.v1.3.bidsize", ftypes.UINT16, nil, nil, nil, "Bid side quantity of the quote.")
@@ -138,8 +132,12 @@ omi_memx_memxoptions_memo_sbe_v1_3.fields.ref_alloc_report_id = ProtoField.new("
 omi_memx_memxoptions_memo_sbe_v1_3.fields.rej_reason = ProtoField.new("Rej Reason", "memx.memxoptions.memo.sbe.v1.3.rejreason", ftypes.UINT16, nil, nil, nil, "Code to identify reason for cancel rejection.")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.repeating_group_dimensions = ProtoField.new("Repeating Group Dimensions", "memx.memxoptions.memo.sbe.v1.3.repeatinggroupdimensions", ftypes.STRING, nil, nil, nil, "RepeatingGroupDimensions")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.replay_reject_code = ProtoField.new("Replay Reject Code", "memx.memxoptions.memo.sbe.v1.3.replayrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
+omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_group = ProtoField.new("Reported Allocations Group", "memx.memxoptions.memo.sbe.v1.3.reportedallocationsgroup", ftypes.STRING, nil, nil, nil, "Allocations")
+omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_groups = ProtoField.new("Reported Allocations Groups", "memx.memxoptions.memo.sbe.v1.3.reportedallocationsgroups", ftypes.STRING, nil, nil, nil, "Allocations Block")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxoptions.memo.sbe.v1.3.repricebehavior", ftypes.UINT8, nil, nil, nil, "Reprice behavior when market is locked or crossed.")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.reprice_frequency = ProtoField.new("Reprice Frequency", "memx.memxoptions.memo.sbe.v1.3.repricefrequency", ftypes.UINT8, nil, nil, nil, "Frequency of a reprice. If this tag is not sent then the order will not be repriced.")
+omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_group = ProtoField.new("Requested Allocations Group", "memx.memxoptions.memo.sbe.v1.3.requestedallocationsgroup", ftypes.STRING, nil, nil, nil, "Allocations")
+omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_groups = ProtoField.new("Requested Allocations Groups", "memx.memxoptions.memo.sbe.v1.3.requestedallocationsgroups", ftypes.STRING, nil, nil, nil, "Allocations Block")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.reserved_4_to_16 = ProtoField.new("Reserved 4 To 16", "memx.memxoptions.memo.sbe.v1.3.reserved4to16", ftypes.UINT16, nil, base.DEC, 0xFFF8, "13 reserved bits")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.reserved_4_to_8 = ProtoField.new("Reserved 4 To 8", "memx.memxoptions.memo.sbe.v1.3.reserved4to8", ftypes.UINT8, nil, base.DEC, 0xF8, "5 reserved bits")
 omi_memx_memxoptions_memo_sbe_v1_3.fields.risk_group_id = ProtoField.new("Risk Group Id", "memx.memxoptions.memo.sbe.v1.3.riskgroupid", ftypes.UINT16, nil, nil, nil, "Unique identifier of a custom risk control set to be applied to this order. The UINT16 Null value (0xFFFF) disables custom risk controls.")
@@ -232,14 +230,13 @@ omi_memx_memxoptions_memo_sbe_v1_3.fields.stream_request_message = ProtoField.ne
 omi_memx_memxoptions_memo_sbe_v1_3.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "memx.memxoptions.memo.sbe.v1.3.unsequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp unsequenced message")
 
 -- Memx MemxOptions Memo Sbe 1.3 Generated Fields
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_group_index = ProtoField.new("Allocation Instruction Message Allocations Group Index", "memx.memxoptions.memo.sbe.v1.3.allocationinstructionmessageallocationsgroupindex", ftypes.UINT16)
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_group_index = ProtoField.new("Allocation Report Message Allocations Group Index", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessageallocationsgroupindex", ftypes.UINT16)
-omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_group_index = ProtoField.new("Allocation Report Message Parties Group Index", "memx.memxoptions.memo.sbe.v1.3.allocationreportmessagepartiesgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.long_one_sided_quotes_group_index = ProtoField.new("Long One Sided Quotes Group Index", "memx.memxoptions.memo.sbe.v1.3.longonesidedquotesgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.long_two_sided_quotes_group_index = ProtoField.new("Long Two Sided Quotes Group Index", "memx.memxoptions.memo.sbe.v1.3.longtwosidedquotesgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_group_index = ProtoField.new("Nested Parties Group Index", "memx.memxoptions.memo.sbe.v1.3.nestedpartiesgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.one_sided_quotes_group_index = ProtoField.new("One Sided Quotes Group Index", "memx.memxoptions.memo.sbe.v1.3.onesidedquotesgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.parties_group_index = ProtoField.new("Parties Group Index", "memx.memxoptions.memo.sbe.v1.3.partiesgroupindex", ftypes.UINT16)
+omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_group_index = ProtoField.new("Reported Allocations Group Index", "memx.memxoptions.memo.sbe.v1.3.reportedallocationsgroupindex", ftypes.UINT16)
+omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_group_index = ProtoField.new("Requested Allocations Group Index", "memx.memxoptions.memo.sbe.v1.3.requestedallocationsgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_3.fields.two_sided_quotes_group_index = ProtoField.new("Two Sided Quotes Group Index", "memx.memxoptions.memo.sbe.v1.3.twosidedquotesgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
@@ -271,10 +268,10 @@ local show = {}
 
 -- Memx MemxOptions Memo Sbe 1.3 Element Dissection Options
 show.application_messages = true
-show.repeating_groups = true
-show.headers = true
 show.structs = true
+show.headers = true
 show.session_messages = true
+show.repeating_groups = true
 show.indexes = true
 
 -- Register Memx MemxOptions Memo Sbe 1.3 Show Options
@@ -282,10 +279,10 @@ omi_memx_memxoptions_memo_sbe_v1_3.prefs.acceptor_port = Pref.uint("Acceptor Por
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
-omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
-omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
+omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_memx_memxoptions_memo_sbe_v1_3.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -4361,28 +4358,28 @@ memx_memxoptions_memo_sbe_v1_3.user_notification_message.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Allocation Report Message Parties Group: Parties
+-- Nested Parties Group: Parties
 
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group = {}
+memx_memxoptions_memo_sbe_v1_3.nested_parties_group = {}
 
--- Size: Allocation Report Message Parties Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.size =
+-- Size: Nested Parties Group
+memx_memxoptions_memo_sbe_v1_3.nested_parties_group.size =
   memx_memxoptions_memo_sbe_v1_3.party_id.size + 
   memx_memxoptions_memo_sbe_v1_3.party_id_source.size + 
   memx_memxoptions_memo_sbe_v1_3.party_role.size
 
--- Display: Allocation Report Message Parties Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.display = function(packet, parent, length)
+-- Display: Nested Parties Group
+memx_memxoptions_memo_sbe_v1_3.nested_parties_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Report Message Parties Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.fields = function(buffer, offset, packet, parent, allocation_report_message_parties_group_index)
+-- Dissect Fields: Nested Parties Group
+memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields = function(buffer, offset, packet, parent, nested_parties_group_index)
   local index = offset
 
-  -- Implicit Allocation Report Message Parties Group Index
-  if allocation_report_message_parties_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_group_index, allocation_report_message_parties_group_index)
+  -- Implicit Nested Parties Group Index
+  if nested_parties_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_group_index, nested_parties_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4398,21 +4395,21 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.fields = 
   return index
 end
 
--- Dissect: Allocation Report Message Parties Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.dissect = function(buffer, offset, packet, parent, allocation_report_message_parties_group_index)
+-- Dissect: Nested Parties Group
+memx_memxoptions_memo_sbe_v1_3.nested_parties_group.dissect = function(buffer, offset, packet, parent, nested_parties_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_group, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.fields(buffer, offset, packet, parent, allocation_report_message_parties_group_index)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_group, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields(buffer, offset, packet, parent, nested_parties_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.fields(buffer, offset, packet, parent, allocation_report_message_parties_group_index)
+    return memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields(buffer, offset, packet, parent, nested_parties_group_index)
   end
 end
 
@@ -4463,30 +4460,30 @@ memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Allocation Report Message Parties Groups: Parties Block
+-- Nested Parties Groups: Parties Block
 
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups = {}
+memx_memxoptions_memo_sbe_v1_3.nested_parties_groups = {}
 
--- Calculate size of: Allocation Report Message Parties Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.size = function(buffer, offset)
+-- Calculate size of: Nested Parties Groups
+memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.size
 
   -- Calculate field size from count
-  local allocation_report_message_parties_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + allocation_report_message_parties_group_count * 18
+  local nested_parties_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + nested_parties_group_count * 18
 
   return index
 end
 
--- Display: Allocation Report Message Parties Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.display = function(packet, parent, length)
+-- Display: Nested Parties Groups
+memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Report Message Parties Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Nested Parties Groups
+memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Repeating Group Dimensions: Struct of 2 fields
@@ -4495,39 +4492,39 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.fields =
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Allocation Report Message Parties Group
-  for allocation_report_message_parties_group_index = 1, num_in_group do
-    index, allocation_report_message_parties_group = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_group.dissect(buffer, index, packet, parent, allocation_report_message_parties_group_index)
+  -- Repeating: Nested Parties Group
+  for nested_parties_group_index = 1, num_in_group do
+    index, nested_parties_group = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.dissect(buffer, index, packet, parent, nested_parties_group_index)
   end
 
   return index
 end
 
--- Dissect: Allocation Report Message Parties Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Nested Parties Groups
+memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_parties_groups, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_groups, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.fields(buffer, offset, packet, parent)
+    return memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- Allocation Report Message Allocations Group: Allocations
+-- Reported Allocations Group: Allocations
 
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group = {}
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_group = {}
 
--- Calculate size of: Allocation Report Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.size = function(buffer, offset)
+-- Calculate size of: Reported Allocations Group
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.size = function(buffer, offset)
   local index = 0
 
   index = index + memx_memxoptions_memo_sbe_v1_3.alloc_qty.size
@@ -4536,23 +4533,23 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.size 
 
   index = index + memx_memxoptions_memo_sbe_v1_3.open_or_close.size
 
-  index = index + memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.size(buffer, offset + index)
+  index = index + memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.size(buffer, offset + index)
 
   return index
 end
 
--- Display: Allocation Report Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.display = function(packet, parent, length)
+-- Display: Reported Allocations Group
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Report Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.fields = function(buffer, offset, packet, parent, allocation_report_message_allocations_group_index)
+-- Dissect Fields: Reported Allocations Group
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.fields = function(buffer, offset, packet, parent, reported_allocations_group_index)
   local index = offset
 
-  -- Implicit Allocation Report Message Allocations Group Index
-  if allocation_report_message_allocations_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_group_index, allocation_report_message_allocations_group_index)
+  -- Implicit Reported Allocations Group Index
+  if reported_allocations_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_group_index, reported_allocations_group_index)
     tree.set_generated(iteration)
   end
 
@@ -4565,56 +4562,56 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.field
   -- Open Or Close: OpenOrCloseType
   index, open_or_close = memx_memxoptions_memo_sbe_v1_3.open_or_close.dissect(buffer, index, packet, parent)
 
-  -- Allocation Report Message Parties Groups: Struct of 2 fields
-  index, allocation_report_message_parties_groups = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_parties_groups.dissect(buffer, index, packet, parent)
+  -- Nested Parties Groups: Struct of 2 fields
+  index, nested_parties_groups = memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Allocation Report Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.dissect = function(buffer, offset, packet, parent, allocation_report_message_allocations_group_index)
+-- Dissect: Reported Allocations Group
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.dissect = function(buffer, offset, packet, parent, reported_allocations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_group, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.fields(buffer, offset, packet, parent, allocation_report_message_allocations_group_index)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_group, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.fields(buffer, offset, packet, parent, reported_allocations_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.fields(buffer, offset, packet, parent, allocation_report_message_allocations_group_index)
+    return memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.fields(buffer, offset, packet, parent, reported_allocations_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Allocation Report Message Allocations Groups: Allocations Block
+-- Reported Allocations Groups: Allocations Block
 
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups = {}
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups = {}
 
--- Calculate size of: Allocation Report Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.size = function(buffer, offset)
+-- Calculate size of: Reported Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.size
 
   -- Calculate field size from count
-  local allocation_report_message_allocations_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, allocation_report_message_allocations_group_count do
-    index = index + memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.size(buffer, offset + index)
+  local reported_allocations_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, reported_allocations_group_count do
+    index = index + memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Allocation Report Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.display = function(packet, parent, length)
+-- Display: Reported Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Report Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Reported Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Repeating Group Dimensions: Struct of 2 fields
@@ -4623,29 +4620,29 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.fiel
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Allocation Report Message Allocations Group
-  for allocation_report_message_allocations_group_index = 1, num_in_group do
-    index, allocation_report_message_allocations_group = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_group.dissect(buffer, index, packet, parent, allocation_report_message_allocations_group_index)
+  -- Repeating: Reported Allocations Group
+  for reported_allocations_group_index = 1, num_in_group do
+    index, reported_allocations_group = memx_memxoptions_memo_sbe_v1_3.reported_allocations_group.dissect(buffer, index, packet, parent, reported_allocations_group_index)
   end
 
   return index
 end
 
--- Dissect: Allocation Report Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Reported Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_report_message_allocations_groups, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.reported_allocations_groups, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.fields(buffer, offset, packet, parent)
+    return memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4682,7 +4679,7 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message.size = function(buffer,
 
   index = index + memx_memxoptions_memo_sbe_v1_3.sending_time.size
 
-  index = index + memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.size(buffer, offset + index)
+  index = index + memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.size(buffer, offset + index)
 
   return index
 end
@@ -4732,8 +4729,8 @@ memx_memxoptions_memo_sbe_v1_3.allocation_report_message.fields = function(buffe
   -- Sending Time: UTCTimestampNanos
   index, sending_time = memx_memxoptions_memo_sbe_v1_3.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Allocation Report Message Allocations Groups: Struct of 2 fields
-  index, allocation_report_message_allocations_groups = memx_memxoptions_memo_sbe_v1_3.allocation_report_message_allocations_groups.dissect(buffer, index, packet, parent)
+  -- Reported Allocations Groups: Struct of 2 fields
+  index, reported_allocations_groups = memx_memxoptions_memo_sbe_v1_3.reported_allocations_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -7252,127 +7249,12 @@ memx_memxoptions_memo_sbe_v1_3.server_packet.dissect = function(buffer, packet, 
 end
 
 -----------------------------------------------------------------------
--- Nested Parties Group: Parties
+-- Requested Allocations Group: Allocations
 
-memx_memxoptions_memo_sbe_v1_3.nested_parties_group = {}
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_group = {}
 
--- Size: Nested Parties Group
-memx_memxoptions_memo_sbe_v1_3.nested_parties_group.size =
-  memx_memxoptions_memo_sbe_v1_3.party_id.size + 
-  memx_memxoptions_memo_sbe_v1_3.party_id_source.size + 
-  memx_memxoptions_memo_sbe_v1_3.party_role.size
-
--- Display: Nested Parties Group
-memx_memxoptions_memo_sbe_v1_3.nested_parties_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Nested Parties Group
-memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields = function(buffer, offset, packet, parent, nested_parties_group_index)
-  local index = offset
-
-  -- Implicit Nested Parties Group Index
-  if nested_parties_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_group_index, nested_parties_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Party Id: NewOrderSinglePartyID
-  index, party_id = memx_memxoptions_memo_sbe_v1_3.party_id.dissect(buffer, index, packet, parent)
-
-  -- Party Id Source: char
-  index, party_id_source = memx_memxoptions_memo_sbe_v1_3.party_id_source.dissect(buffer, index, packet, parent)
-
-  -- Party Role: PartyRoleType
-  index, party_role = memx_memxoptions_memo_sbe_v1_3.party_role.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Nested Parties Group
-memx_memxoptions_memo_sbe_v1_3.nested_parties_group.dissect = function(buffer, offset, packet, parent, nested_parties_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_group, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields(buffer, offset, packet, parent, nested_parties_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.nested_parties_group.fields(buffer, offset, packet, parent, nested_parties_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Nested Parties Groups: Parties Block
-
-memx_memxoptions_memo_sbe_v1_3.nested_parties_groups = {}
-
--- Calculate size of: Nested Parties Groups
-memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.size
-
-  -- Calculate field size from count
-  local nested_parties_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + nested_parties_group_count * 18
-
-  return index
-end
-
--- Display: Nested Parties Groups
-memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Nested Parties Groups
-memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Repeating Group Dimensions: Struct of 2 fields
-  index, repeating_group_dimensions = memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Nested Parties Group
-  for nested_parties_group_index = 1, num_in_group do
-    index, nested_parties_group = memx_memxoptions_memo_sbe_v1_3.nested_parties_group.dissect(buffer, index, packet, parent, nested_parties_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Nested Parties Groups
-memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.nested_parties_groups, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.nested_parties_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Allocation Instruction Message Allocations Group: Allocations
-
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group = {}
-
--- Calculate size of: Allocation Instruction Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.size = function(buffer, offset)
+-- Calculate size of: Requested Allocations Group
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.size = function(buffer, offset)
   local index = 0
 
   index = index + memx_memxoptions_memo_sbe_v1_3.alloc_qty.size
@@ -7386,18 +7268,18 @@ memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.
   return index
 end
 
--- Display: Allocation Instruction Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.display = function(packet, parent, length)
+-- Display: Requested Allocations Group
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Instruction Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.fields = function(buffer, offset, packet, parent, allocation_instruction_message_allocations_group_index)
+-- Dissect Fields: Requested Allocations Group
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.fields = function(buffer, offset, packet, parent, requested_allocations_group_index)
   local index = offset
 
-  -- Implicit Allocation Instruction Message Allocations Group Index
-  if allocation_instruction_message_allocations_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_group_index, allocation_instruction_message_allocations_group_index)
+  -- Implicit Requested Allocations Group Index
+  if requested_allocations_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_group_index, requested_allocations_group_index)
     tree.set_generated(iteration)
   end
 
@@ -7416,50 +7298,50 @@ memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.
   return index
 end
 
--- Dissect: Allocation Instruction Message Allocations Group
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.dissect = function(buffer, offset, packet, parent, allocation_instruction_message_allocations_group_index)
+-- Dissect: Requested Allocations Group
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.dissect = function(buffer, offset, packet, parent, requested_allocations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_group, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.fields(buffer, offset, packet, parent, allocation_instruction_message_allocations_group_index)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_group, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.fields(buffer, offset, packet, parent, requested_allocations_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.fields(buffer, offset, packet, parent, allocation_instruction_message_allocations_group_index)
+    return memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.fields(buffer, offset, packet, parent, requested_allocations_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Allocation Instruction Message Allocations Groups: Allocations Block
+-- Requested Allocations Groups: Allocations Block
 
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups = {}
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups = {}
 
--- Calculate size of: Allocation Instruction Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.size = function(buffer, offset)
+-- Calculate size of: Requested Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + memx_memxoptions_memo_sbe_v1_3.repeating_group_dimensions.size
 
   -- Calculate field size from count
-  local allocation_instruction_message_allocations_group_count = buffer(offset + index - 1, 1):uint()
-  for i = 1, allocation_instruction_message_allocations_group_count do
-    index = index + memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.size(buffer, offset + index)
+  local requested_allocations_group_count = buffer(offset + index - 1, 1):uint()
+  for i = 1, requested_allocations_group_count do
+    index = index + memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.size(buffer, offset + index)
   end
   return index
 end
 
--- Display: Allocation Instruction Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.display = function(packet, parent, length)
+-- Display: Requested Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Allocation Instruction Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Requested Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Repeating Group Dimensions: Struct of 2 fields
@@ -7468,29 +7350,29 @@ memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Allocation Instruction Message Allocations Group
-  for allocation_instruction_message_allocations_group_index = 1, num_in_group do
-    index, allocation_instruction_message_allocations_group = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_group.dissect(buffer, index, packet, parent, allocation_instruction_message_allocations_group_index)
+  -- Repeating: Requested Allocations Group
+  for requested_allocations_group_index = 1, num_in_group do
+    index, requested_allocations_group = memx_memxoptions_memo_sbe_v1_3.requested_allocations_group.dissect(buffer, index, packet, parent, requested_allocations_group_index)
   end
 
   return index
 end
 
--- Dissect: Allocation Instruction Message Allocations Groups
-memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Requested Allocations Groups
+memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.allocation_instruction_message_allocations_groups, buffer(offset, 0))
-    local index = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_memx_memxoptions_memo_sbe_v1_3.fields.requested_allocations_groups, buffer(offset, 0))
+    local index = memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.display(packet, parent, length)
+    local display = memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.fields(buffer, offset, packet, parent)
+    return memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -7525,7 +7407,7 @@ memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message.size = function(bu
 
   index = index + memx_memxoptions_memo_sbe_v1_3.trade_date.size
 
-  index = index + memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.size(buffer, offset + index)
+  index = index + memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.size(buffer, offset + index)
 
   return index
 end
@@ -7572,8 +7454,8 @@ memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message.fields = function(
   -- Trade Date: AllocationInstructionTradeDate
   index, trade_date = memx_memxoptions_memo_sbe_v1_3.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Allocation Instruction Message Allocations Groups: Struct of 2 fields
-  index, allocation_instruction_message_allocations_groups = memx_memxoptions_memo_sbe_v1_3.allocation_instruction_message_allocations_groups.dissect(buffer, index, packet, parent)
+  -- Requested Allocations Groups: Struct of 2 fields
+  index, requested_allocations_groups = memx_memxoptions_memo_sbe_v1_3.requested_allocations_groups.dissect(buffer, index, packet, parent)
 
   return index
 end

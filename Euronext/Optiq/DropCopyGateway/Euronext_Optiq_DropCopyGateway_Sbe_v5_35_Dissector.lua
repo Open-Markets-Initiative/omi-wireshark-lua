@@ -56,6 +56,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_previous_px = ProtoField
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_previous_size = ProtoField.new("Bid Previous Size", "euronext.optiq.dropcopygateway.sbe.v5.35.bidprevioussize", ftypes.UINT64, nil, nil, nil, "bidPreviousSize")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_px = ProtoField.new("Bid Px", "euronext.optiq.dropcopygateway.sbe.v5.35.bidpx", ftypes.INT64, nil, nil, nil, "bidPx")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_priority = ProtoField.new("Bid Quote Priority", "euronext.optiq.dropcopygateway.sbe.v5.35.bidquotepriority", ftypes.UINT64, nil, nil, nil, "bidQuotePriority")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_group = ProtoField.new("Bid Quote Rep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.bidquoterepgroup", ftypes.STRING, nil, nil, nil, "BidQuoterep")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_groups = ProtoField.new("Bid Quote Rep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.bidquoterepgroups", ftypes.STRING, nil, nil, nil, "BidQuoterep Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_size = ProtoField.new("Bid Size", "euronext.optiq.dropcopygateway.sbe.v5.35.bidsize", ftypes.UINT64, nil, nil, nil, "bidSize")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.block_length = ProtoField.new("Block Length", "euronext.optiq.dropcopygateway.sbe.v5.35.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the root of the message contained before repeating groups or variable-length fields")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.block_length_short = ProtoField.new("Block Length Short", "euronext.optiq.dropcopygateway.sbe.v5.35.blocklengthshort", ftypes.UINT8, nil, nil, nil, "blockLength")
@@ -75,6 +77,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.buy_revision_flag = ProtoFie
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.call_bbo_only = ProtoField.new("Call Bbo Only", "euronext.optiq.dropcopygateway.sbe.v5.35.callbboonly", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002, "CallBBOOnly")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.change_type = ProtoField.new("Change Type", "euronext.optiq.dropcopygateway.sbe.v5.35.changetype", ftypes.UINT8, nil, nil, nil, "changeType")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_account = ProtoField.new("Clearing Account", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingaccount", ftypes.STRING, nil, nil, nil, "clearingAccount")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_group = ProtoField.new("Clearing Dataset Group", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingdatasetgroup", ftypes.STRING, nil, nil, nil, "ClearingDataset")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_groups = ProtoField.new("Clearing Dataset Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingdatasetgroups", ftypes.STRING, nil, nil, nil, "ClearingDataset Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_firm_id = ProtoField.new("Clearing Firm Id", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingfirmid", ftypes.STRING, nil, nil, nil, "clearingFirmID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_firm_id_optional = ProtoField.new("Clearing Firm Id Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingfirmidoptional", ftypes.STRING, nil, nil, nil, "clearingFirmID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_instruction = ProtoField.new("Clearing Instruction", "euronext.optiq.dropcopygateway.sbe.v5.35.clearinginstruction", ftypes.UINT16, nil, nil, nil, "clearingInstruction")
@@ -92,32 +96,6 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.counterpart_firm_id = ProtoF
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.counterparty_reason_type = ProtoField.new("Counterparty Reason Type", "euronext.optiq.dropcopygateway.sbe.v5.35.counterpartyreasontype", ftypes.UINT8, nil, nil, nil, "counterpartyReasonType")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.cross_order_indicator = ProtoField.new("Cross Order Indicator", "euronext.optiq.dropcopygateway.sbe.v5.35.crossorderindicator", ftypes.UINT8, nil, nil, nil, "crossOrderIndicator")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.cross_order_indicator_optional = ProtoField.new("Cross Order Indicator Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.crossorderindicatoroptional", ftypes.UINT8, nil, nil, nil, "crossOrderIndicator")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_group = ProtoField.new("D C Quote Message Bid Quoterep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagebidquoterepgroup", ftypes.STRING, nil, nil, nil, "BidQuoterep")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_groups = ProtoField.new("D C Quote Message Bid Quoterep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagebidquoterepgroups", ftypes.STRING, nil, nil, nil, "BidQuoterep Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_group = ProtoField.new("D C Quote Message Clearing Dataset Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageclearingdatasetgroup", ftypes.STRING, nil, nil, nil, "ClearingDataset")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_groups = ProtoField.new("D C Quote Message Clearing Dataset Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageclearingdatasetgroups", ftypes.STRING, nil, nil, nil, "ClearingDataset Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_group = ProtoField.new("D C Quote Message Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagemodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_groups = ProtoField.new("D C Quote Message Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagemodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_group = ProtoField.new("D C Quote Message Non Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagenonmodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_groups = ProtoField.new("D C Quote Message Non Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagenonmodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_group = ProtoField.new("D C Quote Message Offer Quoterep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageofferquoterepgroup", ftypes.STRING, nil, nil, nil, "OfferQuoterep")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_groups = ProtoField.new("D C Quote Message Offer Quoterep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageofferquoterepgroups", ftypes.STRING, nil, nil, nil, "OfferQuoterep Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_group = ProtoField.new("D C Quote Request Message Non Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessagenonmodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_groups = ProtoField.new("D C Quote Request Message Non Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessagenonmodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group = ProtoField.new("D C Quote Request Message Short Codes Details Non Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessageshortcodesdetailsnonmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_groups = ProtoField.new("D C Quote Request Message Short Codes Details Non Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessageshortcodesdetailsnonmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_group = ProtoField.new("D C Short Order Reject Message Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessagemodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_groups = ProtoField.new("D C Short Order Reject Message Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessagemodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group = ProtoField.new("D C Short Order Reject Message Short Codes Details Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessageshortcodesdetailsmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_groups = ProtoField.new("D C Short Order Reject Message Short Codes Details Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessageshortcodesdetailsmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_group = ProtoField.new("D C Short Trade Declaration Message Short Trade Declarations Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshorttradedeclarationmessageshorttradedeclarationsgroup", ftypes.STRING, nil, nil, nil, "ShortTradeDeclarations")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_groups = ProtoField.new("D C Short Trade Declaration Message Short Trade Declarations Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshorttradedeclarationmessageshorttradedeclarationsgroups", ftypes.STRING, nil, nil, nil, "ShortTradeDeclarations Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_group = ProtoField.new("D C Static Collars Message Static Collarsrep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dcstaticcollarsmessagestaticcollarsrepgroup", ftypes.STRING, nil, nil, nil, "StaticCollarsrep")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_groups = ProtoField.new("D C Static Collars Message Static Collarsrep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dcstaticcollarsmessagestaticcollarsrepgroups", ftypes.STRING, nil, nil, nil, "StaticCollarsrep Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_group = ProtoField.new("D C Trade Message Matched Declarations Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematcheddeclarationsgroup", ftypes.STRING, nil, nil, nil, "MatchedDeclarations")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_groups = ProtoField.new("D C Trade Message Matched Declarations Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematcheddeclarationsgroups", ftypes.STRING, nil, nil, nil, "MatchedDeclarations Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_group = ProtoField.new("D C Trade Message Matched Orders Group", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematchedordersgroup", ftypes.STRING, nil, nil, nil, "MatchedOrders")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_groups = ProtoField.new("D C Trade Message Matched Orders Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematchedordersgroups", ftypes.STRING, nil, nil, nil, "MatchedOrders Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.dark_execution_instruction = ProtoField.new("Dark Execution Instruction", "euronext.optiq.dropcopygateway.sbe.v5.35.darkexecutioninstruction", ftypes.STRING, nil, nil, nil, "DarkExecutionInstruction_set bit set")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.dark_indicator = ProtoField.new("Dark Indicator", "euronext.optiq.dropcopygateway.sbe.v5.35.darkindicator", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "DarkIndicator")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.dea_indicator = ProtoField.new("Dea Indicator", "euronext.optiq.dropcopygateway.sbe.v5.35.deaindicator", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "DEAIndicator")
@@ -217,28 +195,24 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_free_text_section
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_free_text_section_groups = ProtoField.new("Long Order Free Text Section Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderfreetextsectiongroups", ftypes.STRING, nil, nil, nil, "FreeTextSection Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_commercial_investor_field_group = ProtoField.new("Long Order Modifiable Commercial Investor Field Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiablecommercialinvestorfieldgroup", ftypes.STRING, nil, nil, nil, "ModifiableCommercialInvestorField")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_commercial_investor_field_groups = ProtoField.new("Long Order Modifiable Commercial Investor Field Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiablecommercialinvestorfieldgroups", ftypes.STRING, nil, nil, nil, "ModifiableCommercialInvestorField Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_group = ProtoField.new("Long Order Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_groups = ProtoField.new("Long Order Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_commercial_investor_field_group = ProtoField.new("Long Order Non Modifiable Commercial Investor Field Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiablecommercialinvestorfieldgroup", ftypes.STRING, nil, nil, nil, "NonModifiableCommercialInvestorField")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_commercial_investor_field_groups = ProtoField.new("Long Order Non Modifiable Commercial Investor Field Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiablecommercialinvestorfieldgroups", ftypes.STRING, nil, nil, nil, "NonModifiableCommercialInvestorField Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_opt_fields_group = ProtoField.new("Long Order Non Modifiable Opt Fields Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableoptfieldsgroup", ftypes.STRING, nil, nil, nil, "NonModifiableOptFields")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_opt_fields_groups = ProtoField.new("Long Order Non Modifiable Opt Fields Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableoptfieldsgroups", ftypes.STRING, nil, nil, nil, "NonModifiableOptFields Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_group = ProtoField.new("Long Order Non Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_groups = ProtoField.new("Long Order Non Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_derivatives_group = ProtoField.new("Long Order Optional Fields Derivatives Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsderivativesgroup", ftypes.STRING, nil, nil, nil, "OptionalFieldsDerivatives")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_derivatives_groups = ProtoField.new("Long Order Optional Fields Derivatives Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsderivativesgroups", ftypes.STRING, nil, nil, nil, "OptionalFieldsDerivatives Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_group = ProtoField.new("Long Order Optional Fields Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsgroup", ftypes.STRING, nil, nil, nil, "OptionalFields")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_groups = ProtoField.new("Long Order Optional Fields Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsgroups", ftypes.STRING, nil, nil, nil, "OptionalFields Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_group = ProtoField.new("Long Order Short Codes Details Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_groups = ProtoField.new("Long Order Short Codes Details Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_group = ProtoField.new("Long Order Short Codes Details Non Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsnonmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_groups = ProtoField.new("Long Order Short Codes Details Non Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsnonmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_strategy_fields_group = ProtoField.new("Long Order Strategy Fields Group", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderstrategyfieldsgroup", ftypes.STRING, nil, nil, nil, "StrategyFields")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_strategy_fields_groups = ProtoField.new("Long Order Strategy Fields Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderstrategyfieldsgroups", ftypes.STRING, nil, nil, nil, "StrategyFields Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.lp_role = ProtoField.new("Lp Role", "euronext.optiq.dropcopygateway.sbe.v5.35.lprole", ftypes.UINT8, nil, nil, nil, "lPRole")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.lp_role_optional = ProtoField.new("Lp Role Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.lproleoptional", ftypes.UINT8, nil, nil, nil, "lPRole")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.margin_trading_flag = ProtoField.new("Margin Trading Flag", "euronext.optiq.dropcopygateway.sbe.v5.35.margintradingflag", ftypes.UINT8, nil, nil, nil, "marginTradingFlag")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.market_phase_flag = ProtoField.new("Market Phase Flag", "euronext.optiq.dropcopygateway.sbe.v5.35.marketphaseflag", ftypes.UINT8, nil, nil, nil, "marketPhaseFlag")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_group = ProtoField.new("Matched Declarations Group", "euronext.optiq.dropcopygateway.sbe.v5.35.matcheddeclarationsgroup", ftypes.STRING, nil, nil, nil, "MatchedDeclarations")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_groups = ProtoField.new("Matched Declarations Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.matcheddeclarationsgroups", ftypes.STRING, nil, nil, nil, "MatchedDeclarations Block")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_group = ProtoField.new("Matched Orders Group", "euronext.optiq.dropcopygateway.sbe.v5.35.matchedordersgroup", ftypes.STRING, nil, nil, nil, "MatchedOrders")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_groups = ProtoField.new("Matched Orders Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.matchedordersgroups", ftypes.STRING, nil, nil, nil, "MatchedOrders Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.message_price_notation = ProtoField.new("Message Price Notation", "euronext.optiq.dropcopygateway.sbe.v5.35.messagepricenotation", ftypes.UINT8, nil, nil, nil, "messagePriceNotation")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.message_sending_time_utc = ProtoField.new("Message Sending Time", "euronext.optiq.dropcopygateway.sbe.v5.35.messagesendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "messageSendingTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.message_sending_time = ProtoField.new("Message Sending Time", "euronext.optiq.dropcopygateway.sbe.v5.35.messagesendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "messageSendingTime")
@@ -247,10 +221,14 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.mi_fid_indicators_optional =
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.min_order_qty = ProtoField.new("Min Order Qty", "euronext.optiq.dropcopygateway.sbe.v5.35.minorderqty", ftypes.UINT64, nil, nil, nil, "minOrderQty")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.minimum_order_quantity = ProtoField.new("Minimum Order Quantity", "euronext.optiq.dropcopygateway.sbe.v5.35.minimumorderquantity", ftypes.UINT64, nil, nil, nil, "minimumOrderQuantity")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.minimum_quantity_type = ProtoField.new("Minimum Quantity Type", "euronext.optiq.dropcopygateway.sbe.v5.35.minimumquantitytype", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "MinimumQuantityType")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_group = ProtoField.new("Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.modifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_groups = ProtoField.new("Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.modifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "ModifiableShortCodes Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.msg_seq_num = ProtoField.new("Msg Seq Num", "euronext.optiq.dropcopygateway.sbe.v5.35.msgseqnum", ftypes.UINT32, nil, nil, nil, "msgSeqNum")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.nav_trade_expressed_in_bps = ProtoField.new("Nav Trade Expressed In Bps", "euronext.optiq.dropcopygateway.sbe.v5.35.navtradeexpressedinbps", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "NAVTradeExpressedInBps")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.nav_trade_expressed_in_price_currency = ProtoField.new("Nav Trade Expressed In Price Currency", "euronext.optiq.dropcopygateway.sbe.v5.35.navtradeexpressedinpricecurrency", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "NAVTradeExpressedInPriceCurrency")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.no_qualifier = ProtoField.new("No Qualifier", "euronext.optiq.dropcopygateway.sbe.v5.35.noqualifier", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "NoQualifier")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_group = ProtoField.new("Non Modifiable Short Codes Group", "euronext.optiq.dropcopygateway.sbe.v5.35.nonmodifiableshortcodesgroup", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_groups = ProtoField.new("Non Modifiable Short Codes Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.nonmodifiableshortcodesgroups", ftypes.STRING, nil, nil, nil, "NonModifiableShortCodes Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.num_in_group = ProtoField.new("Num In Group", "euronext.optiq.dropcopygateway.sbe.v5.35.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.oe_partition_id = ProtoField.new("Oe Partition Id", "euronext.optiq.dropcopygateway.sbe.v5.35.oepartitionid", ftypes.UINT16, nil, nil, nil, "oEPartitionID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.oe_partition_id_optional = ProtoField.new("Oe Partition Id Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.oepartitionidoptional", ftypes.UINT16, nil, nil, nil, "oEPartitionID")
@@ -272,6 +250,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_previous_px = ProtoFie
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_previous_size = ProtoField.new("Offer Previous Size", "euronext.optiq.dropcopygateway.sbe.v5.35.offerprevioussize", ftypes.UINT64, nil, nil, nil, "offerPreviousSize")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_px = ProtoField.new("Offer Px", "euronext.optiq.dropcopygateway.sbe.v5.35.offerpx", ftypes.INT64, nil, nil, nil, "offerPx")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_priority = ProtoField.new("Offer Quote Priority", "euronext.optiq.dropcopygateway.sbe.v5.35.offerquotepriority", ftypes.UINT64, nil, nil, nil, "offerQuotePriority")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_group = ProtoField.new("Offer Quote Rep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.offerquoterepgroup", ftypes.STRING, nil, nil, nil, "OfferQuoterep")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_groups = ProtoField.new("Offer Quote Rep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.offerquoterepgroups", ftypes.STRING, nil, nil, nil, "OfferQuoterep Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_size = ProtoField.new("Offer Size", "euronext.optiq.dropcopygateway.sbe.v5.35.offersize", ftypes.UINT64, nil, nil, nil, "offerSize")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.open_close = ProtoField.new("Open Close", "euronext.optiq.dropcopygateway.sbe.v5.35.openclose", ftypes.STRING, nil, nil, nil, "OpenClose_set bit set")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.operation_type = ProtoField.new("Operation Type", "euronext.optiq.dropcopygateway.sbe.v5.35.operationtype", ftypes.UINT8, nil, nil, nil, "operationType")
@@ -353,7 +333,15 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.settlement_period = ProtoFie
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.settlement_period_optional = ProtoField.new("Settlement Period Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.settlementperiodoptional", ftypes.UINT8, nil, nil, nil, "settlementPeriod")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_code_role = ProtoField.new("Short Code Role", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcoderole", ftypes.UINT8, nil, nil, nil, "shortCodeRole")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_code_role_qualifier = ProtoField.new("Short Code Role Qualifier", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcoderolequalifier", ftypes.UINT8, nil, nil, nil, "shortCodeRoleQualifier")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_group = ProtoField.new("Short Codes Details Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_groups = ProtoField.new("Short Codes Details Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable Block")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_group = ProtoField.new("Short Codes Details Non Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsnonmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_groups = ProtoField.new("Short Codes Details Non Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsnonmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable Block")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_group = ProtoField.new("Short Trade Declarations Group", "euronext.optiq.dropcopygateway.sbe.v5.35.shorttradedeclarationsgroup", ftypes.STRING, nil, nil, nil, "ShortTradeDeclarations")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_groups = ProtoField.new("Short Trade Declarations Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.shorttradedeclarationsgroups", ftypes.STRING, nil, nil, nil, "ShortTradeDeclarations Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.side = ProtoField.new("Side", "euronext.optiq.dropcopygateway.sbe.v5.35.side", ftypes.UINT8)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_group = ProtoField.new("Static Collars Rep Group", "euronext.optiq.dropcopygateway.sbe.v5.35.staticcollarsrepgroup", ftypes.STRING, nil, nil, nil, "StaticCollarsrep")
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_groups = ProtoField.new("Static Collars Rep Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.staticcollarsrepgroups", ftypes.STRING, nil, nil, nil, "StaticCollarsrep Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.status_reason = ProtoField.new("Status Reason", "euronext.optiq.dropcopygateway.sbe.v5.35.statusreason", ftypes.UINT8, nil, nil, nil, "statusReason")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.stop_px = ProtoField.new("Stop Px", "euronext.optiq.dropcopygateway.sbe.v5.35.stoppx", ftypes.INT64, nil, nil, nil, "stopPx")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.stop_queue_priority = ProtoField.new("Stop Queue Priority", "euronext.optiq.dropcopygateway.sbe.v5.35.stopqueuepriority", ftypes.UINT64, nil, nil, nil, "stopQueuePriority")
@@ -370,10 +358,6 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.technical_origin = ProtoFiel
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.template_id = ProtoField.new("Template Id", "euronext.optiq.dropcopygateway.sbe.v5.35.templateid", ftypes.UINT16, nil, nil, nil, "Template ID used to encode the message")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.time_in_force = ProtoField.new("Time In Force", "euronext.optiq.dropcopygateway.sbe.v5.35.timeinforce", ftypes.UINT8, nil, nil, nil, "timeInForce")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.time_in_force_optional = ProtoField.new("Time In Force Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.timeinforceoptional", ftypes.UINT8, nil, nil, nil, "timeInForce")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_group = ProtoField.new("Trade Bust Notification Short Codes Details Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_groups = ProtoField.new("Trade Bust Notification Short Codes Details Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsModifiable Block")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_group = ProtoField.new("Trade Bust Notification Short Codes Details Non Modifiable Group", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsnonmodifiablegroup", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable")
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_groups = ProtoField.new("Trade Bust Notification Short Codes Details Non Modifiable Groups", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsnonmodifiablegroups", ftypes.STRING, nil, nil, nil, "ShortCodesDetailsNonModifiable Block")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_creation_by_market_operations = ProtoField.new("Trade Creation By Market Operations", "euronext.optiq.dropcopygateway.sbe.v5.35.tradecreationbymarketoperations", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "TradeCreationByMarketOperations")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "euronext.optiq.dropcopygateway.sbe.v5.35.tradequalifier", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_qualifier_optional = ProtoField.new("Trade Qualifier Optional", "euronext.optiq.dropcopygateway.sbe.v5.35.tradequalifieroptional", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
@@ -430,36 +414,28 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_message = ProtoFi
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_message = ProtoField.new("Trade Bust Notification Message", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationmessage", ftypes.STRING, nil, nil, nil, "DCTradeBustNotificationMessage")
 
 -- Euronext Optiq DropCopyGateway Sbe 5.35 Generated Fields
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_group_index = ProtoField.new("D C Quote Message Bid Quoterep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagebidquoterepgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_group_index = ProtoField.new("D C Quote Message Clearing Dataset Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageclearingdatasetgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_group_index = ProtoField.new("D C Quote Message Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagemodifiableshortcodesgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_group_index = ProtoField.new("D C Quote Message Non Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessagenonmodifiableshortcodesgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_group_index = ProtoField.new("D C Quote Message Offer Quoterep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquotemessageofferquoterepgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_group_index = ProtoField.new("D C Quote Request Message Non Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessagenonmodifiableshortcodesgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group_index = ProtoField.new("D C Quote Request Message Short Codes Details Non Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcquoterequestmessageshortcodesdetailsnonmodifiablegroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_group_index = ProtoField.new("D C Short Order Reject Message Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessagemodifiableshortcodesgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group_index = ProtoField.new("D C Short Order Reject Message Short Codes Details Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshortorderrejectmessageshortcodesdetailsmodifiablegroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_group_index = ProtoField.new("D C Short Trade Declaration Message Short Trade Declarations Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcshorttradedeclarationmessageshorttradedeclarationsgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_group_index = ProtoField.new("D C Static Collars Message Static Collarsrep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dcstaticcollarsmessagestaticcollarsrepgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_group_index = ProtoField.new("D C Trade Message Matched Declarations Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematcheddeclarationsgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_group_index = ProtoField.new("D C Trade Message Matched Orders Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.dctrademessagematchedordersgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_group_index = ProtoField.new("Bid Quote Rep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.bidquoterepgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_group_index = ProtoField.new("Clearing Dataset Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.clearingdatasetgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_additional_infos_group_index = ProtoField.new("Long Order Additional Infos Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderadditionalinfosgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_clearing_fields_group_index = ProtoField.new("Long Order Clearing Fields Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderclearingfieldsgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_commercial_fields_group_index = ProtoField.new("Long Order Commercial Fields Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordercommercialfieldsgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_extended_clearing_account_group_index = ProtoField.new("Long Order Extended Clearing Account Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderextendedclearingaccountgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_free_text_section_group_index = ProtoField.new("Long Order Free Text Section Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderfreetextsectiongroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_commercial_investor_field_group_index = ProtoField.new("Long Order Modifiable Commercial Investor Field Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiablecommercialinvestorfieldgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_group_index = ProtoField.new("Long Order Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordermodifiableshortcodesgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_commercial_investor_field_group_index = ProtoField.new("Long Order Non Modifiable Commercial Investor Field Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiablecommercialinvestorfieldgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_opt_fields_group_index = ProtoField.new("Long Order Non Modifiable Opt Fields Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableoptfieldsgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_group_index = ProtoField.new("Long Order Non Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordernonmodifiableshortcodesgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_derivatives_group_index = ProtoField.new("Long Order Optional Fields Derivatives Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsderivativesgroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_optional_fields_group_index = ProtoField.new("Long Order Optional Fields Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderoptionalfieldsgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_group_index = ProtoField.new("Long Order Short Codes Details Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsmodifiablegroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_group_index = ProtoField.new("Long Order Short Codes Details Non Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longordershortcodesdetailsnonmodifiablegroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_strategy_fields_group_index = ProtoField.new("Long Order Strategy Fields Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.longorderstrategyfieldsgroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_group_index = ProtoField.new("Trade Bust Notification Short Codes Details Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsmodifiablegroupindex", ftypes.UINT16)
-omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_group_index = ProtoField.new("Trade Bust Notification Short Codes Details Non Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.tradebustnotificationshortcodesdetailsnonmodifiablegroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_group_index = ProtoField.new("Matched Declarations Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.matcheddeclarationsgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_group_index = ProtoField.new("Matched Orders Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.matchedordersgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_group_index = ProtoField.new("Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.modifiableshortcodesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_group_index = ProtoField.new("Non Modifiable Short Codes Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.nonmodifiableshortcodesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_group_index = ProtoField.new("Offer Quote Rep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.offerquoterepgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_group_index = ProtoField.new("Short Codes Details Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsmodifiablegroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_group_index = ProtoField.new("Short Codes Details Non Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.shortcodesdetailsnonmodifiablegroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_group_index = ProtoField.new("Short Trade Declarations Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.shorttradedeclarationsgroupindex", ftypes.UINT16)
+omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_group_index = ProtoField.new("Static Collars Rep Group Index", "euronext.optiq.dropcopygateway.sbe.v5.35.staticcollarsrepgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -727,7 +703,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.account_type_cross.display = function(v
     return "Account Type Cross: Liquidity Contract (12)"
   end
   if value == 13 then
-    return "Account Type Cross: Undertakingfor Collective Investment (13)"
+    return "Account Type Cross: Undertaking For Collective Investment (13)"
   end
   if value == 14 then
     return "Account Type Cross: Omega Client (14)"
@@ -779,7 +755,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.account_type_internal.labels = {
   [10] = "Account Type Internal: Foreign (10)",
   [11] = "Account Type Internal: Managed Foreign (11)",
   [12] = "Account Type Internal: Liquidity Contract (12)",
-  [13] = "Account Type Internal: Undertakingfor Collective Investment (13)",
+  [13] = "Account Type Internal: Undertaking For Collective Investment (13)",
   [14] = "Account Type Internal: Omega Client (14)",
   [15] = "Account Type Internal: Ceres Client (15)",
 }
@@ -850,7 +826,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.account_type_internal_optional.display 
     return "Account Type Internal Optional: Liquidity Contract (12)"
   end
   if value == 13 then
-    return "Account Type Internal Optional: Undertakingfor Collective Investment (13)"
+    return "Account Type Internal Optional: Undertaking For Collective Investment (13)"
   end
   if value == 14 then
     return "Account Type Internal Optional: Omega Client (14)"
@@ -1048,13 +1024,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.ack_type.display = function(value)
     return "Ack Type: Offer Only Ack (13)"
   end
   if value == 14 then
-    return "Ack Type: Iceberg Transformedto Limit (14)"
+    return "Ack Type: Iceberg Transformed To Limit (14)"
   end
   if value == 15 then
     return "Ack Type: Ownership Request Ack (15)"
   end
   if value == 16 then
-    return "Ack Type: Vfuvfc Triggered Ack (16)"
+    return "Ack Type: Vfu Vfc Triggered Ack (16)"
   end
   if value == 17 then
     return "Ack Type: Open Order Request Ack (17)"
@@ -1069,10 +1045,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.ack_type.display = function(value)
     return "Ack Type: Cross Order Ack (22)"
   end
   if value == 23 then
-    return "Ack Type: Move Darkto Co Bas Limit (23)"
+    return "Ack Type: Move Dark To Cob As Limit (23)"
   end
   if value == 24 then
-    return "Ack Type: Move Darkto Co Bas Market (24)"
+    return "Ack Type: Move Dark To Cob As Market (24)"
   end
   if value == 255 then
     return "Ack Type: No Value"
@@ -1135,19 +1111,19 @@ euronext_optiq_dropcopygateway_sbe_v5_35.afq_reason.parse = TvbRange.uint
 -- Display: Afq Reason
 euronext_optiq_dropcopygateway_sbe_v5_35.afq_reason.display = function(value)
   if value == 1 then
-    return "Afq Reason: Quotecancelledbythe Liquidity Provider (1)"
+    return "Afq Reason: Quote Cancelled By The Liquidity Provider (1)"
   end
   if value == 2 then
-    return "Afq Reason: Quotecancelledby Market Control (2)"
+    return "Afq Reason: Quote Cancelled By Market Control (2)"
   end
   if value == 3 then
-    return "Afq Reason: Noquote Mminutesbeforeanuncrossing (3)"
+    return "Afq Reason: No Quote M Minutes Before An Uncrossing (3)"
   end
   if value == 4 then
-    return "Afq Reason: Noquote Ssecondsbeforeanuncrossing (4)"
+    return "Afq Reason: No Quote S Seconds Before An Uncrossing (4)"
   end
   if value == 5 then
-    return "Afq Reason: Quotecompletelymatched (5)"
+    return "Afq Reason: Quote Completely Matched (5)"
   end
   if value == 255 then
     return "Afq Reason: No Value"
@@ -1806,7 +1782,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.change_type.parse = TvbRange.uint
 euronext_optiq_dropcopygateway_sbe_v5_35.change_type.labels = {
   [0] = "Change Type: Status Changes (0)",
   [1] = "Change Type: Scheduled Event Notification (1)",
-  [2] = "Change Type: Status Changeand Scheduled Event Notification (2)",
+  [2] = "Change Type: Status Change And Scheduled Event Notification (2)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.change_type.display = function(value)
@@ -1971,13 +1947,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction.parse = TvbRange.l
 
 -- Display: Clearing Instruction
 euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction.labels = {
-  [0] = "Clearing Instruction: Processnormallyformerly Systematicposting (0)",
-  [8] = "Clearing Instruction: Manualmode (8)",
-  [9] = "Clearing Instruction: Automaticpostingmode (9)",
-  [10] = "Clearing Instruction: Automaticgiveupmode (10)",
-  [4008] = "Clearing Instruction: Automaticandaccountauthorization (4008)",
-  [4009] = "Clearing Instruction: Manualandaccountauthorization (4009)",
-  [4010] = "Clearing Instruction: Giveuptosinglefirm (4010)",
+  [0] = "Clearing Instruction: Process Normally Formerly Systematic Posting (0)",
+  [8] = "Clearing Instruction: Manual Mode (8)",
+  [9] = "Clearing Instruction: Automatic Posting Mode (9)",
+  [10] = "Clearing Instruction: Automatic Give Up Mode (10)",
+  [4008] = "Clearing Instruction: Automatic And Account Authorization (4008)",
+  [4009] = "Clearing Instruction: Manual And Account Authorization (4009)",
+  [4010] = "Clearing Instruction: Give Up To Single Firm (4010)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction.display = function(value)
@@ -2010,25 +1986,25 @@ euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction_optional.parse = T
 -- Display: Clearing Instruction Optional
 euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction_optional.display = function(value)
   if value == 0 then
-    return "Clearing Instruction Optional: Processnormallyformerly Systematicposting (0)"
+    return "Clearing Instruction Optional: Process Normally Formerly Systematic Posting (0)"
   end
   if value == 8 then
-    return "Clearing Instruction Optional: Manualmode (8)"
+    return "Clearing Instruction Optional: Manual Mode (8)"
   end
   if value == 9 then
-    return "Clearing Instruction Optional: Automaticpostingmode (9)"
+    return "Clearing Instruction Optional: Automatic Posting Mode (9)"
   end
   if value == 10 then
-    return "Clearing Instruction Optional: Automaticgiveupmode (10)"
+    return "Clearing Instruction Optional: Automatic Give Up Mode (10)"
   end
   if value == 4008 then
-    return "Clearing Instruction Optional: Automaticandaccountauthorization (4008)"
+    return "Clearing Instruction Optional: Automatic And Account Authorization (4008)"
   end
   if value == 4009 then
-    return "Clearing Instruction Optional: Manualandaccountauthorization (4009)"
+    return "Clearing Instruction Optional: Manual And Account Authorization (4009)"
   end
   if value == 4010 then
-    return "Clearing Instruction Optional: Giveuptosinglefirm (4010)"
+    return "Clearing Instruction Optional: Give Up To Single Firm (4010)"
   end
   if value == 65535 then
     return "Clearing Instruction Optional: No Value"
@@ -2170,10 +2146,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.collar_rej_type.parse = TvbRange.uint
 -- Display: Collar Rej Type
 euronext_optiq_dropcopygateway_sbe_v5_35.collar_rej_type.display = function(value)
   if value == 1 then
-    return "Collar Rej Type: Lowdynamiccollar (1)"
+    return "Collar Rej Type: Low Dynamic Collar (1)"
   end
   if value == 2 then
-    return "Collar Rej Type: Highdynamiccollar (2)"
+    return "Collar Rej Type: High Dynamic Collar (2)"
   end
   if value == 255 then
     return "Collar Rej Type: No Value"
@@ -2321,13 +2297,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.counterparty_reason_type.display = func
     return "Counterparty Reason Type: Internal Clearing Service (2)"
   end
   if value == 3 then
-    return "Counterparty Reason Type: Primary Market Modelandnotbroadcasttothe Clearing House (3)"
+    return "Counterparty Reason Type: Primary Market Model And Not Broadcast To The Clearing House (3)"
   end
   if value == 4 then
     return "Counterparty Reason Type: Public Auctions Market Vpu (4)"
   end
   if value == 5 then
-    return "Counterparty Reason Type: Nonclearableinstrument (5)"
+    return "Counterparty Reason Type: Non Clearable Instrument (5)"
   end
   if value == 6 then
     return "Counterparty Reason Type: Firm Id Publication Rfq (6)"
@@ -2435,9 +2411,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.declaration_event_type.labels = {
   [5] = "Declaration Event Type: Rejected (5)",
   [6] = "Declaration Event Type: Refused (6)",
   [7] = "Declaration Event Type: Expired (7)",
-  [8] = "Declaration Event Type: Eliminatedbythe System (8)",
-  [9] = "Declaration Event Type: Declaration Createdby Mo (9)",
-  [10] = "Declaration Event Type: Cancelled Upon Cs Drequest (10)",
+  [8] = "Declaration Event Type: Eliminated By The System (8)",
+  [9] = "Declaration Event Type: Declaration Created By Mo (9)",
+  [10] = "Declaration Event Type: Cancelled Upon Csd Request (10)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.declaration_event_type.display = function(value)
@@ -2497,12 +2473,12 @@ euronext_optiq_dropcopygateway_sbe_v5_35.declaration_kill_reason.parse = TvbRang
 
 -- Display: Declaration Kill Reason
 euronext_optiq_dropcopygateway_sbe_v5_35.declaration_kill_reason.labels = {
-  [1] = "Declaration Kill Reason: Canceledby Entering Firm (1)",
-  [2] = "Declaration Kill Reason: Refusedby Counterpart (2)",
-  [3] = "Declaration Kill Reason: Canceledby Mo (3)",
+  [1] = "Declaration Kill Reason: Canceled By Entering Firm (1)",
+  [2] = "Declaration Kill Reason: Refused By Counterpart (2)",
+  [3] = "Declaration Kill Reason: Canceled By Mo (3)",
   [4] = "Declaration Kill Reason: Expired (4)",
-  [5] = "Declaration Kill Reason: Eliminatedbythe System (5)",
-  [6] = "Declaration Kill Reason: Cancelled Upon Cs Drequest (6)",
+  [5] = "Declaration Kill Reason: Eliminated By The System (5)",
+  [6] = "Declaration Kill Reason: Cancelled Upon Csd Request (6)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.declaration_kill_reason.display = function(value)
@@ -2534,18 +2510,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.declaration_status.parse = TvbRange.uin
 
 -- Display: Declaration Status
 euronext_optiq_dropcopygateway_sbe_v5_35.declaration_status.labels = {
-  [1] = "Declaration Status: New Waitingfor Counterparty Confirmation (1)",
-  [2] = "Declaration Status: Confirmedby Counterparty (2)",
-  [3] = "Declaration Status: Refusedby Counterparty (3)",
+  [1] = "Declaration Status: New Waiting For Counterparty Confirmation (1)",
+  [2] = "Declaration Status: Confirmed By Counterparty (2)",
+  [3] = "Declaration Status: Refused By Counterparty (3)",
   [4] = "Declaration Status: Pending Cancellation (4)",
   [5] = "Declaration Status: Cancelled (5)",
   [6] = "Declaration Status: Time Out (6)",
   [7] = "Declaration Status: Filled (7)",
   [8] = "Declaration Status: Restated (8)",
-  [9] = "Declaration Status: Expirationofapendingdeclaration (9)",
-  [10] = "Declaration Status: Eliminationofapendingdeclaration (10)",
-  [11] = "Declaration Status: Eliminationofaprematcheddeclarationfollowinga Ce (11)",
-  [12] = "Declaration Status: Eliminationofaprematcheddeclarationby Moc (12)",
+  [9] = "Declaration Status: Expiration Of A Pending Declaration (9)",
+  [10] = "Declaration Status: Elimination Of A Pending Declaration (10)",
+  [11] = "Declaration Status: Elimination Of A Prematched Declaration Following A Ce (11)",
+  [12] = "Declaration Status: Elimination Of A Prematched Declaration By Moc (12)",
   [13] = "Declaration Status: Pre Matched (13)",
 }
 
@@ -2690,14 +2666,14 @@ euronext_optiq_dropcopygateway_sbe_v5_35.emm.parse = TvbRange.uint
 
 -- Display: Emm
 euronext_optiq_dropcopygateway_sbe_v5_35.emm.labels = {
-  [1] = "Emm: Cashand Derivative Central Order Book (1)",
+  [1] = "Emm: Cash And Derivative Central Order Book (1)",
   [2] = "Emm: Nav Trading Facility (2)",
   [4] = "Emm: Derivatives Wholesales (4)",
-  [5] = "Emm: Cash On Exchange Offbook (5)",
-  [6] = "Emm: Euronextoffexchangetradereports (6)",
-  [7] = "Emm: Derivatives On Exchange Offbook (7)",
-  [8] = "Emm: Etfmtfnav Central Order Book (8)",
-  [9] = "Emm: Listednottraded (9)",
+  [5] = "Emm: Cash On Exchange Off Book (5)",
+  [6] = "Emm: Euronext Off Exchange Trade Reports (6)",
+  [7] = "Emm: Derivatives On Exchange Off Book (7)",
+  [8] = "Emm: Etf Mtf Nav Central Order Book (8)",
+  [9] = "Emm: Listed Not Traded (9)",
   [14] = "Emm: Quote Advertisement (14)",
   [15] = "Emm: Delta Neutral Contingency Leg (15)",
   [17] = "Emm: Ers (17)",
@@ -3558,8 +3534,8 @@ euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag.parse = TvbRange.uint
 
 -- Display: Guarantee Flag
 euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag.labels = {
-  [1] = "Guarantee Flag: Clearedbutnot Guaranteed (1)",
-  [2] = "Guarantee Flag: Clearedand Guaranteed (2)",
+  [1] = "Guarantee Flag: Cleared But Not Guaranteed (1)",
+  [2] = "Guarantee Flag: Cleared And Guaranteed (2)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag.display = function(value)
@@ -3592,10 +3568,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag_optional.parse = TvbRang
 -- Display: Guarantee Flag Optional
 euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag_optional.display = function(value)
   if value == 1 then
-    return "Guarantee Flag Optional: Clearedbutnot Guaranteed (1)"
+    return "Guarantee Flag Optional: Cleared But Not Guaranteed (1)"
   end
   if value == 2 then
-    return "Guarantee Flag Optional: Clearedand Guaranteed (2)"
+    return "Guarantee Flag Optional: Cleared And Guaranteed (2)"
   end
   if value == 255 then
     return "Guarantee Flag Optional: No Value"
@@ -3663,7 +3639,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.imbalance_qty_side.parse = TvbRange.uin
 -- Display: Imbalance Qty Side
 euronext_optiq_dropcopygateway_sbe_v5_35.imbalance_qty_side.display = function(value)
   if value == 0 then
-    return "Imbalance Qty Side: Noimbalance (0)"
+    return "Imbalance Qty Side: No Imbalance (0)"
   end
   if value == 1 then
     return "Imbalance Qty Side: Buy (1)"
@@ -3776,7 +3752,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.instrument_order_entry_qualifier.displa
     return "Instrument Order Entry Qualifier: Order Entry Cancel Modify Enabled (1)"
   end
   if value == 2 then
-    return "Instrument Order Entry Qualifier: Canceland Modify Only (2)"
+    return "Instrument Order Entry Qualifier: Cancel And Modify Only (2)"
   end
   if value == 3 then
     return "Instrument Order Entry Qualifier: Cancel Only (3)"
@@ -3814,25 +3790,25 @@ euronext_optiq_dropcopygateway_sbe_v5_35.instrument_state.parse = TvbRange.uint
 -- Display: Instrument State
 euronext_optiq_dropcopygateway_sbe_v5_35.instrument_state.labels = {
   [1] = "Instrument State: Scheduled (1)",
-  [2] = "Instrument State: Suspendeddueto Underlying (2)",
+  [2] = "Instrument State: Suspended Due To Underlying (2)",
   [3] = "Instrument State: Suspended Kobi (3)",
   [4] = "Instrument State: Suspended Kobe (4)",
   [5] = "Instrument State: Suspended New Listing (5)",
-  [6] = "Instrument State: Suspendedby Mo (6)",
+  [6] = "Instrument State: Suspended By Mo (6)",
   [7] = "Instrument State: Suspended Technical (7)",
   [8] = "Instrument State: Reserved Dynamic Collars (8)",
   [9] = "Instrument State: Reserved Static Collars (9)",
   [10] = "Instrument State: Reserved Waiting For Lp (10)",
   [11] = "Instrument State: Reserved Lp Limit (11)",
   [12] = "Instrument State: Instrument Deletion (12)",
-  [13] = "Instrument State: Suspended Waitingfor Bbo (13)",
-  [14] = "Instrument State: Suspended Waitingfor Tradable State (14)",
+  [13] = "Instrument State: Suspended Waiting For Bbo (13)",
+  [14] = "Instrument State: Suspended Waiting For Tradable State (14)",
   [15] = "Instrument State: Random Uncrossing Period (15)",
   [16] = "Instrument State: Expired (16)",
   [17] = "Instrument State: Uncrossing (17)",
-  [18] = "Instrument State: Reserveddueto Leg (18)",
-  [19] = "Instrument State: Suspendeddueto Leg (19)",
-  [20] = "Instrument State: Reserved Waitingfor Valid Assigned Broker Price (20)",
+  [18] = "Instrument State: Reserved Due To Leg (18)",
+  [19] = "Instrument State: Suspended Due To Leg (19)",
+  [20] = "Instrument State: Reserved Waiting For Valid Assigned Broker Price (20)",
   [21] = "Instrument State: Reserved Future Limit Interruption Protection (21)",
   [22] = "Instrument State: Suspended Waiting For Market Operations (22)",
 }
@@ -3913,124 +3889,124 @@ euronext_optiq_dropcopygateway_sbe_v5_35.kill_reason.parse = TvbRange.le_uint
 -- Display: Kill Reason
 euronext_optiq_dropcopygateway_sbe_v5_35.kill_reason.display = function(value)
   if value == 1 then
-    return "Kill Reason: Order Cancelledby Client (1)"
+    return "Kill Reason: Order Cancelled By Client (1)"
   end
   if value == 2 then
     return "Kill Reason: Order Expired (2)"
   end
   if value == 3 then
-    return "Kill Reason: Order Cancelledby Market Operations (3)"
+    return "Kill Reason: Order Cancelled By Market Operations (3)"
   end
   if value == 4 then
-    return "Kill Reason: Order Eliminateddueto Corporate Event (4)"
+    return "Kill Reason: Order Eliminated Due To Corporate Event (4)"
   end
   if value == 5 then
-    return "Kill Reason: Doneforday (5)"
+    return "Kill Reason: Done For Day (5)"
   end
   if value == 6 then
-    return "Kill Reason: Cancelled Mt Linanempty Order Book (6)"
+    return "Kill Reason: Cancelled Mtl In An Empty Order Book (6)"
   end
   if value == 7 then
-    return "Kill Reason: Cancelledby Stp (7)"
+    return "Kill Reason: Cancelled By Stp (7)"
   end
   if value == 8 then
-    return "Kill Reason: Remainingquantitykilled Ioc (8)"
+    return "Kill Reason: Remaining Quantity Killed Ioc (8)"
   end
   if value == 9 then
-    return "Kill Reason: Beginningof Pako Period (9)"
+    return "Kill Reason: Beginning Of Pako Period (9)"
   end
   if value == 11 then
-    return "Kill Reason: Order Cancelleddueto Cancel On Disconnect Mechanism (11)"
+    return "Kill Reason: Order Cancelled Due To Cancel On Disconnect Mechanism (11)"
   end
   if value == 12 then
-    return "Kill Reason: Rf Qexpired (12)"
+    return "Kill Reason: Rfq Expired (12)"
   end
   if value == 13 then
-    return "Kill Reason: Rf Qpartiallyorfullymatchedwithothercounterparts (13)"
+    return "Kill Reason: Rfq Partially Or Fully Matched With Other Counterparts (13)"
   end
   if value == 14 then
-    return "Kill Reason: Rf Qcancelledbytheissuer (14)"
+    return "Kill Reason: Rfq Cancelled By The Issuer (14)"
   end
   if value == 15 then
-    return "Kill Reason: Rfq Notmatchedduetoissuerordersfeatures (15)"
+    return "Kill Reason: Rfq Not Matched Due To Issuer Orders Features (15)"
   end
   if value == 16 then
-    return "Kill Reason: Quotecancelleddueto Knock Out (16)"
+    return "Kill Reason: Quote Cancelled Due To Knock Out (16)"
   end
   if value == 17 then
-    return "Kill Reason: Ordercancelledduetoa Killcommand (17)"
+    return "Kill Reason: Order Cancelled Due To A Kill Command (17)"
   end
   if value == 18 then
-    return "Kill Reason: Ordercancelleddueto Static Collars (18)"
+    return "Kill Reason: Order Cancelled Due To Static Collars (18)"
   end
   if value == 19 then
-    return "Kill Reason: Lp Ordercancelleddueto Rf Qexpiration (19)"
+    return "Kill Reason: Lp Order Cancelled Due To Rfq Expiration (19)"
   end
   if value == 20 then
-    return "Kill Reason: Lp Ordercancelleddueto Rf Qcancellation (20)"
+    return "Kill Reason: Lp Order Cancelled Due To Rfq Cancellation (20)"
   end
   if value == 21 then
-    return "Kill Reason: Rfq Remainingquantitykilled (21)"
+    return "Kill Reason: Rfq Remaining Quantity Killed (21)"
   end
   if value == 22 then
-    return "Kill Reason: Lp Ordercancelleddueto Rf Qconfirmation (22)"
+    return "Kill Reason: Lp Order Cancelled Due To Rfq Confirmation (22)"
   end
   if value == 23 then
-    return "Kill Reason: Ordercancelleddueto Market Maker Protection (23)"
+    return "Kill Reason: Order Cancelled Due To Market Maker Protection (23)"
   end
   if value == 24 then
-    return "Kill Reason: Ordercancelledbyclearingriskmanager (24)"
+    return "Kill Reason: Order Cancelled By Clearing Risk Manager (24)"
   end
   if value == 25 then
-    return "Kill Reason: Ordercancelledbymemberriskmanager (25)"
+    return "Kill Reason: Order Cancelled By Member Risk Manager (25)"
   end
   if value == 26 then
-    return "Kill Reason: Ordercancelleddueto Trade Price Validation (26)"
+    return "Kill Reason: Order Cancelled Due To Trade Price Validation (26)"
   end
   if value == 30 then
-    return "Kill Reason: Conditional Ordercancelleddueto Potential Matching (30)"
+    return "Kill Reason: Conditional Order Cancelled Due To Potential Matching (30)"
   end
   if value == 31 then
-    return "Kill Reason: Order Cancelledduetobreachof Ownership Limit (31)"
+    return "Kill Reason: Order Cancelled Due To Breach Of Ownership Limit (31)"
   end
   if value == 32 then
-    return "Kill Reason: Order Cancelledduetobreachof Credit Limit (32)"
+    return "Kill Reason: Order Cancelled Due To Breach Of Credit Limit (32)"
   end
   if value == 33 then
-    return "Kill Reason: Order Cancelledupon Cs Drequest (33)"
+    return "Kill Reason: Order Cancelled Upon Csd Request (33)"
   end
   if value == 34 then
-    return "Kill Reason: Order Cancelledduetobreachof Short Selling Limit (34)"
+    return "Kill Reason: Order Cancelled Due To Breach Of Short Selling Limit (34)"
   end
   if value == 35 then
-    return "Kill Reason: Order Cancelleddueto Instrumentnotbeing Eligiblefor Margin (35)"
+    return "Kill Reason: Order Cancelled Due To Instrument Not Being Eligible For Margin (35)"
   end
   if value == 36 then
-    return "Kill Reason: Order Cancelledduetoapotentialtradeoutside Fs Plimits (36)"
+    return "Kill Reason: Order Cancelled Due To A Potential Trade Outside Fsp Limits (36)"
   end
   if value == 37 then
     return "Kill Reason: Remaining Rfc Quantity Cancelled (37)"
   end
   if value == 38 then
-    return "Kill Reason: Order Cancelledduetoanincorrect Reactor Response (38)"
+    return "Kill Reason: Order Cancelled Due To An Incorrect Reactor Response (38)"
   end
   if value == 39 then
-    return "Kill Reason: Order Cancelleddueto Instrumentnot Eligiblefor Short Selling (39)"
+    return "Kill Reason: Order Cancelled Due To Instrument Not Eligible For Short Selling (39)"
   end
   if value == 40 then
-    return "Kill Reason: Order Cancelledduetobreachof Short Sell Price Check (40)"
+    return "Kill Reason: Order Cancelled Due To Breach Of Short Sell Price Check (40)"
   end
   if value == 41 then
-    return "Kill Reason: Ordercancelleddueto Order Price Control Collarbreach (41)"
+    return "Kill Reason: Order Cancelled Due To Order Price Control Collar Breach (41)"
   end
   if value == 42 then
-    return "Kill Reason: Ordercancelleddueto Execution Prevention Across All Firms (42)"
+    return "Kill Reason: Order Cancelled Due To Execution Prevention Across All Firms (42)"
   end
   if value == 43 then
-    return "Kill Reason: Cancelleddueto Breachof Me Psetbyaclearingriskmanager (43)"
+    return "Kill Reason: Cancelled Due To Breach Of Mep Set By A Clearing Risk Manager (43)"
   end
   if value == 44 then
-    return "Kill Reason: Cancelleddueto Breachof Me Psetbyamemberriskmanager (44)"
+    return "Kill Reason: Cancelled Due To Breach Of Mep Set By A Member Risk Manager (44)"
   end
   if value == 65535 then
     return "Kill Reason: No Value"
@@ -4491,7 +4467,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.lp_role.parse = TvbRange.uint
 
 -- Display: Lp Role
 euronext_optiq_dropcopygateway_sbe_v5_35.lp_role.labels = {
-  [1] = "Lp Role: Liquidity Provideror Market Maker (1)",
+  [1] = "Lp Role: Liquidity Provider Or Market Maker (1)",
   [3] = "Lp Role: Retail Liquidity Provider (3)",
   [12] = "Lp Role: Rfq Liquidity Provider (12)",
 }
@@ -4526,7 +4502,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.lp_role_optional.parse = TvbRange.uint
 -- Display: Lp Role Optional
 euronext_optiq_dropcopygateway_sbe_v5_35.lp_role_optional.display = function(value)
   if value == 1 then
-    return "Lp Role Optional: Liquidity Provideror Market Maker (1)"
+    return "Lp Role Optional: Liquidity Provider Or Market Maker (1)"
   end
   if value == 3 then
     return "Lp Role Optional: Retail Liquidity Provider (3)"
@@ -4605,10 +4581,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.market_phase_flag.parse = TvbRange.uint
 -- Display: Market Phase Flag
 euronext_optiq_dropcopygateway_sbe_v5_35.market_phase_flag.display = function(value)
   if value == 1 then
-    return "Market Phase Flag: Continuoustradingonlydefault (1)"
+    return "Market Phase Flag: Continuous Trading Only Default (1)"
   end
   if value == 2 then
-    return "Market Phase Flag: Trading At Last Ta Ltradingonly (2)"
+    return "Market Phase Flag: Trading At Last Tal Trading Only (2)"
   end
   if value == 3 then
     return "Market Phase Flag: Both (3)"
@@ -4649,7 +4625,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.message_price_notation.display = functi
     return "Message Price Notation: Price (1)"
   end
   if value == 2 then
-    return "Message Price Notation: Spreadinbasispoints (2)"
+    return "Message Price Notation: Spread In Basis Points (2)"
   end
   if value == 3 then
     return "Message Price Notation: Spread (3)"
@@ -5381,11 +5357,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.operation_type.parse = TvbRange.uint
 
 -- Display: Operation Type
 euronext_optiq_dropcopygateway_sbe_v5_35.operation_type.labels = {
-  [1] = "Operation Type: Declarationofatradeoutsidethebook (1)",
-  [4] = "Operation Type: Fundorderquantity (4)",
-  [5] = "Operation Type: Declarationofa Vwa Ptransaction (5)",
-  [6] = "Operation Type: Fundordercashamount (6)",
-  [7] = "Operation Type: Declarationofatradeona Secondarylistingplace (7)",
+  [1] = "Operation Type: Declaration Of A Trade Outside The Book (1)",
+  [4] = "Operation Type: Fund Order Quantity (4)",
+  [5] = "Operation Type: Declaration Of A Vwap Transaction (5)",
+  [6] = "Operation Type: Fund Order Cash Amount (6)",
+  [7] = "Operation Type: Declaration Of A Trade On A Secondary Listing Place (7)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.operation_type.display = function(value)
@@ -5424,7 +5400,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.order_entry_qualifier.display = functio
     return "Order Entry Qualifier: Order Entry Cancel Modify Enabled (1)"
   end
   if value == 2 then
-    return "Order Entry Qualifier: Canceland Modify Only (2)"
+    return "Order Entry Qualifier: Cancel And Modify Only (2)"
   end
   if value == 3 then
     return "Order Entry Qualifier: Cancel Only (3)"
@@ -5471,17 +5447,17 @@ euronext_optiq_dropcopygateway_sbe_v5_35.order_event_type.labels = {
   [8] = "Order Event Type: Mtl (8)",
   [9] = "Order Event Type: Vfa Vfc (9)",
   [10] = "Order Event Type: Collar Breach (10)",
-  [11] = "Order Event Type: Gtcgtd Reload (11)",
+  [11] = "Order Event Type: Gtc Gtd Reload (11)",
   [12] = "Order Event Type: Open Order Request (12)",
   [13] = "Order Event Type: Expired Reload (13)",
-  [14] = "Order Event Type: Killedby Corporate Event Reload (14)",
+  [14] = "Order Event Type: Killed By Corporate Event Reload (14)",
   [15] = "Order Event Type: Ownership Request (15)",
   [18] = "Order Event Type: Implicit (18)",
   [19] = "Order Event Type: Routed (19)",
   [20] = "Order Event Type: Routed New (20)",
   [21] = "Order Event Type: Routed Fill (21)",
   [22] = "Order Event Type: Routed Cancel (22)",
-  [23] = "Order Event Type: Move Darkto Cob (23)",
+  [23] = "Order Event Type: Move Dark To Cob (23)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.order_event_type.display = function(value)
@@ -5850,16 +5826,16 @@ euronext_optiq_dropcopygateway_sbe_v5_35.order_type.parse = TvbRange.uint
 euronext_optiq_dropcopygateway_sbe_v5_35.order_type.labels = {
   [1] = "Order Type: Market (1)",
   [2] = "Order Type: Limit (2)",
-  [3] = "Order Type: Stopmarketor Stopmarketonquote (3)",
-  [4] = "Order Type: Stoplimitor Stoplimitonquote (4)",
+  [3] = "Order Type: Stop Market Or Stop Market On Quote (3)",
+  [4] = "Order Type: Stop Limit Or Stop Limit On Quote (4)",
   [5] = "Order Type: Primary Peg (5)",
-  [6] = "Order Type: Markettolimit (6)",
+  [6] = "Order Type: Market To Limit (6)",
   [7] = "Order Type: Market Peg (7)",
   [8] = "Order Type: Mid Point Peg (8)",
   [9] = "Order Type: Average Price (9)",
   [10] = "Order Type: Iceberg (10)",
   [12] = "Order Type: Implied (12)",
-  [13] = "Order Type: Posttrade Implied (13)",
+  [13] = "Order Type: Post Trade Implied (13)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.order_type.display = function(value)
@@ -6516,14 +6492,14 @@ euronext_optiq_dropcopygateway_sbe_v5_35.price_type.labels = {
   [7] = "Price Type: Provisional Intraday (7)",
   [8] = "Price Type: Official Intraday (8)",
   [9] = "Price Type: Official Ydsp (9)",
-  [10] = "Price Type: Na Vfortheinstrumentseligibletothe Nav Trading Facility (10)",
+  [10] = "Price Type: Nav For The Instruments Eligible To The Nav Trading Facility (10)",
   [12] = "Price Type: Adjusted Closing Price (12)",
   [13] = "Price Type: Subscription Price (13)",
   [14] = "Price Type: Indicative Matching Price (14)",
-  [19] = "Price Type: Min Price Outof Session Trades (19)",
-  [20] = "Price Type: Max Price Outof Session Trades (20)",
-  [21] = "Price Type: Min Price Outof Session Block Trades (21)",
-  [22] = "Price Type: Max Price Outof Session Block Trades (22)",
+  [19] = "Price Type: Min Price Out Of Session Trades (19)",
+  [20] = "Price Type: Max Price Out Of Session Trades (20)",
+  [21] = "Price Type: Min Price Out Of Session Block Trades (21)",
+  [22] = "Price Type: Max Price Out Of Session Block Trades (22)",
   [23] = "Price Type: Valuation Price (23)",
   [24] = "Price Type: Fund Subscription (24)",
   [25] = "Price Type: Fund Redemption (25)",
@@ -6973,7 +6949,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.scheduled_event.display = function(valu
     return "Scheduled Event: Reopening (1)"
   end
   if value == 3 then
-    return "Scheduled Event: Resumptionoftrading (3)"
+    return "Scheduled Event: Resumption Of Trading (3)"
   end
   if value == 4 then
     return "Scheduled Event: Closed (4)"
@@ -6982,19 +6958,19 @@ euronext_optiq_dropcopygateway_sbe_v5_35.scheduled_event.display = function(valu
     return "Scheduled Event: Expiry (5)"
   end
   if value == 6 then
-    return "Scheduled Event: Wholesale Largein Scale Li Stradesopenextension (6)"
+    return "Scheduled Event: Wholesale Large In Scale Lis Trades Open Extension (6)"
   end
   if value == 7 then
-    return "Scheduled Event: Wholesale Basistradesopenextension (7)"
+    return "Scheduled Event: Wholesale Basis Trades Open Extension (7)"
   end
   if value == 8 then
-    return "Scheduled Event: Wholesale Against Actualstradesopenextension (8)"
+    return "Scheduled Event: Wholesale Against Actuals Trades Open Extension (8)"
   end
   if value == 9 then
-    return "Scheduled Event: Wholesale Largein Scale Li S Packagetradesopenextension (9)"
+    return "Scheduled Event: Wholesale Large In Scale Lis Package Trades Open Extension (9)"
   end
   if value == 10 then
-    return "Scheduled Event: Wholesale Exchange For Swapstradesopenextension (10)"
+    return "Scheduled Event: Wholesale Exchange For Swaps Trades Open Extension (10)"
   end
   if value == 11 then
     return "Scheduled Event: Wholesale Trades Open Extension (11)"
@@ -7514,7 +7490,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.display = fun
     return "Short Code Role Qualifier: Algorithm (22)"
   end
   if value == 23 then
-    return "Short Code Role Qualifier: Firmor Legal Entity (23)"
+    return "Short Code Role Qualifier: Firm Or Legal Entity (23)"
   end
   if value == 24 then
     return "Short Code Role Qualifier: Natural Person (24)"
@@ -7589,17 +7565,17 @@ euronext_optiq_dropcopygateway_sbe_v5_35.status_reason.labels = {
   [4] = "Status Reason: Collars Breach (4)",
   [7] = "Status Reason: Automatic Reopening (7)",
   [8] = "Status Reason: No Liquidity Provider (8)",
-  [11] = "Status Reason: Knock Inby Issuer (11)",
-  [12] = "Status Reason: Knock Outby Exchange (12)",
-  [13] = "Status Reason: Knock Outby Issuer (13)",
-  [15] = "Status Reason: Actionby Market Operations (15)",
-  [16] = "Status Reason: Waitingfor Tradable State (16)",
+  [11] = "Status Reason: Knock In By Issuer (11)",
+  [12] = "Status Reason: Knock Out By Exchange (12)",
+  [13] = "Status Reason: Knock Out By Issuer (13)",
+  [15] = "Status Reason: Action By Market Operations (15)",
+  [16] = "Status Reason: Waiting For Tradable State (16)",
   [20] = "Status Reason: New Listing (20)",
-  [21] = "Status Reason: Dueto Underlying (21)",
-  [22] = "Status Reason: Outsideof L Pquotes (22)",
+  [21] = "Status Reason: Due To Underlying (21)",
+  [22] = "Status Reason: Outside Of Lp Quotes (22)",
   [23] = "Status Reason: Technical (23)",
-  [24] = "Status Reason: Dueto Leg (24)",
-  [25] = "Status Reason: Dueto Main Market (25)",
+  [24] = "Status Reason: Due To Leg (24)",
+  [25] = "Status Reason: Due To Main Market (25)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.status_reason.display = function(value)
@@ -7704,10 +7680,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.stop_triggered_time_in_force.display = 
     return "Stop Triggered Time In Force: Good Till Cancel (1)"
   end
   if value == 3 then
-    return "Stop Triggered Time In Force: Immediateor Cancel (3)"
+    return "Stop Triggered Time In Force: Immediate Or Cancel (3)"
   end
   if value == 6 then
-    return "Stop Triggered Time In Force: Goodtill Date (6)"
+    return "Stop Triggered Time In Force: Good Till Date (6)"
   end
   if value == 10 then
     return "Stop Triggered Time In Force: Good Till Month Gtm (10)"
@@ -7806,19 +7782,19 @@ euronext_optiq_dropcopygateway_sbe_v5_35.technical_origin.parse = TvbRange.uint
 -- Display: Technical Origin
 euronext_optiq_dropcopygateway_sbe_v5_35.technical_origin.display = function(value)
   if value == 1 then
-    return "Technical Origin: Indextradingarbitrage (1)"
+    return "Technical Origin: Index Trading Arbitrage (1)"
   end
   if value == 2 then
-    return "Technical Origin: Portfoliostrategy (2)"
+    return "Technical Origin: Portfolio Strategy (2)"
   end
   if value == 3 then
-    return "Technical Origin: Unwindorder (3)"
+    return "Technical Origin: Unwind Order (3)"
   end
   if value == 4 then
-    return "Technical Origin: Otherordersdefault (4)"
+    return "Technical Origin: Other Orders Default (4)"
   end
   if value == 5 then
-    return "Technical Origin: Crossmargining (5)"
+    return "Technical Origin: Cross Margining (5)"
   end
   if value == 255 then
     return "Technical Origin: No Value"
@@ -7904,13 +7880,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.time_in_force.parse = TvbRange.uint
 euronext_optiq_dropcopygateway_sbe_v5_35.time_in_force.labels = {
   [0] = "Time In Force: Day (0)",
   [1] = "Time In Force: Good Till Cancel (1)",
-  [2] = "Time In Force: Validfor Uncrossing (2)",
-  [3] = "Time In Force: Immediateor Cancel (3)",
-  [4] = "Time In Force: Fillor Kill (4)",
-  [5] = "Time In Force: Goodtill Time (5)",
-  [6] = "Time In Force: Goodtill Date (6)",
-  [7] = "Time In Force: Validfor Closing Uncrossing (7)",
-  [8] = "Time In Force: Validfor Session (8)",
+  [2] = "Time In Force: Valid For Uncrossing (2)",
+  [3] = "Time In Force: Immediate Or Cancel (3)",
+  [4] = "Time In Force: Fill Or Kill (4)",
+  [5] = "Time In Force: Good Till Time (5)",
+  [6] = "Time In Force: Good Till Date (6)",
+  [7] = "Time In Force: Valid For Closing Uncrossing (7)",
+  [8] = "Time In Force: Valid For Session (8)",
   [10] = "Time In Force: Good Till Month Gtm (10)",
 }
 
@@ -7950,25 +7926,25 @@ euronext_optiq_dropcopygateway_sbe_v5_35.time_in_force_optional.display = functi
     return "Time In Force Optional: Good Till Cancel (1)"
   end
   if value == 2 then
-    return "Time In Force Optional: Validfor Uncrossing (2)"
+    return "Time In Force Optional: Valid For Uncrossing (2)"
   end
   if value == 3 then
-    return "Time In Force Optional: Immediateor Cancel (3)"
+    return "Time In Force Optional: Immediate Or Cancel (3)"
   end
   if value == 4 then
-    return "Time In Force Optional: Fillor Kill (4)"
+    return "Time In Force Optional: Fill Or Kill (4)"
   end
   if value == 5 then
-    return "Time In Force Optional: Goodtill Time (5)"
+    return "Time In Force Optional: Good Till Time (5)"
   end
   if value == 6 then
-    return "Time In Force Optional: Goodtill Date (6)"
+    return "Time In Force Optional: Good Till Date (6)"
   end
   if value == 7 then
-    return "Time In Force Optional: Validfor Closing Uncrossing (7)"
+    return "Time In Force Optional: Valid For Closing Uncrossing (7)"
   end
   if value == 8 then
-    return "Time In Force Optional: Validfor Session (8)"
+    return "Time In Force Optional: Valid For Session (8)"
   end
   if value == 10 then
     return "Time In Force Optional: Good Till Month Gtm (10)"
@@ -8044,13 +8020,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Conventional Trade (1)"
   end
   if value == 2 then
-    return "Trade Type: Largein Scale Li S Trade (2)"
+    return "Trade Type: Large In Scale Lis Trade (2)"
   end
   if value == 3 then
     return "Trade Type: Basis Trade (3)"
   end
   if value == 4 then
-    return "Trade Type: Largein Scale Li S Package Trade (4)"
+    return "Trade Type: Large In Scale Lis Package Trade (4)"
   end
   if value == 5 then
     return "Trade Type: Guaranteed Cross Trade (5)"
@@ -8062,16 +8038,16 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Asset Allocation Trade (7)"
   end
   if value == 9 then
-    return "Trade Type: Exchangefor Swap Trade (9)"
+    return "Trade Type: Exchange For Swap Trade (9)"
   end
   if value == 10 then
-    return "Trade Type: Exchangefor Physical Trade Cash Leg (10)"
+    return "Trade Type: Exchange For Physical Trade Cash Leg (10)"
   end
   if value == 11 then
     return "Trade Type: Strategy Leg Conventional Trade (11)"
   end
   if value == 12 then
-    return "Trade Type: Strategy Leg Largein Scale Li S Trade (12)"
+    return "Trade Type: Strategy Leg Large In Scale Lis Trade (12)"
   end
   if value == 13 then
     return "Trade Type: Strategy Leg Basis Trade (13)"
@@ -8101,7 +8077,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Trade Cancellation (24)"
   end
   if value == 25 then
-    return "Trade Type: Outof Market Trade (25)"
+    return "Trade Type: Out Of Market Trade (25)"
   end
   if value == 26 then
     return "Trade Type: Delta Neutral Trade Underlying Cash Leg (26)"
@@ -8116,10 +8092,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Secondary Listing Trade (29)"
   end
   if value == 30 then
-    return "Trade Type: Requestfor Cross Trade (30)"
+    return "Trade Type: Request For Cross Trade (30)"
   end
   if value == 31 then
-    return "Trade Type: Requestforcrossstrategy Leg Trade (31)"
+    return "Trade Type: Request For Cross Strategy Leg Trade (31)"
   end
   if value == 32 then
     return "Trade Type: Trade Publication (32)"
@@ -8134,28 +8110,28 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Total Traded Volume (36)"
   end
   if value == 37 then
-    return "Trade Type: Etfmtfnav Tradepriceinbp (37)"
+    return "Trade Type: Etf Mtf Nav Trade Price In Bp (37)"
   end
   if value == 38 then
-    return "Trade Type: Etfmtfnav Dark Tradepriceinbp (38)"
+    return "Trade Type: Etf Mtf Nav Dark Trade Price In Bp (38)"
   end
   if value == 39 then
-    return "Trade Type: Guaranteed Cross Negotiateddeal Nliq (39)"
+    return "Trade Type: Guaranteed Cross Negotiated Deal Nliq (39)"
   end
   if value == 40 then
-    return "Trade Type: Guaranteed Cross Negotiateddeal Oilq (40)"
+    return "Trade Type: Guaranteed Cross Negotiated Deal Oilq (40)"
   end
   if value == 41 then
-    return "Trade Type: Largein Scale Trade (41)"
+    return "Trade Type: Large In Scale Trade (41)"
   end
   if value == 42 then
-    return "Trade Type: Largein Scale Tradeinbasispoints (42)"
+    return "Trade Type: Large In Scale Trade In Basis Points (42)"
   end
   if value == 43 then
-    return "Trade Type: Largein Scale Package Tradeinbasispoints (43)"
+    return "Trade Type: Large In Scale Package Trade In Basis Points (43)"
   end
   if value == 44 then
-    return "Trade Type: Strategy Leg Largein Scale Tradeinbasispoints (44)"
+    return "Trade Type: Strategy Leg Large In Scale Trade In Basis Points (44)"
   end
   if value == 45 then
     return "Trade Type: Trade Reversal (45)"
@@ -8176,13 +8152,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.display = function(value)
     return "Trade Type: Odd Lot (50)"
   end
   if value == 100 then
-    return "Trade Type: Conventional Trade Provisionalprice (100)"
+    return "Trade Type: Conventional Trade Provisional Price (100)"
   end
   if value == 101 then
-    return "Trade Type: Largein Scale Li S Trade Provisionalprice (101)"
+    return "Trade Type: Large In Scale Lis Trade Provisional Price (101)"
   end
   if value == 102 then
-    return "Trade Type: Largein Scale Li S Package Trade Provisionalprice (102)"
+    return "Trade Type: Large In Scale Lis Package Trade Provisional Price (102)"
   end
   if value == 103 then
     return "Trade Type: Issuing Or Tender Offer Trade (103)"
@@ -8314,9 +8290,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trading_capacity.parse = TvbRange.uint
 
 -- Display: Trading Capacity
 euronext_optiq_dropcopygateway_sbe_v5_35.trading_capacity.labels = {
-  [1] = "Trading Capacity: Dealingonownaccount (1)",
-  [2] = "Trading Capacity: Matchedprincipal (2)",
-  [3] = "Trading Capacity: Anyothercapacity (3)",
+  [1] = "Trading Capacity: Dealing On Own Account (1)",
+  [2] = "Trading Capacity: Matched Principal (2)",
+  [3] = "Trading Capacity: Any Other Capacity (3)",
 }
 
 euronext_optiq_dropcopygateway_sbe_v5_35.trading_capacity.display = function(value)
@@ -8349,13 +8325,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trading_capacity_optional.parse = TvbRa
 -- Display: Trading Capacity Optional
 euronext_optiq_dropcopygateway_sbe_v5_35.trading_capacity_optional.display = function(value)
   if value == 1 then
-    return "Trading Capacity Optional: Dealingonownaccount (1)"
+    return "Trading Capacity Optional: Dealing On Own Account (1)"
   end
   if value == 2 then
-    return "Trading Capacity Optional: Matchedprincipal (2)"
+    return "Trading Capacity Optional: Matched Principal (2)"
   end
   if value == 3 then
-    return "Trading Capacity Optional: Anyothercapacity (3)"
+    return "Trading Capacity Optional: Any Other Capacity (3)"
   end
   if value == 255 then
     return "Trading Capacity Optional: No Value"
@@ -8396,7 +8372,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trading_group_order_entry_qualifier.dis
     return "Trading Group Order Entry Qualifier: Order Entry Cancel Modify Enabled (1)"
   end
   if value == 2 then
-    return "Trading Group Order Entry Qualifier: Canceland Modify Only (2)"
+    return "Trading Group Order Entry Qualifier: Cancel And Modify Only (2)"
   end
   if value == 3 then
     return "Trading Group Order Entry Qualifier: Cancel Only (3)"
@@ -8558,7 +8534,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.transaction_price_type.display = functi
     return "Transaction Price Type: Non Price Forming Trade (2)"
   end
   if value == 3 then
-    return "Transaction Price Type: Trade Not Contributingto Price Discovery Process (3)"
+    return "Transaction Price Type: Trade Not Contributing To Price Discovery Process (3)"
   end
   if value == 4 then
     return "Transaction Price Type: Dark Trade (4)"
@@ -8599,10 +8575,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.transparency_indicator.display = functi
     return "Transparency Indicator: Lit Regular Trade (0)"
   end
   if value == 1 then
-    return "Transparency Indicator: Dark Tradeand Immediate Publication (1)"
+    return "Transparency Indicator: Dark Trade And Immediate Publication (1)"
   end
   if value == 2 then
-    return "Transparency Indicator: Dark Tradeand Deferred Publication (2)"
+    return "Transparency Indicator: Dark Trade And Deferred Publication (2)"
   end
   if value == 255 then
     return "Transparency Indicator: No Value"
@@ -8722,10 +8698,10 @@ euronext_optiq_dropcopygateway_sbe_v5_35.update_type.labels = {
   [7] = "Update Type: Total Traded Volume (7)",
   [8] = "Update Type: Implied Bid (8)",
   [9] = "Update Type: Implied Offer (9)",
-  [10] = "Update Type: Requestfor Quote (10)",
-  [11] = "Update Type: Requestfor Quote Bid (11)",
-  [12] = "Update Type: Requestfor Size (12)",
-  [13] = "Update Type: Requestfor Quote Offer (13)",
+  [10] = "Update Type: Request For Quote (10)",
+  [11] = "Update Type: Request For Quote Bid (11)",
+  [12] = "Update Type: Request For Size (12)",
+  [13] = "Update Type: Request For Quote Offer (13)",
   [14] = "Update Type: High Dynamic Collar (14)",
   [15] = "Update Type: Low Dynamic Collar (15)",
   [16] = "Update Type: New Bid Rlp (16)",
@@ -8733,19 +8709,19 @@ euronext_optiq_dropcopygateway_sbe_v5_35.update_type.labels = {
   [18] = "Update Type: Updated Bid Rlp (18)",
   [19] = "Update Type: Updated Offer Rlp (19)",
   [24] = "Update Type: Conventional Trade (24)",
-  [25] = "Update Type: Requestfor Cross Rfc Queued (25)",
-  [26] = "Update Type: Requestfor Cross Rfc (26)",
-  [27] = "Update Type: Largein Scale Li S Trade (27)",
+  [25] = "Update Type: Request For Cross Rfc Queued (25)",
+  [26] = "Update Type: Request For Cross Rfc (26)",
+  [27] = "Update Type: Large In Scale Lis Trade (27)",
   [28] = "Update Type: Basis Trade (28)",
-  [29] = "Update Type: Largein Scale Li S Package Trade (29)",
+  [29] = "Update Type: Large In Scale Lis Package Trade (29)",
   [30] = "Update Type: Guaranteed Cross Trade (30)",
   [31] = "Update Type: Against Actual Trade (31)",
   [32] = "Update Type: Asset Allocation Trade (32)",
-  [34] = "Update Type: Exchangefor Swap Trade (34)",
+  [34] = "Update Type: Exchange For Swap Trade (34)",
   [35] = "Update Type: Dark Trade (35)",
-  [36] = "Update Type: Exchangefor Physical Trade Cash Leg (36)",
+  [36] = "Update Type: Exchange For Physical Trade Cash Leg (36)",
   [37] = "Update Type: Strategy Leg Conventional Trade (37)",
-  [38] = "Update Type: Strategy Leg Largein Scale Li S Trade (38)",
+  [38] = "Update Type: Strategy Leg Large In Scale Lis Trade (38)",
   [39] = "Update Type: Strategy Leg Basis Trade (39)",
   [40] = "Update Type: Strategy Leg Guaranteed Cross Trade (40)",
   [41] = "Update Type: Strategy Leg Against Actual Trade (41)",
@@ -8755,13 +8731,13 @@ euronext_optiq_dropcopygateway_sbe_v5_35.update_type.labels = {
   [46] = "Update Type: Bo B Trade (46)",
   [48] = "Update Type: Atom X Trade (48)",
   [50] = "Update Type: Trade Cancellation (50)",
-  [51] = "Update Type: Outof Market Trade (51)",
+  [51] = "Update Type: Out Of Market Trade (51)",
   [52] = "Update Type: Delta Neutral Trade Underlying Cash Leg (52)",
   [53] = "Update Type: Delta Neutral Trade Underlying Future Leg (53)",
   [54] = "Update Type: Euronext Fund Service Trade (54)",
   [55] = "Update Type: Secondary Listing Trade (55)",
-  [56] = "Update Type: Requestfor Cross Trade (56)",
-  [57] = "Update Type: Requestfor Cross Strategy Leg Trade (57)",
+  [56] = "Update Type: Request For Cross Trade (56)",
+  [57] = "Update Type: Request For Cross Strategy Leg Trade (57)",
   [58] = "Update Type: New Bid With Liquidity Provider (58)",
   [59] = "Update Type: New Offer With Liquidity Provider (59)",
   [60] = "Update Type: Updated Bid With Liquidity Provider (60)",
@@ -8769,23 +8745,23 @@ euronext_optiq_dropcopygateway_sbe_v5_35.update_type.labels = {
   [63] = "Update Type: Low Static Collar (63)",
   [64] = "Update Type: High Static Collar (64)",
   [65] = "Update Type: Market Vwap Operation Trade (65)",
-  [66] = "Update Type: Requestfor Size Bid (66)",
-  [67] = "Update Type: Requestfor Size Offer (67)",
+  [66] = "Update Type: Request For Size Bid (66)",
+  [67] = "Update Type: Request For Size Offer (67)",
   [70] = "Update Type: Low Lp Collar (70)",
   [71] = "Update Type: High Lp Collar (71)",
-  [72] = "Update Type: Etfmtfnav Tradepriceinbp (72)",
-  [73] = "Update Type: Etfmtfnav Dark Tradepriceinbp (73)",
-  [74] = "Update Type: New Bidon Wholesale Rfc (74)",
-  [75] = "Update Type: New Offeron Wholesale Rfc (75)",
-  [76] = "Update Type: Updated Bidon Wholesale Rfc (76)",
-  [77] = "Update Type: Updated Offeron Wholesale Rfc (77)",
+  [72] = "Update Type: Etf Mtf Nav Trade Price In Bp (72)",
+  [73] = "Update Type: Etf Mtf Nav Dark Trade Price In Bp (73)",
+  [74] = "Update Type: New Bid On Wholesale Rfc (74)",
+  [75] = "Update Type: New Offer On Wholesale Rfc (75)",
+  [76] = "Update Type: Updated Bid On Wholesale Rfc (76)",
+  [77] = "Update Type: Updated Offer On Wholesale Rfc (77)",
   [78] = "Update Type: Clear Wholesale Rfc (78)",
-  [79] = "Update Type: Guaranteed Cross Negotiateddeal Nliq (79)",
-  [80] = "Update Type: Guaranteed Cross Negotiateddeal Oilq (80)",
-  [81] = "Update Type: Largein Scale Trade (81)",
-  [82] = "Update Type: Largein Scale Tradeinbasispoints (82)",
-  [83] = "Update Type: Largein Scale Package Tradeinbasispoints (83)",
-  [84] = "Update Type: Strategy Leg Largein Scale Tradeinbasispoints (84)",
+  [79] = "Update Type: Guaranteed Cross Negotiated Deal Nliq (79)",
+  [80] = "Update Type: Guaranteed Cross Negotiated Deal Oilq (80)",
+  [81] = "Update Type: Large In Scale Trade (81)",
+  [82] = "Update Type: Large In Scale Trade In Basis Points (82)",
+  [83] = "Update Type: Large In Scale Package Trade In Basis Points (83)",
+  [84] = "Update Type: Strategy Leg Large In Scale Trade In Basis Points (84)",
   [86] = "Update Type: New Bid Rfq Answer (86)",
   [87] = "Update Type: New Offer Rfq Answer (87)",
   [88] = "Update Type: Updated Bid Rfq Answer (88)",
@@ -8800,7 +8776,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.update_type.labels = {
   [97] = "Update Type: Offer Execution Summary (97)",
   [98] = "Update Type: Fsp Triggered (98)",
   [99] = "Update Type: Mid Point Bbo (99)",
-  [100] = "Update Type: Conventional Trade Provisionalprice (100)",
+  [100] = "Update Type: Conventional Trade Provisional Price (100)",
   [101] = "Update Type: High Order Price Control Collar (101)",
   [102] = "Update Type: Low Order Price Control Collar (102)",
   [103] = "Update Type: Order Price Control Collar Reference Price (103)",
@@ -8875,7 +8851,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.wholesale_trade_type.parse = TvbRange.u
 -- Display: Wholesale Trade Type
 euronext_optiq_dropcopygateway_sbe_v5_35.wholesale_trade_type.display = function(value)
   if value == 0 then
-    return "Wholesale Trade Type: Largein Scale Trade Formerly Block Trade (0)"
+    return "Wholesale Trade Type: Large In Scale Trade Formerly Block Trade (0)"
   end
   if value == 1 then
     return "Wholesale Trade Type: Against Actual (1)"
@@ -8970,29 +8946,28 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_clear_book_message.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- D C Quote Request Message Short Codes Details Non Modifiable Group:
--- ShortCodesDetailsNonModifiable
+-- Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group = {}
 
--- Size: D C Quote Request Message Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.size =
+-- Size: Short Codes Details Non Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.original_short_code_type.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
 
--- Display: D C Quote Request Message Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.display = function(packet, parent, length)
+-- Display: Short Codes Details Non Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Request Message Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.fields = function(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+-- Dissect Fields: Short Codes Details Non Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.fields = function(buffer, offset, packet, parent, short_codes_details_non_modifiable_group_index)
   local index = offset
 
-  -- Implicit D C Quote Request Message Short Codes Details Non Modifiable Group Index
-  if d_c_quote_request_message_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group_index, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+  -- Implicit Short Codes Details Non Modifiable Group Index
+  if short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_group_index, short_codes_details_non_modifiable_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9008,21 +8983,21 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_d
   return index
 end
 
--- Dissect: D C Quote Request Message Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+-- Dissect: Short Codes Details Non Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, short_codes_details_non_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, short_codes_details_non_modifiable_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, short_codes_details_non_modifiable_group_index)
   end
 end
 
@@ -9073,31 +9048,30 @@ euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- D C Quote Request Message Short Codes Details Non Modifiable Groups:
--- ShortCodesDetailsNonModifiable Block
+-- Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups = {}
 
--- Calculate size of: D C Quote Request Message Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.size = function(buffer, offset)
+-- Calculate size of: Short Codes Details Non Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_request_message_short_codes_details_non_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_request_message_short_codes_details_non_modifiable_group_count * 3
+  local short_codes_details_non_modifiable_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + short_codes_details_non_modifiable_group_count * 3
 
   return index
 end
 
--- Display: D C Quote Request Message Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.display = function(packet, parent, length)
+-- Display: Short Codes Details Non Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Request Message Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Short Codes Details Non Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -9106,56 +9080,56 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_d
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Request Message Short Codes Details Non Modifiable Group
-  for d_c_quote_request_message_short_codes_details_non_modifiable_group_index = 1, num_in_group do
-    index, d_c_quote_request_message_short_codes_details_non_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_group.dissect(buffer, index, packet, parent, d_c_quote_request_message_short_codes_details_non_modifiable_group_index)
+  -- Repeating: Short Codes Details Non Modifiable Group
+  for short_codes_details_non_modifiable_group_index = 1, num_in_group do
+    index, short_codes_details_non_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_group.dissect(buffer, index, packet, parent, short_codes_details_non_modifiable_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Request Message Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Short Codes Details Non Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_short_codes_details_non_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_non_modifiable_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Request Message Non Modifiable Short Codes Group: NonModifiableShortCodes
+-- Non Modifiable Short Codes Group: NonModifiableShortCodes
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group = {}
 
--- Size: D C Quote Request Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.size =
+-- Size: Non Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.original_client_id_short_code.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.original_exec_w_firm_short_code.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.original_invest_decis_w_firm_short_code.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.original_non_exec_broker_short_code.size
 
--- Display: D C Quote Request Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.display = function(packet, parent, length)
+-- Display: Non Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Request Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+-- Dissect Fields: Non Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, non_modifiable_short_codes_group_index)
   local index = offset
 
-  -- Implicit D C Quote Request Message Non Modifiable Short Codes Group Index
-  if d_c_quote_request_message_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_group_index, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+  -- Implicit Non Modifiable Short Codes Group Index
+  if non_modifiable_short_codes_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_group_index, non_modifiable_short_codes_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9174,49 +9148,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiabl
   return index
 end
 
--- Dissect: D C Quote Request Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+-- Dissect: Non Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, non_modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, non_modifiable_short_codes_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, non_modifiable_short_codes_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Request Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
+-- Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups = {}
 
--- Calculate size of: D C Quote Request Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.size = function(buffer, offset)
+-- Calculate size of: Non Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_request_message_non_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_request_message_non_modifiable_short_codes_group_count * 16
+  local non_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + non_modifiable_short_codes_group_count * 16
 
   return index
 end
 
--- Display: D C Quote Request Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.display = function(packet, parent, length)
+-- Display: Non Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Request Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Non Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -9225,29 +9199,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiabl
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Request Message Non Modifiable Short Codes Group
-  for d_c_quote_request_message_non_modifiable_short_codes_group_index = 1, num_in_group do
-    index, d_c_quote_request_message_non_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_group.dissect(buffer, index, packet, parent, d_c_quote_request_message_non_modifiable_short_codes_group_index)
+  -- Repeating: Non Modifiable Short Codes Group
+  for non_modifiable_short_codes_group_index = 1, num_in_group do
+    index, non_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_group.dissect(buffer, index, packet, parent, non_modifiable_short_codes_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Request Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Non Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_request_message_non_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.non_modifiable_short_codes_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -9380,9 +9354,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_quote_request_message.size = functio
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.sequence_time.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.size(buffer, offset + index)
 
   return index
 end
@@ -9462,11 +9436,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_quote_request_message.fields = funct
   -- Sequence Time: uint64_t
   index, sequence_time = euronext_optiq_dropcopygateway_sbe_v5_35.sequence_time.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Request Message Non Modifiable Short Codes Groups: Struct of 2 fields
-  index, d_c_quote_request_message_non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Non Modifiable Short Codes Groups: Struct of 2 fields
+  index, non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Request Message Short Codes Details Non Modifiable Groups: Struct of 2 fields
-  index, d_c_quote_request_message_short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_request_message_short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Non Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -9676,12 +9650,12 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_declaration_fill_message.disse
 end
 
 -----------------------------------------------------------------------
--- D C Trade Message Matched Declarations Group: MatchedDeclarations
+-- Matched Declarations Group: MatchedDeclarations
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group = {}
 
--- Size: D C Trade Message Matched Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.size =
+-- Size: Matched Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.declaration_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.side.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.operation_type.size + 
@@ -9699,18 +9673,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_
   euronext_optiq_dropcopygateway_sbe_v5_35.trader_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.investor_id.size
 
--- Display: D C Trade Message Matched Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.display = function(packet, parent, length)
+-- Display: Matched Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Trade Message Matched Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.fields = function(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
+-- Dissect Fields: Matched Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.fields = function(buffer, offset, packet, parent, matched_declarations_group_index)
   local index = offset
 
-  -- Implicit D C Trade Message Matched Declarations Group Index
-  if d_c_trade_message_matched_declarations_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_group_index, d_c_trade_message_matched_declarations_group_index)
+  -- Implicit Matched Declarations Group Index
+  if matched_declarations_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_group_index, matched_declarations_group_index)
     tree.set_generated(iteration)
   end
 
@@ -9765,49 +9739,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_
   return index
 end
 
--- Dissect: D C Trade Message Matched Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.dissect = function(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
+-- Dissect: Matched Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.dissect = function(buffer, offset, packet, parent, matched_declarations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.fields(buffer, offset, packet, parent, matched_declarations_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_declarations_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.fields(buffer, offset, packet, parent, matched_declarations_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Trade Message Matched Declarations Groups: MatchedDeclarations Block
+-- Matched Declarations Groups: MatchedDeclarations Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups = {}
 
--- Calculate size of: D C Trade Message Matched Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.size = function(buffer, offset)
+-- Calculate size of: Matched Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_trade_message_matched_declarations_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_trade_message_matched_declarations_group_count * 124
+  local matched_declarations_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + matched_declarations_group_count * 124
 
   return index
 end
 
--- Display: D C Trade Message Matched Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.display = function(packet, parent, length)
+-- Display: Matched Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Trade Message Matched Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Matched Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -9816,29 +9790,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Trade Message Matched Declarations Group
-  for d_c_trade_message_matched_declarations_group_index = 1, num_in_group do
-    index, d_c_trade_message_matched_declarations_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_group.dissect(buffer, index, packet, parent, d_c_trade_message_matched_declarations_group_index)
+  -- Repeating: Matched Declarations Group
+  for matched_declarations_group_index = 1, num_in_group do
+    index, matched_declarations_group = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_group.dissect(buffer, index, packet, parent, matched_declarations_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Trade Message Matched Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Matched Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_declarations_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_declarations_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10048,12 +10022,12 @@ euronext_optiq_dropcopygateway_sbe_v5_35.open_close.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- D C Trade Message Matched Orders Group: MatchedOrders
+-- Matched Orders Group: MatchedOrders
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group = {}
 
--- Size: D C Trade Message Matched Orders Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.size =
+-- Size: Matched Orders Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.order_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.order_side.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.order_type.size + 
@@ -10078,18 +10052,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.
   euronext_optiq_dropcopygateway_sbe_v5_35.cross_order_indicator_optional.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction.size
 
--- Display: D C Trade Message Matched Orders Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.display = function(packet, parent, length)
+-- Display: Matched Orders Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Trade Message Matched Orders Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.fields = function(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
+-- Dissect Fields: Matched Orders Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.fields = function(buffer, offset, packet, parent, matched_orders_group_index)
   local index = offset
 
-  -- Implicit D C Trade Message Matched Orders Group Index
-  if d_c_trade_message_matched_orders_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_group_index, d_c_trade_message_matched_orders_group_index)
+  -- Implicit Matched Orders Group Index
+  if matched_orders_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_group_index, matched_orders_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10165,49 +10139,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.
   return index
 end
 
--- Dissect: D C Trade Message Matched Orders Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.dissect = function(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
+-- Dissect: Matched Orders Group
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.dissect = function(buffer, offset, packet, parent, matched_orders_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.fields(buffer, offset, packet, parent, matched_orders_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.fields(buffer, offset, packet, parent, d_c_trade_message_matched_orders_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.fields(buffer, offset, packet, parent, matched_orders_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Trade Message Matched Orders Groups: MatchedOrders Block
+-- Matched Orders Groups: MatchedOrders Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups = {}
 
--- Calculate size of: D C Trade Message Matched Orders Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.size = function(buffer, offset)
+-- Calculate size of: Matched Orders Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_trade_message_matched_orders_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_trade_message_matched_orders_group_count * 140
+  local matched_orders_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + matched_orders_group_count * 140
 
   return index
 end
 
--- Display: D C Trade Message Matched Orders Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.display = function(packet, parent, length)
+-- Display: Matched Orders Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Trade Message Matched Orders Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Matched Orders Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -10216,29 +10190,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Trade Message Matched Orders Group
-  for d_c_trade_message_matched_orders_group_index = 1, num_in_group do
-    index, d_c_trade_message_matched_orders_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_group.dissect(buffer, index, packet, parent, d_c_trade_message_matched_orders_group_index)
+  -- Repeating: Matched Orders Group
+  for matched_orders_group_index = 1, num_in_group do
+    index, matched_orders_group = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_group.dissect(buffer, index, packet, parent, matched_orders_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Trade Message Matched Orders Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Matched Orders Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_trade_message_matched_orders_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.matched_orders_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10385,9 +10359,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_trade_message.size = function(buffer
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.size(buffer, offset + index)
 
   return index
 end
@@ -10461,11 +10435,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_trade_message.fields = function(buff
   -- Trade Type: TradeType_enum
   index, trade_type = euronext_optiq_dropcopygateway_sbe_v5_35.trade_type.dissect(buffer, index, packet, parent)
 
-  -- D C Trade Message Matched Orders Groups: Struct of 2 fields
-  index, d_c_trade_message_matched_orders_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_orders_groups.dissect(buffer, index, packet, parent)
+  -- Matched Orders Groups: Struct of 2 fields
+  index, matched_orders_groups = euronext_optiq_dropcopygateway_sbe_v5_35.matched_orders_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Trade Message Matched Declarations Groups: Struct of 2 fields
-  index, d_c_trade_message_matched_declarations_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_trade_message_matched_declarations_groups.dissect(buffer, index, packet, parent)
+  -- Matched Declarations Groups: Struct of 2 fields
+  index, matched_declarations_groups = euronext_optiq_dropcopygateway_sbe_v5_35.matched_declarations_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -10717,12 +10691,12 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_trade_declaration_cancellation
 end
 
 -----------------------------------------------------------------------
--- D C Short Trade Declaration Message Short Trade Declarations Group: ShortTradeDeclarations
+-- Short Trade Declarations Group: ShortTradeDeclarations
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group = {}
 
--- Size: D C Short Trade Declaration Message Short Trade Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.size =
+-- Size: Short Trade Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.declaration_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.price_optional.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.quantity_optional.size + 
@@ -10741,18 +10715,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_sho
   euronext_optiq_dropcopygateway_sbe_v5_35.client_order_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.free_text.size
 
--- Display: D C Short Trade Declaration Message Short Trade Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.display = function(packet, parent, length)
+-- Display: Short Trade Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Short Trade Declaration Message Short Trade Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.fields = function(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+-- Dissect Fields: Short Trade Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.fields = function(buffer, offset, packet, parent, short_trade_declarations_group_index)
   local index = offset
 
-  -- Implicit D C Short Trade Declaration Message Short Trade Declarations Group Index
-  if d_c_short_trade_declaration_message_short_trade_declarations_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_group_index, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+  -- Implicit Short Trade Declarations Group Index
+  if short_trade_declarations_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_group_index, short_trade_declarations_group_index)
     tree.set_generated(iteration)
   end
 
@@ -10810,49 +10784,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_sho
   return index
 end
 
--- Dissect: D C Short Trade Declaration Message Short Trade Declarations Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.dissect = function(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+-- Dissect: Short Trade Declarations Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.dissect = function(buffer, offset, packet, parent, short_trade_declarations_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.fields(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.fields(buffer, offset, packet, parent, short_trade_declarations_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.fields(buffer, offset, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.fields(buffer, offset, packet, parent, short_trade_declarations_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Short Trade Declaration Message Short Trade Declarations Groups: ShortTradeDeclarations Block
+-- Short Trade Declarations Groups: ShortTradeDeclarations Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups = {}
 
--- Calculate size of: D C Short Trade Declaration Message Short Trade Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.size = function(buffer, offset)
+-- Calculate size of: Short Trade Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_short_trade_declaration_message_short_trade_declarations_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_short_trade_declaration_message_short_trade_declarations_group_count * 139
+  local short_trade_declarations_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + short_trade_declarations_group_count * 139
 
   return index
 end
 
--- Display: D C Short Trade Declaration Message Short Trade Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.display = function(packet, parent, length)
+-- Display: Short Trade Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Short Trade Declaration Message Short Trade Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Short Trade Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -10861,29 +10835,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_sho
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Short Trade Declaration Message Short Trade Declarations Group
-  for d_c_short_trade_declaration_message_short_trade_declarations_group_index = 1, num_in_group do
-    index, d_c_short_trade_declaration_message_short_trade_declarations_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_group.dissect(buffer, index, packet, parent, d_c_short_trade_declaration_message_short_trade_declarations_group_index)
+  -- Repeating: Short Trade Declarations Group
+  for short_trade_declarations_group_index = 1, num_in_group do
+    index, short_trade_declarations_group = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_group.dissect(buffer, index, packet, parent, short_trade_declarations_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Short Trade Declaration Message Short Trade Declarations Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Short Trade Declarations Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_trade_declaration_message_short_trade_declarations_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_trade_declarations_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10926,7 +10900,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_trade_declaration_message.size
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag_optional.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.size(buffer, offset + index)
 
   return index
 end
@@ -10985,8 +10959,8 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_trade_declaration_message.fiel
   -- Guarantee Flag Optional: GuaranteeFlag_enum
   index, guarantee_flag_optional = euronext_optiq_dropcopygateway_sbe_v5_35.guarantee_flag_optional.dissect(buffer, index, packet, parent)
 
-  -- D C Short Trade Declaration Message Short Trade Declarations Groups: Struct of 2 fields
-  index, d_c_short_trade_declaration_message_short_trade_declarations_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_trade_declaration_message_short_trade_declarations_groups.dissect(buffer, index, packet, parent)
+  -- Short Trade Declarations Groups: Struct of 2 fields
+  index, short_trade_declarations_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_trade_declarations_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -11478,27 +11452,27 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dcafqrfe_message.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Modifiable Short Codes Group: ModifiableShortCodes
+-- Modifiable Short Codes Group: ModifiableShortCodes
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group = {}
 
--- Size: D C Quote Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.size =
+-- Size: Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.event_client_id_short_code.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.event_exec_w_firm_short_code.size
 
--- Display: D C Quote Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.display = function(packet, parent, length)
+-- Display: Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
+-- Dissect Fields: Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, modifiable_short_codes_group_index)
   local index = offset
 
-  -- Implicit D C Quote Message Modifiable Short Codes Group Index
-  if d_c_quote_message_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_group_index, d_c_quote_message_modifiable_short_codes_group_index)
+  -- Implicit Modifiable Short Codes Group Index
+  if modifiable_short_codes_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_group_index, modifiable_short_codes_group_index)
     tree.set_generated(iteration)
   end
 
@@ -11511,49 +11485,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_code
   return index
 end
 
--- Dissect: D C Quote Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
+-- Dissect: Modifiable Short Codes Group
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, modifiable_short_codes_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.fields(buffer, offset, packet, parent, modifiable_short_codes_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.fields(buffer, offset, packet, parent, modifiable_short_codes_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Modifiable Short Codes Groups: ModifiableShortCodes Block
+-- Modifiable Short Codes Groups: ModifiableShortCodes Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups = {}
 
--- Calculate size of: D C Quote Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.size = function(buffer, offset)
+-- Calculate size of: Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_message_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_message_modifiable_short_codes_group_count * 8
+  local modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + modifiable_short_codes_group_count * 8
 
   return index
 end
 
--- Display: D C Quote Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.display = function(packet, parent, length)
+-- Display: Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -11562,158 +11536,39 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_code
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Message Modifiable Short Codes Group
-  for d_c_quote_message_modifiable_short_codes_group_index = 1, num_in_group do
-    index, d_c_quote_message_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_group.dissect(buffer, index, packet, parent, d_c_quote_message_modifiable_short_codes_group_index)
+  -- Repeating: Modifiable Short Codes Group
+  for modifiable_short_codes_group_index = 1, num_in_group do
+    index, modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_group.dissect(buffer, index, packet, parent, modifiable_short_codes_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Modifiable Short Codes Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.modifiable_short_codes_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Non Modifiable Short Codes Group: NonModifiableShortCodes
+-- Clearing Dataset Group: ClearingDataset
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group = {}
 
--- Size: D C Quote Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_client_id_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_exec_w_firm_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_invest_decis_w_firm_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_non_exec_broker_short_code.size
-
--- Display: D C Quote Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Quote Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
-  local index = offset
-
-  -- Implicit D C Quote Message Non Modifiable Short Codes Group Index
-  if d_c_quote_message_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_group_index, d_c_quote_message_non_modifiable_short_codes_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Original Client Id Short Code: int32_t
-  index, original_client_id_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_client_id_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Exec W Firm Short Code: int32_t
-  index, original_exec_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_exec_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Invest Decis W Firm Short Code: int32_t
-  index, original_invest_decis_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_invest_decis_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Non Exec Broker Short Code: int32_t
-  index, original_non_exec_broker_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_non_exec_broker_short_code.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: D C Quote Message Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- D C Quote Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups = {}
-
--- Calculate size of: D C Quote Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local d_c_quote_message_non_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_message_non_modifiable_short_codes_group_count * 16
-
-  return index
-end
-
--- Display: D C Quote Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Quote Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: D C Quote Message Non Modifiable Short Codes Group
-  for d_c_quote_message_non_modifiable_short_codes_group_index = 1, num_in_group do
-    index, d_c_quote_message_non_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_group.dissect(buffer, index, packet, parent, d_c_quote_message_non_modifiable_short_codes_group_index)
-  end
-
-  return index
-end
-
--- Dissect: D C Quote Message Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_non_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- D C Quote Message Clearing Dataset Group: ClearingDataset
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group = {}
-
--- Size: D C Quote Message Clearing Dataset Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.size =
+-- Size: Clearing Dataset Group
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.clearing_firm_id_optional.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.client_id.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.account_number.size + 
@@ -11722,18 +11577,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_grou
   euronext_optiq_dropcopygateway_sbe_v5_35.clearing_instruction_optional.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.free_text.size
 
--- Display: D C Quote Message Clearing Dataset Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.display = function(packet, parent, length)
+-- Display: Clearing Dataset Group
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Clearing Dataset Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.fields = function(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
+-- Dissect Fields: Clearing Dataset Group
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.fields = function(buffer, offset, packet, parent, clearing_dataset_group_index)
   local index = offset
 
-  -- Implicit D C Quote Message Clearing Dataset Group Index
-  if d_c_quote_message_clearing_dataset_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_group_index, d_c_quote_message_clearing_dataset_group_index)
+  -- Implicit Clearing Dataset Group Index
+  if clearing_dataset_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_group_index, clearing_dataset_group_index)
     tree.set_generated(iteration)
   end
 
@@ -11761,49 +11616,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_grou
   return index
 end
 
--- Dissect: D C Quote Message Clearing Dataset Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
+-- Dissect: Clearing Dataset Group
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.dissect = function(buffer, offset, packet, parent, clearing_dataset_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.fields(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.fields(buffer, offset, packet, parent, clearing_dataset_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.fields(buffer, offset, packet, parent, d_c_quote_message_clearing_dataset_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.fields(buffer, offset, packet, parent, clearing_dataset_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Clearing Dataset Groups: ClearingDataset Block
+-- Clearing Dataset Groups: ClearingDataset Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups = {}
 
--- Calculate size of: D C Quote Message Clearing Dataset Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.size = function(buffer, offset)
+-- Calculate size of: Clearing Dataset Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_message_clearing_dataset_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_message_clearing_dataset_group_count * 51
+  local clearing_dataset_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + clearing_dataset_group_count * 51
 
   return index
 end
 
--- Display: D C Quote Message Clearing Dataset Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.display = function(packet, parent, length)
+-- Display: Clearing Dataset Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Clearing Dataset Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Clearing Dataset Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -11812,39 +11667,39 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_grou
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Message Clearing Dataset Group
-  for d_c_quote_message_clearing_dataset_group_index = 1, num_in_group do
-    index, d_c_quote_message_clearing_dataset_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_group.dissect(buffer, index, packet, parent, d_c_quote_message_clearing_dataset_group_index)
+  -- Repeating: Clearing Dataset Group
+  for clearing_dataset_group_index = 1, num_in_group do
+    index, clearing_dataset_group = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_group.dissect(buffer, index, packet, parent, clearing_dataset_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Message Clearing Dataset Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Clearing Dataset Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_clearing_dataset_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.clearing_dataset_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Offer Quoterep Group: OfferQuoterep
+-- Offer Quote Rep Group: OfferQuoterep
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group = {}
 
--- Size: D C Quote Message Offer Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.size =
+-- Size: Offer Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.offer_size.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.offer_px.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_priority.size + 
@@ -11857,18 +11712,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.
   euronext_optiq_dropcopygateway_sbe_v5_35.offer_previous_size.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.offer_previous_px.size
 
--- Display: D C Quote Message Offer Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.display = function(packet, parent, length)
+-- Display: Offer Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Offer Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.fields = function(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
+-- Dissect Fields: Offer Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.fields = function(buffer, offset, packet, parent, offer_quote_rep_group_index)
   local index = offset
 
-  -- Implicit D C Quote Message Offer Quoterep Group Index
-  if d_c_quote_message_offer_quoterep_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_group_index, d_c_quote_message_offer_quoterep_group_index)
+  -- Implicit Offer Quote Rep Group Index
+  if offer_quote_rep_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_group_index, offer_quote_rep_group_index)
     tree.set_generated(iteration)
   end
 
@@ -11908,49 +11763,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.
   return index
 end
 
--- Dissect: D C Quote Message Offer Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
+-- Dissect: Offer Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.dissect = function(buffer, offset, packet, parent, offer_quote_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.fields(buffer, offset, packet, parent, offer_quote_rep_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_offer_quoterep_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.fields(buffer, offset, packet, parent, offer_quote_rep_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Offer Quoterep Groups: OfferQuoterep Block
+-- Offer Quote Rep Groups: OfferQuoterep Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups = {}
 
--- Calculate size of: D C Quote Message Offer Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.size = function(buffer, offset)
+-- Calculate size of: Offer Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_message_offer_quoterep_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_message_offer_quoterep_group_count * 68
+  local offer_quote_rep_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + offer_quote_rep_group_count * 68
 
   return index
 end
 
--- Display: D C Quote Message Offer Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.display = function(packet, parent, length)
+-- Display: Offer Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Offer Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Offer Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -11959,39 +11814,39 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Message Offer Quoterep Group
-  for d_c_quote_message_offer_quoterep_group_index = 1, num_in_group do
-    index, d_c_quote_message_offer_quoterep_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_group.dissect(buffer, index, packet, parent, d_c_quote_message_offer_quoterep_group_index)
+  -- Repeating: Offer Quote Rep Group
+  for offer_quote_rep_group_index = 1, num_in_group do
+    index, offer_quote_rep_group = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_group.dissect(buffer, index, packet, parent, offer_quote_rep_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Message Offer Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Offer Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_offer_quoterep_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.offer_quote_rep_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.fields(buffer, offset, packet, parent)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Bid Quoterep Group: BidQuoterep
+-- Bid Quote Rep Group: BidQuoterep
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group = {}
 
--- Size: D C Quote Message Bid Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.size =
+-- Size: Bid Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.bid_size.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.bid_px.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_priority.size + 
@@ -12004,18 +11859,18 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.si
   euronext_optiq_dropcopygateway_sbe_v5_35.bid_previous_size.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.bid_previous_px.size
 
--- Display: D C Quote Message Bid Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.display = function(packet, parent, length)
+-- Display: Bid Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Bid Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.fields = function(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
+-- Dissect Fields: Bid Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.fields = function(buffer, offset, packet, parent, bid_quote_rep_group_index)
   local index = offset
 
-  -- Implicit D C Quote Message Bid Quoterep Group Index
-  if d_c_quote_message_bid_quoterep_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_group_index, d_c_quote_message_bid_quoterep_group_index)
+  -- Implicit Bid Quote Rep Group Index
+  if bid_quote_rep_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_group_index, bid_quote_rep_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12055,49 +11910,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.fi
   return index
 end
 
--- Dissect: D C Quote Message Bid Quoterep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.dissect = function(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
+-- Dissect: Bid Quote Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.dissect = function(buffer, offset, packet, parent, bid_quote_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.fields(buffer, offset, packet, parent, bid_quote_rep_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.fields(buffer, offset, packet, parent, d_c_quote_message_bid_quoterep_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.fields(buffer, offset, packet, parent, bid_quote_rep_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Quote Message Bid Quoterep Groups: BidQuoterep Block
+-- Bid Quote Rep Groups: BidQuoterep Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups = {}
 
--- Calculate size of: D C Quote Message Bid Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.size = function(buffer, offset)
+-- Calculate size of: Bid Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_quote_message_bid_quoterep_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_quote_message_bid_quoterep_group_count * 68
+  local bid_quote_rep_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + bid_quote_rep_group_count * 68
 
   return index
 end
 
--- Display: D C Quote Message Bid Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.display = function(packet, parent, length)
+-- Display: Bid Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Quote Message Bid Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Bid Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -12106,29 +11961,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.f
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Quote Message Bid Quoterep Group
-  for d_c_quote_message_bid_quoterep_group_index = 1, num_in_group do
-    index, d_c_quote_message_bid_quoterep_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_group.dissect(buffer, index, packet, parent, d_c_quote_message_bid_quoterep_group_index)
+  -- Repeating: Bid Quote Rep Group
+  for bid_quote_rep_group_index = 1, num_in_group do
+    index, bid_quote_rep_group = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_group.dissect(buffer, index, packet, parent, bid_quote_rep_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Quote Message Bid Quoterep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Bid Quote Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_quote_message_bid_quoterep_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.bid_quote_rep_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12352,15 +12207,15 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_quote_message.size = function(buffer
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.stpid.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.size(buffer, offset + index)
 
   return index
 end
@@ -12425,20 +12280,20 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_quote_message.fields = function(buff
   -- Stpid: uint16_t
   index, stpid = euronext_optiq_dropcopygateway_sbe_v5_35.stpid.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Message Bid Quoterep Groups: Struct of 2 fields
-  index, d_c_quote_message_bid_quoterep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_bid_quoterep_groups.dissect(buffer, index, packet, parent)
+  -- Bid Quote Rep Groups: Struct of 2 fields
+  index, bid_quote_rep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.bid_quote_rep_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Message Offer Quoterep Groups: Struct of 2 fields
-  index, d_c_quote_message_offer_quoterep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_offer_quoterep_groups.dissect(buffer, index, packet, parent)
+  -- Offer Quote Rep Groups: Struct of 2 fields
+  index, offer_quote_rep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.offer_quote_rep_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Message Clearing Dataset Groups: Struct of 2 fields
-  index, d_c_quote_message_clearing_dataset_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_clearing_dataset_groups.dissect(buffer, index, packet, parent)
+  -- Clearing Dataset Groups: Struct of 2 fields
+  index, clearing_dataset_groups = euronext_optiq_dropcopygateway_sbe_v5_35.clearing_dataset_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Message Non Modifiable Short Codes Groups: Struct of 2 fields
-  index, d_c_quote_message_non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Non Modifiable Short Codes Groups: Struct of 2 fields
+  index, non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Quote Message Modifiable Short Codes Groups: Struct of 2 fields
-  index, d_c_quote_message_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_quote_message_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Modifiable Short Codes Groups: Struct of 2 fields
+  index, modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -12462,28 +12317,28 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_quote_message.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Trade Bust Notification Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
+-- Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
 
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group = {}
 
--- Size: Trade Bust Notification Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.size =
+-- Size: Short Codes Details Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.event_short_code_type.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
 
--- Display: Trade Bust Notification Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.display = function(packet, parent, length)
+-- Display: Short Codes Details Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Trade Bust Notification Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.fields = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
+-- Dissect Fields: Short Codes Details Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.fields = function(buffer, offset, packet, parent, short_codes_details_modifiable_group_index)
   local index = offset
 
-  -- Implicit Trade Bust Notification Short Codes Details Modifiable Group Index
-  if trade_bust_notification_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_group_index, trade_bust_notification_short_codes_details_modifiable_group_index)
+  -- Implicit Short Codes Details Modifiable Group Index
+  if short_codes_details_modifiable_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_group_index, short_codes_details_modifiable_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12499,49 +12354,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_det
   return index
 end
 
--- Dissect: Trade Bust Notification Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
+-- Dissect: Short Codes Details Modifiable Group
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, short_codes_details_modifiable_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, short_codes_details_modifiable_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, short_codes_details_modifiable_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- Trade Bust Notification Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
+-- Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups = {}
 
--- Calculate size of: Trade Bust Notification Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.size = function(buffer, offset)
+-- Calculate size of: Short Codes Details Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local trade_bust_notification_short_codes_details_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + trade_bust_notification_short_codes_details_modifiable_group_count * 3
+  local short_codes_details_modifiable_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + short_codes_details_modifiable_group_count * 3
 
   return index
 end
 
--- Display: Trade Bust Notification Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.display = function(packet, parent, length)
+-- Display: Short Codes Details Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Trade Bust Notification Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Short Codes Details Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -12550,145 +12405,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_det
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: Trade Bust Notification Short Codes Details Modifiable Group
-  for trade_bust_notification_short_codes_details_modifiable_group_index = 1, num_in_group do
-    index, trade_bust_notification_short_codes_details_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_group.dissect(buffer, index, packet, parent, trade_bust_notification_short_codes_details_modifiable_group_index)
+  -- Repeating: Short Codes Details Modifiable Group
+  for short_codes_details_modifiable_group_index = 1, num_in_group do
+    index, short_codes_details_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_group.dissect(buffer, index, packet, parent, short_codes_details_modifiable_group_index)
   end
 
   return index
 end
 
--- Dissect: Trade Bust Notification Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Short Codes Details Modifiable Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.short_codes_details_modifiable_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Trade Bust Notification Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
-
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group = {}
-
--- Size: Trade Bust Notification Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_short_code_type.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
-
--- Display: Trade Bust Notification Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Trade Bust Notification Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.fields = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-  local index = offset
-
-  -- Implicit Trade Bust Notification Short Codes Details Non Modifiable Group Index
-  if trade_bust_notification_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_group_index, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Original Short Code Type: OriginalShortCodeType_enum
-  index, original_short_code_type = euronext_optiq_dropcopygateway_sbe_v5_35.original_short_code_type.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role: ShortCodeRole_enum
-  index, short_code_role = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role Qualifier: ShortCodeRoleQualifier_enum
-  index, short_code_role_qualifier = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Trade Bust Notification Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Trade Bust Notification Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable
--- Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups = {}
-
--- Calculate size of: Trade Bust Notification Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local trade_bust_notification_short_codes_details_non_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + trade_bust_notification_short_codes_details_non_modifiable_group_count * 3
-
-  return index
-end
-
--- Display: Trade Bust Notification Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Trade Bust Notification Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Trade Bust Notification Short Codes Details Non Modifiable Group
-  for trade_bust_notification_short_codes_details_non_modifiable_group_index = 1, num_in_group do
-    index, trade_bust_notification_short_codes_details_non_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_group.dissect(buffer, index, packet, parent, trade_bust_notification_short_codes_details_non_modifiable_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Trade Bust Notification Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.trade_bust_notification_short_codes_details_non_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -12785,9 +12524,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_message.size = 
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.parent_trade_unique_identifier.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.size(buffer, offset + index)
 
   return index
 end
@@ -12927,11 +12666,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_message.fields 
   -- Parent Trade Unique Identifier: char16
   index, parent_trade_unique_identifier = euronext_optiq_dropcopygateway_sbe_v5_35.parent_trade_unique_identifier.dissect(buffer, index, packet, parent)
 
-  -- Trade Bust Notification Short Codes Details Non Modifiable Groups: Struct of 2 fields
-  index, trade_bust_notification_short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Non Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
 
-  -- Trade Bust Notification Short Codes Details Modifiable Groups: Struct of 2 fields
-  index, trade_bust_notification_short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -12955,27 +12694,27 @@ euronext_optiq_dropcopygateway_sbe_v5_35.trade_bust_notification_message.dissect
 end
 
 -----------------------------------------------------------------------
--- D C Static Collars Message Static Collarsrep Group: StaticCollarsrep
+-- Static Collars Rep Group: StaticCollarsrep
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group = {}
 
--- Size: D C Static Collars Message Static Collarsrep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.size =
+-- Size: Static Collars Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.size =
   euronext_optiq_dropcopygateway_sbe_v5_35.update_type.size + 
   euronext_optiq_dropcopygateway_sbe_v5_35.price.size
 
--- Display: D C Static Collars Message Static Collarsrep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.display = function(packet, parent, length)
+-- Display: Static Collars Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Static Collars Message Static Collarsrep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.fields = function(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
+-- Dissect Fields: Static Collars Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.fields = function(buffer, offset, packet, parent, static_collars_rep_group_index)
   local index = offset
 
-  -- Implicit D C Static Collars Message Static Collarsrep Group Index
-  if d_c_static_collars_message_static_collarsrep_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_group_index, d_c_static_collars_message_static_collarsrep_group_index)
+  -- Implicit Static Collars Rep Group Index
+  if static_collars_rep_group_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_group_index, static_collars_rep_group_index)
     tree.set_generated(iteration)
   end
 
@@ -12988,49 +12727,49 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_colla
   return index
 end
 
--- Dissect: D C Static Collars Message Static Collarsrep Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.dissect = function(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
+-- Dissect: Static Collars Rep Group
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.dissect = function(buffer, offset, packet, parent, static_collars_rep_group_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.fields(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_group, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.fields(buffer, offset, packet, parent, static_collars_rep_group_index)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.fields(buffer, offset, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.fields(buffer, offset, packet, parent, static_collars_rep_group_index)
   end
 end
 
 -----------------------------------------------------------------------
--- D C Static Collars Message Static Collarsrep Groups: StaticCollarsrep Block
+-- Static Collars Rep Groups: StaticCollarsrep Block
 
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups = {}
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups = {}
 
--- Calculate size of: D C Static Collars Message Static Collarsrep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.size = function(buffer, offset)
+-- Calculate size of: Static Collars Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.size = function(buffer, offset)
   local index = 0
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
 
   -- Calculate field size from count
-  local d_c_static_collars_message_static_collarsrep_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_static_collars_message_static_collarsrep_group_count * 9
+  local static_collars_rep_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + static_collars_rep_group_count * 9
 
   return index
 end
 
--- Display: D C Static Collars Message Static Collarsrep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.display = function(packet, parent, length)
+-- Display: Static Collars Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: D C Static Collars Message Static Collarsrep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Static Collars Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Group Size Encoding: Struct of 2 fields
@@ -13039,29 +12778,29 @@ euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_colla
   -- Dependency element: Num In Group
   local num_in_group = buffer(index - 1, 1):uint()
 
-  -- Repeating: D C Static Collars Message Static Collarsrep Group
-  for d_c_static_collars_message_static_collarsrep_group_index = 1, num_in_group do
-    index, d_c_static_collars_message_static_collarsrep_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_group.dissect(buffer, index, packet, parent, d_c_static_collars_message_static_collarsrep_group_index)
+  -- Repeating: Static Collars Rep Group
+  for static_collars_rep_group_index = 1, num_in_group do
+    index, static_collars_rep_group = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_group.dissect(buffer, index, packet, parent, static_collars_rep_group_index)
   end
 
   return index
 end
 
--- Dissect: D C Static Collars Message Static Collarsrep Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Static Collars Rep Groups
+euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.dissect = function(buffer, offset, packet, parent)
   if show.headers then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_static_collars_message_static_collarsrep_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.static_collars_rep_groups, buffer(offset, 0))
+    local index = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.display(packet, parent, length)
+    local display = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.fields(buffer, offset, packet, parent)
+    return euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -13084,7 +12823,7 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_static_collars_message.size = functi
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.emm.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.size(buffer, offset + index)
 
   return index
 end
@@ -13113,8 +12852,8 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_static_collars_message.fields = func
   -- Emm: EMM_enum
   index, emm = euronext_optiq_dropcopygateway_sbe_v5_35.emm.dissect(buffer, index, packet, parent)
 
-  -- D C Static Collars Message Static Collarsrep Groups: Struct of 2 fields
-  index, d_c_static_collars_message_static_collarsrep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_static_collars_message_static_collarsrep_groups.dissect(buffer, index, packet, parent)
+  -- Static Collars Rep Groups: Struct of 2 fields
+  index, static_collars_rep_groups = euronext_optiq_dropcopygateway_sbe_v5_35.static_collars_rep_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -13216,233 +12955,6 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_trade_cancellation_message.dis
   else
     -- Skip element, add fields directly
     return euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_trade_cancellation_message.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- D C Short Order Reject Message Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group = {}
-
--- Size: D C Short Order Reject Message Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_short_code_type.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
-
--- Display: D C Short Order Reject Message Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Short Order Reject Message Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.fields = function(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-  local index = offset
-
-  -- Implicit D C Short Order Reject Message Short Codes Details Modifiable Group Index
-  if d_c_short_order_reject_message_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group_index, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Event Short Code Type: EventShortCodeType_enum
-  index, event_short_code_type = euronext_optiq_dropcopygateway_sbe_v5_35.event_short_code_type.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role: ShortCodeRole_enum
-  index, short_code_role = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role Qualifier: ShortCodeRoleQualifier_enum
-  index, short_code_role_qualifier = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: D C Short Order Reject Message Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- D C Short Order Reject Message Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable
--- Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups = {}
-
--- Calculate size of: D C Short Order Reject Message Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local d_c_short_order_reject_message_short_codes_details_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_short_order_reject_message_short_codes_details_modifiable_group_count * 3
-
-  return index
-end
-
--- Display: D C Short Order Reject Message Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Short Order Reject Message Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: D C Short Order Reject Message Short Codes Details Modifiable Group
-  for d_c_short_order_reject_message_short_codes_details_modifiable_group_index = 1, num_in_group do
-    index, d_c_short_order_reject_message_short_codes_details_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_group.dissect(buffer, index, packet, parent, d_c_short_order_reject_message_short_codes_details_modifiable_group_index)
-  end
-
-  return index
-end
-
--- Dissect: D C Short Order Reject Message Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_short_codes_details_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- D C Short Order Reject Message Modifiable Short Codes Group: ModifiableShortCodes
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group = {}
-
--- Size: D C Short Order Reject Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_client_id_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_exec_w_firm_short_code.size
-
--- Display: D C Short Order Reject Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Short Order Reject Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-  local index = offset
-
-  -- Implicit D C Short Order Reject Message Modifiable Short Codes Group Index
-  if d_c_short_order_reject_message_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_group_index, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Event Client Id Short Code: int32_t
-  index, event_client_id_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.event_client_id_short_code.dissect(buffer, index, packet, parent)
-
-  -- Event Exec W Firm Short Code: int32_t
-  index, event_exec_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.event_exec_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: D C Short Order Reject Message Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.fields(buffer, offset, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- D C Short Order Reject Message Modifiable Short Codes Groups: ModifiableShortCodes Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups = {}
-
--- Calculate size of: D C Short Order Reject Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local d_c_short_order_reject_message_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + d_c_short_order_reject_message_modifiable_short_codes_group_count * 8
-
-  return index
-end
-
--- Display: D C Short Order Reject Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: D C Short Order Reject Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: D C Short Order Reject Message Modifiable Short Codes Group
-  for d_c_short_order_reject_message_modifiable_short_codes_group_index = 1, num_in_group do
-    index, d_c_short_order_reject_message_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_group.dissect(buffer, index, packet, parent, d_c_short_order_reject_message_modifiable_short_codes_group_index)
-  end
-
-  return index
-end
-
--- Dissect: D C Short Order Reject Message Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.d_c_short_order_reject_message_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -13582,9 +13094,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_order_reject_message.size = fu
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.time_in_force_optional.size
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.size(buffer, offset + index)
 
   return index
 end
@@ -13664,11 +13176,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_order_reject_message.fields = 
   -- Time In Force Optional: TimeInForce_enum
   index, time_in_force_optional = euronext_optiq_dropcopygateway_sbe_v5_35.time_in_force_optional.dissect(buffer, index, packet, parent)
 
-  -- D C Short Order Reject Message Modifiable Short Codes Groups: Struct of 2 fields
-  index, d_c_short_order_reject_message_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Modifiable Short Codes Groups: Struct of 2 fields
+  index, modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
-  -- D C Short Order Reject Message Short Codes Details Modifiable Groups: Struct of 2 fields
-  index, d_c_short_order_reject_message_short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.d_c_short_order_reject_message_short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -13688,236 +13200,6 @@ euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_order_reject_message.dissect =
   else
     -- Skip element, add fields directly
     return euronext_optiq_dropcopygateway_sbe_v5_35.dc_short_order_reject_message.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group = {}
-
--- Size: Long Order Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_short_code_type.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
-
--- Display: Long Order Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.fields = function(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
-  local index = offset
-
-  -- Implicit Long Order Short Codes Details Modifiable Group Index
-  if long_order_short_codes_details_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_group_index, long_order_short_codes_details_modifiable_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Event Short Code Type: EventShortCodeType_enum
-  index, event_short_code_type = euronext_optiq_dropcopygateway_sbe_v5_35.event_short_code_type.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role: ShortCodeRole_enum
-  index, short_code_role = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role Qualifier: ShortCodeRoleQualifier_enum
-  index, short_code_role_qualifier = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Long Order Short Codes Details Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.dissect = function(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_modifiable_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups = {}
-
--- Calculate size of: Long Order Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local long_order_short_codes_details_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + long_order_short_codes_details_modifiable_group_count * 3
-
-  return index
-end
-
--- Display: Long Order Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Long Order Short Codes Details Modifiable Group
-  for long_order_short_codes_details_modifiable_group_index = 1, num_in_group do
-    index, long_order_short_codes_details_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_group.dissect(buffer, index, packet, parent, long_order_short_codes_details_modifiable_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Long Order Short Codes Details Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group = {}
-
--- Size: Long Order Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_short_code_type.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.size
-
--- Display: Long Order Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.fields = function(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
-  local index = offset
-
-  -- Implicit Long Order Short Codes Details Non Modifiable Group Index
-  if long_order_short_codes_details_non_modifiable_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_group_index, long_order_short_codes_details_non_modifiable_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Original Short Code Type: OriginalShortCodeType_enum
-  index, original_short_code_type = euronext_optiq_dropcopygateway_sbe_v5_35.original_short_code_type.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role: ShortCodeRole_enum
-  index, short_code_role = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role.dissect(buffer, index, packet, parent)
-
-  -- Short Code Role Qualifier: ShortCodeRoleQualifier_enum
-  index, short_code_role_qualifier = euronext_optiq_dropcopygateway_sbe_v5_35.short_code_role_qualifier.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Long Order Short Codes Details Non Modifiable Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.dissect = function(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.fields(buffer, offset, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups = {}
-
--- Calculate size of: Long Order Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local long_order_short_codes_details_non_modifiable_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + long_order_short_codes_details_non_modifiable_group_count * 3
-
-  return index
-end
-
--- Display: Long Order Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Long Order Short Codes Details Non Modifiable Group
-  for long_order_short_codes_details_non_modifiable_group_index = 1, num_in_group do
-    index, long_order_short_codes_details_non_modifiable_group = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_group.dissect(buffer, index, packet, parent, long_order_short_codes_details_non_modifiable_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Long Order Short Codes Details Non Modifiable Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_short_codes_details_non_modifiable_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -14720,236 +14002,6 @@ euronext_optiq_dropcopygateway_sbe_v5_35.long_order_commercial_fields_groups.dis
   else
     -- Skip element, add fields directly
     return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_commercial_fields_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Modifiable Short Codes Group: ModifiableShortCodes
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group = {}
-
--- Size: Long Order Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_client_id_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.event_exec_w_firm_short_code.size
-
--- Display: Long Order Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
-  local index = offset
-
-  -- Implicit Long Order Modifiable Short Codes Group Index
-  if long_order_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_group_index, long_order_modifiable_short_codes_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Event Client Id Short Code: int32_t
-  index, event_client_id_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.event_client_id_short_code.dissect(buffer, index, packet, parent)
-
-  -- Event Exec W Firm Short Code: int32_t
-  index, event_exec_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.event_exec_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Long Order Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_modifiable_short_codes_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Modifiable Short Codes Groups: ModifiableShortCodes Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups = {}
-
--- Calculate size of: Long Order Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local long_order_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + long_order_modifiable_short_codes_group_count * 8
-
-  return index
-end
-
--- Display: Long Order Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Long Order Modifiable Short Codes Group
-  for long_order_modifiable_short_codes_group_index = 1, num_in_group do
-    index, long_order_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_group.dissect(buffer, index, packet, parent, long_order_modifiable_short_codes_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Long Order Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Non Modifiable Short Codes Group: NonModifiableShortCodes
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group = {}
-
--- Size: Long Order Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.size =
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_client_id_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_exec_w_firm_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_invest_decis_w_firm_short_code.size + 
-  euronext_optiq_dropcopygateway_sbe_v5_35.original_non_exec_broker_short_code.size
-
--- Display: Long Order Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.fields = function(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
-  local index = offset
-
-  -- Implicit Long Order Non Modifiable Short Codes Group Index
-  if long_order_non_modifiable_short_codes_group_index ~= nil and show.indexes then
-    local iteration = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_group_index, long_order_non_modifiable_short_codes_group_index)
-    tree.set_generated(iteration)
-  end
-
-  -- Original Client Id Short Code: int32_t
-  index, original_client_id_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_client_id_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Exec W Firm Short Code: int32_t
-  index, original_exec_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_exec_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Invest Decis W Firm Short Code: int32_t
-  index, original_invest_decis_w_firm_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_invest_decis_w_firm_short_code.dissect(buffer, index, packet, parent)
-
-  -- Original Non Exec Broker Short Code: int32_t
-  index, original_non_exec_broker_short_code = euronext_optiq_dropcopygateway_sbe_v5_35.original_non_exec_broker_short_code.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Long Order Non Modifiable Short Codes Group
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.dissect = function(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
-  if show.repeating_groups then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_group, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.fields(buffer, offset, packet, parent, long_order_non_modifiable_short_codes_group_index)
-  end
-end
-
------------------------------------------------------------------------
--- Long Order Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
-
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups = {}
-
--- Calculate size of: Long Order Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.size = function(buffer, offset)
-  local index = 0
-
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.size
-
-  -- Calculate field size from count
-  local long_order_non_modifiable_short_codes_group_count = buffer(offset + index - 1, 1):uint()
-  index = index + long_order_non_modifiable_short_codes_group_count * 16
-
-  return index
-end
-
--- Display: Long Order Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Long Order Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Group Size Encoding: Struct of 2 fields
-  index, group_size_encoding = euronext_optiq_dropcopygateway_sbe_v5_35.group_size_encoding.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Num In Group
-  local num_in_group = buffer(index - 1, 1):uint()
-
-  -- Repeating: Long Order Non Modifiable Short Codes Group
-  for long_order_non_modifiable_short_codes_group_index = 1, num_in_group do
-    index, long_order_non_modifiable_short_codes_group = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_group.dissect(buffer, index, packet, parent, long_order_non_modifiable_short_codes_group_index)
-  end
-
-  return index
-end
-
--- Dissect: Long Order Non Modifiable Short Codes Groups
-euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_euronext_optiq_dropcopygateway_sbe_v5_35.fields.long_order_non_modifiable_short_codes_groups, buffer(offset, 0))
-    local index = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -15834,9 +14886,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.long_order_message.size = function(buff
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_opt_fields_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.size(buffer, offset + index)
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_commercial_fields_groups.size(buffer, offset + index)
 
@@ -15852,9 +14904,9 @@ euronext_optiq_dropcopygateway_sbe_v5_35.long_order_message.size = function(buff
 
   index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_additional_infos_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.size(buffer, offset + index)
 
-  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.size(buffer, offset + index)
+  index = index + euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.size(buffer, offset + index)
 
   return index
 end
@@ -16054,11 +15106,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.long_order_message.fields = function(bu
   -- Long Order Non Modifiable Opt Fields Groups: Struct of 2 fields
   index, long_order_non_modifiable_opt_fields_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_opt_fields_groups.dissect(buffer, index, packet, parent)
 
-  -- Long Order Non Modifiable Short Codes Groups: Struct of 2 fields
-  index, long_order_non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Non Modifiable Short Codes Groups: Struct of 2 fields
+  index, non_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.non_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
-  -- Long Order Modifiable Short Codes Groups: Struct of 2 fields
-  index, long_order_modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
+  -- Modifiable Short Codes Groups: Struct of 2 fields
+  index, modifiable_short_codes_groups = euronext_optiq_dropcopygateway_sbe_v5_35.modifiable_short_codes_groups.dissect(buffer, index, packet, parent)
 
   -- Long Order Commercial Fields Groups: Struct of 2 fields
   index, long_order_commercial_fields_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_commercial_fields_groups.dissect(buffer, index, packet, parent)
@@ -16081,11 +15133,11 @@ euronext_optiq_dropcopygateway_sbe_v5_35.long_order_message.fields = function(bu
   -- Long Order Additional Infos Groups: Struct of 2 fields
   index, long_order_additional_infos_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_additional_infos_groups.dissect(buffer, index, packet, parent)
 
-  -- Long Order Short Codes Details Non Modifiable Groups: Struct of 2 fields
-  index, long_order_short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Non Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_non_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_non_modifiable_groups.dissect(buffer, index, packet, parent)
 
-  -- Long Order Short Codes Details Modifiable Groups: Struct of 2 fields
-  index, long_order_short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.long_order_short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
+  -- Short Codes Details Modifiable Groups: Struct of 2 fields
+  index, short_codes_details_modifiable_groups = euronext_optiq_dropcopygateway_sbe_v5_35.short_codes_details_modifiable_groups.dissect(buffer, index, packet, parent)
 
   return index
 end
