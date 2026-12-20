@@ -534,6 +534,12 @@ nseindia_nseix_spreadcontract_csv_v1_2.strike_price_1.dissect = function(buffer,
     length, index = nseindia_nseix_spreadcontract_csv_v1_2.lines.scan(offset, nseindia_nseix_spreadcontract_csv_v1_2.strike_price_1.delimiter)
   end
   local text = string.sub(nseindia_nseix_spreadcontract_csv_v1_2.lines.current, offset + 1, offset + length)
+  if text == "-1" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Strike Price 1: No Strike")
+    end
+    return index
+  end
   local value, failure = nseindia_nseix_spreadcontract_csv_v1_2.lines.signed(text)
   if value == nil then
     return nil, "Strike Price 1 \"" .. text .. "\" " .. failure
@@ -772,6 +778,12 @@ nseindia_nseix_spreadcontract_csv_v1_2.strike_price_2.dissect = function(buffer,
     length, index = nseindia_nseix_spreadcontract_csv_v1_2.lines.scan(offset, nseindia_nseix_spreadcontract_csv_v1_2.strike_price_2.delimiter)
   end
   local text = string.sub(nseindia_nseix_spreadcontract_csv_v1_2.lines.current, offset + 1, offset + length)
+  if text == "-1" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Strike Price 2: No Strike")
+    end
+    return index
+  end
   local value, failure = nseindia_nseix_spreadcontract_csv_v1_2.lines.signed(text)
   if value == nil then
     return nil, "Strike Price 2 \"" .. text .. "\" " .. failure

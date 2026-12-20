@@ -11917,7 +11917,7 @@ euronext_optiq_marketdatagateway_sbe_v6_67.stats_update_type.labels = {
   [19] = "Stats Update Type: Off Book Cumul Qty (19)",
   [21] = "Stats Update Type: On Book Auction Cumul Qty (21)",
   [22] = "Stats Update Type: On Book Continuous Cumul Qty (22)",
-  [23] = "Stats Update Type: Onand Off Book Cumul Qty (23)",
+  [23] = "Stats Update Type: On And Off Book Cumul Qty (23)",
   [24] = "Stats Update Type: Lifetime Contract High (24)",
   [25] = "Stats Update Type: Lifetime Contract Low (25)",
 }

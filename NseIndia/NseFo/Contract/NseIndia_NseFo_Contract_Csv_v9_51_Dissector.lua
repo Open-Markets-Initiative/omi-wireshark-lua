@@ -659,6 +659,12 @@ nseindia_nsefo_contract_csv_v9_51.strike_price.dissect = function(buffer, offset
     length, index = nseindia_nsefo_contract_csv_v9_51.lines.scan(offset, nseindia_nsefo_contract_csv_v9_51.strike_price.delimiter)
   end
   local text = string.sub(nseindia_nsefo_contract_csv_v9_51.lines.current, offset + 1, offset + length)
+  if text == "-1" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Strike Price: No Strike")
+    end
+    return index
+  end
   local value, failure = nseindia_nsefo_contract_csv_v9_51.lines.signed(text)
   if value == nil then
     return nil, "Strike Price \"" .. text .. "\" " .. failure
@@ -793,13 +799,20 @@ end
 -- Dissect: Reserved Identifier
 nseindia_nsefo_contract_csv_v9_51.reserved_identifier.dissect = function(buffer, offset, packet, parent, length)
   if offset == nil or offset > #nseindia_nsefo_contract_csv_v9_51.lines.current then
-    return nil, "the line stops before Reserved Identifier"
+    -- the line stops before it: optional, it has no value
+    return offset
   end
   local index = nil
   if length == nil then
     length, index = nseindia_nsefo_contract_csv_v9_51.lines.scan(offset, nseindia_nsefo_contract_csv_v9_51.reserved_identifier.delimiter)
   end
   local text = string.sub(nseindia_nsefo_contract_csv_v9_51.lines.current, offset + 1, offset + length)
+  if text == "" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Reserved Identifier: Not Stated")
+    end
+    return index
+  end
   if parent ~= nil then
     -- Ascii: the line's own bytes
     parent:add(omi_nseindia_nsefo_contract_csv_v9_51.fields.reserved_identifier, buffer(offset, length), text, nseindia_nsefo_contract_csv_v9_51.reserved_identifier.display(text))
@@ -2865,13 +2878,20 @@ end
 -- Dissect: Settlement Indicator
 nseindia_nsefo_contract_csv_v9_51.settlement_indicator.dissect = function(buffer, offset, packet, parent, length)
   if offset == nil or offset > #nseindia_nsefo_contract_csv_v9_51.lines.current then
-    return nil, "the line stops before Settlement Indicator"
+    -- the line stops before it: optional, it has no value
+    return offset
   end
   local index = nil
   if length == nil then
     length, index = nseindia_nsefo_contract_csv_v9_51.lines.scan(offset, nseindia_nsefo_contract_csv_v9_51.settlement_indicator.delimiter)
   end
   local text = string.sub(nseindia_nsefo_contract_csv_v9_51.lines.current, offset + 1, offset + length)
+  if text == "" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Settlement Indicator: Not Stated")
+    end
+    return index
+  end
   if parent ~= nil then
     -- Ascii: the line's own bytes
     parent:add(omi_nseindia_nsefo_contract_csv_v9_51.fields.settlement_indicator, buffer(offset, length), text, nseindia_nsefo_contract_csv_v9_51.settlement_indicator.display(text))
@@ -2930,13 +2950,20 @@ end
 -- Dissect: Symbol For Asset
 nseindia_nsefo_contract_csv_v9_51.symbol_for_asset.dissect = function(buffer, offset, packet, parent, length)
   if offset == nil or offset > #nseindia_nsefo_contract_csv_v9_51.lines.current then
-    return nil, "the line stops before Symbol For Asset"
+    -- the line stops before it: optional, it has no value
+    return offset
   end
   local index = nil
   if length == nil then
     length, index = nseindia_nsefo_contract_csv_v9_51.lines.scan(offset, nseindia_nsefo_contract_csv_v9_51.symbol_for_asset.delimiter)
   end
   local text = string.sub(nseindia_nsefo_contract_csv_v9_51.lines.current, offset + 1, offset + length)
+  if text == "" then
+    if parent ~= nil then
+      parent:add(buffer(offset, length), "Symbol For Asset: No Asset")
+    end
+    return index
+  end
   if parent ~= nil then
     -- Ascii: the line's own bytes
     parent:add(omi_nseindia_nsefo_contract_csv_v9_51.fields.symbol_for_asset, buffer(offset, length), text, nseindia_nsefo_contract_csv_v9_51.symbol_for_asset.display(text))
