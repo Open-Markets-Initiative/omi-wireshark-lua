@@ -227,7 +227,6 @@ cboe_bzxoptions_complextop_spin_v1_1_66.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 cboe_bzxoptions_complextop_spin_v1_1_66.conversation.data = function(packet)
   local key = cboe_bzxoptions_complextop_spin_v1_1_66.conversation.key(packet)
@@ -238,7 +237,6 @@ cboe_bzxoptions_complextop_spin_v1_1_66.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 cboe_bzxoptions_complextop_spin_v1_1_66.conversation.current = nil

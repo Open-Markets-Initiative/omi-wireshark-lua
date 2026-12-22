@@ -220,7 +220,6 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.conversation.key = function(packe
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.conversation.data = function(packet)
   local key = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.conversation.key(packet)
@@ -231,7 +230,6 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.conversation.data = function(pack
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.conversation.current = nil

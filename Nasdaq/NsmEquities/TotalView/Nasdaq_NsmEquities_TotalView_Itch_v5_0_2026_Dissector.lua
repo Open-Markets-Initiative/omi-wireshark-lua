@@ -315,7 +315,6 @@ nasdaq_nsmequities_totalview_itch_v5_0_2026.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_nsmequities_totalview_itch_v5_0_2026.conversation.data = function(packet)
   local key = nasdaq_nsmequities_totalview_itch_v5_0_2026.conversation.key(packet)
@@ -326,7 +325,6 @@ nasdaq_nsmequities_totalview_itch_v5_0_2026.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_nsmequities_totalview_itch_v5_0_2026.conversation.current = nil
@@ -6882,6 +6880,17 @@ function omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.dissector(buffer, packe
   end
 end
 
+-- Nasdaq NsmEquities TotalView Itch 5.0.2026 file records: the dissector a file handler's frames name
+local omi_nasdaq_nsmequities_totalview_itch_v5_0_2026_file = Proto("Omi.Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.File", "Nasdaq NsmEquities TotalView Itch 5.0.2026 File")
+
+-- Dissect a frame of a file: what the file opens with, or one record
+function omi_nasdaq_nsmequities_totalview_itch_v5_0_2026_file.dissector(buffer, packet, parent)
+  packet.cols.protocol = omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.name
+
+  local protocol = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2026, buffer(), omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.description, "("..buffer:len().." Bytes)")
+  return nasdaq_nsmequities_totalview_itch_v5_0_2026.file.dissect(buffer, packet, protocol)
+end
+
 
 -----------------------------------------------------------------------
 -- Protocol Fingerprints
@@ -7051,23 +7060,6 @@ tcp_table:add_for_decode_as(omi_nasdaq_nsmequities_totalview_itch_v5_0_2026)
 -- Register Nasdaq NsmEquities TotalView Itch 5.0.2026 for Decode As
 local udp_table = DissectorTable.get("udp.port")
 udp_table:add_for_decode_as(omi_nasdaq_nsmequities_totalview_itch_v5_0_2026)
-
------------------------------------------------------------------------
--- File Tree Dissector
------------------------------------------------------------------------
-
--- Nasdaq NsmEquities TotalView Itch 5.0.2026 file records: the dissector a file handler's frames name
-local omi_nasdaq_nsmequities_totalview_itch_v5_0_2026_file = Proto("Omi.Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.File", "Nasdaq NsmEquities TotalView Itch 5.0.2026 File")
-
--- Dissect a frame of a file: what the file opens with, or one record
-function omi_nasdaq_nsmequities_totalview_itch_v5_0_2026_file.dissector(buffer, packet, parent)
-  packet.cols.protocol = omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.name
-
-  local protocol = tree.add(parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2026, buffer(), omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.description, "("..buffer:len().." Bytes)")
-  return nasdaq_nsmequities_totalview_itch_v5_0_2026.file.dissect(buffer, packet, protocol)
-end
-
-
 
 -----------------------------------------------------------------------
 -- File Reader

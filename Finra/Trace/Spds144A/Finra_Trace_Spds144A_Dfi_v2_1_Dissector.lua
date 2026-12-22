@@ -4,9 +4,9 @@
 -- Protocol:
 --   Organization: Financial Industry Regulatory Authority
 --   Version: 2.1
---   Publication: Tuesday, November 19, 2024
+--   Publication: Wednesday, February 4, 2026
 --   Model: Finra.Trace.Spds144A.Dfi.v2.1
---   Specification: FINRA SPDS-144A Specification (MOLD 1.0).pdf
+--   Specification: SPDS-144a_MOLDUDP_v2.1 (2026-02-04).pdf
 --
 -- Script:
 --   Compiler: 2.0
@@ -40,6 +40,7 @@ omi_finra_trace_spds144a_dfi_v2_1.fields.action = ProtoField.new("Action", "finr
 omi_finra_trace_spds144a_dfi_v2_1.fields.action_datetime = ProtoField.new("Action Datetime", "finra.trace.spds144a.dfi.v2.1.actiondatetime", ftypes.STRING)
 omi_finra_trace_spds144a_dfi_v2_1.fields.administrative_message = ProtoField.new("Administrative Message", "finra.trace.spds144a.dfi.v2.1.administrativemessage", ftypes.STRING, nil, nil, nil, "Administrative Messages Header")
 omi_finra_trace_spds144a_dfi_v2_1.fields.administrative_message_type = ProtoField.new("Administrative Message Type", "finra.trace.spds144a.dfi.v2.1.administrativemessagetype", ftypes.STRING)
+omi_finra_trace_spds144a_dfi_v2_1.fields.allocations = ProtoField.new("Allocations", "finra.trace.spds144a.dfi.v2.1.allocations", ftypes.UINT24, nil, nil, nil, "The reported number of managed accounts to which the trade quantity is allocated, 00000 when none is reported")
 omi_finra_trace_spds144a_dfi_v2_1.fields.as_of_indicator = ProtoField.new("As Of Indicator", "finra.trace.spds144a.dfi.v2.1.asofindicator", ftypes.STRING, nil, nil, nil, "Populated if the transaction being reported is an As/Of trade or Reversal from a prior business day")
 omi_finra_trace_spds144a_dfi_v2_1.fields.ats_indicator = ProtoField.new("Ats Indicator", "finra.trace.spds144a.dfi.v2.1.atsindicator", ftypes.STRING, nil, nil, nil, "Populated if the transaction being reported is an Ats execution")
 omi_finra_trace_spds144a_dfi_v2_1.fields.bsym = ProtoField.new("Bsym", "finra.trace.spds144a.dfi.v2.1.bsym", ftypes.STRING, nil, nil, nil, "The Bloomberg identifier for the specific security")
@@ -318,6 +319,47 @@ finra_trace_spds144a_dfi_v2_1.administrative_message_type.dissect = function(buf
   local display = finra_trace_spds144a_dfi_v2_1.administrative_message_type.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_finra_trace_spds144a_dfi_v2_1.fields.administrative_message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Allocations: The reported number of managed accounts to which the trade quantity is allocated,
+-- 00000 when none is reported
+
+finra_trace_spds144a_dfi_v2_1.allocations = {}
+
+-- Size: Allocations
+finra_trace_spds144a_dfi_v2_1.allocations.size = 5
+
+-- Display: Allocations
+finra_trace_spds144a_dfi_v2_1.allocations.display = function(value)
+  return "Allocations: "..value
+end
+
+-- Dissect: Allocations
+finra_trace_spds144a_dfi_v2_1.allocations.dissect = function(buffer, offset, packet, parent)
+  local length = finra_trace_spds144a_dfi_v2_1.allocations.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    tree.add(parent, omi_finra_trace_spds144a_dfi_v2_1.fields.allocations, range, value, "Allocations: No Value")
+    return offset + length, value
+  end
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_finra_trace_spds144a_dfi_v2_1.fields.allocations, range, value, "Allocations: Not Applicable")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Allocations is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = finra_trace_spds144a_dfi_v2_1.allocations.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_finra_trace_spds144a_dfi_v2_1.fields.allocations, range, value, display)
 
   return offset + length, value
 end
@@ -3010,7 +3052,8 @@ finra_trace_spds144a_dfi_v2_1.correction_trade_information.size =
   finra_trace_spds144a_dfi_v2_1.factor.size + 
   finra_trace_spds144a_dfi_v2_1.reporting_party_type.size + 
   finra_trace_spds144a_dfi_v2_1.contra_party_type.size + 
-  finra_trace_spds144a_dfi_v2_1.ats_indicator.size
+  finra_trace_spds144a_dfi_v2_1.ats_indicator.size + 
+  finra_trace_spds144a_dfi_v2_1.allocations.size
 
 -- Display: Correction Trade Information
 finra_trace_spds144a_dfi_v2_1.correction_trade_information.display = function(packet, parent, length)
@@ -3069,6 +3112,9 @@ finra_trace_spds144a_dfi_v2_1.correction_trade_information.fields = function(buf
   -- Ats Indicator: Alphabetic
   index, ats_indicator = finra_trace_spds144a_dfi_v2_1.ats_indicator.dissect(buffer, index, packet, parent)
 
+  -- Allocations: Numeric
+  index, allocations = finra_trace_spds144a_dfi_v2_1.allocations.dissect(buffer, index, packet, parent)
+
   return index
 end
 
@@ -3112,7 +3158,8 @@ finra_trace_spds144a_dfi_v2_1.original_trade_information.size =
   finra_trace_spds144a_dfi_v2_1.factor.size + 
   finra_trace_spds144a_dfi_v2_1.reporting_party_type.size + 
   finra_trace_spds144a_dfi_v2_1.contra_party_type.size + 
-  finra_trace_spds144a_dfi_v2_1.ats_indicator.size
+  finra_trace_spds144a_dfi_v2_1.ats_indicator.size + 
+  finra_trace_spds144a_dfi_v2_1.allocations.size
 
 -- Display: Original Trade Information
 finra_trace_spds144a_dfi_v2_1.original_trade_information.display = function(packet, parent, length)
@@ -3170,6 +3217,9 @@ finra_trace_spds144a_dfi_v2_1.original_trade_information.fields = function(buffe
 
   -- Ats Indicator: Alphabetic
   index, ats_indicator = finra_trace_spds144a_dfi_v2_1.ats_indicator.dissect(buffer, index, packet, parent)
+
+  -- Allocations: Numeric
+  index, allocations = finra_trace_spds144a_dfi_v2_1.allocations.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3283,10 +3333,10 @@ finra_trace_spds144a_dfi_v2_1.trade_correction_message.fields = function(buffer,
   -- Report Function: Alphabetic
   index, report_function = finra_trace_spds144a_dfi_v2_1.report_function.dissect(buffer, index, packet, parent)
 
-  -- Original Trade Information: Struct of 16 fields
+  -- Original Trade Information: Struct of 17 fields
   index, original_trade_information = finra_trace_spds144a_dfi_v2_1.original_trade_information.dissect(buffer, index, packet, parent)
 
-  -- Correction Trade Information: Struct of 16 fields
+  -- Correction Trade Information: Struct of 17 fields
   index, correction_trade_information = finra_trace_spds144a_dfi_v2_1.correction_trade_information.dissect(buffer, index, packet, parent)
 
   -- Trade Summary Information: Struct of 4 fields
@@ -3353,7 +3403,7 @@ finra_trace_spds144a_dfi_v2_1.trade_cancel_message.fields = function(buffer, off
   -- Report Function: Alphabetic
   index, report_function = finra_trace_spds144a_dfi_v2_1.report_function.dissect(buffer, index, packet, parent)
 
-  -- Original Trade Information: Struct of 16 fields
+  -- Original Trade Information: Struct of 17 fields
   index, original_trade_information = finra_trace_spds144a_dfi_v2_1.original_trade_information.dissect(buffer, index, packet, parent)
 
   -- Trade Summary Information: Struct of 4 fields
@@ -3402,7 +3452,8 @@ finra_trace_spds144a_dfi_v2_1.trade_information.size =
   finra_trace_spds144a_dfi_v2_1.factor.size + 
   finra_trace_spds144a_dfi_v2_1.reporting_party_type.size + 
   finra_trace_spds144a_dfi_v2_1.contra_party_type.size + 
-  finra_trace_spds144a_dfi_v2_1.ats_indicator.size
+  finra_trace_spds144a_dfi_v2_1.ats_indicator.size + 
+  finra_trace_spds144a_dfi_v2_1.allocations.size
 
 -- Display: Trade Information
 finra_trace_spds144a_dfi_v2_1.trade_information.display = function(packet, parent, length)
@@ -3461,6 +3512,9 @@ finra_trace_spds144a_dfi_v2_1.trade_information.fields = function(buffer, offset
   -- Ats Indicator: Alphabetic
   index, ats_indicator = finra_trace_spds144a_dfi_v2_1.ats_indicator.dissect(buffer, index, packet, parent)
 
+  -- Allocations: Numeric
+  index, allocations = finra_trace_spds144a_dfi_v2_1.allocations.dissect(buffer, index, packet, parent)
+
   return index
 end
 
@@ -3514,7 +3568,7 @@ finra_trace_spds144a_dfi_v2_1.trade_report_message.fields = function(buffer, off
   -- Original Dissemination Date: Struct of 3 fields
   index, original_dissemination_date = finra_trace_spds144a_dfi_v2_1.original_dissemination_date.dissect(buffer, index, packet, parent)
 
-  -- Trade Information: Struct of 16 fields
+  -- Trade Information: Struct of 17 fields
   index, trade_information = finra_trace_spds144a_dfi_v2_1.trade_information.dissect(buffer, index, packet, parent)
 
   -- Change Indicator: Numeric

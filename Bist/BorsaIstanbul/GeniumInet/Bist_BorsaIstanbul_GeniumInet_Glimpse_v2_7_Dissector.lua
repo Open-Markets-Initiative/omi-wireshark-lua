@@ -269,7 +269,6 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.data = function(packet)
   local key = bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.key(packet)
@@ -280,7 +279,6 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.current = nil

@@ -290,7 +290,6 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.conversation.key = functio
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.conversation.data = function(packet)
   local key = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.conversation.key(packet)
@@ -301,7 +300,6 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.conversation.data = functi
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.conversation.current = nil

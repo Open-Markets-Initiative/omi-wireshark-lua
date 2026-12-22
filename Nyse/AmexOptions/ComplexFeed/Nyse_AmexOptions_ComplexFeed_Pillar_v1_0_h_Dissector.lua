@@ -290,7 +290,6 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.data = function(packet)
   local key = nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.key(packet)
@@ -301,7 +300,6 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nyse_amexoptions_complexfeed_pillar_v1_0_h.conversation.current = nil

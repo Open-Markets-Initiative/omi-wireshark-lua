@@ -292,7 +292,6 @@ nasdaq_phlxoptions_spreaddepthofmarket_itch_v2_1.conversation.key = function(pac
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_phlxoptions_spreaddepthofmarket_itch_v2_1.conversation.data = function(packet)
   local key = nasdaq_phlxoptions_spreaddepthofmarket_itch_v2_1.conversation.key(packet)
@@ -303,7 +302,6 @@ nasdaq_phlxoptions_spreaddepthofmarket_itch_v2_1.conversation.data = function(pa
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_phlxoptions_spreaddepthofmarket_itch_v2_1.conversation.current = nil

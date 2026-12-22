@@ -254,7 +254,6 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.conversation.key = function(packet
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.conversation.data = function(packet)
   local key = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.conversation.key(packet)
@@ -265,7 +264,6 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.conversation.data = function(packe
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.conversation.current = nil

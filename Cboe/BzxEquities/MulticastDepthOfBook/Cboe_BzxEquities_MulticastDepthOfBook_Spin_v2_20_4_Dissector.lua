@@ -225,7 +225,6 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.conversation.key = function(p
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.conversation.data = function(packet)
   local key = cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.conversation.key(packet)
@@ -236,7 +235,6 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.conversation.data = function(
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.conversation.current = nil

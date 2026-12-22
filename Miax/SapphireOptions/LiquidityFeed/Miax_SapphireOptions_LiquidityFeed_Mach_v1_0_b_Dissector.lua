@@ -256,7 +256,6 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_b.conversation.key = function(packe
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 miax_sapphireoptions_liquidityfeed_mach_v1_0_b.conversation.data = function(packet)
   local key = miax_sapphireoptions_liquidityfeed_mach_v1_0_b.conversation.key(packet)
@@ -267,7 +266,6 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_b.conversation.data = function(pack
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 miax_sapphireoptions_liquidityfeed_mach_v1_0_b.conversation.current = nil

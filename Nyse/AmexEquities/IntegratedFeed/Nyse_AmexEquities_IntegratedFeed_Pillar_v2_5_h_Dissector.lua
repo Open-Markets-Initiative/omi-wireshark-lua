@@ -269,7 +269,6 @@ nyse_amexequities_integratedfeed_pillar_v2_5_h.conversation.key = function(packe
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nyse_amexequities_integratedfeed_pillar_v2_5_h.conversation.data = function(packet)
   local key = nyse_amexequities_integratedfeed_pillar_v2_5_h.conversation.key(packet)
@@ -280,7 +279,6 @@ nyse_amexequities_integratedfeed_pillar_v2_5_h.conversation.data = function(pack
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nyse_amexequities_integratedfeed_pillar_v2_5_h.conversation.current = nil

@@ -225,7 +225,6 @@ biva_bivaequities_orderentry_ouch_v1_05.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 biva_bivaequities_orderentry_ouch_v1_05.conversation.data = function(packet)
   local key = biva_bivaequities_orderentry_ouch_v1_05.conversation.key(packet)
@@ -236,7 +235,6 @@ biva_bivaequities_orderentry_ouch_v1_05.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 biva_bivaequities_orderentry_ouch_v1_05.conversation.current = nil

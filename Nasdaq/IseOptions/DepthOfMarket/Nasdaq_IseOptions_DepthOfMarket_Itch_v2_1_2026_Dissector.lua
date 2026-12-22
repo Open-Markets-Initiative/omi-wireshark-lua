@@ -288,7 +288,6 @@ nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.conversation.key = function(packe
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.conversation.data = function(packet)
   local key = nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.conversation.key(packet)
@@ -299,7 +298,6 @@ nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.conversation.data = function(pack
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.conversation.current = nil

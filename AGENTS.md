@@ -8,9 +8,13 @@ For every organization and protocol published here: [ReadMe](ReadMe.md "Omi Lua 
 
 ## Helping Users
 
-- Install: copy the needed `.lua` file(s) into the Wireshark plugins directory (windows `%APPDATA%\Wireshark\plugins\`, linux `/usr/share/wireshark/plugins`).
-- Many protocols carry nothing identifying them, so they cannot be detected at runtime. Wireshark dissects each conversation with the first matching protocol, so where several dissectors are installed, tell the user to pick one with Analyze | Decode As….
-- Dissectors are safe to customize, hiding a field or renaming a column; reload the plugin to see the change.
+- Get the dissectors: clone the repository, or download only the relevant files, the `.lua` dissector for each protocol version the capture carries.
+- Install: copy the `.lua` file(s) into the personal plugins directory (windows `%APPDATA%\Wireshark\plugins\`, linux and macos `~/.local/lib/wireshark/plugins/`).
+- Choose the dissector: many protocols carry nothing identifying them, so they cannot be detected at runtime, and Wireshark dissects each conversation with the first matching protocol. Find the capture's ports (`tshark -r capture.pcap -q -z conv,udp`), then set the dissector for them rather than leave it to the user:
+  - tshark: `-d udp.port==<port>,<name>`, where `<name>` is the first argument of the file's `Proto(...)` in lower case.
+  - Wireshark: add `DissectorTable.get("udp.port"):add(<port>, <proto>)` to the end of the local `.lua`, `<proto>` being what the file passes to `add_for_decode_as`, or have the user pick it with Analyze | Decode As….
+  - Use `tcp.port` in place of `udp.port` for a TCP protocol.
+- Make local updates as needed: a downloaded dissector is the user's copy, safe to customize, setting its ports, hiding a field or renaming a column; reload Lua plugins (Analyze | Reload Lua Plugins) to see the change.
 
 ## How This Was Generated
 

@@ -226,7 +226,6 @@ cboe_c1options_complexoptionsfutures_spin_v1_0_0.conversation.key = function(pac
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 cboe_c1options_complexoptionsfutures_spin_v1_0_0.conversation.data = function(packet)
   local key = cboe_c1options_complexoptionsfutures_spin_v1_0_0.conversation.key(packet)
@@ -237,7 +236,6 @@ cboe_c1options_complexoptionsfutures_spin_v1_0_0.conversation.data = function(pa
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 cboe_c1options_complexoptionsfutures_spin_v1_0_0.conversation.current = nil

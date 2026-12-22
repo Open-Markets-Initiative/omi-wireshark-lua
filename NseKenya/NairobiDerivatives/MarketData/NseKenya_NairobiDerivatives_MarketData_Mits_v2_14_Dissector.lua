@@ -576,7 +576,6 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.conversation.key = function(pa
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.conversation.data = function(packet)
   local key = nsekenya_nairobiderivatives_marketdata_mits_v2_14.conversation.key(packet)
@@ -587,7 +586,6 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.conversation.data = function(p
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.conversation.current = nil

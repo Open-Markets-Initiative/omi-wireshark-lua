@@ -133,15 +133,15 @@ omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fannie_mae = ProtoF
 omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fhlb = ProtoField.new("Total Securities Traded Fhlb", "finra.trace.atds.dfi.v2.1.totalsecuritiestradedfhlb", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
 omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_freddie_mac = ProtoField.new("Total Securities Traded Freddie Mac", "finra.trace.atds.dfi.v2.1.totalsecuritiestradedfreddiemac", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
 omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_inter_dealer = ProtoField.new("Total Securities Traded Inter Dealer", "finra.trace.atds.dfi.v2.1.totalsecuritiestradedinterdealer", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy = ProtoField.new("Total Volume Affiliate Buy", "finra.trace.atds.dfi.v2.1.totalvolumeaffiliatebuy", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell = ProtoField.new("Total Volume Affiliate Sell", "finra.trace.atds.dfi.v2.1.totalvolumeaffiliatesell", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities = ProtoField.new("Total Volume All Securities", "finra.trace.atds.dfi.v2.1.totalvolumeallsecurities", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy = ProtoField.new("Total Volume Customer Buy", "finra.trace.atds.dfi.v2.1.totalvolumecustomerbuy", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell = ProtoField.new("Total Volume Customer Sell", "finra.trace.atds.dfi.v2.1.totalvolumecustomersell", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae = ProtoField.new("Total Volume Fannie Mae", "finra.trace.atds.dfi.v2.1.totalvolumefanniemae", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb = ProtoField.new("Total Volume Fhlb", "finra.trace.atds.dfi.v2.1.totalvolumefhlb", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac = ProtoField.new("Total Volume Freddie Mac", "finra.trace.atds.dfi.v2.1.totalvolumefreddiemac", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer = ProtoField.new("Total Volume Inter Dealer", "finra.trace.atds.dfi.v2.1.totalvolumeinterdealer", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy = ProtoField.new("Total Volume Affiliate Buy", "finra.trace.atds.dfi.v2.1.totalvolumeaffiliatebuy", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell = ProtoField.new("Total Volume Affiliate Sell", "finra.trace.atds.dfi.v2.1.totalvolumeaffiliatesell", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities = ProtoField.new("Total Volume All Securities", "finra.trace.atds.dfi.v2.1.totalvolumeallsecurities", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy = ProtoField.new("Total Volume Customer Buy", "finra.trace.atds.dfi.v2.1.totalvolumecustomerbuy", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell = ProtoField.new("Total Volume Customer Sell", "finra.trace.atds.dfi.v2.1.totalvolumecustomersell", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae = ProtoField.new("Total Volume Fannie Mae", "finra.trace.atds.dfi.v2.1.totalvolumefanniemae", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb = ProtoField.new("Total Volume Fhlb", "finra.trace.atds.dfi.v2.1.totalvolumefhlb", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac = ProtoField.new("Total Volume Freddie Mac", "finra.trace.atds.dfi.v2.1.totalvolumefreddiemac", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer = ProtoField.new("Total Volume Inter Dealer", "finra.trace.atds.dfi.v2.1.totalvolumeinterdealer", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
 omi_finra_trace_atds_dfi_v2_1.fields.trade_identifier = ProtoField.new("Trade Identifier", "finra.trace.atds.dfi.v2.1.tradeidentifier", ftypes.UINT24, nil, nil, nil, "An identifier for tracking trades")
 omi_finra_trace_atds_dfi_v2_1.fields.trade_information = ProtoField.new("Trade Information", "finra.trace.atds.dfi.v2.1.tradeinformation", ftypes.STRING)
 omi_finra_trace_atds_dfi_v2_1.fields.trade_message = ProtoField.new("Trade Message", "finra.trace.atds.dfi.v2.1.trademessage", ftypes.STRING, nil, nil, nil, "Trade Messages Header")
@@ -303,25 +303,6 @@ format_decimal_text = function(str)
   end
 
   return sign..text
-end
-
--- ascii digits as an unsigned 64 bit value, nil when the run is no number
-ascii_to_uint64 = function(str)
-  -- UInt64.new reads a leading zero as octal, so "0045296" would read as 298
-  local significant = str:match("^%s*0*(%d+)%s*$")
-
-  if significant == nil then
-    return nil
-  end
-
-  local value = UInt64.new(significant)
-
-  -- UInt64.new stops at its maximum rather than failing, so a wider run is read back
-  if #significant > 19 and tostring(value) ~= significant then
-    return nil
-  end
-
-  return value
 end
 
 
@@ -3569,25 +3550,32 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy = {}
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.size = 13
 
 -- Display: Total Volume Affiliate Buy
-finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.display = function(value)
-  return "Total Volume Affiliate Buy: "..value
+finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Affiliate Buy: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Affiliate Buy: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Affiliate Buy: "..text
 end
 
 -- Dissect: Total Volume Affiliate Buy
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3609,25 +3597,32 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell = {}
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.size = 13
 
 -- Display: Total Volume Affiliate Sell
-finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.display = function(value)
-  return "Total Volume Affiliate Sell: "..value
+finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Affiliate Sell: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Affiliate Sell: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Affiliate Sell: "..text
 end
 
 -- Dissect: Total Volume Affiliate Sell
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3649,25 +3644,32 @@ finra_trace_atds_dfi_v2_1.total_volume_all_securities = {}
 finra_trace_atds_dfi_v2_1.total_volume_all_securities.size = 13
 
 -- Display: Total Volume All Securities
-finra_trace_atds_dfi_v2_1.total_volume_all_securities.display = function(value)
-  return "Total Volume All Securities: "..value
+finra_trace_atds_dfi_v2_1.total_volume_all_securities.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_all_securities.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume All Securities: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume All Securities: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume All Securities: "..text
 end
 
 -- Dissect: Total Volume All Securities
 finra_trace_atds_dfi_v2_1.total_volume_all_securities.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_all_securities.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume All Securities is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3689,25 +3691,32 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_buy = {}
 finra_trace_atds_dfi_v2_1.total_volume_customer_buy.size = 13
 
 -- Display: Total Volume Customer Buy
-finra_trace_atds_dfi_v2_1.total_volume_customer_buy.display = function(value)
-  return "Total Volume Customer Buy: "..value
+finra_trace_atds_dfi_v2_1.total_volume_customer_buy.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_customer_buy.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Customer Buy: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Customer Buy: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Customer Buy: "..text
 end
 
 -- Dissect: Total Volume Customer Buy
 finra_trace_atds_dfi_v2_1.total_volume_customer_buy.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_customer_buy.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3729,25 +3738,32 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_sell = {}
 finra_trace_atds_dfi_v2_1.total_volume_customer_sell.size = 13
 
 -- Display: Total Volume Customer Sell
-finra_trace_atds_dfi_v2_1.total_volume_customer_sell.display = function(value)
-  return "Total Volume Customer Sell: "..value
+finra_trace_atds_dfi_v2_1.total_volume_customer_sell.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_customer_sell.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Customer Sell: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Customer Sell: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Customer Sell: "..text
 end
 
 -- Dissect: Total Volume Customer Sell
 finra_trace_atds_dfi_v2_1.total_volume_customer_sell.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_customer_sell.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3769,25 +3785,32 @@ finra_trace_atds_dfi_v2_1.total_volume_fannie_mae = {}
 finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.size = 13
 
 -- Display: Total Volume Fannie Mae
-finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.display = function(value)
-  return "Total Volume Fannie Mae: "..value
+finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Fannie Mae: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Fannie Mae: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Fannie Mae: "..text
 end
 
 -- Dissect: Total Volume Fannie Mae
 finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae, range, value, "Total Volume Fannie Mae: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae, range, value, "Total Volume Fannie Mae: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3809,25 +3832,32 @@ finra_trace_atds_dfi_v2_1.total_volume_fhlb = {}
 finra_trace_atds_dfi_v2_1.total_volume_fhlb.size = 13
 
 -- Display: Total Volume Fhlb
-finra_trace_atds_dfi_v2_1.total_volume_fhlb.display = function(value)
-  return "Total Volume Fhlb: "..value
+finra_trace_atds_dfi_v2_1.total_volume_fhlb.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_fhlb.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Fhlb: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Fhlb: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Fhlb: "..text
 end
 
 -- Dissect: Total Volume Fhlb
 finra_trace_atds_dfi_v2_1.total_volume_fhlb.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_fhlb.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb, range, value, "Total Volume Fhlb: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb, range, value, "Total Volume Fhlb: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3849,25 +3879,32 @@ finra_trace_atds_dfi_v2_1.total_volume_freddie_mac = {}
 finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.size = 13
 
 -- Display: Total Volume Freddie Mac
-finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.display = function(value)
-  return "Total Volume Freddie Mac: "..value
+finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Freddie Mac: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Freddie Mac: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Freddie Mac: "..text
 end
 
 -- Dissect: Total Volume Freddie Mac
 finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac, range, value, "Total Volume Freddie Mac: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac, range, value, "Total Volume Freddie Mac: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3889,25 +3926,32 @@ finra_trace_atds_dfi_v2_1.total_volume_inter_dealer = {}
 finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.size = 13
 
 -- Display: Total Volume Inter Dealer
-finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.display = function(value)
-  return "Total Volume Inter Dealer: "..value
+finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Inter Dealer: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Inter Dealer: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Inter Dealer: "..text
 end
 
 -- Dissect: Total Volume Inter Dealer
 finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value

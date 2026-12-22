@@ -259,7 +259,6 @@ biva_bivaequities_totalview_glimpse_v1_12.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 biva_bivaequities_totalview_glimpse_v1_12.conversation.data = function(packet)
   local key = biva_bivaequities_totalview_glimpse_v1_12.conversation.key(packet)
@@ -270,7 +269,6 @@ biva_bivaequities_totalview_glimpse_v1_12.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 biva_bivaequities_totalview_glimpse_v1_12.conversation.current = nil

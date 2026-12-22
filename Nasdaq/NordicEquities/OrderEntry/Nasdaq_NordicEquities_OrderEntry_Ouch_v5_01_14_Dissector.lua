@@ -321,7 +321,6 @@ nasdaq_nordicequities_orderentry_ouch_v5_01_14.conversation.key = function(packe
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_nordicequities_orderentry_ouch_v5_01_14.conversation.data = function(packet)
   local key = nasdaq_nordicequities_orderentry_ouch_v5_01_14.conversation.key(packet)
@@ -332,7 +331,6 @@ nasdaq_nordicequities_orderentry_ouch_v5_01_14.conversation.data = function(pack
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_nordicequities_orderentry_ouch_v5_01_14.conversation.current = nil

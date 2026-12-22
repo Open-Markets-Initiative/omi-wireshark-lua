@@ -7,17 +7,17 @@
 
 | Division | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SaudiExchange][SaudiExchange.Exchange] | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Dissector] | 4/3/2025 | 4686 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Dissector] | 4/3/2025 | 3612 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5640 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
-| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 6066 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [Basic][Tadawul.SaudiExchange.Basic] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.Basic.Itch.v1.9.Dissector] | 4/3/2025 | 4684 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [News][Tadawul.SaudiExchange.News] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.News.Itch.v1.9.Dissector] | 4/3/2025 | 3610 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Dissector] | 4/3/2025 | 5638 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [TotalView][Tadawul.SaudiExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.9.Composite][Tadawul.SaudiExchange.TotalView.Itch.v1.9.Composite.Dissector] | 4/3/2025 | 6064 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 ### Order Entry
 
 | Division | [Protocol][Omi.Tadawul.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Tadawul.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SaudiExchange][SaudiExchange.Exchange] | [OrderEntry][Tadawul.SaudiExchange.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [0.7][Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Dissector] | 3/6/2026 | 3205 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
+| [SaudiExchange][SaudiExchange.Exchange] | [OrderEntry][Tadawul.SaudiExchange.OrderEntry] | [Ouch][Omi.Encoding.Ouch] | [0.7][Tadawul.SaudiExchange.OrderEntry.Ouch.v0.7.Dissector] | 3/6/2026 | 3215 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] |  |
 
 
 ### Protocols

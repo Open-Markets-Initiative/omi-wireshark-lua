@@ -255,7 +255,6 @@ lseg_millennium_level2replay_mitch_v11_9.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 lseg_millennium_level2replay_mitch_v11_9.conversation.data = function(packet)
   local key = lseg_millennium_level2replay_mitch_v11_9.conversation.key(packet)
@@ -266,7 +265,6 @@ lseg_millennium_level2replay_mitch_v11_9.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 lseg_millennium_level2replay_mitch_v11_9.conversation.current = nil

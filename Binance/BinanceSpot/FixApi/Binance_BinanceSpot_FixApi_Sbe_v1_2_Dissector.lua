@@ -469,7 +469,6 @@ binance_binancespot_fixapi_sbe_v1_2.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 binance_binancespot_fixapi_sbe_v1_2.conversation.data = function(packet)
   local key = binance_binancespot_fixapi_sbe_v1_2.conversation.key(packet)
@@ -480,7 +479,6 @@ binance_binancespot_fixapi_sbe_v1_2.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 binance_binancespot_fixapi_sbe_v1_2.conversation.current = nil

@@ -133,15 +133,15 @@ omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_customer_sell =
 omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_high_yield = ProtoField.new("Total Securities Traded High Yield", "finra.trace.btds144a.dfi.v2.1.totalsecuritiestradedhighyield", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
 omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_inter_dealer = ProtoField.new("Total Securities Traded Inter Dealer", "finra.trace.btds144a.dfi.v2.1.totalsecuritiestradedinterdealer", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
 omi_finra_trace_btds144a_dfi_v2_1.fields.total_securities_traded_investment_grade = ProtoField.new("Total Securities Traded Investment Grade", "finra.trace.btds144a.dfi.v2.1.totalsecuritiestradedinvestmentgrade", ftypes.UINT24, nil, nil, nil, "The total number of issues traded on the day")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy = ProtoField.new("Total Volume Affiliate Buy", "finra.trace.btds144a.dfi.v2.1.totalvolumeaffiliatebuy", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell = ProtoField.new("Total Volume Affiliate Sell", "finra.trace.btds144a.dfi.v2.1.totalvolumeaffiliatesell", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities = ProtoField.new("Total Volume All Securities", "finra.trace.btds144a.dfi.v2.1.totalvolumeallsecurities", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles = ProtoField.new("Total Volume Convertibles", "finra.trace.btds144a.dfi.v2.1.totalvolumeconvertibles", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy = ProtoField.new("Total Volume Customer Buy", "finra.trace.btds144a.dfi.v2.1.totalvolumecustomerbuy", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell = ProtoField.new("Total Volume Customer Sell", "finra.trace.btds144a.dfi.v2.1.totalvolumecustomersell", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield = ProtoField.new("Total Volume High Yield", "finra.trace.btds144a.dfi.v2.1.totalvolumehighyield", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer = ProtoField.new("Total Volume Inter Dealer", "finra.trace.btds144a.dfi.v2.1.totalvolumeinterdealer", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
-omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade = ProtoField.new("Total Volume Investment Grade", "finra.trace.btds144a.dfi.v2.1.totalvolumeinvestmentgrade", ftypes.UINT64, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy = ProtoField.new("Total Volume Affiliate Buy", "finra.trace.btds144a.dfi.v2.1.totalvolumeaffiliatebuy", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell = ProtoField.new("Total Volume Affiliate Sell", "finra.trace.btds144a.dfi.v2.1.totalvolumeaffiliatesell", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities = ProtoField.new("Total Volume All Securities", "finra.trace.btds144a.dfi.v2.1.totalvolumeallsecurities", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles = ProtoField.new("Total Volume Convertibles", "finra.trace.btds144a.dfi.v2.1.totalvolumeconvertibles", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy = ProtoField.new("Total Volume Customer Buy", "finra.trace.btds144a.dfi.v2.1.totalvolumecustomerbuy", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell = ProtoField.new("Total Volume Customer Sell", "finra.trace.btds144a.dfi.v2.1.totalvolumecustomersell", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield = ProtoField.new("Total Volume High Yield", "finra.trace.btds144a.dfi.v2.1.totalvolumehighyield", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer = ProtoField.new("Total Volume Inter Dealer", "finra.trace.btds144a.dfi.v2.1.totalvolumeinterdealer", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
+omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade = ProtoField.new("Total Volume Investment Grade", "finra.trace.btds144a.dfi.v2.1.totalvolumeinvestmentgrade", ftypes.DOUBLE, nil, nil, nil, "The current day's total traded par value in millions")
 omi_finra_trace_btds144a_dfi_v2_1.fields.trade_identifier = ProtoField.new("Trade Identifier", "finra.trace.btds144a.dfi.v2.1.tradeidentifier", ftypes.UINT24, nil, nil, nil, "An identifier for tracking trades")
 omi_finra_trace_btds144a_dfi_v2_1.fields.trade_information = ProtoField.new("Trade Information", "finra.trace.btds144a.dfi.v2.1.tradeinformation", ftypes.STRING)
 omi_finra_trace_btds144a_dfi_v2_1.fields.trade_message = ProtoField.new("Trade Message", "finra.trace.btds144a.dfi.v2.1.trademessage", ftypes.STRING, nil, nil, nil, "Trade Messages Header")
@@ -305,25 +305,6 @@ format_decimal_text = function(str)
   end
 
   return sign..text
-end
-
--- ascii digits as an unsigned 64 bit value, nil when the run is no number
-ascii_to_uint64 = function(str)
-  -- UInt64.new reads a leading zero as octal, so "0045296" would read as 298
-  local significant = str:match("^%s*0*(%d+)%s*$")
-
-  if significant == nil then
-    return nil
-  end
-
-  local value = UInt64.new(significant)
-
-  -- UInt64.new stops at its maximum rather than failing, so a wider run is read back
-  if #significant > 19 and tostring(value) ~= significant then
-    return nil
-  end
-
-  return value
 end
 
 
@@ -3574,25 +3555,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.size = 13
 
 -- Display: Total Volume Affiliate Buy
-finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.display = function(value)
-  return "Total Volume Affiliate Buy: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Affiliate Buy: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Affiliate Buy: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Affiliate Buy: "..text
 end
 
 -- Dissect: Total Volume Affiliate Buy
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_buy.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3614,25 +3602,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.size = 13
 
 -- Display: Total Volume Affiliate Sell
-finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.display = function(value)
-  return "Total Volume Affiliate Sell: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Affiliate Sell: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Affiliate Sell: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Affiliate Sell: "..text
 end
 
 -- Dissect: Total Volume Affiliate Sell
 finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_affiliate_sell.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3654,25 +3649,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_all_securities = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.size = 13
 
 -- Display: Total Volume All Securities
-finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.display = function(value)
-  return "Total Volume All Securities: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume All Securities: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume All Securities: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume All Securities: "..text
 end
 
 -- Dissect: Total Volume All Securities
 finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_all_securities.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume All Securities is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3694,25 +3696,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_convertibles = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.size = 13
 
 -- Display: Total Volume Convertibles
-finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.display = function(value)
-  return "Total Volume Convertibles: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Convertibles: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Convertibles: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Convertibles: "..text
 end
 
 -- Dissect: Total Volume Convertibles
 finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_convertibles.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_convertibles, range, value, "Total Volume Convertibles: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Convertibles is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3734,25 +3743,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.size = 13
 
 -- Display: Total Volume Customer Buy
-finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.display = function(value)
-  return "Total Volume Customer Buy: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Customer Buy: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Customer Buy: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Customer Buy: "..text
 end
 
 -- Dissect: Total Volume Customer Buy
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_customer_buy.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3774,25 +3790,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.size = 13
 
 -- Display: Total Volume Customer Sell
-finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.display = function(value)
-  return "Total Volume Customer Sell: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Customer Sell: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Customer Sell: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Customer Sell: "..text
 end
 
 -- Dissect: Total Volume Customer Sell
 finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_customer_sell.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3814,25 +3837,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_high_yield = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.size = 13
 
 -- Display: Total Volume High Yield
-finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.display = function(value)
-  return "Total Volume High Yield: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume High Yield: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume High Yield: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume High Yield: "..text
 end
 
 -- Dissect: Total Volume High Yield
 finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_high_yield.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_high_yield, range, value, "Total Volume High Yield: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume High Yield is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3854,25 +3884,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.size = 13
 
 -- Display: Total Volume Inter Dealer
-finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.display = function(value)
-  return "Total Volume Inter Dealer: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Inter Dealer: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Inter Dealer: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Inter Dealer: "..text
 end
 
 -- Dissect: Total Volume Inter Dealer
 finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_inter_dealer.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
@@ -3894,25 +3931,32 @@ finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade = {}
 finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.size = 13
 
 -- Display: Total Volume Investment Grade
-finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.display = function(value)
-  return "Total Volume Investment Grade: "..value
+finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Total Volume Investment Grade: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Total Volume Investment Grade: "..text.." (expected 6 places)"
+  end
+
+  return "Total Volume Investment Grade: "..text
 end
 
 -- Dissect: Total Volume Investment Grade
 finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_btds144a_dfi_v2_1.total_volume_investment_grade.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: No Value")
-    return offset + length, value
-  end
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_finra_trace_btds144a_dfi_v2_1.fields.total_volume_investment_grade, range, value, "Total Volume Investment Grade: Not Applicable")
     item:add_proto_expert_info(omi_finra_trace_btds144a_dfi_v2_1.experts.not_a_number, "Total Volume Investment Grade is not a number: '"..range:string().."'")
     return offset + length, value

@@ -45,7 +45,7 @@ omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.client_packet_type = Proto
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.csd_account = ProtoField.new("Csd Account", "tadawul.saudiexchange.orderentry.ouch.v0.7.csdaccount", ftypes.STRING, nil, nil, nil, "Assigned by the Participant. Forwarded to clearing and settlement venues. First 3 characters must be alphanumeric; remaining 8 must be numeric")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.debug_text = ProtoField.new("Debug Text", "tadawul.saudiexchange.orderentry.ouch.v0.7.debugtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.event_code = ProtoField.new("Event Code", "tadawul.saudiexchange.orderentry.ouch.v0.7.eventcode", ftypes.STRING, nil, nil, nil, "S = Start of system hours, E = End of system hours")
-omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.executed_price = ProtoField.new("Executed Price", "tadawul.saudiexchange.orderentry.ouch.v0.7.executedprice", ftypes.UINT32, nil, nil, nil, "The executed price at the Executed Quantity")
+omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.executed_price = ProtoField.new("Executed Price", "tadawul.saudiexchange.orderentry.ouch.v0.7.executedprice", ftypes.DOUBLE, nil, nil, nil, "The executed price at the Executed Quantity")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.executed_quantity = ProtoField.new("Executed Quantity", "tadawul.saudiexchange.orderentry.ouch.v0.7.executedquantity", ftypes.UINT64, nil, nil, nil, "Incremental quantity executed, i.e. the quantity for this execution only")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.existing_order_token = ProtoField.new("Existing Order Token", "tadawul.saudiexchange.orderentry.ouch.v0.7.existingordertoken", ftypes.UINT32, nil, nil, nil, "The token to match exactly with the original Enter Order or Replace Order message")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.liquidity_flag = ProtoField.new("Liquidity Flag", "tadawul.saudiexchange.orderentry.ouch.v0.7.liquidityflag", ftypes.STRING, nil, nil, nil, "Added if the order was the passive (resting) order in the execution. Removed if the order was the aggressor (incoming) order. Uncross for all auction executions")
@@ -59,7 +59,7 @@ omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.orderbook = ProtoField.new
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.packet_length = ProtoField.new("Packet Length", "tadawul.saudiexchange.orderentry.ouch.v0.7.packetlength", ftypes.UINT16, nil, nil, nil, "Length of data message not including this field")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.password = ProtoField.new("Password", "tadawul.saudiexchange.orderentry.ouch.v0.7.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.previous_order_token = ProtoField.new("Previous Order Token", "tadawul.saudiexchange.orderentry.ouch.v0.7.previousordertoken", ftypes.UINT32, nil, nil, nil, "The Order Token of the order that was replaced")
-omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.price = ProtoField.new("Price", "tadawul.saudiexchange.orderentry.ouch.v0.7.price", ftypes.UINT32, nil, nil, nil, "The price of this order. 2147483647 represents a `market` order")
+omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.price = ProtoField.new("Price", "tadawul.saudiexchange.orderentry.ouch.v0.7.price", ftypes.DOUBLE, nil, nil, nil, "The price of this order. 2147483647 represents a `market` order")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.quantity = ProtoField.new("Quantity", "tadawul.saudiexchange.orderentry.ouch.v0.7.quantity", ftypes.UINT64, nil, nil, nil, "Total number of shares. Maximum value 9223372036854775807")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "tadawul.saudiexchange.orderentry.ouch.v0.7.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.rejected_reason = ProtoField.new("Rejected Reason", "tadawul.saudiexchange.orderentry.ouch.v0.7.rejectedreason", ftypes.STRING, nil, nil, nil, "The reason the order was rejected. Refer to reason codes enum")
@@ -223,7 +223,6 @@ tadawul_saudiexchange_orderentry_ouch_v0_7.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 tadawul_saudiexchange_orderentry_ouch_v0_7.conversation.data = function(packet)
   local key = tadawul_saudiexchange_orderentry_ouch_v0_7.conversation.key(packet)
@@ -234,7 +233,6 @@ tadawul_saudiexchange_orderentry_ouch_v0_7.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 tadawul_saudiexchange_orderentry_ouch_v0_7.conversation.current = nil
@@ -595,11 +593,17 @@ tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.display = function(val
   return "Executed Price: "..value
 end
 
+-- Translate: Executed Price
+tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Executed Price
 tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.dissect = function(buffer, offset, packet, parent)
   local length = tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.size
   local range = buffer(offset, length)
-  local value = tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.parse(range)
+  local raw = tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.parse(range)
+  local value = tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.translate(raw)
   local display = tadawul_saudiexchange_orderentry_ouch_v0_7.executed_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.executed_price, range, value, display)
@@ -1008,11 +1012,17 @@ tadawul_saudiexchange_orderentry_ouch_v0_7.price.display = function(value)
   return "Price: "..value
 end
 
+-- Translate: Price
+tadawul_saudiexchange_orderentry_ouch_v0_7.price.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Price
 tadawul_saudiexchange_orderentry_ouch_v0_7.price.dissect = function(buffer, offset, packet, parent)
   local length = tadawul_saudiexchange_orderentry_ouch_v0_7.price.size
   local range = buffer(offset, length)
-  local value = tadawul_saudiexchange_orderentry_ouch_v0_7.price.parse(range)
+  local raw = tadawul_saudiexchange_orderentry_ouch_v0_7.price.parse(range)
+  local value = tadawul_saudiexchange_orderentry_ouch_v0_7.price.translate(raw)
   local display = tadawul_saudiexchange_orderentry_ouch_v0_7.price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_tadawul_saudiexchange_orderentry_ouch_v0_7.fields.price, range, value, display)

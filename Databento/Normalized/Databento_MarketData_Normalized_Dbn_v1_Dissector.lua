@@ -360,7 +360,6 @@ databento_marketdata_normalized_dbn_v1.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 databento_marketdata_normalized_dbn_v1.conversation.data = function(packet)
   local key = databento_marketdata_normalized_dbn_v1.conversation.key(packet)
@@ -371,7 +370,6 @@ databento_marketdata_normalized_dbn_v1.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 databento_marketdata_normalized_dbn_v1.conversation.current = nil
@@ -8938,6 +8936,17 @@ function omi_databento_marketdata_normalized_dbn_v1.dissector(buffer, packet, pa
   return databento_marketdata_normalized_dbn_v1.gateway_stream.dissect(buffer, packet, protocol)
 end
 
+-- Databento MarketData Normalized Dbn 1 file records: the dissector a file handler's frames name
+local omi_databento_marketdata_normalized_dbn_v1_file = Proto("Omi.Databento.MarketData.Normalized.Dbn.v1.File", "Databento MarketData Normalized Dbn 1 File")
+
+-- Dissect a frame of a file: what the file opens with, or one record
+function omi_databento_marketdata_normalized_dbn_v1_file.dissector(buffer, packet, parent)
+  packet.cols.protocol = omi_databento_marketdata_normalized_dbn_v1.name
+
+  local protocol = tree.add(parent, omi_databento_marketdata_normalized_dbn_v1, buffer(), omi_databento_marketdata_normalized_dbn_v1.description, "("..buffer:len().." Bytes)")
+  return databento_marketdata_normalized_dbn_v1.file.dissect(buffer, packet, protocol)
+end
+
 
 -----------------------------------------------------------------------
 -- Protocol Heuristics
@@ -9002,23 +9011,6 @@ omi_databento_marketdata_normalized_dbn_v1:register_heuristic("tcp", omi_databen
 -- Register Databento MarketData Normalized Dbn 1 for Decode As
 local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_databento_marketdata_normalized_dbn_v1)
-
------------------------------------------------------------------------
--- File Tree Dissector
------------------------------------------------------------------------
-
--- Databento MarketData Normalized Dbn 1 file records: the dissector a file handler's frames name
-local omi_databento_marketdata_normalized_dbn_v1_file = Proto("Omi.Databento.MarketData.Normalized.Dbn.v1.File", "Databento MarketData Normalized Dbn 1 File")
-
--- Dissect a frame of a file: what the file opens with, or one record
-function omi_databento_marketdata_normalized_dbn_v1_file.dissector(buffer, packet, parent)
-  packet.cols.protocol = omi_databento_marketdata_normalized_dbn_v1.name
-
-  local protocol = tree.add(parent, omi_databento_marketdata_normalized_dbn_v1, buffer(), omi_databento_marketdata_normalized_dbn_v1.description, "("..buffer:len().." Bytes)")
-  return databento_marketdata_normalized_dbn_v1.file.dissect(buffer, packet, protocol)
-end
-
-
 
 -----------------------------------------------------------------------
 -- File Reader

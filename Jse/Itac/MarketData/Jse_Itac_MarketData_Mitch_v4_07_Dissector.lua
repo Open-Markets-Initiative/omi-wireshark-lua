@@ -318,7 +318,6 @@ jse_itac_marketdata_mitch_v4_07.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 jse_itac_marketdata_mitch_v4_07.conversation.data = function(packet)
   local key = jse_itac_marketdata_mitch_v4_07.conversation.key(packet)
@@ -329,7 +328,6 @@ jse_itac_marketdata_mitch_v4_07.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 jse_itac_marketdata_mitch_v4_07.conversation.current = nil

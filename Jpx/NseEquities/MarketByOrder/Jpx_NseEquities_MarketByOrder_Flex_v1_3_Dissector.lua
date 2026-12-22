@@ -206,7 +206,6 @@ jpx_nseequities_marketbyorder_flex_v1_3.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 jpx_nseequities_marketbyorder_flex_v1_3.conversation.data = function(packet)
   local key = jpx_nseequities_marketbyorder_flex_v1_3.conversation.key(packet)
@@ -217,7 +216,6 @@ jpx_nseequities_marketbyorder_flex_v1_3.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 jpx_nseequities_marketbyorder_flex_v1_3.conversation.current = nil

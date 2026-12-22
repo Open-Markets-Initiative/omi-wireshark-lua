@@ -288,7 +288,6 @@ tadawul_saudiexchange_totalview_itch_v1_9_composite.conversation.key = function(
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 tadawul_saudiexchange_totalview_itch_v1_9_composite.conversation.data = function(packet)
   local key = tadawul_saudiexchange_totalview_itch_v1_9_composite.conversation.key(packet)
@@ -299,7 +298,6 @@ tadawul_saudiexchange_totalview_itch_v1_9_composite.conversation.data = function
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 tadawul_saudiexchange_totalview_itch_v1_9_composite.conversation.current = nil

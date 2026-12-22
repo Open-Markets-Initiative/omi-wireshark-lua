@@ -189,7 +189,6 @@ nseindia_nseix_mtbt_tbt_v1_4.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nseindia_nseix_mtbt_tbt_v1_4.conversation.data = function(packet)
   local key = nseindia_nseix_mtbt_tbt_v1_4.conversation.key(packet)
@@ -200,7 +199,6 @@ nseindia_nseix_mtbt_tbt_v1_4.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nseindia_nseix_mtbt_tbt_v1_4.conversation.current = nil

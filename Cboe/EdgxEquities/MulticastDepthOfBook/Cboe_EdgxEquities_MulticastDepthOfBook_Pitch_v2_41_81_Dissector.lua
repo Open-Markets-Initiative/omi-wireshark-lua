@@ -231,7 +231,6 @@ cboe_edgxequities_multicastdepthofbook_pitch_v2_41_81.conversation.key = functio
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 cboe_edgxequities_multicastdepthofbook_pitch_v2_41_81.conversation.data = function(packet)
   local key = cboe_edgxequities_multicastdepthofbook_pitch_v2_41_81.conversation.key(packet)
@@ -242,7 +241,6 @@ cboe_edgxequities_multicastdepthofbook_pitch_v2_41_81.conversation.data = functi
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 cboe_edgxequities_multicastdepthofbook_pitch_v2_41_81.conversation.current = nil

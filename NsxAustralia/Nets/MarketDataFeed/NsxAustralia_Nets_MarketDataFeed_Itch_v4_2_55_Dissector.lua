@@ -276,7 +276,6 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.conversation.key = function(packet
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.conversation.data = function(packet)
   local key = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.conversation.key(packet)
@@ -287,7 +286,6 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.conversation.data = function(packe
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.conversation.current = nil

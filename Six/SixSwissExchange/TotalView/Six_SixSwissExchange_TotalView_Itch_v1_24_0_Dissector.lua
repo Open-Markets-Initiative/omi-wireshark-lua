@@ -235,7 +235,6 @@ six_sixswissexchange_totalview_itch_v1_24_0.conversation.key = function(packet)
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 six_sixswissexchange_totalview_itch_v1_24_0.conversation.data = function(packet)
   local key = six_sixswissexchange_totalview_itch_v1_24_0.conversation.key(packet)
@@ -246,7 +245,6 @@ six_sixswissexchange_totalview_itch_v1_24_0.conversation.data = function(packet)
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 six_sixswissexchange_totalview_itch_v1_24_0.conversation.current = nil

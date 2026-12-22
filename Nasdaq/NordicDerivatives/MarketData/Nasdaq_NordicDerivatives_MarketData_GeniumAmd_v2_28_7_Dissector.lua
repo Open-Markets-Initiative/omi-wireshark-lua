@@ -253,7 +253,6 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.conversation.key = functio
   return string.format("%s|%s|%s|%s", tostring(packet.src), packet.src_port, tostring(packet.dst), packet.dst_port)
 end
 
-
 -- Get/create our protocol's data record for the current packet's flow
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.conversation.data = function(packet)
   local key = nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.conversation.key(packet)
@@ -264,7 +263,6 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.conversation.data = functi
   end
   return data
 end
-
 
 -- Handle to the current packet's conversation data
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.conversation.current = nil
