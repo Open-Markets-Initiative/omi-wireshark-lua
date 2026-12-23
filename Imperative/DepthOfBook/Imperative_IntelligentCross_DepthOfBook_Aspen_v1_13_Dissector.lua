@@ -68,6 +68,9 @@ omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message_header = 
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.packet = ProtoField.new("Packet", "imperative.intelligentcross.depthofbook.aspen.v1.13.packet", ftypes.STRING, nil, nil, nil, "Aspen Udp Packet")
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.packet_header = ProtoField.new("Packet Header", "imperative.intelligentcross.depthofbook.aspen.v1.13.packetheader", ftypes.STRING)
 
+-- Imperative IntelligentCross DepthOfBook 1.13 Session Messages
+omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.heartbeat = ProtoField.new("Heartbeat", "imperative.intelligentcross.depthofbook.aspen.v1.13.heartbeat", ftypes.BYTES, nil, nil, nil, "Aspen heartbeat: a packet of no messages, its Sequence the next message's")
+
 -- Imperative IntelligentCross DepthOfBook 1.13 Application Messages
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.market_event_message = ProtoField.new("Market Event Message", "imperative.intelligentcross.depthofbook.aspen.v1.13.marketeventmessage", ftypes.STRING, nil, nil, nil, "This message appears on all quote channels and indicates the beginning of a spin message cycle")
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.new_order_add_message = ProtoField.new("New Order Add Message", "imperative.intelligentcross.depthofbook.aspen.v1.13.neworderaddmessage", ftypes.STRING, nil, nil, nil, "New Order Add")
@@ -82,16 +85,13 @@ omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.trade_message = P
 
 -- Imperative IntelligentCross DepthOfBook Aspen 1.13 Generated Fields
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message_index = ProtoField.new("Message Index", "imperative.intelligentcross.depthofbook.aspen.v1.13.messageindex", ftypes.UINT16)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "imperative.intelligentcross.depthofbook.aspen.v1.13.messagesequencenumber", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.13.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.undecoded = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.trailing_bytes = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.13.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.uncounted = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.13.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross DepthOfBook Aspen 1.13 Formatting
@@ -118,12 +118,14 @@ show.application_messages = true
 show.structs = true
 show.headers = true
 show.indexes = true
+show.sequences = true
 
 -- Register Imperative IntelligentCross DepthOfBook Aspen 1.13 Show Options
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
 
 omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -142,6 +144,9 @@ function omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs_changed()
   end
   if show.indexes ~= omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_indexes then
     show.indexes = omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_indexes
+  end
+  if show.sequences ~= omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_sequences then
+    show.sequences = omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.show_sequences
   end
   if imperative_intelligentcross_depthofbook_aspen_v1_13.timestamp_format ~= omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.timestamp_format then
     imperative_intelligentcross_depthofbook_aspen_v1_13.timestamp_format = omi_imperative_intelligentcross_depthofbook_aspen_v1_13.prefs.timestamp_format
@@ -179,14 +184,6 @@ trim_right_spaces = function(str)
 end
 
 
--- Mark a sized group whose fields read past its end; raise any other failure as it was
-local function undecoded(failure, parent, expert, text)
-  if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
-    error(failure, 0)
-  end
-
-  parent:add_proto_expert_info(expert, text)
-end
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross DepthOfBook Aspen 1.13 Fields
 -----------------------------------------------------------------------
@@ -1592,6 +1589,16 @@ end
 
 imperative_intelligentcross_depthofbook_aspen_v1_13.message = {}
 
+-- Read runtime size of: Message
+imperative_intelligentcross_depthofbook_aspen_v1_13.message.size = function(buffer, offset)
+  local index = offset
+
+  -- Dependency element: Length
+  local length = buffer(offset, 2):le_uint()
+
+  return length + 2
+end
+
 -- Display: Message
 imperative_intelligentcross_depthofbook_aspen_v1_13.message.display = function(packet, parent, length)
   return ""
@@ -1605,6 +1612,12 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.message.fields = function(bu
   if message_index ~= nil and show.indexes then
     local iteration = tree.add(parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message_index, message_index)
     tree.set_generated(iteration)
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and imperative_intelligentcross_depthofbook_aspen_v1_13.packet_sequence ~= nil then
+    local sequence = tree.add(parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message_sequence_number, UInt64.new(imperative_intelligentcross_depthofbook_aspen_v1_13.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
   end
 
   -- Message Header: Struct of 2 fields
@@ -1621,20 +1634,13 @@ end
 
 -- Dissect: Message
 imperative_intelligentcross_depthofbook_aspen_v1_13.message.dissect = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local size_of_message = imperative_intelligentcross_depthofbook_aspen_v1_13.message.size(buffer, offset)
   local index = offset + size_of_message
-
-  -- Its fields read only its own bytes: a layout running past them is marked, not raised
-  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
 
   -- Optionally add group/struct element to protocol tree
   if show.structs then
     parent = tree.add(parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.message, buffer(offset, 0))
-    local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_13.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
-    if not decoded then
-      undecoded(failure, parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
-    elseif failure < bounded:len() then
-      parent:add_tvb_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
-    end
+    local current = imperative_intelligentcross_depthofbook_aspen_v1_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
     tree.set_len(parent, size_of_message)
     local display = imperative_intelligentcross_depthofbook_aspen_v1_13.message.display(buffer, packet, parent)
     tree.append_text(parent, display)
@@ -1642,14 +1648,59 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.message.dissect = function(b
     return index, parent
   else
     -- Skip element, add fields directly
-    local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_13.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
-    if not decoded then
-      undecoded(failure, parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
-    elseif failure < bounded:len() then
-      parent:add_tvb_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
-    end
+    imperative_intelligentcross_depthofbook_aspen_v1_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
 
     return index
+  end
+end
+
+-----------------------------------------------------------------------
+-- Heartbeat: Aspen heartbeat: a packet of no messages, its Sequence the next message's
+
+imperative_intelligentcross_depthofbook_aspen_v1_13.heartbeat = {}
+
+-- Display: Heartbeat
+imperative_intelligentcross_depthofbook_aspen_v1_13.heartbeat.display = function(packet, parent, length)
+  return "Heartbeat"
+end
+
+
+-- Dissect: Heartbeat
+imperative_intelligentcross_depthofbook_aspen_v1_13.heartbeat.dissect = function(buffer, offset, packet, parent)
+  local display = imperative_intelligentcross_depthofbook_aspen_v1_13.heartbeat.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Messages: Branch
+
+imperative_intelligentcross_depthofbook_aspen_v1_13.messages = {}
+
+-- Dispatch: Messages
+imperative_intelligentcross_depthofbook_aspen_v1_13.messages.dispatch = {
+  [0] = imperative_intelligentcross_depthofbook_aspen_v1_13.heartbeat.dissect,
+}
+
+-- Dissect: Messages
+imperative_intelligentcross_depthofbook_aspen_v1_13.messages.dissect = function(buffer, offset, packet, parent, count)
+  local dissect = imperative_intelligentcross_depthofbook_aspen_v1_13.messages.dispatch[count]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Repeating: Message
+  for message_index = 1, count do
+
+    -- Dependency element: Length
+    local length = buffer(offset, 2):le_uint()
+
+    -- Runtime Size Of: Message
+    local size_of_message = length + 2
+
+    -- Message: Struct of 2 fields
+    offset = imperative_intelligentcross_depthofbook_aspen_v1_13.message.dissect(buffer, offset, packet, parent, size_of_message, message_index)
   end
 end
 
@@ -1685,6 +1736,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.packet_header.fields = funct
 
   -- Count: 2 Byte Unsigned Fixed Width Integer
   index, count = imperative_intelligentcross_depthofbook_aspen_v1_13.count.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  imperative_intelligentcross_depthofbook_aspen_v1_13.packet_sequence = sequence
 
   return index
 end
@@ -1724,46 +1778,11 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.packet.dissect = function(bu
   -- Packet Header: Struct of 4 fields
   index, packet_header = imperative_intelligentcross_depthofbook_aspen_v1_13.packet_header.dissect(buffer, index, packet, parent)
 
-  -- Dependency for Message
-  local end_of_payload = buffer:len()
+  -- Dependency element: Count
+  local count = buffer(index - 2, 2):le_uint()
 
-  -- Message: Struct of 2 fields
-  local message_index = 0
-  while index < end_of_payload and message_index < count do
-    message_index = message_index + 1
-    local start_of_entry = index
-
-    -- Stop where the payload ends inside the next size
-    if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.undecoded, "Length runs past the end of the payload")
-      break
-    end
-
-    -- Dependency element: Length
-    local length = buffer(index, 2):le_uint()
-
-    -- Runtime Size Of: Message
-    local size_of_message = length + 2
-
-    -- Stop where the size cannot hold what it is read from
-    if size_of_message < 3 then
-      parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
-      break
-    end
-
-    -- Message: Struct of 2 fields
-    index, message = imperative_intelligentcross_depthofbook_aspen_v1_13.message.dissect(buffer, index, packet, parent, size_of_message, message_index)
-
-    -- Stop where the entry read nothing, which would never reach the end
-    if index <= start_of_entry then
-      break
-    end
-  end
-
-  -- Bytes the count leaves are no entry it states
-  if message_index >= count and index < end_of_payload then
-    parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_13.experts.uncounted, "Bytes remain past the "..count.." Message the count states")
-  end
+  -- Messages: Runtime Type with 2 branches
+  index = imperative_intelligentcross_depthofbook_aspen_v1_13.messages.dissect(buffer, index, packet, parent, count)
 
   return index
 end

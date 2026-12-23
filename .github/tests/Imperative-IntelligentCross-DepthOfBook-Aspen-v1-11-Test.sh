@@ -33,6 +33,13 @@ grep "imperative.intelligentcross.depthofbook.aspen.v1.11.symbol" Imperative.Int
 grep "imperative.intelligentcross.depthofbook.aspen.v1.11.price" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.TradeMessage.json
 grep "imperative.intelligentcross.depthofbook.aspen.v1.11.executionid" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.TradeMessage.json
 runuser -u tester -- tshark \
+  -r "omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/Heartbeat.pcap" \
+  -X "lua_script:Imperative/DepthOfBook/Imperative_IntelligentCross_DepthOfBook_Aspen_v1_11_Dissector.lua" \
+  -T json \
+  > Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.Heartbeat.json 2> Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.Heartbeat.json.stderr \
+  || { echo "--- tshark FAILED (Heartbeat) ---"; cat Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.Heartbeat.json.stderr; exit 1; }
+
+runuser -u tester -- tshark \
   -r "omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/MarketEventMessage.pcap" \
   -X "lua_script:Imperative/DepthOfBook/Imperative_IntelligentCross_DepthOfBook_Aspen_v1_11_Dissector.lua" \
   -T json \
@@ -78,6 +85,19 @@ grep "imperative.intelligentcross.depthofbook.aspen.v1.11.symbolid" Imperative.I
 grep "imperative.intelligentcross.depthofbook.aspen.v1.11.timestamp" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.OrderPartialCancelMessage.json
 grep "imperative.intelligentcross.depthofbook.aspen.v1.11.orderid" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.OrderPartialCancelMessage.json
 grep "imperative.intelligentcross.depthofbook.aspen.v1.11.sharescanceled" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.OrderPartialCancelMessage.json
+runuser -u tester -- tshark \
+  -r "omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/SymbolInformationMessage.pcap" \
+  -X "lua_script:Imperative/DepthOfBook/Imperative_IntelligentCross_DepthOfBook_Aspen_v1_11_Dissector.lua" \
+  -T json \
+  > Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json 2> Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json.stderr \
+  || { echo "--- tshark FAILED (SymbolInformationMessage) ---"; cat Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json.stderr; exit 1; }
+
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.symbolid" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.timestamp" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.symbol" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.listingmarket" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.reserved1" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
+grep "imperative.intelligentcross.depthofbook.aspen.v1.11.roundlotsize" Imperative.IntelligentCross.DepthOfBook.Aspen.v1.11.SymbolInformationMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Imperative/IntelligentCross.DepthOfBook.Aspen.v1.11/SymbolStateMessage.pcap" \
   -X "lua_script:Imperative/DepthOfBook/Imperative_IntelligentCross_DepthOfBook_Aspen_v1_11_Dissector.lua" \
