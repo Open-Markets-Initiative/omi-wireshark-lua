@@ -39,37 +39,32 @@ local miax_miaxoptions_orderfeed_mach_v2_5 = {}
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.action = ProtoField.new("Action", "miax.miaxoptions.orderfeed.mach.v2.5.action", ftypes.STRING, nil, nil, nil, "Order Status.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.active_on_miax = ProtoField.new("Active On Miax", "miax.miaxoptions.orderfeed.mach.v2.5.activeonmiax", ftypes.STRING, nil, nil, nil, "Indicates if this symbol is tradable on MIAX in the current session")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.application_message = ProtoField.new("Application Message", "miax.miaxoptions.orderfeed.mach.v2.5.applicationmessage", ftypes.STRING)
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.application_protocol = ProtoField.new("Application Protocol", "miax.miaxoptions.orderfeed.mach.v2.5.applicationprotocol", ftypes.STRING, nil, nil, nil, "Miax Application Protocol")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.application_protocol = ProtoField.new("Application Protocol", "miax.miaxoptions.orderfeed.mach.v2.5.applicationprotocol", ftypes.STRING, nil, nil, nil, "Eg: MEI1.0 (right padded with spaces)")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.attributed_id = ProtoField.new("Attributed Id", "miax.miaxoptions.orderfeed.mach.v2.5.attributedid", ftypes.STRING, nil, nil, nil, "MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.call_or_put = ProtoField.new("Call Or Put", "miax.miaxoptions.orderfeed.mach.v2.5.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.closing_time = ProtoField.new("Closing Time", "miax.miaxoptions.orderfeed.mach.v2.5.closingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 16:15:00")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.computer_id = ProtoField.new("Computer Id", "miax.miaxoptions.orderfeed.mach.v2.5.computerid", ftypes.STRING, nil, nil, nil, "issued by MIAX Futures Exchange during initial setup")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.computer_id = ProtoField.new("Computer Id", "miax.miaxoptions.orderfeed.mach.v2.5.computerid", ftypes.STRING, nil, nil, nil, "ID issued by MIAX during initial setup")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_sequence_number = ProtoField.new("End Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.endsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the last packet to be retransmitted")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.event_reason = ProtoField.new("Event Reason", "miax.miaxoptions.orderfeed.mach.v2.5.eventreason", ftypes.STRING, nil, nil, nil, "Event Reason value")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.expected_event_time_nano_seconds_part = ProtoField.new("Expected Event Time Nano Seconds Part", "miax.miaxoptions.orderfeed.mach.v2.5.expectedeventtimenanosecondspart", ftypes.UINT32, nil, nil, nil, "Nano-seconds portion of the expected time of the event. Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds” field.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.expected_event_time_seconds_part_utc = ProtoField.new("Expected Event Time Seconds Part", "miax.miaxoptions.orderfeed.mach.v2.5.expectedeventtimesecondspart.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.expected_event_time_seconds_part = ProtoField.new("Expected Event Time Seconds Part", "miax.miaxoptions.orderfeed.mach.v2.5.expectedeventtimesecondspart", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.expiration_date = ProtoField.new("Expiration Date", "miax.miaxoptions.orderfeed.mach.v2.5.expirationdate", ftypes.STRING, nil, nil, nil, "Expiration date of the option in YYYYMMDD format")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.miaxoptions.orderfeed.mach.v2.5.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "the highest sequence number that the server currently has for the client")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.goodbye_reason = ProtoField.new("Goodbye Reason", "miax.miaxoptions.orderfeed.mach.v2.5.goodbyereason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number that the server currently has for the client")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.leg_definition = ProtoField.new("Leg Definition", "miax.miaxoptions.orderfeed.mach.v2.5.legdefinition", ftypes.STRING, nil, nil, nil, "Complex Strategy Number of Legs")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.leg_ratio_qty = ProtoField.new("Leg Ratio Qty", "miax.miaxoptions.orderfeed.mach.v2.5.legratioqty", ftypes.UINT16, nil, nil, nil, "The ratio of this individual leg. Number of option contracts or Number of stock shares for this leg is: LegRatioQty * OrderQty")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.leg_side = ProtoField.new("Leg Side", "miax.miaxoptions.orderfeed.mach.v2.5.legside", ftypes.STRING, nil, nil, nil, "The side of this individual leg")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.liquidity_acceptance_increment_indicator = ProtoField.new("Liquidity Acceptance Increment Indicator", "miax.miaxoptions.orderfeed.mach.v2.5.liquidityacceptanceincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation for Quote/Order acceptance as per MIAX rules")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_request = ProtoField.new("Login Request", "miax.miaxoptions.orderfeed.mach.v2.5.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client must send a Login request packet immediately upon establishing a new TCP/IP socket connection to the server")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_response = ProtoField.new("Login Response", "miax.miaxoptions.orderfeed.mach.v2.5.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_status = ProtoField.new("Login Status", "miax.miaxoptions.orderfeed.mach.v2.5.loginstatus", ftypes.STRING)
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_reason = ProtoField.new("Logout Reason", "miax.miaxoptions.orderfeed.mach.v2.5.logoutreason", ftypes.STRING, nil, nil, nil, "Logout Request Reason")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_request = ProtoField.new("Logout Request", "miax.miaxoptions.orderfeed.mach.v2.5.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_text = ProtoField.new("Logout Text", "miax.miaxoptions.orderfeed.mach.v2.5.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_reason = ProtoField.new("Logout Reason", "miax.miaxoptions.orderfeed.mach.v2.5.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_text = ProtoField.new("Logout Text", "miax.miaxoptions.orderfeed.mach.v2.5.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text to provide more details beyond the reasons mentioned above")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.long_term_option = ProtoField.new("Long Term Option", "miax.miaxoptions.orderfeed.mach.v2.5.longtermoption", ftypes.STRING, nil, nil, nil, "Long Term Option value")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.matching_engine_id = ProtoField.new("Matching Engine Id", "miax.miaxoptions.orderfeed.mach.v2.5.matchingengineid", ftypes.UINT8, nil, nil, nil, "Matching Engine that originated the packet")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.message_type = ProtoField.new("Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.miax_bbo_posting_increment_indicator = ProtoField.new("Miax Bbo Posting Increment Indicator", "miax.miaxoptions.orderfeed.mach.v2.5.miaxbbopostingincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation as agreed to by the Options industry (penny pilot program) and as published by MIAX")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.mor_version = ProtoField.new("Mor Version", "miax.miaxoptions.orderfeed.mach.v2.5.morversion", ftypes.STRING, nil, nil, nil, "Eg: MOR2.0")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.nanoseconds = ProtoField.new("Nanoseconds", "miax.miaxoptions.orderfeed.mach.v2.5.nanoseconds", ftypes.UINT32, nil, nil, nil, "Time at which this product is added/updated on MIAX system today.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.number_of_legs = ProtoField.new("Number Of Legs", "miax.miaxoptions.orderfeed.mach.v2.5.numberoflegs", ftypes.UINT8, nil, nil, nil, "Number of Legs. Variable from 2 to 8")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.number_of_matching_engines = ProtoField.new("Number Of Matching Engines", "miax.miaxoptions.orderfeed.mach.v2.5.numberofmatchingengines", ftypes.UINT8, nil, nil, nil, "Count of all Matching Engines for the exchange")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.openclose_indicator = ProtoField.new("Openclose Indicator", "miax.miaxoptions.orderfeed.mach.v2.5.opencloseindicator", ftypes.STRING, nil, nil, nil, "Specifies if this order opens a position or closes a position. N/A when Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.opening_time = ProtoField.new("Opening Time", "miax.miaxoptions.orderfeed.mach.v2.5.openingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 09:30:00")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.opening_underlying_market_code = ProtoField.new("Opening Underlying Market Code", "miax.miaxoptions.orderfeed.mach.v2.5.openingunderlyingmarketcode", ftypes.STRING, nil, nil, nil, "Options opening will be triggered on receipt of Opening quote/trade from this Underlying market")
@@ -85,44 +80,42 @@ omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.packet_type = ProtoField.new("Pa
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.priority_customer_volume = ProtoField.new("Priority Customer Volume", "miax.miaxoptions.orderfeed.mach.v2.5.prioritycustomervolume", ftypes.UINT32, nil, nil, nil, "Number of Priority Customer contracts, when Origin = “ “ (Derived Order)")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.priority_quote_width = ProtoField.new("Priority Quote Width", "miax.miaxoptions.orderfeed.mach.v2.5.priorityquotewidth", ftypes.DOUBLE, nil, nil, nil, "Maximum allowable width for a quote for this Option during regular trading in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.product_id = ProtoField.new("Product Id", "miax.miaxoptions.orderfeed.mach.v2.5.productid", ftypes.UINT32, nil, nil, nil, "MIAX Product ID mapped to a given option. It is assigned per trading session and is valid for that session.")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_message = ProtoField.new("Refresh Message", "miax.miaxoptions.orderfeed.mach.v2.5.refreshmessage", ftypes.STRING, nil, nil, nil, "A Refresh Request from the firm or a Refresh Response from the exchange")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_message_type = ProtoField.new("Refresh Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.refreshmessagetype", ftypes.STRING, nil, nil, nil, "Identifies the data set the firm is requesting a refresh of.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.remaining_volume_open = ProtoField.new("Remaining Volume Open", "miax.miaxoptions.orderfeed.mach.v2.5.remainingvolumeopen", ftypes.UINT32, nil, nil, nil, "Number of contracts that are still open for trading at MIAX.")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_trading_session_id = ProtoField.new("Requested Trading Session Id", "miax.miaxoptions.orderfeed.mach.v2.5.requestedtradingsessionid", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number: next sequence number the client wants to receive upon connection, or 0 to start receiving only new messages without any replay of old messages")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_session = ProtoField.new("Requested Session", "miax.miaxoptions.orderfeed.mach.v2.5.requestedsession", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.miaxoptions.orderfeed.mach.v2.5.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.reserved_10 = ProtoField.new("Reserved 10", "miax.miaxoptions.orderfeed.mach.v2.5.reserved10", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.reserved_28 = ProtoField.new("Reserved 28", "miax.miaxoptions.orderfeed.mach.v2.5.reserved28", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.reserved_8 = ProtoField.new("Reserved 8", "miax.miaxoptions.orderfeed.mach.v2.5.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.restricted_option = ProtoField.new("Restricted Option", "miax.miaxoptions.orderfeed.mach.v2.5.restrictedoption", ftypes.STRING, nil, nil, nil, "Restricted Option value")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.miaxoptions.orderfeed.mach.v2.5.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request a retransmission server to retransmit a range of packets")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.route_instruction = ProtoField.new("Route Instruction", "miax.miaxoptions.orderfeed.mach.v2.5.routeinstruction", ftypes.STRING, nil, nil, nil, "Route instruction that came with the order.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.seconds_utc = ProtoField.new("Seconds", "miax.miaxoptions.orderfeed.mach.v2.5.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.seconds = ProtoField.new("Seconds", "miax.miaxoptions.orderfeed.mach.v2.5.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.security_symbol = ProtoField.new("Security Symbol", "miax.miaxoptions.orderfeed.mach.v2.5.securitysymbol", ftypes.STRING, nil, nil, nil, "Option Security Symbol")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sequence_number = ProtoField.new("Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.sequencenumber", ftypes.UINT64, nil, nil, nil, "Original sequence number from the live feed.")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.miaxoptions.orderfeed.mach.v2.5.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The SesM server uses Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data application message type carried over the SesM sequenced channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.miaxoptions.orderfeed.mach.v2.5.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Server application can choose to use Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Message type of the application message the sequenced data packet carries")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_packet_length = ProtoField.new("Sesm Packet Length", "miax.miaxoptions.orderfeed.mach.v2.5.sesmpacketlength", ftypes.UINT16, nil, nil, nil, "The length of rest of the packet")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_packet_type = ProtoField.new("Sesm Packet Type", "miax.miaxoptions.orderfeed.mach.v2.5.sesmpackettype", ftypes.STRING, nil, nil, nil, "SesM protocol packet type")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_version = ProtoField.new("Sesm Version", "miax.miaxoptions.orderfeed.mach.v2.5.sesmversion", ftypes.STRING, nil, nil, nil, "Protocol version")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_session_id = ProtoField.new("Sesm Session Id", "miax.miaxoptions.orderfeed.mach.v2.5.sesmsessionid", ftypes.UINT8, nil, nil, nil, "The session ID of the session that is now logged into")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_version = ProtoField.new("Sesm Version", "miax.miaxoptions.orderfeed.mach.v2.5.sesmversion", ftypes.STRING, nil, nil, nil, "1.1 (right padded with spaces)")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.session_id = ProtoField.new("Session Id", "miax.miaxoptions.orderfeed.mach.v2.5.sessionid", ftypes.UINT32, nil, nil, nil, "MIAX assigned ID for the current trading session")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.session_number = ProtoField.new("Session Number", "miax.miaxoptions.orderfeed.mach.v2.5.sessionnumber", ftypes.UINT8, nil, nil, nil, "The Session this packet was generated from")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.simple_or_complex_order = ProtoField.new("Simple Or Complex Order", "miax.miaxoptions.orderfeed.mach.v2.5.simpleorcomplexorder", ftypes.STRING, nil, nil, nil, "Simple or Complex Order indicator")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.miaxoptions.orderfeed.mach.v2.5.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.strategy_id = ProtoField.new("Strategy Id", "miax.miaxoptions.orderfeed.mach.v2.5.strategyid", ftypes.UINT32, nil, nil, nil, "MIAX Strategy ID is assigned per trading day and is valid only for that day.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.strike_price = ProtoField.new("Strike Price", "miax.miaxoptions.orderfeed.mach.v2.5.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option. Refer to data types for field processing notes")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.miaxoptions.orderfeed.mach.v2.5.synchronizationcomplete", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.system_status = ProtoField.new("System Status", "miax.miaxoptions.orderfeed.mach.v2.5.systemstatus", ftypes.STRING, nil, nil, nil, "Current system status")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.test_packet = ProtoField.new("Test Packet", "miax.miaxoptions.orderfeed.mach.v2.5.testpacket", ftypes.STRING, nil, nil, nil, "Test packets are intended to provide human readable text that may aid in debugging problems")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.test_text = ProtoField.new("Test Text", "miax.miaxoptions.orderfeed.mach.v2.5.testtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.time_in_force_tif = ProtoField.new("Time In Force Tif", "miax.miaxoptions.orderfeed.mach.v2.5.timeinforcetif", ftypes.STRING, nil, nil, nil, "Specifies how long the order remains in effect.")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.trading_session_id = ProtoField.new("Trading Session Id", "miax.miaxoptions.orderfeed.mach.v2.5.tradingsessionid", ftypes.UINT8, nil, nil, nil, "The current trading session ID of the corresponding Matching Engine")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.trading_status = ProtoField.new("Trading Status", "miax.miaxoptions.orderfeed.mach.v2.5.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading Status value")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "miax.miaxoptions.orderfeed.mach.v2.5.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Stock Symbol for the option.")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.miaxoptions.orderfeed.mach.v2.5.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-lever protocol")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.miaxoptions.orderfeed.mach.v2.5.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-level protocol")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.miaxoptions.orderfeed.mach.v2.5.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Request or response type of the refresh message the unsequenced data packet carries")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.update_reason = ProtoField.new("Update Reason", "miax.miaxoptions.orderfeed.mach.v2.5.updatereason", ftypes.STRING, nil, nil, nil, "Update Reason value")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.username = ProtoField.new("Username", "miax.miaxoptions.orderfeed.mach.v2.5.username", ftypes.STRING, nil, nil, nil, "issued by MIAX during initial setup")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.username = ProtoField.new("Username", "miax.miaxoptions.orderfeed.mach.v2.5.username", ftypes.STRING, nil, nil, nil, "Username issued by MIAX during initial setup")
 
 -- Miax MiaxOptions OrderFeed Mach 2.5 Framing
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.mach_message = ProtoField.new("Mach Message", "miax.miaxoptions.orderfeed.mach.v2.5.machmessage", ftypes.STRING)
@@ -132,23 +125,33 @@ omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_tcp_packet = ProtoField.new
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.tcp_packet = ProtoField.new("Tcp Packet", "miax.miaxoptions.orderfeed.mach.v2.5.tcppacket", ftypes.STRING, nil, nil, nil, "SesM Packet")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.udp_packet = ProtoField.new("Udp Packet", "miax.miaxoptions.orderfeed.mach.v2.5.udppacket", ftypes.STRING)
 
+-- Miax MiaxOptions OrderFeed 2.5 Session Messages
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.client_heartbeat = ProtoField.new("Client Heartbeat", "miax.miaxoptions.orderfeed.mach.v2.5.clientheartbeat", ftypes.BYTES, nil, nil, nil, "The client should send a Client Heartbeat packet anytime more than 1 second passes where no data has been sent to the server")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_of_session = ProtoField.new("End Of Session", "miax.miaxoptions.orderfeed.mach.v2.5.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.miaxoptions.orderfeed.mach.v2.5.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.heartbeat = ProtoField.new("Heartbeat", "miax.miaxoptions.orderfeed.mach.v2.5.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_request = ProtoField.new("Login Request", "miax.miaxoptions.orderfeed.mach.v2.5.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to allow the server to authenticate the client and to convey to the server the last sequenced packet that the client received")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_response = ProtoField.new("Login Response", "miax.miaxoptions.orderfeed.mach.v2.5.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response to a Login request packet from the client")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_request = ProtoField.new("Logout Request", "miax.miaxoptions.orderfeed.mach.v2.5.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.miaxoptions.orderfeed.mach.v2.5.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request the server to retransmit a range of packets")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "miax.miaxoptions.orderfeed.mach.v2.5.serverheartbeat", ftypes.BYTES, nil, nil, nil, "The server should send a Server Heartbeat packet anytime more than 1 second passes where no data has been sent to the client")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_end_of_session = ProtoField.new("Sesm End Of Session", "miax.miaxoptions.orderfeed.mach.v2.5.sesmendofsession", ftypes.BYTES, nil, nil, nil, "The server will send an End of Session packet to denote that the current session is finished")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.start_of_session = ProtoField.new("Start Of Session", "miax.miaxoptions.orderfeed.mach.v2.5.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.miaxoptions.orderfeed.mach.v2.5.synchronizationcomplete", ftypes.BYTES, nil, nil, nil, "The server sends a Synchronization complete packet when it is done replaying all the old packets and is ready to start sending new packets")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.test_packet = ProtoField.new("Test Packet", "miax.miaxoptions.orderfeed.mach.v2.5.testpacket", ftypes.STRING, nil, nil, nil, "A Test packet can be sent by either side of a SesM connection at anytime; Test packets are intended to provide human readable text that may aid in debugging problems")
+
 -- Miax MiaxOptions OrderFeed 2.5 Application Messages
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.complex_order_message = ProtoField.new("Complex Order Message", "miax.miaxoptions.orderfeed.mach.v2.5.complexordermessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate MIAX Options Complex Orders.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.complex_strategy_definition_update_message = ProtoField.new("Complex Strategy Definition Update Message", "miax.miaxoptions.orderfeed.mach.v2.5.complexstrategydefinitionupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate stock option strategies traded on MIAX for the current session. The Strategy ID sent in this message is utilized by the Administrative Information Subscriber (AIS) Feed for Complex Liquidity Seeking Events, the MIAX Order Feed (MOR) for Complex Order dissemination, the Complex Top of Market Feed (cToM) for Complex Trade and Top of Market dissemination and the MIAX Express Interface (MEI) for Complex eQuotes.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_of_refresh_notification_message = ProtoField.new("End Of Refresh Notification Message", "miax.miaxoptions.orderfeed.mach.v2.5.endofrefreshnotificationmessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the MOR Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.order_close_message = ProtoField.new("Order Close Message", "miax.miaxoptions.orderfeed.mach.v2.5.orderclosemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Order Close for MIAX Options Simple and Complex Orders.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_request_message = ProtoField.new("Refresh Request Message", "miax.miaxoptions.orderfeed.mach.v2.5.refreshrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.miaxoptions.orderfeed.mach.v2.5.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the MOR Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Options PDF assigns Response Type \"R\" (uppercase) to this message, colliding with the Request Type \"R\" byte; lowercase \"r\" is used here to match the Pearl convention for case-distinct discrimination.")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.miaxoptions.orderfeed.mach.v2.5.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the MOR Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.simple_order_message = ProtoField.new("Simple Order Message", "miax.miaxoptions.orderfeed.mach.v2.5.simpleordermessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate MIAX Options Simple Orders.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.simple_series_update_message = ProtoField.new("Simple Series Update Message", "miax.miaxoptions.orderfeed.mach.v2.5.simpleseriesupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate all Option series traded on MIAX for the current session.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.system_state_message = ProtoField.new("System State Message", "miax.miaxoptions.orderfeed.mach.v2.5.systemstatemessage", ftypes.STRING, nil, nil, nil, "This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.system_time_message = ProtoField.new("System Time Message", "miax.miaxoptions.orderfeed.mach.v2.5.systemtimemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate the “seconds” part of the timestamp that is applicable to all messages that are sent in the current second.")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.underlying_trading_status_notification_message = ProtoField.new("Underlying Trading Status Notification Message", "miax.miaxoptions.orderfeed.mach.v2.5.underlyingtradingstatusnotificationmessage", ftypes.STRING, nil, nil, nil, "This message format will be used to notify firms of changes to the trading status of all the options of an underlying.")
-
--- Miax MiaxOptions OrderFeed 2.5 Session Messages
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_of_session = ProtoField.new("End Of Session", "miax.miaxoptions.orderfeed.mach.v2.5.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.heartbeat = ProtoField.new("Heartbeat", "miax.miaxoptions.orderfeed.mach.v2.5.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
-omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.start_of_session = ProtoField.new("Start Of Session", "miax.miaxoptions.orderfeed.mach.v2.5.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
 
 -- Miax MiaxOptions OrderFeed Mach 2.5 Generated Fields
 omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.leg_definition_index = ProtoField.new("Leg Definition Index", "miax.miaxoptions.orderfeed.mach.v2.5.legdefinitionindex", ftypes.UINT16)
@@ -187,6 +190,7 @@ local show = {}
 -- Miax MiaxOptions OrderFeed Mach 2.5 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.repeating_groups = true
 show.headers = true
 show.padding = false
@@ -195,6 +199,7 @@ show.indexes = true
 -- Register Miax MiaxOptions OrderFeed Mach 2.5 Show Options
 omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -217,6 +222,9 @@ function omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs_changed()
   end
   if show.repeating_groups ~= omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_repeating_groups then
     show.repeating_groups = omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_repeating_groups
+  end
+  if show.session_messages ~= omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_session_messages then
+    show.session_messages = omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_session_messages
   end
   if show.structs ~= omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_structs then
     show.structs = omi_miax_miaxoptions_orderfeed_mach_v2_5.prefs.show_structs
@@ -366,7 +374,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.active_on_miax.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Application Protocol: Miax Application Protocol
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_miaxoptions_orderfeed_mach_v2_5.application_protocol = {}
 
@@ -488,7 +496,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.closing_time.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Computer Id: issued by MIAX Futures Exchange during initial setup
+-- Computer Id: ID issued by MIAX during initial setup
 
 miax_miaxoptions_orderfeed_mach_v2_5.computer_id = {}
 
@@ -669,7 +677,41 @@ miax_miaxoptions_orderfeed_mach_v2_5.expiration_date.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Highest Sequence Number: the highest sequence number that the server currently has for the client
+-- Goodbye Reason: Reason
+
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason = {}
+
+-- Size: Goodbye Reason
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.parse = TvbRange.string
+
+-- Display: Goodbye Reason
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.labels = {
+  ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
+  ["L"] = "Goodbye Reason: Timed Out Waiting For Login Packet (L)",
+  ["A"] = "Goodbye Reason: Application Terminating Connection (A)",
+}
+
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.display = function(value)
+  return miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.labels[value] or "Goodbye Reason: Unknown("..value..")"
+end
+
+-- Dissect: Goodbye Reason
+miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.parse(range)
+  local display = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.goodbye_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_miaxoptions_orderfeed_mach_v2_5.highest_sequence_number = {}
 
@@ -807,16 +849,13 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_status.parse = TvbRange.string
 -- Display: Login Status
 miax_miaxoptions_orderfeed_mach_v2_5.login_status.display = function(value)
   if value == " " then
-    return "Login Status: Successful (<whitespace>)"
-  end
-  if value == "S" then
-    return "Login Status: Invalid Trading Session Requested (S)"
-  end
-  if value == "U" then
-    return "Login Status: No Active Trading Session Exists (U)"
+    return "Login Status: Login Successful (<whitespace>)"
   end
   if value == "X" then
     return "Login Status: Rejected (X)"
+  end
+  if value == "S" then
+    return "Login Status: Requested Session Is Not Available (S)"
   end
   if value == "N" then
     return "Login Status: Invalid Start Sequence Number Requested (N)"
@@ -847,7 +886,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_status.dissect = function(buffer, off
 end
 
 -----------------------------------------------------------------------
--- Logout Reason: Logout Request Reason
+-- Logout Reason: Reason
 
 miax_miaxoptions_orderfeed_mach_v2_5.logout_reason = {}
 
@@ -863,10 +902,10 @@ miax_miaxoptions_orderfeed_mach_v2_5.logout_reason.display = function(value)
     return "Logout Reason: Graceful Logout (<whitespace>)"
   end
   if value == "B" then
-    return "Logout Reason: Bad Packet (B)"
+    return "Logout Reason: Bad Sesm Packet (B)"
   end
   if value == "L" then
-    return "Logout Reason: Timed Out (L)"
+    return "Logout Reason: Timed Out Waiting For Login Packet (L)"
   end
   if value == "A" then
     return "Logout Reason: Application Terminating Connection (A)"
@@ -888,7 +927,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.logout_reason.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Logout Text: Free form human readable text
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
 
 miax_miaxoptions_orderfeed_mach_v2_5.logout_text = {}
 
@@ -937,34 +977,6 @@ miax_miaxoptions_orderfeed_mach_v2_5.long_term_option.dissect = function(buffer,
   local display = miax_miaxoptions_orderfeed_mach_v2_5.long_term_option.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.long_term_option, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Matching Engine Id: Matching Engine that originated the packet
-
-miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id = {}
-
--- Size: Matching Engine Id
-miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.size = 1
-
--- Parse: Matching Engine Id
-miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.parse = TvbRange.uint
-
--- Display: Matching Engine Id
-miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.display = function(value)
-  return "Matching Engine Id: "..value
-end
-
--- Dissect: Matching Engine Id
-miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.parse(range)
-  local display = miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
@@ -1120,34 +1132,6 @@ miax_miaxoptions_orderfeed_mach_v2_5.number_of_legs.dissect = function(buffer, o
   local display = miax_miaxoptions_orderfeed_mach_v2_5.number_of_legs.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.number_of_legs, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Number Of Matching Engines: Count of all Matching Engines for the exchange
-
-miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines = {}
-
--- Size: Number Of Matching Engines
-miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.size = 1
-
--- Parse: Number Of Matching Engines
-miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.parse = TvbRange.uint
-
--- Display: Number Of Matching Engines
-miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.display = function(value)
-  return "Number Of Matching Engines: "..value
-end
-
--- Dissect: Number Of Matching Engines
-miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.parse(range)
-  local display = miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
@@ -1732,7 +1716,9 @@ miax_miaxoptions_orderfeed_mach_v2_5.remaining_volume_open.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Requested Sequence Number: Specifies client requested sequence number
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
 
 miax_miaxoptions_orderfeed_mach_v2_5.requested_sequence_number = {}
 
@@ -1760,30 +1746,30 @@ miax_miaxoptions_orderfeed_mach_v2_5.requested_sequence_number.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
--- log into the currently active session
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
 
-miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id = {}
+miax_miaxoptions_orderfeed_mach_v2_5.requested_session = {}
 
--- Size: Requested Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.size = 1
+-- Size: Requested Session
+miax_miaxoptions_orderfeed_mach_v2_5.requested_session.size = 1
 
--- Parse: Requested Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.parse = TvbRange.uint
+-- Parse: Requested Session
+miax_miaxoptions_orderfeed_mach_v2_5.requested_session.parse = TvbRange.uint
 
--- Display: Requested Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.display = function(value)
-  return "Requested Trading Session Id: "..value
+-- Display: Requested Session
+miax_miaxoptions_orderfeed_mach_v2_5.requested_session.display = function(value)
+  return "Requested Session: "..value
 end
 
--- Dissect: Requested Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.size
+-- Dissect: Requested Session
+miax_miaxoptions_orderfeed_mach_v2_5.requested_session.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_orderfeed_mach_v2_5.requested_session.size
   local range = buffer(offset, length)
-  local value = miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.parse(range)
-  local display = miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.display(value, buffer, offset, packet, parent)
+  local value = miax_miaxoptions_orderfeed_mach_v2_5.requested_session.parse(range)
+  local display = miax_miaxoptions_orderfeed_mach_v2_5.requested_session.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
@@ -2061,8 +2047,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.sequence_number.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
--- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_miaxoptions_orderfeed_mach_v2_5.sequenced_message_type = {}
 
@@ -2130,15 +2115,15 @@ miax_miaxoptions_orderfeed_mach_v2_5.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_miaxoptions_orderfeed_mach_v2_5.sesm_packet_type.labels = {
-  ["s"] = "Sesm Packet Type: Sequenced Data Packet (s)",
+  ["S"] = "Sesm Packet Type: Sequenced Data Packet (S)",
   ["U"] = "Sesm Packet Type: Unsequenced Data Packet (U)",
-  ["l"] = "Sesm Packet Type: Login Request (l)",
-  ["r"] = "Sesm Packet Type: Login Response (r)",
-  ["c"] = "Sesm Packet Type: Synchronization Complete (c)",
-  ["a"] = "Sesm Packet Type: Retransmission Request (a)",
+  ["L"] = "Sesm Packet Type: Login Request (L)",
+  ["R"] = "Sesm Packet Type: Login Response (R)",
+  ["C"] = "Sesm Packet Type: Synchronization Complete (C)",
+  ["A"] = "Sesm Packet Type: Retransmission Request (A)",
   ["X"] = "Sesm Packet Type: Logout Request (X)",
   ["G"] = "Sesm Packet Type: Goodbye Packet (G)",
-  ["u"] = "Sesm Packet Type: Trading Session Update (u)",
+  ["E"] = "Sesm Packet Type: End Of Session (E)",
   ["0"] = "Sesm Packet Type: Server Heartbeat (0)",
   ["1"] = "Sesm Packet Type: Client Heartbeat (1)",
   ["T"] = "Sesm Packet Type: Test Packet (T)",
@@ -2161,7 +2146,35 @@ miax_miaxoptions_orderfeed_mach_v2_5.sesm_packet_type.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Sesm Version: Protocol version
+-- Sesm Session Id: The session ID of the session that is now logged into
+
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id = {}
+
+-- Size: Sesm Session Id
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.size = 1
+
+-- Parse: Sesm Session Id
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.parse = TvbRange.uint
+
+-- Display: Sesm Session Id
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.display = function(value)
+  return "Sesm Session Id: "..value
+end
+
+-- Dissect: Sesm Session Id
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.parse(range)
+  local display = miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.sesm_session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sesm Version: 1.1 (right padded with spaces)
 
 miax_miaxoptions_orderfeed_mach_v2_5.sesm_version = {}
 
@@ -2457,34 +2470,6 @@ miax_miaxoptions_orderfeed_mach_v2_5.time_in_force_tif.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Trading Session Id: The current trading session ID of the corresponding Matching Engine
-
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id = {}
-
--- Size: Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.size = 1
-
--- Parse: Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.parse = TvbRange.uint
-
--- Display: Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.display = function(value)
-  return "Trading Session Id: "..value
-end
-
--- Dissect: Trading Session Id
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.parse(range)
-  local display = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.trading_session_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_miaxoptions_orderfeed_mach_v2_5.trading_status = {}
@@ -2544,8 +2529,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.underlying_symbol.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
--- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+-- Unsequenced Message Type: Request or response type of the refresh message the unsequenced data
+-- packet carries
 
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message_type = {}
 
@@ -2557,9 +2542,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message_type.parse = TvbRange.s
 
 -- Display: Unsequenced Message Type
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message_type.labels = {
-  ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
-  ["r"] = "Unsequenced Message Type: Refresh Response Message (r)",
   ["E"] = "Unsequenced Message Type: End Of Refresh Notification Message (E)",
+  ["R"] = "Unsequenced Message Type: Refresh (R)",
 }
 
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message_type.display = function(value)
@@ -2612,7 +2596,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.update_reason.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Username: issued by MIAX during initial setup
+-- Username: Username issued by MIAX during initial setup
 
 miax_miaxoptions_orderfeed_mach_v2_5.username = {}
 
@@ -2692,8 +2676,8 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
--- problems
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
 
 miax_miaxoptions_orderfeed_mach_v2_5.test_packet = {}
 
@@ -2731,7 +2715,7 @@ end
 
 -- Dissect: Test Packet
 miax_miaxoptions_orderfeed_mach_v2_5.test_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.test_packet, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.test_packet.fields(buffer, offset, packet, parent)
@@ -2748,8 +2732,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.test_packet.dissect = function(buffer, offs
 end
 
 -----------------------------------------------------------------------
--- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
--- passes where no data has been sent to the client
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
 
 miax_miaxoptions_orderfeed_mach_v2_5.client_heartbeat = {}
 
@@ -2768,7 +2752,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.client_heartbeat.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
 miax_miaxoptions_orderfeed_mach_v2_5.server_heartbeat = {}
@@ -2788,20 +2772,20 @@ miax_miaxoptions_orderfeed_mach_v2_5.server_heartbeat.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- Sesm End Of Session: The server will send an End of Session packet to denote that the current
 -- session is finished
 
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_update = {}
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_end_of_session = {}
 
--- Display: Trading Session Update
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_update.display = function(packet, parent, length)
-  return "Trading Session Update"
+-- Display: Sesm End Of Session
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_end_of_session.display = function(packet, parent, length)
+  return "Sesm End Of Session"
 end
 
 
--- Dissect: Trading Session Update
-miax_miaxoptions_orderfeed_mach_v2_5.trading_session_update.dissect = function(buffer, offset, packet, parent)
-  local display = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_update.display(packet, parent, 0)
+-- Dissect: Sesm End Of Session
+miax_miaxoptions_orderfeed_mach_v2_5.sesm_end_of_session.dissect = function(buffer, offset, packet, parent)
+  local display = miax_miaxoptions_orderfeed_mach_v2_5.sesm_end_of_session.display(packet, parent, 0)
   packet.cols.info = display
 
   return offset
@@ -2817,7 +2801,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet = {}
 miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet.size = function(buffer, offset)
   local index = 0
 
-  index = index + miax_miaxoptions_orderfeed_mach_v2_5.logout_reason.size
+  index = index + miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.size
 
   -- Parse runtime size of: Logout Text
   local sesm_packet_length = buffer(offset + index - 4, 2):le_uint()
@@ -2835,8 +2819,8 @@ end
 miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Logout Reason: 1 Byte Ascii String Enum with 4 values
-  index, logout_reason = miax_miaxoptions_orderfeed_mach_v2_5.logout_reason.dissect(buffer, index, packet, parent)
+  -- Goodbye Reason: 1 Byte Ascii String Enum with 3 values
+  index, goodbye_reason = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_reason.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Sesm Packet Length
   local sesm_packet_length = buffer(offset - 3, 2):le_uint()
@@ -2852,7 +2836,7 @@ end
 
 -- Dissect: Goodbye Packet
 miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet.fields(buffer, offset, packet, parent)
@@ -2913,7 +2897,7 @@ end
 
 -- Dissect: Logout Request
 miax_miaxoptions_orderfeed_mach_v2_5.logout_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.logout_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.logout_request.fields(buffer, offset, packet, parent)
@@ -2930,8 +2914,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.logout_request.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Retransmission Request: The SesM client uses this packet to request a retransmission server to
--- retransmit a range of packets
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
 
 miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request = {}
 
@@ -2960,7 +2944,7 @@ end
 
 -- Dissect: Retransmission Request
 miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.retransmission_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request.fields(buffer, offset, packet, parent)
@@ -2977,59 +2961,35 @@ miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Synchronization Complete: The SesM server sends a Login response packet in response a Login
--- request packet from the client
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
 
 miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete = {}
 
--- Size: Synchronization Complete
-miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.size =
-  miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.size
-
 -- Display: Synchronization Complete
 miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.display = function(packet, parent, length)
-  return ""
+  return "Synchronization Complete"
 end
 
--- Dissect Fields: Synchronization Complete
-miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  return index
-end
 
 -- Dissect: Synchronization Complete
 miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.synchronization_complete, buffer(offset, 0))
-    local index = miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.display(packet, parent, length)
-    tree.append_text(parent, display)
+  local display = miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.display(packet, parent, 0)
+  packet.cols.info = display
 
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.fields(buffer, offset, packet, parent)
-  end
+  return offset
 end
 
 -----------------------------------------------------------------------
--- Login Response: The SesM server sends a Login response packet in response a Login request packet
--- from the client
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
 
 miax_miaxoptions_orderfeed_mach_v2_5.login_response = {}
 
 -- Size: Login Response
 miax_miaxoptions_orderfeed_mach_v2_5.login_response.size =
-  miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.size + 
   miax_miaxoptions_orderfeed_mach_v2_5.login_status.size + 
-  miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.size + 
+  miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.size + 
   miax_miaxoptions_orderfeed_mach_v2_5.highest_sequence_number.size
 
 -- Display: Login Response
@@ -3041,14 +3001,11 @@ end
 miax_miaxoptions_orderfeed_mach_v2_5.login_response.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_miaxoptions_orderfeed_mach_v2_5.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  -- Login Status: 1 Byte Ascii String Enum with 8 values
+  -- Login Status: 1 Byte Ascii String Enum with 7 values
   index, login_status = miax_miaxoptions_orderfeed_mach_v2_5.login_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, trading_session_id = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_id.dissect(buffer, index, packet, parent)
+  -- Sesm Session Id: 1 Byte Unsigned Fixed Width Integer
+  index, sesm_session_id = miax_miaxoptions_orderfeed_mach_v2_5.sesm_session_id.dissect(buffer, index, packet, parent)
 
   -- Highest Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, highest_sequence_number = miax_miaxoptions_orderfeed_mach_v2_5.highest_sequence_number.dissect(buffer, index, packet, parent)
@@ -3058,7 +3015,7 @@ end
 
 -- Dissect: Login Response
 miax_miaxoptions_orderfeed_mach_v2_5.login_response.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_response, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.login_response.fields(buffer, offset, packet, parent)
@@ -3075,8 +3032,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_response.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Login Request: The SesM client must send a Login request packet immediately upon establishing a
--- new TCP/IP socket connection to the server
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
 
 miax_miaxoptions_orderfeed_mach_v2_5.login_request = {}
 
@@ -3086,7 +3043,7 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_request.size =
   miax_miaxoptions_orderfeed_mach_v2_5.username.size + 
   miax_miaxoptions_orderfeed_mach_v2_5.computer_id.size + 
   miax_miaxoptions_orderfeed_mach_v2_5.application_protocol.size + 
-  miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.size + 
+  miax_miaxoptions_orderfeed_mach_v2_5.requested_session.size + 
   miax_miaxoptions_orderfeed_mach_v2_5.requested_sequence_number.size
 
 -- Display: Login Request
@@ -3110,8 +3067,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_request.fields = function(buffer, off
   -- Application Protocol: 8 Byte Ascii String
   index, application_protocol = miax_miaxoptions_orderfeed_mach_v2_5.application_protocol.dissect(buffer, index, packet, parent)
 
-  -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, requested_trading_session_id = miax_miaxoptions_orderfeed_mach_v2_5.requested_trading_session_id.dissect(buffer, index, packet, parent)
+  -- Requested Session: 1 Byte Unsigned Fixed Width Integer
+  index, requested_session = miax_miaxoptions_orderfeed_mach_v2_5.requested_session.dissect(buffer, index, packet, parent)
 
   -- Requested Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, requested_sequence_number = miax_miaxoptions_orderfeed_mach_v2_5.requested_sequence_number.dissect(buffer, index, packet, parent)
@@ -3121,7 +3078,7 @@ end
 
 -- Dissect: Login Request
 miax_miaxoptions_orderfeed_mach_v2_5.login_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.login_request, buffer(offset, 0))
     local index = miax_miaxoptions_orderfeed_mach_v2_5.login_request.fields(buffer, offset, packet, parent)
@@ -3138,22 +3095,23 @@ miax_miaxoptions_orderfeed_mach_v2_5.login_request.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- End Of Refresh Notification Message: Sent by MIAX Options over the MOR Retransmission Interface
--- (SesM Unsequenced Data Packet) when the refresh response is complete.
+-- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
 
-miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message = {}
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message = {}
 
--- Size: End Of Refresh Notification Message
-miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.size =
+-- Size: Refresh Request Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.size =
   miax_miaxoptions_orderfeed_mach_v2_5.refresh_message_type.size
 
--- Display: End Of Refresh Notification Message
-miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.display = function(packet, parent, length)
+-- Display: Refresh Request Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: End Of Refresh Notification Message
-miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Request Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -3162,21 +3120,21 @@ miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields 
   return index
 end
 
--- Dissect: End Of Refresh Notification Message
-miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Refresh Request Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_of_refresh_notification_message, buffer(offset, 0))
-    local index = miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_request_message, buffer(offset, 0))
+    local index = miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.display(packet, parent, length)
+    local display = miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    return miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3968,9 +3926,7 @@ end
 -----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Options over the MOR Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
--- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
--- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
--- case-distinct discrimination.
+-- Request.
 
 miax_miaxoptions_orderfeed_mach_v2_5.refresh_response_message = {}
 
@@ -4030,23 +3986,97 @@ miax_miaxoptions_orderfeed_mach_v2_5.refresh_response_message.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
--- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
--- Message Type.
+-- Refresh Data: Branch
 
-miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message = {}
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_data = {}
 
--- Size: Refresh Request Message
-miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.size =
-  miax_miaxoptions_orderfeed_mach_v2_5.refresh_message_type.size
+-- Dissect: Refresh Data
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_data.dissect = function(buffer, offset, packet, parent, sesm_packet_length)
+  -- Dissect Refresh Response Message
+  if sesm_packet_length > 3 then
+    return miax_miaxoptions_orderfeed_mach_v2_5.refresh_response_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Refresh Request Message
+  if sesm_packet_length == 3 then
+    return miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.dissect(buffer, offset, packet, parent)
+  end
 
--- Display: Refresh Request Message
-miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.display = function(packet, parent, length)
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Refresh Message: A Refresh Request from the firm or a Refresh Response from the exchange
+
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_message = {}
+
+-- Calculate size of: Refresh Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.size = function(buffer, offset)
+  local index = 0
+
+  -- Calculate runtime size of Refresh Data field
+  local refresh_data_offset = offset + index
+  local refresh_data_type = buffer(refresh_data_offset - 4, 2):le_uint()
+  index = index + miax_miaxoptions_orderfeed_mach_v2_5.refresh_data.size(buffer, refresh_data_offset, refresh_data_type)
+
+  return index
+end
+
+-- Display: Refresh Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Refresh Request Message
-miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Dependency element: Sesm Packet Length
+  local sesm_packet_length = buffer(offset - 4, 2):le_uint()
+
+  -- Refresh Data: Runtime Type with 2 branches
+  index = miax_miaxoptions_orderfeed_mach_v2_5.refresh_data.dissect(buffer, index, packet, parent, sesm_packet_length)
+
+  return index
+end
+
+-- Dissect: Refresh Message
+miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_message, buffer(offset, 0))
+    local index = miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    if length == 0 then
+      parent:set_hidden(true)
+    end
+    local display = miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- End Of Refresh Notification Message: Sent by MIAX Options over the MOR Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
+miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message = {}
+
+-- Size: End Of Refresh Notification Message
+miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.size =
+  miax_miaxoptions_orderfeed_mach_v2_5.refresh_message_type.size
+
+-- Display: End Of Refresh Notification Message
+miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Refresh Notification Message
+miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -4055,21 +4085,21 @@ miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields = function(b
   return index
 end
 
--- Dissect: Refresh Request Message
-miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: End Of Refresh Notification Message
+miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.refresh_request_message, buffer(offset, 0))
-    local index = miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    local index = miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.display(packet, parent, length)
+    local display = miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.fields(buffer, offset, packet, parent)
+    return miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4080,9 +4110,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message.dispatch = {
-  ["R"] = miax_miaxoptions_orderfeed_mach_v2_5.refresh_request_message.dissect,
-  ["r"] = miax_miaxoptions_orderfeed_mach_v2_5.refresh_response_message.dissect,
   ["E"] = miax_miaxoptions_orderfeed_mach_v2_5.end_of_refresh_notification_message.dissect,
+  ["R"] = miax_miaxoptions_orderfeed_mach_v2_5.refresh_message.dissect,
 }
 
 -- Dissect: Unsequenced Message
@@ -4097,7 +4126,7 @@ end
 
 -----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
--- higher-lever protocol
+-- higher-level protocol
 
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_data_packet = {}
 
@@ -4120,10 +4149,10 @@ end
 miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_data_packet.fields = function(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
   local index = offset
 
-  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 3 values
+  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 2 values
   index, unsequenced_message_type = miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message_type.dissect(buffer, index, packet, parent)
 
-  -- Unsequenced Message: Runtime Type with 3 branches
+  -- Unsequenced Message: Runtime Type with 2 branches
   index = miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_message.dissect(buffer, index, packet, parent, unsequenced_message_type)
 
   return index
@@ -4152,8 +4181,8 @@ miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_data_packet.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
--- be recoverable by the client in case of a connection loss
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
 
 miax_miaxoptions_orderfeed_mach_v2_5.sequenced_data_packet = {}
 
@@ -4178,9 +4207,6 @@ miax_miaxoptions_orderfeed_mach_v2_5.sequenced_data_packet.fields = function(buf
 
   -- Sequence Number: BinaryU
   index, sequence_number = miax_miaxoptions_orderfeed_mach_v2_5.sequence_number.dissect(buffer, index, packet, parent)
-
-  -- Matching Engine Id: 1 Byte Unsigned Fixed Width Integer
-  index, matching_engine_id = miax_miaxoptions_orderfeed_mach_v2_5.matching_engine_id.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String
   index, sequenced_message_type = miax_miaxoptions_orderfeed_mach_v2_5.sequenced_message_type.dissect(buffer, index, packet, parent)
@@ -4220,15 +4246,15 @@ miax_miaxoptions_orderfeed_mach_v2_5.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
 miax_miaxoptions_orderfeed_mach_v2_5.sesm_payload.dispatch = {
-  ["s"] = miax_miaxoptions_orderfeed_mach_v2_5.sequenced_data_packet.dissect,
+  ["S"] = miax_miaxoptions_orderfeed_mach_v2_5.sequenced_data_packet.dissect,
   ["U"] = miax_miaxoptions_orderfeed_mach_v2_5.unsequenced_data_packet.dissect,
-  ["l"] = miax_miaxoptions_orderfeed_mach_v2_5.login_request.dissect,
-  ["r"] = miax_miaxoptions_orderfeed_mach_v2_5.login_response.dissect,
-  ["c"] = miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.dissect,
-  ["a"] = miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request.dissect,
+  ["L"] = miax_miaxoptions_orderfeed_mach_v2_5.login_request.dissect,
+  ["R"] = miax_miaxoptions_orderfeed_mach_v2_5.login_response.dissect,
+  ["C"] = miax_miaxoptions_orderfeed_mach_v2_5.synchronization_complete.dissect,
+  ["A"] = miax_miaxoptions_orderfeed_mach_v2_5.retransmission_request.dissect,
   ["X"] = miax_miaxoptions_orderfeed_mach_v2_5.logout_request.dissect,
   ["G"] = miax_miaxoptions_orderfeed_mach_v2_5.goodbye_packet.dissect,
-  ["u"] = miax_miaxoptions_orderfeed_mach_v2_5.trading_session_update.dissect,
+  ["E"] = miax_miaxoptions_orderfeed_mach_v2_5.sesm_end_of_session.dissect,
   ["0"] = miax_miaxoptions_orderfeed_mach_v2_5.server_heartbeat.dissect,
   ["1"] = miax_miaxoptions_orderfeed_mach_v2_5.client_heartbeat.dissect,
   ["T"] = miax_miaxoptions_orderfeed_mach_v2_5.test_packet.dissect,

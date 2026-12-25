@@ -664,12 +664,22 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.size = 4
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.parse = TvbRange.int
 
 -- Display: Best Ask Price
-nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.display = function(value)
+nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Best Ask Price: Not Supported"
+  end
+
   return "Best Ask Price: "..value
 end
 
 -- Translate: Best Ask Price
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/10000
 end
 
@@ -679,7 +689,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.dissect = function(buff
   local range = buffer(offset, length)
   local raw = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.translate(raw)
-  local display = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.display(value, buffer, offset, packet, parent)
+  local display = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_price.display(raw, value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nasdaq_ntxoptions_depthofmarket_itch_v2_2.fields.best_ask_price, range, value, display)
 
@@ -699,6 +709,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_quantity.parse = TvbRange.uin
 
 -- Display: Best Ask Quantity
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_ask_quantity.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Best Ask Quantity: Not Supported"
+  end
+
   return "Best Ask Quantity: "..value
 end
 
@@ -726,12 +741,22 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.size = 4
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.parse = TvbRange.int
 
 -- Display: Best Bid Price
-nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.display = function(value)
+nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Best Bid Price: Not Supported"
+  end
+
   return "Best Bid Price: "..value
 end
 
 -- Translate: Best Bid Price
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/10000
 end
 
@@ -741,7 +766,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.dissect = function(buff
   local range = buffer(offset, length)
   local raw = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.translate(raw)
-  local display = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.display(value, buffer, offset, packet, parent)
+  local display = nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_price.display(raw, value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nasdaq_ntxoptions_depthofmarket_itch_v2_2.fields.best_bid_price, range, value, display)
 
@@ -761,6 +786,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_quantity.parse = TvbRange.uin
 
 -- Display: Best Bid Quantity
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.best_bid_quantity.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Best Bid Quantity: Not Supported"
+  end
+
   return "Best Bid Quantity: "..value
 end
 
@@ -1169,11 +1199,13 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator = {}
 -- Size: Customer Firm Indicator
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.size = 1
 
--- Parse: Customer Firm Indicator
-nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.parse = TvbRange.string
-
 -- Display: Customer Firm Indicator
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Customer Firm Indicator: No Value"
+  end
+
   return "Customer Firm Indicator: "..value
 end
 
@@ -1181,8 +1213,21 @@ end
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.size
   local range = buffer(offset, length)
-  local value = nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.parse(range)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nasdaq_ntxoptions_depthofmarket_itch_v2_2.customer_firm_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Customer Firm Indicator: No Value"
+  end
 
   tree.add(parent, omi_nasdaq_ntxoptions_depthofmarket_itch_v2_2.fields.customer_firm_indicator, range, value, display)
 
@@ -1432,6 +1477,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.financial_product.parse = TvbRange.uin
 
 -- Display: Financial Product
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.financial_product.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Financial Product: Not Supported"
+  end
+
   return "Financial Product: "..value
 end
 
@@ -2304,6 +2354,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.rank.parse = TvbRange.uint
 
 -- Display: Rank
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.rank.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Rank: Not Supported"
+  end
+
   return "Rank: "..value
 end
 
@@ -2642,6 +2697,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.strategy_id.parse = TvbRange.uint
 
 -- Display: Strategy Id
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.strategy_id.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Strategy Id: Not Supported"
+  end
+
   return "Strategy Id: "..value
 end
 
@@ -2670,6 +2730,11 @@ nasdaq_ntxoptions_depthofmarket_itch_v2_2.tick_size_table_id.parse = TvbRange.ui
 
 -- Display: Tick Size Table Id
 nasdaq_ntxoptions_depthofmarket_itch_v2_2.tick_size_table_id.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Tick Size Table Id: Not Supported"
+  end
+
   return "Tick Size Table Id: "..value
 end
 

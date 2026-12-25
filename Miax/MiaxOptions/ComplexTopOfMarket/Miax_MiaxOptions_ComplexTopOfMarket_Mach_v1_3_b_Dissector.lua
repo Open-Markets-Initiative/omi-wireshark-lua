@@ -38,7 +38,7 @@ local miax_miaxoptions_complextopofmarket_mach_v1_3_b = {}
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.3.b Fields
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.active_on_miax = ProtoField.new("Active On Miax", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.activeonmiax", ftypes.STRING, nil, nil, nil, "Indicates if this symbol is tradable on MIAX in the current session")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.application_message = ProtoField.new("Application Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.applicationmessage", ftypes.STRING)
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.application_protocol = ProtoField.new("Application Protocol", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.applicationprotocol", ftypes.STRING, nil, nil, nil, "Miax Application Protocol")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.application_protocol = ProtoField.new("Application Protocol", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.applicationprotocol", ftypes.STRING, nil, nil, nil, "Eg: MEI1.0 (right padded with spaces)")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.bid_condition = ProtoField.new("Bid Condition", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.bidcondition", ftypes.STRING, nil, nil, nil, "Top of Strategy Market Quote Conditions")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.bid_price_long = ProtoField.new("Bid Price Long", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.bidpricelong", ftypes.DOUBLE, nil, nil, nil, "MIAX Best Bid net price.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.bid_price_short = ProtoField.new("Bid Price Short", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.bidpriceshort", ftypes.DOUBLE, nil, nil, nil, "MIAX Best Bid net price.")
@@ -49,7 +49,7 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.bid_size_short = Prot
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.c_to_m_version = ProtoField.new("C To M Version", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.ctomversion", ftypes.STRING, nil, nil, nil, "Eg: CTOM01.01")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.call_or_put = ProtoField.new("Call Or Put", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.closing_time = ProtoField.new("Closing Time", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.closingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 16:15:00")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.computer_id = ProtoField.new("Computer Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.computerid", ftypes.STRING, nil, nil, nil, "issued by MIAX Futures Exchange during initial setup")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.computer_id = ProtoField.new("Computer Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.computerid", ftypes.STRING, nil, nil, nil, "ID issued by MIAX during initial setup")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.condition = ProtoField.new("Condition", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.condition", ftypes.STRING, nil, nil, nil, "Top of Strategy Market Quote Conditions")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_sequence_number = ProtoField.new("End Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.endsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the last packet to be retransmitted")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.event_reason = ProtoField.new("Event Reason", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.eventreason", ftypes.STRING, nil, nil, nil, "Event Reason value")
@@ -57,26 +57,22 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.expected_event_time_n
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.expected_event_time_seconds_part_utc = ProtoField.new("Expected Event Time Seconds Part", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.expectedeventtimesecondspart.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.expected_event_time_seconds_part = ProtoField.new("Expected Event Time Seconds Part", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.expectedeventtimesecondspart", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.expiration_date = ProtoField.new("Expiration Date", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.expirationdate", ftypes.STRING, nil, nil, nil, "Expiration date of the option in YYYYMMDD format")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "the highest sequence number that the server currently has for the client")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.goodbye_reason = ProtoField.new("Goodbye Reason", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.goodbyereason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number that the server currently has for the client")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_definition = ProtoField.new("Leg Definition", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.legdefinition", ftypes.STRING, nil, nil, nil, "Complex Strategy Number of Legs")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_product_id = ProtoField.new("Leg Product Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.legproductid", ftypes.UINT32, nil, nil, nil, "Product ID of this individual leg, 0 for a stock leg")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_ratio_qty = ProtoField.new("Leg Ratio Qty", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.legratioqty", ftypes.UINT16, nil, nil, nil, "The ratio of this individual leg.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_side = ProtoField.new("Leg Side", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.legside", ftypes.STRING, nil, nil, nil, "The side of this individual leg")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.liquidity_acceptance_increment_indicator = ProtoField.new("Liquidity Acceptance Increment Indicator", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.liquidityacceptanceincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation for Quote/Order acceptance as per MIAX rules")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_request = ProtoField.new("Login Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client must send a Login request packet immediately upon establishing a new TCP/IP socket connection to the server")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_response = ProtoField.new("Login Response", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_status = ProtoField.new("Login Status", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.loginstatus", ftypes.STRING)
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_reason = ProtoField.new("Logout Reason", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logoutreason", ftypes.STRING, nil, nil, nil, "Logout Request Reason")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_request = ProtoField.new("Logout Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_text = ProtoField.new("Logout Text", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_reason = ProtoField.new("Logout Reason", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_text = ProtoField.new("Logout Text", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text to provide more details beyond the reasons mentioned above")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.long_term_option = ProtoField.new("Long Term Option", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.longtermoption", ftypes.STRING, nil, nil, nil, "Long Term Option value")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.matching_engine_id = ProtoField.new("Matching Engine Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.matchingengineid", ftypes.UINT8, nil, nil, nil, "Matching Engine that originated the packet")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.message_type = ProtoField.new("Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.miax_bbo_posting_increment_indicator = ProtoField.new("Miax Bbo Posting Increment Indicator", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.miaxbbopostingincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation as agreed to by the Options industry (penny pilot program) and as published by MIAX")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.nanoseconds = ProtoField.new("Nanoseconds", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.nanoseconds", ftypes.UINT32, nil, nil, nil, "Time at which this product is added/updated on MIAX system today.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.net_price = ProtoField.new("Net Price", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.netprice", ftypes.DOUBLE, nil, nil, nil, "The net transaction price of the complex package.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.number_of_legs = ProtoField.new("Number Of Legs", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.numberoflegs", ftypes.UINT8, nil, nil, nil, "Number of Legs. Variable from 2 to 8")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.number_of_matching_engines = ProtoField.new("Number Of Matching Engines", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.numberofmatchingengines", ftypes.UINT8, nil, nil, nil, "Count of all Matching Engines for the exchange")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.offer_condition = ProtoField.new("Offer Condition", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.offercondition", ftypes.STRING, nil, nil, nil, "Top of Strategy Market Quote Conditions")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.offer_price_long = ProtoField.new("Offer Price Long", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.offerpricelong", ftypes.DOUBLE, nil, nil, nil, "MIAX Best Offer net price.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.offer_price_short = ProtoField.new("Offer Price Short", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.offerpriceshort", ftypes.DOUBLE, nil, nil, nil, "MIAX Best Offer net price.")
@@ -94,24 +90,25 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.priority_customer_siz
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.priority_customer_size_short = ProtoField.new("Priority Customer Size Short", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.prioritycustomersizeshort", ftypes.UINT16, nil, nil, nil, "Aggregate size of Priority Customer contracts at MIAX Best Price for the Complex Strategy")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.priority_quote_width = ProtoField.new("Priority Quote Width", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.priorityquotewidth", ftypes.DOUBLE, nil, nil, nil, "Maximum allowable width for a quote for this Option during regular trading in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.product_id = ProtoField.new("Product Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.productid", ftypes.UINT32, nil, nil, nil, "MIAX Product ID mapped to a given option. It is assigned per trading session and is valid for that session.")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_message = ProtoField.new("Refresh Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.refreshmessage", ftypes.STRING, nil, nil, nil, "A Refresh Request from the firm or a Refresh Response from the exchange")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_message_type = ProtoField.new("Refresh Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.refreshmessagetype", ftypes.STRING, nil, nil, nil, "Identifies the data set the firm is requesting a refresh of.")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_trading_session_id = ProtoField.new("Requested Trading Session Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.requestedtradingsessionid", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number: next sequence number the client wants to receive upon connection, or 0 to start receiving only new messages without any replay of old messages")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_session = ProtoField.new("Requested Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.requestedsession", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.reserved_10 = ProtoField.new("Reserved 10", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.reserved10", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.reserved_16 = ProtoField.new("Reserved 16", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.reserved_8 = ProtoField.new("Reserved 8", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.restricted_option = ProtoField.new("Restricted Option", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.restrictedoption", ftypes.STRING, nil, nil, nil, "Restricted Option value")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request a retransmission server to retransmit a range of packets")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.seconds_utc = ProtoField.new("Seconds", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.seconds = ProtoField.new("Seconds", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.security_symbol = ProtoField.new("Security Symbol", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.securitysymbol", ftypes.STRING, nil, nil, nil, "Option Security Symbol")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sequence_number = ProtoField.new("Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sequencenumber", ftypes.UINT64, nil, nil, nil, "Original sequence number from the live feed.")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The SesM server uses Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data application message type carried over the SesM sequenced channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Server application can choose to use Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Message type of the application message the sequenced data packet carries")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_packet_length = ProtoField.new("Sesm Packet Length", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmpacketlength", ftypes.UINT16, nil, nil, nil, "The length of rest of the packet")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_packet_type = ProtoField.new("Sesm Packet Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmpackettype", ftypes.STRING, nil, nil, nil, "SesM protocol packet type")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_version = ProtoField.new("Sesm Version", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmversion", ftypes.STRING, nil, nil, nil, "Protocol version")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_session_id = ProtoField.new("Sesm Session Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmsessionid", ftypes.UINT8, nil, nil, nil, "The session ID of the session that is now logged into")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_version = ProtoField.new("Sesm Version", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmversion", ftypes.STRING, nil, nil, nil, "1.1 (right padded with spaces)")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.session_id = ProtoField.new("Session Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sessionid", ftypes.UINT32, nil, nil, nil, "MIAX assigned ID for the current trading session")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.session_number = ProtoField.new("Session Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sessionnumber", ftypes.UINT8, nil, nil, nil, "The Session this packet was generated from")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.size_long = ProtoField.new("Size Long", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sizelong", ftypes.UINT32, nil, nil, nil, "Aggregate size at MIAX Best Price at the time stated in Timestamp and side specified in Message Type")
@@ -119,18 +116,16 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.size_short = ProtoFie
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.strategy_id = ProtoField.new("Strategy Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.strategyid", ftypes.UINT32, nil, nil, nil, "MIAX Strategy ID is assigned per trading day and is valid only for that day.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.strike_price = ProtoField.new("Strike Price", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option. Refer to data types for field processing notes")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.synchronizationcomplete", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.system_status = ProtoField.new("System Status", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.systemstatus", ftypes.STRING, nil, nil, nil, "Current system status")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.test_packet = ProtoField.new("Test Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.testpacket", ftypes.STRING, nil, nil, nil, "Test packets are intended to provide human readable text that may aid in debugging problems")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.test_text = ProtoField.new("Test Text", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.testtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trade_condition = ProtoField.new("Trade Condition", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.tradecondition", ftypes.STRING, nil, nil, nil, "Trade Condition Type")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trade_id = ProtoField.new("Trade Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.tradeid", ftypes.UINT32, nil, nil, nil, "Unique Complex Trade ID assigned to every trade.")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trading_session_id = ProtoField.new("Trading Session Id", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.tradingsessionid", ftypes.UINT8, nil, nil, nil, "The current trading session ID of the corresponding Matching Engine")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trading_status = ProtoField.new("Trading Status", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading Status value")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Stock Symbol for the option.")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-lever protocol")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-level protocol")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Request or response type of the refresh message the unsequenced data packet carries")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.update_reason = ProtoField.new("Update Reason", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.updatereason", ftypes.STRING, nil, nil, nil, "Update Reason value")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.username = ProtoField.new("Username", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.username", ftypes.STRING, nil, nil, nil, "issued by MIAX during initial setup")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.username = ProtoField.new("Username", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.username", ftypes.STRING, nil, nil, nil, "Username issued by MIAX during initial setup")
 
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.3.b Framing
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.mach_message = ProtoField.new("Mach Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.machmessage", ftypes.STRING)
@@ -139,6 +134,21 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_packet_header = 
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_tcp_packet = ProtoField.new("Sesm Tcp Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmtcppacket", ftypes.STRING)
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.tcp_packet = ProtoField.new("Tcp Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.tcppacket", ftypes.STRING, nil, nil, nil, "SesM Packet")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.udp_packet = ProtoField.new("Udp Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.udppacket", ftypes.STRING)
+
+-- Miax MiaxOptions ComplexTopOfMarket 1.3.b Session Messages
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.client_heartbeat = ProtoField.new("Client Heartbeat", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.clientheartbeat", ftypes.BYTES, nil, nil, nil, "The client should send a Client Heartbeat packet anytime more than 1 second passes where no data has been sent to the server")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_of_session = ProtoField.new("End Of Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.heartbeat = ProtoField.new("Heartbeat", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_request = ProtoField.new("Login Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to allow the server to authenticate the client and to convey to the server the last sequenced packet that the client received")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_response = ProtoField.new("Login Response", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response to a Login request packet from the client")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_request = ProtoField.new("Logout Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request the server to retransmit a range of packets")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.serverheartbeat", ftypes.BYTES, nil, nil, nil, "The server should send a Server Heartbeat packet anytime more than 1 second passes where no data has been sent to the client")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_end_of_session = ProtoField.new("Sesm End Of Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.sesmendofsession", ftypes.BYTES, nil, nil, nil, "The server will send an End of Session packet to denote that the current session is finished")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.start_of_session = ProtoField.new("Start Of Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.synchronizationcomplete", ftypes.BYTES, nil, nil, nil, "The server sends a Synchronization complete packet when it is done replaying all the old packets and is ready to start sending new packets")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.test_packet = ProtoField.new("Test Packet", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.testpacket", ftypes.STRING, nil, nil, nil, "A Test packet can be sent by either side of a SesM connection at anytime; Test packets are intended to provide human readable text that may aid in debugging problems")
 
 -- Miax MiaxOptions ComplexTopOfMarket 1.3.b Application Messages
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.complex_double_sided_top_of_market_best_bid_and_offer_compact_format_message = ProtoField.new("Complex Double Sided Top Of Market Best Bid And Offer Compact Format Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.complexdoublesidedtopofmarketbestbidandoffercompactformatmessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate both sides of the MIAX top of market for strategies (cMBBO) with low net price and small aggregate size.")
@@ -150,17 +160,12 @@ omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.complex_top_of_market
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.complex_top_of_market_best_bid_or_offer_wide_format_offer_message = ProtoField.new("Complex Top Of Market Best Bid Or Offer Wide Format Offer Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.complextopofmarketbestbidorofferwideformatoffermessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate MIAX Complex Top of Market for strategies with high net price or large aggregate MIAX Best Bid or Offer (MBBO) size. MIAX Complex Top of Market on Offer side.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_of_refresh_notification_message = ProtoField.new("End Of Refresh Notification Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.endofrefreshnotificationmessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the cToM Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_request_message = ProtoField.new("Refresh Request Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.refreshrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the firm over the cToM Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the cToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Options PDF assigns Response Type \"R\" (uppercase) to this message, colliding with the Request Type \"R\" byte; lowercase \"r\" is used here to match the Pearl convention for case-distinct discrimination.")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Options over the cToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.simple_series_update_message = ProtoField.new("Simple Series Update Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.simpleseriesupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate all Option series traded on MIAX for the current session.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.strategy_last_sale_message = ProtoField.new("Strategy Last Sale Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.strategylastsalemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Trades that are resulting from executions on MIAX during the current trading session.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.system_state_message = ProtoField.new("System State Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.systemstatemessage", ftypes.STRING, nil, nil, nil, "This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.system_time_message = ProtoField.new("System Time Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.systemtimemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate the \"seconds\" part of the timestamp that is applicable to all messages that are sent in the current second.")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.underlying_trading_status_notification_message = ProtoField.new("Underlying Trading Status Notification Message", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.underlyingtradingstatusnotificationmessage", ftypes.STRING, nil, nil, nil, "This message format will be used to notify firms of changes to the trading status of all the options of an underlying.")
-
--- Miax MiaxOptions ComplexTopOfMarket 1.3.b Session Messages
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_of_session = ProtoField.new("End Of Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.heartbeat = ProtoField.new("Heartbeat", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
-omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.start_of_session = ProtoField.new("Start Of Session", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
 
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.3.b Generated Fields
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_definition_index = ProtoField.new("Leg Definition Index", "miax.miaxoptions.complextopofmarket.mach.v1.3.b.legdefinitionindex", ftypes.UINT16)
@@ -199,6 +204,7 @@ local show = {}
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.3.b Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.repeating_groups = true
 show.headers = true
 show.padding = false
@@ -207,6 +213,7 @@ show.indexes = true
 -- Register Miax MiaxOptions ComplexTopOfMarket Mach 1.3.b Show Options
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -229,6 +236,9 @@ function omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs_changed()
   end
   if show.repeating_groups ~= omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_repeating_groups then
     show.repeating_groups = omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_repeating_groups
+  end
+  if show.session_messages ~= omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_session_messages then
+    show.session_messages = omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_session_messages
   end
   if show.structs ~= omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_structs then
     show.structs = omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.prefs.show_structs
@@ -346,7 +356,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.active_on_miax.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Application Protocol: Miax Application Protocol
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.application_protocol = {}
 
@@ -677,7 +687,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.closing_time.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Computer Id: issued by MIAX Futures Exchange during initial setup
+-- Computer Id: ID issued by MIAX during initial setup
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.computer_id = {}
 
@@ -896,7 +906,41 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.expiration_date.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Highest Sequence Number: the highest sequence number that the server currently has for the client
+-- Goodbye Reason: Reason
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason = {}
+
+-- Size: Goodbye Reason
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.parse = TvbRange.string
+
+-- Display: Goodbye Reason
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.labels = {
+  ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
+  ["L"] = "Goodbye Reason: Timed Out Waiting For Login Packet (L)",
+  ["A"] = "Goodbye Reason: Application Terminating Connection (A)",
+}
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.display = function(value)
+  return miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.labels[value] or "Goodbye Reason: Unknown("..value..")"
+end
+
+-- Dissect: Goodbye Reason
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.parse(range)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.goodbye_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.highest_sequence_number = {}
 
@@ -919,6 +963,39 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.highest_sequence_number.dissect 
   local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.highest_sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Leg Product Id: Product ID of this individual leg, 0 for a stock leg
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id = {}
+
+-- Size: Leg Product Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.size = 4
+
+-- Parse: Leg Product Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.parse = TvbRange.le_uint
+
+-- Display: Leg Product Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Leg Product Id: Stock Leg"
+  end
+
+  return "Leg Product Id: "..value
+end
+
+-- Dissect: Leg Product Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.parse(range)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.leg_product_id, range, value, display)
 
   return offset + length, value
 end
@@ -1033,16 +1110,13 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_status.parse = TvbRange.st
 -- Display: Login Status
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_status.display = function(value)
   if value == " " then
-    return "Login Status: Successful (<whitespace>)"
-  end
-  if value == "S" then
-    return "Login Status: Invalid Trading Session Requested (S)"
-  end
-  if value == "U" then
-    return "Login Status: No Active Trading Session Exists (U)"
+    return "Login Status: Login Successful (<whitespace>)"
   end
   if value == "X" then
     return "Login Status: Rejected (X)"
+  end
+  if value == "S" then
+    return "Login Status: Requested Session Is Not Available (S)"
   end
   if value == "N" then
     return "Login Status: Invalid Start Sequence Number Requested (N)"
@@ -1073,7 +1147,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_status.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Logout Reason: Logout Request Reason
+-- Logout Reason: Reason
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_reason = {}
 
@@ -1089,10 +1163,10 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_reason.display = function
     return "Logout Reason: Graceful Logout (<whitespace>)"
   end
   if value == "B" then
-    return "Logout Reason: Bad Packet (B)"
+    return "Logout Reason: Bad Sesm Packet (B)"
   end
   if value == "L" then
-    return "Logout Reason: Timed Out (L)"
+    return "Logout Reason: Timed Out Waiting For Login Packet (L)"
   end
   if value == "A" then
     return "Logout Reason: Application Terminating Connection (A)"
@@ -1114,7 +1188,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_reason.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Logout Text: Free form human readable text
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_text = {}
 
@@ -1163,34 +1238,6 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.long_term_option.dissect = funct
   local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.long_term_option.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.long_term_option, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Matching Engine Id: Matching Engine that originated the packet
-
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id = {}
-
--- Size: Matching Engine Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.size = 1
-
--- Parse: Matching Engine Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.parse = TvbRange.uint
-
--- Display: Matching Engine Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.display = function(value)
-  return "Matching Engine Id: "..value
-end
-
--- Dissect: Matching Engine Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.parse(range)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
@@ -1359,34 +1406,6 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_legs.dissect = functio
   local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_legs.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.number_of_legs, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Number Of Matching Engines: Count of all Matching Engines for the exchange
-
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines = {}
-
--- Size: Number Of Matching Engines
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.size = 1
-
--- Parse: Number Of Matching Engines
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.parse = TvbRange.uint
-
--- Display: Number Of Matching Engines
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.display = function(value)
-  return "Number Of Matching Engines: "..value
-end
-
--- Dissect: Number Of Matching Engines
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.parse(range)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
@@ -1897,12 +1916,22 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.size = 4
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.parse = TvbRange.le_uint
 
 -- Display: Priority Quote Width
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.display = function(value)
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Priority Quote Width: Not Applicable"
+  end
+
   return "Priority Quote Width: "..value
 end
 
 -- Translate: Priority Quote Width
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/10000
 end
 
@@ -1912,7 +1941,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.dissect = f
   local range = buffer(offset, length)
   local raw = miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.parse(range)
   local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.translate(raw)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.display(value, buffer, offset, packet, parent)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.priority_quote_width.display(raw, value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.priority_quote_width, range, value, display)
 
@@ -1985,7 +2014,9 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message_type.dissect = f
 end
 
 -----------------------------------------------------------------------
--- Requested Sequence Number: Specifies client requested sequence number
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_sequence_number = {}
 
@@ -2013,30 +2044,30 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_sequence_number.dissec
 end
 
 -----------------------------------------------------------------------
--- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
--- log into the currently active session
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
 
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id = {}
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session = {}
 
--- Size: Requested Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.size = 1
+-- Size: Requested Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.size = 1
 
--- Parse: Requested Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.parse = TvbRange.uint
+-- Parse: Requested Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.parse = TvbRange.uint
 
--- Display: Requested Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.display = function(value)
-  return "Requested Trading Session Id: "..value
+-- Display: Requested Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.display = function(value)
+  return "Requested Session: "..value
 end
 
--- Dissect: Requested Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.size
+-- Dissect: Requested Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.size
   local range = buffer(offset, length)
-  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.parse(range)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.display(value, buffer, offset, packet, parent)
+  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.parse(range)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
@@ -2281,8 +2312,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequence_number.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
--- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_message_type = {}
 
@@ -2350,15 +2380,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_packet_type.parse = TvbRang
 
 -- Display: Sesm Packet Type
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_packet_type.labels = {
-  ["s"] = "Sesm Packet Type: Sequenced Data Packet (s)",
+  ["S"] = "Sesm Packet Type: Sequenced Data Packet (S)",
   ["U"] = "Sesm Packet Type: Unsequenced Data Packet (U)",
-  ["l"] = "Sesm Packet Type: Login Request (l)",
-  ["r"] = "Sesm Packet Type: Login Response (r)",
-  ["c"] = "Sesm Packet Type: Synchronization Complete (c)",
-  ["a"] = "Sesm Packet Type: Retransmission Request (a)",
+  ["L"] = "Sesm Packet Type: Login Request (L)",
+  ["R"] = "Sesm Packet Type: Login Response (R)",
+  ["C"] = "Sesm Packet Type: Synchronization Complete (C)",
+  ["A"] = "Sesm Packet Type: Retransmission Request (A)",
   ["X"] = "Sesm Packet Type: Logout Request (X)",
   ["G"] = "Sesm Packet Type: Goodbye Packet (G)",
-  ["u"] = "Sesm Packet Type: Trading Session Update (u)",
+  ["E"] = "Sesm Packet Type: End Of Session (E)",
   ["0"] = "Sesm Packet Type: Server Heartbeat (0)",
   ["1"] = "Sesm Packet Type: Client Heartbeat (1)",
   ["T"] = "Sesm Packet Type: Test Packet (T)",
@@ -2381,7 +2411,35 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_packet_type.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Sesm Version: Protocol version
+-- Sesm Session Id: The session ID of the session that is now logged into
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id = {}
+
+-- Size: Sesm Session Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.size = 1
+
+-- Parse: Sesm Session Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.parse = TvbRange.uint
+
+-- Display: Sesm Session Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.display = function(value)
+  return "Sesm Session Id: "..value
+end
+
+-- Dissect: Sesm Session Id
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.parse(range)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.sesm_session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sesm Version: 1.1 (right padded with spaces)
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_version = {}
 
@@ -2666,6 +2724,39 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_text.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
+-- Trade Condition: Trade Condition Type
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition = {}
+
+-- Size: Trade Condition
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.size = 1
+
+-- Parse: Trade Condition
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.parse = TvbRange.string
+
+-- Display: Trade Condition
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.labels = {
+  ["S"] = "Trade Condition: Complex Match (S)",
+  ["L"] = "Trade Condition: Legged Match (L)",
+}
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.display = function(value)
+  return miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.labels[value] or "Trade Condition: Unknown("..value..")"
+end
+
+-- Dissect: Trade Condition
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.dissect = function(buffer, offset, packet, parent)
+  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.size
+  local range = buffer(offset, length)
+  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.parse(range)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trade_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Trade Id: Unique Complex Trade ID assigned to every trade.
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_id = {}
@@ -2689,34 +2780,6 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_id.dissect = function(buff
   local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_id.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trade_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Trading Session Id: The current trading session ID of the corresponding Matching Engine
-
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id = {}
-
--- Size: Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.size = 1
-
--- Parse: Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.parse = TvbRange.uint
-
--- Display: Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.display = function(value)
-  return "Trading Session Id: "..value
-end
-
--- Dissect: Trading Session Id
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.size
-  local range = buffer(offset, length)
-  local value = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.parse(range)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.trading_session_id, range, value, display)
 
   return offset + length, value
 end
@@ -2782,8 +2845,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.underlying_symbol.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
--- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+-- Unsequenced Message Type: Request or response type of the refresh message the unsequenced data
+-- packet carries
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message_type = {}
 
@@ -2795,9 +2858,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message_type.parse =
 
 -- Display: Unsequenced Message Type
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message_type.labels = {
-  ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
-  ["r"] = "Unsequenced Message Type: Refresh Response Message (r)",
   ["E"] = "Unsequenced Message Type: End Of Refresh Notification Message (E)",
+  ["R"] = "Unsequenced Message Type: Refresh (R)",
 }
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message_type.display = function(value)
@@ -2850,7 +2912,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.update_reason.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Username: issued by MIAX during initial setup
+-- Username: Username issued by MIAX during initial setup
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.username = {}
 
@@ -2930,8 +2992,8 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
--- problems
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_packet = {}
 
@@ -2969,7 +3031,7 @@ end
 
 -- Dissect: Test Packet
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.test_packet, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_packet.fields(buffer, offset, packet, parent)
@@ -2986,8 +3048,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_packet.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
--- passes where no data has been sent to the client
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.client_heartbeat = {}
 
@@ -3006,7 +3068,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.client_heartbeat.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.server_heartbeat = {}
@@ -3026,20 +3088,20 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.server_heartbeat.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- Sesm End Of Session: The server will send an End of Session packet to denote that the current
 -- session is finished
 
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_update = {}
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_end_of_session = {}
 
--- Display: Trading Session Update
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_update.display = function(packet, parent, length)
-  return "Trading Session Update"
+-- Display: Sesm End Of Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_end_of_session.display = function(packet, parent, length)
+  return "Sesm End Of Session"
 end
 
 
--- Dissect: Trading Session Update
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_update.dissect = function(buffer, offset, packet, parent)
-  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_update.display(packet, parent, 0)
+-- Dissect: Sesm End Of Session
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_end_of_session.dissect = function(buffer, offset, packet, parent)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_end_of_session.display(packet, parent, 0)
   packet.cols.info = display
 
   return offset
@@ -3055,7 +3117,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet = {}
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet.size = function(buffer, offset)
   local index = 0
 
-  index = index + miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_reason.size
+  index = index + miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.size
 
   -- Parse runtime size of: Logout Text
   local sesm_packet_length = buffer(offset + index - 4, 2):le_uint()
@@ -3073,8 +3135,8 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Logout Reason: 1 Byte Ascii String Enum with 4 values
-  index, logout_reason = miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_reason.dissect(buffer, index, packet, parent)
+  -- Goodbye Reason: 1 Byte Ascii String Enum with 3 values
+  index, goodbye_reason = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_reason.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Sesm Packet Length
   local sesm_packet_length = buffer(offset - 3, 2):le_uint()
@@ -3090,7 +3152,7 @@ end
 
 -- Dissect: Goodbye Packet
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet.fields(buffer, offset, packet, parent)
@@ -3151,7 +3213,7 @@ end
 
 -- Dissect: Logout Request
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.logout_request, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_request.fields(buffer, offset, packet, parent)
@@ -3168,8 +3230,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_request.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Retransmission Request: The SesM client uses this packet to request a retransmission server to
--- retransmit a range of packets
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request = {}
 
@@ -3198,7 +3260,7 @@ end
 
 -- Dissect: Retransmission Request
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.retransmission_request, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request.fields(buffer, offset, packet, parent)
@@ -3215,59 +3277,35 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request.dissect =
 end
 
 -----------------------------------------------------------------------
--- Synchronization Complete: The SesM server sends a Login response packet in response a Login
--- request packet from the client
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete = {}
 
--- Size: Synchronization Complete
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.size =
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.size
-
 -- Display: Synchronization Complete
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.display = function(packet, parent, length)
-  return ""
+  return "Synchronization Complete"
 end
 
--- Dissect Fields: Synchronization Complete
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  return index
-end
 
 -- Dissect: Synchronization Complete
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.synchronization_complete, buffer(offset, 0))
-    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.display(packet, parent, length)
-    tree.append_text(parent, display)
+  local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.display(packet, parent, 0)
+  packet.cols.info = display
 
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.fields(buffer, offset, packet, parent)
-  end
+  return offset
 end
 
 -----------------------------------------------------------------------
--- Login Response: The SesM server sends a Login response packet in response a Login request packet
--- from the client
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response = {}
 
 -- Size: Login Response
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.size =
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_status.size + 
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.size + 
+  miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.highest_sequence_number.size
 
 -- Display: Login Response
@@ -3279,14 +3317,11 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_miaxoptions_complextopofmarket_mach_v1_3_b.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  -- Login Status: 1 Byte Ascii String Enum with 8 values
+  -- Login Status: 1 Byte Ascii String Enum with 7 values
   index, login_status = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, trading_session_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_id.dissect(buffer, index, packet, parent)
+  -- Sesm Session Id: 1 Byte Unsigned Fixed Width Integer
+  index, sesm_session_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_session_id.dissect(buffer, index, packet, parent)
 
   -- Highest Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, highest_sequence_number = miax_miaxoptions_complextopofmarket_mach_v1_3_b.highest_sequence_number.dissect(buffer, index, packet, parent)
@@ -3296,7 +3331,7 @@ end
 
 -- Dissect: Login Response
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_response, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.fields(buffer, offset, packet, parent)
@@ -3313,8 +3348,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Login Request: The SesM client must send a Login request packet immediately upon establishing a
--- new TCP/IP socket connection to the server
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request = {}
 
@@ -3324,7 +3359,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.size =
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.username.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.computer_id.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.application_protocol.size + 
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.size + 
+  miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_sequence_number.size
 
 -- Display: Login Request
@@ -3348,8 +3383,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.fields = function(
   -- Application Protocol: 8 Byte Ascii String
   index, application_protocol = miax_miaxoptions_complextopofmarket_mach_v1_3_b.application_protocol.dissect(buffer, index, packet, parent)
 
-  -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, requested_trading_session_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_trading_session_id.dissect(buffer, index, packet, parent)
+  -- Requested Session: 1 Byte Unsigned Fixed Width Integer
+  index, requested_session = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_session.dissect(buffer, index, packet, parent)
 
   -- Requested Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, requested_sequence_number = miax_miaxoptions_complextopofmarket_mach_v1_3_b.requested_sequence_number.dissect(buffer, index, packet, parent)
@@ -3359,7 +3394,7 @@ end
 
 -- Dissect: Login Request
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.login_request, buffer(offset, 0))
     local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.fields(buffer, offset, packet, parent)
@@ -3376,22 +3411,23 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.dissect = function
 end
 
 -----------------------------------------------------------------------
--- End Of Refresh Notification Message: Sent by MIAX Options over the cToM Retransmission Interface
--- (SesM Unsequenced Data Packet) when the refresh response is complete.
+-- Refresh Request Message: Sent by the firm over the cToM Retransmission Interface (SesM
+-- Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by
+-- Refresh Message Type.
 
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message = {}
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message = {}
 
--- Size: End Of Refresh Notification Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.size =
+-- Size: Refresh Request Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.size =
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message_type.size
 
--- Display: End Of Refresh Notification Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.display = function(packet, parent, length)
+-- Display: Refresh Request Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: End Of Refresh Notification Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Request Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -3400,21 +3436,21 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_mess
   return index
 end
 
--- Dissect: End Of Refresh Notification Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Refresh Request Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_of_refresh_notification_message, buffer(offset, 0))
-    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_request_message, buffer(offset, 0))
+    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.display(packet, parent, length)
+    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3494,7 +3530,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.strategy_last_sale_message.size 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_id.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.net_price.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.size_long.size + 
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.condition.size + 
+  miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.reserved_16.size
 
 -- Display: Strategy Last Sale Message
@@ -3521,8 +3557,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.strategy_last_sale_message.field
   -- Size Long: BinaryU
   index, size_long = miax_miaxoptions_complextopofmarket_mach_v1_3_b.size_long.dissect(buffer, index, packet, parent)
 
-  -- Condition: Alphanumeric
-  index, condition = miax_miaxoptions_complextopofmarket_mach_v1_3_b.condition.dissect(buffer, index, packet, parent)
+  -- Trade Condition: Alphanumeric
+  index, trade_condition = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trade_condition.dissect(buffer, index, packet, parent)
 
   -- Reserved 16: Alphanumeric
   if show.padding then
@@ -4033,7 +4069,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_definition = {}
 
 -- Size: Leg Definition
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_definition.size =
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.product_id.size + 
+  miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_ratio_qty.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_side.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_3_b.reserved_8.size
@@ -4053,8 +4089,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_definition.fields = function
     tree.set_generated(iteration)
   end
 
-  -- Product Id: BinaryU
-  index, product_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.product_id.dissect(buffer, index, packet, parent)
+  -- Leg Product Id: BinaryU
+  index, leg_product_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_product_id.dissect(buffer, index, packet, parent)
 
   -- Leg Ratio Qty: BinaryU
   index, leg_ratio_qty = miax_miaxoptions_complextopofmarket_mach_v1_3_b.leg_ratio_qty.dissect(buffer, index, packet, parent)
@@ -4442,9 +4478,7 @@ end
 -----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Options over the cToM Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
--- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
--- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
--- case-distinct discrimination.
+-- Request.
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_response_message = {}
 
@@ -4504,23 +4538,97 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_response_message.dissect
 end
 
 -----------------------------------------------------------------------
--- Refresh Request Message: Sent by the firm over the cToM Retransmission Interface (SesM
--- Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by
--- Refresh Message Type.
+-- Refresh Data: Branch
 
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message = {}
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_data = {}
 
--- Size: Refresh Request Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.size =
-  miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message_type.size
+-- Dissect: Refresh Data
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_data.dissect = function(buffer, offset, packet, parent, sesm_packet_length)
+  -- Dissect Refresh Response Message
+  if sesm_packet_length > 3 then
+    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_response_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Refresh Request Message
+  if sesm_packet_length == 3 then
+    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.dissect(buffer, offset, packet, parent)
+  end
 
--- Display: Refresh Request Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.display = function(packet, parent, length)
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Refresh Message: A Refresh Request from the firm or a Refresh Response from the exchange
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message = {}
+
+-- Calculate size of: Refresh Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.size = function(buffer, offset)
+  local index = 0
+
+  -- Calculate runtime size of Refresh Data field
+  local refresh_data_offset = offset + index
+  local refresh_data_type = buffer(refresh_data_offset - 4, 2):le_uint()
+  index = index + miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_data.size(buffer, refresh_data_offset, refresh_data_type)
+
+  return index
+end
+
+-- Display: Refresh Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Refresh Request Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Dependency element: Sesm Packet Length
+  local sesm_packet_length = buffer(offset - 4, 2):le_uint()
+
+  -- Refresh Data: Runtime Type with 2 branches
+  index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_data.dissect(buffer, index, packet, parent, sesm_packet_length)
+
+  return index
+end
+
+-- Dissect: Refresh Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_message, buffer(offset, 0))
+    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    if length == 0 then
+      parent:set_hidden(true)
+    end
+    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- End Of Refresh Notification Message: Sent by MIAX Options over the cToM Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message = {}
+
+-- Size: End Of Refresh Notification Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.size =
+  miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message_type.size
+
+-- Display: End Of Refresh Notification Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Refresh Notification Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -4529,21 +4637,21 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields =
   return index
 end
 
--- Dissect: Refresh Request Message
-miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: End Of Refresh Notification Message
+miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.refresh_request_message, buffer(offset, 0))
-    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_miaxoptions_complextopofmarket_mach_v1_3_b.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    local index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.display(packet, parent, length)
+    local display = miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.fields(buffer, offset, packet, parent)
+    return miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4554,9 +4662,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message.dispatch = {
-  ["R"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_request_message.dissect,
-  ["r"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_response_message.dissect,
   ["E"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.end_of_refresh_notification_message.dissect,
+  ["R"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.refresh_message.dissect,
 }
 
 -- Dissect: Unsequenced Message
@@ -4571,7 +4678,7 @@ end
 
 -----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
--- higher-lever protocol
+-- higher-level protocol
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_data_packet = {}
 
@@ -4594,10 +4701,10 @@ end
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_data_packet.fields = function(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
   local index = offset
 
-  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 3 values
+  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 2 values
   index, unsequenced_message_type = miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message_type.dissect(buffer, index, packet, parent)
 
-  -- Unsequenced Message: Runtime Type with 3 branches
+  -- Unsequenced Message: Runtime Type with 2 branches
   index = miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_message.dissect(buffer, index, packet, parent, unsequenced_message_type)
 
   return index
@@ -4626,8 +4733,8 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_data_packet.dissect 
 end
 
 -----------------------------------------------------------------------
--- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
--- be recoverable by the client in case of a connection loss
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
 
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_data_packet = {}
 
@@ -4652,9 +4759,6 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_data_packet.fields = f
 
   -- Sequence Number: BinaryU
   index, sequence_number = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequence_number.dissect(buffer, index, packet, parent)
-
-  -- Matching Engine Id: 1 Byte Unsigned Fixed Width Integer
-  index, matching_engine_id = miax_miaxoptions_complextopofmarket_mach_v1_3_b.matching_engine_id.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String
   index, sequenced_message_type = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_message_type.dissect(buffer, index, packet, parent)
@@ -4694,15 +4798,15 @@ miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
 miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_payload.dispatch = {
-  ["s"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_data_packet.dissect,
+  ["S"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sequenced_data_packet.dissect,
   ["U"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.unsequenced_data_packet.dissect,
-  ["l"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.dissect,
-  ["r"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.dissect,
-  ["c"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.dissect,
-  ["a"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request.dissect,
+  ["L"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_request.dissect,
+  ["R"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.login_response.dissect,
+  ["C"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.synchronization_complete.dissect,
+  ["A"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.retransmission_request.dissect,
   ["X"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.logout_request.dissect,
   ["G"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.goodbye_packet.dissect,
-  ["u"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.trading_session_update.dissect,
+  ["E"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.sesm_end_of_session.dissect,
   ["0"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.server_heartbeat.dissect,
   ["1"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.client_heartbeat.dissect,
   ["T"] = miax_miaxoptions_complextopofmarket_mach_v1_3_b.test_packet.dissect,

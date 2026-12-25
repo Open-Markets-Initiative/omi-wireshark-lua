@@ -2323,6 +2323,11 @@ nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.strategy_id.parse = TvbRange.uint
 
 -- Display: Strategy Id
 nasdaq_iseoptions_depthofmarket_itch_v2_1_2026.strategy_id.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Strategy Id: Not Supported"
+  end
+
   return "Strategy Id: "..value
 end
 

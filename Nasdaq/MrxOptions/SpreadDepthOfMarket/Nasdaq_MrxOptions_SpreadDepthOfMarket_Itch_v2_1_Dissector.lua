@@ -1086,12 +1086,22 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.size = 4
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.parse = TvbRange.int
 
 -- Display: Explicit Strike Price
-nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.display = function(value)
+nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Explicit Strike Price: Stock Leg"
+  end
+
   return "Explicit Strike Price: "..value
 end
 
 -- Translate: Explicit Strike Price
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/10000
 end
 
@@ -1101,7 +1111,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.dissect = 
   local range = buffer(offset, length)
   local raw = nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.parse(range)
   local value = nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.translate(raw)
-  local display = nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.display(value, buffer, offset, packet, parent)
+  local display = nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.display(raw, value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.fields.explicit_strike_price, range, value, display)
 
@@ -1396,6 +1406,11 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_id.parse = TvbRange.uint
 
 -- Display: Option Id
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_id.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Option Id: Stock Leg"
+  end
+
   return "Option Id: "..value
 end
 
@@ -2021,6 +2036,11 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.response_size.parse = TvbRange.u
 
 -- Display: Response Size
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.response_size.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Response Size: Not Shown"
+  end
+
   return "Response Size: "..value
 end
 

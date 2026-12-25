@@ -39,7 +39,7 @@ local miax_pearloptions_topofmarket_mach_v1_2_a = {}
 -- Miax PearlOptions TopOfMarket Mach 1.2.a Fields
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.active_on_pearl = ProtoField.new("Active On Pearl", "miax.pearloptions.topofmarket.mach.v1.2.a.activeonpearl", ftypes.STRING, nil, nil, nil, "Indicates if this symbol is tradable on Pearl in the current session")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.application_message = ProtoField.new("Application Message", "miax.pearloptions.topofmarket.mach.v1.2.a.applicationmessage", ftypes.STRING)
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.application_protocol = ProtoField.new("Application Protocol", "miax.pearloptions.topofmarket.mach.v1.2.a.applicationprotocol", ftypes.STRING, nil, nil, nil, "Miax Application Protocol")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.application_protocol = ProtoField.new("Application Protocol", "miax.pearloptions.topofmarket.mach.v1.2.a.applicationprotocol", ftypes.STRING, nil, nil, nil, "Eg: MEI1.0 (right padded with spaces)")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.bid_condition = ProtoField.new("Bid Condition", "miax.pearloptions.topofmarket.mach.v1.2.a.bidcondition", ftypes.STRING, nil, nil, nil, "Bid Condition Value")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.bid_price_long = ProtoField.new("Bid Price Long", "miax.pearloptions.topofmarket.mach.v1.2.a.bidpricelong", ftypes.DOUBLE, nil, nil, nil, "Pearl best bid price at the time stated in Timestamp and side specified in Message Type")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.bid_price_short = ProtoField.new("Bid Price Short", "miax.pearloptions.topofmarket.mach.v1.2.a.bidpriceshort", ftypes.DOUBLE, nil, nil, nil, "Pearl best bid price at the time stated in Timestamp and side specified in Message Type")
@@ -49,7 +49,7 @@ omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.bid_size_long = ProtoField.
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.bid_size_short = ProtoField.new("Bid Size Short", "miax.pearloptions.topofmarket.mach.v1.2.a.bidsizeshort", ftypes.UINT16, nil, nil, nil, "Aggregate size at Pearl best bid Price at the time stated in Timestamp and side specified in Message Type")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.call_or_put = ProtoField.new("Call Or Put", "miax.pearloptions.topofmarket.mach.v1.2.a.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.closing_time = ProtoField.new("Closing Time", "miax.pearloptions.topofmarket.mach.v1.2.a.closingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 16:15:00")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.computer_id = ProtoField.new("Computer Id", "miax.pearloptions.topofmarket.mach.v1.2.a.computerid", ftypes.STRING, nil, nil, nil, "issued by MIAX Futures Exchange during initial setup")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.computer_id = ProtoField.new("Computer Id", "miax.pearloptions.topofmarket.mach.v1.2.a.computerid", ftypes.STRING, nil, nil, nil, "ID issued by MIAX during initial setup")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.correction_number = ProtoField.new("Correction Number", "miax.pearloptions.topofmarket.mach.v1.2.a.correctionnumber", ftypes.UINT8, nil, nil, nil, "Trade correction number. 0 for New trades. Greater than or equal to 0 for trades resulting from corrections/adjustments.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_sequence_number = ProtoField.new("End Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.endsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the last packet to be retransmitted")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.event_reason = ProtoField.new("Event Reason", "miax.pearloptions.topofmarket.mach.v1.2.a.eventreason", ftypes.STRING, nil, nil, nil, "Event Reason value")
@@ -57,20 +57,15 @@ omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.expected_event_time_nano_se
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.expected_event_time_seconds_part_utc = ProtoField.new("Expected Event Time Seconds Part", "miax.pearloptions.topofmarket.mach.v1.2.a.expectedeventtimesecondspart.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.expected_event_time_seconds_part = ProtoField.new("Expected Event Time Seconds Part", "miax.pearloptions.topofmarket.mach.v1.2.a.expectedeventtimesecondspart", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.expiration_date = ProtoField.new("Expiration Date", "miax.pearloptions.topofmarket.mach.v1.2.a.expirationdate", ftypes.STRING, nil, nil, nil, "Expiration date of the option in YYYYMMDD format")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "the highest sequence number that the server currently has for the client")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.goodbye_reason = ProtoField.new("Goodbye Reason", "miax.pearloptions.topofmarket.mach.v1.2.a.goodbyereason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number that the server currently has for the client")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.liquidity_acceptance_increment_indicator = ProtoField.new("Liquidity Acceptance Increment Indicator", "miax.pearloptions.topofmarket.mach.v1.2.a.liquidityacceptanceincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation for Quote/Order acceptance as per Pearl rules")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_request = ProtoField.new("Login Request", "miax.pearloptions.topofmarket.mach.v1.2.a.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client must send a Login request packet immediately upon establishing a new TCP/IP socket connection to the server")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_response = ProtoField.new("Login Response", "miax.pearloptions.topofmarket.mach.v1.2.a.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_status = ProtoField.new("Login Status", "miax.pearloptions.topofmarket.mach.v1.2.a.loginstatus", ftypes.STRING)
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_reason = ProtoField.new("Logout Reason", "miax.pearloptions.topofmarket.mach.v1.2.a.logoutreason", ftypes.STRING, nil, nil, nil, "Logout Request Reason")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_request = ProtoField.new("Logout Request", "miax.pearloptions.topofmarket.mach.v1.2.a.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_text = ProtoField.new("Logout Text", "miax.pearloptions.topofmarket.mach.v1.2.a.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_reason = ProtoField.new("Logout Reason", "miax.pearloptions.topofmarket.mach.v1.2.a.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_text = ProtoField.new("Logout Text", "miax.pearloptions.topofmarket.mach.v1.2.a.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text to provide more details beyond the reasons mentioned above")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.long_term_option = ProtoField.new("Long Term Option", "miax.pearloptions.topofmarket.mach.v1.2.a.longtermoption", ftypes.STRING, nil, nil, nil, "\"Y\" = Far month expiration (as defined by Pearl rules); \"N\" = Near month expiration (as defined by Pearl rules)")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.matching_engine_id = ProtoField.new("Matching Engine Id", "miax.pearloptions.topofmarket.mach.v1.2.a.matchingengineid", ftypes.UINT8, nil, nil, nil, "Matching Engine that originated the packet")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.message_type = ProtoField.new("Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.nanoseconds = ProtoField.new("Nanoseconds", "miax.pearloptions.topofmarket.mach.v1.2.a.nanoseconds", ftypes.UINT32, nil, nil, nil, "Time at which this product is added/updated on Pearl system today.")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.number_of_matching_engines = ProtoField.new("Number Of Matching Engines", "miax.pearloptions.topofmarket.mach.v1.2.a.numberofmatchingengines", ftypes.UINT8, nil, nil, nil, "Count of all Matching Engines for the exchange")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.offer_condition = ProtoField.new("Offer Condition", "miax.pearloptions.topofmarket.mach.v1.2.a.offercondition", ftypes.STRING, nil, nil, nil, "Offer Condition Value")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.offer_price_long = ProtoField.new("Offer Price Long", "miax.pearloptions.topofmarket.mach.v1.2.a.offerpricelong", ftypes.DOUBLE, nil, nil, nil, "Pearl best offer price at the time stated in Timestamp and side specified in Message Type")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.offer_price_short = ProtoField.new("Offer Price Short", "miax.pearloptions.topofmarket.mach.v1.2.a.offerpriceshort", ftypes.DOUBLE, nil, nil, nil, "Pearl best offer price at the time stated in Timestamp and side specified in Message Type")
@@ -93,40 +88,38 @@ omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.pearl_bbo_posting_increment
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.product_id = ProtoField.new("Product Id", "miax.pearloptions.topofmarket.mach.v1.2.a.productid", ftypes.UINT32, nil, nil, nil, "Pearl Product ID mapped to a given option. It is assigned per trading session and is valid for that session.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.reference_correction_number = ProtoField.new("Reference Correction Number", "miax.pearloptions.topofmarket.mach.v1.2.a.referencecorrectionnumber", ftypes.UINT8, nil, nil, nil, "Correction Number of the trade that was just corrected/adjusted. 0 for new trades.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.reference_trade_id = ProtoField.new("Reference Trade Id", "miax.pearloptions.topofmarket.mach.v1.2.a.referencetradeid", ftypes.UINT32, nil, nil, nil, "0 (zero) if new trade. Trade ID of the original trade if this trade originated as a correction of the original trade.")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_message = ProtoField.new("Refresh Message", "miax.pearloptions.topofmarket.mach.v1.2.a.refreshmessage", ftypes.STRING, nil, nil, nil, "A Refresh Request from the firm or a Refresh Response from the exchange")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_message_type = ProtoField.new("Refresh Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.refreshmessagetype", ftypes.STRING, nil, nil, nil, "Identifies the data set the firm is requesting a refresh of.")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_trading_session_id = ProtoField.new("Requested Trading Session Id", "miax.pearloptions.topofmarket.mach.v1.2.a.requestedtradingsessionid", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number: next sequence number the client wants to receive upon connection, or 0 to start receiving only new messages without any replay of old messages")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_session = ProtoField.new("Requested Session", "miax.pearloptions.topofmarket.mach.v1.2.a.requestedsession", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.reserved_12 = ProtoField.new("Reserved 12", "miax.pearloptions.topofmarket.mach.v1.2.a.reserved12", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.restricted_option = ProtoField.new("Restricted Option", "miax.pearloptions.topofmarket.mach.v1.2.a.restrictedoption", ftypes.STRING, nil, nil, nil, "Restricted Option indicator")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.pearloptions.topofmarket.mach.v1.2.a.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request a retransmission server to retransmit a range of packets")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.seconds_utc = ProtoField.new("Seconds", "miax.pearloptions.topofmarket.mach.v1.2.a.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.seconds = ProtoField.new("Seconds", "miax.pearloptions.topofmarket.mach.v1.2.a.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.security_symbol = ProtoField.new("Security Symbol", "miax.pearloptions.topofmarket.mach.v1.2.a.securitysymbol", ftypes.STRING, nil, nil, nil, "Option Security Symbol")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sequence_number = ProtoField.new("Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.sequencenumber", ftypes.UINT64, nil, nil, nil, "Original sequence number from the live feed.")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The SesM server uses Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data application message type carried over the SesM sequenced channel (matches the MACH UDP Message Type byte; Pearl Options uses Ascii message codes)")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Server application can choose to use Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Message type of the application message the sequenced data packet carries")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_packet_length = ProtoField.new("Sesm Packet Length", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmpacketlength", ftypes.UINT16, nil, nil, nil, "The length of rest of the packet")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_packet_type = ProtoField.new("Sesm Packet Type", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmpackettype", ftypes.STRING, nil, nil, nil, "SesM protocol packet type")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_version = ProtoField.new("Sesm Version", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmversion", ftypes.STRING, nil, nil, nil, "Protocol version")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_session_id = ProtoField.new("Sesm Session Id", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmsessionid", ftypes.UINT8, nil, nil, nil, "The session ID of the session that is now logged into")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_version = ProtoField.new("Sesm Version", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmversion", ftypes.STRING, nil, nil, nil, "1.1 (right padded with spaces)")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.session_id = ProtoField.new("Session Id", "miax.pearloptions.topofmarket.mach.v1.2.a.sessionid", ftypes.UINT32, nil, nil, nil, "Pearl assigned ID for the current trading session")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.session_number = ProtoField.new("Session Number", "miax.pearloptions.topofmarket.mach.v1.2.a.sessionnumber", ftypes.UINT8, nil, nil, nil, "The Session this packet was generated from")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.pearloptions.topofmarket.mach.v1.2.a.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.strike_price = ProtoField.new("Strike Price", "miax.pearloptions.topofmarket.mach.v1.2.a.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option. Refer to data types for field processing notes")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.pearloptions.topofmarket.mach.v1.2.a.synchronizationcomplete", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.system_status = ProtoField.new("System Status", "miax.pearloptions.topofmarket.mach.v1.2.a.systemstatus", ftypes.STRING, nil, nil, nil, "Current system status")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.test_packet = ProtoField.new("Test Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.testpacket", ftypes.STRING, nil, nil, nil, "Test packets are intended to provide human readable text that may aid in debugging problems")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.test_text = ProtoField.new("Test Text", "miax.pearloptions.topofmarket.mach.v1.2.a.testtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.to_m_version = ProtoField.new("To M Version", "miax.pearloptions.topofmarket.mach.v1.2.a.tomversion", ftypes.STRING, nil, nil, nil, "Eg: TOM1.0")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trade_condition = ProtoField.new("Trade Condition", "miax.pearloptions.topofmarket.mach.v1.2.a.tradecondition", ftypes.STRING, nil, nil, nil, "Trade Condition Value")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trade_id = ProtoField.new("Trade Id", "miax.pearloptions.topofmarket.mach.v1.2.a.tradeid", ftypes.UINT32, nil, nil, nil, "Unique Trade ID assigned to every Trade.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trade_price = ProtoField.new("Trade Price", "miax.pearloptions.topofmarket.mach.v1.2.a.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Price at which this product traded")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trade_size = ProtoField.new("Trade Size", "miax.pearloptions.topofmarket.mach.v1.2.a.tradesize", ftypes.UINT32, nil, nil, nil, "Number of contracts executed in this trade")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trading_session_id = ProtoField.new("Trading Session Id", "miax.pearloptions.topofmarket.mach.v1.2.a.tradingsessionid", ftypes.UINT8, nil, nil, nil, "The current trading session ID of the corresponding Matching Engine")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trading_status = ProtoField.new("Trading Status", "miax.pearloptions.topofmarket.mach.v1.2.a.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading Status value")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "miax.pearloptions.topofmarket.mach.v1.2.a.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Stock Symbol for the option.")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-lever protocol")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.username = ProtoField.new("Username", "miax.pearloptions.topofmarket.mach.v1.2.a.username", ftypes.STRING, nil, nil, nil, "issued by MIAX during initial setup")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-level protocol")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.pearloptions.topofmarket.mach.v1.2.a.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Request or response type of the refresh message the unsequenced data packet carries")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.username = ProtoField.new("Username", "miax.pearloptions.topofmarket.mach.v1.2.a.username", ftypes.STRING, nil, nil, nil, "Username issued by MIAX during initial setup")
 
 -- Miax PearlOptions TopOfMarket Mach 1.2.a Framing
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.mach_message = ProtoField.new("Mach Message", "miax.pearloptions.topofmarket.mach.v1.2.a.machmessage", ftypes.STRING)
@@ -136,13 +129,28 @@ omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_tcp_packet = ProtoFiel
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.tcp_packet = ProtoField.new("Tcp Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.tcppacket", ftypes.STRING, nil, nil, nil, "SesM Packet")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.udp_packet = ProtoField.new("Udp Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.udppacket", ftypes.STRING)
 
+-- Miax PearlOptions TopOfMarket 1.2.a Session Messages
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.client_heartbeat = ProtoField.new("Client Heartbeat", "miax.pearloptions.topofmarket.mach.v1.2.a.clientheartbeat", ftypes.BYTES, nil, nil, nil, "The client should send a Client Heartbeat packet anytime more than 1 second passes where no data has been sent to the server")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_of_session = ProtoField.new("End Of Session", "miax.pearloptions.topofmarket.mach.v1.2.a.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.heartbeat = ProtoField.new("Heartbeat", "miax.pearloptions.topofmarket.mach.v1.2.a.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_request = ProtoField.new("Login Request", "miax.pearloptions.topofmarket.mach.v1.2.a.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to allow the server to authenticate the client and to convey to the server the last sequenced packet that the client received")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_response = ProtoField.new("Login Response", "miax.pearloptions.topofmarket.mach.v1.2.a.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response to a Login request packet from the client")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_request = ProtoField.new("Logout Request", "miax.pearloptions.topofmarket.mach.v1.2.a.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.pearloptions.topofmarket.mach.v1.2.a.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request the server to retransmit a range of packets")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "miax.pearloptions.topofmarket.mach.v1.2.a.serverheartbeat", ftypes.BYTES, nil, nil, nil, "The server should send a Server Heartbeat packet anytime more than 1 second passes where no data has been sent to the client")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_end_of_session = ProtoField.new("Sesm End Of Session", "miax.pearloptions.topofmarket.mach.v1.2.a.sesmendofsession", ftypes.BYTES, nil, nil, nil, "The server will send an End of Session packet to denote that the current session is finished")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.start_of_session = ProtoField.new("Start Of Session", "miax.pearloptions.topofmarket.mach.v1.2.a.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.pearloptions.topofmarket.mach.v1.2.a.synchronizationcomplete", ftypes.BYTES, nil, nil, nil, "The server sends a Synchronization complete packet when it is done replaying all the old packets and is ready to start sending new packets")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.test_packet = ProtoField.new("Test Packet", "miax.pearloptions.topofmarket.mach.v1.2.a.testpacket", ftypes.STRING, nil, nil, nil, "A Test packet can be sent by either side of a SesM connection at anytime; Test packets are intended to provide human readable text that may aid in debugging problems")
+
 -- Miax PearlOptions TopOfMarket 1.2.a Application Messages
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.double_sided_top_of_market_best_bid_or_offer_compact_format_message = ProtoField.new("Double Sided Top Of Market Best Bid Or Offer Compact Format Message", "miax.pearloptions.topofmarket.mach.v1.2.a.doublesidedtopofmarketbestbidoroffercompactformatmessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used, in the refresh service and during trading hours, to disseminate both sides of the Pearl Top of Market for options with low premiums and small aggregate Pearl Best Bid or Offer (PBBO) size.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.double_sided_top_of_market_best_bid_or_offer_wide_format_message = ProtoField.new("Double Sided Top Of Market Best Bid Or Offer Wide Format Message", "miax.pearloptions.topofmarket.mach.v1.2.a.doublesidedtopofmarketbestbidorofferwideformatmessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used, in the refresh service and during trading hours, to disseminate both sides of the Pearl Top of Market for options with high premiums or large aggregate Pearl Best Bid or Offer (PBBO) sizes.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_of_refresh_notification_message = ProtoField.new("End Of Refresh Notification Message", "miax.pearloptions.topofmarket.mach.v1.2.a.endofrefreshnotificationmessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Pearl Options over the ToM Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.last_sale_message = ProtoField.new("Last Sale Message", "miax.pearloptions.topofmarket.mach.v1.2.a.lastsalemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Trades that are resulting from executions on Pearl during the current trading session.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_request_message = ProtoField.new("Refresh Request Message", "miax.pearloptions.topofmarket.mach.v1.2.a.refreshrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the firm over the ToM Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.pearloptions.topofmarket.mach.v1.2.a.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Pearl Options over the ToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: Pearl Options PDF assigns Response Type \"R\" (uppercase) to this message, colliding with the Request Type \"R\" byte; lowercase \"r\" is used here to match the PearlEquities case-distinction convention.")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.pearloptions.topofmarket.mach.v1.2.a.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Pearl Options over the ToM Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.series_update_message = ProtoField.new("Series Update Message", "miax.pearloptions.topofmarket.mach.v1.2.a.seriesupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate all Option series traded on Pearl for the current session. The product ID sent in this message is what will be disseminated in Top of Market BBO and Last Sale messages.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.system_state_message = ProtoField.new("System State Message", "miax.pearloptions.topofmarket.mach.v1.2.a.systemstatemessage", ftypes.STRING, nil, nil, nil, "This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.system_time_message = ProtoField.new("System Time Message", "miax.pearloptions.topofmarket.mach.v1.2.a.systemtimemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate the \"seconds\" part of the timestamp that is applicable to all messages that are sent in the current second.")
@@ -156,11 +164,6 @@ omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.top_of_market_best_bid_or_o
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.top_of_market_best_bid_or_offer_wide_format_offer_priority_customer_message = ProtoField.new("Top Of Market Best Bid Or Offer Wide Format Offer Priority Customer Message", "miax.pearloptions.topofmarket.mach.v1.2.a.topofmarketbestbidorofferwideformatofferprioritycustomermessage", ftypes.STRING, nil, nil, nil, "Simple Top of Market on Offer side with Priority Customer establishing new aggressive price.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trade_cancel_message = ProtoField.new("Trade Cancel Message", "miax.pearloptions.topofmarket.mach.v1.2.a.tradecancelmessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate canceled Trades that are resulting from Trade cancellations or corrections on Pearl during the current trading session.")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.underlying_trading_status_notification_message = ProtoField.new("Underlying Trading Status Notification Message", "miax.pearloptions.topofmarket.mach.v1.2.a.underlyingtradingstatusnotificationmessage", ftypes.STRING, nil, nil, nil, "This message format will be used to notify firms of changes to the trading status of all the options of an underlying.")
-
--- Miax PearlOptions TopOfMarket 1.2.a Session Messages
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_of_session = ProtoField.new("End Of Session", "miax.pearloptions.topofmarket.mach.v1.2.a.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.heartbeat = ProtoField.new("Heartbeat", "miax.pearloptions.topofmarket.mach.v1.2.a.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
-omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.start_of_session = ProtoField.new("Start Of Session", "miax.pearloptions.topofmarket.mach.v1.2.a.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
 
 -- Miax PearlOptions TopOfMarket Mach 1.2.a Generated Fields
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.timestamp = ProtoField.new("Timestamp", "miax.pearloptions.topofmarket.mach.v1.2.a.timestamp", ftypes.UINT64)
@@ -198,12 +201,14 @@ local show = {}
 -- Miax PearlOptions TopOfMarket Mach 1.2.a Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.headers = true
 show.padding = false
 
 -- Register Miax PearlOptions TopOfMarket Mach 1.2.a Show Options
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
@@ -221,6 +226,9 @@ function omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs_changed()
   end
   if show.padding ~= omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_padding then
     show.padding = omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_padding
+  end
+  if show.session_messages ~= omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_session_messages then
+    show.session_messages = omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_session_messages
   end
   if show.structs ~= omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_structs then
     show.structs = omi_miax_pearloptions_topofmarket_mach_v1_2_a.prefs.show_structs
@@ -335,7 +343,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.active_on_pearl.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Application Protocol: Miax Application Protocol
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_pearloptions_topofmarket_mach_v1_2_a.application_protocol = {}
 
@@ -643,7 +651,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.closing_time.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Computer Id: issued by MIAX Futures Exchange during initial setup
+-- Computer Id: ID issued by MIAX during initial setup
 
 miax_pearloptions_topofmarket_mach_v1_2_a.computer_id = {}
 
@@ -853,7 +861,41 @@ miax_pearloptions_topofmarket_mach_v1_2_a.expiration_date.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Highest Sequence Number: the highest sequence number that the server currently has for the client
+-- Goodbye Reason: Reason
+
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason = {}
+
+-- Size: Goodbye Reason
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.parse = TvbRange.string
+
+-- Display: Goodbye Reason
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.labels = {
+  ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
+  ["L"] = "Goodbye Reason: Timed Out Waiting For Login Packet (L)",
+  ["A"] = "Goodbye Reason: Application Terminating Connection (A)",
+}
+
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.display = function(value)
+  return miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.labels[value] or "Goodbye Reason: Unknown("..value..")"
+end
+
+-- Dissect: Goodbye Reason
+miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.size
+  local range = buffer(offset, length)
+  local value = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.parse(range)
+  local display = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.goodbye_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_pearloptions_topofmarket_mach_v1_2_a.highest_sequence_number = {}
 
@@ -929,16 +971,13 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_status.parse = TvbRange.string
 -- Display: Login Status
 miax_pearloptions_topofmarket_mach_v1_2_a.login_status.display = function(value)
   if value == " " then
-    return "Login Status: Successful (<whitespace>)"
-  end
-  if value == "S" then
-    return "Login Status: Invalid Trading Session Requested (S)"
-  end
-  if value == "U" then
-    return "Login Status: No Active Trading Session Exists (U)"
+    return "Login Status: Login Successful (<whitespace>)"
   end
   if value == "X" then
     return "Login Status: Rejected (X)"
+  end
+  if value == "S" then
+    return "Login Status: Requested Session Is Not Available (S)"
   end
   if value == "N" then
     return "Login Status: Invalid Start Sequence Number Requested (N)"
@@ -969,7 +1008,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_status.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Logout Reason: Logout Request Reason
+-- Logout Reason: Reason
 
 miax_pearloptions_topofmarket_mach_v1_2_a.logout_reason = {}
 
@@ -985,10 +1024,10 @@ miax_pearloptions_topofmarket_mach_v1_2_a.logout_reason.display = function(value
     return "Logout Reason: Graceful Logout (<whitespace>)"
   end
   if value == "B" then
-    return "Logout Reason: Bad Packet (B)"
+    return "Logout Reason: Bad Sesm Packet (B)"
   end
   if value == "L" then
-    return "Logout Reason: Timed Out (L)"
+    return "Logout Reason: Timed Out Waiting For Login Packet (L)"
   end
   if value == "A" then
     return "Logout Reason: Application Terminating Connection (A)"
@@ -1010,7 +1049,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.logout_reason.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Logout Text: Free form human readable text
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
 
 miax_pearloptions_topofmarket_mach_v1_2_a.logout_text = {}
 
@@ -1060,34 +1100,6 @@ miax_pearloptions_topofmarket_mach_v1_2_a.long_term_option.dissect = function(bu
   local display = miax_pearloptions_topofmarket_mach_v1_2_a.long_term_option.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.long_term_option, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Matching Engine Id: Matching Engine that originated the packet
-
-miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id = {}
-
--- Size: Matching Engine Id
-miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.size = 1
-
--- Parse: Matching Engine Id
-miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.parse = TvbRange.uint
-
--- Display: Matching Engine Id
-miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.display = function(value)
-  return "Matching Engine Id: "..value
-end
-
--- Dissect: Matching Engine Id
-miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.size
-  local range = buffer(offset, length)
-  local value = miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.parse(range)
-  local display = miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
@@ -1163,34 +1175,6 @@ miax_pearloptions_topofmarket_mach_v1_2_a.nanoseconds.dissect = function(buffer,
   local display = miax_pearloptions_topofmarket_mach_v1_2_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.nanoseconds, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Number Of Matching Engines: Count of all Matching Engines for the exchange
-
-miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines = {}
-
--- Size: Number Of Matching Engines
-miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.size = 1
-
--- Parse: Number Of Matching Engines
-miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.parse = TvbRange.uint
-
--- Display: Number Of Matching Engines
-miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.display = function(value)
-  return "Number Of Matching Engines: "..value
-end
-
--- Dissect: Number Of Matching Engines
-miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.size
-  local range = buffer(offset, length)
-  local value = miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.parse(range)
-  local display = miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
@@ -1942,7 +1926,9 @@ miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message_type.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Requested Sequence Number: Specifies client requested sequence number
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
 
 miax_pearloptions_topofmarket_mach_v1_2_a.requested_sequence_number = {}
 
@@ -1970,30 +1956,30 @@ miax_pearloptions_topofmarket_mach_v1_2_a.requested_sequence_number.dissect = fu
 end
 
 -----------------------------------------------------------------------
--- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
--- log into the currently active session
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
 
-miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id = {}
+miax_pearloptions_topofmarket_mach_v1_2_a.requested_session = {}
 
--- Size: Requested Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.size = 1
+-- Size: Requested Session
+miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.size = 1
 
--- Parse: Requested Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.parse = TvbRange.uint
+-- Parse: Requested Session
+miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.parse = TvbRange.uint
 
--- Display: Requested Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.display = function(value)
-  return "Requested Trading Session Id: "..value
+-- Display: Requested Session
+miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.display = function(value)
+  return "Requested Session: "..value
 end
 
--- Dissect: Requested Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.size
+-- Dissect: Requested Session
+miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.size
   local range = buffer(offset, length)
-  local value = miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.parse(range)
-  local display = miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
+  local value = miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.parse(range)
+  local display = miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
@@ -2154,8 +2140,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.sequence_number.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
--- channel (matches the MACH UDP Message Type byte; Pearl Options uses Ascii message codes)
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_message_type = {}
 
@@ -2223,15 +2208,15 @@ miax_pearloptions_topofmarket_mach_v1_2_a.sesm_packet_type.parse = TvbRange.stri
 
 -- Display: Sesm Packet Type
 miax_pearloptions_topofmarket_mach_v1_2_a.sesm_packet_type.labels = {
-  ["s"] = "Sesm Packet Type: Sequenced Data Packet (s)",
+  ["S"] = "Sesm Packet Type: Sequenced Data Packet (S)",
   ["U"] = "Sesm Packet Type: Unsequenced Data Packet (U)",
-  ["l"] = "Sesm Packet Type: Login Request (l)",
-  ["r"] = "Sesm Packet Type: Login Response (r)",
-  ["c"] = "Sesm Packet Type: Synchronization Complete (c)",
-  ["a"] = "Sesm Packet Type: Retransmission Request (a)",
+  ["L"] = "Sesm Packet Type: Login Request (L)",
+  ["R"] = "Sesm Packet Type: Login Response (R)",
+  ["C"] = "Sesm Packet Type: Synchronization Complete (C)",
+  ["A"] = "Sesm Packet Type: Retransmission Request (A)",
   ["X"] = "Sesm Packet Type: Logout Request (X)",
   ["G"] = "Sesm Packet Type: Goodbye Packet (G)",
-  ["u"] = "Sesm Packet Type: Trading Session Update (u)",
+  ["E"] = "Sesm Packet Type: End Of Session (E)",
   ["0"] = "Sesm Packet Type: Server Heartbeat (0)",
   ["1"] = "Sesm Packet Type: Client Heartbeat (1)",
   ["T"] = "Sesm Packet Type: Test Packet (T)",
@@ -2254,7 +2239,35 @@ miax_pearloptions_topofmarket_mach_v1_2_a.sesm_packet_type.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Sesm Version: Protocol version
+-- Sesm Session Id: The session ID of the session that is now logged into
+
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id = {}
+
+-- Size: Sesm Session Id
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.size = 1
+
+-- Parse: Sesm Session Id
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.parse = TvbRange.uint
+
+-- Display: Sesm Session Id
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.display = function(value)
+  return "Sesm Session Id: "..value
+end
+
+-- Dissect: Sesm Session Id
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.size
+  local range = buffer(offset, length)
+  local value = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.parse(range)
+  local display = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.sesm_session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sesm Version: 1.1 (right padded with spaces)
 
 miax_pearloptions_topofmarket_mach_v1_2_a.sesm_version = {}
 
@@ -2723,34 +2736,6 @@ miax_pearloptions_topofmarket_mach_v1_2_a.trade_size.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Trading Session Id: The current trading session ID of the corresponding Matching Engine
-
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id = {}
-
--- Size: Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.size = 1
-
--- Parse: Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.parse = TvbRange.uint
-
--- Display: Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.display = function(value)
-  return "Trading Session Id: "..value
-end
-
--- Dissect: Trading Session Id
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.size
-  local range = buffer(offset, length)
-  local value = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.parse(range)
-  local display = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.trading_session_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_pearloptions_topofmarket_mach_v1_2_a.trading_status = {}
@@ -2811,8 +2796,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.underlying_symbol.dissect = function(b
 end
 
 -----------------------------------------------------------------------
--- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
--- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+-- Unsequenced Message Type: Request or response type of the refresh message the unsequenced data
+-- packet carries
 
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type = {}
 
@@ -2824,9 +2809,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type.parse = TvbRa
 
 -- Display: Unsequenced Message Type
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type.labels = {
-  ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
-  ["r"] = "Unsequenced Message Type: Refresh Response Message (r)",
   ["E"] = "Unsequenced Message Type: End Of Refresh Notification Message (E)",
+  ["R"] = "Unsequenced Message Type: Refresh (R)",
 }
 
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type.display = function(value)
@@ -2846,7 +2830,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Username: issued by MIAX during initial setup
+-- Username: Username issued by MIAX during initial setup
 
 miax_pearloptions_topofmarket_mach_v1_2_a.username = {}
 
@@ -2926,8 +2910,8 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
--- problems
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
 
 miax_pearloptions_topofmarket_mach_v1_2_a.test_packet = {}
 
@@ -2965,7 +2949,7 @@ end
 
 -- Dissect: Test Packet
 miax_pearloptions_topofmarket_mach_v1_2_a.test_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.test_packet, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.test_packet.fields(buffer, offset, packet, parent)
@@ -2982,8 +2966,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.test_packet.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
--- passes where no data has been sent to the client
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
 
 miax_pearloptions_topofmarket_mach_v1_2_a.client_heartbeat = {}
 
@@ -3002,7 +2986,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.client_heartbeat.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
 miax_pearloptions_topofmarket_mach_v1_2_a.server_heartbeat = {}
@@ -3022,20 +3006,20 @@ miax_pearloptions_topofmarket_mach_v1_2_a.server_heartbeat.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
--- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- Sesm End Of Session: The server will send an End of Session packet to denote that the current
 -- session is finished
 
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_update = {}
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_end_of_session = {}
 
--- Display: Trading Session Update
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_update.display = function(packet, parent, length)
-  return "Trading Session Update"
+-- Display: Sesm End Of Session
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_end_of_session.display = function(packet, parent, length)
+  return "Sesm End Of Session"
 end
 
 
--- Dissect: Trading Session Update
-miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_update.dissect = function(buffer, offset, packet, parent)
-  local display = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_update.display(packet, parent, 0)
+-- Dissect: Sesm End Of Session
+miax_pearloptions_topofmarket_mach_v1_2_a.sesm_end_of_session.dissect = function(buffer, offset, packet, parent)
+  local display = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_end_of_session.display(packet, parent, 0)
   packet.cols.info = display
 
   return offset
@@ -3051,7 +3035,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet = {}
 miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet.size = function(buffer, offset)
   local index = 0
 
-  index = index + miax_pearloptions_topofmarket_mach_v1_2_a.logout_reason.size
+  index = index + miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.size
 
   -- Parse runtime size of: Logout Text
   local sesm_packet_length = buffer(offset + index - 4, 2):le_uint()
@@ -3069,8 +3053,8 @@ end
 miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Logout Reason: 1 Byte Ascii String Enum with 4 values
-  index, logout_reason = miax_pearloptions_topofmarket_mach_v1_2_a.logout_reason.dissect(buffer, index, packet, parent)
+  -- Goodbye Reason: 1 Byte Ascii String Enum with 3 values
+  index, goodbye_reason = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_reason.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Sesm Packet Length
   local sesm_packet_length = buffer(offset - 3, 2):le_uint()
@@ -3086,7 +3070,7 @@ end
 
 -- Dissect: Goodbye Packet
 miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet.fields(buffer, offset, packet, parent)
@@ -3147,7 +3131,7 @@ end
 
 -- Dissect: Logout Request
 miax_pearloptions_topofmarket_mach_v1_2_a.logout_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.logout_request, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.logout_request.fields(buffer, offset, packet, parent)
@@ -3164,8 +3148,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.logout_request.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Retransmission Request: The SesM client uses this packet to request a retransmission server to
--- retransmit a range of packets
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
 
 miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request = {}
 
@@ -3194,7 +3178,7 @@ end
 
 -- Dissect: Retransmission Request
 miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.retransmission_request, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request.fields(buffer, offset, packet, parent)
@@ -3211,59 +3195,35 @@ miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Synchronization Complete: The SesM server sends a Login response packet in response a Login
--- request packet from the client
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
 
 miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete = {}
 
--- Size: Synchronization Complete
-miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.size =
-  miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.size
-
 -- Display: Synchronization Complete
 miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.display = function(packet, parent, length)
-  return ""
+  return "Synchronization Complete"
 end
 
--- Dissect Fields: Synchronization Complete
-miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  return index
-end
 
 -- Dissect: Synchronization Complete
 miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.synchronization_complete, buffer(offset, 0))
-    local index = miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.display(packet, parent, length)
-    tree.append_text(parent, display)
+  local display = miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.display(packet, parent, 0)
+  packet.cols.info = display
 
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.fields(buffer, offset, packet, parent)
-  end
+  return offset
 end
 
 -----------------------------------------------------------------------
--- Login Response: The SesM server sends a Login response packet in response a Login request packet
--- from the client
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
 
 miax_pearloptions_topofmarket_mach_v1_2_a.login_response = {}
 
 -- Size: Login Response
 miax_pearloptions_topofmarket_mach_v1_2_a.login_response.size =
-  miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.size + 
   miax_pearloptions_topofmarket_mach_v1_2_a.login_status.size + 
-  miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.size + 
+  miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.size + 
   miax_pearloptions_topofmarket_mach_v1_2_a.highest_sequence_number.size
 
 -- Display: Login Response
@@ -3275,14 +3235,11 @@ end
 miax_pearloptions_topofmarket_mach_v1_2_a.login_response.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_pearloptions_topofmarket_mach_v1_2_a.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  -- Login Status: 1 Byte Ascii String Enum with 8 values
+  -- Login Status: 1 Byte Ascii String Enum with 7 values
   index, login_status = miax_pearloptions_topofmarket_mach_v1_2_a.login_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, trading_session_id = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_id.dissect(buffer, index, packet, parent)
+  -- Sesm Session Id: 1 Byte Unsigned Fixed Width Integer
+  index, sesm_session_id = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_session_id.dissect(buffer, index, packet, parent)
 
   -- Highest Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, highest_sequence_number = miax_pearloptions_topofmarket_mach_v1_2_a.highest_sequence_number.dissect(buffer, index, packet, parent)
@@ -3292,7 +3249,7 @@ end
 
 -- Dissect: Login Response
 miax_pearloptions_topofmarket_mach_v1_2_a.login_response.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_response, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.login_response.fields(buffer, offset, packet, parent)
@@ -3309,8 +3266,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_response.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Login Request: The SesM client must send a Login request packet immediately upon establishing a
--- new TCP/IP socket connection to the server
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
 
 miax_pearloptions_topofmarket_mach_v1_2_a.login_request = {}
 
@@ -3320,7 +3277,7 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_request.size =
   miax_pearloptions_topofmarket_mach_v1_2_a.username.size + 
   miax_pearloptions_topofmarket_mach_v1_2_a.computer_id.size + 
   miax_pearloptions_topofmarket_mach_v1_2_a.application_protocol.size + 
-  miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.size + 
+  miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.size + 
   miax_pearloptions_topofmarket_mach_v1_2_a.requested_sequence_number.size
 
 -- Display: Login Request
@@ -3344,8 +3301,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_request.fields = function(buffer
   -- Application Protocol: 8 Byte Ascii String
   index, application_protocol = miax_pearloptions_topofmarket_mach_v1_2_a.application_protocol.dissect(buffer, index, packet, parent)
 
-  -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, requested_trading_session_id = miax_pearloptions_topofmarket_mach_v1_2_a.requested_trading_session_id.dissect(buffer, index, packet, parent)
+  -- Requested Session: 1 Byte Unsigned Fixed Width Integer
+  index, requested_session = miax_pearloptions_topofmarket_mach_v1_2_a.requested_session.dissect(buffer, index, packet, parent)
 
   -- Requested Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, requested_sequence_number = miax_pearloptions_topofmarket_mach_v1_2_a.requested_sequence_number.dissect(buffer, index, packet, parent)
@@ -3355,7 +3312,7 @@ end
 
 -- Dissect: Login Request
 miax_pearloptions_topofmarket_mach_v1_2_a.login_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.login_request, buffer(offset, 0))
     local index = miax_pearloptions_topofmarket_mach_v1_2_a.login_request.fields(buffer, offset, packet, parent)
@@ -3372,22 +3329,23 @@ miax_pearloptions_topofmarket_mach_v1_2_a.login_request.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- End Of Refresh Notification Message: Sent by MIAX Pearl Options over the ToM Retransmission
--- Interface (SesM Unsequenced Data Packet) when the refresh response is complete.
+-- Refresh Request Message: Sent by the firm over the ToM Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
 
-miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message = {}
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message = {}
 
--- Size: End Of Refresh Notification Message
-miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.size =
+-- Size: Refresh Request Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.size =
   miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message_type.size
 
--- Display: End Of Refresh Notification Message
-miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.display = function(packet, parent, length)
+-- Display: Refresh Request Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: End Of Refresh Notification Message
-miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Request Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -3396,21 +3354,21 @@ miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fi
   return index
 end
 
--- Dissect: End Of Refresh Notification Message
-miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Refresh Request Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
-    local index = miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_request_message, buffer(offset, 0))
+    local index = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.display(packet, parent, length)
+    local display = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    return miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4599,9 +4557,7 @@ end
 -----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Pearl Options over the ToM Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
--- Request. Note: Pearl Options PDF assigns Response Type "R" (uppercase) to this message, colliding
--- with the Request Type "R" byte; lowercase "r" is used here to match the PearlEquities
--- case-distinction convention.
+-- Request.
 
 miax_pearloptions_topofmarket_mach_v1_2_a.refresh_response_message = {}
 
@@ -4661,23 +4617,97 @@ miax_pearloptions_topofmarket_mach_v1_2_a.refresh_response_message.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Refresh Request Message: Sent by the firm over the ToM Retransmission Interface (SesM Unsequenced
--- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
--- Message Type.
+-- Refresh Data: Branch
 
-miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message = {}
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_data = {}
 
--- Size: Refresh Request Message
-miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.size =
-  miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message_type.size
+-- Dissect: Refresh Data
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_data.dissect = function(buffer, offset, packet, parent, sesm_packet_length)
+  -- Dissect Refresh Response Message
+  if sesm_packet_length > 3 then
+    return miax_pearloptions_topofmarket_mach_v1_2_a.refresh_response_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Refresh Request Message
+  if sesm_packet_length == 3 then
+    return miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.dissect(buffer, offset, packet, parent)
+  end
 
--- Display: Refresh Request Message
-miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.display = function(packet, parent, length)
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Refresh Message: A Refresh Request from the firm or a Refresh Response from the exchange
+
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message = {}
+
+-- Calculate size of: Refresh Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.size = function(buffer, offset)
+  local index = 0
+
+  -- Calculate runtime size of Refresh Data field
+  local refresh_data_offset = offset + index
+  local refresh_data_type = buffer(refresh_data_offset - 4, 2):le_uint()
+  index = index + miax_pearloptions_topofmarket_mach_v1_2_a.refresh_data.size(buffer, refresh_data_offset, refresh_data_type)
+
+  return index
+end
+
+-- Display: Refresh Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Refresh Request Message
-miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Dependency element: Sesm Packet Length
+  local sesm_packet_length = buffer(offset - 4, 2):le_uint()
+
+  -- Refresh Data: Runtime Type with 2 branches
+  index = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_data.dissect(buffer, index, packet, parent, sesm_packet_length)
+
+  return index
+end
+
+-- Dissect: Refresh Message
+miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_message, buffer(offset, 0))
+    local index = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    if length == 0 then
+      parent:set_hidden(true)
+    end
+    local display = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- End Of Refresh Notification Message: Sent by MIAX Pearl Options over the ToM Retransmission
+-- Interface (SesM Unsequenced Data Packet) when the refresh response is complete.
+
+miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message = {}
+
+-- Size: End Of Refresh Notification Message
+miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.size =
+  miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message_type.size
+
+-- Display: End Of Refresh Notification Message
+miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Refresh Notification Message
+miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -4686,21 +4716,21 @@ miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields = funct
   return index
 end
 
--- Dissect: Refresh Request Message
-miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: End Of Refresh Notification Message
+miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.refresh_request_message, buffer(offset, 0))
-    local index = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_pearloptions_topofmarket_mach_v1_2_a.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    local index = miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.display(packet, parent, length)
+    local display = miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.fields(buffer, offset, packet, parent)
+    return miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4711,9 +4741,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message.dispatch = {
-  ["R"] = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_request_message.dissect,
-  ["r"] = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_response_message.dissect,
   ["E"] = miax_pearloptions_topofmarket_mach_v1_2_a.end_of_refresh_notification_message.dissect,
+  ["R"] = miax_pearloptions_topofmarket_mach_v1_2_a.refresh_message.dissect,
 }
 
 -- Dissect: Unsequenced Message
@@ -4728,7 +4757,7 @@ end
 
 -----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
--- higher-lever protocol
+-- higher-level protocol
 
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_data_packet = {}
 
@@ -4751,10 +4780,10 @@ end
 miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_data_packet.fields = function(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
   local index = offset
 
-  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 3 values
+  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 2 values
   index, unsequenced_message_type = miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message_type.dissect(buffer, index, packet, parent)
 
-  -- Unsequenced Message: Runtime Type with 3 branches
+  -- Unsequenced Message: Runtime Type with 2 branches
   index = miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_message.dissect(buffer, index, packet, parent, unsequenced_message_type)
 
   return index
@@ -4783,8 +4812,8 @@ miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_data_packet.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
--- be recoverable by the client in case of a connection loss
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
 
 miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_data_packet = {}
 
@@ -4809,9 +4838,6 @@ miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_data_packet.fields = functio
 
   -- Sequence Number: BinaryU
   index, sequence_number = miax_pearloptions_topofmarket_mach_v1_2_a.sequence_number.dissect(buffer, index, packet, parent)
-
-  -- Matching Engine Id: 1 Byte Unsigned Fixed Width Integer
-  index, matching_engine_id = miax_pearloptions_topofmarket_mach_v1_2_a.matching_engine_id.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String
   index, sequenced_message_type = miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_message_type.dissect(buffer, index, packet, parent)
@@ -4851,15 +4877,15 @@ miax_pearloptions_topofmarket_mach_v1_2_a.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
 miax_pearloptions_topofmarket_mach_v1_2_a.sesm_payload.dispatch = {
-  ["s"] = miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_data_packet.dissect,
+  ["S"] = miax_pearloptions_topofmarket_mach_v1_2_a.sequenced_data_packet.dissect,
   ["U"] = miax_pearloptions_topofmarket_mach_v1_2_a.unsequenced_data_packet.dissect,
-  ["l"] = miax_pearloptions_topofmarket_mach_v1_2_a.login_request.dissect,
-  ["r"] = miax_pearloptions_topofmarket_mach_v1_2_a.login_response.dissect,
-  ["c"] = miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.dissect,
-  ["a"] = miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request.dissect,
+  ["L"] = miax_pearloptions_topofmarket_mach_v1_2_a.login_request.dissect,
+  ["R"] = miax_pearloptions_topofmarket_mach_v1_2_a.login_response.dissect,
+  ["C"] = miax_pearloptions_topofmarket_mach_v1_2_a.synchronization_complete.dissect,
+  ["A"] = miax_pearloptions_topofmarket_mach_v1_2_a.retransmission_request.dissect,
   ["X"] = miax_pearloptions_topofmarket_mach_v1_2_a.logout_request.dissect,
   ["G"] = miax_pearloptions_topofmarket_mach_v1_2_a.goodbye_packet.dissect,
-  ["u"] = miax_pearloptions_topofmarket_mach_v1_2_a.trading_session_update.dissect,
+  ["E"] = miax_pearloptions_topofmarket_mach_v1_2_a.sesm_end_of_session.dissect,
   ["0"] = miax_pearloptions_topofmarket_mach_v1_2_a.server_heartbeat.dissect,
   ["1"] = miax_pearloptions_topofmarket_mach_v1_2_a.client_heartbeat.dissect,
   ["T"] = miax_pearloptions_topofmarket_mach_v1_2_a.test_packet.dissect,

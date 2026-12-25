@@ -40,11 +40,11 @@ local miax_emeraldoptions_orderfeed_mach_v1_0 = {}
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.action = ProtoField.new("Action", "miax.emeraldoptions.orderfeed.mach.v1.0.action", ftypes.STRING, nil, nil, nil, "Order Status.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.active_on_emerald = ProtoField.new("Active On Emerald", "miax.emeraldoptions.orderfeed.mach.v1.0.activeonemerald", ftypes.STRING, nil, nil, nil, "Indicates if this symbol is tradable on Emerald in the current session")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.application_message = ProtoField.new("Application Message", "miax.emeraldoptions.orderfeed.mach.v1.0.applicationmessage", ftypes.STRING)
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.application_protocol = ProtoField.new("Application Protocol", "miax.emeraldoptions.orderfeed.mach.v1.0.applicationprotocol", ftypes.STRING, nil, nil, nil, "Miax Application Protocol")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.application_protocol = ProtoField.new("Application Protocol", "miax.emeraldoptions.orderfeed.mach.v1.0.applicationprotocol", ftypes.STRING, nil, nil, nil, "Eg: MEI1.0 (right padded with spaces)")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.attributed_id = ProtoField.new("Attributed Id", "miax.emeraldoptions.orderfeed.mach.v1.0.attributedid", ftypes.STRING, nil, nil, nil, "Emerald assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it is space filled.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.call_or_put = ProtoField.new("Call Or Put", "miax.emeraldoptions.orderfeed.mach.v1.0.callorput", ftypes.STRING, nil, nil, nil, "Option Type")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.closing_time = ProtoField.new("Closing Time", "miax.emeraldoptions.orderfeed.mach.v1.0.closingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 16:15:00")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.computer_id = ProtoField.new("Computer Id", "miax.emeraldoptions.orderfeed.mach.v1.0.computerid", ftypes.STRING, nil, nil, nil, "issued by MIAX Emerald Options Exchange during initial setup")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.computer_id = ProtoField.new("Computer Id", "miax.emeraldoptions.orderfeed.mach.v1.0.computerid", ftypes.STRING, nil, nil, nil, "ID issued by MIAX during initial setup")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.emerald_bbo_posting_increment_indicator = ProtoField.new("Emerald Bbo Posting Increment Indicator", "miax.emeraldoptions.orderfeed.mach.v1.0.emeraldbbopostingincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation as agreed to by the Options industry (penny pilot program) and as published by Emerald")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_sequence_number = ProtoField.new("End Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.endsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the last packet to be retransmitted")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.event_reason = ProtoField.new("Event Reason", "miax.emeraldoptions.orderfeed.mach.v1.0.eventreason", ftypes.STRING, nil, nil, nil, "Event Reason value")
@@ -52,25 +52,20 @@ omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.expected_event_time_nano_seco
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.expected_event_time_seconds_part_utc = ProtoField.new("Expected Event Time Seconds Part", "miax.emeraldoptions.orderfeed.mach.v1.0.expectedeventtimesecondspart.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.expected_event_time_seconds_part = ProtoField.new("Expected Event Time Seconds Part", "miax.emeraldoptions.orderfeed.mach.v1.0.expectedeventtimesecondspart", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds portion of the expected time of the event. Always use in conjunction with the Nano-seconds part field.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.expiration_date = ProtoField.new("Expiration Date", "miax.emeraldoptions.orderfeed.mach.v1.0.expirationdate", ftypes.STRING, nil, nil, nil, "Expiration date of the option in YYYYMMDD format")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "the highest sequence number that the server currently has for the client")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.goodbye_reason = ProtoField.new("Goodbye Reason", "miax.emeraldoptions.orderfeed.mach.v1.0.goodbyereason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.highest_sequence_number = ProtoField.new("Highest Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.highestsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number that the server currently has for the client")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.leg_definition = ProtoField.new("Leg Definition", "miax.emeraldoptions.orderfeed.mach.v1.0.legdefinition", ftypes.STRING, nil, nil, nil, "Complex Strategy Number of Legs")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.leg_ratio_qty = ProtoField.new("Leg Ratio Qty", "miax.emeraldoptions.orderfeed.mach.v1.0.legratioqty", ftypes.UINT16, nil, nil, nil, "The ratio of this individual leg. Number of option contracts or Number of stock shares for this leg is: LegRatioQty * OrderQty")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.leg_side = ProtoField.new("Leg Side", "miax.emeraldoptions.orderfeed.mach.v1.0.legside", ftypes.STRING, nil, nil, nil, "The side of this individual leg")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.liquidity_acceptance_increment_indicator = ProtoField.new("Liquidity Acceptance Increment Indicator", "miax.emeraldoptions.orderfeed.mach.v1.0.liquidityacceptanceincrementindicator", ftypes.STRING, nil, nil, nil, "This is the Minimum Price Variation for Quote/Order acceptance as per Emerald rules")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_request = ProtoField.new("Login Request", "miax.emeraldoptions.orderfeed.mach.v1.0.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client must send a Login request packet immediately upon establishing a new TCP/IP socket connection to the server")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_response = ProtoField.new("Login Response", "miax.emeraldoptions.orderfeed.mach.v1.0.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_status = ProtoField.new("Login Status", "miax.emeraldoptions.orderfeed.mach.v1.0.loginstatus", ftypes.STRING)
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_reason = ProtoField.new("Logout Reason", "miax.emeraldoptions.orderfeed.mach.v1.0.logoutreason", ftypes.STRING, nil, nil, nil, "Logout Request Reason")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_request = ProtoField.new("Logout Request", "miax.emeraldoptions.orderfeed.mach.v1.0.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_text = ProtoField.new("Logout Text", "miax.emeraldoptions.orderfeed.mach.v1.0.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_reason = ProtoField.new("Logout Reason", "miax.emeraldoptions.orderfeed.mach.v1.0.logoutreason", ftypes.STRING, nil, nil, nil, "Reason")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_text = ProtoField.new("Logout Text", "miax.emeraldoptions.orderfeed.mach.v1.0.logouttext", ftypes.STRING, nil, nil, nil, "Free form human readable text to provide more details beyond the reasons mentioned above")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.long_term_option = ProtoField.new("Long Term Option", "miax.emeraldoptions.orderfeed.mach.v1.0.longtermoption", ftypes.STRING, nil, nil, nil, "Long Term Option value")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.matching_engine_id = ProtoField.new("Matching Engine Id", "miax.emeraldoptions.orderfeed.mach.v1.0.matchingengineid", ftypes.UINT8, nil, nil, nil, "Matching Engine that originated the packet")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.message_type = ProtoField.new("Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.mor_version = ProtoField.new("Mor Version", "miax.emeraldoptions.orderfeed.mach.v1.0.morversion", ftypes.STRING, nil, nil, nil, "Eg: MOR1.0")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.nanoseconds = ProtoField.new("Nanoseconds", "miax.emeraldoptions.orderfeed.mach.v1.0.nanoseconds", ftypes.UINT32, nil, nil, nil, "Time at which this product is added/updated on Emerald system today.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.number_of_legs = ProtoField.new("Number Of Legs", "miax.emeraldoptions.orderfeed.mach.v1.0.numberoflegs", ftypes.UINT8, nil, nil, nil, "Number of Legs. Variable from 2 to 8")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.number_of_matching_engines = ProtoField.new("Number Of Matching Engines", "miax.emeraldoptions.orderfeed.mach.v1.0.numberofmatchingengines", ftypes.UINT8, nil, nil, nil, "Count of all Matching Engines for the exchange")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.openclose_indicator = ProtoField.new("Openclose Indicator", "miax.emeraldoptions.orderfeed.mach.v1.0.opencloseindicator", ftypes.STRING, nil, nil, nil, "Specifies if this order opens a position or closes a position. N/A when Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.opening_time = ProtoField.new("Opening Time", "miax.emeraldoptions.orderfeed.mach.v1.0.openingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 09:30:00")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.opening_underlying_market_code = ProtoField.new("Opening Underlying Market Code", "miax.emeraldoptions.orderfeed.mach.v1.0.openingunderlyingmarketcode", ftypes.STRING, nil, nil, nil, "Options opening will be triggered on receipt of Opening quote/trade from this Underlying market")
@@ -86,45 +81,43 @@ omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.packet_type = ProtoField.new(
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.priority_customer_volume = ProtoField.new("Priority Customer Volume", "miax.emeraldoptions.orderfeed.mach.v1.0.prioritycustomervolume", ftypes.UINT32, nil, nil, nil, "Number of Priority Customer contracts, when Origin = “ “ (Derived Order)")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.priority_quote_width = ProtoField.new("Priority Quote Width", "miax.emeraldoptions.orderfeed.mach.v1.0.priorityquotewidth", ftypes.DOUBLE, nil, nil, nil, "Maximum allowable width for a quote for this Option during regular trading in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.product_id = ProtoField.new("Product Id", "miax.emeraldoptions.orderfeed.mach.v1.0.productid", ftypes.UINT32, nil, nil, nil, "Emerald Product ID mapped to a given option. It is assigned per trading session and is valid for that session.")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_message = ProtoField.new("Refresh Message", "miax.emeraldoptions.orderfeed.mach.v1.0.refreshmessage", ftypes.STRING, nil, nil, nil, "A Refresh Request from the firm or a Refresh Response from the exchange")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_message_type = ProtoField.new("Refresh Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.refreshmessagetype", ftypes.STRING, nil, nil, nil, "Identifies the data set the firm is requesting a refresh of.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.remaining_volume_open = ProtoField.new("Remaining Volume Open", "miax.emeraldoptions.orderfeed.mach.v1.0.remainingvolumeopen", ftypes.UINT32, nil, nil, nil, "Number of contracts that are still open for trading at Emerald.")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_trading_session_id = ProtoField.new("Requested Trading Session Id", "miax.emeraldoptions.orderfeed.mach.v1.0.requestedtradingsessionid", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number: next sequence number the client wants to receive upon connection, or 0 to start receiving only new messages without any replay of old messages")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_session = ProtoField.new("Requested Session", "miax.emeraldoptions.orderfeed.mach.v1.0.requestedsession", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.emeraldoptions.orderfeed.mach.v1.0.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.reserved_10 = ProtoField.new("Reserved 10", "miax.emeraldoptions.orderfeed.mach.v1.0.reserved10", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.reserved_28 = ProtoField.new("Reserved 28", "miax.emeraldoptions.orderfeed.mach.v1.0.reserved28", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.reserved_32 = ProtoField.new("Reserved 32", "miax.emeraldoptions.orderfeed.mach.v1.0.reserved32", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.reserved_8 = ProtoField.new("Reserved 8", "miax.emeraldoptions.orderfeed.mach.v1.0.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.restricted_option = ProtoField.new("Restricted Option", "miax.emeraldoptions.orderfeed.mach.v1.0.restrictedoption", ftypes.STRING, nil, nil, nil, "Restricted Option value")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.emeraldoptions.orderfeed.mach.v1.0.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request a retransmission server to retransmit a range of packets")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.route_instruction = ProtoField.new("Route Instruction", "miax.emeraldoptions.orderfeed.mach.v1.0.routeinstruction", ftypes.STRING, nil, nil, nil, "Route instruction that came with the order.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.seconds_utc = ProtoField.new("Seconds", "miax.emeraldoptions.orderfeed.mach.v1.0.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.seconds = ProtoField.new("Seconds", "miax.emeraldoptions.orderfeed.mach.v1.0.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.security_symbol = ProtoField.new("Security Symbol", "miax.emeraldoptions.orderfeed.mach.v1.0.securitysymbol", ftypes.STRING, nil, nil, nil, "Option Security Symbol")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sequence_number = ProtoField.new("Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.sequencenumber", ftypes.UINT64, nil, nil, nil, "Original sequence number from the live feed.")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The SesM server uses Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data application message type carried over the SesM sequenced channel (matches the MACH UDP Message Type byte; Miax Emerald Options uses Ascii message codes)")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Server application can choose to use Sequenced data packets to send all messages that must be recoverable by the client in case of a connection loss")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Message type of the application message the sequenced data packet carries")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_packet_length = ProtoField.new("Sesm Packet Length", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmpacketlength", ftypes.UINT16, nil, nil, nil, "The length of rest of the packet")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_packet_type = ProtoField.new("Sesm Packet Type", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmpackettype", ftypes.STRING, nil, nil, nil, "SesM protocol packet type")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_version = ProtoField.new("Sesm Version", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmversion", ftypes.STRING, nil, nil, nil, "Protocol version")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_session_id = ProtoField.new("Sesm Session Id", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmsessionid", ftypes.UINT8, nil, nil, nil, "The session ID of the session that is now logged into")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_version = ProtoField.new("Sesm Version", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmversion", ftypes.STRING, nil, nil, nil, "1.1 (right padded with spaces)")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.session_id = ProtoField.new("Session Id", "miax.emeraldoptions.orderfeed.mach.v1.0.sessionid", ftypes.UINT32, nil, nil, nil, "Emerald assigned ID for the current trading session")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.session_number = ProtoField.new("Session Number", "miax.emeraldoptions.orderfeed.mach.v1.0.sessionnumber", ftypes.UINT8, nil, nil, nil, "The Session this packet was generated from")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.simple_or_complex_order = ProtoField.new("Simple Or Complex Order", "miax.emeraldoptions.orderfeed.mach.v1.0.simpleorcomplexorder", ftypes.STRING, nil, nil, nil, "Simple or Complex Order indicator")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.emeraldoptions.orderfeed.mach.v1.0.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.strategy_id = ProtoField.new("Strategy Id", "miax.emeraldoptions.orderfeed.mach.v1.0.strategyid", ftypes.UINT32, nil, nil, nil, "Emerald Strategy ID is assigned per trading day and is valid only for that day.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.strike_price = ProtoField.new("Strike Price", "miax.emeraldoptions.orderfeed.mach.v1.0.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Explicit strike price of the option. Refer to data types for field processing notes")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.emeraldoptions.orderfeed.mach.v1.0.synchronizationcomplete", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response a Login request packet from the client")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.system_status = ProtoField.new("System Status", "miax.emeraldoptions.orderfeed.mach.v1.0.systemstatus", ftypes.STRING, nil, nil, nil, "Current system status")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.test_packet = ProtoField.new("Test Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.testpacket", ftypes.STRING, nil, nil, nil, "Test packets are intended to provide human readable text that may aid in debugging problems")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.test_text = ProtoField.new("Test Text", "miax.emeraldoptions.orderfeed.mach.v1.0.testtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.time_in_force_tif = ProtoField.new("Time In Force Tif", "miax.emeraldoptions.orderfeed.mach.v1.0.timeinforcetif", ftypes.STRING, nil, nil, nil, "Specifies how long the order remains in effect.")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.trading_session_id = ProtoField.new("Trading Session Id", "miax.emeraldoptions.orderfeed.mach.v1.0.tradingsessionid", ftypes.UINT8, nil, nil, nil, "The current trading session ID of the corresponding Matching Engine")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.trading_status = ProtoField.new("Trading Status", "miax.emeraldoptions.orderfeed.mach.v1.0.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading Status value")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "miax.emeraldoptions.orderfeed.mach.v1.0.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Stock Symbol for the option.")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-lever protocol")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Market-data Refresh request/response discriminator carried over the SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "Each unsequenced data packet carries one unsequenced message from the higher-level protocol")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "miax.emeraldoptions.orderfeed.mach.v1.0.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Request or response type of the refresh message the unsequenced data packet carries")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.update_reason = ProtoField.new("Update Reason", "miax.emeraldoptions.orderfeed.mach.v1.0.updatereason", ftypes.STRING, nil, nil, nil, "Update Reason value")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.username = ProtoField.new("Username", "miax.emeraldoptions.orderfeed.mach.v1.0.username", ftypes.STRING, nil, nil, nil, "issued by MIAX during initial setup")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.username = ProtoField.new("Username", "miax.emeraldoptions.orderfeed.mach.v1.0.username", ftypes.STRING, nil, nil, nil, "Username issued by MIAX during initial setup")
 
 -- Miax EmeraldOptions OrderFeed Mach 1.0 Framing
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.mach_message = ProtoField.new("Mach Message", "miax.emeraldoptions.orderfeed.mach.v1.0.machmessage", ftypes.STRING)
@@ -134,23 +127,33 @@ omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_tcp_packet = ProtoField.
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.tcp_packet = ProtoField.new("Tcp Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.tcppacket", ftypes.STRING, nil, nil, nil, "SesM Packet")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.udp_packet = ProtoField.new("Udp Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.udppacket", ftypes.STRING)
 
+-- Miax EmeraldOptions OrderFeed 1.0 Session Messages
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.client_heartbeat = ProtoField.new("Client Heartbeat", "miax.emeraldoptions.orderfeed.mach.v1.0.clientheartbeat", ftypes.BYTES, nil, nil, nil, "The client should send a Client Heartbeat packet anytime more than 1 second passes where no data has been sent to the server")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_of_session = ProtoField.new("End Of Session", "miax.emeraldoptions.orderfeed.mach.v1.0.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.goodbye_packet = ProtoField.new("Goodbye Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.goodbyepacket", ftypes.STRING, nil, nil, nil, "The server may send a GoodBye packet to inform the client a reason for termination of the connection just before it terminates the connection")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.heartbeat = ProtoField.new("Heartbeat", "miax.emeraldoptions.orderfeed.mach.v1.0.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_request = ProtoField.new("Login Request", "miax.emeraldoptions.orderfeed.mach.v1.0.loginrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to allow the server to authenticate the client and to convey to the server the last sequenced packet that the client received")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_response = ProtoField.new("Login Response", "miax.emeraldoptions.orderfeed.mach.v1.0.loginresponse", ftypes.STRING, nil, nil, nil, "The SesM server sends a Login response packet in response to a Login request packet from the client")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_request = ProtoField.new("Logout Request", "miax.emeraldoptions.orderfeed.mach.v1.0.logoutrequest", ftypes.STRING, nil, nil, nil, "The client may send a Logout request packet to request the connection be terminated")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.retransmission_request = ProtoField.new("Retransmission Request", "miax.emeraldoptions.orderfeed.mach.v1.0.retransmissionrequest", ftypes.STRING, nil, nil, nil, "The SesM client uses this packet to request the server to retransmit a range of packets")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "miax.emeraldoptions.orderfeed.mach.v1.0.serverheartbeat", ftypes.BYTES, nil, nil, nil, "The server should send a Server Heartbeat packet anytime more than 1 second passes where no data has been sent to the client")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_end_of_session = ProtoField.new("Sesm End Of Session", "miax.emeraldoptions.orderfeed.mach.v1.0.sesmendofsession", ftypes.BYTES, nil, nil, nil, "The server will send an End of Session packet to denote that the current session is finished")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.start_of_session = ProtoField.new("Start Of Session", "miax.emeraldoptions.orderfeed.mach.v1.0.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.synchronization_complete = ProtoField.new("Synchronization Complete", "miax.emeraldoptions.orderfeed.mach.v1.0.synchronizationcomplete", ftypes.BYTES, nil, nil, nil, "The server sends a Synchronization complete packet when it is done replaying all the old packets and is ready to start sending new packets")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.test_packet = ProtoField.new("Test Packet", "miax.emeraldoptions.orderfeed.mach.v1.0.testpacket", ftypes.STRING, nil, nil, nil, "A Test packet can be sent by either side of a SesM connection at anytime; Test packets are intended to provide human readable text that may aid in debugging problems")
+
 -- Miax EmeraldOptions OrderFeed 1.0 Application Messages
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.complex_order_message = ProtoField.new("Complex Order Message", "miax.emeraldoptions.orderfeed.mach.v1.0.complexordermessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Emerald Options Complex Orders.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.complex_strategy_definition_update_message = ProtoField.new("Complex Strategy Definition Update Message", "miax.emeraldoptions.orderfeed.mach.v1.0.complexstrategydefinitionupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate stock option strategies traded on Emerald for the current session. The Strategy ID sent in this message is utilized by the Administrative Information Subscriber (AIS) Feed for Complex Liquidity Seeking Events, the Emerald - MIAX Order Feed (MOR) for Complex Order dissemination, the Complex Top of Market Feed (cToM) for Complex Trade and Top of Market dissemination and the Emerald -MIAX Express Interface (MEI) for Complex eQuotes.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_of_refresh_notification_message = ProtoField.new("End Of Refresh Notification Message", "miax.emeraldoptions.orderfeed.mach.v1.0.endofrefreshnotificationmessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Emerald over the MOR Retransmission Interface (SesM Unsequenced Data Packet) when the refresh response is complete.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.order_close_message = ProtoField.new("Order Close Message", "miax.emeraldoptions.orderfeed.mach.v1.0.orderclosemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Order Close for Emerald Options Simple and Complex Orders.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_request_message = ProtoField.new("Refresh Request Message", "miax.emeraldoptions.orderfeed.mach.v1.0.refreshrequestmessage", ftypes.STRING, nil, nil, nil, "Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh Message Type.")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.emeraldoptions.orderfeed.mach.v1.0.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Emerald over the MOR Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request. Note: MIAX Emerald PDF assigns Response Type \"R\" (uppercase) to this message, colliding with the Request Type \"R\" byte; lowercase \"r\" is used here to match the Pearl convention for case-distinct discrimination.")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_response_message = ProtoField.new("Refresh Response Message", "miax.emeraldoptions.orderfeed.mach.v1.0.refreshresponsemessage", ftypes.STRING, nil, nil, nil, "Sent by MIAX Emerald over the MOR Retransmission Interface (SesM Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh Request.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.simple_order_message = ProtoField.new("Simple Order Message", "miax.emeraldoptions.orderfeed.mach.v1.0.simpleordermessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate Emerald Options Simple Orders.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.simple_series_update_message = ProtoField.new("Simple Series Update Message", "miax.emeraldoptions.orderfeed.mach.v1.0.simpleseriesupdatemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate all Option series traded on Emerald for the current session.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.system_state_message = ProtoField.new("System State Message", "miax.emeraldoptions.orderfeed.mach.v1.0.systemstatemessage", ftypes.STRING, nil, nil, nil, "This message format is used to notify the firms of the state changes of the system. This is a notification that applies to each Underlying group. Firms can use notifications as triggers in their system to ensure electronic synchronization of systems.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.system_time_message = ProtoField.new("System Time Message", "miax.emeraldoptions.orderfeed.mach.v1.0.systemtimemessage", ftypes.STRING, nil, nil, nil, "This is the message format that will be used to disseminate the “seconds” part of the timestamp that is applicable to all messages that are sent in the current second.")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.underlying_trading_status_notification_message = ProtoField.new("Underlying Trading Status Notification Message", "miax.emeraldoptions.orderfeed.mach.v1.0.underlyingtradingstatusnotificationmessage", ftypes.STRING, nil, nil, nil, "This message format will be used to notify firms of changes to the trading status of all the options of an underlying.")
-
--- Miax EmeraldOptions OrderFeed 1.0 Session Messages
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_of_session = ProtoField.new("End Of Session", "miax.emeraldoptions.orderfeed.mach.v1.0.endofsession", ftypes.BYTES, nil, nil, nil, "Mach end of session")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.heartbeat = ProtoField.new("Heartbeat", "miax.emeraldoptions.orderfeed.mach.v1.0.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet")
-omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.start_of_session = ProtoField.new("Start Of Session", "miax.emeraldoptions.orderfeed.mach.v1.0.startofsession", ftypes.BYTES, nil, nil, nil, "Mach Start of session")
 
 -- Miax EmeraldOptions OrderFeed Mach 1.0 Generated Fields
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.leg_definition_index = ProtoField.new("Leg Definition Index", "miax.emeraldoptions.orderfeed.mach.v1.0.legdefinitionindex", ftypes.UINT16)
@@ -189,6 +192,7 @@ local show = {}
 -- Miax EmeraldOptions OrderFeed Mach 1.0 Element Dissection Options
 show.structs = true
 show.application_messages = true
+show.session_messages = true
 show.repeating_groups = true
 show.headers = true
 show.padding = false
@@ -197,6 +201,7 @@ show.indexes = true
 -- Register Miax EmeraldOptions OrderFeed Mach 1.0 Show Options
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
@@ -219,6 +224,9 @@ function omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs_changed()
   end
   if show.repeating_groups ~= omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_repeating_groups then
     show.repeating_groups = omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_repeating_groups
+  end
+  if show.session_messages ~= omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_session_messages then
+    show.session_messages = omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_session_messages
   end
   if show.structs ~= omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_structs then
     show.structs = omi_miax_emeraldoptions_orderfeed_mach_v1_0.prefs.show_structs
@@ -368,7 +376,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.active_on_emerald.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Application Protocol: Miax Application Protocol
+-- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_emeraldoptions_orderfeed_mach_v1_0.application_protocol = {}
 
@@ -490,7 +498,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.closing_time.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Computer Id: issued by MIAX Emerald Options Exchange during initial setup
+-- Computer Id: ID issued by MIAX during initial setup
 
 miax_emeraldoptions_orderfeed_mach_v1_0.computer_id = {}
 
@@ -706,7 +714,41 @@ miax_emeraldoptions_orderfeed_mach_v1_0.expiration_date.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Highest Sequence Number: the highest sequence number that the server currently has for the client
+-- Goodbye Reason: Reason
+
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason = {}
+
+-- Size: Goodbye Reason
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.parse = TvbRange.string
+
+-- Display: Goodbye Reason
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.labels = {
+  ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
+  ["L"] = "Goodbye Reason: Timed Out Waiting For Login Packet (L)",
+  ["A"] = "Goodbye Reason: Application Terminating Connection (A)",
+}
+
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.display = function(value)
+  return miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.labels[value] or "Goodbye Reason: Unknown("..value..")"
+end
+
+-- Dissect: Goodbye Reason
+miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.dissect = function(buffer, offset, packet, parent)
+  local length = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.size
+  local range = buffer(offset, length)
+  local value = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.parse(range)
+  local display = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.goodbye_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_emeraldoptions_orderfeed_mach_v1_0.highest_sequence_number = {}
 
@@ -844,16 +886,13 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_status.parse = TvbRange.string
 -- Display: Login Status
 miax_emeraldoptions_orderfeed_mach_v1_0.login_status.display = function(value)
   if value == " " then
-    return "Login Status: Successful (<whitespace>)"
-  end
-  if value == "S" then
-    return "Login Status: Invalid Trading Session Requested (S)"
-  end
-  if value == "U" then
-    return "Login Status: No Active Trading Session Exists (U)"
+    return "Login Status: Login Successful (<whitespace>)"
   end
   if value == "X" then
     return "Login Status: Rejected (X)"
+  end
+  if value == "S" then
+    return "Login Status: Requested Session Is Not Available (S)"
   end
   if value == "N" then
     return "Login Status: Invalid Start Sequence Number Requested (N)"
@@ -884,7 +923,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_status.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Logout Reason: Logout Request Reason
+-- Logout Reason: Reason
 
 miax_emeraldoptions_orderfeed_mach_v1_0.logout_reason = {}
 
@@ -900,10 +939,10 @@ miax_emeraldoptions_orderfeed_mach_v1_0.logout_reason.display = function(value)
     return "Logout Reason: Graceful Logout (<whitespace>)"
   end
   if value == "B" then
-    return "Logout Reason: Bad Packet (B)"
+    return "Logout Reason: Bad Sesm Packet (B)"
   end
   if value == "L" then
-    return "Logout Reason: Timed Out (L)"
+    return "Logout Reason: Timed Out Waiting For Login Packet (L)"
   end
   if value == "A" then
     return "Logout Reason: Application Terminating Connection (A)"
@@ -925,7 +964,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.logout_reason.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Logout Text: Free form human readable text
+-- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
+-- above
 
 miax_emeraldoptions_orderfeed_mach_v1_0.logout_text = {}
 
@@ -974,34 +1014,6 @@ miax_emeraldoptions_orderfeed_mach_v1_0.long_term_option.dissect = function(buff
   local display = miax_emeraldoptions_orderfeed_mach_v1_0.long_term_option.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.long_term_option, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Matching Engine Id: Matching Engine that originated the packet
-
-miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id = {}
-
--- Size: Matching Engine Id
-miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.size = 1
-
--- Parse: Matching Engine Id
-miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.parse = TvbRange.uint
-
--- Display: Matching Engine Id
-miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.display = function(value)
-  return "Matching Engine Id: "..value
-end
-
--- Dissect: Matching Engine Id
-miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.size
-  local range = buffer(offset, length)
-  local value = miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.parse(range)
-  local display = miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.matching_engine_id, range, value, display)
 
   return offset + length, value
 end
@@ -1122,34 +1134,6 @@ miax_emeraldoptions_orderfeed_mach_v1_0.number_of_legs.dissect = function(buffer
   local display = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.number_of_legs, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Number Of Matching Engines: Count of all Matching Engines for the exchange
-
-miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines = {}
-
--- Size: Number Of Matching Engines
-miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.size = 1
-
--- Parse: Number Of Matching Engines
-miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.parse = TvbRange.uint
-
--- Display: Number Of Matching Engines
-miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.display = function(value)
-  return "Number Of Matching Engines: "..value
-end
-
--- Dissect: Number Of Matching Engines
-miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
-  local length = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.size
-  local range = buffer(offset, length)
-  local value = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.parse(range)
-  local display = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.number_of_matching_engines, range, value, display)
 
   return offset + length, value
 end
@@ -1730,7 +1714,9 @@ miax_emeraldoptions_orderfeed_mach_v1_0.remaining_volume_open.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Requested Sequence Number: Specifies client requested sequence number
+-- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
+-- client wants to receive upon connection, or 0 to start receiving only new messages without any
+-- replay of old messages
 
 miax_emeraldoptions_orderfeed_mach_v1_0.requested_sequence_number = {}
 
@@ -1758,30 +1744,30 @@ miax_emeraldoptions_orderfeed_mach_v1_0.requested_sequence_number.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
--- log into the currently active session
+-- Requested Session: Specifies the session the client would like to log into, or zero to log into
+-- the currently active session
 
-miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id = {}
+miax_emeraldoptions_orderfeed_mach_v1_0.requested_session = {}
 
--- Size: Requested Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.size = 1
+-- Size: Requested Session
+miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.size = 1
 
--- Parse: Requested Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.parse = TvbRange.uint
+-- Parse: Requested Session
+miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.parse = TvbRange.uint
 
--- Display: Requested Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.display = function(value)
-  return "Requested Trading Session Id: "..value
+-- Display: Requested Session
+miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.display = function(value)
+  return "Requested Session: "..value
 end
 
--- Dissect: Requested Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.size
+-- Dissect: Requested Session
+miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.dissect = function(buffer, offset, packet, parent)
+  local length = miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.size
   local range = buffer(offset, length)
-  local value = miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.parse(range)
-  local display = miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.display(value, buffer, offset, packet, parent)
+  local value = miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.parse(range)
+  local display = miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.display(value, buffer, offset, packet, parent)
 
-  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_trading_session_id, range, value, display)
+  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.requested_session, range, value, display)
 
   return offset + length, value
 end
@@ -2088,8 +2074,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.sequence_number.dissect = function(buffe
 end
 
 -----------------------------------------------------------------------
--- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
--- channel (matches the MACH UDP Message Type byte; Miax Emerald Options uses Ascii message codes)
+-- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_message_type = {}
 
@@ -2157,15 +2142,15 @@ miax_emeraldoptions_orderfeed_mach_v1_0.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_emeraldoptions_orderfeed_mach_v1_0.sesm_packet_type.labels = {
-  ["s"] = "Sesm Packet Type: Sequenced Data Packet (s)",
+  ["S"] = "Sesm Packet Type: Sequenced Data Packet (S)",
   ["U"] = "Sesm Packet Type: Unsequenced Data Packet (U)",
-  ["l"] = "Sesm Packet Type: Login Request (l)",
-  ["r"] = "Sesm Packet Type: Login Response (r)",
-  ["c"] = "Sesm Packet Type: Synchronization Complete (c)",
-  ["a"] = "Sesm Packet Type: Retransmission Request (a)",
+  ["L"] = "Sesm Packet Type: Login Request (L)",
+  ["R"] = "Sesm Packet Type: Login Response (R)",
+  ["C"] = "Sesm Packet Type: Synchronization Complete (C)",
+  ["A"] = "Sesm Packet Type: Retransmission Request (A)",
   ["X"] = "Sesm Packet Type: Logout Request (X)",
   ["G"] = "Sesm Packet Type: Goodbye Packet (G)",
-  ["u"] = "Sesm Packet Type: Trading Session Update (u)",
+  ["E"] = "Sesm Packet Type: End Of Session (E)",
   ["0"] = "Sesm Packet Type: Server Heartbeat (0)",
   ["1"] = "Sesm Packet Type: Client Heartbeat (1)",
   ["T"] = "Sesm Packet Type: Test Packet (T)",
@@ -2188,7 +2173,35 @@ miax_emeraldoptions_orderfeed_mach_v1_0.sesm_packet_type.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Sesm Version: Protocol version
+-- Sesm Session Id: The session ID of the session that is now logged into
+
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id = {}
+
+-- Size: Sesm Session Id
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.size = 1
+
+-- Parse: Sesm Session Id
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.parse = TvbRange.uint
+
+-- Display: Sesm Session Id
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.display = function(value)
+  return "Sesm Session Id: "..value
+end
+
+-- Dissect: Sesm Session Id
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.dissect = function(buffer, offset, packet, parent)
+  local length = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.size
+  local range = buffer(offset, length)
+  local value = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.parse(range)
+  local display = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.sesm_session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sesm Version: 1.1 (right padded with spaces)
 
 miax_emeraldoptions_orderfeed_mach_v1_0.sesm_version = {}
 
@@ -2484,34 +2497,6 @@ miax_emeraldoptions_orderfeed_mach_v1_0.time_in_force_tif.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Trading Session Id: The current trading session ID of the corresponding Matching Engine
-
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id = {}
-
--- Size: Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.size = 1
-
--- Parse: Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.parse = TvbRange.uint
-
--- Display: Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.display = function(value)
-  return "Trading Session Id: "..value
-end
-
--- Dissect: Trading Session Id
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
-  local length = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.size
-  local range = buffer(offset, length)
-  local value = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.parse(range)
-  local display = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.trading_session_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_emeraldoptions_orderfeed_mach_v1_0.trading_status = {}
@@ -2571,8 +2556,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.underlying_symbol.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
--- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
+-- Unsequenced Message Type: Request or response type of the refresh message the unsequenced data
+-- packet carries
 
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message_type = {}
 
@@ -2584,9 +2569,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message_type.parse = TvbRang
 
 -- Display: Unsequenced Message Type
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message_type.labels = {
-  ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
-  ["r"] = "Unsequenced Message Type: Refresh Response Message (r)",
   ["E"] = "Unsequenced Message Type: End Of Refresh Notification Message (E)",
+  ["R"] = "Unsequenced Message Type: Refresh (R)",
 }
 
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message_type.display = function(value)
@@ -2639,7 +2623,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.update_reason.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- Username: issued by MIAX during initial setup
+-- Username: Username issued by MIAX during initial setup
 
 miax_emeraldoptions_orderfeed_mach_v1_0.username = {}
 
@@ -2719,8 +2703,8 @@ end
 -----------------------------------------------------------------------
 
 -----------------------------------------------------------------------
--- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
--- problems
+-- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
+-- packets are intended to provide human readable text that may aid in debugging problems
 
 miax_emeraldoptions_orderfeed_mach_v1_0.test_packet = {}
 
@@ -2758,7 +2742,7 @@ end
 
 -- Dissect: Test Packet
 miax_emeraldoptions_orderfeed_mach_v1_0.test_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.test_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.test_packet.fields(buffer, offset, packet, parent)
@@ -2775,8 +2759,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.test_packet.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
--- passes where no data has been sent to the client
+-- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
+-- passes where no data has been sent to the server
 
 miax_emeraldoptions_orderfeed_mach_v1_0.client_heartbeat = {}
 
@@ -2795,7 +2779,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.client_heartbeat.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
+-- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
 miax_emeraldoptions_orderfeed_mach_v1_0.server_heartbeat = {}
@@ -2815,20 +2799,20 @@ miax_emeraldoptions_orderfeed_mach_v1_0.server_heartbeat.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
+-- Sesm End Of Session: The server will send an End of Session packet to denote that the current
 -- session is finished
 
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_update = {}
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_end_of_session = {}
 
--- Display: Trading Session Update
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_update.display = function(packet, parent, length)
-  return "Trading Session Update"
+-- Display: Sesm End Of Session
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_end_of_session.display = function(packet, parent, length)
+  return "Sesm End Of Session"
 end
 
 
--- Dissect: Trading Session Update
-miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_update.dissect = function(buffer, offset, packet, parent)
-  local display = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_update.display(packet, parent, 0)
+-- Dissect: Sesm End Of Session
+miax_emeraldoptions_orderfeed_mach_v1_0.sesm_end_of_session.dissect = function(buffer, offset, packet, parent)
+  local display = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_end_of_session.display(packet, parent, 0)
   packet.cols.info = display
 
   return offset
@@ -2844,7 +2828,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet = {}
 miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet.size = function(buffer, offset)
   local index = 0
 
-  index = index + miax_emeraldoptions_orderfeed_mach_v1_0.logout_reason.size
+  index = index + miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.size
 
   -- Parse runtime size of: Logout Text
   local sesm_packet_length = buffer(offset + index - 4, 2):le_uint()
@@ -2862,8 +2846,8 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Logout Reason: 1 Byte Ascii String Enum with 4 values
-  index, logout_reason = miax_emeraldoptions_orderfeed_mach_v1_0.logout_reason.dissect(buffer, index, packet, parent)
+  -- Goodbye Reason: 1 Byte Ascii String Enum with 3 values
+  index, goodbye_reason = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_reason.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Sesm Packet Length
   local sesm_packet_length = buffer(offset - 3, 2):le_uint()
@@ -2879,7 +2863,7 @@ end
 
 -- Dissect: Goodbye Packet
 miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.goodbye_packet, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet.fields(buffer, offset, packet, parent)
@@ -2940,7 +2924,7 @@ end
 
 -- Dissect: Logout Request
 miax_emeraldoptions_orderfeed_mach_v1_0.logout_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.logout_request, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.logout_request.fields(buffer, offset, packet, parent)
@@ -2957,8 +2941,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.logout_request.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Retransmission Request: The SesM client uses this packet to request a retransmission server to
--- retransmit a range of packets
+-- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
+-- range of packets
 
 miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request = {}
 
@@ -2987,7 +2971,7 @@ end
 
 -- Dissect: Retransmission Request
 miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.retransmission_request, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request.fields(buffer, offset, packet, parent)
@@ -3004,59 +2988,35 @@ miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Synchronization Complete: The SesM server sends a Login response packet in response a Login
--- request packet from the client
+-- Synchronization Complete: The server sends a Synchronization complete packet when it is done
+-- replaying all the old packets and is ready to start sending new packets
 
 miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete = {}
 
--- Size: Synchronization Complete
-miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.size =
-  miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.size
-
 -- Display: Synchronization Complete
 miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.display = function(packet, parent, length)
-  return ""
+  return "Synchronization Complete"
 end
 
--- Dissect Fields: Synchronization Complete
-miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  return index
-end
 
 -- Dissect: Synchronization Complete
 miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.synchronization_complete, buffer(offset, 0))
-    local index = miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.display(packet, parent, length)
-    tree.append_text(parent, display)
+  local display = miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.display(packet, parent, 0)
+  packet.cols.info = display
 
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.fields(buffer, offset, packet, parent)
-  end
+  return offset
 end
 
 -----------------------------------------------------------------------
--- Login Response: The SesM server sends a Login response packet in response a Login request packet
--- from the client
+-- Login Response: The SesM server sends a Login response packet in response to a Login request
+-- packet from the client
 
 miax_emeraldoptions_orderfeed_mach_v1_0.login_response = {}
 
 -- Size: Login Response
 miax_emeraldoptions_orderfeed_mach_v1_0.login_response.size =
-  miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.size + 
   miax_emeraldoptions_orderfeed_mach_v1_0.login_status.size + 
-  miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.size + 
+  miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.size + 
   miax_emeraldoptions_orderfeed_mach_v1_0.highest_sequence_number.size
 
 -- Display: Login Response
@@ -3068,14 +3028,11 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_0.login_response.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Number Of Matching Engines: 1 Byte Unsigned Fixed Width Integer
-  index, number_of_matching_engines = miax_emeraldoptions_orderfeed_mach_v1_0.number_of_matching_engines.dissect(buffer, index, packet, parent)
-
-  -- Login Status: 1 Byte Ascii String Enum with 8 values
+  -- Login Status: 1 Byte Ascii String Enum with 7 values
   index, login_status = miax_emeraldoptions_orderfeed_mach_v1_0.login_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, trading_session_id = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_id.dissect(buffer, index, packet, parent)
+  -- Sesm Session Id: 1 Byte Unsigned Fixed Width Integer
+  index, sesm_session_id = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_session_id.dissect(buffer, index, packet, parent)
 
   -- Highest Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, highest_sequence_number = miax_emeraldoptions_orderfeed_mach_v1_0.highest_sequence_number.dissect(buffer, index, packet, parent)
@@ -3085,7 +3042,7 @@ end
 
 -- Dissect: Login Response
 miax_emeraldoptions_orderfeed_mach_v1_0.login_response.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_response, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.login_response.fields(buffer, offset, packet, parent)
@@ -3102,8 +3059,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_response.dissect = function(buffer
 end
 
 -----------------------------------------------------------------------
--- Login Request: The SesM client must send a Login request packet immediately upon establishing a
--- new TCP/IP socket connection to the server
+-- Login Request: The SesM client uses this packet to allow the server to authenticate the client
+-- and to convey to the server the last sequenced packet that the client received
 
 miax_emeraldoptions_orderfeed_mach_v1_0.login_request = {}
 
@@ -3113,7 +3070,7 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_request.size =
   miax_emeraldoptions_orderfeed_mach_v1_0.username.size + 
   miax_emeraldoptions_orderfeed_mach_v1_0.computer_id.size + 
   miax_emeraldoptions_orderfeed_mach_v1_0.application_protocol.size + 
-  miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.size + 
+  miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.size + 
   miax_emeraldoptions_orderfeed_mach_v1_0.requested_sequence_number.size
 
 -- Display: Login Request
@@ -3137,8 +3094,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_request.fields = function(buffer, 
   -- Application Protocol: 8 Byte Ascii String
   index, application_protocol = miax_emeraldoptions_orderfeed_mach_v1_0.application_protocol.dissect(buffer, index, packet, parent)
 
-  -- Requested Trading Session Id: 1 Byte Unsigned Fixed Width Integer
-  index, requested_trading_session_id = miax_emeraldoptions_orderfeed_mach_v1_0.requested_trading_session_id.dissect(buffer, index, packet, parent)
+  -- Requested Session: 1 Byte Unsigned Fixed Width Integer
+  index, requested_session = miax_emeraldoptions_orderfeed_mach_v1_0.requested_session.dissect(buffer, index, packet, parent)
 
   -- Requested Sequence Number: 8 Byte Unsigned Fixed Width Integer
   index, requested_sequence_number = miax_emeraldoptions_orderfeed_mach_v1_0.requested_sequence_number.dissect(buffer, index, packet, parent)
@@ -3148,7 +3105,7 @@ end
 
 -- Dissect: Login Request
 miax_emeraldoptions_orderfeed_mach_v1_0.login_request.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.login_request, buffer(offset, 0))
     local index = miax_emeraldoptions_orderfeed_mach_v1_0.login_request.fields(buffer, offset, packet, parent)
@@ -3165,22 +3122,23 @@ miax_emeraldoptions_orderfeed_mach_v1_0.login_request.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- End Of Refresh Notification Message: Sent by MIAX Emerald over the MOR Retransmission Interface
--- (SesM Unsequenced Data Packet) when the refresh response is complete.
+-- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
+-- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
+-- Message Type.
 
-miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message = {}
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message = {}
 
--- Size: End Of Refresh Notification Message
-miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.size =
+-- Size: Refresh Request Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.size =
   miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message_type.size
 
--- Display: End Of Refresh Notification Message
-miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.display = function(packet, parent, length)
+-- Display: Refresh Request Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: End Of Refresh Notification Message
-miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Request Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -3189,21 +3147,21 @@ miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fiel
   return index
 end
 
--- Dissect: End Of Refresh Notification Message
-miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Refresh Request Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_of_refresh_notification_message, buffer(offset, 0))
-    local index = miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_request_message, buffer(offset, 0))
+    local index = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.display(packet, parent, length)
+    local display = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
+    return miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3991,9 +3949,7 @@ end
 -----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Emerald over the MOR Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
--- Request. Note: MIAX Emerald PDF assigns Response Type "R" (uppercase) to this message, colliding
--- with the Request Type "R" byte; lowercase "r" is used here to match the Pearl convention for
--- case-distinct discrimination.
+-- Request.
 
 miax_emeraldoptions_orderfeed_mach_v1_0.refresh_response_message = {}
 
@@ -4053,23 +4009,97 @@ miax_emeraldoptions_orderfeed_mach_v1_0.refresh_response_message.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
--- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
--- Message Type.
+-- Refresh Data: Branch
 
-miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message = {}
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_data = {}
 
--- Size: Refresh Request Message
-miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.size =
-  miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message_type.size
+-- Dissect: Refresh Data
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_data.dissect = function(buffer, offset, packet, parent, sesm_packet_length)
+  -- Dissect Refresh Response Message
+  if sesm_packet_length > 3 then
+    return miax_emeraldoptions_orderfeed_mach_v1_0.refresh_response_message.dissect(buffer, offset, packet, parent)
+  end
+  -- Dissect Refresh Request Message
+  if sesm_packet_length == 3 then
+    return miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.dissect(buffer, offset, packet, parent)
+  end
 
--- Display: Refresh Request Message
-miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.display = function(packet, parent, length)
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Refresh Message: A Refresh Request from the firm or a Refresh Response from the exchange
+
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message = {}
+
+-- Calculate size of: Refresh Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.size = function(buffer, offset)
+  local index = 0
+
+  -- Calculate runtime size of Refresh Data field
+  local refresh_data_offset = offset + index
+  local refresh_data_type = buffer(refresh_data_offset - 4, 2):le_uint()
+  index = index + miax_emeraldoptions_orderfeed_mach_v1_0.refresh_data.size(buffer, refresh_data_offset, refresh_data_type)
+
+  return index
+end
+
+-- Display: Refresh Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Refresh Request Message
-miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Refresh Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Dependency element: Sesm Packet Length
+  local sesm_packet_length = buffer(offset - 4, 2):le_uint()
+
+  -- Refresh Data: Runtime Type with 2 branches
+  index = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_data.dissect(buffer, index, packet, parent, sesm_packet_length)
+
+  return index
+end
+
+-- Dissect: Refresh Message
+miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_message, buffer(offset, 0))
+    local index = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    if length == 0 then
+      parent:set_hidden(true)
+    end
+    local display = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- End Of Refresh Notification Message: Sent by MIAX Emerald over the MOR Retransmission Interface
+-- (SesM Unsequenced Data Packet) when the refresh response is complete.
+
+miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message = {}
+
+-- Size: End Of Refresh Notification Message
+miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.size =
+  miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message_type.size
+
+-- Display: End Of Refresh Notification Message
+miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Refresh Notification Message
+miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Refresh Message Type: Alphanumeric
@@ -4078,21 +4108,21 @@ miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields = functio
   return index
 end
 
--- Dissect: Refresh Request Message
-miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: End Of Refresh Notification Message
+miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.refresh_request_message, buffer(offset, 0))
-    local index = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields(buffer, offset, packet, parent)
+    parent = tree.add(parent, omi_miax_emeraldoptions_orderfeed_mach_v1_0.fields.end_of_refresh_notification_message, buffer(offset, 0))
+    local index = miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.display(packet, parent, length)
+    local display = miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.fields(buffer, offset, packet, parent)
+    return miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4103,9 +4133,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message = {}
 
 -- Dispatch: Unsequenced Message
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message.dispatch = {
-  ["R"] = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_request_message.dissect,
-  ["r"] = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_response_message.dissect,
   ["E"] = miax_emeraldoptions_orderfeed_mach_v1_0.end_of_refresh_notification_message.dissect,
+  ["R"] = miax_emeraldoptions_orderfeed_mach_v1_0.refresh_message.dissect,
 }
 
 -- Dissect: Unsequenced Message
@@ -4120,7 +4149,7 @@ end
 
 -----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
--- higher-lever protocol
+-- higher-level protocol
 
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_data_packet = {}
 
@@ -4143,10 +4172,10 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_data_packet.fields = function(buffer, offset, packet, parent, size_of_unsequenced_data_packet)
   local index = offset
 
-  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 3 values
+  -- Unsequenced Message Type: 1 Byte Ascii String Enum with 2 values
   index, unsequenced_message_type = miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message_type.dissect(buffer, index, packet, parent)
 
-  -- Unsequenced Message: Runtime Type with 3 branches
+  -- Unsequenced Message: Runtime Type with 2 branches
   index = miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_message.dissect(buffer, index, packet, parent, unsequenced_message_type)
 
   return index
@@ -4175,8 +4204,8 @@ miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_data_packet.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
--- be recoverable by the client in case of a connection loss
+-- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
+-- all messages that must be recoverable by the client in case of a connection loss
 
 miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_data_packet = {}
 
@@ -4201,9 +4230,6 @@ miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_data_packet.fields = function(
 
   -- Sequence Number: BinaryU
   index, sequence_number = miax_emeraldoptions_orderfeed_mach_v1_0.sequence_number.dissect(buffer, index, packet, parent)
-
-  -- Matching Engine Id: 1 Byte Unsigned Fixed Width Integer
-  index, matching_engine_id = miax_emeraldoptions_orderfeed_mach_v1_0.matching_engine_id.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String
   index, sequenced_message_type = miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_message_type.dissect(buffer, index, packet, parent)
@@ -4243,15 +4269,15 @@ miax_emeraldoptions_orderfeed_mach_v1_0.sesm_payload = {}
 
 -- Dispatch: Sesm Payload
 miax_emeraldoptions_orderfeed_mach_v1_0.sesm_payload.dispatch = {
-  ["s"] = miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_data_packet.dissect,
+  ["S"] = miax_emeraldoptions_orderfeed_mach_v1_0.sequenced_data_packet.dissect,
   ["U"] = miax_emeraldoptions_orderfeed_mach_v1_0.unsequenced_data_packet.dissect,
-  ["l"] = miax_emeraldoptions_orderfeed_mach_v1_0.login_request.dissect,
-  ["r"] = miax_emeraldoptions_orderfeed_mach_v1_0.login_response.dissect,
-  ["c"] = miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.dissect,
-  ["a"] = miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request.dissect,
+  ["L"] = miax_emeraldoptions_orderfeed_mach_v1_0.login_request.dissect,
+  ["R"] = miax_emeraldoptions_orderfeed_mach_v1_0.login_response.dissect,
+  ["C"] = miax_emeraldoptions_orderfeed_mach_v1_0.synchronization_complete.dissect,
+  ["A"] = miax_emeraldoptions_orderfeed_mach_v1_0.retransmission_request.dissect,
   ["X"] = miax_emeraldoptions_orderfeed_mach_v1_0.logout_request.dissect,
   ["G"] = miax_emeraldoptions_orderfeed_mach_v1_0.goodbye_packet.dissect,
-  ["u"] = miax_emeraldoptions_orderfeed_mach_v1_0.trading_session_update.dissect,
+  ["E"] = miax_emeraldoptions_orderfeed_mach_v1_0.sesm_end_of_session.dissect,
   ["0"] = miax_emeraldoptions_orderfeed_mach_v1_0.server_heartbeat.dissect,
   ["1"] = miax_emeraldoptions_orderfeed_mach_v1_0.client_heartbeat.dissect,
   ["T"] = miax_emeraldoptions_orderfeed_mach_v1_0.test_packet.dissect,
