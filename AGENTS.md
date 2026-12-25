@@ -4,7 +4,7 @@
 
 Source generated Lua dissectors for common binary exchange protocols, market data and order entry, read by Wireshark and held one directory deep as Organization/Protocol/Version.
 
-For every organization and protocol published here: [ReadMe](ReadMe.md "Omi Lua Wireshark Dissectors ReadMe")
+For every organization and protocol published here: [ReadMe](README.md "Omi Lua Wireshark Dissectors ReadMe")
 
 ## Helping Users
 

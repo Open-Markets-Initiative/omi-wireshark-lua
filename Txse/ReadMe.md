@@ -17,7 +17,8 @@
 
 | Division | [Protocol][Omi.Txse.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Txse.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [TxseEquities][TxseEquities.Exchange] | [Seed][Txse.TxseEquities.Seed] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Seed.Rake.v1.0.Dissector] | 6/12/2026 | 12606 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][Txse.TxseEquities.Seed.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Seed.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Seed][Txse.TxseEquities.Seed] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Seed.Rake.v1.0.Dissector] | 6/12/2026 | 12606 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Txse.TxseEquities.Seed.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Seed.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Seed][Txse.TxseEquities.Seed] | [Rake][Omi.Encoding.Rake] | [1.5][Txse.TxseEquities.Seed.Rake.v1.5.Dissector] | 12/9/2026 | 13100 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Seed.Rake.v1.5.Url] - [pdf][Txse.TxseEquities.Seed.Rake.v1.5.Pdf] |
 
 
 ### Protocols
@@ -44,7 +45,7 @@
 [Omi.Glossary.Testing.Beta]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Glossary/Testing.md "Testing Status: Protocol has not been tested and structure is speculative"
 [Omi.Glossary.Testing.Untested]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Glossary/Testing.md "Testing Status: Protocol has not been tested on live data"
 [Omi.Glossary.Testing.Unavailable]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Glossary/Testing.md "Testing Status: Protocol does not state a testing status"
-[Omi.Encoding.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/ReadMe.md "Encoding Directory"
+[Omi.Encoding.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/README.md "Encoding Directory"
 [Omi.Txse.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Txse/Protocols "Txse Protocol Directory"
 [Omi.Txse.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Txse/Specifications "Txse Specifications Directory"
 [Omi.Encoding.Rake]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Rake.md "Rake Encoding"
@@ -77,3 +78,6 @@
 [Txse.TxseEquities.Seed.Rake.v1.0.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Seed/Txse_TxseEquities_Seed_Rake_v1_0_Dissector.lua "Txse TxseEquities Seed Rake v1.0 Wireshark Dissector"
 [Txse.TxseEquities.Seed.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Seed.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Seed/Txse.TxseEquities.OrderEntry.Seed.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
+[Txse.TxseEquities.Seed.Rake.v1.5.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Seed/Txse_TxseEquities_Seed_Rake_v1_5_Dissector.lua "Txse TxseEquities Seed Rake v1.5 Wireshark Dissector"
+[Txse.TxseEquities.Seed.Rake.v1.5.Url]: https://www.txse.com "Texas Stock Exchange 1.5 Url"
+[Txse.TxseEquities.Seed.Rake.v1.5.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Seed/Txse.TxseEquities.OrderEntry.Seed.v1.5.pdf "Texas Stock Exchange 1.5 Pdf"
