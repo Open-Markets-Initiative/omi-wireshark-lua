@@ -15,6 +15,7 @@
 | [Protocol][Omi.BlueOceanAts.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.BlueOceanAts.Specifications] |
 | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [MemoirDepthFeed][BlueOceanAts.BlueEquities.MemoirDepthFeed] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Dissector] | 9/1/2025 | 2537 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Pdf] |
+| [MemoirDepthSequenced][BlueOceanAts.BlueEquities.MemoirDepthSequenced] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Dissector] | 12/26/2026 | 2485 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Pdf] |
 | [MemoirLastSale][BlueOceanAts.BlueEquities.MemoirLastSale] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Dissector] | 1/1/2024 | 2715 | [Active][Omi.Glossary.Deployment.Active] | [Verified][Omi.Glossary.Testing.Verified] | [url][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Pdf] |
 | [MemoirTopOfBook][BlueOceanAts.BlueEquities.MemoirTopOfBook] | [Sbe][Omi.Encoding.Sbe] | [1.3][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Dissector] | 1/1/2024 | 2313 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Url] - [url][BlueOceanAts.BlueEquities.MemoirTopOfBook.Sbe.v1.3.Pdf] |
 
@@ -51,6 +52,7 @@
 [BlueEquities.Ats]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/BlueOceanAts/Protocols/BlueEquities "BlueOceanAts BlueEquities"
 [BlueOceanAts.BlueEquities.Memo]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/Memo.md "Members Orders"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirDepthFeed.md "Member Order Information Record Depth Feed"
+[BlueOceanAts.BlueEquities.MemoirDepthSequenced]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirDepthSequenced.md "MemoirDepthSequenced"
 [BlueOceanAts.BlueEquities.MemoirLastSale]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirLastSale.md "Member Order Information Record Last Sale"
 [BlueOceanAts.BlueEquities.MemoirTopOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/BlueEquities/MemoirTopOfBook.md "Member Order Information Record Top Of Book"
 [BlueOceanAts.CommonHeader]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/BlueOceanAts/Protocols/CommonHeader.md "Common Header"
@@ -62,6 +64,9 @@
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/BlueOceanAts/MemoirDepthFeed/BlueOceanAts_BlueEquities_MemoirDepthFeed_Sbe_v1_3_Dissector.lua "BlueOceanAts MemoirDepthFeed Sbe v1.3 Wireshark Dissector"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.3 Url"
 [BlueOceanAts.BlueEquities.MemoirDepthFeed.Sbe.v1.3.Pdf]: https://hubs.ly/Q033Fg3k0 "Blue Ocean Technologies 1.3 Pdf"
+[BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/BlueOceanAts/MemoirDepthSequenced/BlueOceanAts_BlueEquities_MemoirDepthSequenced_Sbe_v1_3_Dissector.lua "BlueOceanAts MemoirDepthSequenced Sbe v1.3 Wireshark Dissector"
+[BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.3 Url"
+[BlueOceanAts.BlueEquities.MemoirDepthSequenced.Sbe.v1.3.Pdf]: https://hubs.ly/Q033Fg3k0 "Blue Ocean Technologies 1.3 Pdf"
 [BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/BlueOceanAts/MemoirLastSale/BlueOceanAts_BlueEquities_MemoirLastSale_Sbe_v1_3_Dissector.lua "BlueOceanAts MemoirLastSale Sbe v1.3 Wireshark Dissector"
 [BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Url]: https://blueocean-tech.io/trading-updates "Blue Ocean Technologies 1.3 Url"
 [BlueOceanAts.BlueEquities.MemoirLastSale.Sbe.v1.3.Pdf]: https://hubs.ly/Q02xwhM50 "Blue Ocean Technologies 1.3 Pdf"

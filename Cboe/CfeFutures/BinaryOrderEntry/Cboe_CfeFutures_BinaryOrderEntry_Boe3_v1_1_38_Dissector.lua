@@ -4754,7 +4754,11 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.parse = TvbRange.
 
 -- Display: Start Of Message
 cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.display = function(value)
-  return "Start Of Message: "..value
+  if value == 58288 then
+    return "Start Of Message: Start (58288)"
+  end
+
+  return "Start Of Message: Unknown("..value..")"
 end
 
 -- Dissect: Start Of Message
@@ -7732,7 +7736,7 @@ end
 cboe_cfefutures_binaryorderentry_boe3_v1_1_38.exchange_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Start Of Message: 2 Byte Unsigned Fixed Width Integer
+  -- Start Of Message: 2 Byte Unsigned Fixed Width Integer Static
   index, start_of_message = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.dissect(buffer, index, packet, parent)
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -9126,7 +9130,7 @@ end
 cboe_cfefutures_binaryorderentry_boe3_v1_1_38.firm_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Start Of Message: 2 Byte Unsigned Fixed Width Integer
+  -- Start Of Message: 2 Byte Unsigned Fixed Width Integer Static
   index, start_of_message = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.dissect(buffer, index, packet, parent)
 
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
@@ -9611,10 +9615,47 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
+-- Verify Start Of Message Field
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.firm_packet_verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 2 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 2):le_uint()
+
+  if value == 58288 then
+    return true
+  end
+
+  return false
+end
+
+-- Verify Start Of Message Field
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.exchange_packet_verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 2 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 2):le_uint()
+
+  if value == 58288 then
+    return true
+  end
+
+  return false
+end
+
 -- Dissector Heuristic for Cboe CfeFutures BinaryOrderEntry Boe3 1.1.38 (Tcp)
 local function omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38_tcp_initiator_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.firm_packet.requiredsize(buffer) then return false end
+
+  -- Verify Start Of Message
+  if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.firm_packet_verify(buffer) then return false end
 
   -- Verify the frame matches this tcp firm packet message dispatch
   if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.firm_packet.fingerprint(buffer) then return false end
@@ -9630,6 +9671,9 @@ end
 local function omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38_tcp_acceptor_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.exchange_packet.requiredsize(buffer) then return false end
+
+  -- Verify Start Of Message
+  if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.start_of_message.exchange_packet_verify(buffer) then return false end
 
   -- Verify the frame matches this tcp exchange packet message dispatch
   if not cboe_cfefutures_binaryorderentry_boe3_v1_1_38.exchange_packet.fingerprint(buffer) then return false end
