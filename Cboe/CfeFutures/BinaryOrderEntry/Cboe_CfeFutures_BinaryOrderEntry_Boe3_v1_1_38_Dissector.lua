@@ -86,6 +86,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.login_response_text = P
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.logout_reason = ProtoField.new("Logout Reason", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.logoutreason", ftypes.STRING, nil, nil, nil, "reason for the logout")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.logout_reason_text = ProtoField.new("Logout Reason Text", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.logoutreasontext", ftypes.STRING, nil, nil, nil, "Human-readable text with additional information about the reason for logout")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.manual_order_indicator = ProtoField.new("Manual Order Indicator", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.manualorderindicator", ftypes.STRING, nil, nil, nil, "Y=Manual order entry N =Automated order entry")
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.mapped_symbol = ProtoField.new("Mapped Symbol", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.mappedsymbol", ftypes.STRING, nil, nil, nil, "The instrument's mapped symbol, or its product's name")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.mass_cancel_id = ProtoField.new("Mass Cancel Id", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.masscancelid", ftypes.STRING, nil, nil, nil, "User-defined identifier of the mass cancel or purge request")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.mass_cancel_inst = ProtoField.new("Mass Cancel Inst", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.masscancelinst", ftypes.STRING)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.mass_cancel_reject_reason = ProtoField.new("Mass Cancel Reject Reason", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.masscancelrejectreason", ftypes.STRING, nil, nil, nil, "Reason for the mass cancel rejection")
@@ -141,6 +142,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.start_of_message = Prot
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.stop_px = ProtoField.new("Stop Px", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.stoppx", ftypes.DOUBLE, nil, nil, nil, "Stop price")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.sub_liquidity_indicator = ProtoField.new("Sub Liquidity Indicator", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.subliquidityindicator", ftypes.STRING, nil, nil, nil, "Additional information about the liquidity of an order")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.symbol = ProtoField.new("Symbol", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.symbol", ftypes.STRING, nil, nil, nil, "Simple Instruments can be specified by providing the mapped symbol format in the Symbol field or by providing the product name (e")
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.symbol_fill = ProtoField.new("Symbol Fill", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.symbolfill", ftypes.STRING, nil, nil, nil, "The two bytes that fill a symbol's eight")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.text = ProtoField.new("Text", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.text", ftypes.STRING, nil, nil, nil, "Human readable text with more information")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.time_in_force = ProtoField.new("Time In Force", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.timeinforce", ftypes.STRING)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.trade_date = ProtoField.new("Trade Date", "cboe.cfefutures.binaryorderentry.boe3.v1.1.38.tradedate", ftypes.UINT32, nil, nil, nil, "Business date of the execution")
@@ -2510,6 +2512,47 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.manual_order_indicator.dissect = f
   end
 
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.manual_order_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Mapped Symbol: The instrument's mapped symbol, or its product's name
+
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol = {}
+
+-- Size: Mapped Symbol
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.size = 6
+
+-- Display: Mapped Symbol
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mapped Symbol: No Value"
+  end
+
+  return "Mapped Symbol: "..value
+end
+
+-- Dissect: Mapped Symbol
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.mapped_symbol, range, value, display)
 
   return offset + length, value
 end
@@ -4908,6 +4951,47 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
+-- Symbol Fill: The two bytes that fill a symbol's eight
+
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill = {}
+
+-- Size: Symbol Fill
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.size = 2
+
+-- Display: Symbol Fill
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol Fill: No Value"
+  end
+
+  return "Symbol Fill: "..value
+end
+
+-- Dissect: Symbol Fill
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.symbol_fill, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Text: Human readable text with more information
 
 cboe_cfefutures_binaryorderentry_boe3_v1_1_38.text = {}
@@ -7041,13 +7125,8 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.size =
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.trading_group_id.size
 
 -- Display: Prevent Match
-cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.display = function(packet, parent, value, length)
-  -- Check if struct has text
-  if value == nil or value == '' then
-    return "No Value"
-  end
-
-  return value
+cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.display = function(packet, parent, length)
+  return ""
 end
 
 -- Dissect Fields: Prevent Match
@@ -7063,19 +7142,7 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.fields = function(bu
   -- Trading Group Id: Alphanumeric
   index, trading_group_id = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.trading_group_id.dissect(buffer, index, packet, parent)
 
-  -- Struct text: the bytes the fields covered, trimmed at the first null
-  local prevent_match = ''
-  if index > offset then
-    local text = buffer(offset, index - offset)
-    local tail = buffer(index - 1, 1):uint()
-    if tail == 0 then
-      prevent_match = text:stringz()
-    else
-      prevent_match = text:string()
-    end
-  end
-
-  return index, prevent_match
+  return index
 end
 
 -- Dissect: Prevent Match
@@ -7083,10 +7150,10 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.dissect = function(b
   if show.structs then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_1_38.fields.prevent_match, buffer(offset, 0))
-    local index, value = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.fields(buffer, offset, packet, parent)
+    local index = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.fields(buffer, offset, packet, parent)
     local length = index - offset
     tree.set_len(parent, length)
-    local display = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.display(packet, parent, value, length)
+    local display = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.display(packet, parent, length)
     tree.append_text(parent, display)
 
     return index, parent
@@ -8837,7 +8904,8 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.new_order.size =
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.ord_type.size + 
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.time_in_force.size + 
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.min_qty.size + 
-  cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol.size + 
+  cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.size + 
+  cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.size + 
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.capacity.size + 
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.account.size + 
   cboe_cfefutures_binaryorderentry_boe3_v1_1_38.prevent_match.size + 
@@ -8890,8 +8958,11 @@ cboe_cfefutures_binaryorderentry_boe3_v1_1_38.new_order.fields = function(buffer
   -- Min Qty: Binary
   index, min_qty = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.min_qty.dissect(buffer, index, packet, parent)
 
-  -- Symbol: Alphanumeric
-  index, symbol = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol.dissect(buffer, index, packet, parent)
+  -- Mapped Symbol: 6 Byte Ascii String
+  index, mapped_symbol = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.mapped_symbol.dissect(buffer, index, packet, parent)
+
+  -- Symbol Fill: 2 Byte Ascii String
+  index, symbol_fill = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.symbol_fill.dissect(buffer, index, packet, parent)
 
   -- Capacity: Alphanumeric
   index, capacity = cboe_cfefutures_binaryorderentry_boe3_v1_1_38.capacity.dissect(buffer, index, packet, parent)

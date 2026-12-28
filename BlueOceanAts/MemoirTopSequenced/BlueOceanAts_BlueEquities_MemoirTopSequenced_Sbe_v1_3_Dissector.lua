@@ -1,0 +1,2251 @@
+-----------------------------------------------------------------------
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe v1.3 Lua Wireshark Dissector
+--
+-- Protocol:
+--   Organization: Blue Ocean Technologies
+--   Version: 1.3
+--   Publication: Saturday, December 26, 2026
+--   Model: BlueOceanAts.BlueEquities.MemoirTopSequenced.Sbe.v1.3
+--   Specification: MEMOIR Top of Book Feed (v1.3).pdf
+--   Specification: Blue Ocean ATS UDP Protocol.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify.
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-----------------------------------------------------------------------
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Protocol
+local omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3 = Proto("Omi.BlueOceanAts.BlueEquities.MemoirTopSequenced.Sbe.v1.3", "BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3")
+
+-- Protocol table
+local blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3 = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Fields
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.as_of_sequence_number = ProtoField.new("As Of Sequence Number", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.asofsequencenumber", ftypes.UINT64, nil, nil, nil, "The sequence number on the real time multicast channel the snapshot is based upon; discard buffered messages at or below it and apply those above it")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_price = ProtoField.new("Bid Price", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bidprice", ftypes.DOUBLE, nil, nil, nil, "The best bid price, a signed mantissa scaled by a constant exponent of -6")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_price_short = ProtoField.new("Bid Price Short", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bidpriceshort", ftypes.DOUBLE, nil, nil, nil, "The best bid price, a signed mantissa scaled by a constant exponent of -2")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_size = ProtoField.new("Bid Size", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bidsize", ftypes.UINT32, nil, nil, nil, "The best bid size")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_size_short = ProtoField.new("Bid Size Short", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bidsizeshort", ftypes.UINT16, nil, nil, nil, "The best bid size, in the short form carried by Best Bid Short")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.block_length = ProtoField.new("Block Length", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.blocklength", ftypes.UINT16, nil, nil, nil, "Number of bytes in the message's fields")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.header_length = ProtoField.new("Header Length", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.headerlength", ftypes.UINT8, nil, nil, nil, "Bytes of the Common Header: its message type, this length, the session and the sequence number")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.is_test_symbol = ProtoField.new("Is Test Symbol", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.istestsymbol", ftypes.UINT8, nil, nil, nil, "Determines if this security is a test instrument")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_count = ProtoField.new("Message Count", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages in the datagram")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_length = ProtoField.new("Message Length", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messagelength", ftypes.UINT16, nil, nil, nil, "Number of bytes in the message after this field")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_type = ProtoField.new("Message Type", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messagetype", ftypes.UINT8, nil, nil, nil, "The kind of datagram")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.mpv = ProtoField.new("Mpv", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.mpv", ftypes.DOUBLE, nil, nil, nil, "The minimum price variation for an instrument, the smallest price increment of the stock")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_price = ProtoField.new("Offer Price", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.offerprice", ftypes.DOUBLE, nil, nil, nil, "The best offer price, a signed mantissa scaled by a constant exponent of -6")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_price_short = ProtoField.new("Offer Price Short", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.offerpriceshort", ftypes.DOUBLE, nil, nil, nil, "The best offer price, a signed mantissa scaled by a constant exponent of -2")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_size = ProtoField.new("Offer Size", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.offersize", ftypes.UINT32, nil, nil, nil, "The best offer size")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_size_short = ProtoField.new("Offer Size Short", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.offersizeshort", ftypes.UINT16, nil, nil, nil, "The best offer size, in the short form carried by Best Offer Short")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.round_lot = ProtoField.new("Round Lot", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.roundlot", ftypes.UINT32, nil, nil, nil, "The number of shares in a round lot for the instrument")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.schema_id = ProtoField.new("Schema Id", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.schemaid", ftypes.UINT8, nil, nil, nil, "Identifier of the message schema")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_id = ProtoField.new("Security Id", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.securityid", ftypes.UINT16, nil, nil, nil, "An instrument code uniquely identifying the security from the Instrument Directory")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status = ProtoField.new("Security Trading Status", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.securitytradingstatus", ftypes.STRING, nil, nil, nil, "The current trading state")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status_reason = ProtoField.new("Security Trading Status Reason", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.securitytradingstatusreason", ftypes.STRING, nil, nil, nil, "The source of the trading status change")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.sequence_number = ProtoField.new("Sequence Number", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.sequencenumber", ftypes.UINT64, nil, nil, nil, "The sequence number of the first message in the datagram")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.session_id = ProtoField.new("Session Id", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.sessionid", ftypes.UINT64, nil, nil, nil, "The data session the datagram belongs to")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.short_sale_restriction = ProtoField.new("Short Sale Restriction", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.shortsalerestriction", ftypes.UINT8, nil, nil, nil, "Identifies if this security is subject to the Regulation SHO short sales restrictions")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.symbol = ProtoField.new("Symbol", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.symbol", ftypes.STRING, nil, nil, nil, "The Cms root for the tradable instrument")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.symbol_sfx = ProtoField.new("Symbol Sfx", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.symbolsfx", ftypes.STRING, nil, nil, nil, "The Cms suffix for the tradable instrument")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.template_id = ProtoField.new("Template Id", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.templateid", ftypes.UINT8, nil, nil, nil, "Identifier of the message template")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.timestamp_utc = ProtoField.new("Timestamp", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The timestamp when the event occurred, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.timestamp = ProtoField.new("Timestamp", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The timestamp when the event occurred, nanoseconds since the unix epoch")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.trading_session = ProtoField.new("Trading Session", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.tradingsession", ftypes.STRING, nil, nil, nil, "The trading session which was entered")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.version = ProtoField.new("Version", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.version", ftypes.UINT16, nil, nil, nil, "Version of the message schema")
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Framing
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message = ProtoField.new("Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.message", ftypes.STRING, nil, nil, nil, "A message: its length, the SBE header and its fields")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_header = ProtoField.new("Message Header", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messageheader", ftypes.STRING, nil, nil, nil, "The message's length and its SBE header")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.packet = ProtoField.new("Packet", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.packet", ftypes.STRING, nil, nil, nil, "A MEMX-UDP datagram carrying one or more messages")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.packet_header = ProtoField.new("Packet Header", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.packetheader", ftypes.STRING, nil, nil, nil, "The Common Header and the count of messages after it")
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced 1.3 Application Messages
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_message = ProtoField.new("Best Bid Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bestbidmessage", ftypes.STRING, nil, nil, nil, "Only the bid side of a security has changed")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_offer_message = ProtoField.new("Best Bid Offer Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bestbidoffermessage", ftypes.STRING, nil, nil, nil, "An entire top of book update for a security, sent during the snapshot procedure only and never on the incremental feed")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_short_message = ProtoField.new("Best Bid Short Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bestbidshortmessage", ftypes.STRING, nil, nil, nil, "Only the bid side of a security has changed, in the short form sent when the price is at most 327.67 and the size is under 65535")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_offer_message = ProtoField.new("Best Offer Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bestoffermessage", ftypes.STRING, nil, nil, nil, "Only the offer side of a security has changed")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_offer_short_message = ProtoField.new("Best Offer Short Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.bestoffershortmessage", ftypes.STRING, nil, nil, nil, "Only the offer side of a security has changed, in the short form sent when the price is at most 327.67 and the size is under 65535")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.clear_book_message = ProtoField.new("Clear Book Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.clearbookmessage", ftypes.STRING, nil, nil, nil, "An operational or regulatory action has resulted in the book being cleared")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.instrument_directory_message = ProtoField.new("Instrument Directory Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.instrumentdirectorymessage", ftypes.STRING, nil, nil, nil, "Maps a tradable security to the Security ID used in place of its ticker on every later message of the session; sent for all tradable securities at the start of the trading day")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.reg_sho_restriction_message = ProtoField.new("Reg Sho Restriction Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.regshorestrictionmessage", ftypes.STRING, nil, nil, nil, "Indicates that a security is subject to the Rule 201 Regulation SHO short sale price restriction; may follow the Instrument Directory message when the restriction is already in effect")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status_message = ProtoField.new("Security Trading Status Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.securitytradingstatusmessage", ftypes.STRING, nil, nil, nil, "Current trading status of a security, halted or paused by the listing market over the Sip or by the exchange itself; assume Halted until one is received")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.snapshot_complete_message = ProtoField.new("Snapshot Complete Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.snapshotcompletemessage", ftypes.STRING, nil, nil, nil, "End of the snapshot, every message has been sent; disconnect from the snapshot feed and reconcile against the incremental feed")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.trading_session_status_message = ProtoField.new("Trading Session Status Message", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.tradingsessionstatusmessage", ftypes.STRING, nil, nil, nil, "The trading system has entered a new trading session")
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Generated Fields
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_index = ProtoField.new("Message Index", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messageindex", ftypes.UINT16)
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.messagesequencenumber", ftypes.UINT64)
+
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.undecoded = ProtoExpert.new("blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("blueoceanats.blueequities.memoirtopsequenced.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+
+-----------------------------------------------------------------------
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Element Dissection Options
+show.application_messages = true
+show.structs = true
+show.headers = true
+show.indexes = true
+show.sequences = true
+
+-- Register BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Show Options
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_application_messages then
+    show.application_messages = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_application_messages
+  end
+  if show.headers ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_headers then
+    show.headers = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_headers
+  end
+  if show.structs ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_structs then
+    show.structs = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_structs
+  end
+  if show.indexes ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_indexes then
+    show.indexes = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_indexes
+  end
+  if show.sequences ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_sequences then
+    show.sequences = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.show_sequences
+  end
+  if blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp_format ~= omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.timestamp_format then
+    blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp_format = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- Declare Tree Item Methods
+-----------------------------------------------------------------------
+
+-- Fetched once, so a call skips looking its method up on the item
+local tree = {
+  add = TreeItem.add,
+  add_le = TreeItem.add_le,
+  set_len = TreeItem.set_len,
+  append_text = TreeItem.append_text,
+  set_generated = TreeItem.set_generated,
+}
+
+
+-----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+
+-- Mark a sized group whose fields read past its end; raise any other failure as it was
+local function undecoded(failure, parent, expert, text)
+  if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
+    error(failure, 0)
+  end
+
+  parent:add_proto_expert_info(expert, text)
+end
+-----------------------------------------------------------------------
+-- BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 Fields
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- As Of Sequence Number: The sequence number on the real time multicast channel the snapshot is
+-- based upon; discard buffered messages at or below it and apply those above it
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number = {}
+
+-- Size: As Of Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.size = 8
+
+-- Parse: As Of Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.parse = TvbRange.uint64
+
+-- Display: As Of Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.display = function(value)
+  return "As Of Sequence Number: "..value
+end
+
+-- Dissect: As Of Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.as_of_sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Bid Price: The best bid price, a signed mantissa scaled by a constant exponent of -6
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price = {}
+
+-- Size: Bid Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.size = 8
+
+-- Parse: Bid Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.parse = TvbRange.int64
+
+-- Display: Bid Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.display = function(value)
+  return "Bid Price: "..value
+end
+
+-- Translate: Bid Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Bid Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.size
+  local range = buffer(offset, length)
+  local raw = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.parse(range)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.translate(raw)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Bid Price Short: The best bid price, a signed mantissa scaled by a constant exponent of -2
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short = {}
+
+-- Size: Bid Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.parse = TvbRange.int
+
+-- Display: Bid Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.display = function(value)
+  return "Bid Price Short: "..value
+end
+
+-- Translate: Bid Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Bid Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.size
+  local range = buffer(offset, length)
+  local raw = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.parse(range)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.translate(raw)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Bid Size: The best bid size
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size = {}
+
+-- Size: Bid Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.size = 4
+
+-- Parse: Bid Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.parse = TvbRange.uint
+
+-- Display: Bid Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.display = function(value)
+  return "Bid Size: "..value
+end
+
+-- Dissect: Bid Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_size, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Bid Size Short: The best bid size, in the short form carried by Best Bid Short
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short = {}
+
+-- Size: Bid Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.size = 2
+
+-- Parse: Bid Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.parse = TvbRange.uint
+
+-- Display: Bid Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.display = function(value)
+  return "Bid Size Short: "..value
+end
+
+-- Dissect: Bid Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.bid_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Block Length: Number of bytes in the message's fields
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length = {}
+
+-- Size: Block Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.size = 2
+
+-- Parse: Block Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.parse = TvbRange.uint
+
+-- Display: Block Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.display = function(value)
+  return "Block Length: "..value
+end
+
+-- Dissect: Block Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.block_length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Header Length: Bytes of the Common Header: its message type, this length, the session and the
+-- sequence number
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length = {}
+
+-- Size: Header Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.size = 1
+
+-- Parse: Header Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.parse = TvbRange.uint
+
+-- Display: Header Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.display = function(value)
+  if value == 18 then
+    return "Header Length: Common Header (18)"
+  end
+
+  return "Header Length: Unknown("..value..")"
+end
+
+-- Dissect: Header Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.header_length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Is Test Symbol: Determines if this security is a test instrument
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol = {}
+
+-- Size: Is Test Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.size = 1
+
+-- Parse: Is Test Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.parse = TvbRange.uint
+
+-- Display: Is Test Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.labels = {
+  [0] = "Is Test Symbol: False (0)",
+  [1] = "Is Test Symbol: True (1)",
+}
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.display = function(value)
+  return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.labels[value] or "Is Test Symbol: Unknown("..value..")"
+end
+
+-- Dissect: Is Test Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.is_test_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Count: Number of messages in the datagram
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count = {}
+
+-- Size: Message Count
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.size = 2
+
+-- Parse: Message Count
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.parse = TvbRange.uint
+
+-- Display: Message Count
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.display = function(value)
+  return "Message Count: "..value
+end
+
+-- Dissect: Message Count
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_count, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Length: Number of bytes in the message after this field
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length = {}
+
+-- Size: Message Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.size = 2
+
+-- Parse: Message Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.parse = TvbRange.uint
+
+-- Display: Message Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.display = function(value)
+  return "Message Length: "..value
+end
+
+-- Dissect: Message Length
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Type: The kind of datagram
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type = {}
+
+-- Size: Message Type
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.size = 1
+
+-- Parse: Message Type
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.parse = TvbRange.uint
+
+-- Display: Message Type
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.display = function(value)
+  if value == 2 then
+    return "Message Type: Sequenced Message (2)"
+  end
+
+  return "Message Type: Unknown("..value..")"
+end
+
+-- Dissect: Message Type
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Mpv: The minimum price variation for an instrument, the smallest price increment of the stock
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv = {}
+
+-- Size: Mpv
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.size = 8
+
+-- Parse: Mpv
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.parse = TvbRange.int64
+
+-- Display: Mpv
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.display = function(value)
+  return "Mpv: "..value
+end
+
+-- Translate: Mpv
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Mpv
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.size
+  local range = buffer(offset, length)
+  local raw = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.parse(range)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.translate(raw)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.mpv, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Offer Price: The best offer price, a signed mantissa scaled by a constant exponent of -6
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price = {}
+
+-- Size: Offer Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.size = 8
+
+-- Parse: Offer Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.parse = TvbRange.int64
+
+-- Display: Offer Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.display = function(value)
+  return "Offer Price: "..value
+end
+
+-- Translate: Offer Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Offer Price
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.size
+  local range = buffer(offset, length)
+  local raw = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.parse(range)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.translate(raw)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Offer Price Short: The best offer price, a signed mantissa scaled by a constant exponent of -2
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short = {}
+
+-- Size: Offer Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.size = 2
+
+-- Parse: Offer Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.parse = TvbRange.int
+
+-- Display: Offer Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.display = function(value)
+  return "Offer Price Short: "..value
+end
+
+-- Translate: Offer Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Offer Price Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.size
+  local range = buffer(offset, length)
+  local raw = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.parse(range)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.translate(raw)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Offer Size: The best offer size
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size = {}
+
+-- Size: Offer Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.size = 4
+
+-- Parse: Offer Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.parse = TvbRange.uint
+
+-- Display: Offer Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.display = function(value)
+  return "Offer Size: "..value
+end
+
+-- Dissect: Offer Size
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_size, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Offer Size Short: The best offer size, in the short form carried by Best Offer Short
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short = {}
+
+-- Size: Offer Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.size = 2
+
+-- Parse: Offer Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.parse = TvbRange.uint
+
+-- Display: Offer Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.display = function(value)
+  return "Offer Size Short: "..value
+end
+
+-- Dissect: Offer Size Short
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.offer_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Round Lot: The number of shares in a round lot for the instrument
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot = {}
+
+-- Size: Round Lot
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.size = 4
+
+-- Parse: Round Lot
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.parse = TvbRange.uint
+
+-- Display: Round Lot
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.display = function(value)
+  return "Round Lot: "..value
+end
+
+-- Dissect: Round Lot
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.round_lot, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Schema Id: Identifier of the message schema
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id = {}
+
+-- Size: Schema Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.size = 1
+
+-- Parse: Schema Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.parse = TvbRange.uint
+
+-- Display: Schema Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.display = function(value)
+  if value == 3 then
+    return "Schema Id: Com Memx Us Equities Memoir Top Sbe V1 3 (3)"
+  end
+
+  return "Schema Id: Unknown("..value..")"
+end
+
+-- Dissect: Schema Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.schema_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Security Id: An instrument code uniquely identifying the security from the Instrument Directory
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id = {}
+
+-- Size: Security Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size = 2
+
+-- Parse: Security Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.parse = TvbRange.uint
+
+-- Display: Security Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.display = function(value)
+  return "Security Id: "..value
+end
+
+-- Dissect: Security Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Security Trading Status: The current trading state
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status = {}
+
+-- Size: Security Trading Status
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.size = 1
+
+-- Display: Security Trading Status
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Security Trading Status: No Value"
+  end
+
+  if value == "H" then
+    return "Security Trading Status: Halted (H)"
+  end
+  if value == "P" then
+    return "Security Trading Status: Paused (P)"
+  end
+  if value == "Q" then
+    return "Security Trading Status: Quoting (Q)"
+  end
+  if value == "T" then
+    return "Security Trading Status: Trading (T)"
+  end
+
+  return "Security Trading Status: Unknown("..value..")"
+end
+
+-- Dissect: Security Trading Status
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Security Trading Status Reason: The source of the trading status change
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason = {}
+
+-- Size: Security Trading Status Reason
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.size = 1
+
+-- Display: Security Trading Status Reason
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Security Trading Status Reason: No Value"
+  end
+
+  if value == "X" then
+    return "Security Trading Status Reason: None (X)"
+  end
+  if value == "R" then
+    return "Security Trading Status Reason: Regulatory (R)"
+  end
+  if value == "A" then
+    return "Security Trading Status Reason: Administrative (A)"
+  end
+
+  return "Security Trading Status Reason: Unknown("..value..")"
+end
+
+-- Dissect: Security Trading Status Reason
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sequence Number: The sequence number of the first message in the datagram
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number = {}
+
+-- Size: Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.size = 8
+
+-- Parse: Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.parse = TvbRange.uint64
+
+-- Display: Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.display = function(value)
+  return "Sequence Number: "..value
+end
+
+-- Dissect: Sequence Number
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Session Id: The data session the datagram belongs to
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id = {}
+
+-- Size: Session Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.size = 8
+
+-- Parse: Session Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.parse = TvbRange.uint64
+
+-- Display: Session Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.display = function(value)
+  return "Session Id: "..value
+end
+
+-- Dissect: Session Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Short Sale Restriction: Identifies if this security is subject to the Regulation SHO short sales
+-- restrictions
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction = {}
+
+-- Size: Short Sale Restriction
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.size = 1
+
+-- Parse: Short Sale Restriction
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.parse = TvbRange.uint
+
+-- Display: Short Sale Restriction
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.labels = {
+  [0] = "Short Sale Restriction: False (0)",
+  [1] = "Short Sale Restriction: True (1)",
+}
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.display = function(value)
+  return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.labels[value] or "Short Sale Restriction: Unknown("..value..")"
+end
+
+-- Dissect: Short Sale Restriction
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.short_sale_restriction, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Symbol: The Cms root for the tradable instrument
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol = {}
+
+-- Size: Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.size = 6
+
+-- Display: Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol: No Value"
+  end
+
+  return "Symbol: "..value
+end
+
+-- Dissect: Symbol
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Symbol Sfx: The Cms suffix for the tradable instrument
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx = {}
+
+-- Size: Symbol Sfx
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.size = 6
+
+-- Display: Symbol Sfx
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol Sfx: No Value"
+  end
+
+  return "Symbol Sfx: "..value
+end
+
+-- Dissect: Symbol Sfx
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.symbol_sfx, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Template Id: Identifier of the message template
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id = {}
+
+-- Size: Template Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.size = 1
+
+-- Parse: Template Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.parse = TvbRange.uint
+
+-- Display: Template Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.labels = {
+  [1] = "Template Id: Instrument Directory Message (1)",
+  [2] = "Template Id: Reg Sho Restriction Message (2)",
+  [3] = "Template Id: Security Trading Status Message (3)",
+  [4] = "Template Id: Snapshot Complete Message (4)",
+  [5] = "Template Id: Trading Session Status Message (5)",
+  [10] = "Template Id: Best Bid Offer Message (10)",
+  [11] = "Template Id: Best Bid Message (11)",
+  [12] = "Template Id: Best Offer Message (12)",
+  [13] = "Template Id: Best Bid Short Message (13)",
+  [14] = "Template Id: Best Offer Short Message (14)",
+  [15] = "Template Id: Clear Book Message (15)",
+}
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.display = function(value)
+  return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.labels[value] or "Template Id: Unknown("..value..")"
+end
+
+-- Dissect: Template Id
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.template_id, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Timestamp: The timestamp when the event occurred, nanoseconds since the unix epoch
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp = {}
+
+-- Size: Timestamp
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size = 8
+
+-- Parse: Timestamp
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.parse = TvbRange.uint64
+
+-- Dissect: Timestamp
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.parse(range)
+
+  -- The preference picks the field declared in its time base
+  local field = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.timestamp
+  if blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp_format == 3 then field = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  tree.add(parent, field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Trading Session: The trading session which was entered
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session = {}
+
+-- Size: Trading Session
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.size = 1
+
+-- Display: Trading Session
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Trading Session: No Value"
+  end
+
+  if value == "1" then
+    return "Trading Session: Opening (1)"
+  end
+  if value == "2" then
+    return "Trading Session: Trading (2)"
+  end
+  if value == "3" then
+    return "Trading Session: Post Trading (3)"
+  end
+  if value == "4" then
+    return "Trading Session: Closed (4)"
+  end
+
+  return "Trading Session: Unknown("..value..")"
+end
+
+-- Dissect: Trading Session
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.trading_session, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Version: Version of the message schema
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version = {}
+
+-- Size: Version
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.size = 2
+
+-- Parse: Version
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.parse = TvbRange.uint
+
+-- Display: Version
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.display = function(value)
+  if value == 259 then
+    return "Version: 259"
+  end
+
+  return "Version: Unknown("..value..")"
+end
+
+-- Dissect: Version
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.dissect = function(buffer, offset, packet, parent)
+  local length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.size
+  local range = buffer(offset, length)
+  local value = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.parse(range)
+  local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.version, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- Clear Book Message: An operational or regulatory action has resulted in the book being cleared
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message = {}
+
+-- Size: Clear Book Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size
+
+-- Display: Clear Book Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Clear Book Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Clear Book Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.clear_book_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Best Offer Short Message: Only the offer side of a security has changed, in the short form sent
+-- when the price is at most 327.67 and the size is under 65535
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message = {}
+
+-- Size: Best Offer Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.size
+
+-- Display: Best Offer Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Offer Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Offer Size Short: uint16
+  index, offer_size_short = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size_short.dissect(buffer, index, packet, parent)
+
+  -- Offer Price Short: ShortPrice
+  index, offer_price_short = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price_short.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Offer Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_offer_short_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Best Bid Short Message: Only the bid side of a security has changed, in the short form sent when
+-- the price is at most 327.67 and the size is under 65535
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message = {}
+
+-- Size: Best Bid Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.size
+
+-- Display: Best Bid Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Bid Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Bid Size Short: uint16
+  index, bid_size_short = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size_short.dissect(buffer, index, packet, parent)
+
+  -- Bid Price Short: ShortPrice
+  index, bid_price_short = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price_short.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Bid Short Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_short_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Best Offer Message: Only the offer side of a security has changed
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message = {}
+
+-- Size: Best Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.size
+
+-- Display: Best Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Offer Size: uint32
+  index, offer_size = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.dissect(buffer, index, packet, parent)
+
+  -- Offer Price: Price
+  index, offer_price = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_offer_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Best Bid Message: Only the bid side of a security has changed
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message = {}
+
+-- Size: Best Bid Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.size
+
+-- Display: Best Bid Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Bid Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Bid Size: uint32
+  index, bid_size = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.dissect(buffer, index, packet, parent)
+
+  -- Bid Price: Price
+  index, bid_price = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Bid Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Best Bid Offer Message: An entire top of book update for a security, sent during the snapshot
+-- procedure only and never on the incremental feed
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message = {}
+
+-- Size: Best Bid Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.size
+
+-- Display: Best Bid Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Bid Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Bid Size: uint32
+  index, bid_size = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_size.dissect(buffer, index, packet, parent)
+
+  -- Bid Price: Price
+  index, bid_price = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.bid_price.dissect(buffer, index, packet, parent)
+
+  -- Offer Size: uint32
+  index, offer_size = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_size.dissect(buffer, index, packet, parent)
+
+  -- Offer Price: Price
+  index, offer_price = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.offer_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Bid Offer Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.best_bid_offer_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Trading Session Status Message: The trading system has entered a new trading session
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message = {}
+
+-- Size: Trading Session Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.size
+
+-- Display: Trading Session Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trading Session Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Trading Session: TradingSessionType
+  index, trading_session = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trading Session Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.trading_session_status_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Snapshot Complete Message: End of the snapshot, every message has been sent; disconnect from the
+-- snapshot feed and reconcile against the incremental feed
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message = {}
+
+-- Size: Snapshot Complete Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.size
+
+-- Display: Snapshot Complete Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Snapshot Complete Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- As Of Sequence Number: uint64
+  index, as_of_sequence_number = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.as_of_sequence_number.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Snapshot Complete Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.snapshot_complete_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Security Trading Status Message: Current trading status of a security, halted or paused by the
+-- listing market over the Sip or by the exchange itself; assume Halted until one is received
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message = {}
+
+-- Size: Security Trading Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.size
+
+-- Display: Security Trading Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Security Trading Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Security Trading Status: SecurityTradingStatusType
+  index, security_trading_status = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status.dissect(buffer, index, packet, parent)
+
+  -- Security Trading Status Reason: SecurityTradingStatusReasonType
+  index, security_trading_status_reason = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_reason.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Security Trading Status Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.security_trading_status_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Reg Sho Restriction Message: Indicates that a security is subject to the Rule 201 Regulation SHO
+-- short sale price restriction; may follow the Instrument Directory message when the restriction is
+-- already in effect
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message = {}
+
+-- Size: Reg Sho Restriction Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.size
+
+-- Display: Reg Sho Restriction Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reg Sho Restriction Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Short Sale Restriction: BooleanType
+  index, short_sale_restriction = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.short_sale_restriction.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reg Sho Restriction Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.reg_sho_restriction_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Instrument Directory Message: Maps a tradable security to the Security ID used in place of its
+-- ticker on every later message of the session; sent for all tradable securities at the start of
+-- the trading day
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message = {}
+
+-- Size: Instrument Directory Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.size
+
+-- Display: Instrument Directory Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Instrument Directory Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_id.dissect(buffer, index, packet, parent)
+
+  -- Symbol: InstrumentDirectorySymbol
+  index, symbol = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol.dissect(buffer, index, packet, parent)
+
+  -- Symbol Sfx: InstrumentDirectorySymbolSfx
+  index, symbol_sfx = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.symbol_sfx.dissect(buffer, index, packet, parent)
+
+  -- Round Lot: uint32
+  index, round_lot = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.round_lot.dissect(buffer, index, packet, parent)
+
+  -- Is Test Symbol: BooleanType
+  index, is_test_symbol = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.is_test_symbol.dissect(buffer, index, packet, parent)
+
+  -- Mpv: Price
+  index, mpv = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.mpv.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Instrument Directory Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.instrument_directory_message, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Payload: Branch
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.payload = {}
+
+-- Dispatch: Payload
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.payload.dispatch = {
+  [1] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.instrument_directory_message.dissect,
+  [2] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.reg_sho_restriction_message.dissect,
+  [3] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.security_trading_status_message.dissect,
+  [4] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.snapshot_complete_message.dissect,
+  [5] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.trading_session_status_message.dissect,
+  [10] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_offer_message.dissect,
+  [11] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_message.dissect,
+  [12] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_message.dissect,
+  [13] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_bid_short_message.dissect,
+  [14] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.best_offer_short_message.dissect,
+  [15] = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.clear_book_message.dissect,
+}
+
+-- Dissect: Payload
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.payload.dissect = function(buffer, offset, packet, parent, template_id)
+  local dissect = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.payload.dispatch[template_id]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-----------------------------------------------------------------------
+-- Message Header: The message's length and its SBE header
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header = {}
+
+-- Size: Message Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.size
+
+-- Display: Message Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Length: 2 Byte Unsigned Fixed Width Integer
+  index, message_length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_length.dissect(buffer, index, packet, parent)
+
+  -- Block Length: 2 Byte Unsigned Fixed Width Integer
+  index, block_length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.block_length.dissect(buffer, index, packet, parent)
+
+  -- Template Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  index, template_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.template_id.dissect(buffer, index, packet, parent)
+
+  -- Schema Id: 1 Byte Unsigned Fixed Width Integer Static
+  index, schema_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.dissect(buffer, index, packet, parent)
+
+  -- Version: 2 Byte Unsigned Fixed Width Integer Static
+  index, version = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Message Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_header, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Message: A message: its length, the SBE header and its fields
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message = {}
+
+-- Display: Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.fields = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset
+
+  -- Implicit Message Index
+  if message_index ~= nil and show.indexes then
+    local iteration = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_index, message_index)
+    tree.set_generated(iteration)
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_sequence ~= nil then
+    local sequence = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message_sequence_number, UInt64.new(blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_sequence + message_index - 1))
+    tree.set_generated(sequence)
+  end
+
+  -- Message Header: Struct of 5 fields
+  index, message_header = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Template Id
+  local template_id = buffer(index - 4, 1):uint()
+
+  -- Payload: Runtime Type with 11 branches
+  index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.payload.dissect(buffer, index, packet, parent, template_id)
+
+  return index
+end
+
+-- Dissect: Message
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.dissect = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset + size_of_message
+
+  -- Its fields read only its own bytes: a layout running past them is marked, not raised
+  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.message, buffer(offset, 0))
+    local decoded, failure = pcall(blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
+    if not decoded then
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+    end
+    tree.set_len(parent, size_of_message)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.display(buffer, packet, parent)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    local decoded, failure = pcall(blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
+    if not decoded then
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+    end
+
+    return index
+  end
+end
+
+-----------------------------------------------------------------------
+-- Packet Header: The Common Header and the count of messages after it
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header = {}
+
+-- Size: Packet Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.size =
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.size + 
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.size
+
+-- Display: Packet Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Packet Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Static
+  index, message_type = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.dissect(buffer, index, packet, parent)
+
+  -- Header Length: 1 Byte Unsigned Fixed Width Integer Static
+  index, header_length = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.dissect(buffer, index, packet, parent)
+
+  -- Session Id: 8 Byte Unsigned Fixed Width Integer
+  index, session_id = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.session_id.dissect(buffer, index, packet, parent)
+
+  -- Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  index, sequence_number = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Message Count: 2 Byte Unsigned Fixed Width Integer
+  index, message_count = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_count.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_sequence = sequence_number
+
+  return index
+end
+
+-- Dissect: Packet Header
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.fields.packet_header, buffer(offset, 0))
+    local index = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Packet: A MEMX-UDP datagram carrying one or more messages
+
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet = {}
+
+-- Verify required size of Udp packet
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.requiredsize = function(buffer)
+  return buffer:len() >= blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.size
+end
+
+-- Dissect Packet
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Packet Header: Struct of 5 fields
+  index, packet_header = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Count
+  local message_count = buffer(index - 2, 2):uint()
+
+  -- Repeating: Message
+  for message_index = 1, message_count do
+
+    -- Dependency element: Message Length
+    local message_length = buffer(index, 2):uint()
+
+    -- Runtime Size Of: Message
+    local size_of_message = message_length + 2
+
+    -- Message: Struct of 2 fields
+    index, message = blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message.dissect(buffer, index, packet, parent, size_of_message, message_index)
+  end
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.init()
+end
+
+-- Dissector for BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3
+function omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.name
+
+  -- Dissect protocol
+  local protocol = tree.add(parent, omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3, buffer(), omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.description, "("..buffer:len().." Bytes)")
+  return blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Fingerprints
+-----------------------------------------------------------------------
+
+-- Fingerprint of Packet: would its message dispatch accept this frame?
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.fingerprint = function(buffer)
+  if buffer:len() < 25 then
+    return false
+  end
+
+  local template_id = buffer(24, 1):uint()
+
+  -- Instrument Directory Message
+  if template_id == 1 then
+    return true
+  end
+
+  -- Reg Sho Restriction Message
+  if template_id == 2 then
+    return true
+  end
+
+  -- Security Trading Status Message
+  if template_id == 3 then
+    return true
+  end
+
+  -- Snapshot Complete Message
+  if template_id == 4 then
+    return true
+  end
+
+  -- Trading Session Status Message
+  if template_id == 5 then
+    return true
+  end
+
+  -- Best Bid Offer Message
+  if template_id == 10 then
+    return true
+  end
+
+  -- Best Bid Message
+  if template_id == 11 then
+    return true
+  end
+
+  -- Best Offer Message
+  if template_id == 12 then
+    return true
+  end
+
+  -- Best Bid Short Message
+  if template_id == 13 then
+    return true
+  end
+
+  -- Best Offer Short Message
+  if template_id == 14 then
+    return true
+  end
+
+  -- Clear Book Message
+  if template_id == 15 then
+    return true
+  end
+
+  return false
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Verify Message Type Field
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 1):uint()
+
+  if value == 2 then
+    return true
+  end
+
+  return false
+end
+
+-- Verify Header Length Field
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 1 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(1, 1):uint()
+
+  if value == 18 then
+    return true
+  end
+
+  return false
+end
+
+-- Verify Schema Id Field
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 25 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(25, 1):uint()
+
+  if value == 3 then
+    return true
+  end
+
+  return false
+end
+
+-- Verify Version Field
+blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 26 + 2 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(26, 2):uint()
+
+  if value == 259 then
+    return true
+  end
+
+  return false
+end
+
+-- Dissector Heuristic for BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 (Udp)
+local function omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3_udp_heuristic(buffer, packet, parent)
+  -- Verify packet length
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.requiredsize(buffer) then return false end
+
+  -- Verify Message Type
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.message_type.verify(buffer) then return false end
+
+  -- Verify Header Length
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.header_length.verify(buffer) then return false end
+
+  -- Verify Schema Id
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.schema_id.verify(buffer) then return false end
+
+  -- Verify Version
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.version.verify(buffer) then return false end
+
+  -- Verify the frame matches this udp packet message dispatch
+  if not blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.packet.fingerprint(buffer) then return false end
+
+  -- Protocol is valid, set conversation and dissect this packet
+  packet.conversation = omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3
+  omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3.dissector(buffer, packet, parent)
+
+  return true
+end
+
+-- Register Heuristic for BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3
+omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3:register_heuristic("udp", omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3_udp_heuristic)
+
+-- Register BlueOceanAts BlueEquities MemoirTopSequenced Sbe 1.3 for Decode As
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add_for_decode_as(omi_blueoceanats_blueequities_memoirtopsequenced_sbe_v1_3)
