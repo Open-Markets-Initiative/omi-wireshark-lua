@@ -337,13 +337,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.adjusted_closing
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.adjusted_closing_price, range, value, "Adjusted Closing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.adjusted_closing_price, range, value, "Adjusted Closing Price: Not Applicable")
@@ -628,13 +621,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.corrected_trade_price, range, value, "Corrected Trade Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.corrected_trade_price, range, value, "Corrected Trade Price: Not Applicable")
@@ -668,13 +654,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.corrected_trade_size, range, value, "Corrected Trade Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -829,13 +808,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_leverage_fac
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_leverage_factor.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.etp_leverage_factor, range, value, "Etp Leverage Factor: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1092,13 +1064,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_price.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.ipo_price, range, value, "Ipo Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.ipo_price, range, value, "Ipo Price: Not Applicable")
@@ -1171,11 +1136,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quotation_re
   local range = buffer(offset, length)
   local value = trim_left_spaces(range:string())
   local display = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quotation_release_time.display(value, buffer, offset, packet, parent)
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Ipo Quotation Release Time: No Value"
-  end
 
   tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.ipo_quotation_release_time, range, value, display)
 
@@ -1346,13 +1306,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_1.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.level_1, range, value, "Level 1: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.level_1, range, value, "Level 1: Not Applicable")
@@ -1386,13 +1339,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_2.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.level_2, range, value, "Level 2: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.level_2, range, value, "Level 2: Not Applicable")
@@ -1425,13 +1371,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_3.dissect 
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_3.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.level_3, range, value, "Level 3: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1476,13 +1415,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.luld_reference_p
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.luld_reference_price_tier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.luld_reference_price_tier, range, value, "Luld Reference Price Tier: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1883,13 +1815,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.original_trade_price, range, value, "Original Trade Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.original_trade_price, range, value, "Original Trade Price: Not Applicable")
@@ -1923,13 +1848,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_s
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.original_trade_size, range, value, "Original Trade Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2174,13 +2092,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lot_size.d
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lot_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.round_lot_size, range, value, "Round Lot Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2542,13 +2453,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.timestamp.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.timestamp, range, value, "Timestamp: Not Applicable")
@@ -2614,13 +2518,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_price.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.trade_price, range, value, "Trade Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.trade_price, range, value, "Trade Price: Not Applicable")
@@ -2654,13 +2551,6 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_size.disse
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.fields.trade_size, range, value, "Trade Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

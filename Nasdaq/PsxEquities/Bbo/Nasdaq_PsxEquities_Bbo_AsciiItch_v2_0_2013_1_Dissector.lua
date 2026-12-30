@@ -443,13 +443,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.etp_leverage_factor.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.etp_leverage_factor, range, value, "Etp Leverage Factor: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.etp_leverage_factor, range, value, "Etp Leverage Factor: Not Applicable")
@@ -775,13 +768,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_1.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_1, range, value, "Level 1: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_1, range, value, "Level 1: Not Applicable")
@@ -815,13 +801,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_2.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_2, range, value, "Level 2: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_2, range, value, "Level 2: Not Applicable")
@@ -854,13 +833,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_3.dissect = function(buffer, 
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_3.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_3, range, value, "Level 3: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -905,13 +877,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.luld_reference_price_tier.dissect =
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.luld_reference_price_tier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.luld_reference_price_tier, range, value, "Luld Reference Price Tier: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1100,13 +1065,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_bid_price.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_bid_price, range, value, "Psx Best Bid Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_bid_price, range, value, "Psx Best Bid Price: Not Applicable")
@@ -1141,13 +1099,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_bid_size.dissect = functio
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_bid_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_bid_size, range, value, "Psx Best Bid Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1189,13 +1140,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_offer_price.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_offer_price, range, value, "Psx Best Offer Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_offer_price, range, value, "Psx Best Offer Price: Not Applicable")
@@ -1230,13 +1174,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_offer_size.dissect = funct
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_offer_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_offer_size, range, value, "Psx Best Offer Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1433,13 +1370,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.round_lot_size.dissect = function(b
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.round_lot_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.round_lot_size, range, value, "Round Lot Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1697,13 +1627,6 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.timestamp.dissect = function(buffer
   local length = nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

@@ -252,13 +252,6 @@ cboe_edgaequities_lastsale_asciipitch_v1_2_4.executed_shares.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
@@ -392,13 +385,6 @@ cboe_edgaequities_lastsale_asciipitch_v1_2_4.price_long.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: Not Applicable")
@@ -438,13 +424,6 @@ cboe_edgaequities_lastsale_asciipitch_v1_2_4.price_short.dissect = function(buff
   local length = cboe_edgaequities_lastsale_asciipitch_v1_2_4.price_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -767,13 +746,6 @@ cboe_edgaequities_lastsale_asciipitch_v1_2_4.timestamp.dissect = function(buffer
   local length = cboe_edgaequities_lastsale_asciipitch_v1_2_4.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_edgaequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

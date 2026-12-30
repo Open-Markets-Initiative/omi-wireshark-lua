@@ -284,13 +284,6 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -354,13 +347,6 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_size.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: Not Applicable")
@@ -394,13 +380,6 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price.dissect = function(buffer, offset, pa
   local length = finra_finraotc_bbds_dfi_v2018_1a.bid_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -464,13 +443,6 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_size.dissect = function(buffer, offset, pac
   local length = finra_finraotc_bbds_dfi_v2018_1a.bid_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -726,13 +698,6 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: Not Applicable")
@@ -766,13 +731,6 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.dissect = function(buffer, off
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -837,13 +795,6 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: Not Applicable")
@@ -877,13 +828,6 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.dissect = function(buffer, off
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -947,13 +891,6 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.dissect = function(buffer, offs
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1258,13 +1195,6 @@ finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.dissect = function(buff
   local length = finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1915,13 +1845,6 @@ finra_finraotc_bbds_dfi_v2018_1a.year.dissect = function(buffer, offset, packet,
   local length = finra_finraotc_bbds_dfi_v2018_1a.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

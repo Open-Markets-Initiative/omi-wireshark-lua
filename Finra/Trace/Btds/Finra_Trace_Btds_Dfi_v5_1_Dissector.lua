@@ -415,13 +415,6 @@ finra_trace_btds_dfi_v5_1.advances_all_securities.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_all_securities, range, value, "Advances All Securities: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_all_securities, range, value, "Advances All Securities: Not Applicable")
@@ -455,13 +448,6 @@ finra_trace_btds_dfi_v5_1.advances_convertibles.dissect = function(buffer, offse
   local length = finra_trace_btds_dfi_v5_1.advances_convertibles.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_convertibles, range, value, "Advances Convertibles: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -497,13 +483,6 @@ finra_trace_btds_dfi_v5_1.advances_high_yield.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_high_yield, range, value, "Advances High Yield: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_high_yield, range, value, "Advances High Yield: Not Applicable")
@@ -538,13 +517,6 @@ finra_trace_btds_dfi_v5_1.advances_investment_grade.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.advances_investment_grade, range, value, "Advances Investment Grade: Not Applicable")
@@ -578,13 +550,6 @@ finra_trace_btds_dfi_v5_1.allocations.dissect = function(buffer, offset, packet,
   local length = finra_trace_btds_dfi_v5_1.allocations.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.allocations, range, value, "Allocations: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -728,13 +693,6 @@ finra_trace_btds_dfi_v5_1.change_indicator.dissect = function(buffer, offset, pa
   local length = finra_trace_btds_dfi_v5_1.change_indicator.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.change_indicator, range, value, "Change Indicator: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1212,13 +1170,6 @@ finra_trace_btds_dfi_v5_1.day.dissect = function(buffer, offset, packet, parent)
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.day, range, value, "Day: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.day, range, value, "Day: Not Applicable")
@@ -1252,13 +1203,6 @@ finra_trace_btds_dfi_v5_1.declines_all_securities.dissect = function(buffer, off
   local length = finra_trace_btds_dfi_v5_1.declines_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_all_securities, range, value, "Declines All Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1294,13 +1238,6 @@ finra_trace_btds_dfi_v5_1.declines_convertibles.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_convertibles, range, value, "Declines Convertibles: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_convertibles, range, value, "Declines Convertibles: Not Applicable")
@@ -1334,13 +1271,6 @@ finra_trace_btds_dfi_v5_1.declines_high_yield.dissect = function(buffer, offset,
   local length = finra_trace_btds_dfi_v5_1.declines_high_yield.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_high_yield, range, value, "Declines High Yield: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1376,13 +1306,6 @@ finra_trace_btds_dfi_v5_1.declines_investment_grade.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.declines_investment_grade, range, value, "Declines Investment Grade: Not Applicable")
@@ -1416,13 +1339,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_high_all_securities.dissect = function(
   local length = finra_trace_btds_dfi_v5_1.fifty_two_week_high_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1458,13 +1374,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_high_convertibles.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_convertibles, range, value, "Fifty Two Week High Convertibles: Not Applicable")
@@ -1498,13 +1407,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_high_high_yield.dissect = function(buff
   local length = finra_trace_btds_dfi_v5_1.fifty_two_week_high_high_yield.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_high_yield, range, value, "Fifty Two Week High High Yield: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1540,13 +1442,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_high_investment_grade.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_high_investment_grade, range, value, "Fifty Two Week High Investment Grade: Not Applicable")
@@ -1580,13 +1475,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_low_all_securities.dissect = function(b
   local length = finra_trace_btds_dfi_v5_1.fifty_two_week_low_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1622,13 +1510,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_low_convertibles.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_convertibles, range, value, "Fifty Two Week Low Convertibles: Not Applicable")
@@ -1663,13 +1544,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_low_high_yield.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_high_yield, range, value, "Fifty Two Week Low High Yield: Not Applicable")
@@ -1703,13 +1577,6 @@ finra_trace_btds_dfi_v5_1.fifty_two_week_low_investment_grade.dissect = function
   local length = finra_trace_btds_dfi_v5_1.fifty_two_week_low_investment_grade.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.fifty_two_week_low_investment_grade, range, value, "Fifty Two Week Low Investment Grade: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1932,13 +1799,6 @@ finra_trace_btds_dfi_v5_1.hour.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_btds_dfi_v5_1.hour.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.hour, range, value, "Hour: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2350,13 +2210,6 @@ finra_trace_btds_dfi_v5_1.minute.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.minute, range, value, "Minute: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.minute, range, value, "Minute: Not Applicable")
@@ -2389,13 +2242,6 @@ finra_trace_btds_dfi_v5_1.month.dissect = function(buffer, offset, packet, paren
   local length = finra_trace_btds_dfi_v5_1.month.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.month, range, value, "Month: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2430,13 +2276,6 @@ finra_trace_btds_dfi_v5_1.original_trade_identifier.dissect = function(buffer, o
   local length = finra_trace_btds_dfi_v5_1.original_trade_identifier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2765,13 +2604,6 @@ finra_trace_btds_dfi_v5_1.second.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.second, range, value, "Second: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.second, range, value, "Second: Not Applicable")
@@ -3007,13 +2839,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_affiliate_buy.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: Not Applicable")
@@ -3046,13 +2871,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_affiliate_sell.dissect = 
   local length = finra_trace_btds_dfi_v5_1.total_number_of_transactions_affiliate_sell.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3087,13 +2905,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_all_securities.dissect = 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: Not Applicable")
@@ -3126,13 +2937,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_customer_buy.dissect = fu
   local length = finra_trace_btds_dfi_v5_1.total_number_of_transactions_customer_buy.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3167,13 +2971,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_customer_sell.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: Not Applicable")
@@ -3206,13 +3003,6 @@ finra_trace_btds_dfi_v5_1.total_number_of_transactions_inter_dealer.dissect = fu
   local length = finra_trace_btds_dfi_v5_1.total_number_of_transactions_inter_dealer.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3247,13 +3037,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_affiliate_buy.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: Not Applicable")
@@ -3286,13 +3069,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_affiliate_sell.dissect = funct
   local length = finra_trace_btds_dfi_v5_1.total_securities_traded_affiliate_sell.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3327,13 +3103,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_all_securities.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: Not Applicable")
@@ -3366,13 +3135,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_convertibles.dissect = functio
   local length = finra_trace_btds_dfi_v5_1.total_securities_traded_convertibles.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_convertibles, range, value, "Total Securities Traded Convertibles: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3407,13 +3169,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_customer_buy.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: Not Applicable")
@@ -3446,13 +3201,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_customer_sell.dissect = functi
   local length = finra_trace_btds_dfi_v5_1.total_securities_traded_customer_sell.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3487,13 +3235,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_high_yield.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_high_yield, range, value, "Total Securities Traded High Yield: Not Applicable")
@@ -3527,13 +3268,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_inter_dealer.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: Not Applicable")
@@ -3566,13 +3300,6 @@ finra_trace_btds_dfi_v5_1.total_securities_traded_investment_grade.dissect = fun
   local length = finra_trace_btds_dfi_v5_1.total_securities_traded_investment_grade.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.total_securities_traded_investment_grade, range, value, "Total Securities Traded Investment Grade: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4030,13 +3757,6 @@ finra_trace_btds_dfi_v5_1.trade_identifier.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
@@ -4105,13 +3825,6 @@ finra_trace_btds_dfi_v5_1.unchanged_all_securities.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: Not Applicable")
@@ -4145,13 +3858,6 @@ finra_trace_btds_dfi_v5_1.unchanged_convertibles.dissect = function(buffer, offs
   local length = finra_trace_btds_dfi_v5_1.unchanged_convertibles.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_convertibles, range, value, "Unchanged Convertibles: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4187,13 +3893,6 @@ finra_trace_btds_dfi_v5_1.unchanged_high_yield.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_high_yield, range, value, "Unchanged High Yield: Not Applicable")
@@ -4227,13 +3926,6 @@ finra_trace_btds_dfi_v5_1.unchanged_investment_grade.dissect = function(buffer, 
   local length = finra_trace_btds_dfi_v5_1.unchanged_investment_grade.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.unchanged_investment_grade, range, value, "Unchanged Investment Grade: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4302,13 +3994,6 @@ finra_trace_btds_dfi_v5_1.year.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_btds_dfi_v5_1.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_btds_dfi_v5_1.fields.year, range, value, "Year: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

@@ -73,7 +73,7 @@ omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.strategy_id = ProtoField
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.strategy_type = ProtoField.new("Strategy Type", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.strategytype", ftypes.STRING)
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.timestamp = ProtoField.new("Timestamp", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.timestamp", ftypes.UINT64, nil, nil, nil, "Nanoseconds since midnight.")
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.tracking_number = ProtoField.new("Tracking Number", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.trackingnumber", ftypes.UINT16, nil, nil, nil, "Internal system tracking number")
-omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.trade_condition = ProtoField.new("Trade Condition", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.tradecondition", ftypes.UINT8, nil, nil, nil, "The Trade Condition is the same as defined in the OPRA specification (OPRA terminology is either \"Last Sale\" or \"Transaction\"). Always refer to the www.opraplan.com website to ensure the possible Trade Conditions sent out by this feed, which are consistent with the Trade Conditions defined by OPRA.")
+omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.trade_condition = ProtoField.new("Trade Condition", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.tradecondition", ftypes.STRING, nil, nil, nil, "The Trade Condition is the same as defined in the OPRA specification (OPRA terminology is either \"Last Sale\" or \"Transaction\"). Always refer to the www.opraplan.com website to ensure the possible Trade Conditions sent out by this feed, which are consistent with the Trade Conditions defined by OPRA.")
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying Symbol for the strategy. All legs in this strategy belong to this Underlying")
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.unsequencedmessage", ftypes.BYTES, nil, nil, nil, "The unsequenced (client to server) message carried by the packet, opaque bytes unless an application source dispatches it")
 omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "nasdaq.phlxoptions.spreadtradefeed.itch.v2.1.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Value identifying unsequenced message type")
@@ -341,13 +341,6 @@ nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.accepted_sequence_number.dissect = 
   local length = nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.accepted_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1048,13 +1041,6 @@ nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.requested_sequence_number.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -1492,7 +1478,7 @@ nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.trade_condition = {}
 nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.trade_condition.size = 1
 
 -- Parse: Trade Condition
-nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.trade_condition.parse = TvbRange.uint
+nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 nasdaq_phlxoptions_spreadtradefeed_itch_v2_1.trade_condition.display = function(value)

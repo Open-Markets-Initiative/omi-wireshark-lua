@@ -336,13 +336,6 @@ nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.accepted_sequence_number.diss
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1035,13 +1028,6 @@ nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.requested_sequence_number.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -1216,13 +1202,6 @@ nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.sequence_number.dissect = fun
   local length = nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_iseoptions_spreaddepthofmarket_glimpse_v2_1.fields.sequence_number, range, value, "Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

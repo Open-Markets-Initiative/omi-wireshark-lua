@@ -6,7 +6,7 @@
 --   Version: 1.6
 --   Publication: Friday, June 13, 2025
 --   Model: Bme.BmeEquities.Retail.BmeGate.v1.6
---   Specification: BMEGate binary protocol B1.6.pdf
+--   Specification: bmegate-binary-protocol-b1-6-19-10-2026-en.pdf
 --   Specification: BMEGate Codification Tables.pdf
 --
 -- Script:

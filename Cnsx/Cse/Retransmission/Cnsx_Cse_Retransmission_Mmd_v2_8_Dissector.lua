@@ -2053,13 +2053,6 @@ cnsx_cse_retransmission_mmd_v2_8.price_variation.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cnsx_cse_retransmission_mmd_v2_8.fields.price_variation, range, value, "Price Variation: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cnsx_cse_retransmission_mmd_v2_8.fields.price_variation, range, value, "Price Variation: Not Applicable")

@@ -476,13 +476,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.a_designated_number_for_an_is
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
@@ -638,13 +631,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.accumulated_trading_volume.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
@@ -725,13 +711,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.adjustment_coefficient_of_ope
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.adjustment_coefficient_of_open_intetest_volumes_that_have_been_adjusted.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.adjustment_coefficient_of_open_intetest_volumes_that_have_been_adjusted, range, value, "Adjustment Coefficient Of Open Intetest Volumes That Have Been Adjusted: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -855,13 +834,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_order_counts.dissect = fu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_order_counts, range, value, "Ask Order Counts: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_order_counts, range, value, "Ask Order Counts: Not Applicable")
@@ -939,13 +911,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_price_valid_counts.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_price_valid_counts, range, value, "Ask Price Valid Counts: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_price_valid_counts, range, value, "Ask Price Valid Counts: Not Applicable")
@@ -982,13 +947,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_total_volume.dissect = fu
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_total_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_total_volume, range, value, "Ask Total Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1070,13 +1028,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_trading_volume.dissect = 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_trading_volume, range, value, "Ask Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_trading_volume, range, value, "Ask Trading Volume: Not Applicable")
@@ -1113,13 +1064,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_volume.dissect = function
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.ask_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ask_volume, range, value, "Ask Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1525,13 +1469,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.best_favorable_order_permissi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: Not Applicable")
@@ -1568,13 +1505,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_order_counts.dissect = fu
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_order_counts.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_order_counts, range, value, "Bid Order Counts: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1653,13 +1583,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_price_valid_counts.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_price_valid_counts, range, value, "Bid Price Valid Counts: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_price_valid_counts, range, value, "Bid Price Valid Counts: Not Applicable")
@@ -1696,13 +1619,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_total_volume.dissect = fu
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_total_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_total_volume, range, value, "Bid Total Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1784,13 +1700,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_trading_volume.dissect = 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_trading_volume, range, value, "Bid Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_trading_volume, range, value, "Bid Trading Volume: Not Applicable")
@@ -1827,13 +1736,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_volume.dissect = function
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bid_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bid_volume, range, value, "Bid Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2045,13 +1947,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.board_event_group_code.dissec
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.board_event_group_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2446,13 +2341,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.conditioned_order_permission_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: Not Applicable")
@@ -2757,13 +2645,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.disclosure_type.dissect = fun
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.disclosure_type, range, value, "Disclosure Type: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.disclosure_type, range, value, "Disclosure Type: Not Applicable")
@@ -3037,13 +2918,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_volume.dissect = 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.efp_trading_volume, range, value, "Efp Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.efp_trading_volume, range, value, "Efp Trading Volume: Not Applicable")
@@ -3173,13 +3047,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.estimated_trading_volume.diss
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.estimated_trading_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3498,13 +3365,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_stage_of_price_limit_ex
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_stage_of_price_limit_expansion.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.final_stage_of_price_limit_expansion, range, value, "Final Stage Of Price Limit Expansion: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4328,13 +4188,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.limit_order_permission_type_c
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
@@ -4833,13 +4686,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_price_order_permission
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
@@ -4906,7 +4752,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.message_sequence_number.disse
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding))
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
+  -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
     display = "Message Sequence Number: No Value"
   end
@@ -4976,13 +4822,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_issues_for_base_pro
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_issues_for_base_product, range, value, "Number Of Issues For Base Product: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_issues_for_base_product, range, value, "Number Of Issues For Base Product: Not Applicable")
@@ -5015,13 +4854,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_issues_for_subsidia
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_issues_for_subsidiary_product.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_issues_for_subsidiary_product, range, value, "Number Of Issues For Subsidiary Product: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -5056,13 +4888,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_listing_days_per_ye
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_listing_days_per_year, range, value, "Number Of Listing Days Per Year: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_listing_days_per_year, range, value, "Number Of Listing Days Per Year: Not Applicable")
@@ -5095,13 +4920,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_previous_days_tradi
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_previous_days_trading.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_previous_days_trading, range, value, "Number Of Previous Days Trading: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5136,13 +4954,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_trading_days_per_mo
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_trading_days_per_month, range, value, "Number Of Trading Days Per Month: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_trading_days_per_month, range, value, "Number Of Trading Days Per Month: Not Applicable")
@@ -5175,13 +4986,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_trading_days_per_ye
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.number_of_trading_days_per_year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.number_of_trading_days_per_year, range, value, "Number Of Trading Days Per Year: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -5311,13 +5115,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.open_interest.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.open_interest, range, value, "Open Interest: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.open_interest, range, value, "Open Interest: Not Applicable")
@@ -5350,13 +5147,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.open_interest_limit_quantity.
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.open_interest_limit_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.open_interest_limit_quantity, range, value, "Open Interest Limit Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5739,13 +5529,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.previous_days_open_interest.d
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.previous_days_open_interest, range, value, "Previous Days Open Interest: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.previous_days_open_interest, range, value, "Previous Days Open Interest: Not Applicable")
@@ -5913,13 +5696,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.previous_days_total_accumulat
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.previous_days_total_accumulated_trading_volume, range, value, "Previous Days Total Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.previous_days_total_accumulated_trading_volume, range, value, "Previous Days Total Accumulated Trading Volume: Not Applicable")
@@ -5995,13 +5771,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_expansion_lower_l
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.price_limit_expansion_lower_limit, range, value, "Price Limit Expansion Lower Limit: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.price_limit_expansion_lower_limit, range, value, "Price Limit Expansion Lower Limit: Not Applicable")
@@ -6034,13 +5803,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_expansion_upper_l
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_expansion_upper_limit.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.price_limit_expansion_upper_limit, range, value, "Price Limit Expansion Upper Limit: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -6207,13 +5969,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.remaining_days.dissect = func
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.remaining_days.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.remaining_days, range, value, "Remaining Days: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -6584,13 +6339,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.sequence_number_for_delivery_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.sequence_number_for_delivery_month, range, value, "Sequence Number For Delivery Month: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.sequence_number_for_delivery_month, range, value, "Sequence Number For Delivery Month: Not Applicable")
@@ -6870,13 +6618,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_ask_trading_volume.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.spread_ask_trading_volume, range, value, "Spread Ask Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.spread_ask_trading_volume, range, value, "Spread Ask Trading Volume: Not Applicable")
@@ -6956,13 +6697,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_bid_trading_volume.dis
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_bid_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.spread_bid_trading_volume, range, value, "Spread Bid Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7158,13 +6892,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.step_applied.dissect = functi
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.step_applied.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.step_applied, range, value, "Step Applied: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -7840,13 +7567,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.total_accumulated_trading_vol
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: Not Applicable")
@@ -7880,13 +7600,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.total_number_of_instruments_o
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.total_number_of_instruments_of_the_contract.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -8635,13 +8348,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_volume.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
@@ -9133,13 +8839,6 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_accumulated_tradin
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_accumulated_trading_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

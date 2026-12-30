@@ -343,13 +343,6 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.accepted_sequence_number.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1525,13 +1518,6 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.requested_sequence_number.dissect = func
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

@@ -785,6 +785,11 @@ gpw_wse_quotes_xdp_v6_8.quote_condition.size = 1
 
 -- Display: Quote Condition
 gpw_wse_quotes_xdp_v6_8.quote_condition.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Quote Condition: Not Provided Not Applicable"
+  end
+
   if value == "0" then
     return "Quote Condition: No Liquidity Provider Lp (0)"
   end

@@ -539,13 +539,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.a_base_price_to_trigger_dynamic_vi.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: Not Applicable")
@@ -579,13 +572,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.a_base_price_to_trigger_static_vi.dis
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.a_base_price_to_trigger_static_vi.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_static_vi, range, value, "A Base Price To Trigger Static Vi: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -621,13 +607,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.a_designated_number_for_an_issue_from
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, "A Designated Number For An Issue From Krx: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, "A Designated Number For An Issue From Krx: Not Applicable")
@@ -660,13 +639,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.a_price_change_against_the_previous_d
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.a_price_change_against_the_previous_day.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.a_price_change_against_the_previous_day, range, value, "A Price Change Against The Previous Day: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -851,13 +823,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.accumulated_ask_trading_volume.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
@@ -938,13 +903,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.accumulated_bid_trading_volume.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: Not Applicable")
@@ -1024,13 +982,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.accumulated_trading_volume.dissect = 
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1113,13 +1064,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.after_market_accumulated_trading_volu
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.after_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.after_market_accumulated_trading_volume, range, value, "After Market Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1253,13 +1197,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.an_obligatory_time_interval_to_place_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: Not Applicable")
@@ -1384,13 +1321,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.appraised_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.appraised_price, range, value, "Appraised Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.appraised_price, range, value, "Appraised Price: Not Applicable")
@@ -1480,13 +1410,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_1_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_1_price, range, value, "Ask Level 1 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_1_price, range, value, "Ask Level 1 Price: Not Applicable")
@@ -1519,13 +1442,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_1_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_1_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1560,13 +1476,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_10_price.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_10_price, range, value, "Ask Level 10 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_10_price, range, value, "Ask Level 10 Price: Not Applicable")
@@ -1599,13 +1508,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_10_volume.dissect = functio
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1640,13 +1542,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_2_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_2_price, range, value, "Ask Level 2 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_2_price, range, value, "Ask Level 2 Price: Not Applicable")
@@ -1679,13 +1574,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_2_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_2_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1720,13 +1608,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_3_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_3_price, range, value, "Ask Level 3 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_3_price, range, value, "Ask Level 3 Price: Not Applicable")
@@ -1759,13 +1640,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_3_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1800,13 +1674,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_4_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_4_price, range, value, "Ask Level 4 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_4_price, range, value, "Ask Level 4 Price: Not Applicable")
@@ -1839,13 +1706,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_4_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_4_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1880,13 +1740,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_5_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_5_price, range, value, "Ask Level 5 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_5_price, range, value, "Ask Level 5 Price: Not Applicable")
@@ -1919,13 +1772,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_5_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1960,13 +1806,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_6_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_6_price, range, value, "Ask Level 6 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_6_price, range, value, "Ask Level 6 Price: Not Applicable")
@@ -1999,13 +1838,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_6_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_6_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2040,13 +1872,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_7_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_7_price, range, value, "Ask Level 7 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_7_price, range, value, "Ask Level 7 Price: Not Applicable")
@@ -2079,13 +1904,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_7_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2120,13 +1938,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_8_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_8_price, range, value, "Ask Level 8 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_8_price, range, value, "Ask Level 8 Price: Not Applicable")
@@ -2159,13 +1970,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_8_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_8_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2200,13 +2004,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_9_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_9_price, range, value, "Ask Level 9 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_9_price, range, value, "Ask Level 9 Price: Not Applicable")
@@ -2239,13 +2036,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_9_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2515,13 +2305,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_1.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: Not Applicable")
@@ -2554,13 +2337,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_2.dissect = functi
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_2.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2595,13 +2371,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_3.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: Not Applicable")
@@ -2635,13 +2404,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_4.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: Not Applicable")
@@ -2674,13 +2436,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_5.dissect = functi
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.ask_trading_volume_5.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2742,13 +2497,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.base_price.dissect = function(buffer,
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.base_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.base_price, range, value, "Base Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2855,13 +2603,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.best_favorable_order_permission_type_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: Not Applicable")
@@ -2923,13 +2664,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_1_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_1_price, range, value, "Bid Level 1 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_1_price, range, value, "Bid Level 1 Price: Not Applicable")
@@ -2962,13 +2696,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_1_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_1_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3003,13 +2730,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_10_price.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_10_price, range, value, "Bid Level 10 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_10_price, range, value, "Bid Level 10 Price: Not Applicable")
@@ -3042,13 +2762,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_10_volume.dissect = functio
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3083,13 +2796,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_2_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_2_price, range, value, "Bid Level 2 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_2_price, range, value, "Bid Level 2 Price: Not Applicable")
@@ -3122,13 +2828,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_2_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_2_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3163,13 +2862,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_3_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_3_price, range, value, "Bid Level 3 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_3_price, range, value, "Bid Level 3 Price: Not Applicable")
@@ -3202,13 +2894,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_3_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3243,13 +2928,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_4_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_4_price, range, value, "Bid Level 4 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_4_price, range, value, "Bid Level 4 Price: Not Applicable")
@@ -3282,13 +2960,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_4_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_4_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3323,13 +2994,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_5_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_5_price, range, value, "Bid Level 5 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_5_price, range, value, "Bid Level 5 Price: Not Applicable")
@@ -3362,13 +3026,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_5_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3403,13 +3060,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_6_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_6_price, range, value, "Bid Level 6 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_6_price, range, value, "Bid Level 6 Price: Not Applicable")
@@ -3442,13 +3092,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_6_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_6_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3483,13 +3126,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_7_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_7_price, range, value, "Bid Level 7 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_7_price, range, value, "Bid Level 7 Price: Not Applicable")
@@ -3522,13 +3158,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_7_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3563,13 +3192,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_8_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_8_price, range, value, "Bid Level 8 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_8_price, range, value, "Bid Level 8 Price: Not Applicable")
@@ -3602,13 +3224,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_8_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_8_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3643,13 +3258,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_9_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_9_price, range, value, "Bid Level 9 Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_9_price, range, value, "Bid Level 9 Price: Not Applicable")
@@ -3682,13 +3290,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_9_volume.dissect = function
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3958,13 +3559,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_1.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: Not Applicable")
@@ -3997,13 +3591,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_2.dissect = functi
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_2.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4038,13 +3625,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_3.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: Not Applicable")
@@ -4078,13 +3658,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_4.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: Not Applicable")
@@ -4117,13 +3690,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_5.dissect = functi
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.bid_trading_volume_5.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4202,13 +3768,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.board_event_group_code.dissect = func
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.board_event_group_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4517,13 +4076,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price.dissect = function(buff
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price, range, value, "Closing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price, range, value, "Closing Price: Not Applicable")
@@ -4557,13 +4109,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_base_price_of_buy_in.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: Not Applicable")
@@ -4596,13 +4141,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_lower_limit_of_buy_in.d
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_lower_limit_of_buy_in.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4753,13 +4291,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_upper_limit_of_buy_in.d
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
@@ -4794,13 +4325,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_weighted_stock_price_av
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.closing_price_weighted_stock_price_average.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4837,13 +4361,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.competition_board_trade_permission_co
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.competition_board_trade_permission_code, range, value, "Competition Board Trade Permission Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.competition_board_trade_permission_code, range, value, "Competition Board Trade Permission Code: Not Applicable")
@@ -4877,13 +4394,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.conditioned_order_permission_type_cod
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.conditioned_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4990,13 +4500,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.covered_short_selling_trading_volume.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
@@ -5084,13 +4587,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.current_price.dissect = function(buff
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.current_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.current_price, range, value, "Current Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5392,13 +4888,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.estimated_trading_price.dissect = fun
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.estimated_trading_price, range, value, "Estimated Trading Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
@@ -5431,13 +4920,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.estimated_trading_volume.dissect = fu
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.estimated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5964,13 +5446,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.first_best_order_permission_type.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.first_best_order_permission_type, range, value, "First Best Order Permission Type: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.first_best_order_permission_type, range, value, "First Best Order Permission Type: Not Applicable")
@@ -6029,13 +5504,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.highest_order_price.dissect = functio
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.highest_order_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.highest_order_price, range, value, "Highest Order Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6555,13 +6023,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.issuing_price.dissect = function(buff
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.issuing_price, range, value, "Issuing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.issuing_price, range, value, "Issuing Price: Not Applicable")
@@ -6708,13 +6169,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.limit_order_permission_type_code.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
@@ -6805,13 +6259,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lot_size_after_hours_trading.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: Not Applicable")
@@ -6873,13 +6320,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lower_limit_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lower_limit_price, range, value, "Lower Limit Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
@@ -6913,13 +6353,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lower_limit_price_on_the_single_price
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, "Lower Limit Price On The Single Price Trade In The Off Hours Session: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6955,13 +6388,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lowest_order_price.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lowest_order_price, range, value, "Lowest Order Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lowest_order_price, range, value, "Lowest Order Price: Not Applicable")
@@ -6994,13 +6420,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_1_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_1_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7035,13 +6454,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_10_volume.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: Not Applicable")
@@ -7074,13 +6486,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_2_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_2_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7115,13 +6520,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_3_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: Not Applicable")
@@ -7154,13 +6552,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_4_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_4_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7195,13 +6586,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_5_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: Not Applicable")
@@ -7234,13 +6618,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_6_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_6_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7275,13 +6652,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_7_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: Not Applicable")
@@ -7314,13 +6684,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_8_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_8_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7355,13 +6718,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_ask_level_9_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: Not Applicable")
@@ -7394,13 +6750,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_1_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_1_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7435,13 +6784,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_10_volume.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: Not Applicable")
@@ -7474,13 +6816,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_2_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_2_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7515,13 +6850,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_3_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: Not Applicable")
@@ -7554,13 +6882,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_4_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_4_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7595,13 +6916,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_5_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: Not Applicable")
@@ -7634,13 +6948,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_6_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_6_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7675,13 +6982,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_7_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: Not Applicable")
@@ -7715,13 +7015,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_8_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: Not Applicable")
@@ -7754,13 +7047,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_9_volume.dissect = funct
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_bid_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7823,13 +7109,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_holding_quantity.dissect = functio
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.lp_holding_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7969,13 +7248,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.main_market_accumulated_trading_volum
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.main_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.main_market_accumulated_trading_volume, range, value, "Main Market Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8220,13 +7492,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.market_price_order_permission_type_co
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
@@ -8383,13 +7648,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.maximum_volume_of_multiple_order.diss
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: Not Applicable")
@@ -8423,13 +7681,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.member_firm_trust_principal_type_code
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.member_firm_trust_principal_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -8741,13 +7992,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.message_sequence_number.dissect = fun
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
@@ -8781,13 +8025,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.mid_price.dissect = function(buffer, 
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.mid_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.mid_price, range, value, "Mid Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8823,13 +8060,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.mid_price_order_permission_type_code.
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.mid_price_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -8960,13 +8190,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.minimum_order_volume.dissect = functi
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.minimum_order_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.minimum_order_volume, range, value, "Minimum Order Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9108,13 +8331,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.number_of_listed_shares.dissect = fun
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: Not Applicable")
@@ -9176,13 +8392,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.opening_price.dissect = function(buff
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.opening_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.opening_price, range, value, "Opening Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9381,13 +8590,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.pre_market_accumulated_trading_volume
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.pre_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.pre_market_accumulated_trading_volume, range, value, "Pre Market Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10012,13 +9214,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.spread_multiple_for_market_holidays.d
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: Not Applicable")
@@ -10077,13 +9272,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.step_applied.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.step_applied, range, value, "Step Applied: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.step_applied, range, value, "Step Applied: Not Applicable")
@@ -10119,13 +9307,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.stop_limit_price_order_permission_typ
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: Not Applicable")
@@ -10158,13 +9339,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.substitute_price_of_securities.dissec
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.substitute_price_of_securities.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10254,13 +9428,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.the_best_ask.dissect = function(buffe
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.the_best_ask, range, value, "The Best Ask: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.the_best_ask, range, value, "The Best Ask: Not Applicable")
@@ -10293,13 +9460,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.the_best_bid.dissect = function(buffe
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.the_best_bid.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.the_best_bid, range, value, "The Best Bid: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10389,13 +9549,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.todays_high.dissect = function(buffer
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.todays_high, range, value, "Todays High: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.todays_high, range, value, "Todays High: Not Applicable")
@@ -10428,13 +9581,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.todays_low.dissect = function(buffer,
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.todays_low.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.todays_low, range, value, "Todays Low: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10469,13 +9615,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_ask_volume.dissect = function(b
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
@@ -10508,13 +9647,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_bid_volume.dissect = function(b
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.total_bid_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10549,13 +9681,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_mid_price_ask_volume_total_ask_
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, "Total Mid Price Ask Volume Total Ask Volume On Mid Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, "Total Mid Price Ask Volume Total Ask Volume On Mid Price: Not Applicable")
@@ -10588,13 +9713,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_mid_price_bid_volume_total_bid_
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_mid_price_bid_volume_total_bid_volume_on_mid_price, range, value, "Total Mid Price Bid Volume Total Bid Volume On Mid Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10630,13 +9748,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_number_of_instruments_of_the_co
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
@@ -10670,13 +9781,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.total_number_of_tradable_issues_on_co
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.total_number_of_tradable_issues_on_competitive_trading.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.total_number_of_tradable_issues_on_competitive_trading, range, value, "Total Number Of Tradable Issues On Competitive Trading: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -10881,13 +9985,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.trading_price.dissect = function(buff
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.trading_price, range, value, "Trading Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.trading_price, range, value, "Trading Price: Not Applicable")
@@ -10920,13 +10017,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.trading_volume.dissect = function(buf
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.trading_volume, range, value, "Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -10988,13 +10078,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.unit_of_volume_in_main_board.dissect 
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.unit_of_volume_in_main_board.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11073,13 +10156,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.upper_limit_price.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.upper_limit_price, range, value, "Upper Limit Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.upper_limit_price, range, value, "Upper Limit Price: Not Applicable")
@@ -11113,13 +10189,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.upper_limit_price_on_the_single_price
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, "Upper Limit Price On The Single Price Trade In The Off Hours Session: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11250,13 +10319,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.uptick_rule_applied_covered_short_sel
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
@@ -11339,13 +10401,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.uptick_rule_unapplied_covered_short_s
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
@@ -11406,13 +10461,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.vi_triggering_price.dissect = functio
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.vi_triggering_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.vi_triggering_price, range, value, "Vi Triggering Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11475,13 +10523,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.yesterdays_accumulated_trading_amount
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.yesterdays_accumulated_trading_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11563,13 +10604,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.yesterdays_closing_price_krx.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.yesterdays_closing_price_krx, range, value, "Yesterdays Closing Price Krx: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.yesterdays_closing_price_krx, range, value, "Yesterdays Closing Price Krx: Not Applicable")
@@ -11602,13 +10636,6 @@ nextrade_nextrade_etpcommon_nxtascii_v2_12.yesterdays_closing_price_nxt.dissect 
   local length = nextrade_nextrade_etpcommon_nxtascii_v2_12.yesterdays_closing_price_nxt.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nextrade_nextrade_etpcommon_nxtascii_v2_12.fields.yesterdays_closing_price_nxt, range, value, "Yesterdays Closing Price Nxt: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

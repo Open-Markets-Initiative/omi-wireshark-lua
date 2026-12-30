@@ -4500,6 +4500,11 @@ gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.size = 1
 
 -- Display: Order Entry Rejection
 gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Order Entry Rejection: Not Provided"
+  end
+
   if value == "N" then
     return "Order Entry Rejection: Order Entry Allowed (N)"
   end

@@ -310,13 +310,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.a_designated_n
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
@@ -397,13 +390,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_as
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
@@ -483,13 +469,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_bi
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_bid_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -572,13 +551,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_tr
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
@@ -612,13 +584,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_tr
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1364,13 +1329,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_volume.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.buy_in_volume, range, value, "Buy In Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.buy_in_volume, range, value, "Buy In Volume: Not Applicable")
@@ -1969,13 +1927,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.covered_short_
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
@@ -2486,13 +2437,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_market_c
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
@@ -2526,13 +2470,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_number_o
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_number_of_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2618,13 +2555,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.issued_amount.
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.issued_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.issued_amount, range, value, "Issued Amount: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2930,7 +2860,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.message_sequen
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
+  -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
     display = "Message Sequence Number: No Value"
   end
@@ -3311,13 +3241,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.trading_volume
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
@@ -3461,13 +3384,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.uptick_rule_ap
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
@@ -3549,13 +3465,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.uptick_rule_un
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.uptick_rule_unapplied_covered_short_selling_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

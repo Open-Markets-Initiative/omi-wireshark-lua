@@ -2894,14 +2894,23 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs = {}
 qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.size = 1
 
 -- Display: Instrument State Tcs
-qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.labels = {
-  ["0"] = "Instrument State Tcs: Not Applicable (0)",
-  ["S"] = "Instrument State Tcs: Instrument Is Forbidden (S)",
-  ["A"] = "Instrument State Tcs: Instrument Is Authorized (A)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.labels[value] or "Instrument State Tcs: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Instrument State Tcs: No Value"
+  end
+
+  if value == "0" then
+    return "Instrument State Tcs: Not Applicable (0)"
+  end
+  if value == "S" then
+    return "Instrument State Tcs: Instrument Is Forbidden (S)"
+  end
+  if value == "A" then
+    return "Instrument State Tcs: Instrument Is Authorized (A)"
+  end
+
+  return "Instrument State Tcs: Unknown("..value..")"
 end
 
 -- Dissect: Instrument State Tcs
@@ -2939,12 +2948,17 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status = {}
 qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.size = 1
 
 -- Display: Instrument Trading Status
-qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.labels = {
-  ["S"] = "Instrument Trading Status: Suspended (S)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.labels[value] or "Instrument Trading Status: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Instrument Trading Status: No Value"
+  end
+
+  if value == "S" then
+    return "Instrument Trading Status: Suspended (S)"
+  end
+
+  return "Instrument Trading Status: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Trading Status
@@ -4424,14 +4438,23 @@ qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection = {}
 qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.size = 1
 
 -- Display: Order Entry Rejection
-qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.labels = {
-  ["0"] = "Order Entry Rejection: Not Applicable (0)",
-  ["N"] = "Order Entry Rejection: Order Entry Allowed (N)",
-  ["Y"] = "Order Entry Rejection: Order Entry Forbidden (Y)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.labels[value] or "Order Entry Rejection: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Order Entry Rejection: No Value"
+  end
+
+  if value == "0" then
+    return "Order Entry Rejection: Not Applicable (0)"
+  end
+  if value == "N" then
+    return "Order Entry Rejection: Order Entry Allowed (N)"
+  end
+  if value == "Y" then
+    return "Order Entry Rejection: Order Entry Forbidden (Y)"
+  end
+
+  return "Order Entry Rejection: Unknown("..value..")"
 end
 
 -- Dissect: Order Entry Rejection
@@ -4899,14 +4922,23 @@ qse_qsecash_marketdata_xdp_v2_6.period_side = {}
 qse_qsecash_marketdata_xdp_v2_6.period_side.size = 1
 
 -- Display: Period Side
-qse_qsecash_marketdata_xdp_v2_6.period_side.labels = {
-  ["0"] = "Period Side: Not Applicable (0)",
-  ["A"] = "Period Side: Bid Only Period (A)",
-  ["V"] = "Period Side: Offer Only Period (V)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.period_side.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.period_side.labels[value] or "Period Side: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Period Side: No Value"
+  end
+
+  if value == "0" then
+    return "Period Side: Not Applicable (0)"
+  end
+  if value == "A" then
+    return "Period Side: Bid Only Period (A)"
+  end
+  if value == "V" then
+    return "Period Side: Offer Only Period (V)"
+  end
+
+  return "Period Side: Unknown("..value..")"
 end
 
 -- Dissect: Period Side
@@ -5331,15 +5363,26 @@ qse_qsecash_marketdata_xdp_v2_6.quote_condition = {}
 qse_qsecash_marketdata_xdp_v2_6.quote_condition.size = 1
 
 -- Display: Quote Condition
-qse_qsecash_marketdata_xdp_v2_6.quote_condition.labels = {
-  ["0"] = "Quote Condition: No Liquidity Provider Lp (0)",
-  ["1"] = "Quote Condition: Lp Only On Ask Side (1)",
-  ["2"] = "Quote Condition: Lp Only On Bid Side (2)",
-  ["3"] = "Quote Condition: Lp On Ask And Bid Sides (3)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.quote_condition.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.quote_condition.labels[value] or "Quote Condition: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Quote Condition: No Value"
+  end
+
+  if value == "0" then
+    return "Quote Condition: No Liquidity Provider Lp (0)"
+  end
+  if value == "1" then
+    return "Quote Condition: Lp Only On Ask Side (1)"
+  end
+  if value == "2" then
+    return "Quote Condition: Lp Only On Bid Side (2)"
+  end
+  if value == "3" then
+    return "Quote Condition: Lp On Ask And Bid Sides (3)"
+  end
+
+  return "Quote Condition: Unknown("..value..")"
 end
 
 -- Dissect: Quote Condition
@@ -5921,13 +5964,20 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator = {}
 qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.size = 1
 
 -- Display: Small Trade Indicator
-qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.labels = {
-  ["1"] = "Small Trade Indicator: Not A Small Trade (1)",
-  ["2"] = "Small Trade Indicator: Small Trade (2)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.labels[value] or "Small Trade Indicator: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Small Trade Indicator: No Value"
+  end
+
+  if value == "1" then
+    return "Small Trade Indicator: Not A Small Trade (1)"
+  end
+  if value == "2" then
+    return "Small Trade Indicator: Small Trade (2)"
+  end
+
+  return "Small Trade Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Small Trade Indicator
@@ -6444,14 +6494,23 @@ qse_qsecash_marketdata_xdp_v2_6.tick_direction = {}
 qse_qsecash_marketdata_xdp_v2_6.tick_direction.size = 1
 
 -- Display: Tick Direction
-qse_qsecash_marketdata_xdp_v2_6.tick_direction.labels = {
-  ["+"] = "Tick Direction: Positive (+)",
-  ["-"] = "Tick Direction: Negative (-)",
-  ["0"] = "Tick Direction: No Variation Or Data Field Not Significant (0)",
-}
-
 qse_qsecash_marketdata_xdp_v2_6.tick_direction.display = function(value)
-  return qse_qsecash_marketdata_xdp_v2_6.tick_direction.labels[value] or "Tick Direction: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Tick Direction: No Value"
+  end
+
+  if value == "+" then
+    return "Tick Direction: Positive (+)"
+  end
+  if value == "-" then
+    return "Tick Direction: Negative (-)"
+  end
+  if value == "0" then
+    return "Tick Direction: No Variation Or Data Field Not Significant (0)"
+  end
+
+  return "Tick Direction: Unknown("..value..")"
 end
 
 -- Dissect: Tick Direction

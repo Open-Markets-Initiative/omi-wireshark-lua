@@ -703,6 +703,11 @@ gpw_wse_orderbook_xdp_v6_8.order_type.size = 1
 
 -- Display: Order Type
 gpw_wse_orderbook_xdp_v6_8.order_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Order Type: Not Provided Case Of Order Deletion Independently Of Reason"
+  end
+
   if value == "1" then
     return "Order Type: Market Order (1)"
   end
@@ -1035,14 +1040,23 @@ gpw_wse_orderbook_xdp_v6_8.side = {}
 gpw_wse_orderbook_xdp_v6_8.side.size = 1
 
 -- Display: Side
-gpw_wse_orderbook_xdp_v6_8.side.labels = {
-  ["1"] = "Side: Buy (1)",
-  ["2"] = "Side: Sell (2)",
-  ["5"] = "Side: Sell Short Equivalent To Value 2 Sell Optional For Exchange Members And Not Monitored By The Wse (5)",
-}
-
 gpw_wse_orderbook_xdp_v6_8.side.display = function(value)
-  return gpw_wse_orderbook_xdp_v6_8.side.labels[value] or "Side: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Side: No Value"
+  end
+
+  if value == "1" then
+    return "Side: Buy (1)"
+  end
+  if value == "2" then
+    return "Side: Sell (2)"
+  end
+  if value == "5" then
+    return "Side: Sell Short Equivalent To Value 2 Sell Optional For Exchange Members And Not Monitored By The Wse (5)"
+  end
+
+  return "Side: Unknown("..value..")"
 end
 
 -- Dissect: Side

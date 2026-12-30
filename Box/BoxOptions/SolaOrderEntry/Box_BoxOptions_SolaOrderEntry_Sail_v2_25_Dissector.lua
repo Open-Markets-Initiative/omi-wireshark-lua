@@ -617,13 +617,6 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_quantity.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.additional_quantity, range, value, "Additional Quantity: Not Applicable")
@@ -687,13 +680,6 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id, range, value, "Auction ID: Not Applicable")
@@ -733,13 +719,6 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional.dissect = function(
   local length = box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_id_optional, range, value, "Auction ID Optional: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -810,13 +789,6 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_quantity.dissect = function(buf
   local length = box_boxoptions_solaorderentry_sail_v2_25.auction_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.auction_quantity, range, value, "Auction Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -981,13 +953,6 @@ box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval.dissect = fun
   local length = box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.calculation_time_interval, range, value, "Calculation Time Interval: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1466,13 +1431,6 @@ box_boxoptions_solaorderentry_sail_v2_25.error_code.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code, range, value, "Error Code: Not Applicable")
@@ -1594,13 +1552,6 @@ box_boxoptions_solaorderentry_sail_v2_25.error_position.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_position, range, value, "Error Position: Not Applicable")
@@ -1701,13 +1652,6 @@ box_boxoptions_solaorderentry_sail_v2_25.expected_last_user_sequence_id.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: Not Applicable")
@@ -1774,13 +1718,6 @@ box_boxoptions_solaorderentry_sail_v2_25.first_user_sequence_id.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.first_user_sequence_id, range, value, "First User Sequence ID: Not Applicable")
@@ -1813,13 +1750,6 @@ box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id.dissect = function(buff
   local length = box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.gap_sequence_id, range, value, "Gap Sequence ID: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2084,13 +2014,6 @@ box_boxoptions_solaorderentry_sail_v2_25.inactivity_interval.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.inactivity_interval, range, value, "Inactivity Interval: Not Applicable")
@@ -2223,13 +2146,6 @@ box_boxoptions_solaorderentry_sail_v2_25.last_user_sequence_id_received.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: Not Applicable")
@@ -2353,13 +2269,6 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_number.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_number, range, value, "Leg Number: Not Applicable")
@@ -2392,13 +2301,6 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio.dissect = function(b
   local length = box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2505,13 +2407,6 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_value, range, value, "Maximum Delta Value: Not Applicable")
@@ -2549,13 +2444,6 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume.dissect = function
   local length = box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_delta_volume, range, value, "Maximum Delta Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2595,13 +2483,6 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_value, range, value, "Maximum Total Value: Not Applicable")
@@ -2639,13 +2520,6 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume.dissect = function
   local length = box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.maximum_total_volume, range, value, "Maximum Total Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2745,13 +2619,6 @@ box_boxoptions_solaorderentry_sail_v2_25.message_time_local.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_time_local, range, value, "Message Time Local: Not Applicable")
@@ -2792,11 +2659,6 @@ box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.dissect = function(bu
   local range = buffer(offset, length)
   local value = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.display(value, buffer, offset, packet, parent)
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Message Timestamp: No Value"
-  end
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.message_timestamp, range, value, display)
 
@@ -2995,13 +2857,6 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_legs.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_legs, range, value, "Nb Legs: Not Applicable")
@@ -3034,13 +2889,6 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments.dissect = function(bu
   local length = box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.nb_of_instruments, range, value, "Nb Of Instruments: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3112,13 +2960,6 @@ box_boxoptions_solaorderentry_sail_v2_25.new_quantity.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.new_quantity, range, value, "New Quantity: Not Applicable")
@@ -3152,13 +2993,6 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_m
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: Not Applicable")
@@ -3191,13 +3025,6 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_legs.dissect = function(buffe
   local length = box_boxoptions_solaorderentry_sail_v2_25.number_of_legs.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_legs, range, value, "Number Of Legs: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3233,13 +3060,6 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_message_types_to_be_received.
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: Not Applicable")
@@ -3273,13 +3093,6 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes, range, value, "Number Of Quotes: Not Applicable")
@@ -3312,13 +3125,6 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error.dissect = fun
   local length = box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3670,13 +3476,6 @@ box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.percent_of_quote, range, value, "Percent Of Quote: Not Applicable")
@@ -3860,13 +3659,6 @@ box_boxoptions_solaorderentry_sail_v2_25.preceding_user_sequence_id_received.dis
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.preceding_user_sequence_id_received, range, value, "Preceding User Sequence ID Received: Not Applicable")
@@ -3936,13 +3728,6 @@ box_boxoptions_solaorderentry_sail_v2_25.previous_quantity.dissect = function(bu
   local length = box_boxoptions_solaorderentry_sail_v2_25.previous_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.previous_quantity, range, value, "Previous Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4121,13 +3906,6 @@ box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.qualified_quantity, range, value, "Qualified Quantity: Not Applicable")
@@ -4166,13 +3944,6 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity, range, value, "Quantity: Not Applicable")
@@ -4210,13 +3981,6 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_1.dissect = function(buffer, o
   local length = box_boxoptions_solaorderentry_sail_v2_25.quantity_1.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_1, range, value, "Quantity 1: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4338,13 +4102,6 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_traded.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quantity_traded, range, value, "Quantity Traded: Not Applicable")
@@ -4464,13 +4221,6 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_number.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_number, range, value, "Quote Number: Not Applicable")
@@ -4546,13 +4296,6 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_quantity.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.quote_quantity, range, value, "Quote Quantity: Not Applicable")
@@ -4618,13 +4361,6 @@ box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id.dissect = fun
   local length = box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.received_user_sequence_id, range, value, "Received User Sequence Id: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -4754,13 +4490,6 @@ box_boxoptions_solaorderentry_sail_v2_25.rejection_code.dissect = function(buffe
   local length = box_boxoptions_solaorderentry_sail_v2_25.rejection_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.rejection_code, range, value, "Rejection Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -5412,13 +5141,6 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number, range, value, "Strategy Trade Number: Not Applicable")
@@ -5531,11 +5253,6 @@ box_boxoptions_solaorderentry_sail_v2_25.time.dissect = function(buffer, offset,
   local value = box_boxoptions_solaorderentry_sail_v2_25.time.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.time.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Time: No Value"
-  end
-
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time, range, value, display)
 
   return offset + length, value
@@ -5568,11 +5285,6 @@ box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.dissect = function(buffer, 
   local value = box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Time Hhmmss: No Value"
-  end
-
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_hhmmss, range, value, display)
 
   return offset + length, value
@@ -5596,13 +5308,6 @@ box_boxoptions_solaorderentry_sail_v2_25.time_local.dissect = function(buffer, o
   local length = box_boxoptions_solaorderentry_sail_v2_25.time_local.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_local, range, value, "Time Local: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -5645,11 +5350,6 @@ box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.dissect = func
   local value = box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Time Of The Trade Hhmmss: No Value"
-  end
-
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_of_the_trade_hhmmss, range, value, display)
 
   return offset + length, value
@@ -5681,11 +5381,6 @@ box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.dissect = function(bu
   local range = buffer(offset, length)
   local value = box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.display(value, buffer, offset, packet, parent)
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Time Trade Hhmmss: No Value"
-  end
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.time_trade_hhmmss, range, value, display)
 
@@ -5782,13 +5477,6 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_number.dissect = function(buffer,
   local length = box_boxoptions_solaorderentry_sail_v2_25.trade_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number, range, value, "Trade Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -6027,13 +5715,6 @@ box_boxoptions_solaorderentry_sail_v2_25.user_sequence_id.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_sequence_id, range, value, "User Sequence ID: Not Applicable")
@@ -6074,11 +5755,6 @@ box_boxoptions_solaorderentry_sail_v2_25.user_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = box_boxoptions_solaorderentry_sail_v2_25.user_time.parse(range)
   local display = box_boxoptions_solaorderentry_sail_v2_25.user_time.display(value, buffer, offset, packet, parent)
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "User Time: No Value"
-  end
 
   tree.add(parent, omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_time, range, value, display)
 

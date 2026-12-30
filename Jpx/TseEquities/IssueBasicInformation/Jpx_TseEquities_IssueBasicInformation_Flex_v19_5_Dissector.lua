@@ -1469,13 +1469,6 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_length.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
@@ -1545,13 +1538,6 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.multicast_group_number.dissect 
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.multicast_group_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1730,13 +1716,6 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.price.dissect = function(buffer
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2144,13 +2123,6 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.sequence_number.dissect = funct
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

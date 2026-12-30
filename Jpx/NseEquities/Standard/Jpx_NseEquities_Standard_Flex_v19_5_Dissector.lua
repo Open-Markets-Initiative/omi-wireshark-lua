@@ -310,13 +310,6 @@ jpx_nseequities_standard_flex_v19_5.all_day_vwap_value.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.all_day_vwap_value, range, value, "All Day Vwap Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.all_day_vwap_value, range, value, "All Day Vwap Value: Not Applicable")
@@ -630,13 +623,6 @@ jpx_nseequities_standard_flex_v19_5.current_session_vwap_value.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.current_session_vwap_value, range, value, "Current Session Vwap Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.current_session_vwap_value, range, value, "Current Session Vwap Value: Not Applicable")
@@ -676,13 +662,6 @@ jpx_nseequities_standard_flex_v19_5.direct_yield_value.dissect = function(buffer
   local length = jpx_nseequities_standard_flex_v19_5.direct_yield_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.direct_yield_value, range, value, "Direct Yield Value: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -770,13 +749,6 @@ jpx_nseequities_standard_flex_v19_5.final_yield_value.dissect = function(buffer,
   local length = jpx_nseequities_standard_flex_v19_5.final_yield_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.final_yield_value, range, value, "Final Yield Value: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1137,13 +1109,6 @@ jpx_nseequities_standard_flex_v19_5.message_length.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
@@ -1213,13 +1178,6 @@ jpx_nseequities_standard_flex_v19_5.multicast_group_number.dissect = function(bu
   local length = jpx_nseequities_standard_flex_v19_5.multicast_group_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1313,13 +1271,6 @@ jpx_nseequities_standard_flex_v19_5.parity_estimated_price_value.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.parity_estimated_price_value, range, value, "Parity Estimated Price Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.parity_estimated_price_value, range, value, "Parity Estimated Price Value: Not Applicable")
@@ -1393,13 +1344,6 @@ jpx_nseequities_standard_flex_v19_5.price_value.dissect = function(buffer, offse
   local length = jpx_nseequities_standard_flex_v19_5.price_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.price_value, range, value, "Price Value: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1689,13 +1633,6 @@ jpx_nseequities_standard_flex_v19_5.sequence_number.dissect = function(buffer, o
   local length = jpx_nseequities_standard_flex_v19_5.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

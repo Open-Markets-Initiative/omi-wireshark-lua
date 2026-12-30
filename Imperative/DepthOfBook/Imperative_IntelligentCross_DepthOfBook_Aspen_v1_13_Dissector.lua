@@ -420,13 +420,6 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.market_day_identifier.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")

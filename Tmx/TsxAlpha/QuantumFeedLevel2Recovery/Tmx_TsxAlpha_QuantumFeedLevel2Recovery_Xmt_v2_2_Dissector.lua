@@ -1430,13 +1430,6 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_2.protocol_version.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_2.fields.protocol_version, range, value, "Protocol Version: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_2.fields.protocol_version, range, value, "Protocol Version: Not Applicable")

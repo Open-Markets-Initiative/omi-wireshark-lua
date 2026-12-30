@@ -10371,13 +10371,31 @@ end
 -- Protocol Fingerprints
 -----------------------------------------------------------------------
 
--- Fingerprint of Packet: would its message dispatch accept this frame?
+-- Fingerprint of Packet: would its message dispatch accept this frame, Broadcast Data inflated where it arrives compressed?
 nseindia_nsecm_broadcast_nnfbcast_v6_6.packet.fingerprint = function(buffer)
-  if buffer:len() < 26 then
+  if buffer:len() <= 6 then
     return false
   end
 
-  local transaction_code = buffer(24, 2):int()
+  local compression_length = buffer(4, 2):int()
+  local transaction_code
+
+  if compression_length > 0 then
+    -- Another protocol's bytes may not inflate
+    local inflated, broadcast_data = pcall(lzo1z_decompress, buffer(6, buffer:len() - 6):bytes(), 16384)
+
+    if not inflated or broadcast_data:len() < 20 then
+      return false
+    end
+
+    transaction_code = broadcast_data:int(18, 2)
+  else
+    if buffer:len() < 26 then
+      return false
+    end
+
+    transaction_code = buffer(24, 2):int()
+  end
 
   -- Broadcast Journal Vct Message
   if transaction_code == 6501 then

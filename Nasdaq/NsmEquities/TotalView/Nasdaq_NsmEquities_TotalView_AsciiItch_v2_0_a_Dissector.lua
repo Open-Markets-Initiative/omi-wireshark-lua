@@ -336,13 +336,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.accepted_sequence_number.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -400,13 +393,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.canceled_shares.dissect = function
   local length = nasdaq_nsmequities_totalview_asciiitch_v2_0_a.canceled_shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.canceled_shares, range, value, "Canceled Shares: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -544,13 +530,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.executed_shares.dissect = function
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.executed_shares, range, value, "Executed Shares: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
@@ -584,13 +563,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.match_number.dissect = function(bu
   local length = nasdaq_nsmequities_totalview_asciiitch_v2_0_a.match_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.match_number, range, value, "Match Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -746,13 +718,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.order_reference_number.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.order_reference_number, range, value, "Order Reference Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.order_reference_number, range, value, "Order Reference Number: Not Applicable")
@@ -817,13 +782,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.price.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.price, range, value, "Price: Not Applicable")
@@ -886,13 +844,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.requested_sequence_number.dissect 
   local length = nasdaq_nsmequities_totalview_asciiitch_v2_0_a.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1042,13 +993,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.shares.dissect = function(buffer, 
   local length = nasdaq_nsmequities_totalview_asciiitch_v2_0_a.shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.shares, range, value, "Shares: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1264,13 +1208,6 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0_a.timestamp.dissect = function(buffe
   local length = nasdaq_nsmequities_totalview_asciiitch_v2_0_a.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_nasdaq_nsmequities_totalview_asciiitch_v2_0_a.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

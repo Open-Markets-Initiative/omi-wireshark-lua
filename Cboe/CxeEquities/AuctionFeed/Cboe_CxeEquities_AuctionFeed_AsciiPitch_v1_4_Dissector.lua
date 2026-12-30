@@ -342,13 +342,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_price.dissect = function
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
@@ -382,13 +375,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.dissect = functio
   local length = cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -522,13 +508,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.price.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: Not Applicable")
@@ -568,13 +547,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.reference_price.dissect = function(
   local length = cboe_cxeequities_auctionfeed_asciipitch_v1_4.reference_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -774,13 +746,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.shares.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: Not Applicable")
@@ -936,13 +901,6 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect = function(buffer
   local length = cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

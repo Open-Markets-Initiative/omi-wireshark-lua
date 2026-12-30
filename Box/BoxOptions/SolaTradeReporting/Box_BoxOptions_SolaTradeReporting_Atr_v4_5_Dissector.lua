@@ -432,13 +432,6 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_firm.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: Not Applicable")
@@ -550,13 +543,6 @@ box_boxoptions_solatradereporting_atr_v4_5.cmta_broker.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: Not Applicable")
@@ -644,13 +630,6 @@ box_boxoptions_solatradereporting_atr_v4_5.error_code.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: Not Applicable")
@@ -709,13 +688,6 @@ box_boxoptions_solatradereporting_atr_v4_5.executing_broker.dissect = function(b
   local length = box_boxoptions_solatradereporting_atr_v4_5.executing_broker.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -869,13 +841,6 @@ box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number.dissect = fun
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: Not Applicable")
@@ -909,13 +874,6 @@ box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.dissect = f
   local length = box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -982,13 +940,6 @@ box_boxoptions_solatradereporting_atr_v4_5.member_number.dissect = function(buff
   local length = box_boxoptions_solatradereporting_atr_v4_5.member_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1187,13 +1138,6 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: Not Applicable")
@@ -1262,13 +1206,6 @@ box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.dissect = funct
   local length = box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1366,13 +1303,6 @@ box_boxoptions_solatradereporting_atr_v4_5.price.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: Not Applicable")
@@ -1431,13 +1361,6 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.dissect = func
   local length = box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1504,13 +1427,6 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: Not Applicable")
@@ -1545,13 +1461,6 @@ box_boxoptions_solatradereporting_atr_v4_5.sequence_number.dissect = function(bu
   local length = box_boxoptions_solatradereporting_atr_v4_5.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1643,13 +1552,6 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price.dissect = function(buffe
   local length = box_boxoptions_solatradereporting_atr_v4_5.strike_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1791,11 +1693,6 @@ box_boxoptions_solatradereporting_atr_v4_5.time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = box_boxoptions_solatradereporting_atr_v4_5.time.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.time.display(value, buffer, offset, packet, parent)
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    display = "Time: No Value"
-  end
 
   tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.time, range, value, display)
 
@@ -1959,13 +1856,6 @@ box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: Not Applicable")
@@ -2027,13 +1917,6 @@ box_boxoptions_solatradereporting_atr_v4_5.volume.dissect = function(buffer, off
   local length = box_boxoptions_solatradereporting_atr_v4_5.volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

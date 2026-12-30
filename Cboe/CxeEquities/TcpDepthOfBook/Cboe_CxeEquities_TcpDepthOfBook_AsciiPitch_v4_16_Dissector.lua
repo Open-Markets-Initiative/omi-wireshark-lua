@@ -352,13 +352,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_long.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.cancelled_shares_long, range, value, "Cancelled Shares Long: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.cancelled_shares_long, range, value, "Cancelled Shares Long: Not Applicable")
@@ -391,13 +384,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_short.dissect 
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.cancelled_shares_short, range, value, "Cancelled Shares Short: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -515,13 +501,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_long.dissect = 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.executed_shares_long, range, value, "Executed Shares Long: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.executed_shares_long, range, value, "Executed Shares Long: Not Applicable")
@@ -554,13 +533,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_short.dissect =
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.executed_shares_short, range, value, "Executed Shares Short: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -738,13 +710,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_price.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.indicative_price, range, value, "Indicative Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
@@ -778,13 +743,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_shares.dissect = fun
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_shares.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.indicative_shares, range, value, "Indicative Shares: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1000,13 +958,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_long.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.price_long, range, value, "Price Long: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.price_long, range, value, "Price Long: Not Applicable")
@@ -1047,13 +998,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_short.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.price_short, range, value, "Price Short: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.price_short, range, value, "Price Short: Not Applicable")
@@ -1087,13 +1031,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.quantity.dissect = function(buf
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.quantity, range, value, "Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1133,13 +1070,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reference_price.dissect = funct
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reference_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.reference_price, range, value, "Reference Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1378,13 +1308,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_extended.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.shares_extended, range, value, "Shares Extended: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.shares_extended, range, value, "Shares Extended: Not Applicable")
@@ -1419,13 +1342,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_long.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.shares_long, range, value, "Shares Long: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.shares_long, range, value, "Shares Long: Not Applicable")
@@ -1459,13 +1375,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_short.dissect = function
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.shares_short, range, value, "Shares Short: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1760,13 +1669,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.timestamp.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.timestamp, range, value, "Timestamp: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.timestamp, range, value, "Timestamp: Not Applicable")
@@ -1921,13 +1823,6 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_time.dissect = function(b
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_time.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.fields.trade_time, range, value, "Trade Time: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

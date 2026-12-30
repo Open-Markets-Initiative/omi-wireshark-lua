@@ -461,13 +461,6 @@ finra_trace_spds_dfi_v2_1.change_indicator.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
@@ -779,13 +772,6 @@ finra_trace_spds_dfi_v2_1.day.dissect = function(buffer, offset, packet, parent)
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.day, range, value, "Day: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
@@ -972,13 +958,6 @@ finra_trace_spds_dfi_v2_1.hour.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_spds_dfi_v2_1.hour.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1226,13 +1205,6 @@ finra_trace_spds_dfi_v2_1.minute.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
@@ -1265,13 +1237,6 @@ finra_trace_spds_dfi_v2_1.month.dissect = function(buffer, offset, packet, paren
   local length = finra_trace_spds_dfi_v2_1.month.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.month, range, value, "Month: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1306,13 +1271,6 @@ finra_trace_spds_dfi_v2_1.original_trade_identifier.dissect = function(buffer, o
   local length = finra_trace_spds_dfi_v2_1.original_trade_identifier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1684,13 +1642,6 @@ finra_trace_spds_dfi_v2_1.second.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.second, range, value, "Second: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
@@ -1937,13 +1888,6 @@ finra_trace_spds_dfi_v2_1.trade_identifier.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
@@ -2013,13 +1957,6 @@ finra_trace_spds_dfi_v2_1.year.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_spds_dfi_v2_1.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_finra_trace_spds_dfi_v2_1.fields.year, range, value, "Year: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0

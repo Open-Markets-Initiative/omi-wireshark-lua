@@ -662,13 +662,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.a_designated_number_for_an_issue.dissect
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
@@ -872,13 +865,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_ask_trading_volume.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
@@ -958,13 +944,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_bid_trading_volume.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_bid_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1095,13 +1074,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_trading_value_short.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: Not Applicable")
@@ -1134,13 +1106,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_trading_volume_long.dissect 
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_trading_volume_long.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_trading_volume_long, range, value, "Accumulated Trading Volume Long: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1175,13 +1140,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_trading_volume_short.dissect
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.accumulated_trading_volume_short.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.accumulated_trading_volume_short, range, value, "Accumulated Trading Volume Short: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1368,13 +1326,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_duration_of_term_repo.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_duration_of_term_repo, range, value, "Ask Duration Of Term Repo: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_duration_of_term_repo, range, value, "Ask Duration Of Term Repo: Not Applicable")
@@ -1447,13 +1398,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_1_remaining_quantity.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_1_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_1_remaining_quantity, range, value, "Ask Level 1 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1622,13 +1566,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_2_remaining_quantity.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_2_remaining_quantity, range, value, "Ask Level 2 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_2_remaining_quantity, range, value, "Ask Level 2 Remaining Quantity: Not Applicable")
@@ -1795,13 +1732,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_3_remaining_quantity.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_3_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_3_remaining_quantity, range, value, "Ask Level 3 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1970,13 +1900,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_4_remaining_quantity.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_4_remaining_quantity, range, value, "Ask Level 4 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_4_remaining_quantity, range, value, "Ask Level 4 Remaining Quantity: Not Applicable")
@@ -2143,13 +2066,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_5_remaining_quantity.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_level_5_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_level_5_remaining_quantity, range, value, "Ask Level 5 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2318,13 +2234,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_1_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_1_remaining_quantity, range, value, "Ask Per Type Level 1 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_1_remaining_quantity, range, value, "Ask Per Type Level 1 Remaining Quantity: Not Applicable")
@@ -2491,13 +2400,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_2_remaining_quantity.
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_2_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_2_remaining_quantity, range, value, "Ask Per Type Level 2 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2666,13 +2568,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_3_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_3_remaining_quantity, range, value, "Ask Per Type Level 3 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_3_remaining_quantity, range, value, "Ask Per Type Level 3 Remaining Quantity: Not Applicable")
@@ -2839,13 +2734,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_4_remaining_quantity.
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_4_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_4_remaining_quantity, range, value, "Ask Per Type Level 4 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3014,13 +2902,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_level_5_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_5_remaining_quantity, range, value, "Ask Per Type Level 5 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_level_5_remaining_quantity, range, value, "Ask Per Type Level 5 Remaining Quantity: Not Applicable")
@@ -3148,13 +3029,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_per_type_total_remaining_quantity.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_total_remaining_quantity, range, value, "Ask Per Type Total Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_per_type_total_remaining_quantity, range, value, "Ask Per Type Total Remaining Quantity: Not Applicable")
@@ -3213,13 +3087,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.ask_total_remaining_quantity.dissect = f
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.ask_total_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.ask_total_remaining_quantity, range, value, "Ask Total Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3998,13 +3865,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_duration_of_term_repo.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_duration_of_term_repo, range, value, "Bid Duration Of Term Repo: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_duration_of_term_repo, range, value, "Bid Duration Of Term Repo: Not Applicable")
@@ -4105,13 +3965,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_1_remaining_quantity.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_1_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_1_remaining_quantity, range, value, "Bid Level 1 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4261,13 +4114,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_2_remaining_quantity.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_2_remaining_quantity, range, value, "Bid Level 2 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_2_remaining_quantity, range, value, "Bid Level 2 Remaining Quantity: Not Applicable")
@@ -4415,13 +4261,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_3_remaining_quantity.dissect =
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_3_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_3_remaining_quantity, range, value, "Bid Level 3 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4571,13 +4410,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_4_remaining_quantity.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_4_remaining_quantity, range, value, "Bid Level 4 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_4_remaining_quantity, range, value, "Bid Level 4 Remaining Quantity: Not Applicable")
@@ -4726,13 +4558,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_level_5_remaining_quantity.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_5_remaining_quantity, range, value, "Bid Level 5 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_level_5_remaining_quantity, range, value, "Bid Level 5 Remaining Quantity: Not Applicable")
@@ -4852,13 +4677,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_1_remaining_quantity.
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_1_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_1_remaining_quantity, range, value, "Bid Per Type Level 1 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4980,13 +4798,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_2_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_2_remaining_quantity, range, value, "Bid Per Type Level 2 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_2_remaining_quantity, range, value, "Bid Per Type Level 2 Remaining Quantity: Not Applicable")
@@ -5106,13 +4917,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_3_remaining_quantity.
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_3_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_3_remaining_quantity, range, value, "Bid Per Type Level 3 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5234,13 +5038,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_4_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_4_remaining_quantity, range, value, "Bid Per Type Level 4 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_4_remaining_quantity, range, value, "Bid Per Type Level 4 Remaining Quantity: Not Applicable")
@@ -5361,13 +5158,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_level_5_remaining_quantity.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_5_remaining_quantity, range, value, "Bid Per Type Level 5 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_level_5_remaining_quantity, range, value, "Bid Per Type Level 5 Remaining Quantity: Not Applicable")
@@ -5448,13 +5238,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_per_type_total_remaining_quantity.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_total_remaining_quantity, range, value, "Bid Per Type Total Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_per_type_total_remaining_quantity, range, value, "Bid Per Type Total Remaining Quantity: Not Applicable")
@@ -5514,13 +5297,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bid_total_remaining_quantity.dissect = f
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_total_remaining_quantity, range, value, "Bid Total Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.bid_total_remaining_quantity, range, value, "Bid Total Remaining Quantity: Not Applicable")
@@ -5555,13 +5331,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.board_event_group_code.dissect = functio
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.board_event_group_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -6469,13 +6238,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.category_accumulated_trading_volume.diss
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.category_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.category_accumulated_trading_volume, range, value, "Category Accumulated Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7984,13 +7746,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_1_repo_remaining_qu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_1_repo_remaining_quantity, range, value, "Designated Bid Level 1 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_1_repo_remaining_quantity, range, value, "Designated Bid Level 1 Repo Remaining Quantity: Not Applicable")
@@ -8088,13 +7843,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_10_repo_remaining_q
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_10_repo_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_10_repo_remaining_quantity, range, value, "Designated Bid Level 10 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8194,13 +7942,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_2_repo_remaining_qu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_2_repo_remaining_quantity, range, value, "Designated Bid Level 2 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_2_repo_remaining_quantity, range, value, "Designated Bid Level 2 Repo Remaining Quantity: Not Applicable")
@@ -8298,13 +8039,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_3_repo_remaining_qu
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_3_repo_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_3_repo_remaining_quantity, range, value, "Designated Bid Level 3 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8404,13 +8138,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_4_repo_remaining_qu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_4_repo_remaining_quantity, range, value, "Designated Bid Level 4 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_4_repo_remaining_quantity, range, value, "Designated Bid Level 4 Repo Remaining Quantity: Not Applicable")
@@ -8508,13 +8235,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_5_repo_remaining_qu
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_5_repo_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_5_repo_remaining_quantity, range, value, "Designated Bid Level 5 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8614,13 +8334,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_6_repo_remaining_qu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_6_repo_remaining_quantity, range, value, "Designated Bid Level 6 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_6_repo_remaining_quantity, range, value, "Designated Bid Level 6 Repo Remaining Quantity: Not Applicable")
@@ -8718,13 +8431,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_7_repo_remaining_qu
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_7_repo_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_7_repo_remaining_quantity, range, value, "Designated Bid Level 7 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8824,13 +8530,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_8_repo_remaining_qu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_8_repo_remaining_quantity, range, value, "Designated Bid Level 8 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_8_repo_remaining_quantity, range, value, "Designated Bid Level 8 Repo Remaining Quantity: Not Applicable")
@@ -8928,13 +8627,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_9_repo_remaining_qu
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.designated_bid_level_9_repo_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.designated_bid_level_9_repo_remaining_quantity, range, value, "Designated Bid Level 9 Repo Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9067,13 +8759,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.duration_of_term_repo.dissect = function
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.duration_of_term_repo.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.duration_of_term_repo, range, value, "Duration Of Term Repo: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -10035,13 +9720,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.index_market_capitalization.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
@@ -10075,13 +9753,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.index_number_of_securities.dissect = fun
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.index_number_of_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -10571,13 +10242,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.issued_amount.dissect = function(buffer,
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.issued_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11392,13 +11056,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.member_firm_trust_principal_type_code.di
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: Not Applicable")
@@ -11465,7 +11122,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.message_sequence_number.dissect = functi
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
 
-  -- Blank digits hold no value
+  -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
     display = "Message Sequence Number: No Value"
   end
@@ -11494,13 +11151,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.monthly_cycle_of_coupon_payment.dissect 
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.monthly_cycle_of_coupon_payment.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -11534,13 +11184,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.net_bid_per_type_total_remaining_quantit
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.net_bid_per_type_total_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.net_bid_per_type_total_remaining_quantity, range, value, "Net Bid Per Type Total Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -11604,13 +11247,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.number_of_amortization.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: Not Applicable")
@@ -11643,13 +11279,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.number_of_months_for_grace.dissect = fun
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.number_of_months_for_grace.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -11686,13 +11315,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.number_of_months_to_pay_interest.dissect
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_months_to_pay_interest, range, value, "Number Of Months To Pay Interest: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_months_to_pay_interest, range, value, "Number Of Months To Pay Interest: Not Applicable")
@@ -11725,13 +11347,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.number_of_repo_trade_periods.dissect = f
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.number_of_repo_trade_periods.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -12803,13 +12418,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_1.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: Not Applicable")
@@ -12842,13 +12450,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_10.dissect = function(
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_10.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -12883,13 +12484,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_2.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: Not Applicable")
@@ -12922,13 +12516,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_3.dissect = function(b
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_3.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -12963,13 +12550,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_4.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: Not Applicable")
@@ -13002,13 +12582,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_5.dissect = function(b
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_5.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -13043,13 +12616,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_6.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: Not Applicable")
@@ -13082,13 +12648,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_7.dissect = function(b
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_7.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -13123,13 +12682,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_8.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: Not Applicable")
@@ -13162,13 +12714,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_9.dissect = function(b
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.repo_trade_period_9.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -13296,13 +12841,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.report_trading_total_trading_volume.diss
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.report_trading_total_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.report_trading_total_trading_volume, range, value, "Report Trading Total Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -14065,13 +13603,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.step_applied.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.step_applied, range, value, "Step Applied: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.step_applied, range, value, "Step Applied: Not Applicable")
@@ -14473,13 +14004,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_1_remaining_quantity.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_1_remaining_quantity, range, value, "Total Bid Level 1 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_1_remaining_quantity, range, value, "Total Bid Level 1 Remaining Quantity: Not Applicable")
@@ -14552,13 +14076,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_2_remaining_quantity.dis
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_2_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_2_remaining_quantity, range, value, "Total Bid Level 2 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -14633,13 +14150,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_3_remaining_quantity.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_3_remaining_quantity, range, value, "Total Bid Level 3 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_3_remaining_quantity, range, value, "Total Bid Level 3 Remaining Quantity: Not Applicable")
@@ -14713,13 +14223,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_4_remaining_quantity.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_4_remaining_quantity, range, value, "Total Bid Level 4 Remaining Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = UInt64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_4_remaining_quantity, range, value, "Total Bid Level 4 Remaining Quantity: Not Applicable")
@@ -14792,13 +14295,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_5_remaining_quantity.dis
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.total_bid_level_5_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_bid_level_5_remaining_quantity, range, value, "Total Bid Level 5 Remaining Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -14928,13 +14424,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.total_number_of_instruments_of_the_contr
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.total_number_of_instruments_of_the_contract.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -15376,13 +14865,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.trading_volume.dissect = function(buffer
   local length = koscom_mdcsrealtime_bonda_exture_v2_020.trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = UInt64.new("0")
-    tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.trading_volume, range, value, "Trading Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = UInt64.new("0")

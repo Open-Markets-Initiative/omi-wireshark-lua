@@ -292,13 +292,6 @@ tmx_tsx_level1_qrtmd_v2_8.ask_price.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -332,13 +325,6 @@ tmx_tsx_level1_qrtmd_v2_8.ask_size.dissect = function(buffer, offset, packet, pa
   local length = tmx_tsx_level1_qrtmd_v2_8.ask_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -379,13 +365,6 @@ tmx_tsx_level1_qrtmd_v2_8.bid_price.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
@@ -420,13 +399,6 @@ tmx_tsx_level1_qrtmd_v2_8.bid_size.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: Not Applicable")
@@ -459,13 +431,6 @@ tmx_tsx_level1_qrtmd_v2_8.board_lot.dissect = function(buffer, offset, packet, p
   local length = tmx_tsx_level1_qrtmd_v2_8.board_lot.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -562,13 +527,6 @@ tmx_tsx_level1_qrtmd_v2_8.buy_maximum_quantity.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: Not Applicable")
@@ -602,13 +560,6 @@ tmx_tsx_level1_qrtmd_v2_8.buy_minimum_quantity.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: Not Applicable")
@@ -641,13 +592,6 @@ tmx_tsx_level1_qrtmd_v2_8.buyer_id.dissect = function(buffer, offset, packet, pa
   local length = tmx_tsx_level1_qrtmd_v2_8.buyer_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -721,13 +665,6 @@ tmx_tsx_level1_qrtmd_v2_8.ccp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_level1_qrtmd_v2_8.ccp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -826,13 +763,6 @@ tmx_tsx_level1_qrtmd_v2_8.cop.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_level1_qrtmd_v2_8.cop.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1036,13 +966,6 @@ tmx_tsx_level1_qrtmd_v2_8.face_value.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: Not Applicable")
@@ -1084,13 +1007,6 @@ tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: Not Applicable")
@@ -1131,13 +1047,6 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.dissect = function(buffer, o
   local length = tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1211,13 +1120,6 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_volume.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: Not Applicable")
@@ -1256,13 +1158,6 @@ tmx_tsx_level1_qrtmd_v2_8.indicative_price.dissect = function(buffer, offset, pa
   local length = tmx_tsx_level1_qrtmd_v2_8.indicative_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1403,13 +1298,6 @@ tmx_tsx_level1_qrtmd_v2_8.last_sale.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: Not Applicable")
@@ -1520,13 +1408,6 @@ tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_volume.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: Not Applicable")
@@ -1608,13 +1489,6 @@ tmx_tsx_level1_qrtmd_v2_8.message_length.dissect = function(buffer, offset, pack
   local length = tmx_tsx_level1_qrtmd_v2_8.message_length.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -1790,13 +1664,6 @@ tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: Not Applicable")
@@ -1897,13 +1764,6 @@ tmx_tsx_level1_qrtmd_v2_8.original_trade_id.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: Not Applicable")
@@ -1936,13 +1796,6 @@ tmx_tsx_level1_qrtmd_v2_8.paired_volume.dissect = function(buffer, offset, packe
   local length = tmx_tsx_level1_qrtmd_v2_8.paired_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2016,13 +1869,6 @@ tmx_tsx_level1_qrtmd_v2_8.price_variation.dissect = function(buffer, offset, pac
   local length = tmx_tsx_level1_qrtmd_v2_8.price_variation.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2187,13 +2033,6 @@ tmx_tsx_level1_qrtmd_v2_8.sell_maximum_quantity.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: Not Applicable")
@@ -2226,13 +2065,6 @@ tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity.dissect = function(buffer, offse
   local length = tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2267,13 +2099,6 @@ tmx_tsx_level1_qrtmd_v2_8.seller_id.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: Not Applicable")
@@ -2306,13 +2131,6 @@ tmx_tsx_level1_qrtmd_v2_8.sequence_number.dissect = function(buffer, offset, pac
   local length = tmx_tsx_level1_qrtmd_v2_8.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2430,13 +2248,6 @@ tmx_tsx_level1_qrtmd_v2_8.stock_group.dissect = function(buffer, offset, packet,
   local length = tmx_tsx_level1_qrtmd_v2_8.stock_group.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2590,13 +2401,6 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_stock_groups.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: Not Applicable")
@@ -2629,13 +2433,6 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols.dissect = function(buffer, off
   local length = tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2699,13 +2496,6 @@ tmx_tsx_level1_qrtmd_v2_8.trade_id.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: Not Applicable")
@@ -2744,13 +2534,6 @@ tmx_tsx_level1_qrtmd_v2_8.trade_price.dissect = function(buffer, offset, packet,
   local length = tmx_tsx_level1_qrtmd_v2_8.trade_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2879,13 +2662,6 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: Not Applicable")
@@ -2926,13 +2702,6 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.dissect = function(buffer, offset, p
   local length = tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -2975,13 +2744,6 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: No Value")
-    return offset + length, value
-  end
-
   if value == nil then
     value = 0
     local item = tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: Not Applicable")
@@ -3015,13 +2777,6 @@ tmx_tsx_level1_qrtmd_v2_8.volume.dissect = function(buffer, offset, packet, pare
   local length = tmx_tsx_level1_qrtmd_v2_8.volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
@@ -3061,13 +2816,6 @@ tmx_tsx_level1_qrtmd_v2_8.vwap.dissect = function(buffer, offset, packet, parent
   local length = tmx_tsx_level1_qrtmd_v2_8.vwap.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
-
-  -- Blank digits hold no value
-  if range:raw() == string.rep("\32", length) then
-    value = 0
-    tree.add(parent, omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: No Value")
-    return offset + length, value
-  end
 
   if value == nil then
     value = 0
