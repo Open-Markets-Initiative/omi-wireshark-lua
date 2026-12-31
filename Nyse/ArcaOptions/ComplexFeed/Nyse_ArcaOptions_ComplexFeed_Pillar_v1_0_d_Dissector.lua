@@ -4492,7 +4492,6 @@ nyse_arcaoptions_complexfeed_pillar_v1_0_d.outright_series_index_mapping_message
       record_frame = packet.number,
       record_previous = nyse_arcaoptions_complexfeed_pillar_v1_0_d.conversation.current.outright_series_index_mapping_message[series_index],
       series_index = series_index,
-      series_index = series_index,
       option_symbol_root = option_symbol_root,
       price_scale_code = price_scale_code,
     }

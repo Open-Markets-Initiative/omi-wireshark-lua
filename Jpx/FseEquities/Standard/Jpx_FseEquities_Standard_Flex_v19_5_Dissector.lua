@@ -64,7 +64,7 @@ omi_jpx_fseequities_standard_flex_v19_5.fields.index_medium_classification = Pro
 omi_jpx_fseequities_standard_flex_v19_5.fields.issue_basic_medium_classification = ProtoField.new("Issue Basic Medium Classification", "jpx.fseequities.standard.flex.v19.5.issuebasicmediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of a Issue Basic Message. Indicates details and other information.")
 omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification = ProtoField.new("Issue Classification", "jpx.fseequities.standard.flex.v19.5.issueclassification", ftypes.STRING, nil, nil, nil, "Set in issue realtime message and issue basic message. In the case of Control, Index and Statistics Message, space is set.")
 omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification_large_classification = ProtoField.new("Issue Classification Large Classification", "jpx.fseequities.standard.flex.v19.5.issueclassificationlargeclassification", ftypes.STRING, nil, nil, nil, "Large Classification of the Issue Classification Code.")
-omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification_medium_classification = ProtoField.new("Issue Classification Medium Classification", "jpx.fseequities.standard.flex.v19.5.issueclassificationmediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of the Issue Classification Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW / 14 Exchangeable Bond.")
+omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification_medium_classification = ProtoField.new("Issue Classification Medium Classification", "jpx.fseequities.standard.flex.v19.5.issueclassificationmediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of the Issue Classification Code. Under Large Classification 01 Stock-Related: 11 Prime Market (Domestic Stock), 12 Standard Market (Domestic Stock), 13 Prime Market (Foreign Stock), 14 Growth Market (Domestic Stock), 15 Domestic Beneficiary Certificate of Investment Trust, 16 Foreign Beneficiary Certificate of Investment Trust, 17 Preferred Share, 18 Growth Market (Foreign Stock), 19 Investment Certificate, 21 Standard Market (Foreign Stock), 22 TOKYO PRO Market (Domestic Stock), 23 TOKYO PRO Market (Foreign Stock), 99 Test Issue. Under Large Classification 02 CB-Related: 11 CB, 13 SW (It is not used for time being), 14 Exchangeable Bond.")
 omi_jpx_fseequities_standard_flex_v19_5.fields.issue_realtime_medium_classification = ProtoField.new("Issue Realtime Medium Classification", "jpx.fseequities.standard.flex.v19.5.issuerealtimemediumclassification", ftypes.STRING, nil, nil, nil, "Medium Classification of a Issue Realtime Message. Indicates details and other information.")
 omi_jpx_fseequities_standard_flex_v19_5.fields.issue_status = ProtoField.new("Issue Status", "jpx.fseequities.standard.flex.v19.5.issuestatus", ftypes.STRING, nil, nil, nil, "Indicates issue status.")
 omi_jpx_fseequities_standard_flex_v19_5.fields.limit_down_flag = ProtoField.new("Limit Down Flag", "jpx.fseequities.standard.flex.v19.5.limitdownflag", ftypes.STRING, nil, nil, nil, "Indicates limit down.")
@@ -686,9 +686,6 @@ jpx_fseequities_standard_flex_v19_5.exchange_code = {}
 -- Size: Exchange Code
 jpx_fseequities_standard_flex_v19_5.exchange_code.size = 1
 
--- Parse: Exchange Code
-jpx_fseequities_standard_flex_v19_5.exchange_code.parse = TvbRange.string
-
 -- Display: Exchange Code
 jpx_fseequities_standard_flex_v19_5.exchange_code.display = function(value)
   if value == "1" then
@@ -707,7 +704,7 @@ jpx_fseequities_standard_flex_v19_5.exchange_code.display = function(value)
     return "Exchange Code: Other (0)"
   end
   if value == " " then
-    return "Exchange Code: Control Message (<whitespace>)"
+    return "Exchange Code: Not Applicable (<whitespace>)"
   end
 
   return "Exchange Code: Unknown("..value..")"
@@ -717,7 +714,15 @@ end
 jpx_fseequities_standard_flex_v19_5.exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_fseequities_standard_flex_v19_5.exchange_code.size
   local range = buffer(offset, length)
-  local value = jpx_fseequities_standard_flex_v19_5.exchange_code.parse(range)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = jpx_fseequities_standard_flex_v19_5.exchange_code.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_jpx_fseequities_standard_flex_v19_5.fields.exchange_code, range, value, display)
@@ -834,6 +839,9 @@ jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification = 
 -- Size: Issue Classification Large Classification
 jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.size = 2
 
+-- Parse: Issue Classification Large Classification
+jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.parse = TvbRange.string
+
 -- Display: Issue Classification Large Classification
 jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.display = function(value)
   if value == "01" then
@@ -842,10 +850,8 @@ jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.di
   if value == "02" then
     return "Issue Classification Large Classification: Cbrelated (02)"
   end
-
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Issue Classification Large Classification: No Value"
+  if value == "  " then
+    return "Issue Classification Large Classification: Not Applicable (<whitespace>)"
   end
 
   return "Issue Classification Large Classification: Unknown("..value..")"
@@ -855,13 +861,8 @@ end
 jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.dissect = function(buffer, offset, packet, parent)
   local length = jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.parse(range)
   local display = jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Issue Classification Large Classification: No Value"
-  end
 
   tree.add(parent, omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification_large_classification, range, value, display)
 
@@ -870,20 +871,27 @@ end
 
 -----------------------------------------------------------------------
 -- Issue Classification Medium Classification: Medium Classification of the Issue Classification
--- Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market
--- (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW
--- / 14 Exchangeable Bond.
+-- Code. Under Large Classification 01 Stock-Related: 11 Prime Market (Domestic Stock), 12 Standard
+-- Market (Domestic Stock), 13 Prime Market (Foreign Stock), 14 Growth Market (Domestic Stock), 15
+-- Domestic Beneficiary Certificate of Investment Trust, 16 Foreign Beneficiary Certificate of
+-- Investment Trust, 17 Preferred Share, 18 Growth Market (Foreign Stock), 19 Investment
+-- Certificate, 21 Standard Market (Foreign Stock), 22 TOKYO PRO Market (Domestic Stock), 23 TOKYO
+-- PRO Market (Foreign Stock), 99 Test Issue. Under Large Classification 02 CB-Related: 11 CB, 13 SW
+-- (It is not used for time being), 14 Exchangeable Bond.
 
 jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification = {}
 
 -- Size: Issue Classification Medium Classification
 jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.size = 2
 
+-- Parse: Issue Classification Medium Classification
+jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.parse = TvbRange.string
+
 -- Display: Issue Classification Medium Classification
 jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
-    return "Issue Classification Medium Classification: No Value"
+  if value:match("^%s*(.-)%s*$") == "  " then
+    return "Issue Classification Medium Classification: Not Applicable"
   end
 
   return "Issue Classification Medium Classification: "..value
@@ -893,13 +901,8 @@ end
 jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.dissect = function(buffer, offset, packet, parent)
   local length = jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.parse(range)
   local display = jpx_fseequities_standard_flex_v19_5.issue_classification_medium_classification.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
-    display = "Issue Classification Medium Classification: No Value"
-  end
 
   tree.add(parent, omi_jpx_fseequities_standard_flex_v19_5.fields.issue_classification_medium_classification, range, value, display)
 
@@ -1625,6 +1628,11 @@ jpx_fseequities_standard_flex_v19_5.sequence_number.size = 8
 
 -- Display: Sequence Number
 jpx_fseequities_standard_flex_v19_5.sequence_number.display = function(value)
+  -- Check if field has value
+  if value ==          then
+    return "Sequence Number: Not Applicable"
+  end
+
   return "Sequence Number: "..value
 end
 
@@ -1658,6 +1666,9 @@ jpx_fseequities_standard_flex_v19_5.session_distinction = {}
 -- Size: Session Distinction
 jpx_fseequities_standard_flex_v19_5.session_distinction.size = 2
 
+-- Parse: Session Distinction
+jpx_fseequities_standard_flex_v19_5.session_distinction.parse = TvbRange.string
+
 -- Display: Session Distinction
 jpx_fseequities_standard_flex_v19_5.session_distinction.display = function(value)
   if value == "01" then
@@ -1669,7 +1680,7 @@ jpx_fseequities_standard_flex_v19_5.session_distinction.display = function(value
   if value == "00" then
     return "Session Distinction: Out Of Service (00)"
   end
-  if value == "" then
+  if value == "  " then
     return "Session Distinction: Not Applicable (<whitespace>)"
   end
 
@@ -1680,7 +1691,7 @@ end
 jpx_fseequities_standard_flex_v19_5.session_distinction.dissect = function(buffer, offset, packet, parent)
   local length = jpx_fseequities_standard_flex_v19_5.session_distinction.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = jpx_fseequities_standard_flex_v19_5.session_distinction.parse(range)
   local display = jpx_fseequities_standard_flex_v19_5.session_distinction.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_jpx_fseequities_standard_flex_v19_5.fields.session_distinction, range, value, display)
@@ -4766,7 +4777,7 @@ end
 jpx_fseequities_standard_flex_v19_5.issue_classification.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Issue Classification Large Classification: 2 Byte Ascii String Enum with 2 values
+  -- Issue Classification Large Classification: 2 Byte Ascii String Enum with 3 values
   index, issue_classification_large_classification = jpx_fseequities_standard_flex_v19_5.issue_classification_large_classification.dissect(buffer, index, packet, parent)
 
   -- Issue Classification Medium Classification: 2 Byte Ascii String Nullable
@@ -4891,7 +4902,7 @@ jpx_fseequities_standard_flex_v19_5.message_serial_no.fields = function(buffer, 
   -- Multicast Group Number: 3 Byte Ascii String
   index, multicast_group_number = jpx_fseequities_standard_flex_v19_5.multicast_group_number.dissect(buffer, index, packet, parent)
 
-  -- Sequence Number: 8 Byte Ascii String
+  -- Sequence Number: 8 Byte Ascii String Nullable
   index, sequence_number = jpx_fseequities_standard_flex_v19_5.sequence_number.dissect(buffer, index, packet, parent)
 
   return index
@@ -4958,7 +4969,7 @@ jpx_fseequities_standard_flex_v19_5.service_header.fields = function(buffer, off
   index, issue_classification = jpx_fseequities_standard_flex_v19_5.issue_classification.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Issue Classification Large Classification
-  local issue_classification_large_classification = trim_right_spaces(buffer(index - 4, 2):string())
+  local issue_classification_large_classification = buffer(index - 4, 2):string()
 
   -- Issue Code: Runtime Type with 4 branches
   index = jpx_fseequities_standard_flex_v19_5.issue_code.dissect(buffer, index, packet, parent, issue_classification_large_classification)

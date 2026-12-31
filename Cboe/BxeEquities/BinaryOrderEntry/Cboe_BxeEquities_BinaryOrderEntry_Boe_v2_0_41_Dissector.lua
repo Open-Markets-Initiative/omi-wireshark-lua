@@ -1174,10 +1174,14 @@ omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.report_time_utc = Proto
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.report_time = ProtoField.new("Report Time", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.reporttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.reserved_1 = ProtoField.new("Reserved 1", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for Cboe internal use.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.restatement_reason = ProtoField.new("Restatement Reason", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.restatementreason", ftypes.STRING, nil, nil, nil, "The reason for this Order Restated message. R = Reroute X = Locked in cross W = Wash L = Reload Q = Liquidity Updated Cboe reserves the right to add new values as necessary without prior notice.")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.resting_book = ProtoField.new("Resting Book", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.restingbook", ftypes.STRING, nil, nil, nil, "4th character: the resting book")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.return_bitfield = ProtoField.new("Return Bitfield", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.returnbitfield", ftypes.UINT8, nil, nil, nil, "Bitfield identifying fields to return.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.return_bitfields = ProtoField.new("Return Bitfields", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.returnbitfields", ftypes.STRING, nil, nil, nil, "Repeating group stated NumberOfReturnBitfields times.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.return_bitfields_param_group = ProtoField.new("Return Bitfields Param Group", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.returnbitfieldsparamgroup", ftypes.STRING, nil, nil, nil, "ReturnBitfieldsParamGroup")
-omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.routinginst", ftypes.STRING)
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_destination = ProtoField.new("Routing Destination", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.routingdestination", ftypes.STRING, nil, nil, nil, "1st character: the target destination")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.routinginst", ftypes.STRING, nil, nil, nil, "Routing instruction, read by character position")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_modifier = ProtoField.new("Routing Modifier", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.routingmodifier", ftypes.STRING, nil, nil, nil, "2nd character: the book, or whether to re-route on lock/cross")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_strategy = ProtoField.new("Routing Strategy", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.routingstrategy", ftypes.STRING, nil, nil, nil, "3rd character: the routing strategy")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.rpt_time_utc = ProtoField.new("Rpt Time", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.rpttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.rpt_time = ProtoField.new("Rpt Time", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.rpttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.secondary_order_id = ProtoField.new("Secondary Order Id", "cboe.bxeequities.binaryorderentry.boe.v2.0.41.secondaryorderid", ftypes.UINT64)
@@ -2995,8 +2999,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.parse = TvbRange.uint
 
 -- Display: Client Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.labels = {
+  [0] = "Client Qualified Role: None (0)",
+  [23] = "Client Qualified Role: Firm Or Legal Entity (23)",
+  [24] = "Client Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.display = function(value)
-  return "Client Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.labels[value] or "Client Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Client Qualified Role
@@ -3495,8 +3505,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.size = 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.parse = TvbRange.le_uint
 
 -- Display: Executor Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.labels = {
+  [3] = "Executor Id: Nore (3)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.display = function(value)
-  return "Executor Id: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.labels[value] or "Executor Id: Unknown("..value..")"
 end
 
 -- Dissect: Executor Id
@@ -3523,8 +3537,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.parse = TvbRange.uint
 
 -- Display: Executor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.labels = {
+  [0] = "Executor Qualified Role: None (0)",
+  [22] = "Executor Qualified Role: Algorithm (22)",
+  [24] = "Executor Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.display = function(value)
-  return "Executor Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.labels[value] or "Executor Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Executor Qualified Role
@@ -3737,8 +3757,13 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.parse = TvbRange.uint
 
 -- Display: Investor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.labels = {
+  [22] = "Investor Qualified Role: Algorithm (22)",
+  [24] = "Investor Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.display = function(value)
-  return "Investor Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.labels[value] or "Investor Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Investor Qualified Role
@@ -4235,8 +4260,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.parse = TvbRange.uint
 
 -- Display: Match Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.labels = {
+  [3] = "Match Type: Trade Reporting On Exchange (3)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.display = function(value)
-  return "Match Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.labels[value] or "Match Type: Unknown("..value..")"
 end
 
 -- Dissect: Match Type
@@ -4993,7 +5022,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_origination.display = functi
   end
 
   if value == "5" then
-    return "Order Origination: Dea Indicates Dea Activity As Deemed By Mi Fid Ii (5)"
+    return "Order Origination: Dea (5)"
   end
   if value == "0" then
     return "Order Origination: Non Dea (0)"
@@ -5601,7 +5630,10 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.price_formation.display = function
   end
 
   if value == "3" then
-    return "Price Formation: Negotiated Trade Subject To Conditions Other Than The (3)"
+    return "Price Formation: Negotiated Trade Subject To Conditions Other Than The Current Market Price (3)"
+  end
+  if value == "P" then
+    return "Price Formation: Plain Vanilla Trade (P)"
   end
   if value == "T" then
     return "Price Formation: Non Price Forming Trade (T)"
@@ -5888,6 +5920,56 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.restatement_reason.dissect = funct
 end
 
 -----------------------------------------------------------------------
+-- Resting Book: 4th character: the resting book
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book = {}
+
+-- Size: Resting Book
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.size = 1
+
+-- Display: Resting Book
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Resting Book: No Value"
+  end
+
+  if value == "I" then
+    return "Resting Book: Rest On Cboe Integrated Book (I)"
+  end
+  if value == "D" then
+    return "Resting Book: Rest On Cboe Dark Book (D)"
+  end
+
+  return "Resting Book: Unknown("..value..")"
+end
+
+-- Dissect: Resting Book
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Resting Book: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.resting_book, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Return Bitfield: Bitfield identifying fields to return.
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield = {}
@@ -5916,47 +5998,187 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Routing Inst
+-- Routing Destination: 1st character: the target destination
 
-cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst = {}
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination = {}
 
--- Size: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.size = 4
+-- Size: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.size = 1
 
--- Display: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.display = function(value)
+-- Display: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
-    return "Routing Inst: No Value"
+  if value == nil or value == 0 then
+    return "Routing Destination: No Value"
   end
 
-  return "Routing Inst: "..value
+  if value == "B" then
+    return "Routing Destination: Cboe Only (B)"
+  end
+  if value == "P" then
+    return "Routing Destination: Cboe Only Post Only (P)"
+  end
+  if value == "U" then
+    return "Routing Destination: Dark Sweep (U)"
+  end
+  if value == "u" then
+    return "Routing Destination: Dark Lit (u)"
+  end
+  if value == "W" then
+    return "Routing Destination: Lit Sweep Best Price (W)"
+  end
+  if value == "X" then
+    return "Routing Destination: Lit Sweep Sequential (X)"
+  end
+  if value == "R" then
+    return "Routing Destination: Smart Route To Visible Markets (R)"
+  end
+  if value == "L" then
+    return "Routing Destination: Cboe Plus Drt Only (L)"
+  end
+  if value == "Y" then
+    return "Routing Destination: Cboe Plus Primary Listing Exchange (Y)"
+  end
+
+  return "Routing Destination: Unknown("..value..")"
 end
 
--- Dissect: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.size
+-- Dissect: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.size
   local range = buffer(offset, length)
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- parse as byte
+  local value = range:uint()
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
+  -- check if value is non zero
+  if value ~= 0 then
     value = range:string()
   end
 
-  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.display(value, buffer, offset, packet, parent)
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a null character
   if range:range(0, 1):uint() == 0 then
-    display = "Routing Inst: No Value"
+    display = "Routing Destination: No Value"
   end
 
-  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_inst, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_destination, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Routing Modifier: 2nd character: the book, or whether to re-route on lock/cross
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier = {}
+
+-- Size: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.size = 1
+
+-- Display: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Routing Modifier: No Value"
+  end
+
+  if value == "D" then
+    return "Routing Modifier: Cboe Dark Book Only (D)"
+  end
+  if value == "A" then
+    return "Routing Modifier: Cboe Automatic Dark Routed (A)"
+  end
+  if value == "P" then
+    return "Routing Modifier: Cboe Periodic Auction Book (P)"
+  end
+  if value == "N" then
+    return "Routing Modifier: Do Not Re Route (N)"
+  end
+  if value == "C" then
+    return "Routing Modifier: Re Route Only If Another Market Crosses The Limit (C)"
+  end
+  if value == "L" then
+    return "Routing Modifier: Re Route Only If Another Market Locks Or Crosses The Limit (L)"
+  end
+
+  return "Routing Modifier: Unknown("..value..")"
+end
+
+-- Dissect: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Modifier: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_modifier, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Routing Strategy: 3rd character: the routing strategy
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy = {}
+
+-- Size: Routing Strategy
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.size = 1
+
+-- Display: Routing Strategy
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Routing Strategy: No Value"
+  end
+
+  if value == "N" then
+    return "Routing Strategy: Use Default Strategy (N)"
+  end
+  if value == "D" then
+    return "Routing Strategy: Parallel D (D)"
+  end
+  if value == "2" then
+    return "Routing Strategy: Parallel 2D (2)"
+  end
+
+  return "Routing Strategy: Unknown("..value..")"
+end
+
+-- Dissect: Routing Strategy
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Strategy: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_strategy, range, value, display)
 
   return offset + length, value
 end
@@ -6029,8 +6251,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.parse = TvbRange.uint
 
 -- Display: Secondary Trd Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.labels = {
+  [64] = "Secondary Trd Type: Benchmark Trade (64)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.display = function(value)
-  return "Secondary Trd Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.labels[value] or "Secondary Trd Type: Unknown("..value..")"
 end
 
 -- Dissect: Secondary Trd Type
@@ -6760,6 +6986,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.parse = TvbR
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.labels = {
   [0] = "Trade Price Condition: Cum Dividend (0)",
   [2] = "Trade Price Condition: Ex Dividend (2)",
+  [13] = "Trade Price Condition: Special Dividend (13)",
 }
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.display = function(value)
@@ -6993,7 +7220,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.parse = TvbRange
 -- Display: Trade Report Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.labels = {
   [0] = "Trade Report Type: Submit For All New Trade Reports (0)",
-  [6] = "Trade Report Type: Trade Report Cancel To Cancel Any Acknowledged But (6)",
+  [6] = "Trade Report Type: Trade Report Cancel (6)",
 }
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.display = function(value)
@@ -7088,6 +7315,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.labels = {
   [9] = "Trading Session Sub Id: Unscheduled Auction (9)",
   [3] = "Trading Session Sub Id: Continuous Trading (3)",
   [5] = "Trading Session Sub Id: Post Trading (5)",
+  [10] = "Trading Session Sub Id: Out Of Main Session Trading (10)",
 }
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.display = function(value)
@@ -7197,8 +7425,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.parse = TvbRange.uint
 
 -- Display: Trd Sub Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.labels = {
+  [37] = "Trd Sub Type: Agency Cross Trade (37)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.display = function(value)
-  return "Trd Sub Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.labels[value] or "Trd Sub Type: Unknown("..value..")"
 end
 
 -- Dissect: Trd Sub Type
@@ -7330,7 +7562,11 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.venue_type.display = function(valu
     return "Venue Type: No Value"
   end
 
-  return "Venue Type: "..value
+  if value == "O" then
+    return "Venue Type: Off Book (O)"
+  end
+
+  return "Venue Type: Unknown("..value..")"
 end
 
 -- Dissect: Venue Type
@@ -7383,7 +7619,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.waiver_type.display = function(val
     return "Waiver Type: Negotiated Trade In Illiquid Instrument (1)"
   end
   if value == "2" then
-    return "Waiver Type: Negotiated Trade Subject To Conidtions Other Than The (2)"
+    return "Waiver Type: Negotiated Trade Subject To Conditions Other Than The Current Market Price (2)"
   end
   if value == "3" then
     return "Waiver Type: Reference Price (3)"
@@ -16586,6 +16822,77 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancel_or_correct_v_2_messag
     cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancel_or_correct_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_cancel_or_correct_v_2_message)
 
     return index
+  end
+end
+
+-----------------------------------------------------------------------
+-- Routing Inst: Routing instruction, read by character position
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst = {}
+
+-- Size: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.size =
+  cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.size
+
+-- Display: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.display = function(packet, parent, value, length)
+  -- Check if struct has text
+  if value == nil or value == '' then
+    return "No Value"
+  end
+
+  return value
+end
+
+-- Dissect Fields: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Routing Destination: 1 Byte Ascii String Enum with 9 values
+  index, routing_destination = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_destination.dissect(buffer, index, packet, parent)
+
+  -- Routing Modifier: 1 Byte Ascii String Enum with 6 values
+  index, routing_modifier = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_modifier.dissect(buffer, index, packet, parent)
+
+  -- Routing Strategy: 1 Byte Ascii String Enum with 3 values
+  index, routing_strategy = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_strategy.dissect(buffer, index, packet, parent)
+
+  -- Resting Book: 1 Byte Ascii String Enum with 2 values
+  index, resting_book = cboe_bxeequities_binaryorderentry_boe_v2_0_41.resting_book.dissect(buffer, index, packet, parent)
+
+  -- Struct text: the bytes the fields covered, trimmed at the first null
+  local routing_inst = ''
+  if index > offset then
+    local text = buffer(offset, index - offset)
+    local tail = buffer(index - 1, 1):uint()
+    if tail == 0 then
+      routing_inst = text:stringz()
+    else
+      routing_inst = text:string()
+    end
+  end
+
+  return index, routing_inst
+end
+
+-- Dissect: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.routing_inst, buffer(offset, 0))
+    local index, value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.display(packet, parent, value, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_bxeequities_binaryorderentry_boe_v2_0_41.routing_inst.fields(buffer, offset, packet, parent)
   end
 end
 

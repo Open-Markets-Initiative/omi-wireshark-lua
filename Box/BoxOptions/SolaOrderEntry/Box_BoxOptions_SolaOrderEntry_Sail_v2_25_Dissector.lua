@@ -61,7 +61,7 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data = ProtoField.n
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_data_dealer = ProtoField.new("Clearing Data Dealer", "box.boxoptions.solaorderentry.sail.v2.25.clearingdatadealer", ftypes.STRING, nil, nil, nil, "The guide states these fields once, as Clearing Data, for every message that carries them.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_destination = ProtoField.new("Clearing Destination", "box.boxoptions.solaorderentry.sail.v2.25.clearingdestination", ftypes.STRING, nil, nil, nil, "Identifies a firm referenced in the SOLA® database")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_instruction = ProtoField.new("Clearing Instruction", "box.boxoptions.solaorderentry.sail.v2.25.clearinginstruction", ftypes.STRING, nil, nil, nil, "Client Account Number Following characters are accepted but are not transferred to OCC on trade submissions: > (greater than), < (less than), ‘ (single quote), “ (double quote), & (ampersand)")
-omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_operation_mode = ProtoField.new("Clearing Operation Mode", "box.boxoptions.solaorderentry.sail.v2.25.clearingoperationmode", ftypes.STRING, nil, nil, nil, "Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.")
+omi_box_boxoptions_solaorderentry_sail_v2_25.fields.clearing_operation_mode = ProtoField.new("Clearing Operation Mode", "box.boxoptions.solaorderentry.sail.v2.25.clearingoperationmode", ftypes.STRING, nil, nil, nil, "Indicates the pre-posting action to be taken by the clearing system when a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction field")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.client_order_id = ProtoField.new("Client Order Id", "box.boxoptions.solaorderentry.sail.v2.25.clientorderid", ftypes.STRING, nil, nil, nil, "Client Order Id Unique identifier for orders as assigned by participants. Trailing blanks are not significant.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.complex_order_auction_entry_occurrence = ProtoField.new("Complex Order Auction Entry Occurrence", "box.boxoptions.solaorderentry.sail.v2.25.complexorderauctionentryoccurrence", ftypes.STRING, nil, nil, nil, "The guide states this block as 2 to 16 occurrences.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.counterpart_account_type = ProtoField.new("Counterpart Account Type", "box.boxoptions.solaorderentry.sail.v2.25.counterpartaccounttype", ftypes.STRING, nil, nil, nil, "6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional Customer W: Broker Dealer cleared as Customer X: Away Market Maker")
@@ -171,7 +171,7 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_2 = ProtoField.new(
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_4 = ProtoField.new("Reserved 4", "box.boxoptions.solaorderentry.sail.v2.25.reserved4", ftypes.BYTES, nil, nil, nil, "Stated inline as String (4)")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_6 = ProtoField.new("Reserved 6", "box.boxoptions.solaorderentry.sail.v2.25.reserved6", ftypes.BYTES, nil, nil, nil, "Stated inline as Numeric (6)")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.reserved_8 = ProtoField.new("Reserved 8", "box.boxoptions.solaorderentry.sail.v2.25.reserved8", ftypes.BYTES, nil, nil, nil, "Stated inline as String (8)")
-omi_box_boxoptions_solaorderentry_sail_v2_25.fields.risk_team_lock_out = ProtoField.new("Risk Team Lock Out", "box.boxoptions.solaorderentry.sail.v2.25.riskteamlockout", ftypes.STRING, nil, nil, nil, "L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.")
+omi_box_boxoptions_solaorderentry_sail_v2_25.fields.risk_team_lock_out = ProtoField.new("Risk Team Lock Out", "box.boxoptions.solaorderentry.sail.v2.25.riskteamlockout", ftypes.STRING, nil, nil, nil, "L: Locked U: Unlocked")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.second_reserved_2 = ProtoField.new("Second Reserved 2", "box.boxoptions.solaorderentry.sail.v2.25.secondreserved2", ftypes.BYTES, nil, nil, nil, "Stated inline as String (2)")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_additional_client_memo = ProtoField.new("Selling Additional Client Memo", "box.boxoptions.solaorderentry.sail.v2.25.sellingadditionalclientmemo", ftypes.STRING, nil, nil, nil, "Free format text string can be used to transmit additional information for processing. Left justified, right blank filled Format rules: None of the following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII characters in the decimal code ranges between 0 and 31 and 127 and up are not permitted.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.selling_clearing_data = ProtoField.new("Selling Clearing Data", "box.boxoptions.solaorderentry.sail.v2.25.sellingclearingdata", ftypes.STRING, nil, nil, nil, "The guide states these fields once, as Clearing Data, for every message that carries them.")
@@ -181,7 +181,7 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.session_id = ProtoField.new(
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_price_term = ProtoField.new("Special Price Term", "box.boxoptions.solaorderentry.sail.v2.25.specialpriceterm", ftypes.STRING, nil, nil, nil, "PIP Solicitation Facilitation B: Solicitation Auction C: Facilitation Auction G: Regular PIP X: Customer Cross Order or Qualified Contingent Cross Order Note: These values specify the type of Auction to be started. Order Entry ’ ’: (Blank), No Special Price Term O: Directed Order P: Preferenced Order R: Floor Trade A: Indication of Interest")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.special_trade_indicator = ProtoField.new("Special Trade Indicator", "box.boxoptions.solaorderentry.sail.v2.25.specialtradeindicator", ftypes.STRING, nil, nil, nil, "Defines the type of trade A: As-Of-Trade B: Block Trade L: Late Trade O: Hidden Trade S: Size Adjustment Trade R: Floor Trade D: Customer Cross Order or Qualified Contingent Cross Order Applies to Solicitation, Facilitation and Floor Trade only: g: Contingent Trade (trade was not controlled against the NBBO)")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.start_of_message_in_error = ProtoField.new("Start Of Message In Error", "box.boxoptions.solaorderentry.sail.v2.25.startofmessageinerror", ftypes.STRING, nil, nil, nil, "Stated inline as String (100)")
-omi_box_boxoptions_solaorderentry_sail_v2_25.fields.status = ProtoField.new("Status", "box.boxoptions.solaorderentry.sail.v2.25.status", ftypes.STRING, nil, nil, nil, "Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. \" \": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a 'Directed/Routed Order' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill) The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.")
+omi_box_boxoptions_solaorderentry_sail_v2_25.fields.status = ProtoField.new("Status", "box.boxoptions.solaorderentry.sail.v2.25.status", ftypes.STRING, nil, nil, nil, "Provides the Participant with the outcome reserved for the order that is the subject of the entry, modification, or cancellation. \" \": Order put in the Order Book (having possibly been partially executed) A: Order cancelled by the trader or at the end of the exposition phase B: Order has been eliminated by the trading system due to invalid out of limits price D: The order is a 'Directed/Routed Order' and has been received by ExecutingParticipant E: The order has been eliminated by the trading system G: Cancelled By Supervisor I: Session Order has been cancelled when the Participant closes or loses his connection to the SOLA trading system J: Eliminated Due To Maximum Nb Triggers Limit Exceeded K: Eliminated Due To Trade Activity Limit Exceeded L: Order has been sent to the away exchange M: Cancelled by the BOX Market Operations Center (MOC) O: Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order executed in full (or partially and the remaining part could not be put in the Order Book) (Fill & Kill)")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_group = ProtoField.new("Strategy Group", "box.boxoptions.solaorderentry.sail.v2.25.strategygroup", ftypes.STRING, nil, nil, nil, "Group Identification within the system. A Group is composed of instruments and is usually associated with a specific underlying.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_instrument_id = ProtoField.new("Strategy Instrument Id", "box.boxoptions.solaorderentry.sail.v2.25.strategyinstrumentid", ftypes.STRING, nil, nil, nil, "Instrument identification within a Group")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.strategy_trade_number = ProtoField.new("Strategy Trade Number", "box.boxoptions.solaorderentry.sail.v2.25.strategytradenumber", ftypes.UINT32, nil, nil, nil, "Identifies the trade number for an instrument and one day")
@@ -198,7 +198,7 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_number = ProtoField.ne
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_price = ProtoField.new("Trade Price", "box.boxoptions.solaorderentry.sail.v2.25.tradeprice", ftypes.STRING, nil, nil, nil, "Price with format indicator and price mantissa Format indicator (1): If the format indicator is Alpha, it means that the price is negative (A means negative value with no decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the format indicator is Numeric, it means that the price is positive (0 means positive value with no decimal, 1 means positive value with one decimal, 2 means positive value with 2 decimals, etc.). If the format indicator is set to spaces, it means that the price is not significant. Price mantissa (9): Represents the price value including the number of decimals defined in the format indicator. Examples: Format indicator = 2; Price mantissa = 3509438; Price = 35094.38 Format indicator = A; Price mantissa = 3567838; Price = -3567838 Format indicator = ; Price mantissa = 3567838; Price = not significant")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trade_type = ProtoField.new("Trade Type", "box.boxoptions.solaorderentry.sail.v2.25.tradetype", ftypes.STRING, nil, nil, nil, "Identifies the origin of the trade A: Traded during a Guaranteed Auction B: Solicitation Auction C: Facilitation Auction F: Traded during Continuous Trading following FIFO algorithm M: Trade entered by Market Operations O: Traded during Opening")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_id = ProtoField.new("Trader Id", "box.boxoptions.solaorderentry.sail.v2.25.traderid", ftypes.STRING, nil, nil, nil, "Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader Identifier")
-omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_lock_out = ProtoField.new("Trader Lock Out", "box.boxoptions.solaorderentry.sail.v2.25.traderlockout", ftypes.STRING, nil, nil, nil, "L: Locked U: Unlocked The guide states no width for this type. One character is inferred from the values it states, each of which is one character wide.")
+omi_box_boxoptions_solaorderentry_sail_v2_25.fields.trader_lock_out = ProtoField.new("Trader Lock Out", "box.boxoptions.solaorderentry.sail.v2.25.traderlockout", ftypes.STRING, nil, nil, nil, "L: Locked U: Unlocked")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.type_of_cancellation = ProtoField.new("Type Of Cancellation", "box.boxoptions.solaorderentry.sail.v2.25.typeofcancellation", ftypes.STRING, nil, nil, nil, "Type of cancellation A: All L: Locked O: OrdersOnly Q: QuotesOnly")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence = ProtoField.new("User Connection Occurrence", "box.boxoptions.solaorderentry.sail.v2.25.userconnectionoccurrence", ftypes.STRING, nil, nil, nil, "The guide states this block as (1 to 99 occurrences).")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_id = ProtoField.new("User Id", "box.boxoptions.solaorderentry.sail.v2.25.userid", ftypes.STRING, nil, nil, nil, "Identifies the User for a connection. The User ID must be referenced in the SOLA® configuration database.")
@@ -1061,8 +1061,7 @@ end
 -- filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be
 -- defined in the Clearing Destination field G: Give-Up Firm will be defined in the Clearing
 -- Destination field I: Both CMTA and Give-Up firms will be defined in the Post Trading Instruction
--- field The guide states no width for this type. One character is inferred from the values it
--- states, each of which is one character wide.
+-- field
 
 box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode = {}
 
@@ -1084,7 +1083,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode.display = funct
     return "Clearing Operation Mode: Give Up Firm Will Be Defined In The Clearing Destination Field (G)"
   end
   if value == "I" then
-    return "Clearing Operation Mode: Both Cmta And Give Up Firms Will Be Defined In The Post Trading Instruction Field The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide (I)"
+    return "Clearing Operation Mode: Both Cmta And Give Up Firms Will Be Defined In The Post Trading Instruction Field (I)"
   end
 
   return "Clearing Operation Mode: Unknown("..value..")"
@@ -3168,35 +3167,84 @@ box_boxoptions_solaorderentry_sail_v2_25.open_close.size = 1
 box_boxoptions_solaorderentry_sail_v2_25.open_close.parse = TvbRange.string
 
 -- Display: Open Close
-box_boxoptions_solaorderentry_sail_v2_25.open_close.labels = {
-  ["C"] = "Open Close: Close All Legs Or Single Instrument (C)",
-  ["O"] = "Open Close: Open All Legs Or Single Instrument For Complex Orders Must Be Used It Indicates That The Open Close Positions Are Specified In The Post Trading Instruction Field For Legacy Support The Following Values Are Still Supported For Complex Orders (O)",
-  ["1"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close (1)",
-  ["2"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open (2)",
-  ["3"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close (3)",
-  ["4"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open (4)",
-  ["5"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close (5)",
-  ["6"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open (6)",
-  ["7"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close (7)",
-  ["8"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open (8)",
-  ["A"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close (A)",
-  ["B"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open (B)",
-  ["D"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close (D)",
-  ["E"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open (E)",
-  ["F"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close (F)",
-  ["G"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open (G)",
-  ["H"] = "Open Close: Legs 1 St Leg Open 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Close (H)",
-  ["I"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Open (I)",
-  ["J"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Open 4 Th Leg Close (J)",
-  ["K"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Open (K)",
-  ["L"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Open 3 Rd Leg Close 4 Th Leg Close (L)",
-  ["M"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Open (M)",
-  ["N"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Open 4 Th Leg Close (N)",
-  ["P"] = "Open Close: Legs 1 St Leg Close 2 Nd Leg Close 3 Rd Leg Close 4 Th Leg Open (P)",
-}
-
 box_boxoptions_solaorderentry_sail_v2_25.open_close.display = function(value)
-  return box_boxoptions_solaorderentry_sail_v2_25.open_close.labels[value] or "Open Close: Unknown("..value..")"
+  if value == "C" then
+    return "Open Close: Close All Legs Or Single Instrument (C)"
+  end
+  if value == "O" then
+    return "Open Close: Open All Legs Or Single Instrument (O)"
+  end
+  if value == " " then
+    return "Open Close: Open Close Positions Are Specified In The Post Trading Instruction Field (<whitespace>)"
+  end
+  if value == "1" then
+    return "Open Close: First Leg Open Second Leg Close (1)"
+  end
+  if value == "2" then
+    return "Open Close: First Leg Close Second Leg Open (2)"
+  end
+  if value == "3" then
+    return "Open Close: First Leg Open Second Leg Open Third Leg Close (3)"
+  end
+  if value == "4" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Open (4)"
+  end
+  if value == "5" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Close (5)"
+  end
+  if value == "6" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Open (6)"
+  end
+  if value == "7" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Close (7)"
+  end
+  if value == "8" then
+    return "Open Close: First Leg Close Second Leg Close Third Leg Open (8)"
+  end
+  if value == "A" then
+    return "Open Close: First Leg Open Second Leg Open Third Leg Open Fourth Leg Close (A)"
+  end
+  if value == "B" then
+    return "Open Close: First Leg Open Second Leg Open Third Leg Close Fourth Leg Open (B)"
+  end
+  if value == "D" then
+    return "Open Close: First Leg Open Second Leg Open Third Leg Close Fourth Leg Close (D)"
+  end
+  if value == "E" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Open Fourth Leg Open (E)"
+  end
+  if value == "F" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Open Fourth Leg Close (F)"
+  end
+  if value == "G" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Close Fourth Leg Open (G)"
+  end
+  if value == "H" then
+    return "Open Close: First Leg Open Second Leg Close Third Leg Close Fourth Leg Close (H)"
+  end
+  if value == "I" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Open Fourth Leg Open (I)"
+  end
+  if value == "J" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Open Fourth Leg Close (J)"
+  end
+  if value == "K" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Close Fourth Leg Open (K)"
+  end
+  if value == "L" then
+    return "Open Close: First Leg Close Second Leg Open Third Leg Close Fourth Leg Close (L)"
+  end
+  if value == "M" then
+    return "Open Close: First Leg Close Second Leg Close Third Leg Open Fourth Leg Open (M)"
+  end
+  if value == "N" then
+    return "Open Close: First Leg Close Second Leg Close Third Leg Open Fourth Leg Close (N)"
+  end
+  if value == "P" then
+    return "Open Close: First Leg Close Second Leg Close Third Leg Close Fourth Leg Open (P)"
+  end
+
+  return "Open Close: Unknown("..value..")"
 end
 
 -- Dissect: Open Close
@@ -3868,7 +3916,11 @@ box_boxoptions_solaorderentry_sail_v2_25.protocol_version.parse = TvbRange.strin
 
 -- Display: Protocol Version
 box_boxoptions_solaorderentry_sail_v2_25.protocol_version.labels = {
-  ["ID"] = "Protocol Version: Versions A 0 A 1 A 2 And A 5 Are No Longer Supported A 6 Includes Complex Order A 7 A 8 B 1 B 3 (ID)",
+  ["A6"] = "Protocol Version: Version A6 Includes Complex Order (A6)",
+  ["A7"] = "Protocol Version: Version A7 (A7)",
+  ["A8"] = "Protocol Version: Version A8 (A8)",
+  ["B1"] = "Protocol Version: Version B1 (B1)",
+  ["B3"] = "Protocol Version: Version B3 (B3)",
 }
 
 box_boxoptions_solaorderentry_sail_v2_25.protocol_version.display = function(value)
@@ -4012,8 +4064,14 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.size = 1
 box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.parse = TvbRange.string
 
 -- Display: Quantity Sign
+box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.labels = {
+  ["+"] = "Quantity Sign: Add The Incoming Quantity To The Booked Quantity (+)",
+  ["-"] = "Quantity Sign: Subtract The Incoming Quantity From The Booked Quantity (-)",
+  ["="] = "Quantity Sign: Replace The Booked Quantity With The Incoming Quantity (=)",
+}
+
 box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.display = function(value)
-  return "Quantity Sign: "..value
+  return box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.labels[value] or "Quantity Sign: Unknown("..value..")"
 end
 
 -- Dissect: Quantity Sign
@@ -4047,7 +4105,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_term.display = function(value)
     return "Quantity Term: Indicates That The Auction Type As Mip (J)"
   end
   if value == " " then
-    return "Quantity Term: None The Above Value Indicates That The Init O Is Willing To Surrender A Portion Of The Total Number Of Contracts (<whitespace>)"
+    return "Quantity Term: None (<whitespace>)"
   end
 
   return "Quantity Term: Unknown("..value..")"
@@ -4702,8 +4760,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_8.dissect = function(buffer, o
 end
 
 -----------------------------------------------------------------------
--- Risk Team Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character
--- is inferred from the values it states, each of which is one character wide.
+-- Risk Team Lock Out: L: Locked U: Unlocked
 
 box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out = {}
 
@@ -4716,7 +4773,7 @@ box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.parse = TvbRange.str
 -- Display: Risk Team Lock Out
 box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.labels = {
   ["L"] = "Risk Team Lock Out: Locked (L)",
-  ["U"] = "Risk Team Lock Out: Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide (U)",
+  ["U"] = "Risk Team Lock Out: Unlocked (U)",
 }
 
 box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.display = function(value)
@@ -4942,7 +4999,7 @@ box_boxoptions_solaorderentry_sail_v2_25.special_trade_indicator.labels = {
   ["O"] = "Special Trade Indicator: Hidden Trade (O)",
   ["S"] = "Special Trade Indicator: Size Adjustment Trade (S)",
   ["R"] = "Special Trade Indicator: Floor Trade (R)",
-  ["D"] = "Special Trade Indicator: Customer Cross Order Or Qualified Contingent Cross Order Applies To Solicitation Facilitation And Floor Trade Only (D)",
+  ["D"] = "Special Trade Indicator: Customer Cross Order Or Qualified Contingent Cross Order (D)",
   ["g"] = "Special Trade Indicator: Contingent Trade Trade Was Not Controlled Against The Nbbo (g)",
 }
 
@@ -5013,8 +5070,7 @@ end
 -- Eliminated Due To Drill Through Protection P: Order is being exposed R: Order is eliminated due
 -- to trading restriction T: Eliminated Due To Trade Limit Exceeded W: Cancel Pending X: Order
 -- executed in full (or partially and the remaining part could not be put in the Order Book) (Fill &
--- Kill) The guide states no width for this type. One character is inferred from the values it
--- states, each of which is one character wide.
+-- Kill)
 
 box_boxoptions_solaorderentry_sail_v2_25.status = {}
 
@@ -5025,27 +5081,60 @@ box_boxoptions_solaorderentry_sail_v2_25.status.size = 1
 box_boxoptions_solaorderentry_sail_v2_25.status.parse = TvbRange.string
 
 -- Display: Status
-box_boxoptions_solaorderentry_sail_v2_25.status.labels = {
-  ["A"] = "Status: Order Cancelled By The Trader Or At The End Of The Exposition Phase (A)",
-  ["B"] = "Status: Order Has Been Eliminated By The Trading System Due To Invalid Out Of Limits Price (B)",
-  ["D"] = "Status: The Order Is A Directed Routed Order And Has Been Received By Executing Participant (D)",
-  ["E"] = "Status: The Order Has Been Eliminated By The Trading System (E)",
-  ["G"] = "Status: Cancelled By Supervisor (G)",
-  ["I"] = "Status: Session Order Has Been Cancelled When The Participant Closes Or Loses His Connection To The Sola Trading System (I)",
-  ["J"] = "Status: Eliminated Due To Maximum Nb Triggers Limit Exceeded (J)",
-  ["K"] = "Status: Eliminated Due To Trade Activity Limit Exceeded (K)",
-  ["L"] = "Status: Order Has Been Sent To The Away Exchange (L)",
-  ["M"] = "Status: Cancelled By The Box Market Operations Center Moc (M)",
-  ["O"] = "Status: Eliminated Due To Drill Through Protection (O)",
-  ["P"] = "Status: Order Is Being Exposed (P)",
-  ["R"] = "Status: Order Is Eliminated Due To Trading Restriction (R)",
-  ["T"] = "Status: Eliminated Due To Trade Limit Exceeded (T)",
-  ["W"] = "Status: Cancel Pending (W)",
-  ["X"] = "Status: Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide (X)",
-}
-
 box_boxoptions_solaorderentry_sail_v2_25.status.display = function(value)
-  return box_boxoptions_solaorderentry_sail_v2_25.status.labels[value] or "Status: Unknown("..value..")"
+  if value == " " then
+    return "Status: Order Put In The Order Book Having Possibly Been Partially Executed (<whitespace>)"
+  end
+  if value == "A" then
+    return "Status: Order Cancelled By The Trader Or At The End Of The Exposition Phase (A)"
+  end
+  if value == "B" then
+    return "Status: Order Has Been Eliminated By The Trading System Due To Invalid Out Of Limits Price (B)"
+  end
+  if value == "D" then
+    return "Status: The Order Is A Directed Routed Order And Has Been Received By Executing Participant (D)"
+  end
+  if value == "E" then
+    return "Status: The Order Has Been Eliminated By The Trading System (E)"
+  end
+  if value == "G" then
+    return "Status: Cancelled By Supervisor (G)"
+  end
+  if value == "I" then
+    return "Status: Session Order Has Been Cancelled When The Participant Closes Or Loses His Connection To The Sola Trading System (I)"
+  end
+  if value == "J" then
+    return "Status: Eliminated Due To Maximum Nb Triggers Limit Exceeded (J)"
+  end
+  if value == "K" then
+    return "Status: Eliminated Due To Trade Activity Limit Exceeded (K)"
+  end
+  if value == "L" then
+    return "Status: Order Has Been Sent To The Away Exchange (L)"
+  end
+  if value == "M" then
+    return "Status: Cancelled By The Box Market Operations Center Moc (M)"
+  end
+  if value == "O" then
+    return "Status: Eliminated Due To Drill Through Protection (O)"
+  end
+  if value == "P" then
+    return "Status: Order Is Being Exposed (P)"
+  end
+  if value == "R" then
+    return "Status: Order Is Eliminated Due To Trading Restriction (R)"
+  end
+  if value == "T" then
+    return "Status: Eliminated Due To Trade Limit Exceeded (T)"
+  end
+  if value == "W" then
+    return "Status: Cancel Pending (W)"
+  end
+  if value == "X" then
+    return "Status: Order Executed In Full Or Partially And The Remaining Part Could Not Be Put In The Order Book Fill Kill (X)"
+  end
+
+  return "Status: Unknown("..value..")"
 end
 
 -- Dissect: Status
@@ -5598,8 +5687,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_id.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Trader Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character is
--- inferred from the values it states, each of which is one character wide.
+-- Trader Lock Out: L: Locked U: Unlocked
 
 box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out = {}
 
@@ -5612,7 +5700,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.parse = TvbRange.string
 -- Display: Trader Lock Out
 box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.labels = {
   ["L"] = "Trader Lock Out: Locked (L)",
-  ["U"] = "Trader Lock Out: Unlocked The Guide States No Width For This Type One Character Is Inferred From The Values It States Each Of Which Is One Character Wide (U)",
+  ["U"] = "Trader Lock Out: Unlocked (U)",
 }
 
 box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.display = function(value)

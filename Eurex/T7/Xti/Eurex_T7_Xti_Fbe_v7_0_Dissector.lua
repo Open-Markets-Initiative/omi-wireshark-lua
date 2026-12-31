@@ -4271,7 +4271,7 @@ eurex_t7_xti_fbe_v7_0.match_type.display = function(value)
     return "Match Type: Auto Match At Mid Point (12)"
   end
   if value == 14 then
-    return "Match Type: Continous Auction (14)"
+    return "Match Type: Continuous Auction (14)"
   end
   if value == 0xFF then
     return "Match Type: No Value"

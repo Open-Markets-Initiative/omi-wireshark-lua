@@ -38,6 +38,7 @@ local cboe_cxjequities_binaryorderentry_boe3_v1_0_12 = {}
 
 -- Cboe CxjEquities BinaryOrderEntry Boe3 1.0.12 Fields
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.account = ProtoField.new("Account", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.account", ftypes.STRING, nil, nil, nil, "Used by a trading participant to provide a broker cross reference")
+omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.acknowledgement_style = ProtoField.new("Acknowledgement Style", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.acknowledgementstyle", ftypes.STRING, nil, nil, nil, "2nd character: Acknowledgement Style")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.base_liquidity_indicator = ProtoField.new("Base Liquidity Indicator", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.baseliquidityindicator", ftypes.STRING, nil, nil, nil, "Indicates whether the trade added or removed liquidity")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_orig_on_reject = ProtoField.new("Cancel Orig On Reject", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.cancelorigonreject", ftypes.STRING, nil, nil, nil, "Cancel original order if modification fails")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.cancel_reason = ProtoField.new("Cancel Reason", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.cancelreason", ftypes.STRING, nil, nil, nil, "See Section 4.5 - Order Reason Codes")
@@ -52,7 +53,9 @@ omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exchange_message_type 
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.exec_id = ProtoField.new("Exec Id", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.execid", ftypes.UINT64, nil, nil, nil, "Execution Id. Unique across all matching units on a given day")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.expire_time_utc = ProtoField.new("Expire Time", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.expiretime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Required for GTD order (TimeInForce = 6), ExpireTime specifies the date-time (in UTC) when the order expires")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.expire_time = ProtoField.new("Expire Time", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.expiretime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Required for GTD order (TimeInForce = 6), ExpireTime specifies the date-time (in UTC) when the order expires")
+omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_filter = ProtoField.new("Firm Filter", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.firmfilter", ftypes.STRING, nil, nil, nil, "1st character: Firm Filter")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_type = ProtoField.new("Message Type", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.firmmessagetype", ftypes.UINT16, nil, nil, nil, "type of message")
+omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.instruction_details = ProtoField.new("Instruction Details", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.instructiondetails", ftypes.STRING, nil, nil, nil, "Characters after the 2nd, not specified")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_capacity = ProtoField.new("Last Capacity", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.lastcapacity", ftypes.STRING, nil, nil, nil, "Capacity of the order")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_px = ProtoField.new("Last Px", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of this fill")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.last_shares = ProtoField.new("Last Shares", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.lastshares", ftypes.UINT32, nil, nil, nil, "Executed quantity")
@@ -63,7 +66,7 @@ omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason = ProtoF
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.logout_reason_text = ProtoField.new("Logout Reason Text", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.logoutreasontext", ftypes.STRING, nil, nil, nil, "Human-readable text with additional information about the reason for logout")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.margin_transaction_type = ProtoField.new("Margin Transaction Type", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.margintransactiontype", ftypes.STRING, nil, nil, nil, "Specifies if a margin order is a Negotiable or a Standardized")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_id = ProtoField.new("Mass Cancel Id", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.masscancelid", ftypes.STRING, nil, nil, nil, "User-defined identifier of the mass cancel or purge request")
-omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst = ProtoField.new("Mass Cancel Inst", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.masscancelinst", ftypes.STRING, nil, nil, nil, "At least one character must be provided (Firm Filter)")
+omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst = ProtoField.new("Mass Cancel Inst", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.masscancelinst", ftypes.STRING)
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.matching_unit = ProtoField.new("Matching Unit", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.matchingunit", ftypes.UINT8, nil, nil, nil, "The matching unit which created this message. Matching units in BOE correspond to matching units on Multicast PITCH")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.message_length = ProtoField.new("Message Length", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.messagelength", ftypes.UINT16, nil, nil, nil, "Number of bytes for the message, including this field but not including the two bytes of the StartOfMessage field")
 omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.modify_reject_reason = ProtoField.new("Modify Reject Reason", "cboe.cxjequities.binaryorderentry.boe3.v1.0.12.modifyrejectreason", ftypes.STRING, nil, nil, nil, "See Section 4.5 - Order Reason Codes")
@@ -277,6 +280,59 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.account.dissect = function(buffer
   end
 
   tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.account, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Acknowledgement Style: 2nd character: Acknowledgement Style
+
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style = {}
+
+-- Size: Acknowledgement Style
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.size = 1
+
+-- Display: Acknowledgement Style
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Acknowledgement Style: No Value"
+  end
+
+  if value == "M" then
+    return "Acknowledgement Style: Individual Execution Reports (M)"
+  end
+  if value == "S" then
+    return "Acknowledgement Style: Single Purge Acknowledgement (S)"
+  end
+  if value == "B" then
+    return "Acknowledgement Style: Execution Reports And Purge Acknowledgement (B)"
+  end
+
+  return "Acknowledgement Style: Unknown("..value..")"
+end
+
+-- Dissect: Acknowledgement Style
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Acknowledgement Style: No Value"
+  end
+
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.acknowledgement_style, range, value, display)
 
   return offset + length, value
 end
@@ -920,6 +976,56 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.expire_time.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
+-- Firm Filter: 1st character: Firm Filter
+
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter = {}
+
+-- Size: Firm Filter
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.size = 1
+
+-- Display: Firm Filter
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Firm Filter: No Value"
+  end
+
+  if value == "A" then
+    return "Firm Filter: No Filtering By Firm (A)"
+  end
+  if value == "F" then
+    return "Firm Filter: Specified Trading Firm (F)"
+  end
+
+  return "Firm Filter: Unknown("..value..")"
+end
+
+-- Dissect: Firm Filter
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm Filter: No Value"
+  end
+
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_filter, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Firm Message Type: type of message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type = {}
@@ -953,6 +1059,52 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.dissect = funct
   local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.firm_message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Instruction Details: Characters after the 2nd, not specified
+
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details = {}
+
+-- Size: Instruction Details
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.size = 14
+
+-- Display: Instruction Details
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instruction Details: No Value"
+  end
+
+  return "Instruction Details: "..value
+end
+
+-- Dissect: Instruction Details
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instruction Details: No Value"
+  end
+
+  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.instruction_details, range, value, display)
 
   return offset + length, value
 end
@@ -1364,52 +1516,6 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_id.dissect = function
   end
 
   tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_id, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Mass Cancel Inst: At least one character must be provided (Firm Filter)
-
-cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst = {}
-
--- Size: Mass Cancel Inst
-cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.size = 16
-
--- Display: Mass Cancel Inst
-cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Mass Cancel Inst: No Value"
-  end
-
-  return "Mass Cancel Inst: "..value
-end
-
--- Dissect: Mass Cancel Inst
-cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.size
-  local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
-  local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Mass Cancel Inst: No Value"
-  end
-
-  tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst, range, value, display)
 
   return offset + length, value
 end
@@ -3934,6 +4040,56 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.dissect = functio
 end
 
 -----------------------------------------------------------------------
+-- Mass Cancel Inst
+
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst = {}
+
+-- Size: Mass Cancel Inst
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.size =
+  cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.size + 
+  cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.size + 
+  cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.size
+
+-- Display: Mass Cancel Inst
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Mass Cancel Inst
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Firm Filter: Alphanumeric
+  index, firm_filter = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_filter.dissect(buffer, index, packet, parent)
+
+  -- Acknowledgement Style: Alphanumeric
+  index, acknowledgement_style = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.acknowledgement_style.dissect(buffer, index, packet, parent)
+
+  -- Instruction Details: Alphanumeric
+  index, instruction_details = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.instruction_details.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Mass Cancel Inst
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.fields.mass_cancel_inst, buffer(offset, 0))
+    local index = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
 -- Purge Orders Jp Equities V 1: Request to cancel a group of orders across all of the participant's
 -- sessions
 
@@ -3972,7 +4128,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.fiel
   -- Trading Firm: Alphanumeric
   index, trading_firm = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Mass Cancel Inst: Alphanumeric
+  -- Mass Cancel Inst: Struct of 3 fields
   index, mass_cancel_inst = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.dissect(buffer, index, packet, parent)
 
   -- Mass Cancel Id: Alphanumeric

@@ -3181,7 +3181,6 @@ nyse_options_topfeed_xdp_v1_3_a.series_index_mapping_message.fields = function(b
       record_frame = packet.number,
       record_previous = nyse_options_topfeed_xdp_v1_3_a.conversation.current.series_index_mapping_message[series_index],
       series_index = series_index,
-      series_index = series_index,
       option_symbol_root = option_symbol_root,
       price_scale_code = price_scale_code,
     }

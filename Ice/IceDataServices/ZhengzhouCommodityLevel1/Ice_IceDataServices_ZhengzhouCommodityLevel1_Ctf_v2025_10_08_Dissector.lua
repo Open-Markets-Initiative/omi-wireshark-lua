@@ -2891,7 +2891,7 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.lines_opens = funct
   return named["VERSION"] == "2.0.0"
 end
 
--- Midnight UTC of a header line's Date, as its Format yyyymmdd places the day; nil for another line, or a day that does not read
+-- Midnight UTC of a header line's Date, as its Date YYYYMMDD places the day; nil for another line, or a day that does not read
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2025_10_08.lines_midnight = function(line)
   if line:sub(1, 2) ~= "H|" then
     return nil

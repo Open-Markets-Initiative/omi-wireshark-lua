@@ -41,7 +41,7 @@ omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.add_flags = ProtoFi
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.algorithmic_indicator = ProtoField.new("Algorithmic Indicator", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.algorithmicindicator", ftypes.STRING, nil, nil, nil, "MMT Level 3.9")
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.algorithmic_trade = ProtoField.new("Algorithmic Trade", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.algorithmictrade", ftypes.STRING, nil, nil, nil, "MMT Level 3.9")
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.auction_type = ProtoField.new("Auction Type", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.auctiontype", ftypes.STRING, nil, nil, nil, "O = Opening Auction C = Closing Auction H = Halt Auction V = Volatility Auction P = Periodic Auction")
-omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.bats_trade_timing_indicator = ProtoField.new("Bats Trade Timing Indicator", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.batstradetimingindicator", ftypes.STRING, nil, nil, nil, "‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.")
+omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.bats_trade_timing_indicator = ProtoField.new("Bats Trade Timing Indicator", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.batstradetimingindicator", ftypes.STRING, nil, nil, nil, "‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.")
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.benchmark_reference_price_indicator = ProtoField.new("Benchmark Reference Price Indicator", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.benchmarkreferencepriceindicator", ftypes.STRING, nil, nil, nil, "MMT Level 3.5")
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.cancelled_shares_long = ProtoField.new("Cancelled Shares Long", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.cancelledshareslong", ftypes.UINT32, nil, nil, nil, "Number of shares cancelled")
 omi_cboe_bxeequities_multicastdepthofbook_pitch_v6_20.fields.cancelled_shares_short = ProtoField.new("Cancelled Shares Short", "cboe.bxeequities.multicastdepthofbook.pitch.v6.20.cancelledsharesshort", ftypes.UINT16, nil, nil, nil, "Number of shares cancelled")
@@ -368,7 +368,7 @@ end
 -----------------------------------------------------------------------
 -- Bats Trade Timing Indicator: ‘1’ The trade was reported to Bats ‘late’, ‘2’ The trade was
 -- reported to Bats out of the Main Session, ‘3’The trade was reported to Bats late and out of the
--- Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+-- Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
 
 cboe_bxeequities_multicastdepthofbook_pitch_v6_20.bats_trade_timing_indicator = {}
 
@@ -383,7 +383,7 @@ cboe_bxeequities_multicastdepthofbook_pitch_v6_20.bats_trade_timing_indicator.la
   ["1"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Late (1)",
   ["2"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Out Of The Main Session (2)",
   ["3"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Late And Out Of The Main Session (3)",
-  ["-"] = "Bats Trade Timing Indicator: Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility (-)",
+  ["-"] = "Bats Trade Timing Indicator: Otherwise (-)",
 }
 
 cboe_bxeequities_multicastdepthofbook_pitch_v6_20.bats_trade_timing_indicator.display = function(value)
@@ -888,7 +888,8 @@ cboe_bxeequities_multicastdepthofbook_pitch_v6_20.market_mechanism.labels = {
   ["3"] = "Market Mechanism: Dark Order Book (3)",
   ["4"] = "Market Mechanism: Off Book (4)",
   ["5"] = "Market Mechanism: Periodic Auction (5)",
-  ["6"] = "Market Mechanism: Request For Quotes 7 Any Other Including Hybrid (6)",
+  ["6"] = "Market Mechanism: Request For Quotes (6)",
+  ["7"] = "Market Mechanism: Any Other Including Hybrid (7)",
 }
 
 cboe_bxeequities_multicastdepthofbook_pitch_v6_20.market_mechanism.display = function(value)
@@ -1107,7 +1108,8 @@ cboe_bxeequities_multicastdepthofbook_pitch_v6_20.negotiated_trade.labels = {
   ["3"] = "Negotiated Trade: Negotiated Trade Subject To Conditions Other Than The Current Market Price (3)",
   ["N"] = "Negotiated Trade: Negotiated Trade Where None Of The Above Apply (N)",
   ["4"] = "Negotiated Trade: Pre Trade Transparency Waiver For Illiquid Instrument On An Si (4)",
-  ["5"] = "Negotiated Trade: Pre Trade Transparency Waiver For Above Standard Market Size On An Si 6 Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si (5)",
+  ["5"] = "Negotiated Trade: Pre Trade Transparency Waiver For Above Standard Market Size On An Si (5)",
+  ["6"] = "Negotiated Trade: Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si (6)",
   ["-"] = "Negotiated Trade: Not Specified (-)",
 }
 
@@ -1297,7 +1299,8 @@ cboe_bxeequities_multicastdepthofbook_pitch_v6_20.price_formation_discovery_proc
 cboe_bxeequities_multicastdepthofbook_pitch_v6_20.price_formation_discovery_process.labels = {
   ["P"] = "Price Formation Discovery Process: Standard Trade For The Specified Market Mechanism Or Trading Mode (P)",
   ["T"] = "Price Formation Discovery Process: Non Price Forming Trade Formerly Known As Technical Trade (T)",
-  ["J"] = "Price Formation Discovery Process: Trade Not Contributing To Price Discovery Process Formerly Technical Trade N Price Is Currently Not Available But Pending (J)",
+  ["J"] = "Price Formation Discovery Process: Trade Not Contributing To Price Discovery Process Formerly Technical Trade (J)",
+  ["N"] = "Price Formation Discovery Process: Price Is Currently Not Available But Pending (N)",
 }
 
 cboe_bxeequities_multicastdepthofbook_pitch_v6_20.price_formation_discovery_process.display = function(value)
@@ -1400,7 +1403,9 @@ cboe_bxeequities_multicastdepthofbook_pitch_v6_20.publication_mode_deferral_reas
   ["1"] = "Publication Mode Deferral Reason: Trade Report Reported Late Without Permitted Deferral (1)",
   ["2"] = "Publication Mode Deferral Reason: Deferral Trade For Large In Scale (2)",
   ["3"] = "Publication Mode Deferral Reason: Deferral Trade For Illiquid Instrument (3)",
-  ["4"] = "Publication Mode Deferral Reason: Deferral Trade For Size Specific 5 Deferral Trade For Illiquid Instrument And Size Specific 6 Deferral Trade For Illiquid Instrument And Large In Scale (4)",
+  ["4"] = "Publication Mode Deferral Reason: Deferral Trade For Size Specific (4)",
+  ["5"] = "Publication Mode Deferral Reason: Deferral Trade For Illiquid Instrument And Size Specific (5)",
+  ["6"] = "Publication Mode Deferral Reason: Deferral Trade For Illiquid Instrument And Large In Scale (6)",
   ["-"] = "Publication Mode Deferral Reason: Not Specified Immediate Publication (-)",
 }
 

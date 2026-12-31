@@ -246,6 +246,7 @@ omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.currency = ProtoField.n
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.custom_group_id = ProtoField.new("Custom Group Id", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.customgroupid", ftypes.UINT16)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.custom_group_id_cnt = ProtoField.new("Custom Group Id Cnt", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.customgroupidcnt", ftypes.UINT8, nil, nil, nil, "Number of repeating CustomGroupId included in this message.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.custom_group_ids = ProtoField.new("Custom Group Ids", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.customgroupids", ftypes.STRING, nil, nil, nil, "Repeating group stated CustomGroupIdCnt times.")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.dark_on_expiry = ProtoField.new("Dark On Expiry", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.darkonexpiry", ftypes.STRING, nil, nil, nil, "4th character: dark-on-expiry for Periodic Auction Book and Dark Periodic Sweep orders")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.deferral_reason = ProtoField.new("Deferral Reason", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.deferralreason", ftypes.STRING)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.display_indicator = ProtoField.new("Display Indicator", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.displayindicator", ftypes.STRING)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.display_price = ProtoField.new("Display Price", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.displayprice", ftypes.DOUBLE)
@@ -1438,6 +1439,7 @@ omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.peg_difference = ProtoF
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.prevent_match = ProtoField.new("Prevent Match", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.preventmatch", ftypes.STRING)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.price = ProtoField.new("Price", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.price", ftypes.DOUBLE)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.price_formation = ProtoField.new("Price Formation", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.priceformation", ftypes.STRING)
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.price_improvement = ProtoField.new("Price Improvement", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.priceimprovement", ftypes.STRING, nil, nil, nil, "3rd character: price improvement for Cboe Periodic Auction Book (BP, BL and BM) limit orders only")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.purge_orders_v_2_bitfield_1 = ProtoField.new("Purge Orders V 2 Bitfield 1", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.purgeordersv2bitfield1", ftypes.STRING, nil, nil, nil, "BitSet PurgeOrdersV2 byte 1.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.purge_orders_v_2_bitfield_1_clearing_firm = ProtoField.new("Purge Orders V 2 Bitfield 1 Clearing Firm", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.purgeordersv2bitfield1clearingfirm", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.purge_orders_v_2_bitfield_1_manual_order_indicator = ProtoField.new("Purge Orders V 2 Bitfield 1 Manual Order Indicator", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.purgeordersv2bitfield1manualorderindicator", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40)
@@ -1466,7 +1468,9 @@ omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.return_bitfield = Proto
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.return_bitfields = ProtoField.new("Return Bitfields", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.returnbitfields", ftypes.STRING, nil, nil, nil, "Repeating group stated NumberOfReturnBitfields times.")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.return_bitfields_param_group = ProtoField.new("Return Bitfields Param Group", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.returnbitfieldsparamgroup", ftypes.STRING, nil, nil, nil, "ReturnBitfieldsParamGroup")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.risk_reset = ProtoField.new("Risk Reset", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.riskreset", ftypes.STRING)
-omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.routinginst", ftypes.STRING)
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_destination = ProtoField.new("Routing Destination", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.routingdestination", ftypes.STRING, nil, nil, nil, "1st character: the target destination")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.routinginst", ftypes.STRING, nil, nil, nil, "Routing instruction, read by character position")
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_modifier = ProtoField.new("Routing Modifier", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.routingmodifier", ftypes.STRING, nil, nil, nil, "2nd character: the book or sweep")
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.rpt_time_utc = ProtoField.new("Rpt Time", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.rpttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.rpt_time = ProtoField.new("Rpt Time", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.rpttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.secondary_order_id = ProtoField.new("Secondary Order Id", "cboe.bxeequities.binaryorderentry.boe.v2.0.83.secondaryorderid", ftypes.UINT64)
@@ -3539,8 +3543,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.parse = TvbRange.uint
 
 -- Display: Client Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.labels = {
+  [0] = "Client Qualified Role: None (0)",
+  [23] = "Client Qualified Role: Firm Or Legal Entity (23)",
+  [24] = "Client Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.display = function(value)
-  return "Client Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.labels[value] or "Client Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Client Qualified Role
@@ -3763,6 +3773,57 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.custom_group_id_cnt.dissect = func
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.custom_group_id_cnt.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.custom_group_id_cnt, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Dark On Expiry: 4th character: dark-on-expiry for Periodic Auction Book and Dark Periodic Sweep
+-- orders
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry = {}
+
+-- Size: Dark On Expiry
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.size = 1
+
+-- Display: Dark On Expiry
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Dark On Expiry: No Value"
+  end
+
+  if value == "N" then
+    return "Dark On Expiry: None (N)"
+  end
+  if value == "D" then
+    return "Dark On Expiry: Dark On Expiry (D)"
+  end
+
+  return "Dark On Expiry: Unknown("..value..")"
+end
+
+-- Dissect: Dark On Expiry
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Dark On Expiry: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.dark_on_expiry, range, value, display)
 
   return offset + length, value
 end
@@ -4085,8 +4146,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_id.size = 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_id.parse = TvbRange.le_uint
 
 -- Display: Executor Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_id.labels = {
+  [3] = "Executor Id: Nore (3)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_id.display = function(value)
-  return "Executor Id: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_id.labels[value] or "Executor Id: Unknown("..value..")"
 end
 
 -- Dissect: Executor Id
@@ -4113,8 +4178,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.parse = TvbRange.uint
 
 -- Display: Executor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.labels = {
+  [0] = "Executor Qualified Role: None (0)",
+  [22] = "Executor Qualified Role: Algorithm (22)",
+  [24] = "Executor Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.display = function(value)
-  return "Executor Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.labels[value] or "Executor Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Executor Qualified Role
@@ -4436,8 +4507,13 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.parse = TvbRange.uint
 
 -- Display: Investor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.labels = {
+  [22] = "Investor Qualified Role: Algorithm (22)",
+  [24] = "Investor Qualified Role: Natural Person (24)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.display = function(value)
-  return "Investor Qualified Role: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.labels[value] or "Investor Qualified Role: Unknown("..value..")"
 end
 
 -- Dissect: Investor Qualified Role
@@ -5026,8 +5102,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.match_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.match_type.parse = TvbRange.uint
 
 -- Display: Match Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.match_type.labels = {
+  [3] = "Match Type: Trade Reporting On Exchange (3)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.match_type.display = function(value)
-  return "Match Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.match_type.labels[value] or "Match Type: Unknown("..value..")"
 end
 
 -- Dissect: Match Type
@@ -5822,7 +5902,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.order_origination.display = functi
   end
 
   if value == "5" then
-    return "Order Origination: Dea Indicates Dea Activity As Deemed By Mi Fid Ii (5)"
+    return "Order Origination: Dea (5)"
   end
   if value == "0" then
     return "Order Origination: Non Dea (0)"
@@ -6430,7 +6510,10 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_formation.display = function
   end
 
   if value == "3" then
-    return "Price Formation: Negotiated Trade Subject To Conditions Other Than The (3)"
+    return "Price Formation: Negotiated Trade Subject To Conditions Other Than The Current Market Price (3)"
+  end
+  if value == "P" then
+    return "Price Formation: Plain Vanilla Trade (P)"
   end
   if value == "T" then
     return "Price Formation: Non Price Forming Trade (T)"
@@ -6460,6 +6543,63 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_formation.dissect = function
   end
 
   tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.price_formation, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Price Improvement: 3rd character: price improvement for Cboe Periodic Auction Book (BP, BL and
+-- BM) limit orders only
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement = {}
+
+-- Size: Price Improvement
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.size = 1
+
+-- Display: Price Improvement
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Price Improvement: No Value"
+  end
+
+  if value == "N" then
+    return "Price Improvement: None (N)"
+  end
+  if value == "L" then
+    return "Price Improvement: Limit (L)"
+  end
+  if value == "T" then
+    return "Price Improvement: Far Touch (T)"
+  end
+  if value == "B" then
+    return "Price Improvement: Both (B)"
+  end
+
+  return "Price Improvement: Unknown("..value..")"
+end
+
+-- Dissect: Price Improvement
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Improvement: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.price_improvement, range, value, display)
 
   return offset + length, value
 end
@@ -6926,47 +7066,128 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.risk_reset.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Routing Inst
+-- Routing Destination: 1st character: the target destination
 
-cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst = {}
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination = {}
 
--- Size: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.size = 4
+-- Size: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.size = 1
 
--- Display: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.display = function(value)
+-- Display: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
-    return "Routing Inst: No Value"
+  if value == nil or value == 0 then
+    return "Routing Destination: No Value"
   end
 
-  return "Routing Inst: "..value
+  if value == "B" then
+    return "Routing Destination: Cboe Only (B)"
+  end
+  if value == "P" then
+    return "Routing Destination: Cboe Only Post Only (P)"
+  end
+  if value == "U" then
+    return "Routing Destination: Dark Sweep (U)"
+  end
+  if value == "u" then
+    return "Routing Destination: Dark Lit (u)"
+  end
+  if value == "W" then
+    return "Routing Destination: Lit Sweep Best Price (W)"
+  end
+  if value == "X" then
+    return "Routing Destination: Lit Sweep Sequential (X)"
+  end
+
+  return "Routing Destination: Unknown("..value..")"
 end
 
--- Dissect: Routing Inst
-cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.size
+-- Dissect: Routing Destination
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.size
   local range = buffer(offset, length)
 
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
+  -- parse as byte
+  local value = range:uint()
 
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
+  -- check if value is non zero
+  if value ~= 0 then
     value = range:string()
   end
 
-  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.display(value, buffer, offset, packet, parent)
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a null character
   if range:range(0, 1):uint() == 0 then
-    display = "Routing Inst: No Value"
+    display = "Routing Destination: No Value"
   end
 
-  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_inst, range, value, display)
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_destination, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Routing Modifier: 2nd character: the book or sweep
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier = {}
+
+-- Size: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.size = 1
+
+-- Display: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Routing Modifier: No Value"
+  end
+
+  if value == "D" then
+    return "Routing Modifier: Cboe Dark Book Only (D)"
+  end
+  if value == "A" then
+    return "Routing Modifier: Cboe Automatic Dark Routed (A)"
+  end
+  if value == "P" then
+    return "Routing Modifier: Cboe Periodic Auction Book (P)"
+  end
+  if value == "H" then
+    return "Routing Modifier: Dark Periodic Sweep (H)"
+  end
+  if value == "U" then
+    return "Routing Modifier: Cboe Closing Cross (U)"
+  end
+  if value == "L" then
+    return "Routing Modifier: Periodic Lit Sweep (L)"
+  end
+  if value == "M" then
+    return "Routing Modifier: Dark Periodic Lit Sweep (M)"
+  end
+
+  return "Routing Modifier: Unknown("..value..")"
+end
+
+-- Dissect: Routing Modifier
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Modifier: No Value"
+  end
+
+  tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_modifier, range, value, display)
 
   return offset + length, value
 end
@@ -7039,8 +7260,16 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.parse = TvbRange.uint
 
 -- Display: Secondary Trd Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.labels = {
+  [64] = "Secondary Trd Type: Benchmark Trade (64)",
+  [50] = "Secondary Trd Type: Portfolio Trade (50)",
+  [61] = "Secondary Trd Type: Rfmd Give Up Trade (61)",
+  [65] = "Secondary Trd Type: Contingent Transaction (65)",
+  [67] = "Secondary Trd Type: Benchmark Transactions Executed At The Market Close Price (67)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.display = function(value)
-  return "Secondary Trd Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.labels[value] or "Secondary Trd Type: Unknown("..value..")"
 end
 
 -- Dissect: Secondary Trd Type
@@ -7610,8 +7839,16 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.parse = TvbRange.uint
 
 -- Display: Tertiary Trd Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.labels = {
+  [64] = "Tertiary Trd Type: Benchmark Trade (64)",
+  [50] = "Tertiary Trd Type: Portfolio Trade (50)",
+  [61] = "Tertiary Trd Type: Rfmd Give Up Trade (61)",
+  [65] = "Tertiary Trd Type: Contingent Transaction (65)",
+  [67] = "Tertiary Trd Type: Benchmark Transactions Executed At The Market Close Price (67)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.display = function(value)
-  return "Tertiary Trd Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.labels[value] or "Tertiary Trd Type: Unknown("..value..")"
 end
 
 -- Dissect: Tertiary Trd Type
@@ -7910,8 +8147,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.parse = TvbRange.uint
 
 -- Display: Trade Price Condition
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.labels = {
+  [13] = "Trade Price Condition: Special Dividend (13)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.display = function(value)
-  return "Trade Price Condition: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.labels[value] or "Trade Price Condition: Unknown("..value..")"
 end
 
 -- Dissect: Trade Price Condition
@@ -8139,7 +8380,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_report_type.parse = TvbRange
 -- Display: Trade Report Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_report_type.labels = {
   [0] = "Trade Report Type: Submit For All New Trade Reports (0)",
-  [6] = "Trade Report Type: Trade Report Cancel To Cancel Any Acknowledged But (6)",
+  [6] = "Trade Report Type: Trade Report Cancel (6)",
 }
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_report_type.display = function(value)
@@ -8234,6 +8475,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.trading_session_sub_id.labels = {
   [9] = "Trading Session Sub Id: Unscheduled Auction (9)",
   [3] = "Trading Session Sub Id: Continuous Trading (3)",
   [5] = "Trading Session Sub Id: Post Trading (5)",
+  [10] = "Trading Session Sub Id: Out Of Main Session Trading (10)",
 }
 
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trading_session_sub_id.display = function(value)
@@ -8349,8 +8591,12 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.size = 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.parse = TvbRange.uint
 
 -- Display: Trd Sub Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.labels = {
+  [37] = "Trd Sub Type: Agency Cross Trade (37)",
+}
+
 cboe_bxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.display = function(value)
-  return "Trd Sub Type: "..value
+  return cboe_bxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.labels[value] or "Trd Sub Type: Unknown("..value..")"
 end
 
 -- Dissect: Trd Sub Type
@@ -8482,7 +8728,11 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.venue_type.display = function(valu
     return "Venue Type: No Value"
   end
 
-  return "Venue Type: "..value
+  if value == "O" then
+    return "Venue Type: Off Book (O)"
+  end
+
+  return "Venue Type: Unknown("..value..")"
 end
 
 -- Dissect: Venue Type
@@ -8535,7 +8785,7 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.waiver_type.display = function(val
     return "Waiver Type: Negotiated Trade In Illiquid Instrument (1)"
   end
   if value == "2" then
-    return "Waiver Type: Negotiated Trade Subject To Conditions Other Than The (2)"
+    return "Waiver Type: Negotiated Trade Subject To Conditions Other Than The Current Market Price (2)"
   end
   if value == "3" then
     return "Waiver Type: Reference Price (3)"
@@ -8544,10 +8794,10 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.waiver_type.display = function(val
     return "Waiver Type: Order Management Facility (A)"
   end
   if value == "8" then
-    return "Waiver Type: Negotiated Trade Subject To A Pre Trade Transparency (8)"
+    return "Waiver Type: Negotiated Trade Subject To A Pre Trade Transparency Waiver (8)"
   end
   if value == "c" then
-    return "Waiver Type: Negotiated Trade That Is Large In Scale Subject To A Pre (c)"
+    return "Waiver Type: Negotiated Trade That Is Large In Scale Subject To A Pre Trade Transparency Waiver (c)"
   end
   if value == "9" then
     return "Waiver Type: Large In Scale (9)"
@@ -19987,6 +20237,77 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_cancel_or_correct_v_2_messag
     cboe_bxeequities_binaryorderentry_boe_v2_0_83.trade_cancel_or_correct_v_2_message.fields(buffer, offset, packet, parent, size_of_trade_cancel_or_correct_v_2_message)
 
     return index
+  end
+end
+
+-----------------------------------------------------------------------
+-- Routing Inst: Routing instruction, read by character position
+
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst = {}
+
+-- Size: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.size =
+  cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.size + 
+  cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.size
+
+-- Display: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.display = function(packet, parent, value, length)
+  -- Check if struct has text
+  if value == nil or value == '' then
+    return "No Value"
+  end
+
+  return value
+end
+
+-- Dissect Fields: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Routing Destination: 1 Byte Ascii String Enum with 6 values
+  index, routing_destination = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_destination.dissect(buffer, index, packet, parent)
+
+  -- Routing Modifier: 1 Byte Ascii String Enum with 7 values
+  index, routing_modifier = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_modifier.dissect(buffer, index, packet, parent)
+
+  -- Price Improvement: 1 Byte Ascii String Enum with 4 values
+  index, price_improvement = cboe_bxeequities_binaryorderentry_boe_v2_0_83.price_improvement.dissect(buffer, index, packet, parent)
+
+  -- Dark On Expiry: 1 Byte Ascii String Enum with 2 values
+  index, dark_on_expiry = cboe_bxeequities_binaryorderentry_boe_v2_0_83.dark_on_expiry.dissect(buffer, index, packet, parent)
+
+  -- Struct text: the bytes the fields covered, trimmed at the first null
+  local routing_inst = ''
+  if index > offset then
+    local text = buffer(offset, index - offset)
+    local tail = buffer(index - 1, 1):uint()
+    if tail == 0 then
+      routing_inst = text:stringz()
+    else
+      routing_inst = text:string()
+    end
+  end
+
+  return index, routing_inst
+end
+
+-- Dissect: Routing Inst
+cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_bxeequities_binaryorderentry_boe_v2_0_83.fields.routing_inst, buffer(offset, 0))
+    local index, value = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.display(packet, parent, value, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_bxeequities_binaryorderentry_boe_v2_0_83.routing_inst.fields(buffer, offset, packet, parent)
   end
 end
 

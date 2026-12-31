@@ -312,7 +312,7 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_15.bats_trade_timing_indicator.la
   ["1"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Late (1)",
   ["2"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Out Of The Main Session (2)",
   ["3"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Late And Out Of The Main Session (3)",
-  ["-"] = "Bats Trade Timing Indicator: Otherwise Note This Flag Is Not Defined By Mmt (-)",
+  ["-"] = "Bats Trade Timing Indicator: Otherwise (-)",
 }
 
 cboe_cxeequities_multicastdepthofbook_pitch_v6_15.bats_trade_timing_indicator.display = function(value)

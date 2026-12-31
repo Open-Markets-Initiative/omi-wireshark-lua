@@ -45,6 +45,7 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_date = Proto
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_length_byte = ProtoField.new("Announcement Length Byte", "nsekenya.nairobibonds.marketdata.mits.v2.14.announcementlengthbyte", ftypes.UINT8, nil, nil, nil, "Count of characters in Announcement")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_sequence = ProtoField.new("Announcement Sequence", "nsekenya.nairobibonds.marketdata.mits.v2.14.announcementsequence", ftypes.INT32, nil, nil, nil, "Sequence number of the exchange announcement record.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_time = ProtoField.new("Announcement Time", "nsekenya.nairobibonds.marketdata.mits.v2.14.announcementtime", ftypes.STRING)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.anonymous_member_length_byte = ProtoField.new("Anonymous Member Length Byte", "nsekenya.nairobibonds.marketdata.mits.v2.14.anonymousmemberlengthbyte", ftypes.UINT8, nil, nil, nil, "Length byte for an anonymous contract")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.another_set_to_come = ProtoField.new("Another Set To Come", "nsekenya.nairobibonds.marketdata.mits.v2.14.anothersettocome", ftypes.UINT8, nil, nil, nil, "Indicates if there is another set of data to come.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.at_best_orders_allowed = ProtoField.new("At Best Orders Allowed", "nsekenya.nairobibonds.marketdata.mits.v2.14.atbestordersallowed", ftypes.UINT8, nil, nil, nil, "Indicates if at best order type can be used on this contract.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.at_close_orders_allowed = ProtoField.new("At Close Orders Allowed", "nsekenya.nairobibonds.marketdata.mits.v2.14.atcloseordersallowed", ftypes.UINT8, nil, nil, nil, "Indicates if at close orders can be used on this contract.")
@@ -60,7 +61,7 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_quantity = ProtoField
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_side_phantom = ProtoField.new("Buy Side Phantom", "nsekenya.nairobibonds.marketdata.mits.v2.14.buysidephantom", ftypes.UINT8, nil, nil, nil, "Indicates if this buy element is a phantom.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_characters = ProtoField.new("Buy Who Characters", "nsekenya.nairobibonds.marketdata.mits.v2.14.buywhocharacters", ftypes.STRING, nil, nil, nil, "Member bidding.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_length_byte = ProtoField.new("Buy Who Length Byte", "nsekenya.nairobibonds.marketdata.mits.v2.14.buywholengthbyte", ftypes.UINT8, nil, nil, nil, "Count of characters in Buy Who")
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_member = ProtoField.new("Buy Who Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.buywhomember", ftypes.STRING, nil, nil, nil, "Member bidding")
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_member = ProtoField.new("Buy Who Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.buywhomember", ftypes.STRING, nil, nil, nil, "Member bidding.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_unique_member = ProtoField.new("Buy Who Unique Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.buywhouniquemember", ftypes.STRING, nil, nil, nil, "Anonymous contract: length byte 0, then the unique member number")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.call_or_put = ProtoField.new("Call Or Put", "nsekenya.nairobibonds.marketdata.mits.v2.14.callorput", ftypes.STRING, nil, nil, nil, "Indicates if this is a Call or Put option strike.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.call_put_b_1 = ProtoField.new("Call Put B 1", "nsekenya.nairobibonds.marketdata.mits.v2.14.callputb1", ftypes.UINT8, nil, nil, nil, "Call (C) or Put (P) indicator for an option contract.")
@@ -354,7 +355,7 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_quantity = ProtoFiel
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_side_phantom = ProtoField.new("Sell Side Phantom", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellsidephantom", ftypes.UINT8, nil, nil, nil, "Indicates if this sell element is a phantom.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_characters = ProtoField.new("Sell Who Characters", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellwhocharacters", ftypes.STRING, nil, nil, nil, "Member asking.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_length_byte = ProtoField.new("Sell Who Length Byte", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellwholengthbyte", ftypes.UINT8, nil, nil, nil, "Count of characters in Sell Who")
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_member = ProtoField.new("Sell Who Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellwhomember", ftypes.STRING, nil, nil, nil, "Member asking")
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_member = ProtoField.new("Sell Who Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellwhomember", ftypes.STRING, nil, nil, nil, "Member asking.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_unique_member = ProtoField.new("Sell Who Unique Member", "nsekenya.nairobibonds.marketdata.mits.v2.14.sellwhouniquemember", ftypes.STRING, nil, nil, nil, "Anonymous contract: length byte 0, then the unique member number")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sequence_number = ProtoField.new("Sequence Number", "nsekenya.nairobibonds.marketdata.mits.v2.14.sequencenumber", ftypes.INT32)
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.server_message_type = ProtoField.new("Server Message Type", "nsekenya.nairobibonds.marketdata.mits.v2.14.servermessagetype", ftypes.UINT8, nil, nil, nil, "Message number of a message sent by the exchange")
@@ -416,6 +417,7 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.update_time = ProtoField.
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name = ProtoField.new("User Name", "nsekenya.nairobibonds.marketdata.mits.v2.14.username", ftypes.STRING, nil, nil, nil, "User name as assigned by the exchange")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_characters = ProtoField.new("User Name Characters", "nsekenya.nairobibonds.marketdata.mits.v2.14.usernamecharacters", ftypes.STRING, nil, nil, nil, "User name as assigned by the exchange")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_length_byte = ProtoField.new("User Name Length Byte", "nsekenya.nairobibonds.marketdata.mits.v2.14.usernamelengthbyte", ftypes.UINT8, nil, nil, nil, "Count of characters in User Name")
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_padding = ProtoField.new("User Name Padding", "nsekenya.nairobibonds.marketdata.mits.v2.14.usernamepadding", ftypes.BYTES, nil, nil, nil, "Unused bytes after the characters in User Name")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_number = ProtoField.new("User Number", "nsekenya.nairobibonds.marketdata.mits.v2.14.usernumber", ftypes.INT32, nil, nil, nil, "Any user integer, kept by the system and returned unchanged")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.validated_at_csd = ProtoField.new("Validated At Csd", "nsekenya.nairobibonds.marketdata.mits.v2.14.validatedatcsd", ftypes.UINT8, nil, nil, nil, "Indicates if a balance for trading is validated at the CSD for this instrument.")
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.valuation_date = ProtoField.new("Valuation Date", "nsekenya.nairobibonds.marketdata.mits.v2.14.valuationdate", ftypes.STRING)
@@ -856,6 +858,38 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.dissect = func
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_sequence, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Anonymous Member Length Byte: Length byte for an anonymous contract
+
+nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte = {}
+
+-- Size: Anonymous Member Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.size = 1
+
+-- Parse: Anonymous Member Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.parse = TvbRange.uint
+
+-- Display: Anonymous Member Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.display = function(value)
+  if value == 0 then
+    return "Anonymous Member Length Byte: Anonymous Member Length Byte (0)"
+  end
+
+  return "Anonymous Member Length Byte: Unknown("..value..")"
+end
+
+-- Dissect: Anonymous Member Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.dissect = function(buffer, offset, packet, parent)
+  local length = nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.size
+  local range = buffer(offset, length)
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.parse(range)
+  local display = nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.anonymous_member_length_byte, range, value, display)
 
   return offset + length, value
 end
@@ -9169,40 +9203,20 @@ end
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters = {}
 
--- Size: User Name Characters
-nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.size = 15
-
 -- Display: User Name Characters
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "User Name Characters: No Value"
-  end
-
   return "User Name Characters: "..value
 end
 
--- Dissect: User Name Characters
-nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.dissect = function(buffer, offset, packet, parent)
-  local length = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.size
-  local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
-  local display = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.display(value, buffer, offset, packet, parent)
+-- Dissect runtime sized field: User Name Characters
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.display(value, packet, parent, size)
 
   tree.add(parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_characters, range, value, display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -9231,6 +9245,27 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.dissect = func
   tree.add(parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_length_byte, range, value, display)
 
   return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- User Name Padding: Unused bytes after the characters in User Name
+
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_padding = {}
+
+-- Display: User Name Padding
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_padding.display = function(value)
+  return "User Name Padding: "..value
+end
+
+-- Dissect runtime sized field: User Name Padding
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_padding.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:bytes():tohex(false, " ")
+  local display = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_padding.display(value, packet, parent, size)
+
+  tree.add(parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_padding, range, range:raw(), display)
+
+  return offset + size, value
 end
 
 -----------------------------------------------------------------------
@@ -14822,7 +14857,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_unique_member = {}
 
 -- Size: Sell Who Unique Member
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_unique_member.size =
-  nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.size + 
+  nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.size + 
   nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.size + 
   nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.size
 
@@ -14835,8 +14870,8 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_unique_member.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sell Who Length Byte: P
-  index, sell_who_length_byte = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.dissect(buffer, index, packet, parent)
+  -- Anonymous Member Length Byte: 1 Byte Unsigned Fixed Width Integer Static
+  index, anonymous_member_length_byte = nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.dissect(buffer, index, packet, parent)
 
   -- Unique Member Number: I
   index, unique_member_number = nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.dissect(buffer, index, packet, parent)
@@ -14870,7 +14905,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_unique_member.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Sell Who Member: Member asking
+-- Sell Who Member: Member asking.
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_member = {}
 
@@ -14941,7 +14976,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_unique_member = {}
 
 -- Size: Buy Who Unique Member
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_unique_member.size =
-  nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.size + 
+  nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.size + 
   nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.size + 
   nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.size
 
@@ -14954,8 +14989,8 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_unique_member.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Buy Who Length Byte: P
-  index, buy_who_length_byte = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.dissect(buffer, index, packet, parent)
+  -- Anonymous Member Length Byte: 1 Byte Unsigned Fixed Width Integer Static
+  index, anonymous_member_length_byte = nsekenya_nairobibonds_marketdata_mits_v2_14.anonymous_member_length_byte.dissect(buffer, index, packet, parent)
 
   -- Unique Member Number: I
   index, unique_member_number = nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.dissect(buffer, index, packet, parent)
@@ -14989,7 +15024,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_unique_member.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Buy Who Member: Member bidding
+-- Buy Who Member: Member bidding.
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_member = {}
 
@@ -16854,10 +16889,21 @@ end
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name = {}
 
--- Size: User Name
-nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size =
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.size
+-- Calculate size of: User Name
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.size
+
+  -- Parse runtime size of: User Name Characters
+  index = index + buffer(offset + index - 1, 1):uint()
+
+  -- Parse runtime size of: User Name Padding
+  local user_name_length_byte = buffer(offset, 1):uint()
+  index = index + 15 - user_name_length_byte
+
+  return index
+end
 
 -- Display: User Name
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.display = function(packet, parent, length)
@@ -16871,8 +16917,14 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.fields = function(buffer, 
   -- User Name Length Byte: P
   index, user_name_length_byte = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.dissect(buffer, index, packet, parent)
 
-  -- User Name Characters: P
-  index, user_name_characters = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.dissect(buffer, index, packet, parent)
+  -- Runtime Size Of: User Name Characters
+  index, user_name_characters = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_characters.dissect(buffer, index, packet, parent, user_name_length_byte)
+
+  -- Runtime Size Of: User Name Padding
+  local size_of_user_name_padding = 15 - user_name_length_byte
+
+  -- User Name Padding: 0 Byte
+  index, user_name_padding = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_padding.dissect(buffer, index, packet, parent, size_of_user_name_padding)
 
   return index
 end
@@ -16900,13 +16952,22 @@ end
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header = {}
 
--- Size: Server Message Header
-nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header.size =
-  nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.time.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.size
+-- Calculate size of: Server Message Header
+nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size(buffer, offset + index)
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.time.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.size
+
+  return index
+end
 
 -- Display: Server Message Header
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header.display = function(packet, parent, length)
@@ -16920,7 +16981,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header.fields = funct
   -- Sequence Number: I
   index, sequence_number = nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.dissect(buffer, index, packet, parent)
 
-  -- User Name: Struct of 2 fields
+  -- User Name: Struct of 3 fields
   index, user_name = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.dissect(buffer, index, packet, parent)
 
   -- User Number: I
@@ -17094,7 +17155,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet = {}
 
 -- Verify required size of Tcp packet
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.requiredsize = function(buffer)
-  return buffer:len() >= nsekenya_nairobibonds_marketdata_mits_v2_14.transport_header.size + nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_header.size
+  return buffer:len() >= nsekenya_nairobibonds_marketdata_mits_v2_14.transport_header.size
 end
 
 -- Dissect Server Packet
@@ -17799,13 +17860,22 @@ end
 
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header = {}
 
--- Size: Client Message Header
-nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header.size =
-  nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.time.size + 
-  nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.size
+-- Calculate size of: Client Message Header
+nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.size(buffer, offset + index)
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.time.size
+
+  index = index + nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.size
+
+  return index
+end
 
 -- Display: Client Message Header
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header.display = function(packet, parent, length)
@@ -17819,7 +17889,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header.fields = funct
   -- Sequence Number: I
   index, sequence_number = nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.dissect(buffer, index, packet, parent)
 
-  -- User Name: Struct of 2 fields
+  -- User Name: Struct of 3 fields
   index, user_name = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name.dissect(buffer, index, packet, parent)
 
   -- User Number: I
@@ -17943,7 +18013,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet = {}
 
 -- Verify required size of Tcp packet
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.requiredsize = function(buffer)
-  return buffer:len() >= nsekenya_nairobibonds_marketdata_mits_v2_14.transport_header.size + nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_header.size
+  return buffer:len() >= nsekenya_nairobibonds_marketdata_mits_v2_14.transport_header.size
 end
 
 -- Dissect Client Packet
@@ -18039,11 +18109,6 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.role = function(packet, buffer)
 
   if initiators[key] == nil then
     initiators[key] = sender
-
-    -- A first frame only the acceptor's messages match: the acceptor spoke first
-    if buffer ~= nil and not nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.fingerprint(buffer) and nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.fingerprint(buffer) then
-      swapped[key] = true
-    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -18091,483 +18156,6 @@ end
 
 
 -----------------------------------------------------------------------
--- Protocol Fingerprints
------------------------------------------------------------------------
-
--- Fingerprint of Client Packet: would its message dispatch accept this frame?
-nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.fingerprint = function(buffer)
-  if buffer:len() < 33 then
-    return false
-  end
-
-  local client_message_type = buffer(32, 1):uint()
-
-  -- Log In Message
-  if client_message_type == 0 then
-    return true
-  end
-
-  -- Re Request Message
-  if client_message_type == 3 then
-    return true
-  end
-
-  -- Log Out Message
-  if client_message_type == 4 then
-    return true
-  end
-
-  -- Request Data Retrieval Message
-  if client_message_type == 36 then
-    return true
-  end
-
-  -- Request Data Retrieval Message
-  if client_message_type == 37 then
-    return true
-  end
-
-  -- Unsubscribe Contract Message
-  if client_message_type == 42 then
-    return true
-  end
-
-  -- Request Daily Trend Message
-  if client_message_type == 61 then
-    return true
-  end
-
-  -- Option Contract Subscription Message
-  if client_message_type == 67 then
-    return true
-  end
-
-  -- Heart Beats Message
-  if client_message_type == 84 then
-    return true
-  end
-
-  -- Subscribing To Indices Service Message
-  if client_message_type == 98 then
-    return true
-  end
-
-  -- Future Contract Subscription Message
-  if client_message_type == 99 then
-    return true
-  end
-
-  -- Option Statistics Request Message
-  if client_message_type == 135 then
-    return true
-  end
-
-  return false
-end
-
--- Fingerprint of Server Packet: would its message dispatch accept this frame?
-nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.fingerprint = function(buffer)
-  if buffer:len() < 33 then
-    return false
-  end
-
-  local server_message_type = buffer(32, 1):uint()
-
-  -- Successful Log In Response Message
-  if server_message_type == 1 then
-    return true
-  end
-
-  -- Heart Beat Message
-  if server_message_type == 10 then
-    return true
-  end
-
-  -- Session Key Challenge Message
-  if server_message_type == 16 then
-    return true
-  end
-
-  -- Download Data Response Message: carries the application messages, which tell this protocol from others sharing the session framing
-  if server_message_type == 36 then
-    if buffer:len() < 34 then
-      return false
-    end
-
-    local data_type = buffer(33, 1):uint()
-
-    -- Market Display Data
-    if data_type == 1 then
-      return true
-    end
-
-    -- Instruments Data
-    if data_type == 2 then
-      return true
-    end
-
-    -- Contract Dates
-    if data_type == 3 then
-      return true
-    end
-
-    -- Strike Data
-    if data_type == 4 then
-      return true
-    end
-
-    -- Member Data
-    if data_type == 15 then
-      return true
-    end
-
-    -- Mtm Data
-    if data_type == 16 then
-      return true
-    end
-
-    -- Holiday Data
-    if data_type == 18 then
-      return true
-    end
-
-    -- Instrument Types
-    if data_type == 39 then
-      return true
-    end
-
-    -- Clearing Member Data
-    if data_type == 65 then
-      return true
-    end
-
-    -- Exchange Announcements
-    if data_type == 89 then
-      return true
-    end
-
-    -- News Service
-    if data_type == 129 then
-      return true
-    end
-
-    -- Coupon Information
-    if data_type == 131 then
-      return true
-    end
-
-    -- Trading Sessions
-    if data_type == 136 then
-      return true
-    end
-
-    -- Indices Price Data
-    if data_type == 137 then
-      return true
-    end
-
-    -- Indices Data
-    if data_type == 138 then
-      return true
-    end
-
-    -- Shares In Issue Data
-    if data_type == 141 then
-      return true
-    end
-
-    -- Index Data
-    if data_type == 146 then
-      return true
-    end
-
-    -- Index Constituents Data
-    if data_type == 147 then
-      return true
-    end
-
-    return false
-  end
-
-  -- Download Data Response Message: carries the application messages, which tell this protocol from others sharing the session framing
-  if server_message_type == 37 then
-    if buffer:len() < 34 then
-      return false
-    end
-
-    local data_type = buffer(33, 1):uint()
-
-    -- Market Display Data
-    if data_type == 1 then
-      return true
-    end
-
-    -- Instruments Data
-    if data_type == 2 then
-      return true
-    end
-
-    -- Contract Dates
-    if data_type == 3 then
-      return true
-    end
-
-    -- Strike Data
-    if data_type == 4 then
-      return true
-    end
-
-    -- Member Data
-    if data_type == 15 then
-      return true
-    end
-
-    -- Mtm Data
-    if data_type == 16 then
-      return true
-    end
-
-    -- Holiday Data
-    if data_type == 18 then
-      return true
-    end
-
-    -- Instrument Types
-    if data_type == 39 then
-      return true
-    end
-
-    -- Clearing Member Data
-    if data_type == 65 then
-      return true
-    end
-
-    -- Exchange Announcements
-    if data_type == 89 then
-      return true
-    end
-
-    -- News Service
-    if data_type == 129 then
-      return true
-    end
-
-    -- Coupon Information
-    if data_type == 131 then
-      return true
-    end
-
-    -- Trading Sessions
-    if data_type == 136 then
-      return true
-    end
-
-    -- Indices Price Data
-    if data_type == 137 then
-      return true
-    end
-
-    -- Indices Data
-    if data_type == 138 then
-      return true
-    end
-
-    -- Shares In Issue Data
-    if data_type == 141 then
-      return true
-    end
-
-    -- Index Data
-    if data_type == 146 then
-      return true
-    end
-
-    -- Index Constituents Data
-    if data_type == 147 then
-      return true
-    end
-
-    return false
-  end
-
-  -- Completed Trade Message
-  if server_message_type == 58 then
-    return true
-  end
-
-  -- Display Update Message: carries the application messages, which tell this protocol from others sharing the session framing
-  if server_message_type == 59 then
-    if buffer:len() < 35 then
-      return false
-    end
-
-    local trading_anonymous = buffer(34, 1):uint()
-
-    -- Buy Who Member
-    if trading_anonymous == 0 then
-      return true
-    end
-
-    -- Buy Who Unique Member
-    if trading_anonymous ~= 0 then
-      return true
-    end
-
-    return false
-  end
-
-  -- Indices Message
-  if server_message_type == 60 then
-    return true
-  end
-
-  -- Daily Trend Reply Message
-  if server_message_type == 61 then
-    return true
-  end
-
-  -- Price Update Message: carries the application messages, which tell this protocol from others sharing the session framing
-  if server_message_type == 99 then
-    if buffer:len() < 39 then
-      return false
-    end
-
-    local trading_anonymous = buffer(38, 1):uint()
-
-    -- Buy Who Member
-    if trading_anonymous == 0 then
-      return true
-    end
-
-    -- Buy Who Unique Member
-    if trading_anonymous ~= 0 then
-      return true
-    end
-
-    return false
-  end
-
-  -- Data Update Message: carries the application messages, which tell this protocol from others sharing the session framing
-  if server_message_type == 123 then
-    if buffer:len() < 34 then
-      return false
-    end
-
-    local data_type = buffer(33, 1):uint()
-
-    -- Market Display Data
-    if data_type == 1 then
-      return true
-    end
-
-    -- Instruments Data
-    if data_type == 2 then
-      return true
-    end
-
-    -- Contract Dates
-    if data_type == 3 then
-      return true
-    end
-
-    -- Strike Data
-    if data_type == 4 then
-      return true
-    end
-
-    -- Member Data
-    if data_type == 15 then
-      return true
-    end
-
-    -- Mtm Data
-    if data_type == 16 then
-      return true
-    end
-
-    -- Holiday Data
-    if data_type == 18 then
-      return true
-    end
-
-    -- Instrument Types
-    if data_type == 39 then
-      return true
-    end
-
-    -- Clearing Member Data
-    if data_type == 65 then
-      return true
-    end
-
-    -- Exchange Announcements
-    if data_type == 89 then
-      return true
-    end
-
-    -- News Service
-    if data_type == 129 then
-      return true
-    end
-
-    -- Coupon Information
-    if data_type == 131 then
-      return true
-    end
-
-    -- Trading Sessions
-    if data_type == 136 then
-      return true
-    end
-
-    -- Indices Price Data
-    if data_type == 137 then
-      return true
-    end
-
-    -- Indices Data
-    if data_type == 138 then
-      return true
-    end
-
-    -- Shares In Issue Data
-    if data_type == 141 then
-      return true
-    end
-
-    -- Index Data
-    if data_type == 146 then
-      return true
-    end
-
-    -- Index Constituents Data
-    if data_type == 147 then
-      return true
-    end
-
-    return false
-  end
-
-  -- Exchange Announcements Message
-  if server_message_type == 125 then
-    return true
-  end
-
-  -- Notification Of Failure Message
-  if server_message_type == 127 then
-    return true
-  end
-
-  -- Business Message Reject Message
-  if server_message_type == 132 then
-    return true
-  end
-
-  return false
-end
-
-
------------------------------------------------------------------------
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
@@ -18575,9 +18163,6 @@ end
 local function omi_nsekenya_nairobibonds_marketdata_mits_v2_14_tcp_initiator_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.requiredsize(buffer) then return false end
-
-  -- Verify the frame matches this tcp client packet message dispatch
-  if not nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.fingerprint(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_nsekenya_nairobibonds_marketdata_mits_v2_14
@@ -18590,9 +18175,6 @@ end
 local function omi_nsekenya_nairobibonds_marketdata_mits_v2_14_tcp_acceptor_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.requiredsize(buffer) then return false end
-
-  -- Verify the frame matches this tcp server packet message dispatch
-  if not nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.fingerprint(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_nsekenya_nairobibonds_marketdata_mits_v2_14

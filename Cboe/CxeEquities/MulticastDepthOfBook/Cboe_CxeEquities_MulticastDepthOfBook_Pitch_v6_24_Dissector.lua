@@ -44,7 +44,7 @@ omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.auction_type = Prot
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.benchmark_reference_price_indicator = ProtoField.new("Benchmark Reference Price Indicator", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.benchmarkreferencepriceindicator", ftypes.STRING, nil, nil, nil, "MMT Level 3.5")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.cancelled_shares_long = ProtoField.new("Cancelled Shares Long", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.cancelledshareslong", ftypes.UINT32, nil, nil, nil, "Number of shares cancelled")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.cancelled_shares_short = ProtoField.new("Cancelled Shares Short", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.cancelledsharesshort", ftypes.UINT16, nil, nil, nil, "Number of shares cancelled")
-omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.cboe_trade_timing_indicator = ProtoField.new("Cboe Trade Timing Indicator", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.cboetradetimingindicator", ftypes.STRING, nil, nil, nil, "‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.")
+omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.cboe_trade_timing_indicator = ProtoField.new("Cboe Trade Timing Indicator", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.cboetradetimingindicator", ftypes.STRING, nil, nil, nil, "‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.crossing_trade = ProtoField.new("Crossing Trade", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.crossingtrade", ftypes.STRING, nil, nil, nil, "MMT Level 3.3")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.currency = ProtoField.new("Currency", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.currency", ftypes.STRING, nil, nil, nil, "Traded currency.")
 omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_24.fields.deferral_or_enrichement_type = ProtoField.new("Deferral Or Enrichement Type", "cboe.cxeequities.multicastdepthofbook.pitch.v6.24.deferralorenrichementtype", ftypes.STRING, nil, nil, nil, "MMT Level 4.2")
@@ -460,7 +460,7 @@ end
 -----------------------------------------------------------------------
 -- Cboe Trade Timing Indicator: ‘1’ The trade was reported to Cboe ‘late’, ‘2’ The trade was
 -- reported to Cboe out of the Main Session, ‘3’ The trade was reported to Cboe late and out of the
--- Main Session ‘-’ otherwise. NOTE:2and3are not valid values on the Trade Reporting Facility.
+-- Main Session ‘-’ otherwise. NOTE: 2 and 3 are not valid values on the Trade Reporting Facility.
 
 cboe_cxeequities_multicastdepthofbook_pitch_v6_24.cboe_trade_timing_indicator = {}
 
@@ -475,7 +475,7 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_24.cboe_trade_timing_indicator.la
   ["1"] = "Cboe Trade Timing Indicator: The Trade Was Reported To Cboe Late (1)",
   ["2"] = "Cboe Trade Timing Indicator: The Trade Was Reported To Cboe Out Of The Main Session (2)",
   ["3"] = "Cboe Trade Timing Indicator: The Trade Was Reported To Cboe Late And Out Of The Main Session (3)",
-  ["-"] = "Cboe Trade Timing Indicator: Otherwise Note 2and 3are Not Valid Values On The Trade Reporting Facility (-)",
+  ["-"] = "Cboe Trade Timing Indicator: Otherwise (-)",
 }
 
 cboe_cxeequities_multicastdepthofbook_pitch_v6_24.cboe_trade_timing_indicator.display = function(value)

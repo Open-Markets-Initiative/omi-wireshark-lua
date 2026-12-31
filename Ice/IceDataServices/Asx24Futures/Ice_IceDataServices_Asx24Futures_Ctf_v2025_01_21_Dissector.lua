@@ -181,7 +181,7 @@ omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.seller_combination_t
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.seller_order_id = ProtoField.new("SELLER.ORDER.ID", "ice.icedataservices.asx24futures.ctf.v2025.01.21.sellerorderid", ftypes.INT64)
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.seller_side = ProtoField.new("SELLER.SIDE", "ice.icedataservices.asx24futures.ctf.v2025.01.21.sellerside", ftypes.INT64)
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.seller_tradable_instr_id = ProtoField.new("SELLER.TRADABLE.INSTR.ID", "ice.icedataservices.asx24futures.ctf.v2025.01.21.sellertradableinstrid", ftypes.INT64)
-omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.settle_date = ProtoField.new("SETTLE.DATE", "ice.icedataservices.asx24futures.ctf.v2025.01.21.settledate", ftypes.INT64)
+omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.settle_date = ProtoField.new("SETTLE.DATE", "ice.icedataservices.asx24futures.ctf.v2025.01.21.settledate", ftypes.ABSOLUTE_TIME, nil, base.UTC)
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.settle_price = ProtoField.new("SETTLE.PRICE", "ice.icedataservices.asx24futures.ctf.v2025.01.21.settleprice", ftypes.DOUBLE)
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.strike_min_tick = ProtoField.new("STRIKE.MIN.TICK", "ice.icedataservices.asx24futures.ctf.v2025.01.21.strikemintick", ftypes.DOUBLE)
 omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.symbol_bloomberg_ticker = ProtoField.new("SYMBOL.BLOOMBERG.TICKER", "ice.icedataservices.asx24futures.ctf.v2025.01.21.symbolbloombergticker", ftypes.STRING)
@@ -530,6 +530,16 @@ ice_icedataservices_asx24futures_ctf_v2025_01_21.ctf_read_date_time = function(t
     shown = shown.."."..decimals
   end
   return time, shown.." UTC ("..text..")"
+end
+
+-- Read Date: Seconds after the Unix epoch, in UTC, shown as the date beside the count
+ice_icedataservices_asx24futures_ctf_v2025_01_21.ctf_read_date = function(text)
+  local time = ice_icedataservices_asx24futures_ctf_v2025_01_21.ctf_instant(text, 0)
+  -- os.date reads no later than the year 9999
+  if time == nil or time.secs > 253402300799 then
+    return nil
+  end
+  return time, os.date("!%Y-%m-%d", time.secs).." ("..text..")"
 end
 
 -- Read Bool: True (1) or False (0)
@@ -1146,7 +1156,7 @@ ice_icedataservices_asx24futures_ctf_v2025_01_21.seller_tradable_instr_id = { na
 
 -- SETTLE.DATE (417): Integer
 -- Epoch format with time value set to 00:00:00 (12PM GMT). Format YYYYMMDD 00:00:00
-ice_icedataservices_asx24futures_ctf_v2025_01_21.settle_date = { name = "SETTLE.DATE", field = omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.settle_date, read = ice_icedataservices_asx24futures_ctf_v2025_01_21.ctf_read_integer, nullable = true }
+ice_icedataservices_asx24futures_ctf_v2025_01_21.settle_date = { name = "SETTLE.DATE", field = omi_ice_icedataservices_asx24futures_ctf_v2025_01_21.fields.settle_date, read = ice_icedataservices_asx24futures_ctf_v2025_01_21.ctf_read_date, nullable = true }
 
 -- SETTLE.PRICE (418): Float
 -- Settlement Price
@@ -3228,7 +3238,7 @@ ice_icedataservices_asx24futures_ctf_v2025_01_21.lines_opens = function(line)
   return named["VERSION"] == "2.0.0"
 end
 
--- Midnight UTC of a header line's Date, as its Format yyyymmdd places the day; nil for another line, or a day that does not read
+-- Midnight UTC of a header line's Date, as its Date YYYYMMDD places the day; nil for another line, or a day that does not read
 ice_icedataservices_asx24futures_ctf_v2025_01_21.lines_midnight = function(line)
   if line:sub(1, 2) ~= "H|" then
     return nil

@@ -5099,10 +5099,10 @@ cboe_cedxderivatives_binaryorderentry_boe_v2_6.cust_order_handling_inst.display 
     return "Cust Order Handling Inst: Vendor Provided Platform Billed By Executing Broker (C)"
   end
   if value == "G" then
-    return "Cust Order Handling Inst: Sponsored Access via Exchange API or FIX, provided by Executing Broker (G)"
+    return "Cust Order Handling Inst: Sponsored Access Via Exchange Api Or Fix Provided By Executing Broker (G)"
   end
   if value == "H" then
-    return "Cust Order Handling Inst: Premium Algorithmic Trading Provider, billed by Executing Broker (H)"
+    return "Cust Order Handling Inst: Premium Algorithmic Trading Provider Billed By Executing Broker (H)"
   end
   if value == "D" then
     return "Cust Order Handling Inst: Other Including Other Provided Screen (D)"
@@ -7770,7 +7770,7 @@ cboe_cedxderivatives_binaryorderentry_boe_v2_6.order_origination.display = funct
   end
 
   if value == "5" then
-    return "Order Origination: Dea Indicates Dea Activity As Deemed By Mi Fid Ii (5)"
+    return "Order Origination: Dea (5)"
   end
   if value == "0" then
     return "Order Origination: Non Dea (0)"
@@ -8774,7 +8774,7 @@ cboe_cedxderivatives_binaryorderentry_boe_v2_6.quote_result.display = function(v
     return "Quote Result: Rejected Cannot Post (P)"
   end
   if value == "f" then
-    return "Quote Result: Risk Management Firm Or Custom Group Id (f)"
+    return "Quote Result: Risk Management Firm Or Custom Group Id Level (f)"
   end
   if value == "S" then
     return "Quote Result: Rejected Symbol Not Found (S)"
@@ -10918,7 +10918,7 @@ cboe_cedxderivatives_binaryorderentry_boe_v2_6.waiver_type.display = function(va
     return "Waiver Type: Negotiated Trade In Illiquid Instrument (1)"
   end
   if value == "2" then
-    return "Waiver Type: Negotiated Trade Subject to Conditions Other Than the Current Market Price (2)"
+    return "Waiver Type: Negotiated Trade Subject To Conditions Other Than The Current Market Price (2)"
   end
   if value == "3" then
     return "Waiver Type: Reference Price (3)"

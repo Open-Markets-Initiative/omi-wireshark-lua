@@ -310,7 +310,7 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_trade_timing_indicator.par
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_trade_timing_indicator.labels = {
   ["1"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Chi X Europe Late (1)",
   ["2"] = "Bats Trade Timing Indicator: The Trade Was Reported To Bats Chi X Europe Out Of The Main Session (2)",
-  ["-"] = "Bats Trade Timing Indicator: Otherwise Note This Flag Is Not Defined By Mmt (-)",
+  ["-"] = "Bats Trade Timing Indicator: Otherwise (-)",
 }
 
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_trade_timing_indicator.display = function(value)
@@ -342,7 +342,7 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_transaction_sub_category.p
 
 -- Display: Bats Transaction Sub Category
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_transaction_sub_category.labels = {
-  ["-"] = "Bats Transaction Sub Category: Not Defined Note This Flag Is Not Defined By Mmt And Is Reserved For Future Use (-)",
+  ["-"] = "Bats Transaction Sub Category: Not Defined (-)",
 }
 
 cboe_cxeequities_multicastdepthofbook_pitch_v6_2.bats_transaction_sub_category.display = function(value)

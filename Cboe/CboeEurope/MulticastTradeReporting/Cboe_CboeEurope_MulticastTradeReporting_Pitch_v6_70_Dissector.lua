@@ -383,19 +383,19 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.benchmark_reference_price_in
 
 -- Display: Benchmark Reference Price Indicator
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.benchmark_reference_price_indicator.labels = {
-  ["B"] = "Benchmark Reference Price Indicator: Benchmark Trade If Optionally Set By Reporting Party (B)",
+  ["B"] = "Benchmark Reference Price Indicator: Benchmark Trade (B)",
   ["S"] = "Benchmark Reference Price Indicator: Reference Price Trade (S)",
   ["-"] = "Benchmark Reference Price Indicator: Not Specified (-)",
-  ["C"] = "Benchmark Reference Price Indicator: Cont (C)",
-  ["M"] = "Benchmark Reference Price Indicator: Benc Cont (M)",
-  ["N"] = "Benchmark Reference Price Indicator: Port Cont (N)",
-  ["O"] = "Benchmark Reference Price Indicator: Benc Port Cont (O)",
-  ["P"] = "Benchmark Reference Price Indicator: Port (P)",
-  ["Y"] = "Benchmark Reference Price Indicator: Benc Port (Y)",
-  ["1"] = "Benchmark Reference Price Indicator: Clse (1)",
-  ["2"] = "Benchmark Reference Price Indicator: Clse Port (2)",
-  ["3"] = "Benchmark Reference Price Indicator: Clse Cont (3)",
-  ["4"] = "Benchmark Reference Price Indicator: Clse Port Cont (4)",
+  ["C"] = "Benchmark Reference Price Indicator: Contingent Trade (C)",
+  ["M"] = "Benchmark Reference Price Indicator: Benchmark And Contingent Trade (M)",
+  ["N"] = "Benchmark Reference Price Indicator: Portfolio And Contingent Trade (N)",
+  ["O"] = "Benchmark Reference Price Indicator: Benchmark Portfolio And Contingent Trade (O)",
+  ["P"] = "Benchmark Reference Price Indicator: Portfolio Trade (P)",
+  ["Y"] = "Benchmark Reference Price Indicator: Benchmark And Portfolio Trade (Y)",
+  ["1"] = "Benchmark Reference Price Indicator: Market Closing Price Trade (1)",
+  ["2"] = "Benchmark Reference Price Indicator: Market Closing Price And Portfolio Trade (2)",
+  ["3"] = "Benchmark Reference Price Indicator: Market Closing Price And Contingent Trade (3)",
+  ["4"] = "Benchmark Reference Price Indicator: Market Closing Price Portfolio And Contingent Trade (4)",
 }
 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.benchmark_reference_price_indicator.display = function(value)
@@ -659,12 +659,12 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.duplicative_indicator.parse 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.duplicative_indicator.labels = {
   ["1"] = "Duplicative Indicator: Duplicative Trade Report (1)",
   ["-"] = "Duplicative Indicator: Unique Trade Report (-)",
-  ["2"] = "Duplicative Indicator: Igrp (2)",
-  ["3"] = "Duplicative Indicator: Dupl Igrp (3)",
-  ["4"] = "Duplicative Indicator: Xbdt (4)",
-  ["5"] = "Duplicative Indicator: Dupl Xbdt (5)",
-  ["6"] = "Duplicative Indicator: Dupl Xbdt Igrp (6)",
-  ["7"] = "Duplicative Indicator: Xbdt Igrp (7)",
+  ["2"] = "Duplicative Indicator: Intragroup Trade (2)",
+  ["3"] = "Duplicative Indicator: Duplicative Trade Report And Intragroup Trade (3)",
+  ["4"] = "Duplicative Indicator: Cross Border Duplicative Trade Report (4)",
+  ["5"] = "Duplicative Indicator: Duplicative And Cross Border Duplicative Trade Report (5)",
+  ["6"] = "Duplicative Indicator: Duplicative And Cross Border Duplicative Trade Report And Intragroup Trade (6)",
+  ["7"] = "Duplicative Indicator: Cross Border Duplicative Trade Report And Intragroup Trade (7)",
 }
 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.duplicative_indicator.display = function(value)
@@ -696,7 +696,7 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.ex_cum_dividend.parse = TvbR
 
 -- Display: Ex Cum Dividend
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.ex_cum_dividend.labels = {
-  ["E"] = "Ex Cum Dividend: Ex Cum Special Dividend If Optionally Set By Reporting Party (E)",
+  ["E"] = "Ex Cum Dividend: Special Dividend If Optionally Set By Reporting Party (E)",
   ["-"] = "Ex Cum Dividend: Not Specified (-)",
 }
 
@@ -943,7 +943,7 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.market_mechanism.labels = {
   ["4"] = "Market Mechanism: Off Book (4)",
   ["5"] = "Market Mechanism: Periodic Auction (5)",
   ["6"] = "Market Mechanism: Request For Quotes (6)",
-  ["7"] = "Market Mechanism: Any Other Including Hybrid (7)",
+  ["7"] = "Market Mechanism: Any Other Including Hybrid Original Esma Definition (7)",
   ["8"] = "Market Mechanism: Hybrid System Revised Esma Definition (8)",
   ["9"] = "Market Mechanism: Any Other Excluding Hybrid Revised Esma Definition (9)",
 }
@@ -1171,17 +1171,17 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.negotiated_trade.labels = {
   ["1"] = "Negotiated Trade: Negotiated Trade In Liquid Financial Instruments (1)",
   ["2"] = "Negotiated Trade: Negotiated Trade In Illiquid Financial Instruments (2)",
   ["3"] = "Negotiated Trade: Negotiated Trade Subject To Conditions Other Than The Current Market Price (3)",
-  ["N"] = "Negotiated Trade: Negotiated Trade Where None Of The Above Apply (N)",
+  ["N"] = "Negotiated Trade: Negotiated Privately But Reported Under The Rules Of A Trading Venue (N)",
   ["4"] = "Negotiated Trade: Pre Trade Transparency Waiver For Illiquid Instrument On An Si (4)",
   ["5"] = "Negotiated Trade: Pre Trade Transparency Waiver For Above Standard Market Size On An Si (5)",
   ["6"] = "Negotiated Trade: Pre Trade Transparency Waivers For Illiquid Instrument On An Si And Above Standard Market Size On An Si (6)",
-  ["-"] = "Negotiated Trade: Not Specified (-)",
-  ["7"] = "Negotiated Trade: Ntls Negotiated Trade Larger Than Lis Brought Onto A Venue (7)",
-  ["8"] = "Negotiated Trade: Netw Negotiated Trade With Pre Trade Transparency Waiver (8)",
-  ["9"] = "Negotiated Trade: Nliq Negotiated Trade In Liquid Finan Ntls Negotiated Trade Larger Than Lis Cial Instruments Brought Onto A Venue (9)",
-  ["a"] = "Negotiated Trade: Oilq Negotiated Trade In Illiquid Finan Ntls Negotiated Trade Larger Than Lis Cial Instruments Brought Onto A Venue (a)",
-  ["b"] = "Negotiated Trade: Pric Negotiated Trade Subject To Con Ntls Negotiated Trade Larger Than Lis Ditions Other Than The Current Market Brought Onto A Venue Price (b)",
-  ["c"] = "Negotiated Trade: Netw Negotiated Trade With Pre Ntls Negotiated Trade Larger Than Lis Trade Transparency Waiver Brought Onto A Venue (c)",
+  ["-"] = "Negotiated Trade: Not A Negotiated Trade (-)",
+  ["7"] = "Negotiated Trade: Negotiated Trade Larger Than Lis Brought Onto A Venue (7)",
+  ["8"] = "Negotiated Trade: Negotiated Trade With Pre Trade Transparency Waiver (8)",
+  ["9"] = "Negotiated Trade: Negotiated Trade In Liquid Financial Instruments And Larger Than Lis (9)",
+  ["a"] = "Negotiated Trade: Negotiated Trade In Illiquid Financial Instruments And Larger Than Lis (a)",
+  ["b"] = "Negotiated Trade: Negotiated Trade Subject To Conditions Other Than The Current Market Price And Larger Than Lis (b)",
+  ["c"] = "Negotiated Trade: Negotiated Trade With Pre Trade Transparency Waiver And Larger Than Lis (c)",
 }
 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.negotiated_trade.display = function(value)
@@ -1371,7 +1371,7 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.price_formation_discovery_pr
   ["T"] = "Price Formation Discovery Process: Non Price Forming Trade (T)",
   ["J"] = "Price Formation Discovery Process: Trade Not Contributing To Price Discovery Process (J)",
   ["N"] = "Price Formation Discovery Process: Price Is Currently Not Available But Pending (N)",
-  ["Z"] = "Price Formation Discovery Process: Noap Price Is Not Applicable (Z)",
+  ["Z"] = "Price Formation Discovery Process: Price Is Not Applicable (Z)",
 }
 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.price_formation_discovery_process.display = function(value)
@@ -1477,8 +1477,8 @@ cboe_cboeeurope_multicasttradereporting_pitch_v6_70.publication_mode_deferral_re
   ["4"] = "Publication Mode Deferral Reason: Deferral Trade For Size Specific (4)",
   ["5"] = "Publication Mode Deferral Reason: Deferral Trade For Illiquid Instrument And Size Specific (5)",
   ["6"] = "Publication Mode Deferral Reason: Deferral Trade For Illiquid Instrument And Large In Scale (6)",
-  ["-"] = "Publication Mode Deferral Reason: Not Specified (-)",
-  ["G"] = "Publication Mode Deferral Reason: Deff (G)",
+  ["-"] = "Publication Mode Deferral Reason: Not Specified Immediate Publication (-)",
+  ["G"] = "Publication Mode Deferral Reason: Deferral Trade For Etcs And Etns (G)",
 }
 
 cboe_cboeeurope_multicasttradereporting_pitch_v6_70.publication_mode_deferral_reason.display = function(value)

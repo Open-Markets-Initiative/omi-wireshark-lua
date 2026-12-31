@@ -5765,7 +5765,6 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.outright_series_index_mapping.fields = f
       record_frame = packet.number,
       record_previous = nyse_arcaoptions_deepfeed_pillar_v1_2_f.conversation.current.outright_series_index_mapping[series_index],
       series_index = series_index,
-      series_index = series_index,
       option_symbol_root = option_symbol_root,
       price_scale_code = price_scale_code,
     }

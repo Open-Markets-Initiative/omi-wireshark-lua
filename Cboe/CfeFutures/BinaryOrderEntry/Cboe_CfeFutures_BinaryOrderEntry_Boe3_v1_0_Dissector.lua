@@ -74,6 +74,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.last_px = ProtoField.new("
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.last_shares = ProtoField.new("Last Shares", "cboe.cfefutures.binaryorderentry.boe3.v1.0.lastshares", ftypes.UINT32, nil, nil, nil, "Executed contracts quantity")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.leaves_qty = ProtoField.new("Leaves Qty", "cboe.cfefutures.binaryorderentry.boe3.v1.0.leavesqty", ftypes.UINT32, nil, nil, nil, "Quantity still open for further execution")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.lockout_instruction = ProtoField.new("Lockout Instruction", "cboe.cfefutures.binaryorderentry.boe3.v1.0.lockoutinstruction", ftypes.STRING)
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.lockout_reset = ProtoField.new("Lockout Reset", "cboe.cfefutures.binaryorderentry.boe3.v1.0.lockoutreset", ftypes.STRING, nil, nil, nil, "One lockout to reset; codes may be combined, in any order")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.login_response_status = ProtoField.new("Login Response Status", "cboe.cfefutures.binaryorderentry.boe3.v1.0.loginresponsestatus", ftypes.STRING, nil, nil, nil, "Accepted, or the reason for the rejection.")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.login_response_text = ProtoField.new("Login Response Text", "cboe.cfefutures.binaryorderentry.boe3.v1.0.loginresponsetext", ftypes.STRING, nil, nil, nil, "Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary.")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.logout_reason = ProtoField.new("Logout Reason", "cboe.cfefutures.binaryorderentry.boe3.v1.0.logoutreason", ftypes.STRING, nil, nil, nil, "reason for the logout")
@@ -117,7 +118,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.request_received_time_utc 
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.request_received_time = ProtoField.new("Request Received Time", "cboe.cfefutures.binaryorderentry.boe3.v1.0.requestreceivedtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The earliest timestamp, populated with nanosecond precision, recorded by CFE of the corresponding inbound message being acknowledged")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.reserved_field = ProtoField.new("Reserved Field", "cboe.cfefutures.binaryorderentry.boe3.v1.0.reservedfield", ftypes.BYTES, nil, nil, nil, "Reserved header field")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.restatement_reason = ProtoField.new("Restatement Reason", "cboe.cfefutures.binaryorderentry.boe3.v1.0.restatementreason", ftypes.STRING, nil, nil, nil, "The reason for this Quote Restated message")
-omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_reset = ProtoField.new("Risk Reset", "cboe.cfefutures.binaryorderentry.boe3.v1.0.riskreset", ftypes.STRING, nil, nil, nil, "Single Character Values (Values may be combined) S=Product-level risk/lockout reset (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset")
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_reset = ProtoField.new("Risk Reset", "cboe.cfefutures.binaryorderentry.boe3.v1.0.riskreset", ftypes.STRING)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_reset_result = ProtoField.new("Risk Reset Result", "cboe.cfefutures.binaryorderentry.boe3.v1.0.riskresetresult", ftypes.STRING, nil, nil, nil, "Result of risk rest")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_status_id = ProtoField.new("Risk Status Id", "cboe.cfefutures.binaryorderentry.boe3.v1.0.riskstatusid", ftypes.STRING, nil, nil, nil, "Unique identifier for this Reset Risk request")
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.secondary_exec_id = ProtoField.new("Secondary Exec Id", "cboe.cfefutures.binaryorderentry.boe3.v1.0.secondaryexecid", ftypes.UINT64, nil, nil, nil, "Indicates whether an execution is a spread or a simple instrument execution that is part of a spread trade")
@@ -188,6 +189,7 @@ omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.replay_complete = ProtoFie
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.server_heartbeat = ProtoField.new("Server Heartbeat", "cboe.cfefutures.binaryorderentry.boe3.v1.0.serverheartbeat", ftypes.BYTES, nil, nil, nil, "Boe3 server sends a heartbeat to indicate the connection is alive; carries no payload")
 
 -- Cboe CfeFutures BinaryOrderEntry Boe3 1.0 Generated Fields
+omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.lockout_reset_index = ProtoField.new("Lockout Reset Index", "cboe.cfefutures.binaryorderentry.boe3.v1.0.lockoutresetindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.quote_update_acknowledgement_group_index = ProtoField.new("Quote Update Acknowledgement Group Index", "cboe.cfefutures.binaryorderentry.boe3.v1.0.quoteupdateacknowledgementgroupindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.quote_update_group_index = ProtoField.new("Quote Update Group Index", "cboe.cfefutures.binaryorderentry.boe3.v1.0.quoteupdategroupindex", ftypes.UINT16)
 omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.unit_sequence_index = ProtoField.new("Unit Sequence Index", "cboe.cfefutures.binaryorderentry.boe3.v1.0.unitsequenceindex", ftypes.UINT16)
@@ -1959,6 +1961,59 @@ cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_instruction.dissect = functio
   end
 
   tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.lockout_instruction, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Lockout Reset: One lockout to reset; codes may be combined, in any order
+
+cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset = {}
+
+-- Size: Lockout Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.size = 1
+
+-- Display: Lockout Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Lockout Reset: No Value"
+  end
+
+  if value == "S" then
+    return "Lockout Reset: Product Level (S)"
+  end
+  if value == "F" then
+    return "Lockout Reset: Firm Level (F)"
+  end
+  if value == "C" then
+    return "Lockout Reset: Custom Group Id (C)"
+  end
+
+  return "Lockout Reset: Unknown("..value..")"
+end
+
+-- Dissect: Lockout Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Lockout Reset: No Value"
+  end
+
+  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.lockout_reset, range, value, display)
 
   return offset + length, value
 end
@@ -3882,55 +3937,6 @@ cboe_cfefutures_binaryorderentry_boe3_v1_0.restatement_reason.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Risk Reset: Single Character Values (Values may be combined) S=Product-level risk/lockout reset
--- (Futures only) F=Firm-level risk/lockout reset (Futures only) C=CustomGroupId lockout reset
--- (Futures only) R=Product-level risk/lockout reset (Options only) I=Firm-level risk/lockout reset
-
-cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset = {}
-
--- Size: Risk Reset
-cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.size = 8
-
--- Display: Risk Reset
-cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.labels = {
-  ["S"] = "Risk Reset: Product Level (S)",
-  ["F"] = "Risk Reset: Firm Level (F)",
-  ["C"] = "Risk Reset: Custom Group Id (C)",
-}
-
-cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.display = function(value)
-  return cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.labels[value] or "Risk Reset: Unknown("..value..")"
-end
-
--- Dissect: Risk Reset
-cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.size
-  local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
-  local display = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Risk Reset: No Value"
-  end
-
-  tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_reset, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Risk Reset Result: Result of risk rest
 
 cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset_result = {}
@@ -4684,9 +4690,6 @@ cboe_cfefutures_binaryorderentry_boe3_v1_0.unique_id_level.display = function(va
     return "Unique Id Level: No Value"
   end
 
-  if value == "N" then
-    return "Unique Id Level: None (N)"
-  end
   if value == "F" then
     return "Unique Id Level: Tph (F)"
   end
@@ -6927,6 +6930,50 @@ cboe_cfefutures_binaryorderentry_boe3_v1_0.exchange_packet.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
+-- Risk Reset
+
+cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset = {}
+
+-- Size: Risk Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.size =
+  8 * cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.size
+
+-- Display: Risk Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Risk Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Array Of: Lockout Reset
+  for lockout_reset_index = 1, 8 do
+    index, lockout_reset = cboe_cfefutures_binaryorderentry_boe3_v1_0.lockout_reset.dissect(buffer, index, packet, parent, lockout_reset_index)
+  end
+
+  return index
+end
+
+-- Dissect: Risk Reset
+cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_cfefutures_binaryorderentry_boe3_v1_0.fields.risk_reset, buffer(offset, 0))
+    local index = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
 -- Reset Risk: Reset or release Firm/EFID, Product, or Custom Group Id level lockout conditions
 -- resulting from risk profile trips or self-imposed lockouts issued viaMass Cancel Order or Purge
 -- Orders messages
@@ -6953,7 +7000,7 @@ cboe_cfefutures_binaryorderentry_boe3_v1_0.reset_risk.fields = function(buffer, 
   -- Risk Status Id: Text
   index, risk_status_id = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_status_id.dissect(buffer, index, packet, parent)
 
-  -- Risk Reset: Text
+  -- Risk Reset: Struct of 1 fields
   index, risk_reset = cboe_cfefutures_binaryorderentry_boe3_v1_0.risk_reset.dissect(buffer, index, packet, parent)
 
   -- Clearing Firm: Alpha

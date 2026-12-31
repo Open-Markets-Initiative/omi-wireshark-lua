@@ -39,7 +39,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Protocol Count | Generated Lines |
 | --- | --- |
-| 2468 | 17,628,782 |
+| 2474 | 17,689,042 |
 
 For an explanation of how these dissectors are generated: [Dissecting Exchange Protocols with Wireshark](https://www.youtube.com/watch?v=_hE-xw4wofw "Omi Lua Wireshark Dissectors Video")
 ## Testing
@@ -137,8 +137,8 @@ Enjoy.
 [Omi.Encoding.Fbe]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Fbe.md "Fbe Encoding"
 [Omi.Encoding.AsciiPitch]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/AsciiPitch.md "AsciiPitch Encoding"
 [Omi.Encoding.Boe]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Boe.md "Boe Encoding"
-[Omi.Encoding.Pitch]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Pitch.md "Pitch Encoding"
 [Omi.Encoding.Boe3]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Boe3.md "Boe3 Encoding"
+[Omi.Encoding.Pitch]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Pitch.md "Pitch Encoding"
 [Omi.Encoding.Spin]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Spin.md "Spin Encoding"
 [Omi.Encoding.Csdp]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Csdp.md "Csdp Encoding"
 [Omi.Encoding.Csm]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Csm.md "Csm Encoding"
@@ -407,6 +407,7 @@ Enjoy.
 [Cboe.CxeEquities.TcpDepthOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/CxeEquities/TcpDepthOfBook.md "Tcp Depth Of Book"
 [Cboe.CxjEquities.BinaryOrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/CxjEquities/BinaryOrderEntry.md "Binary Order Entry"
 [Cboe.CxjEquities.MulticastDepthOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/CxjEquities/MulticastDepthOfBook.md "Multicast Depth Of Book"
+[Cboe.DxeEquities.BinaryOrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/DxeEquities/BinaryOrderEntry.md ""
 [Cboe.DxeEquities.MulticastDepthOfBook]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/DxeEquities/MulticastDepthOfBook.md "Multicast Depth Of Book"
 [Cboe.EdgaEquities.BinaryOrderEntry]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/EdgaEquities/BinaryOrderEntry.md "Binary Order Entry"
 [Cboe.EdgaEquities.LastSale]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Cboe/Protocols/EdgaEquities/LastSale.md "Last Sale"

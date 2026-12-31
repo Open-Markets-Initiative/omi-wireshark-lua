@@ -262,7 +262,11 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_17.byte_length.parse = TvbRange.int
 
 -- Display: Byte Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_17.byte_length.display = function(value)
-  return "Byte Length: "..value
+  if value == 10 then
+    return "Byte Length: Date Length (10)"
+  end
+
+  return "Byte Length: Unknown("..value..")"
 end
 
 -- Dissect: Byte Length

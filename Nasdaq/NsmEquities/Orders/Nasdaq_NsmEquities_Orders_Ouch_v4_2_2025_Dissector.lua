@@ -798,8 +798,8 @@ nasdaq_nsmequities_orders_ouch_v4_2_2025.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_orders_ouch_v4_2_2025.event_code.labels = {
-  ["S"] = "Event Code: Start Of Day— This Is Always The First Message Each Day (S)",
-  ["E"] = "Event Code: End Of Day— This Indicates That Nasdaq Is Now Closed And Will Not Accept Any New Orders Or Replaces In This Session (E)",
+  ["S"] = "Event Code: Start Of Day (S)",
+  ["E"] = "Event Code: End Of Day (E)",
 }
 
 nasdaq_nsmequities_orders_ouch_v4_2_2025.event_code.display = function(value)

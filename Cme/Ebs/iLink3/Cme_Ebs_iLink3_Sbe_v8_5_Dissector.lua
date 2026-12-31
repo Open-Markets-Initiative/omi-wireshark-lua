@@ -4316,7 +4316,7 @@ cme_ebs_ilink3_sbe_v8_5.ord_type.display = function(value)
     return "Ord Type: Stopwith Protection (3)"
   end
   if value == "4" then
-    return "Ord Type: Stop Limitt (4)"
+    return "Ord Type: Stop Limit (4)"
   end
   if value == "K" then
     return "Ord Type: Market With Leftover As Limit (K)"

@@ -123,6 +123,7 @@ omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.leaves_qty = ProtoFiel
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.leg_cnt = ProtoField.new("Leg Cnt", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.legcnt", ftypes.UINT8, nil, nil, nil, "Number of leg repeating groups in the message")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.leg_position_effect = ProtoField.new("Leg Position Effect", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.legpositioneffect", ftypes.STRING, nil, nil, nil, "Indicates status of member position in the option leg of a complex order")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.lockout_instruction = ProtoField.new("Lockout Instruction", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.lockoutinstruction", ftypes.STRING)
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.lockout_reset = ProtoField.new("Lockout Reset", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.lockoutreset", ftypes.STRING, nil, nil, nil, "One lockout to reset; codes may be combined, in any order")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.login_response_status = ProtoField.new("Login Response Status", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.loginresponsestatus", ftypes.STRING, nil, nil, nil, "Accepted, or the reason for the rejection.")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.login_response_text = ProtoField.new("Login Response Text", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.loginresponsetext", ftypes.STRING, nil, nil, nil, "Human-readable text with additional information about the reason for rejection. ASCII NUL (0x00) filled on the right, if necessary.")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.logout_reason = ProtoField.new("Logout Reason", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.logoutreason", ftypes.STRING, nil, nil, nil, "reason for the logout")
@@ -179,14 +180,17 @@ omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.request_received_time 
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.reserved = ProtoField.new("Reserved", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.reserved", ftypes.BYTES)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.reserved_field = ProtoField.new("Reserved Field", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.reservedfield", ftypes.BYTES, nil, nil, nil, "Reserved header field")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.restatement_reason = ProtoField.new("Restatement Reason", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.restatementreason", ftypes.STRING, nil, nil, nil, "The reason for this Quote Restated message")
-omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_reset = ProtoField.new("Risk Reset", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.riskreset", ftypes.STRING, nil, nil, nil, "For use by customers using Cboe's Risk Management tools to reset or release EFID Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages")
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_reset = ProtoField.new("Risk Reset", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.riskreset", ftypes.STRING)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_reset_result = ProtoField.new("Risk Reset Result", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.riskresetresult", ftypes.STRING, nil, nil, nil, "<space> = Ignored; exceeds 1 reset per 100 milliseconds")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_root = ProtoField.new("Risk Root", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.riskroot", ftypes.STRING, nil, nil, nil, "The underlying symbol")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_status_id = ProtoField.new("Risk Status Id", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.riskstatusid", ftypes.STRING, nil, nil, nil, "User defined identifier of a Reset Risk message")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.rout_strategy = ProtoField.new("Rout Strategy", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routstrategy", ftypes.STRING, nil, nil, nil, "Routing Strategy")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.route_delivery_method = ProtoField.new("Route Delivery Method", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routedeliverymethod", ftypes.STRING, nil, nil, nil, "RouteDeliveryMethod")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_firm_id = ProtoField.new("Routing Firm Id", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routingfirmid", ftypes.STRING, nil, nil, nil, "Used to optionally convey the routing firm of the order")
-omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routinginst", ftypes.STRING, nil, nil, nil, "Routing Instruction")
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_inst = ProtoField.new("Routing Inst", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routinginst", ftypes.STRING)
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_modifier = ProtoField.new("Routing Modifier", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routingmodifier", ftypes.STRING, nil, nil, nil, "2nd character (C1, C2, and EDGX only for simple instruments)")
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_reserved = ProtoField.new("Routing Reserved", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routingreserved", ftypes.STRING, nil, nil, nil, "3rd and 4th characters, not specified")
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_type = ProtoField.new("Routing Type", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.routingtype", ftypes.STRING, nil, nil, nil, "1st character")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.scratch_pad = ProtoField.new("Scratch Pad", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.scratchpad", ftypes.UINT16, nil, nil, nil, "Field ignored by Cboe (any value is accepted)")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.secondary_exec_id = ProtoField.new("Secondary Exec Id", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.secondaryexecid", ftypes.UINT64, nil, nil, nil, "Indicates whether a fill or partial fill is a complex instrument fill or a single leg fill that comprises a complex execution")
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.secondary_order_id = ProtoField.new("Secondary Order Id", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.secondaryorderid", ftypes.UINT64, nil, nil, nil, "Denotes an alternative OrderID which is present on Cboe market data")
@@ -289,6 +293,7 @@ omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.allocation_cancelled_i
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.complex_leg_index = ProtoField.new("Complex Leg Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.complexlegindex", ftypes.UINT16)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.custom_group_id_index = ProtoField.new("Custom Group Id Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.customgroupidindex", ftypes.UINT16)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.leg_position_effect_index = ProtoField.new("Leg Position Effect Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.legpositioneffectindex", ftypes.UINT16)
+omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.lockout_reset_index = ProtoField.new("Lockout Reset Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.lockoutresetindex", ftypes.UINT16)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.multileg_allocation_index = ProtoField.new("Multileg Allocation Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.multilegallocationindex", ftypes.UINT16)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.quote_index = ProtoField.new("Quote Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.quoteindex", ftypes.UINT16)
 omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.quote_acknowledgement_index = ProtoField.new("Quote Acknowledgement Index", "cboe.edgxoptions.binaryorderentry.boe3.v1.1.31.quoteacknowledgementindex", ftypes.UINT16)
@@ -456,7 +461,23 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.acknowledgement_style.display = f
     return "Acknowledgement Style: No Value"
   end
 
-  return "Acknowledgement Style: "..value
+  if value == "M" then
+    return "Acknowledgement Style: Order Cancelled Messages (M)"
+  end
+  if value == "S" then
+    return "Acknowledgement Style: Single Acknowledgement (S)"
+  end
+  if value == "B" then
+    return "Acknowledgement Style: Order Cancelled And Acknowledgement (B)"
+  end
+  if value == "A" then
+    return "Acknowledgement Style: Purge Acknowledgement And Purge Notifications (A)"
+  end
+  if value == "I" then
+    return "Acknowledgement Style: Purge Acknowledgement Per Matching Unit (I)"
+  end
+
+  return "Acknowledgement Style: Unknown("..value..")"
 end
 
 -- Dissect: Acknowledgement Style
@@ -1273,7 +1294,14 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.clearing_firm_filter.display = fu
     return "Clearing Firm Filter: No Value"
   end
 
-  return "Clearing Firm Filter: "..value
+  if value == "A" then
+    return "Clearing Firm Filter: No Filtering By Clearing Firm (A)"
+  end
+  if value == "F" then
+    return "Clearing Firm Filter: Specified Clearing Firm (F)"
+  end
+
+  return "Clearing Firm Filter: Unknown("..value..")"
 end
 
 -- Dissect: Clearing Firm Filter
@@ -3468,7 +3496,14 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.gtc_order_filter.display = functi
     return "Gtc Order Filter: No Value"
   end
 
-  return "Gtc Order Filter: "..value
+  if value == "C" then
+    return "Gtc Order Filter: Cancel Gtc And Gtd Orders (C)"
+  end
+  if value == "P" then
+    return "Gtc Order Filter: Preserve Gtc And Gtd Orders (P)"
+  end
+
+  return "Gtc Order Filter: Unknown("..value..")"
 end
 
 -- Dissect: Gtc Order Filter
@@ -3635,7 +3670,17 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.instrument_type_filter.display = 
     return "Instrument Type Filter: No Value"
   end
 
-  return "Instrument Type Filter: "..value
+  if value == "B" then
+    return "Instrument Type Filter: Single Leg And Complex Orders (B)"
+  end
+  if value == "S" then
+    return "Instrument Type Filter: Single Leg Orders Only (S)"
+  end
+  if value == "C" then
+    return "Instrument Type Filter: Complex Orders Only (C)"
+  end
+
+  return "Instrument Type Filter: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Type Filter
@@ -3900,7 +3945,14 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_instruction.display = fun
     return "Lockout Instruction: No Value"
   end
 
-  return "Lockout Instruction: "..value
+  if value == "N" then
+    return "Lockout Instruction: No Lockout (N)"
+  end
+  if value == "L" then
+    return "Lockout Instruction: Lockout (L)"
+  end
+
+  return "Lockout Instruction: Unknown("..value..")"
 end
 
 -- Dissect: Lockout Instruction
@@ -3924,6 +3976,68 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_instruction.dissect = fun
   end
 
   tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.lockout_instruction, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Lockout Reset: One lockout to reset; codes may be combined, in any order
+
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset = {}
+
+-- Size: Lockout Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.size = 1
+
+-- Display: Lockout Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Lockout Reset: No Value"
+  end
+
+  if value == "S" then
+    return "Lockout Reset: Risk Root (S)"
+  end
+  if value == "F" then
+    return "Lockout Reset: Efid (F)"
+  end
+  if value == "C" then
+    return "Lockout Reset: Custom Group Id (C)"
+  end
+  if value == "G" then
+    return "Lockout Reset: Efid Group (G)"
+  end
+  if value == "T" then
+    return "Lockout Reset: Risk Root Self Imposed (T)"
+  end
+  if value == "E" then
+    return "Lockout Reset: Efid Self Imposed (E)"
+  end
+
+  return "Lockout Reset: Unknown("..value..")"
+end
+
+-- Dissect: Lockout Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Lockout Reset: No Value"
+  end
+
+  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.lockout_reset, range, value, display)
 
   return offset + length, value
 end
@@ -4487,7 +4601,26 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.mtp_modifier.display = function(v
     return "Mtp Modifier: No Value"
   end
 
-  return "Mtp Modifier: "..value
+  if value == "N" then
+    return "Mtp Modifier: Cancel Newest (N)"
+  end
+  if value == "O" then
+    return "Mtp Modifier: Cancel Oldest (O)"
+  end
+  if value == "B" then
+    return "Mtp Modifier: Cancel Both (B)"
+  end
+  if value == "S" then
+    return "Mtp Modifier: Cancel Smallest (S)"
+  end
+  if value == "D" then
+    return "Mtp Modifier: Decrement Larger Cancel Smaller (D)"
+  end
+  if value == "d" then
+    return "Mtp Modifier: Decrement Larger Cancel Smaller Leaves Qty Only (d)"
+  end
+
+  return "Mtp Modifier: Unknown("..value..")"
 end
 
 -- Dissect: Mtp Modifier
@@ -5931,54 +6064,6 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.restatement_reason.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Risk Reset: For use by customers using Cboe's Risk Management tools to reset or release EFID
--- Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile
--- trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages
-
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset = {}
-
--- Size: Risk Reset
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.size = 8
-
--- Display: Risk Reset
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.display = function(value)
-  -- Check if field has value
-  if value == nil or value == '' then
-    return "Risk Reset: No Value"
-  end
-
-  return "Risk Reset: "..value
-end
-
--- Dissect: Risk Reset
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.size
-  local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
-  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.display(value, buffer, offset, packet, parent)
-
-  -- Holds no value when its first byte is a null character
-  if range:range(0, 1):uint() == 0 then
-    display = "Risk Reset: No Value"
-  end
-
-  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_reset, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
 -- Risk Reset Result: <space> = Ignored; exceeds 1 reset per 100 milliseconds
 
 cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset_result = {}
@@ -6289,26 +6374,76 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_firm_id.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Routing Inst: Routing Instruction
+-- Routing Modifier: 2nd character (C1, C2, and EDGX only for simple instruments)
 
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst = {}
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier = {}
 
--- Size: Routing Inst
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.size = 4
+-- Size: Routing Modifier
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.size = 1
 
--- Display: Routing Inst
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.display = function(value)
+-- Display: Routing Modifier
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' then
-    return "Routing Inst: No Value"
+  if value == nil or value == 0 then
+    return "Routing Modifier: No Value"
   end
 
-  return "Routing Inst: "..value
+  if value == "L" then
+    return "Routing Modifier: Do Not Expose Order (L)"
+  end
+  if value == "S" then
+    return "Routing Modifier: Expose Order (S)"
+  end
+
+  return "Routing Modifier: Unknown("..value..")"
 end
 
--- Dissect: Routing Inst
-cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.size
+-- Dissect: Routing Modifier
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Modifier: No Value"
+  end
+
+  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_modifier, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Routing Reserved: 3rd and 4th characters, not specified
+
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved = {}
+
+-- Size: Routing Reserved
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.size = 2
+
+-- Display: Routing Reserved
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Routing Reserved: No Value"
+  end
+
+  return "Routing Reserved: "..value
+end
+
+-- Dissect: Routing Reserved
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.size
   local range = buffer(offset, length)
 
   -- parse last octet
@@ -6322,14 +6457,76 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect = function(b
     value = range:string()
   end
 
-  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.display(value, buffer, offset, packet, parent)
+  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a null character
   if range:range(0, 1):uint() == 0 then
-    display = "Routing Inst: No Value"
+    display = "Routing Reserved: No Value"
   end
 
-  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_inst, range, value, display)
+  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_reserved, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Routing Type: 1st character
+
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type = {}
+
+-- Size: Routing Type
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.size = 1
+
+-- Display: Routing Type
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Routing Type: No Value"
+  end
+
+  if value == "B" then
+    return "Routing Type: Book Only (B)"
+  end
+  if value == "P" then
+    return "Routing Type: Post Only (P)"
+  end
+  if value == "R" then
+    return "Routing Type: Routable (R)"
+  end
+  if value == "S" then
+    return "Routing Type: Super Aggressive (S)"
+  end
+  if value == "X" then
+    return "Routing Type: Aggressive (X)"
+  end
+  if value == "D" then
+    return "Routing Type: Complex Book Only (D)"
+  end
+
+  return "Routing Type: Unknown("..value..")"
+end
+
+-- Dissect: Routing Type
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Type: No Value"
+  end
+
+  tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_type, range, value, display)
 
   return offset + length, value
 end
@@ -7559,7 +7756,14 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.unique_id_level.display = functio
     return "Unique Id Level: No Value"
   end
 
-  return "Unique Id Level: "..value
+  if value == "F" then
+    return "Unique Id Level: Firm (F)"
+  end
+  if value == "M" then
+    return "Unique Id Level: Efid (M)"
+  end
+
+  return "Unique Id Level: Unknown("..value..")"
 end
 
 -- Dissect: Unique Id Level
@@ -7765,6 +7969,56 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.done_for_day_message.dissect = fu
   else
     -- Skip element, add fields directly
     return cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.done_for_day_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Routing Inst
+
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst = {}
+
+-- Size: Routing Inst
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.size =
+  cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.size + 
+  cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.size + 
+  cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.size
+
+-- Display: Routing Inst
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Routing Inst
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Routing Type: Text
+  index, routing_type = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_type.dissect(buffer, index, packet, parent)
+
+  -- Routing Modifier: Text
+  index, routing_modifier = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_modifier.dissect(buffer, index, packet, parent)
+
+  -- Routing Reserved: Text
+  index, routing_reserved = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_reserved.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Routing Inst
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.routing_inst, buffer(offset, 0))
+    local index = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -7975,7 +8229,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.carried_restatement_message.field
   -- Stop Px: BinaryPrice
   index, stop_px = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Rout Strategy: Text
@@ -10779,6 +11033,50 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.exchange_packet.dissect = functio
 end
 
 -----------------------------------------------------------------------
+-- Risk Reset
+
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset = {}
+
+-- Size: Risk Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.size =
+  8 * cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.size
+
+-- Display: Risk Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Risk Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Array Of: Lockout Reset
+  for lockout_reset_index = 1, 8 do
+    index, lockout_reset = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.lockout_reset.dissect(buffer, index, packet, parent, lockout_reset_index)
+  end
+
+  return index
+end
+
+-- Dissect: Risk Reset
+cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.fields.risk_reset, buffer(offset, 0))
+    local index = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
 -- Reset Risk Message: Reset or release Firm, Risk Root, or Custom Group ID level lockout conditions
 -- resulting from risk profile trips or self-imposed lockouts issued via Cancel Order or Purge
 -- Orders messages
@@ -10807,7 +11105,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.reset_risk_message.fields = funct
   -- Risk Status Id: Text
   index, risk_status_id = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_status_id.dissect(buffer, index, packet, parent)
 
-  -- Risk Reset: Text
+  -- Risk Reset: Struct of 1 fields
   index, risk_reset = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.risk_reset.dissect(buffer, index, packet, parent)
 
   -- Clearing Firm: Alpha
@@ -11979,7 +12277,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.new_complex_order_short_message.f
   -- Capacity: Alpha
   index, capacity = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.capacity.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Account: Text
@@ -12209,7 +12507,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.new_complex_order_v_2_message.fie
   -- Capacity: Alpha
   index, capacity = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.capacity.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Account: Text
@@ -12498,7 +12796,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.new_complex_order_message.fields 
   -- Capacity: Alpha
   index, capacity = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.capacity.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Account: Text
@@ -13064,7 +13362,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.new_order_short_message.fields = 
   -- Capacity: Alpha
   index, capacity = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.capacity.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Account: Text
@@ -13228,7 +13526,7 @@ cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.new_order_message.fields = functi
   -- Capacity: Alpha
   index, capacity = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.capacity.dissect(buffer, index, packet, parent)
 
-  -- Routing Inst: Text
+  -- Routing Inst: Struct of 3 fields
   index, routing_inst = cboe_edgxoptions_binaryorderentry_boe3_v1_1_31.routing_inst.dissect(buffer, index, packet, parent)
 
   -- Account: Text

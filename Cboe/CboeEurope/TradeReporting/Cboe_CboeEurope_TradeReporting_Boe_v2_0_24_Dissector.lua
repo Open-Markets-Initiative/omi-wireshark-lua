@@ -3599,7 +3599,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_24.status.display = function(value)
     return "Status: Accepted In Response To A Quote Message (0)"
   end
   if value == "1" then
-    return "Status: Cancelled In Response To A Quote Cancel (1)"
+    return "Status: Cancelled In Response To A Quote Cancel Message (1)"
   end
 
   return "Status: Unknown("..value..")"
@@ -4059,7 +4059,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_24.trading_session_sub_id.labels = {
   [9] = "Trading Session Sub Id: Unscheduled Auction (9)",
   [3] = "Trading Session Sub Id: Continuous Trading (3)",
   [5] = "Trading Session Sub Id: Post Trading (5)",
-  [10] = "Trading Session Sub Id: Out of Main Session Trading (10)",
+  [10] = "Trading Session Sub Id: Out Of Main Session Trading (10)",
 }
 
 cboe_cboeeurope_tradereporting_boe_v2_0_24.trading_session_sub_id.display = function(value)
@@ -4380,7 +4380,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_24.waiver_type.display = function(value)
     return "Waiver Type: Negotiated Trade In Illiquid Instrument (1)"
   end
   if value == "2" then
-    return "Waiver Type: Negotiated Trade Subject to Conditions Other Than the Current Market Price (2)"
+    return "Waiver Type: Negotiated Trade Subject To Conditions Other Than The Current Market Price (2)"
   end
   if value == "3" then
     return "Waiver Type: Reference Price (3)"
@@ -4389,7 +4389,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_24.waiver_type.display = function(value)
     return "Waiver Type: Pre Trade Transparency Waiver For Illiquid Instrument (4)"
   end
   if value == "5" then
-    return "Waiver Type: Pre Trade Transparency Waiver for Above Standard Market Size (5)"
+    return "Waiver Type: Pre Trade Transparency Waiver For Above Standard Market Size (5)"
   end
   if value == "B" then
     return "Waiver Type: Pre Trade Transparency Waiver for Illiquid Instrument and for Above Standard Market Size (B)"
