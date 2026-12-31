@@ -225,7 +225,7 @@ omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.header_timestamp = ProtoFie
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.high = ProtoField.new("High", "nseindia.nsefo.orderentry.nnfdirect.v9.50.high", ftypes.INT32, nil, nil, nil, "Highest index")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.high_price = ProtoField.new("High Price", "nseindia.nsefo.orderentry.nnfdirect.v9.50.highprice", ftypes.DOUBLE, nil, nil, nil, "Highest price")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.high_price_range = ProtoField.new("High Price Range", "nseindia.nsefo.orderentry.nnfdirect.v9.50.highpricerange", ftypes.DOUBLE, nil, nil, nil, "Highest price allowed")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.hipd = ProtoField.new("Hipd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.hipd", ftypes.INT32, nil, nil, nil, "Highest price difference")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.hipd = ProtoField.new("Hipd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.hipd", ftypes.DOUBLE, nil, nil, nil, "Highest price difference")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.host_switch_context = ProtoField.new("Host Switch Context", "nseindia.nsefo.orderentry.nnfdirect.v9.50.hostswitchcontext", ftypes.STRING)
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.index_data = ProtoField.new("Index Data", "nseindia.nsefo.orderentry.nnfdirect.v9.50.indexdata", ftypes.STRING, nil, nil, nil, "INDEX_DATA")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.index_details = ProtoField.new("Index Details", "nseindia.nsefo.orderentry.nnfdirect.v9.50.indexdetails", ftypes.STRING, nil, nil, nil, "INDEX_DETAILS")
@@ -296,11 +296,11 @@ omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.last_update_portfolio_t_ime
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.last_update_portfolio_t_ime = ProtoField.new("Last Update Portfolio T Ime", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lastupdateportfoliotime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the portfolio was last updated")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.last_update_security_time_utc = ProtoField.new("Last Update Security Time", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lastupdatesecuritytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the security master was last updated")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.last_update_security_time = ProtoField.new("Last Update Security Time", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lastupdatesecuritytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the security master was last updated")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lasttradedpd = ProtoField.new("Lasttradedpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lasttradedpd", ftypes.INT32, nil, nil, nil, "Last traded price difference")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lasttradedpd = ProtoField.new("Lasttradedpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lasttradedpd", ftypes.DOUBLE, nil, nil, nil, "Last traded price difference")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.life_high = ProtoField.new("Life High", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lifehigh", ftypes.INT32, nil, nil, nil, "Highest value on record")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.life_low = ProtoField.new("Life Low", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lifelow", ftypes.INT32, nil, nil, nil, "Lowest value on record")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_high = ProtoField.new("Limit High", "nseindia.nsefo.orderentry.nnfdirect.v9.50.limithigh", ftypes.INT32, nil, nil, nil, "Upper price limit")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_low = ProtoField.new("Limit Low", "nseindia.nsefo.orderentry.nnfdirect.v9.50.limitlow", ftypes.INT32, nil, nil, nil, "Lower price limit")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_high = ProtoField.new("Limit High", "nseindia.nsefo.orderentry.nnfdirect.v9.50.limithigh", ftypes.DOUBLE, nil, nil, nil, "Upper price limit")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_low = ProtoField.new("Limit Low", "nseindia.nsefo.orderentry.nnfdirect.v9.50.limitlow", ftypes.DOUBLE, nil, nil, nil, "Lower price limit")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date_utc = ProtoField.new("Listing Date", "nseindia.nsefo.orderentry.nnfdirect.v9.50.listingdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date the security was listed")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.listing_date = ProtoField.new("Listing Date", "nseindia.nsefo.orderentry.nnfdirect.v9.50.listingdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date the security was listed")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.local_database_data = ProtoField.new("Local Database Data", "nseindia.nsefo.orderentry.nnfdirect.v9.50.localdatabasedata", ftypes.STRING, nil, nil, nil, "Record body selected by Inner Transaction Code")
@@ -312,7 +312,7 @@ omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.log_time = ProtoField.new("
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.low = ProtoField.new("Low", "nseindia.nsefo.orderentry.nnfdirect.v9.50.low", ftypes.INT32, nil, nil, nil, "Lowest index")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.low_price = ProtoField.new("Low Price", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lowprice", ftypes.DOUBLE, nil, nil, nil, "Lowest price")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.low_price_range = ProtoField.new("Low Price Range", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lowpricerange", ftypes.DOUBLE, nil, nil, nil, "Lowest price allowed")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lowpd = ProtoField.new("Lowpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lowpd", ftypes.INT32, nil, nil, nil, "Lowest price difference")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lowpd = ProtoField.new("Lowpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.lowpd", ftypes.DOUBLE, nil, nil, nil, "Lowest price difference")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.margin_percentage = ProtoField.new("Margin Percentage", "nseindia.nsefo.orderentry.nnfdirect.v9.50.marginpercentage", ftypes.INT32)
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.market = ProtoField.new("Market", "nseindia.nsefo.orderentry.nnfdirect.v9.50.market", ftypes.UINT16, {[0]="Market Order", [1]="Not A Market Order"}, base.DEC, 0x4000, "Market order")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.market_closing_index = ProtoField.new("Market Closing Index", "nseindia.nsefo.orderentry.nnfdirect.v9.50.marketclosingindex", ftypes.INT16, nil, nil, nil, "Closing index")
@@ -380,7 +380,7 @@ omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.open_interest_double = Prot
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.open_interest_long = ProtoField.new("Open Interest Long", "nseindia.nsefo.orderentry.nnfdirect.v9.50.openinterestlong", ftypes.INT64, nil, nil, nil, "Open interest")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.open_price = ProtoField.new("Open Price", "nseindia.nsefo.orderentry.nnfdirect.v9.50.openprice", ftypes.DOUBLE, nil, nil, nil, "Opening price")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.opening = ProtoField.new("Opening", "nseindia.nsefo.orderentry.nnfdirect.v9.50.opening", ftypes.INT32, nil, nil, nil, "Opening index")
-omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.openpd = ProtoField.new("Openpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.openpd", ftypes.INT32, nil, nil, nil, "Opening price difference")
+omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.openpd = ProtoField.new("Openpd", "nseindia.nsefo.orderentry.nnfdirect.v9.50.openpd", ftypes.DOUBLE, nil, nil, nil, "Opening price difference")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.option_type = ProtoField.new("Option Type", "nseindia.nsefo.orderentry.nnfdirect.v9.50.optiontype", ftypes.STRING, nil, nil, nil, "Whether the option is a call or a put")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.optiontype_1 = ProtoField.new("Optiontype 1", "nseindia.nsefo.orderentry.nnfdirect.v9.50.optiontype1", ftypes.STRING, nil, nil, nil, "Option type of the first leg")
 omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.optiontype_2 = ProtoField.new("Optiontype 2", "nseindia.nsefo.orderentry.nnfdirect.v9.50.optiontype2", ftypes.STRING, nil, nil, nil, "Option type of the second leg")
@@ -5861,11 +5861,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.display = function(value)
   return "Hipd: "..value
 end
 
+-- Translate: Hipd
+nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Hipd
 nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.hipd.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.hipd, range, value, display)
@@ -7242,11 +7248,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.display = function(value)
   return "Lasttradedpd: "..value
 end
 
+-- Translate: Lasttradedpd
+nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Lasttradedpd
 nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.lasttradedpd.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lasttradedpd, range, value, display)
@@ -7326,11 +7338,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.display = function(value)
   return "Limit High: "..value
 end
 
+-- Translate: Limit High
+nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Limit High
 nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_high.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_high, range, value, display)
@@ -7354,11 +7372,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.display = function(value)
   return "Limit Low: "..value
 end
 
+-- Translate: Limit Low
+nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Limit Low
 nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.limit_low.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.limit_low, range, value, display)
@@ -7596,11 +7620,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.display = function(value)
   return "Lowpd: "..value
 end
 
+-- Translate: Lowpd
+nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Lowpd
 nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.lowpd.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.lowpd, range, value, display)
@@ -9139,11 +9169,17 @@ nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.display = function(value)
   return "Openpd: "..value
 end
 
+-- Translate: Openpd
+nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Openpd
 nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.size
   local range = buffer(offset, length)
-  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.parse(range)
+  local raw = nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.parse(range)
+  local value = nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.translate(raw)
   local display = nseindia_nsefo_orderentry_nnfdirect_v9_50.openpd.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsefo_orderentry_nnfdirect_v9_50.fields.openpd, range, value, display)
