@@ -77,7 +77,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.clean_price_index = ProtoFiel
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.closing_price = ProtoField.new("Closing Price", "koscom.mdcsrealtime.koscom.exture.v1.20.closingprice", ftypes.UINT32, nil, nil, nil, "Closing Price.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.compared_to_previous_day = ProtoField.new("Compared To Previous Day", "koscom.mdcsrealtime.koscom.exture.v1.20.comparedtopreviousday", ftypes.STRING, nil, nil, nil, "Compared to previous day.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.compared_to_previous_day_type = ProtoField.new("Compared To Previous Day Type", "koscom.mdcsrealtime.koscom.exture.v1.20.comparedtopreviousdaytype", ftypes.STRING, nil, nil, nil, "+: up -: down space: steadiness.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.comparison = ProtoField.new("Comparison", "koscom.mdcsrealtime.koscom.exture.v1.20.comparison", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.comparison = ProtoField.new("Comparison", "koscom.mdcsrealtime.koscom.exture.v1.20.comparison", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the index change against the previous day (999999.99, the decimal point written).")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_constituents_code = ProtoField.new("Composition Constituents Code", "koscom.mdcsrealtime.koscom.exture.v1.20.compositionconstituentscode", ftypes.STRING, nil, nil, nil, "ISIN Standard Code Overseas constituents '0' or can set by Space.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_constituents_name = ProtoField.new("Composition Constituents Name", "koscom.mdcsrealtime.koscom.exture.v1.20.compositionconstituentsname", ftypes.STRING, nil, nil, nil, "Name of constitution.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_constituents_number = ProtoField.new("Composition Constituents Number", "koscom.mdcsrealtime.koscom.exture.v1.20.compositionconstituentsnumber", ftypes.UINT16, nil, nil, nil, "Unit: constituents (including cash).")
@@ -88,7 +88,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_issue_number = Pr
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_ratio = ProtoField.new("Composition Ratio", "koscom.mdcsrealtime.koscom.exture.v1.20.compositionratio", ftypes.DOUBLE, nil, nil, nil, "Composition ratio within Indices 99999V99 Unit:%.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.contract_category = ProtoField.new("Contract Category", "koscom.mdcsrealtime.koscom.exture.v1.20.contractcategory", ftypes.STRING, nil, nil, nil, "1:Bid 2:Ask 3: Trading.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.contract_date = ProtoField.new("Contract Date", "koscom.mdcsrealtime.koscom.exture.v1.20.contractdate", ftypes.STRING, nil, nil, nil, "1:Outstanding Negotiation, 2:T+0, 3:T+1, 4:T+2, ~ 32:T+30.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw = ProtoField.new("CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW)", "koscom.mdcsrealtime.koscom.exture.v1.20.cuunitsharenumberofcontractkrwcashusdcashconvertedamountkrw", ftypes.UINT64, nil, nil, nil, "※1cu unit share/number of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th field) - stock→unit:share (if the first field is \"-\"(minus signal), it means shor.")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw = ProtoField.new("CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW)", "koscom.mdcsrealtime.koscom.exture.v1.20.cuunitsharenumberofcontractkrwcashusdcashconvertedamountkrw", ftypes.DOUBLE, nil, nil, nil, "Value of the constituent in 1 CU, 99999999999999V9999, \"-\" as its first character when negative. Its unit follows the composition issue code: shares for a stock (negative for a short sale), KRW for KRW cash, swap and FX forward, contracts for futures, USD for USD cash, kg for warehouse warrants.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.data_process_category = ProtoField.new("Data Process Category", "koscom.mdcsrealtime.koscom.exture.v1.20.dataprocesscategory", ftypes.STRING, nil, nil, nil, "I:Normal D:Delete E:End.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.data_seq_number = ProtoField.new("Data Seq Number", "koscom.mdcsrealtime.koscom.exture.v1.20.dataseqnumber", ftypes.UINT32, nil, nil, nil, "Transmission seq. number.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.data_small_category = ProtoField.new("Data Small Category", "koscom.mdcsrealtime.koscom.exture.v1.20.datasmallcategory", ftypes.STRING, nil, nil, nil, "H1:Quotes /Trading H2:Quotes /Trading Change Detail.")
@@ -131,7 +131,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.futures_basis_price_nullable 
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.fx_category = ProtoField.new("Fx Category", "koscom.mdcsrealtime.koscom.exture.v1.20.fxcategory", ftypes.STRING, nil, nil, nil, "1:KRW 2:USD 3:YEN 4:EURO 5:CNY 6:GBP 7:HKD 8:AUD 9:SGD 0:miscellaneous.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.high_price = ProtoField.new("High Price", "koscom.mdcsrealtime.koscom.exture.v1.20.highprice", ftypes.UINT32, nil, nil, nil, "High price.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.hours = ProtoField.new("Hours", "koscom.mdcsrealtime.koscom.exture.v1.20.hours", ftypes.STRING, nil, nil, nil, "HHMMSS:During Market hours JUNJJJ:Market Closure.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.koscom.exture.v1.20.index", ftypes.DOUBLE, nil, nil, nil, "Current MKF Index value (9 ASCII digits with 2 implied decimal places).")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.koscom.exture.v1.20.index", ftypes.DOUBLE, nil, nil, nil, "Current MKF Index value (999999.99, the decimal point written).")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index_id = ProtoField.new("Index Id", "koscom.mdcsrealtime.koscom.exture.v1.20.indexid", ftypes.STRING, nil, nil, nil, "MKF Bond Index identifier. Refer to the Code Table sheet.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.input_date = ProtoField.new("Input Date", "koscom.mdcsrealtime.koscom.exture.v1.20.inputdate", ftypes.STRING, nil, nil, nil, "YYYYMMDD.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.institution_code = ProtoField.new("Institution Code", "koscom.mdcsrealtime.koscom.exture.v1.20.institutioncode", ftypes.STRING, nil, nil, nil, "Refer to Code Table.")
@@ -159,7 +159,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.original_quote_price = ProtoF
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.original_sequence_number = ProtoField.new("Original Sequence Number", "koscom.mdcsrealtime.koscom.exture.v1.20.originalsequencenumber", ftypes.UINT32, nil, nil, nil, "In case of H1 data : 00000000 Original Sequence Number ← Previous ISIN.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.originally_registered_number = ProtoField.new("Originally Registered Number", "koscom.mdcsrealtime.koscom.exture.v1.20.originallyregisterednumber", ftypes.UINT32, nil, nil, nil, "0:Normal Originally Registered Number:Change/Cancel.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.otc_derivatives_type = ProtoField.new("Otc Derivatives Type", "koscom.mdcsrealtime.koscom.exture.v1.20.otcderivativestype", ftypes.STRING, nil, nil, nil, "0:funded 1:Unfunded.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.par_value_amount_cash_amount_converted_amount_krw = ProtoField.new("Par Value Amount Cash Amount Converted Amount Krw", "koscom.mdcsrealtime.koscom.exture.v1.20.parvalueamountcashamountconvertedamountkrw", ftypes.UINT64, nil, nil, nil, "in case of par value, composition issue code is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash setting is displayed based o etf code, current stock index .")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.par_value_amount_cash_amount_converted_amount_krw = ProtoField.new("Par Value Amount Cash Amount Converted Amount Krw", "koscom.mdcsrealtime.koscom.exture.v1.20.parvalueamountcashamountconvertedamountkrw", ftypes.INT64, nil, nil, nil, "Par value amount, cash amount or converted amount (KRW), as the composition issue code says; \"-\" as its first character for a futures bid position.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.prerequisite_cost = ProtoField.new("Prerequisite Cost", "koscom.mdcsrealtime.koscom.exture.v1.20.prerequisitecost", ftypes.DOUBLE, nil, nil, nil, "9(8)V9(2) \"0\" for Standard ELW.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.pretax_unit_price = ProtoField.new("Pretax Unit Price", "koscom.mdcsrealtime.koscom.exture.v1.20.pretaxunitprice", ftypes.DOUBLE, nil, nil, nil, "999999V99(Unit:1 KRW, 1 USD, 1YEN, 1 EURO, 1CNY, 1GBP, 1HKD, 1AUD, 1SGD, miscellaneous).")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.pretax_yield = ProtoField.new("Pretax Yield", "koscom.mdcsrealtime.koscom.exture.v1.20.pretaxyield", ftypes.DOUBLE, nil, nil, nil, "999V99999.")
@@ -378,6 +378,31 @@ trim_left_zeros = function(str)
   return str:sub(start)
 end
 
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
+end
+
 -- is every character a digit
 is_digits = function(str)
   if str:len() == 0 then
@@ -432,6 +457,25 @@ ascii_to_uint64 = function(str)
 
   -- UInt64.new stops at its maximum rather than failing, so a wider run is read back
   if #significant > 19 and tostring(value) ~= significant then
+    return nil
+  end
+
+  return value
+end
+
+-- ascii digits as a signed 64 bit value, nil when the run is no number
+ascii_to_int64 = function(str)
+  -- One pattern for the padding, the sign and the leading zeros
+  local sign, significant = str:match("^%s*(%-?)0*(%d+)%s*$")
+
+  if significant == nil then
+    return nil
+  end
+
+  local value = Int64.new(sign..significant)
+
+  -- Int64.new stops at its limit rather than failing, so a wider run is read back
+  if #significant > 18 and tostring(value) ~= sign..significant then
     return nil
   end
 
@@ -1948,8 +1992,8 @@ koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.dissect = 
 end
 
 -----------------------------------------------------------------------
--- Comparison: Magnitude of the index change against the previous day (9 ASCII digits with 2 implied
--- decimal places).
+-- Comparison: Magnitude of the index change against the previous day (999999.99, the decimal point
+-- written).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.comparison = {}
 
@@ -1958,10 +2002,18 @@ koscom_mdcsrealtime_koscom_exture_v1_20.comparison.size = 9
 
 -- Display: Comparison
 koscom_mdcsrealtime_koscom_exture_v1_20.comparison.display = function(value, buffer, offset, packet, parent)
-  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_koscom_exture_v1_20.comparison.size):string(), 2)
+  local raw = buffer(offset, koscom_mdcsrealtime_koscom_exture_v1_20.comparison.size):string()
+  local text = format_decimal_text(raw)
 
   if text == nil then
-    return "Comparison: "..tostring(value)
+    return "Comparison: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 2 then
+    return "Comparison: "..text.." (expected 2 places)"
   end
 
   return "Comparison: "..text
@@ -1979,7 +2031,6 @@ koscom_mdcsrealtime_koscom_exture_v1_20.comparison.dissect = function(buffer, of
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Comparison is not a number: '"..range:string().."'")
     return offset + length, value
   end
-  value = value/100
 
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.comparison.display(value, buffer, offset, packet, parent)
 
@@ -2299,9 +2350,10 @@ koscom_mdcsrealtime_koscom_exture_v1_20.contract_date.dissect = function(buffer,
 end
 
 -----------------------------------------------------------------------
--- CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): ※1cu unit share/number
--- of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th
--- field) - stock→unit:share (if the first field is "-"(minus signal), it means shor.
+-- CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): Value of the
+-- constituent in 1 CU, 99999999999999V9999, "-" as its first character when negative. Its unit
+-- follows the composition issue code: shares for a stock (negative for a short sale), KRW for KRW
+-- cash, swap and FX forward, contracts for futures, USD for USD cash, kg for warehouse warrants.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw = {}
 
@@ -2309,22 +2361,29 @@ koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashu
 koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.size = 18
 
 -- Display: CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW)
-koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.display = function(value)
-  return "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): "..value
+koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.size):string(), 4)
+
+  if text == nil then
+    return "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): "..tostring(value)
+  end
+
+  return "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): "..text
 end
 
 -- Dissect: CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW)
 koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = tonumber(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = 0
     local item = tree.add(parent, omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw, range, value, "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW) is not a number: '"..range:string().."'")
     return offset + length, value
   end
+  value = value/10000
 
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw.display(value, buffer, offset, packet, parent)
 
@@ -3683,7 +3742,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.hours.dissect = function(buffer, offset,
 end
 
 -----------------------------------------------------------------------
--- Index: Current MKF Index value (9 ASCII digits with 2 implied decimal places).
+-- Index: Current MKF Index value (999999.99, the decimal point written).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.index = {}
 
@@ -3692,10 +3751,18 @@ koscom_mdcsrealtime_koscom_exture_v1_20.index.size = 9
 
 -- Display: Index
 koscom_mdcsrealtime_koscom_exture_v1_20.index.display = function(value, buffer, offset, packet, parent)
-  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_koscom_exture_v1_20.index.size):string(), 2)
+  local raw = buffer(offset, koscom_mdcsrealtime_koscom_exture_v1_20.index.size):string()
+  local text = format_decimal_text(raw)
 
   if text == nil then
-    return "Index: "..tostring(value)
+    return "Index: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 2 then
+    return "Index: "..text.." (expected 2 places)"
   end
 
   return "Index: "..text
@@ -3713,7 +3780,6 @@ koscom_mdcsrealtime_koscom_exture_v1_20.index.dissect = function(buffer, offset,
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
-  value = value/100
 
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.index.display(value, buffer, offset, packet, parent)
 
@@ -4548,9 +4614,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Par Value Amount Cash Amount Converted Amount Krw: in case of par value, composition issue code
--- is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash
--- setting is displayed based o etf code, current stock index .
+-- Par Value Amount Cash Amount Converted Amount Krw: Par value amount, cash amount or converted
+-- amount (KRW), as the composition issue code says; "-" as its first character for a futures bid
+-- position.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.par_value_amount_cash_amount_converted_amount_krw = {}
 
@@ -4566,10 +4632,10 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.par_value_amount_cash_amount_converted_amount_krw.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.par_value_amount_cash_amount_converted_amount_krw.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = ascii_to_int64(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = Int64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.par_value_amount_cash_amount_converted_amount_krw, range, value, "Par Value Amount Cash Amount Converted Amount Krw: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Par Value Amount Cash Amount Converted Amount Krw is not a number: '"..range:string().."'")
     return offset + length, value

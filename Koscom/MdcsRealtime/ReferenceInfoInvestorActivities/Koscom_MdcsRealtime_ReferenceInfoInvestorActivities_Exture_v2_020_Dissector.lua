@@ -2845,11 +2845,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequen
 
 -- Display: Message Sequence Number
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number.display = function(value)
-  -- Check if field has value
-  if value == nil or value:match("^%s*$") ~= nil then
-    return "Message Sequence Number: No Value"
-  end
-
   return "Message Sequence Number: "..value
 end
 
@@ -2857,13 +2852,23 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.text_encoding))
-  local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
+  local value = tonumber(range:string())
 
   -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
-    display = "Message Sequence Number: No Value"
+    value = 0
+    tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
   end
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.fields.message_sequence_number, range, value, display)
 

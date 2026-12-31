@@ -44,6 +44,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_cash = Prot
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_long = ProtoField.new("Accumulated Trading Value Long", "koscom.mdcsrealtime.commodities.exture.v2.020.accumulatedtradingvaluelong", ftypes.DOUBLE, nil, nil, nil, "Accumulated trading value Trading value=trading amount*trading price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_value_short = ProtoField.new("Accumulated Trading Value Short", "koscom.mdcsrealtime.commodities.exture.v2.020.accumulatedtradingvalueshort", ftypes.UINT64, nil, nil, nil, "Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume = ProtoField.new("Accumulated Trading Volume", "koscom.mdcsrealtime.commodities.exture.v2.020.accumulatedtradingvolume", ftypes.UINT64, nil, nil, nil, "Accumulated Trading Volume.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.allowance_offset_type_code = ProtoField.new("Allowance Offset Type Code", "koscom.mdcsrealtime.commodities.exture.v2.020.allowanceoffsettypecode", ftypes.STRING, nil, nil, nil, "Allowance Offset Type Code.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price = ProtoField.new("An Issue Of Which Base Price Is Settled With A Todays Single Price", "koscom.mdcsrealtime.commodities.exture.v2.020.anissueofwhichbasepriceissettledwithatodayssingleprice", ftypes.STRING, nil, nil, nil, "Y/N to an Issue of which base price is settled with a today's single price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.appraisal_ratio_of_substitute_price = ProtoField.new("Appraisal Ratio Of Substitute Price", "koscom.mdcsrealtime.commodities.exture.v2.020.appraisalratioofsubstituteprice", ftypes.DOUBLE, nil, nil, nil, "Appraisal ratio of substitute price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.ask_level_1_price = ProtoField.new("Ask Level 1 Price", "koscom.mdcsrealtime.commodities.exture.v2.020.asklevel1price", ftypes.DOUBLE, nil, nil, nil, "The best ask.")
@@ -729,6 +730,34 @@ koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_volume.dissect
   local display = koscom_mdcsrealtime_commodities_exture_v2_020.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.accumulated_trading_volume, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Allowance Offset Type Code: Allowance Offset Type Code.
+
+koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code = {}
+
+-- Size: Allowance Offset Type Code
+koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.size = 1
+
+-- Parse: Allowance Offset Type Code
+koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.parse = TvbRange.string
+
+-- Display: Allowance Offset Type Code
+koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.display = function(value)
+  return "Allowance Offset Type Code: "..value
+end
+
+-- Dissect: Allowance Offset Type Code
+koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.size
+  local range = buffer(offset, length)
+  local value = koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding)
+  local display = koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.allowance_offset_type_code, range, value, display)
 
   return offset + length, value
 end
@@ -6340,11 +6369,6 @@ koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.size = 8
 
 -- Display: Message Sequence Number
 koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.display = function(value)
-  -- Check if field has value
-  if value == nil or value:match("^%s*$") ~= nil then
-    return "Message Sequence Number: No Value"
-  end
-
   return "Message Sequence Number: "..value
 end
 
@@ -6352,13 +6376,23 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_020.text_encoding))
-  local display = koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
+  local value = tonumber(range:string())
 
   -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
-    display = "Message Sequence Number: No Value"
+    value = 0
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
   end
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_020.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_commodities_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_020.fields.message_sequence_number, range, value, display)
 
@@ -9077,6 +9111,7 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.size 
   koscom_mdcsrealtime_commodities_exture_v2_020.substitute_price_of_securities.size + 
   koscom_mdcsrealtime_commodities_exture_v2_020.appraisal_ratio_of_substitute_price.size + 
   koscom_mdcsrealtime_commodities_exture_v2_020.a_representative_issue_to_calculate_base_price.size + 
+  koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.size + 
   koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size + 
   koscom_mdcsrealtime_commodities_exture_v2_020.end_keyword.size
 
@@ -9166,6 +9201,9 @@ koscom_mdcsrealtime_commodities_exture_v2_020.emissions_batch_data_message.field
 
   -- A Representative Issue To Calculate Base Price: String
   index, a_representative_issue_to_calculate_base_price = koscom_mdcsrealtime_commodities_exture_v2_020.a_representative_issue_to_calculate_base_price.dissect(buffer, index, packet, parent)
+
+  -- Allowance Offset Type Code: String
+  index, allowance_offset_type_code = koscom_mdcsrealtime_commodities_exture_v2_020.allowance_offset_type_code.dissect(buffer, index, packet, parent)
 
   -- An Issue Of Which Base Price Is Settled With A Todays Single Price: String
   index, an_issue_of_which_base_price_is_settled_with_a_todays_single_price = koscom_mdcsrealtime_commodities_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.dissect(buffer, index, packet, parent)

@@ -7087,11 +7087,6 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.size
 
 -- Display: Message Sequence Number
 koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.display = function(value)
-  -- Check if field has value
-  if value == nil or value:match("^%s*$") ~= nil then
-    return "Message Sequence Number: No Value"
-  end
-
   return "Message Sequence Number: "..value
 end
 
@@ -7099,13 +7094,23 @@ end
 koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_equityderivatives_exture_v2_018.text_encoding))
-  local display = koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.display(value, buffer, offset, packet, parent)
+  local value = tonumber(range:string())
 
   -- Holds no value when every byte is a space
   if range:raw() == string.rep("\32", length) then
-    display = "Message Sequence Number: No Value"
+    value = 0
+    tree.add(parent, omi_koscom_mdcsrealtime_equityderivatives_exture_v2_018.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
   end
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_equityderivatives_exture_v2_018.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_018.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_equityderivatives_exture_v2_018.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_equityderivatives_exture_v2_018.fields.message_sequence_number, range, value, display)
 
@@ -9651,10 +9656,7 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_018.tr_code.labels = {
   ["IG000"] = "Tr Code: Bond Index Krx Message (IG000)",
   ["B201S"] = "Tr Code: Equity Derivatives Underlying Snapshot Kospi Message (B201S)",
   ["B201Q"] = "Tr Code: Equity Derivatives Underlying Snapshot Kosdaq Message (B201Q)",
-  ["B202S"] = "Tr Code: Equity Derivatives Underlying Snapshot Kospi Mm Lp Included Message (B202S)",
   ["B203S"] = "Tr Code: Equity Derivatives Underlying Snapshot Kospi Mm Lp Included Message (B203S)",
-  ["B204S"] = "Tr Code: Equity Derivatives Underlying Snapshot Kospi Mm Lp Included Message (B204S)",
-  ["B205S"] = "Tr Code: Equity Derivatives Underlying Snapshot Kospi Mm Lp Included Message (B205S)",
   ["A001S"] = "Tr Code: Securities Equities Batch Data Message (A001S)",
   ["A002S"] = "Tr Code: Securities Equities Batch Data Message (A002S)",
   ["A003S"] = "Tr Code: Securities Equities Batch Data Message (A003S)",
@@ -13630,10 +13632,7 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_018.payload.dispatch = {
   ["IG000"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.bond_index_krx_message.dissect,
   ["B201S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kospi_message.dissect,
   ["B201Q"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kosdaq_message.dissect,
-  ["B202S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message.dissect,
   ["B203S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message.dissect,
-  ["B204S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message.dissect,
-  ["B205S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.equity_derivatives_underlying_snapshot_kospi_mm_lp_included_message.dissect,
   ["A001S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.securities_equities_batch_data_message.dissect,
   ["A002S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.securities_equities_batch_data_message.dissect,
   ["A003S"] = koscom_mdcsrealtime_equityderivatives_exture_v2_018.securities_equities_batch_data_message.dissect,

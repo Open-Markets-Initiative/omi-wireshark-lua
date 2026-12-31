@@ -39,7 +39,7 @@ Updates are greatly appreciated; however, this entire repository is source gener
 
 | Protocol Count | Generated Lines |
 | --- | --- |
-| 2474 | 17,689,083 |
+| 2484 | 17,857,610 |
 
 For an explanation of how these dissectors are generated: [Dissecting Exchange Protocols with Wireshark](https://www.youtube.com/watch?v=_hE-xw4wofw "Omi Lua Wireshark Dissectors Video")
 ## Testing
@@ -205,6 +205,7 @@ Enjoy.
 [Omi.Encoding.Xmt]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Xmt.md "Xmt Encoding"
 [Omi.Encoding.Rake]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Rake.md "Rake Encoding"
 [Omi.Encoding.Tip]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Tip.md "Tip Encoding"
+[Omi.Encoding.Lsg]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Lsg.md "Lsg Encoding"
 [Omi.Encoding.Ctf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Ctf.md "Ctf Encoding"
 [Omi.Encoding.Csv]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Csv.md "Csv Encoding"
 [Omi.Encoding.PlusTick]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/PlusTick.md "PlusTick Encoding"
@@ -1066,6 +1067,7 @@ Enjoy.
 [Bist.BorsaIstanbul.MarketInfo]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bist/Protocols/BorsaIstanbul/MarketInfo.md ""
 [Nasdaq.NordicMarkets.ConsolidatedFeed]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Nasdaq/Protocols/NordicMarkets/ConsolidatedFeed.md ""
 [Tadawul.SaudiExchange.XStream]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Tadawul/Protocols/SaudiExchange/XStream.md ""
+[Databento.MarketData.Live]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Databento/Protocols/MarketData/Live.md ""
 [Ice.IceDataServices.Asx24Futures]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/Asx24Futures.md ""
 [Ice.IceDataServices.Asx24FuturesLevel2]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/Asx24FuturesLevel2.md ""
 [Ice.IceDataServices.BrazilBmf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Ice/Protocols/IceDataServices/BrazilBmf.md ""

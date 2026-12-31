@@ -1628,11 +1628,6 @@ jpx_nseequities_standard_flex_v19_5.sequence_number.size = 8
 
 -- Display: Sequence Number
 jpx_nseequities_standard_flex_v19_5.sequence_number.display = function(value)
-  -- Check if field has value
-  if value ==          then
-    return "Sequence Number: Not Applicable"
-  end
-
   return "Sequence Number: "..value
 end
 
@@ -1641,6 +1636,13 @@ jpx_nseequities_standard_flex_v19_5.sequence_number.dissect = function(buffer, o
   local length = jpx_nseequities_standard_flex_v19_5.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    tree.add(parent, omi_jpx_nseequities_standard_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

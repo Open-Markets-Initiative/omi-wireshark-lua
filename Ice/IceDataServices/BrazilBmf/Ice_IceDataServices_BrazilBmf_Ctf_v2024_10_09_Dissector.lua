@@ -49,7 +49,7 @@ omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_frame = ProtoField.
 omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_header = ProtoField.new("Packet Header", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.frameheader", ftypes.STRING, nil, nil, nil, "The Protocol Signature and Length fields, which together form the header of the frame (section 2)")
 
 -----------------------------------------------------------------------
--- Declare Ctf Fields
+-- Declare Text Fields
 -----------------------------------------------------------------------
 
 -- Ice IceDataServices BrazilBmf Ctf 2024.10.09 Token Fields
@@ -276,21 +276,20 @@ omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.subscribe_response = Pr
 omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.unsubscribe_response = ProtoField.new("Unsubscribe Response", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.unsubscriberesponse", ftypes.STRING)
 
 -- Ice IceDataServices BrazilBmf Ctf 2024.10.09 Payload Fields
-omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_raw = ProtoField.new("Token", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.ctfraw", ftypes.STRING)
-omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_null = ProtoField.new("Null", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.ctfnull", ftypes.STRING)
-omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_response = ProtoField.new("Response", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.ctfresponse", ftypes.STRING)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_raw = ProtoField.new("Token", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.textraw", ftypes.STRING)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_null = ProtoField.new("Null", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.textnull", ftypes.STRING)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_response = ProtoField.new("Response", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.textresponse", ftypes.STRING)
 
 -- Ice IceDataServices BrazilBmf Ctf 2024.10.09 Expert Info
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts = {}
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_command = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknowncommand", "Unknown ctf command", expert.group.UNDECODED, expert.severity.WARN)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknowntoken", "Unknown ctf token", expert.group.UNDECODED, expert.severity.NOTE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_value = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownvalue", "Ctf value the model names no meaning for", expert.group.UNDECODED, expert.severity.NOTE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unexpected_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unexpectedtoken", "Ctf token the command does not carry", expert.group.PROTOCOL, expert.severity.NOTE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.missing_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.missingtoken", "Mandatory ctf token missing", expert.group.MALFORMED, expert.severity.WARN)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.invalid_value = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.invalidvalue", "Ctf value does not read as its type", expert.group.MALFORMED, expert.severity.WARN)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.malformed_param = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.malformedparam", "Ctf param is not a token number, separator and value", expert.group.MALFORMED, expert.severity.WARN)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unanswered = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unanswered", "Ctf response to no command seen in this conversation", expert.group.SEQUENCE, expert.severity.NOTE)
-omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts = { ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_command, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_token, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_value, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unexpected_token, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.missing_token, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.invalid_value, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.malformed_param, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unanswered }
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_command = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknowncommand", "Unknown command", expert.group.UNDECODED, expert.severity.WARN)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknowntoken", "Unknown token", expert.group.UNDECODED, expert.severity.NOTE)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_value = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownvalue", "Value the model names no meaning for", expert.group.UNDECODED, expert.severity.NOTE)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unexpected_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unexpectedtoken", "Token the message does not carry", expert.group.PROTOCOL, expert.severity.NOTE)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.missing_token = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.missingtoken", "Mandatory token missing", expert.group.MALFORMED, expert.severity.WARN)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.invalid_value = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.invalidvalue", "Value does not read as its type", expert.group.MALFORMED, expert.severity.WARN)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.malformed_param = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.malformedparam", "Param is not a token number, separator and value", expert.group.MALFORMED, expert.severity.WARN)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unanswered = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unanswered", "Response to no command seen in this conversation", expert.group.SEQUENCE, expert.severity.NOTE)
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -334,11 +333,248 @@ local tree = {
 
 
 -----------------------------------------------------------------------
--- Ctf Functions
+-- Ice IceDataServices BrazilBmf Ctf 2024.10.09 Fields
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- Frame End: Marks the end of the frame, 0x03 (2.2.6)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end = {}
+
+-- Size: Frame End
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.size = 1
+
+-- Parse: Frame End
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.parse = TvbRange.uint
+
+-- Display: Frame End
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.display = function(value)
+  if value == 3 then
+    return "Frame End: Frame End (3)"
+  end
+
+  return "Frame End: Unknown("..value..")"
+end
+
+-- Dissect: Frame End
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.size
+  local range = buffer(offset, length)
+  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.parse(range)
+  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_end, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Frame Start: Marks the beginning of any frame, fixed at 0x04 (2.2.1)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start = {}
+
+-- Size: Frame Start
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size = 1
+
+-- Parse: Frame Start
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.parse = TvbRange.uint
+
+-- Display: Frame Start
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.display = function(value)
+  if value == 4 then
+    return "Frame Start: Frame Start (4)"
+  end
+
+  return "Frame Start: Unknown("..value..")"
+end
+
+-- Dissect: Frame Start
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size
+  local range = buffer(offset, length)
+  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.parse(range)
+  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_start, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Length: Total number of bytes in the payload, excluding the header and framing characters (2.2.3)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.length = {}
+
+-- Size: Length
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size = 4
+
+-- Parse: Length
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.parse = TvbRange.uint
+
+-- Display: Length
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.display = function(value)
+  return "Length: "..value
+end
+
+-- Dissect: Length
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size
+  local range = buffer(offset, length)
+  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.parse(range)
+  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.length, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Payload: The token=value pairs: Param fields (token=value) separated by Delim fields (|), as many
+-- bytes as the Length states (2.2.4, 2.2.5)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload = {}
+
+-- Display: Payload
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.display = function(value)
+  return "Payload: "..value
+end
+
+-- Dissect runtime sized field: Payload
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:bytes():tohex(false, " ")
+  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.display(value, packet, parent, size)
+
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.payload, range, range:raw(), display)
+
+  return offset + size, value
+end
+
+-----------------------------------------------------------------------
+-- Protocol Signature: Indicates what processing rules apply to the payload; its current value is
+-- 0x20 (2.2.2)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature = {}
+
+-- Size: Protocol Signature
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size = 1
+
+-- Parse: Protocol Signature
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.parse = TvbRange.uint
+
+-- Display: Protocol Signature
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.display = function(value)
+  if value == 32 then
+    return "Protocol Signature: Token Value Payload (32)"
+  end
+
+  return "Protocol Signature: Unknown("..value..")"
+end
+
+-- Dissect: Protocol Signature
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size
+  local range = buffer(offset, length)
+  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.parse(range)
+  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.protocol_signature, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect Ice IceDataServices BrazilBmf Ctf 2024.10.09
+-----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- Frame Header: The Protocol Signature and Length fields, which together form the header of the
+-- frame (section 2)
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header = {}
+
+-- Size: Frame Header
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.size =
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size + 
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size
+
+-- Display: Frame Header
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Frame Header
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Protocol Signature: 1 Byte Unsigned Fixed Width Integer Static
+  index, protocol_signature = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.dissect(buffer, index, packet, parent)
+
+  -- Length: 4 Byte Unsigned Fixed Width Integer
+  index, length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Frame Header
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_header, buffer(offset, 0))
+    local index = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Ctf Frame: A CTF frame: the framing characters around the frame header and one token=value
+-- payload
+
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame = {}
+
+-- Verify required size of Tcp packet
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame.requiredsize = function(buffer)
+  return buffer:len() >= ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size + ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.size
+end
+
+-- Dissect Ctf Frame
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Frame Start: 1 Byte Unsigned Fixed Width Integer Static
+  index, frame_start = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.dissect(buffer, index, packet, parent)
+
+  -- Frame Header: Struct of 2 fields
+  index, frame_header = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Length
+  local length = buffer(index - 4, 4):uint()
+
+  -- Runtime Size Of: Payload
+  index, payload = ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect(buffer, index, packet, parent, length)
+
+  -- Frame End: 1 Byte Unsigned Fixed Width Integer Static
+  index, frame_end = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Text Functions
 -----------------------------------------------------------------------
 
 -- Pairs of a text from start (one based): offset (zero based) and length of each delimited pair, and its name and the offset and size of its value either side of the first separator
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs = function(text, start, delimiter, separator)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_pairs = function(text, start, delimiter, separator)
   local found = {}
   while start <= #text do
     local stop = text:find(delimiter, start, true)
@@ -360,23 +596,24 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs = function(text, start, 
   return found
 end
 
--- Params of a ctf payload: its "|" delimited pairs, "=" between token and value, at the payload's offset; a token is a decimal number
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_params = function(buffer, offset, size)
-  local params = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs(buffer(offset, size):raw(), 1, "|", "=")
+-- Params of a text at an offset: its "|" delimited pairs, "=" between token and value; a token is a decimal number
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_params = function(text, offset)
+  local delimiter, separator = "|", "="
+  local params = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_pairs(text, 1, delimiter, separator)
   for _, param in ipairs(params) do
-    param.offset = offset + param.offset
     if param.name ~= nil then
-      param.value = offset + param.value
+      param.content = text:sub(param.value + 1, param.value + param.size)
       if param.name:match("^%d+$") then
         param.token = param.name
       end
     end
+    param.offset = offset + param.offset
   end
   return params
 end
 
 -- Escape sequences a payload writes: the sequence, the character it stands for, and where it is written as itself
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_escapes = {
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_escapes = {
   { sequence = "&#00;", character = "\000" },
   { sequence = "&#01;", character = "\001" },
   { sequence = "&#02;", character = "\002" },
@@ -415,8 +652,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_escapes = {
 }
 
 -- Text of a value with its escapes read back, but those written as themselves where the value is
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text = function(range, where)
-  local text = range:raw()
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped = function(text, where)
   if not text:find("[%&]") then
     return text
   end
@@ -430,7 +666,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text = function(range, where)
     end
     parts[#parts + 1] = text:sub(index, at - 1)
     local escaped = nil
-    for _, escape in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_escapes) do
+    for _, escape in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_escapes) do
       if (escape.except == nil or escape.except ~= where) and text:sub(at, at + #escape.sequence - 1) == escape.sequence then
         escaped = escape
         break
@@ -448,17 +684,17 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text = function(range, where)
 end
 
 -- Text of the first param carrying a token, its escapes read back; nil when none does
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_value = function(buffer, params, token, where)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_value = function(params, token, where)
   for _, param in ipairs(params) do
     if param.token == token then
-      return ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text(buffer(param.value, param.size), where)
+      return ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped(param.content, where)
     end
   end
   return nil
 end
 
 -- An instant from a count of units after the Unix epoch, digits the units take below a second: its NSTime and its nine digits below a second, read exactly; nil when the text is no count
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_instant = function(text, digits)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_instant = function(text, digits)
   local whole, fraction = text:match("^(%d+)%.?(%d*)$")
   if whole == nil then
     return nil
@@ -469,12 +705,12 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_instant = function(text, digit
 end
 
 -- Read String: text, as sent
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_ = function(text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_ = function(text)
   return text, text
 end
 
 -- Read Integer: a whole number from -9223372036854775808 to 9223372036854775807, read exactly into Int64
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer = function(text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer = function(text)
   local sign, digits = text:match("^([+-]?)(%d+)$")
   if digits == nil then
     return nil
@@ -500,7 +736,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer = function(text)
 end
 
 -- Read Float: a number with an optional point and exponent, shown as sent
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float = function(text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float = function(text)
   local mantissa, exponent = text:match("^([+-]?[%d%.]+)([eE]?[+-]?%d*)$")
   if mantissa == nil or not (mantissa:match("^[+-]?%d+%.?%d*$") or mantissa:match("^[+-]?%.%d+$")) or (exponent ~= "" and not exponent:match("^[eE][+-]?%d+$")) then
     return nil
@@ -509,8 +745,8 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float = function(text)
 end
 
 -- Read DateTime: Seconds after the Unix epoch, in UTC, shown as a date and time beside the count
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time = function(text)
-  local time, below = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_instant(text, 0)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time = function(text)
+  local time, below = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_instant(text, 0)
   -- os.date reads no later than the year 9999
   if time == nil or time.secs > 253402300799 then
     return nil
@@ -524,7 +760,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time = function(text
 end
 
 -- Read Bool: True (1) or False (0)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool = function(text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_bool = function(text)
   if text == "1" then
     return true, "True (1)"
   end
@@ -535,7 +771,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool = function(text)
 end
 
 -- Names of the bits a value sets, and whether it sets a bit no name is given for
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_bits = function(bits, text)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_bits = function(bits, text)
   local number = tonumber(text)
   if number == nil or number < 0 or number % 1 ~= 0 then
     return "Unknown ("..text..")", true
@@ -578,7 +814,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.replies = {
 }
 
 -- What a reply code names: the command's own report of it, else the model's name for it; nil for a code neither names
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_status = function(errors, code)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_status = function(errors, code)
   if errors ~= nil and errors[code] ~= nil then
     return errors[code]
   end
@@ -587,220 +823,220 @@ end
 
 
 -----------------------------------------------------------------------
--- Ctf Tokens
+-- Text Tokens
 -----------------------------------------------------------------------
 
 -- ABRV.CURRENCY (620): String
 -- 3-character currency code
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.abrv_currency = { name = "ABRV.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.abrv_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.abrv_currency = { name = "ABRV.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.abrv_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- ACTIVITY.DATE (15): DateTime
 -- (Not used in CTF output) Last activity date (UTC: yyyymmdd)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.activity_date = { name = "ACTIVITY.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.activity_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.activity_date = { name = "ACTIVITY.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.activity_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- ACTIVITY.DATETIME (16): DateTime
 -- Last activity time (UNIXTimestamp.milliseconds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.activity_datetime = { name = "ACTIVITY.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.activity_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.activity_datetime = { name = "ACTIVITY.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.activity_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- ASK.CLOSE (207): Float
 -- Closing ask price. Calculated by ICE Data Services.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_close = { name = "ASK.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_close = { name = "ASK.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- ASK.CLOSE_SIZE (791): Integer
 -- Closing ask size
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_close_size = { name = "ASK.CLOSE_SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_close_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_close_size = { name = "ASK.CLOSE_SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_close_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ASK.COUNT (211): Integer
 -- Number of ask orders
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_count = { name = "ASK.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_count = { name = "ASK.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ASK.DATETIME (110): DateTime
 -- Date time token triggered via timestamp process based on CTF 10 or 11
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_datetime = { name = "ASK.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_datetime = { name = "ASK.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- ASK.PRICE (10): Float
 -- Ask price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_price = { name = "ASK.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_price = { name = "ASK.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- ASK.SIZE (11): Integer
 -- Ask size
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_size = { name = "ASK.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ask_size = { name = "ASK.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ask_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- AUCTION.PRICE (624): Float
 -- Auction price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_price = { name = "AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_price = { name = "AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- AUCTION.PRICEBAND.PCT (1728): Float
 -- Percentage at which the dynamic trading limits are set during auction periods. Trades can only be executed within this percentage of the last traded price.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_priceband_pct = { name = "AUCTION.PRICEBAND.PCT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_priceband_pct, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_priceband_pct = { name = "AUCTION.PRICEBAND.PCT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_priceband_pct, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- AUCTION.VOL (645): Integer
 -- Auction volume
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_vol = { name = "AUCTION.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.auction_vol = { name = "AUCTION.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.auction_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- BID.COUNT (225): Integer
 -- Number of bid orders
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_count = { name = "BID.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_count = { name = "BID.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- BID.DATETIME (109): DateTime
 -- Date time token triggered via timestamp process based on CTF 12 or 13
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_datetime = { name = "BID.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_datetime = { name = "BID.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- BID.PRICE (12): Float
 -- Bid price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_price = { name = "BID.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_price = { name = "BID.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- BID.SIZE (13): Integer
 -- Bid size
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_size = { name = "BID.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bid_size = { name = "BID.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bid_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- BLOOMBERG.GLOBAL_ID (3952): String
 -- Bloomberg Global ID. *Bloomberg’s unique, unchanging alphanumeric identifier, assigned to instruments at the Price Source (Exchange) level. The Bloomberg Global ID does not typically change during a corporate actions event.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id = { name = "BLOOMBERG.GLOBAL_ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- BLOOMBERG.GLOBAL_ID.COMP (3953): String
 -- Bloomberg Global ID Composite. *Generally Index will not have Composite ID.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id_comp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.bloomberg_global_id_comp = { name = "BLOOMBERG.GLOBAL_ID.COMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.bloomberg_global_id_comp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- BUYER.ID (375): Integer
 -- Integer-Type Buyer Identifier
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.buyer_id = { name = "BUYER.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.buyer_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.buyer_id = { name = "BUYER.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.buyer_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CDD.VERSION (5080): String
 -- CDD version. No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cdd_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.cdd_version = { name = "CDD.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cdd_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CHG (361): Float
 -- Net change
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.chg = { name = "CHG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.chg, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.chg = { name = "CHG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.chg, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- CLIENT.PORT (13101): Integer
 -- Port of the CSP that has the exchange and symbol (2.2.8; sample: 7023)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.client_port = { name = "CLIENT.PORT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.client_port, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.client_port = { name = "CLIENT.PORT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.client_port, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CONFLATE.INDICATOR (5201): Bool
 -- Set to 1 at login to have each non-conflatable message marked with 5201=0 (1.2.8)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflate_indicator = { name = "CONFLATE.INDICATOR", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflate_indicator, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflate_indicator = { name = "CONFLATE.INDICATOR", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflate_indicator, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_bool, nullable = true }
 
 -- CONFLATION (2035): Integer
 -- Requests trade-safe conflated data on a subscription (1.2.8; samples: 1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflation = { name = "CONFLATION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflation, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflation = { name = "CONFLATION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflation, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CONFLATION.INTERVAL (2029): Integer
 -- Conflation interval of the connection in milliseconds, 1 to 60000; default 1000 (2.2.9, 2.2.10; sample: 10000)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflation_interval = { name = "CONFLATION.INTERVAL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflation_interval, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.conflation_interval = { name = "CONFLATION.INTERVAL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.conflation_interval, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CORRECTION.PREV.TRADE.PRICE (252): Float
 -- Price to be corrected
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.correction_prev_trade_price = { name = "CORRECTION.PREV.TRADE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.correction_prev_trade_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.correction_prev_trade_price = { name = "CORRECTION.PREV.TRADE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.correction_prev_trade_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- CORRECTION.PREV.TRADE.SIZE (253): Integer
 -- Size to be corrected
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.correction_prev_trade_size = { name = "CORRECTION.PREV.TRADE.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.correction_prev_trade_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.correction_prev_trade_size = { name = "CORRECTION.PREV.TRADE.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.correction_prev_trade_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CSP.DDF_BATE (5013): String
 -- DDF bate of an exchange's token (2.3.10; samples: f19, n)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_ddf_bate, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_ddf_bate = { name = "CSP.DDF_BATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_ddf_bate, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CSP.NEWS (5005): String
 -- Whether news messages are sent with market data: ON or OFF (2.3.5; samples: OFF)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_news, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_news = { name = "CSP.NEWS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_news, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CSP.OUTPUT_STATE (5018): String
 -- Whether the CSP outputs data: ON or OFF (2.3.5; samples: ON)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_state, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_state = { name = "CSP.OUTPUT_STATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_state, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CSP.OUTPUT_TOKENS (5019): String
 -- Token output mode: Standard, User or StandardAndUser (2.3.5, which prints it CSP.OUTPUT_TOKEN; samples: STANDARD)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_tokens, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_output_tokens = { name = "CSP.OUTPUT_TOKENS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_output_tokens, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CSP.VERSION (5008): String
 -- CSP version (sample: V6.0.0alpha)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.csp_version = { name = "CSP.VERSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.csp_version, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CTF.COMPRESSED (13265): Bool
 -- Requests compressed (zlib) output: 1 compressed, 0 uncompressed (1.2.9)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_compressed = { name = "CTF.COMPRESSED", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_compressed, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_compressed = { name = "CTF.COMPRESSED", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_compressed, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_bool, nullable = true }
 
 -- CTF.ENUM.DESC (5033): String
 -- Description of an enumerated value (1.2.1; samples: OPRA (Options Price Reporting Authority), British Pounds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_desc, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_desc = { name = "CTF.ENUM.DESC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_desc, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CTF.ENUM.VALUE (5034): Integer
 -- Numerical ID of an enumerated value (1.2.1; samples: 12, 14, 26)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_value = { name = "CTF.ENUM.VALUE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_value, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_enum_value = { name = "CTF.ENUM.VALUE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_enum_value, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CTF.TOKEN.NAME (5010): String
 -- Token name (samples: PERMISSION, ENUM.SRC.ID, SYMBOL.TICKER, PART.CODE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_name = { name = "CTF.TOKEN.NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CTF.TOKEN.NUM (5035): Integer
 -- Token number (samples: 3, 4, 5, 7, 201)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_num = { name = "CTF.TOKEN.NUM", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_num, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_num = { name = "CTF.TOKEN.NUM", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_num, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CTF.TOKEN.SIZE (5011): Integer
 -- Token maximum byte size (samples: 19, 20, 1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_size = { name = "CTF.TOKEN.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_size = { name = "CTF.TOKEN.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CTF.TOKEN.STORE (5002): Integer
 -- Whether the token can be queried from a data store (samples: 1, 20)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_store = { name = "CTF.TOKEN.STORE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_store, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_store = { name = "CTF.TOKEN.STORE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_store, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- CTF.TOKEN.TYPE (5012): String
 -- Token data type (samples: INTEGER, STRING)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token_type = { name = "CTF.TOKEN.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_token_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CURRENCY.STRING (435): String
 -- Currency code, typically the ISO code
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.currency_string, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.currency_string = { name = "CURRENCY.STRING", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.currency_string, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CURRENT.DATETIME (437): DateTime
 -- Current UTC time (UNIXTimestamp.milliseconds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.current_datetime = { name = "CURRENT.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.current_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.current_datetime = { name = "CURRENT.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.current_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- CURRENT.PRICE (14): Float
 -- Current price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.current_price = { name = "CURRENT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.current_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.current_price = { name = "CURRENT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.current_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- CUSIP (3123): String
 -- CUSIP number, an alternate index (2.3.1; sample: 459200101)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.cusip = { name = "CUSIP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cusip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.cusip = { name = "CUSIP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.cusip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- CUSTOMER.NUMBER (13349): String
 -- Customer number. No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.customer_number, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.customer_number = { name = "CUSTOMER.NUMBER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.customer_number, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- DELAY.MINS (269): Integer
 -- Delay of the data in minutes
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.delay_mins = { name = "DELAY.MINS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.delay_mins, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.delay_mins = { name = "DELAY.MINS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.delay_mins, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- DYNAMIC.LOWER.LMT (1419): Float
 -- Dynamic lower price limit.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_lower_lmt = { name = "DYNAMIC.LOWER.LMT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_lower_lmt, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_lower_lmt = { name = "DYNAMIC.LOWER.LMT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_lower_lmt, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- DYNAMIC.PRICEBAND.PCT (1051): Float
 -- Percentage at which the dynamic trading limits are set. Trades can only be executed within this percentage of the last traded price.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_priceband_pct = { name = "DYNAMIC.PRICEBAND.PCT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_priceband_pct, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_priceband_pct = { name = "DYNAMIC.PRICEBAND.PCT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_priceband_pct, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- DYNAMIC.UPPER.LMT (1418): Float
 -- Dynamic upper price limit.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_upper_lmt = { name = "DYNAMIC.UPPER.LMT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_upper_lmt, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.dynamic_upper_lmt = { name = "DYNAMIC.UPPER.LMT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.dynamic_upper_lmt, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- END.UPDATE.FLAG (3851): Integer
 -- The value END.UPDATE.FLAG=0 flags that level 1 quotes are consistent
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.end_update_flag = { name = "END.UPDATE.FLAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.end_update_flag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.end_update_flag = { name = "END.UPDATE.FLAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.end_update_flag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ENTITLEMENT.CODE (6): Integer
 -- Instrument level entitlement code to identify the specific content set the instrument belongs to
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.entitlement_code = { name = "ENTITLEMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.entitlement_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.entitlement_code = { name = "ENTITLEMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.entitlement_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ENUM.CURRENCY (270): Integer
 -- Currency enumeration. In CSP output, alpha currency code is displayed.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_currency = { name = "ENUM.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_currency = { name = "ENUM.CURRENCY", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_currency, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ENUM.INSTR.TYPE (3133): ENUM.INSTR.TYPE
 -- Enumerated instrument type. Used in conjunction with CTF field 'INSTR.TYPE'.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_instr_type = { name = "ENUM.INSTR.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_instr_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_instr_type = { name = "ENUM.INSTR.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_instr_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_instr_type.names = {
   ["1025"] = "Future Spread",
   ["1280"] = "Future",
@@ -819,47 +1055,47 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_instr_type.names = {
 
 -- ENUM.QUERY.STATUS (5001): Integer
 -- Status of a command: 0 for success, a negative value for an error (1.2.4)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_query_status = { name = "ENUM.QUERY.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_query_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true, status = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_query_status = { name = "ENUM.QUERY.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_query_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true, status = true }
 
 -- ENUM.SRC.ID (4): Integer
 -- Source ID for the source being reported
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_src_id = { name = "ENUM.SRC.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_src_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_src_id = { name = "ENUM.SRC.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_src_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- ENUM.SRC.UNDERLYING.ID (3130): Integer
 -- Source ID of the underlying instrument (samples: 3130=558)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_src_underlying_id = { name = "ENUM.SRC.UNDERLYING.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_src_underlying_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.enum_src_underlying_id = { name = "ENUM.SRC.UNDERLYING.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.enum_src_underlying_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- EOD.VIEW.CLOSE (13322): String
 -- End-of-Day view close time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_close = { name = "EOD.VIEW.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- EOD.VIEW.OPEN (13321): String
 -- End-of-Day view open time of a delayed CSP permission (2.2.6). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.eod_view_open = { name = "EOD.VIEW.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.eod_view_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- EXCH.MESSAGE.TIMESTAMP (55): Integer
 -- Exchange sent timestamp in milliseconds (HHMMSSmmm). Time zone is UTC for this exchange.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.exch_message_timestamp = { name = "EXCH.MESSAGE.TIMESTAMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.exch_message_timestamp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.exch_message_timestamp = { name = "EXCH.MESSAGE.TIMESTAMP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.exch_message_timestamp, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- EXPIRATION.DATE (292): Integer
 -- Expiration date
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.expiration_date = { name = "EXPIRATION.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.expiration_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.expiration_date = { name = "EXPIRATION.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.expiration_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- FIRST.TRADE.ALERT (583): Integer
 -- First trade of the day indicator
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.first_trade_alert = { name = "FIRST.TRADE.ALERT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.first_trade_alert, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.first_trade_alert = { name = "FIRST.TRADE.ALERT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.first_trade_alert, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- FORCE.LOGIN (5079): Bool
 -- Allows or refuses a second connection: 1 or 0, overriding the FORCE_LOGIN parameter of startup.csp (2.1.1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.force_login = { name = "FORCE.LOGIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.force_login, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.force_login = { name = "FORCE.LOGIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.force_login, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_bool, nullable = true }
 
 -- HOST.SERVER.IP (13001): String
 -- IP address of the CSP that has the exchange and symbol (2.2.8; sample: 127.0.01)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.host_server_ip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.host_server_ip = { name = "HOST.SERVER.IP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.host_server_ip, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- IMBALANCE.SIDE (785): IMBALANCE.SIDE
 -- Imbalance side indicator. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.imbalance_side = { name = "IMBALANCE.SIDE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.imbalance_side, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.imbalance_side = { name = "IMBALANCE.SIDE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.imbalance_side, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.imbalance_side.names = {
   ["1"] = "Buy",
   ["2"] = "Sell",
@@ -868,7 +1104,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.imbalance_side.names = {
 
 -- INSTR.LOCAL_TYPE3 (8506): INSTR.LOCAL_TYPE3
 -- BM&F instrument subtype. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_local_type3, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3 = { name = "INSTR.LOCAL_TYPE3", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_local_type3, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3.names = {
   ["2"] = "Commodity",
   ["3"] = "Corporate",
@@ -882,11 +1118,11 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_local_type3.names = {
 
 -- INSTR_NAME (3127): String
 -- Instrument name (an example response token of 2.3.3). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_name = { name = "INSTR_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- INSTR.STATUS (705): INSTR.STATUS
 -- Instrument status. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_status = { name = "INSTR.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_status = { name = "INSTR.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.instr_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_status.names = {
   ["2"] = "Trading Halt (Pause)",
   ["4"] = "No-Open (Close)",
@@ -900,23 +1136,23 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.instr_status.names = {
 
 -- ISIN (3125): String
 -- ISIN code, an alternate index (2.3.1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.isin = { name = "ISIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.isin, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.isin = { name = "ISIN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.isin, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- LAST.TRADING.DATE (3518): Integer
 -- The last day when trading is allowed to occur for an instrument, not the last date that the instrument actually traded. (Format yyyymmdd.) This is an RTSD token, and clients must have RTSD permissioning to receive it.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.last_trading_date = { name = "LAST.TRADING.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.last_trading_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.last_trading_date = { name = "LAST.TRADING.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.last_trading_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- LIMIT.HIGH (338): Float
 -- Limit high price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.limit_high = { name = "LIMIT.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.limit_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.limit_high = { name = "LIMIT.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.limit_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- LIMIT.LOW (339): Float
 -- Limit low price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.limit_low = { name = "LIMIT.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.limit_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.limit_low = { name = "LIMIT.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.limit_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- MARKET.PHASE (1709): MARKET.PHASE
 -- Indicates the current trading phase of an instrument. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.market_phase = { name = "MARKET.PHASE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.market_phase, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.market_phase = { name = "MARKET.PHASE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.market_phase, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.market_phase.names = {
   ["0"] = "Undefined",
   ["1"] = "Closed",
@@ -934,50 +1170,50 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.market_phase.names = {
 
 -- MM.ID (355): String
 -- Market Maker ID (2.4.1; samples: AGED, ATTN, BTRD)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.mm_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.mm_id = { name = "MM.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.mm_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- MULTIPLIER (4010): Float
 -- Option Multiplier is the factor at which the option premium and option strike price is multiplied.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.multiplier = { name = "MULTIPLIER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.multiplier, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.multiplier = { name = "MULTIPLIER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.multiplier, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- NEWS.FILTER.CODE (6016): String
 -- News filter code the user is permissioned for (samples: RDB, RAR)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.news_filter_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.news_filter_code = { name = "NEWS.FILTER.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.news_filter_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- OPEN_INT (369): Integer
 -- Open interest
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.open_int = { name = "OPEN_INT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.open_int, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.open_int = { name = "OPEN_INT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.open_int, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- OPEN.INT.DATE (293): Integer
 -- Date to which the open interest applies, format YYYYMMDD
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.open_int_date = { name = "OPEN.INT.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.open_int_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.open_int_date = { name = "OPEN.INT.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.open_int_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- OPERATING.MIC (3512): OPERATING.MIC
 -- The Operating MIC, as defined by ISO-10383 Market Identifier Code (MIC).
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic = { name = "OPERATING.MIC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.operating_mic, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic = { name = "OPERATING.MIC", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.operating_mic, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.operating_mic.names = {
   ["BVMF"] = "Brazilian Mercantile and Futures Exchange",
 }
 
 -- OPTION.EXPIRY.TYPE (3921): String
 -- Expiry type of an instrument (option, warrant etc.)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.option_expiry_type = { name = "OPTION.EXPIRY.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.option_expiry_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.option_expiry_type = { name = "OPTION.EXPIRY.TYPE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.option_expiry_type, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- ORDER.IMBALANCE.VOL (817): Integer
 -- Order imbalance volume
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.order_imbalance_vol = { name = "ORDER.IMBALANCE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.order_imbalance_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.order_imbalance_vol = { name = "ORDER.IMBALANCE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.order_imbalance_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- PCT.CHG (362): Float
 -- Today’s percent net change.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.pct_chg = { name = "PCT.CHG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pct_chg, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.pct_chg = { name = "PCT.CHG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pct_chg, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PERMISSION (3): Integer
 -- Permission ID for the source being reported
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.permission = { name = "PERMISSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.permission, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.permission = { name = "PERMISSION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.permission, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- PQ.AUCTION.PRICE (1318): PQ.AUCTION.PRICE
 -- Identifies whether the values in auction price and auction size are firm or indicative. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_auction_price = { name = "PQ.AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_auction_price = { name = "PQ.AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_auction_price.names = {
   ["0"] = "Indicative auction price",
   ["1"] = "Firm auction price",
@@ -985,7 +1221,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_auction_price.names = {
 
 -- PQ.SETTLE.PRICE (1095): PQ.SETTLE.PRICE
 -- Price qualifier for settle price. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_settle_price = { name = "PQ.SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_settle_price = { name = "PQ.SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_settle_price.names = {
   ["32"] = "Settle price is final",
   ["34"] = "Settle price is preliminary and subject to revision.",
@@ -993,135 +1229,135 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_settle_price.names = {
 
 -- PQ.TRADE.HIGH (1117): Integer
 -- Price qualifier for high price (28=high is set by trade only)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_trade_high = { name = "PQ.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_trade_high = { name = "PQ.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- PQ.TRADE.LOW (1118): Integer
 -- Price qualifier for low price (28=low is set by trade only)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_trade_low = { name = "PQ.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.pq_trade_low = { name = "PQ.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.pq_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- PREV.TRADE.DATE (451): DateTime
 -- Trade Date Close (UTC: yyyymmdd)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prev_trade_date = { name = "PREV.TRADE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prev_trade_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prev_trade_date = { name = "PREV.TRADE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prev_trade_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- PRIOR.SESSION.CURRENT.PRICE (1141): Float
 -- Prior Session Current Price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_current_price = { name = "PRIOR.SESSION.CURRENT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_current_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_current_price = { name = "PRIOR.SESSION.CURRENT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_current_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PRIOR.SESSION.SETTLE.PRICE (1140): Float
 -- Prior Session Settlement Price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_settle_price = { name = "PRIOR.SESSION.SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_settle_price = { name = "PRIOR.SESSION.SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PRIOR.SESSION.TRADE.HIGH (1143): Float
 -- Prior Session Trade High
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_high = { name = "PRIOR.SESSION.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_high = { name = "PRIOR.SESSION.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PRIOR.SESSION.TRADE.LOW (1144): Float
 -- Prior Session Trade Low
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_low = { name = "PRIOR.SESSION.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_low = { name = "PRIOR.SESSION.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PRIOR.SESSION.TRADE.OPEN (1145): Float
 -- Prior Session Trade Open
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_open = { name = "PRIOR.SESSION.TRADE.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.prior_session_trade_open = { name = "PRIOR.SESSION.TRADE.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.prior_session_trade_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- PRODUCT.ROOT (3974): String
 -- Chaining functionality to Consolidated Feed through the use of token CTF 3974 PRODUCT.ROOT for Strategy symbols Examples: Root Symbol: S:CGF\P Contract symbols: S:CGFM18CGFU18 Contract symbols: S:CGFU18CGFZ18
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.product_root, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.product_root = { name = "PRODUCT.ROOT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.product_root, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- QUERY.COMMAND (5022): String
 -- The command: its value is the command's name (samples: 5022=LoginUser, 5022=Subscribe, 5022=QuerySnap)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_command, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_command = { name = "QUERY.COMMAND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_command, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- QUERY.TAG (5026): Integer
 -- Identifies a command and its response: the response carries the same token and value (1.2.6)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_tag = { name = "QUERY.TAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_tag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_tag = { name = "QUERY.TAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_tag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- QUOTE.COND_2 (2001): Integer
 -- Quote condition 2 (samples: 2001=25)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_cond_2 = { name = "QUOTE.COND_2", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_cond_2, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_cond_2 = { name = "QUOTE.COND_2", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_cond_2, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- QUOTE.DATE (19): DateTime
 -- (Not used in CTF output) Quote date (UTC: yyyymmdd)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_date = { name = "QUOTE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_date = { name = "QUOTE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- QUOTE.DATETIME (20): DateTime
 -- Quote time (UNIXTimestamp.milliseconds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_datetime = { name = "QUOTE.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_datetime = { name = "QUOTE.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- QUOTE.OFFICIAL.CLOSE.DATE (1713): Integer
 -- Exchange provided date of closing BBOs (format YYYYMMDD)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_official_close_date = { name = "QUOTE.OFFICIAL.CLOSE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_official_close_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.quote_official_close_date = { name = "QUOTE.OFFICIAL.CLOSE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.quote_official_close_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RECORD.DEL (431): Bool
 -- Ticker symbol delete legacy
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_del = { name = "RECORD.DEL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_del, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_bool, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_del = { name = "RECORD.DEL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_del, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_bool, nullable = true }
 
 -- RECORD.PRECISION (209): Integer
 -- (Not used in CTF output) Decimal precision. This value can be 1 through 9.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_precision = { name = "RECORD.PRECISION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_precision, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_precision = { name = "RECORD.PRECISION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_precision, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RECORD.RESET (416): Integer
 -- Reset this record
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_reset = { name = "RECORD.RESET", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_reset, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_reset = { name = "RECORD.RESET", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_reset, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RECORD.STALE.IND (5076): Integer
 -- Indicates if data for a symbol is stale. Set to 1 if the CSP software is restarted or the CSP inbound feed is idle. Reset to 0 if an update or refresh message is received for the symbol.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_stale_ind = { name = "RECORD.STALE.IND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_stale_ind, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.record_stale_ind = { name = "RECORD.STALE.IND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.record_stale_ind, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- REF.PRICE (622): Float
 -- Reference Price, representing the exchange-calculated value of the corresponding economic indicator instrument. This token is only added/used for Economic Indicator instruments which don't typically trade.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ref_price = { name = "REF.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ref_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ref_price = { name = "REF.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ref_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- REFRESH (24): Integer
 -- Message refresh indicator (0=Realtime, 1=Refresh)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.refresh = { name = "REFRESH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.refresh, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.refresh = { name = "REFRESH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.refresh, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RETRANSMISSION.FLAG (13543): Integer
 -- Indicates an update in a transmission
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.retransmission_flag = { name = "RETRANSMISSION.FLAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.retransmission_flag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.retransmission_flag = { name = "RETRANSMISSION.FLAG", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.retransmission_flag, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RNR.END.EXCH.SEQ (5061): Integer
 -- Official exchange sequence number
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.rnr_end_exch_seq = { name = "RNR.END.EXCH.SEQ", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.rnr_end_exch_seq, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.rnr_end_exch_seq = { name = "RNR.END.EXCH.SEQ", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.rnr_end_exch_seq, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- RNR.EXCH.ORIGINAL.SEQ (5072): Integer
 -- Original exchange sequence number
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.rnr_exch_original_seq = { name = "RNR.EXCH.ORIGINAL.SEQ", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.rnr_exch_original_seq, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.rnr_exch_original_seq = { name = "RNR.EXCH.ORIGINAL.SEQ", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.rnr_exch_original_seq, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- SEDOL (3126): String
 -- SEDOL code, an alternate index (2.3.1). No value is shown: read as text
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.sedol = { name = "SEDOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.sedol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.sedol = { name = "SEDOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.sedol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- SELLER.ID (309): Integer
 -- Integer-type Seller Identifier
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.seller_id = { name = "SELLER.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.seller_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.seller_id = { name = "SELLER.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.seller_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- SESSION.VOL (23): Integer
 -- Volume traded during the current trading session
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.session_vol = { name = "SESSION.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.session_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.session_vol = { name = "SESSION.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.session_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- SETTLE.ALT.DATETIME (1885): DateTime
 -- Alternative settle date/time
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_alt_datetime = { name = "SETTLE.ALT.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_alt_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_alt_datetime = { name = "SETTLE.ALT.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_alt_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- SETTLE.ALT.PRICE (1886): Float
 -- Alternative settlement price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_alt_price = { name = "SETTLE.ALT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_alt_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_alt_price = { name = "SETTLE.ALT.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_alt_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- SETTLE.DATE (417): DateTime
 -- Last date when a settle price was received (UNIXTimestamp.milliseconds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_date = { name = "SETTLE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_date = { name = "SETTLE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- SETTLE.PRICE (418): Float
 -- Settlement price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_price = { name = "SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.settle_price = { name = "SETTLE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.settle_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- SOURCE.INSTRUMENT.CODE (3927): String
 -- A numeric code used by exchanges to optimize their storage and transmission of content. Used by exchanges when it is cheaper to store and transmit an integer identifier than a string.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.source_instrument_code = { name = "SOURCE.INSTRUMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.source_instrument_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.source_instrument_code = { name = "SOURCE.INSTRUMENT.CODE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.source_instrument_code, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- STRATEGY.LEG.TYPES (3537): STRATEGY.LEG.TYPES
 -- Strategy leg type; may contain multiple space-delimited values corresponding to each leg. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types = { name = "STRATEGY.LEG.TYPES", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strategy_leg_types, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types = { name = "STRATEGY.LEG.TYPES", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strategy_leg_types, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types.names = {
   ["CORP"] = "Corporate Fixed Income",
   ["ETF"] = "Exchange Traded Fund",
@@ -1144,39 +1380,39 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.strategy_leg_types.names = {
 
 -- STRIKE.PRICE (423): Float
 -- Strike price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.strike_price = { name = "STRIKE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strike_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.strike_price = { name = "STRIKE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.strike_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- SYMBOL.BLOOMBERG.TICKER (3950): String
 -- Bloomberg Symbol *Note, based on Bloomberg’s Recommendation, the Bloomberg Symbol for indices will take the format of a Symbol and the text “Index” with a single space between them. Unlike other exchange traded instruments, the Bloomberg Symbol for indices will not include a Pricing Source. i.e. <NKY Index> for Nikkei 225. Note importantly that IDS will publish changes to the Bloomberg Ticker Symbol upon receipt of the change from Bloomberg, but cannot guarantee that Bloomberg will send changes in advance of trading on the effective date.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_bloomberg_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_bloomberg_ticker = { name = "SYMBOL.BLOOMBERG.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_bloomberg_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- SYMBOL.ESIGNAL.TICKER (3958): String
 -- eSignal Symbol including source suffix (e.g. AJG-LON, A:A2A-MIL)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_esignal_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_esignal_ticker = { name = "SYMBOL.ESIGNAL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_esignal_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- SYMBOL.TICKER (5): String
 -- Consolidated Feed symbol for security/instrument
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true, where = "Symbol" }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker = { name = "SYMBOL.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true, where = "Symbol" }
 
 -- SYMBOL.TICKER.ALIAS (4070): String
 -- The instrument's symbol alias regime, presented as chaining symbology for all future symbols
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker_alias, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_ticker_alias = { name = "SYMBOL.TICKER.ALIAS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_ticker_alias, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- SYMBOL.UNDERLYING.TICKER (3083): String
 -- Symbol of the underlying instrument (String in every supplement; samples: 3083=IBM)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_underlying_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.symbol_underlying_ticker = { name = "SYMBOL.UNDERLYING.TICKER", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.symbol_underlying_ticker, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- THEORETICAL.OPEN (430): Float
 -- Theoretical open
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.theoretical_open = { name = "THEORETICAL.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.theoretical_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.theoretical_open = { name = "THEORETICAL.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.theoretical_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TOKEN.DEL (5004): Integer
 -- The value of this token is the ID of a token to be deleted.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.token_del = { name = "TOKEN.DEL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.token_del, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.token_del = { name = "TOKEN.DEL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.token_del, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADABLE.STATUS (1708): TRADABLE.STATUS
 -- Indicates if an instrument is tradable, halted, or suspended. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.tradable_status = { name = "TRADABLE.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.tradable_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.tradable_status = { name = "TRADABLE.STATUS", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.tradable_status, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.tradable_status.names = {
   ["0"] = "Undefined",
   ["1"] = "Normal",
@@ -1186,15 +1422,15 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.tradable_status.names = {
 
 -- TRADE.BLOCK.COUNT (440): Integer
 -- Calculated field: number of trades of size greater than 10000 for current trading day
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_block_count = { name = "TRADE.BLOCK.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_block_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_block_count = { name = "TRADE.BLOCK.COUNT", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_block_count, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.BLOCK.VOL (441): Integer
 -- Calculated field: total volume of trades of size greater than 10000 for current trading day
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_block_vol = { name = "TRADE.BLOCK.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_block_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_block_vol = { name = "TRADE.BLOCK.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_block_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.COND_1 (2500): TRADE.COND_1
 -- Trade condition 1. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_1 = { name = "TRADE.COND_1", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_1, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_1 = { name = "TRADE.COND_1", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_1, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_1.names = {
   ["0"] = "Otherwise - neither Crossed (1) nor prior day/non-regular session trade (24)",
   ["1"] = "Crossed",
@@ -1204,7 +1440,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_1.names = {
 
 -- TRADE.COND_2 (2501): TRADE.COND_2
 -- Trade condition 2. See enumerated values
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_2 = { name = "TRADE.COND_2", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_2, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_2 = { name = "TRADE.COND_2", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_2, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_2.bits = {
   { value = 1, name = "Opening price" },
   { value = 2, name = "Crossed" },
@@ -1216,107 +1452,107 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_2.bits = {
 
 -- TRADE.COND.DATETIME (76): DateTime
 -- Last Conditional Trade Time
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_datetime = { name = "TRADE.COND.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_datetime = { name = "TRADE.COND.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- TRADE.COND.PRICE (447): Float
 -- Trade condition price; used on source ID 937 only if TRADE.COND_1 = 24
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_price = { name = "TRADE.COND.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_price = { name = "TRADE.COND.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TRADE.COND.SIZE (448): Integer
 -- Trade condition size; used on source ID 937 only if TRADE.COND_1 = 24
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_size = { name = "TRADE.COND.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_cond_size = { name = "TRADE.COND.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_cond_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.DATE (17): DateTime
 -- (Not used in CTF output) Last Trade Date (UTC: yyyymmdd)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_date = { name = "TRADE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_date = { name = "TRADE.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- TRADE.DATETIME (18): DateTime
 -- Last Trade Time (UNIXTimestamp.milliseconds)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_datetime = { name = "TRADE.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_date_time, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_datetime = { name = "TRADE.DATETIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_datetime, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_date_time, nullable = true }
 
 -- TRADE.HIGH (388): Float
 -- Today’s high price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_high = { name = "TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_high = { name = "TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TRADE.LOW (394): Float
 -- Today’s low price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_low = { name = "TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_low = { name = "TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TRADE.OFFICIAL.DATE (444): Integer
 -- Official exchange trade date
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_official_date = { name = "TRADE.OFFICIAL.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_official_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_official_date = { name = "TRADE.OFFICIAL.DATE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_official_date, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.OFFICIAL.TIME (459): Integer
 -- Exchange trade time. Format: HHMMSSmmm
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_official_time = { name = "TRADE.OFFICIAL.TIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_official_time, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_official_time = { name = "TRADE.OFFICIAL.TIME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_official_time, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.OPEN (400): Float
 -- Open price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_open = { name = "TRADE.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_open = { name = "TRADE.OPEN", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_open, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TRADE.PRICE (8): Float
 -- Last trade price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_price = { name = "TRADE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_price = { name = "TRADE.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- TRADE.SIZE (9): Integer
 -- Incremental volume
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_size = { name = "TRADE.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_size = { name = "TRADE.SIZE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_size, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.TICK (316): String
 -- Latest price movement: uptick (+) or downtick (-)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_tick, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_tick = { name = "TRADE.TICK", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_tick, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- TRADE.TREND (432): String
 -- Price movement for last 8 trades, the first byte representing the most recent trade. Values are uptick (+), downtick (-), or unchanged (*).
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_trend, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_trend = { name = "TRADE.TREND", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_trend, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- TRADE.UNIQUE.ID (461): Integer
 -- Unique trade ID
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_unique_id = { name = "TRADE.UNIQUE.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_unique_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_unique_id = { name = "TRADE.UNIQUE.ID", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_unique_id, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TRADE.VOL (22): Integer
 -- RTS calculated cumulative trade volume.
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_vol = { name = "TRADE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.trade_vol = { name = "TRADE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.trade_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TS.AUCTION.END (1692): Integer
 -- The time when the current auction period ends (format HHMMSSmmm)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ts_auction_end = { name = "TS.AUCTION.END", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ts_auction_end, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ts_auction_end = { name = "TS.AUCTION.END", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ts_auction_end, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- TS.AUCTION.PRICE (1411): Integer
 -- Auction price timestamp (format HHMMSSmmm)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ts_auction_price = { name = "TS.AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ts_auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.ts_auction_price = { name = "TS.AUCTION.PRICE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ts_auction_price, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- UPDATE.ACTION (469): Integer
 -- Value = token number of latest trade or quote update (TRADE.PRICE, BID.PRICE, BID.SIZE, ASK.PRICE, or ASK.SIZE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_action = { name = "UPDATE.ACTION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.update_action, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_action = { name = "UPDATE.ACTION", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.update_action, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- USER_NAME (5028): String
 -- User name (samples: user001, user002)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_name = { name = "USER_NAME", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_name, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- USER.PASSWORD (5029): String
 -- User password (sample: PASSWD1)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_password, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_string_, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.user_password = { name = "USER.PASSWORD", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.user_password, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_string_, nullable = true }
 
 -- VWAP (474): Float
 -- Volume Weighted Average Price. Calculated for every trade and size pair using the following formula: 1) VWAP [new] = ((VWAP [old] * V [old]) + (T * I)) / (V [old] + I) 2) V [new] = V [old] + I where: T = trade price (8) I = trade size (9) V = total volume (22)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.vwap = { name = "VWAP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.vwap, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.vwap = { name = "VWAP", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.vwap, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- WEEK52.TRADE.HIGH (3060): Float
 -- 52-week trade high price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.week52_trade_high = { name = "WEEK52.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.week52_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.week52_trade_high = { name = "WEEK52.TRADE.HIGH", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.week52_trade_high, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- WEEK52.TRADE.LOW (3061): Float
 -- 52-week trade low price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.week52_trade_low = { name = "WEEK52.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.week52_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.week52_trade_low = { name = "WEEK52.TRADE.LOW", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.week52_trade_low, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- YEST.TRADE.CLOSE (407): Float
 -- Previous trading day’s close price
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.yest_trade_close = { name = "YEST.TRADE.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.yest_trade_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_float, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.yest_trade_close = { name = "YEST.TRADE.CLOSE", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.yest_trade_close, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_float, nullable = true }
 
 -- YEST.TRADE.VOL (473): Integer
 -- Previous trading day's total cumulative volume
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.yest_trade_vol = { name = "YEST.TRADE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.yest_trade_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_read_integer, nullable = true }
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.yest_trade_vol = { name = "YEST.TRADE.VOL", field = omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.yest_trade_vol, read = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_read_integer, nullable = true }
 
 -- Token dispatch: token number to token
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.tags = {
@@ -1479,17 +1715,17 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.tags = {
 }
 
 -- Dissect the param of a known token: its value read as its type, shown by name, by its bits or by what it reports; an empty value of a nullable type is a null
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token = function(buffer, param, packet, parent, tag, errors)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_token = function(buffer, param, packet, parent, tag, errors)
   local range = buffer(param.offset, param.length)
-  local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text(buffer(param.value, param.size), tag.where)
+  local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped(param.content, tag.where)
   local label = tag.name.." ("..param.token.."): "
   if text == "" and tag.nullable then
-    return tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_null, range, tag.name, label.."null"), text
+    return tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_null, range, tag.name, label.."null"), text
   end
-  local value, shown = tag.read(text)
+  local value, shown = tag.read(text, tag)
   if value == nil then
-    local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_raw, range, text, label..text)
-    item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.invalid_value, tag.name.." does not read as its type: "..text)
+    local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_raw, range, text, label..text)
+    item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.invalid_value, tag.name.." does not read as its type: "..text)
     return item, text
   end
   local unknown = false
@@ -1502,9 +1738,9 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token = function(buffer, param
       shown = name.." ("..text..")"
     end
   elseif tag.bits ~= nil then
-    shown, unknown = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_bits(tag.bits, text)
+    shown, unknown = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_bits(tag.bits, text)
   elseif tag.status then
-    local reply = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_status(errors, text)
+    local reply = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_status(errors, text)
     if reply == nil then
       unknown = true
       shown = "Unknown ("..text..")"
@@ -1516,24 +1752,24 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token = function(buffer, param
   end
   local item = tree.add(parent, tag.field, range, value, label..shown)
   if unknown then
-    item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_value, tag.name.." value "..text.." is not one the model names")
+    item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_value, tag.name.." value "..text.." is not one the model names")
   end
   return item, text
 end
 
 
 -----------------------------------------------------------------------
--- Ctf Queries
+-- Text Queries
 -----------------------------------------------------------------------
 
 -- Queries: per conversation, the command each QUERY.TAG (5026) asks
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_queries = {}
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_queries = {}
 
 -- Answers: per response, by packet and offset, the command the first pass found it answers, false for none
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_answers = {}
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_answers = {}
 
 -- Conversation of a packet: both directions of one connection, the lower endpoint first
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_conversation = function(packet)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_conversation = function(packet)
   local source = tostring(packet.src)..":"..tostring(packet.src_port)
   local destination = tostring(packet.dst)..":"..tostring(packet.dst_port)
   if source < destination then
@@ -1543,22 +1779,22 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_conversation = function(packet
 end
 
 -- Keep the command a query tag asks, in its conversation, on the first pass
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_ask = function(packet, query, command)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_ask = function(packet, query, message)
   if packet.visited then
     return
   end
-  local conversation = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_conversation(packet)
-  local queries = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_queries
+  local conversation = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_conversation(packet)
+  local queries = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_queries
   queries[conversation] = queries[conversation] or {}
-  queries[conversation][query] = command
+  queries[conversation][query] = message
 end
 
 -- The command a response answers, or nil: found on the first pass, read back on a later one
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_answer = function(packet, offset, query)
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_answer = function(packet, offset, query)
   local key = tostring(packet.number)..":"..tostring(offset)
-  local answers = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_answers
+  local answers = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_answers
   if not packet.visited then
-    local asked = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_queries[ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_conversation(packet)]
+    local asked = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_queries[ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_conversation(packet)]
     answers[key] = (asked and asked[query]) or false
   end
   if not answers[key] then
@@ -1569,28 +1805,28 @@ end
 
 
 -----------------------------------------------------------------------
--- Ctf Messages
+-- Text Messages
 -----------------------------------------------------------------------
 
--- Dissect the params of a ctf message: a param that is no token=value pair, and an unknown token, are shown as sent and flagged; a token the message does not carry, and a mandatory token it lacks, are flagged
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields = function(buffer, packet, parent, params, message)
+-- Dissect the params of a message: a param that is no token=value pair, and an unknown token, are shown as sent and flagged; a token the message does not carry, and a mandatory token it lacks, are flagged
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields = function(buffer, packet, parent, params, message)
   local seen = {}
   for _, param in ipairs(params) do
     local range = buffer(param.offset, param.length)
     if param.token == nil then
-      local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text(range, nil)
-      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_raw, range, text, "Param: "..text)
-      item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.malformed_param, "Not a token number, separator and value: "..text)
+      local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped(range:raw(), nil)
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_raw, range, text, "Param: "..text)
+      item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.malformed_param, "Not a token number, separator and value: "..text)
     else
       local tag = ice_icedataservices_brazilbmf_ctf_v2024_10_09.tags[param.token]
       if tag == nil then
-        local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_text(buffer(param.value, param.size), nil)
-        local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_raw, range, text, "Token "..param.token..": "..text)
-        item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_token, "Unknown ctf token: "..param.token)
+        local text = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped(param.content, nil)
+        local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_raw, range, text, "Token "..param.token..": "..text)
+        item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_token, "Unknown token: "..param.token)
       else
-        local item = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_token(buffer, param, packet, parent, tag, message.errors)
+        local item = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_token(buffer, param, packet, parent, tag, message.errors)
         if message.codes ~= nil and not message.codes[param.token] then
-          item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unexpected_token, tag.name.." ("..param.token..") is not a token of "..message.name)
+          item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unexpected_token, tag.name.." ("..param.token..") is not a token of "..message.name)
         end
         seen[param.token] = true
       end
@@ -1599,7 +1835,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields = function(buffer, pack
   if message.mandatory ~= nil then
     for _, token in ipairs(message.mandatory) do
       if not seen[token] then
-        parent:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.missing_token, "Mandatory token "..message.codes[token].." ("..token..") missing from "..message.name)
+        parent:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.missing_token, "Mandatory token "..message.codes[token].." ("..token..") missing from "..message.name)
       end
     end
   end
@@ -1621,7 +1857,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.ma
 -- Dissect: Get Conflation Interval Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.get_conflation_interval_message, buffer(offset, size), "GetConflationInterval")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message)
   return offset + size
 end
 
@@ -1632,7 +1868,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.re
 -- Answer: Get Conflation Interval Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.get_conflation_interval_response, buffer(offset, size), "GetConflationInterval")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message.response)
   return offset + size
 end
 
@@ -1652,7 +1888,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.mandatory = { "50
 -- Dissect: Get Port Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.get_port_message, buffer(offset, size), "GetPort")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message)
   return offset + size
 end
 
@@ -1663,7 +1899,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.response = { name
 -- Answer: Get Port Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.get_port_response, buffer(offset, size), "GetPort")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message.response)
   return offset + size
 end
 
@@ -1683,7 +1919,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.m
 -- Dissect: List Administration Info Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_administration_info_message, buffer(offset, size), "ListAdministrationInfo")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message)
   return offset + size
 end
 
@@ -1694,7 +1930,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.r
 -- Answer: List Administration Info Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_administration_info_response, buffer(offset, size), "ListAdministrationInfo")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message.response)
   return offset + size
 end
 
@@ -1714,7 +1950,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.mand
 -- Dissect: List Available Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_available_tokens_message, buffer(offset, size), "ListAvailableTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message)
   return offset + size
 end
 
@@ -1725,7 +1961,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.resp
 -- Answer: List Available Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_available_tokens_response, buffer(offset, size), "ListAvailableTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message.response)
   return offset + size
 end
 
@@ -1745,7 +1981,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.mandatory
 -- Dissect: List Enumeration Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_enumeration_message, buffer(offset, size), "ListEnumeration")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message)
   return offset + size
 end
 
@@ -1761,7 +1997,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.response.
 -- Answer: List Enumeration Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_enumeration_response, buffer(offset, size), "ListEnumeration")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message.response)
   return offset + size
 end
 
@@ -1781,7 +2017,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.manda
 -- Dissect: List Exchange Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_exchange_tokens_message, buffer(offset, size), "ListExchangeTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message)
   return offset + size
 end
 
@@ -1792,7 +2028,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.respo
 -- Answer: List Exchange Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_exchange_tokens_response, buffer(offset, size), "ListExchangeTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message.response)
   return offset + size
 end
 
@@ -1812,7 +2048,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_messag
 -- Dissect: List Extended Exchange Info Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_extended_exchange_info_message, buffer(offset, size), "ListExtendedExchangeInfo")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message)
   return offset + size
 end
 
@@ -1823,7 +2059,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_messag
 -- Answer: List Extended Exchange Info Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_extended_exchange_info_response, buffer(offset, size), "ListExtendedExchangeInfo")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message.response)
   return offset + size
 end
 
@@ -1843,7 +2079,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.manda
 -- Dissect: List Internal Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_internal_tokens_message, buffer(offset, size), "ListInternalTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message)
   return offset + size
 end
 
@@ -1854,7 +2090,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.respo
 -- Answer: List Internal Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_internal_tokens_response, buffer(offset, size), "ListInternalTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message.response)
   return offset + size
 end
 
@@ -1874,7 +2110,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.manda
 -- Dissect: List Split Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_split_exchanges_message, buffer(offset, size), "ListSplitExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message)
   return offset + size
 end
 
@@ -1885,7 +2121,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.respo
 -- Answer: List Split Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_split_exchanges_response, buffer(offset, size), "ListSplitExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message.response)
   return offset + size
 end
 
@@ -1905,7 +2141,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.
 -- Dissect: List Subscribed Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_exchanges_message, buffer(offset, size), "ListSubscribedExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message)
   return offset + size
 end
 
@@ -1916,7 +2152,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.
 -- Answer: List Subscribed Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_exchanges_response, buffer(offset, size), "ListSubscribedExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message.response)
   return offset + size
 end
 
@@ -1936,7 +2172,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.manda
 -- Dissect: List Subscribed News Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_news_message, buffer(offset, size), "ListSubscribedNews")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message)
   return offset + size
 end
 
@@ -1947,7 +2183,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.respo
 -- Answer: List Subscribed News Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_news_response, buffer(offset, size), "ListSubscribedNews")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message.response)
   return offset + size
 end
 
@@ -1967,7 +2203,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.ma
 -- Dissect: List Subscribed Symbols Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_symbols_message, buffer(offset, size), "ListSubscribedSymbols")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message)
   return offset + size
 end
 
@@ -1978,7 +2214,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.re
 -- Answer: List Subscribed Symbols Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_subscribed_symbols_response, buffer(offset, size), "ListSubscribedSymbols")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message.response)
   return offset + size
 end
 
@@ -1998,7 +2234,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.man
 -- Dissect: List System Permission Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_system_permission_message, buffer(offset, size), "ListSystemPermission")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message)
   return offset + size
 end
 
@@ -2009,7 +2245,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.res
 -- Answer: List System Permission Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_system_permission_response, buffer(offset, size), "ListSystemPermission")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message.response)
   return offset + size
 end
 
@@ -2029,7 +2265,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.manda
 -- Dissect: List User Permission Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_user_permission_message, buffer(offset, size), "ListUserPermission")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message)
   return offset + size
 end
 
@@ -2040,7 +2276,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.respo
 -- Answer: List User Permission Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_user_permission_response, buffer(offset, size), "ListUserPermission")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message.response)
   return offset + size
 end
 
@@ -2060,7 +2296,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.mandatory
 -- Dissect: List User Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_user_tokens_message, buffer(offset, size), "ListUserTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message)
   return offset + size
 end
 
@@ -2071,7 +2307,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.response 
 -- Answer: List User Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.list_user_tokens_response, buffer(offset, size), "ListUserTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message.response)
   return offset + size
 end
 
@@ -2091,7 +2327,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.mandatory = { "
 -- Dissect: Login User Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.login_user_message, buffer(offset, size), "LoginUser")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message)
   return offset + size
 end
 
@@ -2110,7 +2346,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.response.errors
 -- Answer: Login User Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.login_user_response, buffer(offset, size), "LoginUser")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message.response)
   return offset + size
 end
 
@@ -2130,7 +2366,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.
 -- Dissect: Query Depth And Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_depth_and_subscribe_message, buffer(offset, size), "QueryDepthAndSubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message)
   return offset + size
 end
 
@@ -2145,7 +2381,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.
 -- Answer: Query Depth And Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_depth_and_subscribe_response, buffer(offset, size), "QueryDepthAndSubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message.response)
   return offset + size
 end
 
@@ -2165,7 +2401,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.mandatory = { 
 -- Dissect: Query Depth Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_depth_message, buffer(offset, size), "QueryDepth")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message)
   return offset + size
 end
 
@@ -2180,7 +2416,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.response.error
 -- Answer: Query Depth Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_depth_response, buffer(offset, size), "QueryDepth")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message.response)
   return offset + size
 end
 
@@ -2200,7 +2436,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.m
 -- Dissect: Query Snap And Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_snap_and_subscribe_message, buffer(offset, size), "QuerySnapAndSubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message)
   return offset + size
 end
 
@@ -2218,7 +2454,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.r
 -- Answer: Query Snap And Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_snap_and_subscribe_response, buffer(offset, size), "QuerySnapAndSubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message.response)
   return offset + size
 end
 
@@ -2238,7 +2474,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.mandatory = { "
 -- Dissect: Query Snap Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_snap_message, buffer(offset, size), "QuerySnap")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message)
   return offset + size
 end
 
@@ -2255,7 +2491,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.response.errors
 -- Answer: Query Snap Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_snap_response, buffer(offset, size), "QuerySnap")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message.response)
   return offset + size
 end
 
@@ -2275,7 +2511,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message
 -- Dissect: Query Subscribed Exchanges Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_subscribed_exchanges_message, buffer(offset, size), "QuerySubscribedExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message)
   return offset + size
 end
 
@@ -2286,7 +2522,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message
 -- Answer: Query Subscribed Exchanges Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_subscribed_exchanges_response, buffer(offset, size), "QuerySubscribedExchanges")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message.response)
   return offset + size
 end
 
@@ -2306,7 +2542,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.m
 -- Dissect: Query Subscribed Symbols Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_subscribed_symbols_message, buffer(offset, size), "QuerySubscribedSymbols")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message)
   return offset + size
 end
 
@@ -2317,7 +2553,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.r
 -- Answer: Query Subscribed Symbols Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_subscribed_symbols_response, buffer(offset, size), "QuerySubscribedSymbols")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message.response)
   return offset + size
 end
 
@@ -2337,7 +2573,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.mandatory 
 -- Dissect: Query Wild Card Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_wild_card_message, buffer(offset, size), "QueryWildCard")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message)
   return offset + size
 end
 
@@ -2354,7 +2590,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.response.e
 -- Answer: Query Wild Card Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_wild_card_response, buffer(offset, size), "QueryWildCard")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message.response)
   return offset + size
 end
 
@@ -2374,7 +2610,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.mandatory = { "
 -- Dissect: Query Xref Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_xref_message, buffer(offset, size), "QueryXref")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message)
   return offset + size
 end
 
@@ -2390,7 +2626,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.response.errors
 -- Answer: Query Xref Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.query_xref_response, buffer(offset, size), "QueryXref")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message.response)
   return offset + size
 end
 
@@ -2410,7 +2646,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.ma
 -- Dissect: Select Available Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_available_tokens_message, buffer(offset, size), "SelectAvailableTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message)
   return offset + size
 end
 
@@ -2421,7 +2657,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.re
 -- Answer: Select Available Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_available_tokens_response, buffer(offset, size), "SelectAvailableTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message.response)
   return offset + size
 end
 
@@ -2441,7 +2677,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.mandatory = 
 -- Dissect: Select Output Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_output_message, buffer(offset, size), "SelectOutput")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message)
   return offset + size
 end
 
@@ -2452,7 +2688,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.response = {
 -- Answer: Select Output Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_output_response, buffer(offset, size), "SelectOutput")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message.response)
   return offset + size
 end
 
@@ -2472,7 +2708,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.
 -- Dissect: Select User Filter Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_user_filter_tokens_message, buffer(offset, size), "SelectUserFilterTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message)
   return offset + size
 end
 
@@ -2483,7 +2719,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.
 -- Answer: Select User Filter Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_user_filter_tokens_response, buffer(offset, size), "SelectUserFilterTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message.response)
   return offset + size
 end
 
@@ -2503,7 +2739,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.mandato
 -- Dissect: Select User Tokens Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_user_tokens_message, buffer(offset, size), "SelectUserTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message)
   return offset + size
 end
 
@@ -2520,7 +2756,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.respons
 -- Answer: Select User Tokens Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.select_user_tokens_response, buffer(offset, size), "SelectUserTokens")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message.response)
   return offset + size
 end
 
@@ -2540,7 +2776,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.ma
 -- Dissect: Set Conflation Interval Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.set_conflation_interval_message, buffer(offset, size), "SetConflationInterval")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message)
   return offset + size
 end
 
@@ -2551,7 +2787,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.re
 -- Answer: Set Conflation Interval Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.set_conflation_interval_response, buffer(offset, size), "SetConflationInterval")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message.response)
   return offset + size
 end
 
@@ -2571,7 +2807,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.mandatory = { "5
 -- Dissect: Subscribe Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.subscribe_message, buffer(offset, size), "Subscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message)
   return offset + size
 end
 
@@ -2590,7 +2826,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.response.errors 
 -- Answer: Subscribe Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.subscribe_response, buffer(offset, size), "Subscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message.response)
   return offset + size
 end
 
@@ -2610,7 +2846,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.mandatory = { 
 -- Dissect: Unsubscribe Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.unsubscribe_message, buffer(offset, size), "Unsubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message)
   return offset + size
 end
 
@@ -2626,7 +2862,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.response.error
 -- Answer: Unsubscribe Response
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.answer = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.unsubscribe_response, buffer(offset, size), "Unsubscribe")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.response)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message.response)
   return offset + size
 end
 
@@ -2645,187 +2881,110 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message.mandatory = {  }
 -- Dissect: Update Message
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message.dissect = function(buffer, offset, size, packet, parent, params)
   parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.update_message, buffer(offset, size), "Update")
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message)
+  ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, parent, params, ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message)
   return offset + size
 end
 
--- Command dispatch: command token value to command
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.messages = {
-  ["GetConflationInterval"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message,
-  ["GetPort"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message,
-  ["ListAdministrationInfo"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message,
-  ["ListAvailableTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message,
-  ["ListEnumeration"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message,
-  ["ListExchangeTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message,
-  ["ListExtendedExchangeInfo"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message,
-  ["ListInternalTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message,
-  ["ListSplitExchanges"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message,
-  ["ListSubscribedExchanges"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message,
-  ["ListSubscribedNews"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message,
-  ["ListSubscribedSymbols"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message,
-  ["ListSystemPermission"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message,
-  ["ListUserPermission"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message,
-  ["ListUserTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message,
-  ["LoginUser"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message,
-  ["QueryDepth"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message,
-  ["QueryDepthAndSubscribe"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message,
-  ["QuerySnap"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message,
-  ["QuerySnapAndSubscribe"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message,
-  ["QuerySubscribedExchanges"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message,
-  ["QuerySubscribedSymbols"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message,
-  ["QueryWildCard"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message,
-  ["QueryXref"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message,
-  ["SelectAvailableTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message,
-  ["SelectOutput"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message,
-  ["SelectUserFilterTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message,
-  ["SelectUserTokens"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message,
-  ["SetConflationInterval"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message,
-  ["Subscribe"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message,
-  ["Unsubscribe"] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message,
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text = {}
+
+-- Messages: any, in the order a text is tried for them, each by the token it is known by
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.any = {
+  { name = "GetConflationInterval", tag = "5022", value = "GetConflationInterval", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_conflation_interval_message },
+  { name = "GetPort", tag = "5022", value = "GetPort", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.get_port_message },
+  { name = "ListAdministrationInfo", tag = "5022", value = "ListAdministrationInfo", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_administration_info_message },
+  { name = "ListAvailableTokens", tag = "5022", value = "ListAvailableTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_available_tokens_message },
+  { name = "ListEnumeration", tag = "5022", value = "ListEnumeration", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_enumeration_message },
+  { name = "ListExchangeTokens", tag = "5022", value = "ListExchangeTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_exchange_tokens_message },
+  { name = "ListExtendedExchangeInfo", tag = "5022", value = "ListExtendedExchangeInfo", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_extended_exchange_info_message },
+  { name = "ListInternalTokens", tag = "5022", value = "ListInternalTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_internal_tokens_message },
+  { name = "ListSplitExchanges", tag = "5022", value = "ListSplitExchanges", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_split_exchanges_message },
+  { name = "ListSubscribedExchanges", tag = "5022", value = "ListSubscribedExchanges", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_exchanges_message },
+  { name = "ListSubscribedNews", tag = "5022", value = "ListSubscribedNews", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_news_message },
+  { name = "ListSubscribedSymbols", tag = "5022", value = "ListSubscribedSymbols", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_subscribed_symbols_message },
+  { name = "ListSystemPermission", tag = "5022", value = "ListSystemPermission", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_system_permission_message },
+  { name = "ListUserPermission", tag = "5022", value = "ListUserPermission", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_permission_message },
+  { name = "ListUserTokens", tag = "5022", value = "ListUserTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.list_user_tokens_message },
+  { name = "LoginUser", tag = "5022", value = "LoginUser", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.login_user_message },
+  { name = "QueryDepth", tag = "5022", value = "QueryDepth", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_message },
+  { name = "QueryDepthAndSubscribe", tag = "5022", value = "QueryDepthAndSubscribe", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_depth_and_subscribe_message },
+  { name = "QuerySnap", tag = "5022", value = "QuerySnap", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_message },
+  { name = "QuerySnapAndSubscribe", tag = "5022", value = "QuerySnapAndSubscribe", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_snap_and_subscribe_message },
+  { name = "QuerySubscribedExchanges", tag = "5022", value = "QuerySubscribedExchanges", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_exchanges_message },
+  { name = "QuerySubscribedSymbols", tag = "5022", value = "QuerySubscribedSymbols", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_subscribed_symbols_message },
+  { name = "QueryWildCard", tag = "5022", value = "QueryWildCard", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_wild_card_message },
+  { name = "QueryXref", tag = "5022", value = "QueryXref", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.query_xref_message },
+  { name = "SelectAvailableTokens", tag = "5022", value = "SelectAvailableTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_available_tokens_message },
+  { name = "SelectOutput", tag = "5022", value = "SelectOutput", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_output_message },
+  { name = "SelectUserFilterTokens", tag = "5022", value = "SelectUserFilterTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_filter_tokens_message },
+  { name = "SelectUserTokens", tag = "5022", value = "SelectUserTokens", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.select_user_tokens_message },
+  { name = "SetConflationInterval", tag = "5022", value = "SetConflationInterval", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.set_conflation_interval_message },
+  { name = "Subscribe", tag = "5022", value = "Subscribe", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.subscribe_message },
+  { name = "Unsubscribe", tag = "5022", value = "Unsubscribe", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.unsubscribe_message },
+  { name = "Update", message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message },
 }
 
+-- The side whose text is read: the protocol's one
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.side = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.any
 
------------------------------------------------------------------------
--- Ice IceDataServices BrazilBmf Ctf 2024.10.09 Fields
------------------------------------------------------------------------
-
------------------------------------------------------------------------
--- Frame End: Marks the end of the frame, 0x03 (2.2.6)
-
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end = {}
-
--- Size: Frame End
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.size = 1
-
--- Parse: Frame End
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.parse = TvbRange.uint
-
--- Display: Frame End
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.display = function(value)
-  if value == 3 then
-    return "Frame End: Frame End (3)"
+-- Tokens a text's params carry, each with the text of the first carrying it
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.carried = function(params)
+  local carried = {}
+  for _, param in ipairs(params) do
+    if param.token ~= nil and carried[param.token] == nil then
+      carried[param.token] = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_unescaped(param.content, nil)
+    end
   end
-
-  return "Frame End: Unknown("..value..")"
+  return carried
 end
 
--- Dissect: Frame End
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.size
-  local range = buffer(offset, length)
-  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.parse(range)
-  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_end, range, value, display)
-
-  return offset + length, value
-end
-
------------------------------------------------------------------------
--- Frame Start: Marks the beginning of any frame, fixed at 0x04 (2.2.1)
-
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start = {}
-
--- Size: Frame Start
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size = 1
-
--- Parse: Frame Start
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.parse = TvbRange.uint
-
--- Display: Frame Start
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.display = function(value)
-  if value == 4 then
-    return "Frame Start: Frame Start (4)"
+-- Message of a side that the tokens carried select: the first known by one of them, or by its value; else the one nothing selects
+ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.message = function(side, carried)
+  local valued = false
+  for _, entry in ipairs(side) do
+    if entry.tag == nil then
+      if not valued then
+        return entry.message
+      end
+    elseif carried[entry.tag] ~= nil then
+      if entry.value == nil or entry.value == carried[entry.tag] then
+        return entry.message
+      end
+      valued = true
+    end
   end
-
-  return "Frame Start: Unknown("..value..")"
+  return nil
 end
 
--- Dissect: Frame Start
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size
-  local range = buffer(offset, length)
-  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.parse(range)
-  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_start, range, value, display)
-
-  return offset + length, value
-end
 
 -----------------------------------------------------------------------
--- Length: Total number of bytes in the payload, excluding the header and framing characters (2.2.3)
+-- Dissect Text
+-----------------------------------------------------------------------
 
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.length = {}
-
--- Size: Length
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size = 4
-
--- Parse: Length
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.parse = TvbRange.uint
-
--- Display: Length
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.display = function(value)
-  return "Length: "..value
-end
-
--- Dissect: Length
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size
-  local range = buffer(offset, length)
-  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.parse(range)
-  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.length, range, value, display)
-
-  return offset + length, value
-end
-
--- Payload: a ctf payload, dispatched as a command, a response or the data update
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload = {}
-
--- Dissect runtime sized field: Payload, as a ctf payload
+-- Dissect: Payload, as a text
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect = function(buffer, offset, packet, parent, size)
-  local params = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_params(buffer, offset, size)
+  local params = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_params(buffer(offset, size):raw(), offset)
   if #params == 0 then
     return offset + size
   end
 
   -- QUERY.COMMAND (5022): carried by every command and by no response, its value the command
-  local command = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_value(buffer, params, "5022", nil)
+  local command = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_value(params, "5022", nil)
   -- QUERY.TAG (5026): carried by every command, and back by its response
-  local query = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_value(buffer, params, "5026", nil)
+  local query = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_value(params, "5026", nil)
   -- ENUM.QUERY.STATUS (5001): carried by every response whose command reports errors, and by no command
-  local status = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_value(buffer, params, "5001", nil)
+  local status = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_value(params, "5001", nil)
   local name = nil
-  if command ~= nil then
-    local message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.messages[command]
-    if message == nil then
-      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.payload, buffer(offset, size))
-      item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_command, "Unknown ctf command: "..command)
-      ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, item, params, { name = command })
-    else
-      message.dissect(buffer, offset, size, packet, parent, params)
-    end
-    if query ~= nil then
-      ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_ask(packet, query, command)
-    end
-    name = command
-  elseif query ~= nil or status ~= nil then
+  if command == nil and (query ~= nil or status ~= nil) then
     local message = nil
-    local asked = nil
     if query ~= nil then
-      asked = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_answer(packet, offset, query)
-    end
-    if asked ~= nil then
-      message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.messages[asked]
+      message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_answer(packet, offset, query)
     end
     if message == nil then
-      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.ctf_response, buffer(offset, size), "")
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.text_response, buffer(offset, size), "")
       if query ~= nil then
-        item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unanswered, "No command seen asks query tag "..query)
+        item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unanswered, "No command seen asks query tag "..query)
       end
-      ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_fields(buffer, packet, item, params, { name = "Response" })
+      ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, item, params, { name = "Response" })
       name = "Response"
     else
       message.answer(buffer, offset, size, packet, parent, params)
@@ -2836,7 +2995,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect = function(buffer,
       if message ~= nil then
         errors = message.response.errors
       end
-      local reply = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_status(errors, status)
+      local reply = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_status(errors, status)
       if reply ~= nil and reply.name ~= "" then
         name = name.." "..reply.name
       else
@@ -2844,134 +3003,29 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect = function(buffer,
       end
     end
   else
-    ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message.dissect(buffer, offset, size, packet, parent, params)
-    name = "Update"
-    local symbol = ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_value(buffer, params, "5", "Symbol")
-    if symbol ~= nil then
-      name = name.." "..symbol
+    local message = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.message(ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.side, ice_icedataservices_brazilbmf_ctf_v2024_10_09.text.carried(params))
+    if message == nil then
+      local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.payload, buffer(offset, size))
+      item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_command, "Unknown command: "..command)
+      name = command
+      ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_fields(buffer, packet, item, params, { name = name })
+    else
+      message.dissect(buffer, offset, size, packet, parent, params)
+      name = message.name
+      if query ~= nil then
+        ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_ask(packet, query, message)
+      end
+    end
+    if message == ice_icedataservices_brazilbmf_ctf_v2024_10_09.update_message then
+      local symbol = ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_value(params, "5", "Symbol")
+      if symbol ~= nil then
+        name = name.." "..symbol
+      end
     end
   end
   packet.cols.info:append(name.." ")
 
   return offset + size, name
-end
-
------------------------------------------------------------------------
--- Protocol Signature: Indicates what processing rules apply to the payload; its current value is
--- 0x20 (2.2.2)
-
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature = {}
-
--- Size: Protocol Signature
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size = 1
-
--- Parse: Protocol Signature
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.parse = TvbRange.uint
-
--- Display: Protocol Signature
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.display = function(value)
-  if value == 32 then
-    return "Protocol Signature: Token Value Payload (32)"
-  end
-
-  return "Protocol Signature: Unknown("..value..")"
-end
-
--- Dissect: Protocol Signature
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size
-  local range = buffer(offset, length)
-  local value = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.parse(range)
-  local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.display(value, buffer, offset, packet, parent)
-
-  tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.protocol_signature, range, value, display)
-
-  return offset + length, value
-end
-
-
------------------------------------------------------------------------
--- Dissect Ice IceDataServices BrazilBmf Ctf 2024.10.09
------------------------------------------------------------------------
-
------------------------------------------------------------------------
--- Frame Header: The Protocol Signature and Length fields, which together form the header of the
--- frame (section 2)
-
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header = {}
-
--- Size: Frame Header
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.size =
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.size + 
-  ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.size
-
--- Display: Frame Header
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Frame Header
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Protocol Signature: 1 Byte Unsigned Fixed Width Integer Static
-  index, protocol_signature = ice_icedataservices_brazilbmf_ctf_v2024_10_09.protocol_signature.dissect(buffer, index, packet, parent)
-
-  -- Length: 4 Byte Unsigned Fixed Width Integer
-  index, length = ice_icedataservices_brazilbmf_ctf_v2024_10_09.length.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Frame Header
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.dissect = function(buffer, offset, packet, parent)
-  if show.headers then
-    -- Optionally add element to protocol tree
-    parent = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09.fields.frame_header, buffer(offset, 0))
-    local index = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    tree.set_len(parent, length)
-    local display = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.display(packet, parent, length)
-    tree.append_text(parent, display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.fields(buffer, offset, packet, parent)
-  end
-end
-
------------------------------------------------------------------------
--- Ctf Frame: A CTF frame: the framing characters around the frame header and one token=value
--- payload
-
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame = {}
-
--- Verify required size of Tcp packet
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame.requiredsize = function(buffer)
-  return buffer:len() >= ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.size + ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.size
-end
-
--- Dissect Ctf Frame
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_frame.dissect = function(buffer, packet, parent)
-  local index = 0
-
-  -- Frame Start: 1 Byte Unsigned Fixed Width Integer Static
-  index, frame_start = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_start.dissect(buffer, index, packet, parent)
-
-  -- Frame Header: Struct of 2 fields
-  index, frame_header = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_header.dissect(buffer, index, packet, parent)
-
-  -- Dependency element: Length
-  local length = buffer(index - 4, 4):uint()
-
-  -- Runtime Size Of: Payload
-  index, payload = ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect(buffer, index, packet, parent, length)
-
-  -- Frame End: 1 Byte Unsigned Fixed Width Integer Static
-  index, frame_end = ice_icedataservices_brazilbmf_ctf_v2024_10_09.frame_end.dissect(buffer, index, packet, parent)
-
-  return index
 end
 
 
@@ -3085,7 +3139,7 @@ local tcp_table = DissectorTable.get("tcp.port")
 tcp_table:add_for_decode_as(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09)
 
 -----------------------------------------------------------------------
--- Ctf Lines
+-- Text Lines
 -----------------------------------------------------------------------
 
 -- Ice Replay File 2.0.0: A day of one source's payloads as text: a header line naming the day and the layout's version, then one data line per payload
@@ -3101,10 +3155,9 @@ omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.fields.lines_footer_end 
 omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.fields.lines_line = ProtoField.new("Line", "ice.icedataservices.brazilbmf.ctf.v2024.10.09.linesline", ftypes.STRING)
 
 -- Ice Replay File Expert Info
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_kind = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownkind", "Line of no record kind the line layout names", expert.group.UNDECODED, expert.severity.WARN)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_field = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownfield", "Line field the record does not name", expert.group.UNDECODED, expert.severity.NOTE)
-ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.untimed = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.untimed", "Payload line without its time token: its frame time is the header's day", expert.group.SEQUENCE, expert.severity.NOTE)
-omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts = { ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_kind, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_field, ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.untimed }
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.unknown_kind = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownkind", "Line of no record kind the line layout names", expert.group.UNDECODED, expert.severity.WARN)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.unknown_field = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.unknownfield", "Line field the record does not name", expert.group.UNDECODED, expert.severity.NOTE)
+omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.untimed = ProtoExpert.new("ice.icedataservices.brazilbmf.ctf.v2024.10.09.untimed", "Payload line without its time token: its frame time is the header's day", expert.group.SEQUENCE, expert.severity.NOTE)
 
 -- Year, month and day of a date field's value, where its Format places them; nil when it is no such date
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_day = function(value, day)
@@ -3123,7 +3176,7 @@ end
 -- Dissect a line of name=value fields: "|" between fields, "=" between name and value; a field its record does not name is flagged
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_named = function(buffer, text, offset, packet, parent, record)
   parent = tree.add(parent, record.field, buffer(), record.kind)
-  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs(text, offset + 1, "|", "=")) do
+  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_pairs(text, offset + 1, "|", "=")) do
     local range = buffer(pair.offset, pair.length)
     local named = pair.name and record.fields[pair.name]
     local marker = pair.name == nil and record.fields[range:string()]
@@ -3131,7 +3184,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_named = function(buffer, tex
       tree.add(parent, marker.field, range, range:string())
     elseif not named then
       local item = tree.add(parent, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.fields.lines_line, range, range:string())
-      item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_field, "Not a field of "..record.name..": "..range:string())
+      item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.unknown_field, "Not a field of "..record.name..": "..range:string())
     else
       local value = text:sub(pair.value + 1, pair.value + pair.size)
       local shown = value
@@ -3168,7 +3221,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_data_record = { name = "Data
 ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_data_record.dissect = function(buffer, text, offset, packet, parent, record)
   parent = tree.add(parent, record.field, buffer(), record.kind)
   if ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_time(text) == nil then
-    parent:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.untimed, "No ACTIVITY.DATETIME (16): the frame's time is the header's day")
+    parent:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.untimed, "No ACTIVITY.DATETIME (16): the frame's time is the header's day")
   end
   return ice_icedataservices_brazilbmf_ctf_v2024_10_09.payload.dissect(buffer, offset, packet, parent, buffer:len() - offset)
 end
@@ -3195,7 +3248,7 @@ function omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.dissector(buffe
   local record = ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_records[kind]
   if record == nil then
     local item = tree.add(protocol, omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.fields.lines_line, buffer(), text)
-    item:add_proto_expert_info(ice_icedataservices_brazilbmf_ctf_v2024_10_09.experts.unknown_kind, "No record is of kind "..kind)
+    item:add_proto_expert_info(omi_ice_icedataservices_brazilbmf_ctf_v2024_10_09_lines.experts.unknown_kind, "No record is of kind "..kind)
     packet.cols.info:append(kind.." ")
   else
     record.dissect(buffer, text, offset, packet, protocol, record)
@@ -3205,7 +3258,7 @@ end
 
 
 -----------------------------------------------------------------------
--- Ctf Lines Reader
+-- Text Lines Reader
 -----------------------------------------------------------------------
 
 -- Exported PDU tags a line is written behind: the dissector name omi.ice.icedataservices.brazilbmf.ctf.v2024.10.09.lines, then the end of the tags
@@ -3218,7 +3271,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_opens = function(line)
   end
   local named = {}
   local count = 0
-  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs(line, 3, "|", "=")) do
+  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_pairs(line, 3, "|", "=")) do
     if pair.name == nil or named[pair.name] ~= nil then
       return false
     end
@@ -3236,7 +3289,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_midnight = function(line)
   if line:sub(1, 2) ~= "H|" then
     return nil
   end
-  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_pairs(line, 3, "|", "=")) do
+  for _, pair in ipairs(ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_pairs(line, 3, "|", "=")) do
     if pair.name == "Date" then
       local year, month, day = ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_day(line:sub(pair.value + 1, pair.value + pair.size), { year = 1, month = 5, day = 7, length = 8 })
       if year == nil then
@@ -3274,7 +3327,7 @@ ice_icedataservices_brazilbmf_ctf_v2024_10_09.lines_time = function(line)
   if stop == nil then
     stop = #line + 1
   end
-  return (ice_icedataservices_brazilbmf_ctf_v2024_10_09.ctf_instant(line:sub(first, stop - 1), 0))
+  return (ice_icedataservices_brazilbmf_ctf_v2024_10_09.text_instant(line:sub(first, stop - 1), 0))
 end
 
 -- Read the next line into a frame behind the exported PDU tags: its time a payload line's ACTIVITY.DATETIME (16), else the header's day; false at the end of the file
