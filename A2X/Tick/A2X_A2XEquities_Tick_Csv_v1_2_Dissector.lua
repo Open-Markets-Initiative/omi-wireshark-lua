@@ -151,8 +151,8 @@ a2x_a2xequities_tick_csv_v1_2.name = {}
 
 -- name ends at a tab
 a2x_a2xequities_tick_csv_v1_2.name.delimiter = "\009"
--- name is text in Ascii
-a2x_a2xequities_tick_csv_v1_2.name.encoding = ENC_ASCII
+-- name is text in Utf8
+a2x_a2xequities_tick_csv_v1_2.name.encoding = ENC_UTF_8
 
 -- Display: name
 a2x_a2xequities_tick_csv_v1_2.name.display = function(value)
@@ -170,7 +170,7 @@ a2x_a2xequities_tick_csv_v1_2.name.dissect = function(buffer, offset, packet, pa
   end
   local text = string.sub(a2x_a2xequities_tick_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_tick_csv_v1_2.fields.name, buffer(offset, length), text, a2x_a2xequities_tick_csv_v1_2.name.display(text))
   end
   return index

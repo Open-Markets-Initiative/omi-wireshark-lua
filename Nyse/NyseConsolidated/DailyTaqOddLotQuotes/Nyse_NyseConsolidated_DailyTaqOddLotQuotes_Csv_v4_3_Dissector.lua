@@ -515,7 +515,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.time = {}
 
 -- Time ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.time.delimiter = "|"
--- Time is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Time is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.time.fraction = 9
 -- Time's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.time.zone = nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.zones["America/New_York"]
@@ -556,8 +556,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange = {}
 
 -- Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.delimiter = "|"
--- Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.encoding = ENC_ASCII
+-- Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.encoding = ENC_UTF_8
 
 -- Display: Exchange
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.labels = {
@@ -601,7 +601,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.dissect = function(
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.exchange.display(text))
   end
   return index
@@ -612,8 +612,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.display = function(value)
@@ -631,7 +631,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.dissect = function(bu
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.symbol.display(text))
   end
   return index
@@ -674,7 +674,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.participant_timestamp = {}
 
 -- Participant Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.participant_timestamp.delimiter = "|"
--- Participant Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Participant Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.participant_timestamp.fraction = 9
 -- Participant Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.participant_timestamp.zone = nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.zones["America/New_York"]
@@ -715,7 +715,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.finra_adf_timestamp = {}
 
 -- Finra Adf Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.finra_adf_timestamp.delimiter = "|"
--- Finra Adf Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Finra Adf Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.finra_adf_timestamp.fraction = 9
 -- Finra Adf Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.finra_adf_timestamp.zone = nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.zones["America/New_York"]
@@ -763,8 +763,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote = {}
 
 -- Source Of Quote ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.delimiter = "|"
--- Source Of Quote is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.encoding = ENC_ASCII
+-- Source Of Quote is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.encoding = ENC_UTF_8
 
 -- Display: Source Of Quote
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.labels = {
@@ -787,7 +787,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.dissect = fu
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.source_of_quote, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.source_of_quote.display(text))
   end
   return index
@@ -798,8 +798,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator = {}
 
 -- Bolo Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.delimiter = "|"
--- Bolo Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.encoding = ENC_ASCII
+-- Bolo Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.encoding = ENC_UTF_8
 
 -- Display: Bolo Indicator
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.display = function(value)
@@ -817,7 +817,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.dissect = fun
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.bolo_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.bolo_indicator.display(text))
   end
   return index
@@ -828,8 +828,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes =
 
 -- Clear Prior Odd Lot Quotes ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.delimiter = "|"
--- Clear Prior Odd Lot Quotes is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.encoding = ENC_ASCII
+-- Clear Prior Odd Lot Quotes is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.encoding = ENC_UTF_8
 
 -- Display: Clear Prior Odd Lot Quotes
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.labels = {
@@ -861,7 +861,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.d
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.clear_prior_odd_lot_quotes, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.clear_prior_odd_lot_quotes.display(text))
   end
   return index
@@ -872,8 +872,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side = {}
 
 -- Side ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.delimiter = "|"
--- Side is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.encoding = ENC_ASCII
+-- Side is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.encoding = ENC_UTF_8
 
 -- Display: Side
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.labels = {
@@ -896,7 +896,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.dissect = function(buff
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.side, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.side.display(text))
   end
   return index
@@ -972,8 +972,8 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_i
 
 -- Odd Lot Finra Market Maker Id ends at "|"
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_id.delimiter = "|"
--- Odd Lot Finra Market Maker Id is text in Ascii
-nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_id.encoding = ENC_ASCII
+-- Odd Lot Finra Market Maker Id is text in Utf8
+nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_id.encoding = ENC_UTF_8
 
 -- Display: Odd Lot Finra Market Maker Id
 nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_id.display = function(value)
@@ -991,7 +991,7 @@ nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_i
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.fields.odd_lot_finra_market_maker_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqoddlotquotes_csv_v4_3.odd_lot_finra_market_maker_id.display(text))
   end
   return index

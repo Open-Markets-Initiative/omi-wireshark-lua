@@ -554,7 +554,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.time = {}
 
 -- Time ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.time.delimiter = "|"
--- Time is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Time is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.time.fraction = 9
 -- Time's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.time.zone = nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.zones["America/New_York"]
@@ -595,8 +595,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange = {}
 
 -- Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.delimiter = "|"
--- Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.encoding = ENC_ASCII
+-- Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.encoding = ENC_UTF_8
 
 -- Display: Exchange
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.labels = {
@@ -640,7 +640,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.dissect = function(buffer, 
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.exchange.display(text))
   end
   return index
@@ -651,8 +651,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.display = function(value)
@@ -670,7 +670,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.dissect = function(buffer, of
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.symbol.display(text))
   end
   return index
@@ -811,8 +811,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition = {}
 
 -- Quote Condition ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.delimiter = "|"
--- Quote Condition is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.encoding = ENC_ASCII
+-- Quote Condition is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.encoding = ENC_UTF_8
 
 -- Display: Quote Condition
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.labels = {
@@ -851,7 +851,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.dissect = function(b
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.quote_condition, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_condition.display(text))
   end
   return index
@@ -894,8 +894,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind = {}
 
 -- National Bbo Ind ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.delimiter = "|"
--- National Bbo Ind is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.encoding = ENC_ASCII
+-- National Bbo Ind is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.encoding = ENC_UTF_8
 
 -- Display: National Bbo Ind
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.labels = {
@@ -945,7 +945,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.dissect = function(
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.national_bbo_ind, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.national_bbo_ind.display(text))
   end
   return index
@@ -956,8 +956,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator = {}
 
 -- Finra Bbo Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.delimiter = "|"
--- Finra Bbo Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.encoding = ENC_ASCII
+-- Finra Bbo Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.encoding = ENC_UTF_8
 
 -- Display: Finra Bbo Indicator
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.labels = {
@@ -988,7 +988,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.dissect = functi
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.finra_bbo_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_bbo_indicator.display(text))
   end
   return index
@@ -1045,8 +1045,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction = {}
 
 -- Quote Cancel Correction ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.delimiter = "|"
--- Quote Cancel Correction is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.encoding = ENC_ASCII
+-- Quote Cancel Correction is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.encoding = ENC_UTF_8
 
 -- Display: Quote Cancel Correction
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.labels = {
@@ -1076,7 +1076,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.dissect = fu
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.quote_cancel_correction, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.quote_cancel_correction.display(text))
   end
   return index
@@ -1087,8 +1087,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote = {}
 
 -- Source Of Quote ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.delimiter = "|"
--- Source Of Quote is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.encoding = ENC_ASCII
+-- Source Of Quote is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.encoding = ENC_UTF_8
 
 -- Display: Source Of Quote
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.labels = {
@@ -1111,7 +1111,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.dissect = function(b
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.source_of_quote, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.source_of_quote.display(text))
   end
   return index
@@ -1122,8 +1122,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition = {}
 
 -- Best Bid Quote Condition ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.delimiter = "|"
--- Best Bid Quote Condition is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.encoding = ENC_ASCII
+-- Best Bid Quote Condition is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.encoding = ENC_UTF_8
 
 -- Display: Best Bid Quote Condition
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.labels = {
@@ -1169,7 +1169,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.dissect = f
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_bid_quote_condition, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_quote_condition.display(text))
   end
   return index
@@ -1180,8 +1180,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange = {}
 
 -- Best Bid Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.delimiter = "|"
--- Best Bid Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.encoding = ENC_ASCII
+-- Best Bid Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.encoding = ENC_UTF_8
 
 -- Display: Best Bid Exchange
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.labels = {
@@ -1232,7 +1232,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.dissect = function
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_bid_exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_exchange.display(text))
   end
   return index
@@ -1308,8 +1308,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id = {}
 
 -- Best Bid Finra Market Maker Id ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.delimiter = "|"
--- Best Bid Finra Market Maker Id is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.encoding = ENC_ASCII
+-- Best Bid Finra Market Maker Id is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.encoding = ENC_UTF_8
 
 -- Display: Best Bid Finra Market Maker Id
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.display = function(value)
@@ -1334,7 +1334,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.disse
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_bid_finra_market_maker_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_bid_finra_market_maker_id.display(text))
   end
   return index
@@ -1345,8 +1345,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition = {}
 
 -- Best Offer Quote Condition ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.delimiter = "|"
--- Best Offer Quote Condition is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.encoding = ENC_ASCII
+-- Best Offer Quote Condition is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.encoding = ENC_UTF_8
 
 -- Display: Best Offer Quote Condition
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.labels = {
@@ -1392,7 +1392,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.dissect =
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_offer_quote_condition, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_quote_condition.display(text))
   end
   return index
@@ -1403,8 +1403,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange = {}
 
 -- Best Offer Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.delimiter = "|"
--- Best Offer Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.encoding = ENC_ASCII
+-- Best Offer Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.encoding = ENC_UTF_8
 
 -- Display: Best Offer Exchange
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.labels = {
@@ -1455,7 +1455,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.dissect = functi
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_offer_exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_exchange.display(text))
   end
   return index
@@ -1531,8 +1531,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id = {
 
 -- Best Offer Finra Market Maker Id ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.delimiter = "|"
--- Best Offer Finra Market Maker Id is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.encoding = ENC_ASCII
+-- Best Offer Finra Market Maker Id is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.encoding = ENC_UTF_8
 
 -- Display: Best Offer Finra Market Maker Id
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.display = function(value)
@@ -1557,7 +1557,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.dis
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.best_offer_finra_market_maker_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.best_offer_finra_market_maker_id.display(text))
   end
   return index
@@ -1568,8 +1568,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator = {}
 
 -- Luld Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.delimiter = "|"
--- Luld Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.encoding = ENC_ASCII
+-- Luld Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.encoding = ENC_UTF_8
 
 -- Display: Luld Indicator
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.labels = {
@@ -1600,7 +1600,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.dissect = function(bu
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.luld_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_indicator.display(text))
   end
   return index
@@ -1611,8 +1611,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator = {}
 
 -- Luld Nbbo Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.delimiter = "|"
--- Luld Nbbo Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.encoding = ENC_ASCII
+-- Luld Nbbo Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.encoding = ENC_UTF_8
 
 -- Display: Luld Nbbo Indicator
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.labels = {
@@ -1649,7 +1649,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.dissect = functi
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.luld_nbbo_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.luld_nbbo_indicator.display(text))
   end
   return index
@@ -1660,8 +1660,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier = {
 
 -- Sip Generated Message Identifier ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.delimiter = "|"
--- Sip Generated Message Identifier is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.encoding = ENC_ASCII
+-- Sip Generated Message Identifier is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.encoding = ENC_UTF_8
 
 -- Display: Sip Generated Message Identifier
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.labels = {
@@ -1691,7 +1691,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.dis
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.sip_generated_message_identifier, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.sip_generated_message_identifier.display(text))
   end
   return index
@@ -1702,7 +1702,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.participant_timestamp = {}
 
 -- Participant Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.participant_timestamp.delimiter = "|"
--- Participant Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Participant Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.participant_timestamp.fraction = 9
 -- Participant Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.participant_timestamp.zone = nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.zones["America/New_York"]
@@ -1743,7 +1743,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_adf_timestamp = {}
 
 -- Finra Adf Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_adf_timestamp.delimiter = "|"
--- Finra Adf Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Finra Adf Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_adf_timestamp.fraction = 9
 -- Finra Adf Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.finra_adf_timestamp.zone = nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.zones["America/New_York"]
@@ -1791,8 +1791,8 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator = {}
 
 -- Security Status Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.delimiter = "|"
--- Security Status Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.encoding = ENC_ASCII
+-- Security Status Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.encoding = ENC_UTF_8
 
 -- Display: Security Status Indicator
 nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.labels = {
@@ -1856,7 +1856,7 @@ nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.dissect = 
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.fields.security_status_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqnbbo_csv_v4_3.security_status_indicator.display(text))
   end
   return index

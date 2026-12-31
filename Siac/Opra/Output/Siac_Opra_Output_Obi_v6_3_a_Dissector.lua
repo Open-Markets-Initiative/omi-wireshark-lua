@@ -138,7 +138,7 @@ omi_siac_opra_output_obi_v6_3_a.fields.equity_and_index_end_of_day_summary_messa
 omi_siac_opra_output_obi_v6_3_a.fields.equity_and_index_last_sale_message = ProtoField.new("Equity And Index Last Sale Message", "siac.opra.output.obi.v6.3.a.equityandindexlastsalemessage", ftypes.STRING)
 omi_siac_opra_output_obi_v6_3_a.fields.long_equity_and_index_quote_message = ProtoField.new("Long Equity And Index Quote Message", "siac.opra.output.obi.v6.3.a.longequityandindexquotemessage", ftypes.STRING, nil, nil, nil, "Long Equity and Index Quote Message. Dispatches by Category Message Type prefix 'k' (high byte); low byte enumerated per Long Equity and Index Quote Message Type values.")
 omi_siac_opra_output_obi_v6_3_a.fields.open_interest_message = ProtoField.new("Open Interest Message", "siac.opra.output.obi.v6.3.a.openinterestmessage", ftypes.STRING, nil, nil, nil, "Open Interest Message. Dispatches on Category Message Type 'd ' (d + space).")
-omi_siac_opra_output_obi_v6_3_a.fields.series_mapping_message = ProtoField.new("Series Mapping Message", "siac.opra.output.obi.v6.3.a.seriesmappingmessage", ftypes.STRING, nil, nil, nil, "Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'R ' (R + space).")
+omi_siac_opra_output_obi_v6_3_a.fields.series_mapping_message = ProtoField.new("Series Mapping Message", "siac.opra.output.obi.v6.3.a.seriesmappingmessage", ftypes.STRING, nil, nil, nil, "Series Mapping Message. Used to report mapping information for each option series to the output line it is assigned for the current OPRA session. Dispatches on Category Message Type 'RA' (R + A).")
 omi_siac_opra_output_obi_v6_3_a.fields.short_equity_and_index_quote_message = ProtoField.new("Short Equity And Index Quote Message", "siac.opra.output.obi.v6.3.a.shortequityandindexquotemessage", ftypes.STRING, nil, nil, nil, "Short Equity and Index Quote Message. Dispatches by Category Message Type prefix 'q' (high byte); low byte enumerated per Short Equity and Index Quote Message Type values.")
 omi_siac_opra_output_obi_v6_3_a.fields.underlying_value_bid_and_offer_message = ProtoField.new("Underlying Value Bid And Offer Message", "siac.opra.output.obi.v6.3.a.underlyingvaluebidandoffermessage", ftypes.STRING)
 omi_siac_opra_output_obi_v6_3_a.fields.underlying_value_last_sale_message = ProtoField.new("Underlying Value Last Sale Message", "siac.opra.output.obi.v6.3.a.underlyingvaluelastsalemessage", ftypes.STRING)
@@ -2313,12 +2313,12 @@ siac_opra_output_obi_v6_3_a.series_mapping_message_type.size = 1
 siac_opra_output_obi_v6_3_a.series_mapping_message_type.parse = TvbRange.string
 
 -- Display: Series Mapping Message Type
-siac_opra_output_obi_v6_3_a.series_mapping_message_type.display = function(value)
-  if value == " " then
-    return "Series Mapping Message Type: Series Mapping (<whitespace>)"
-  end
+siac_opra_output_obi_v6_3_a.series_mapping_message_type.labels = {
+  ["A"] = "Series Mapping Message Type: Series Mapping (A)",
+}
 
-  return "Series Mapping Message Type: Unknown("..value..")"
+siac_opra_output_obi_v6_3_a.series_mapping_message_type.display = function(value)
+  return siac_opra_output_obi_v6_3_a.series_mapping_message_type.labels[value] or "Series Mapping Message Type: Unknown("..value..")"
 end
 
 -- Dissect: Series Mapping Message Type
@@ -3994,7 +3994,7 @@ end
 -----------------------------------------------------------------------
 -- Series Mapping Message: Series Mapping Message. Used to report mapping information for each
 -- option series to the output line it is assigned for the current OPRA session. Dispatches on
--- Category Message Type 'R ' (R + space).
+-- Category Message Type 'RA' (R + A).
 
 siac_opra_output_obi_v6_3_a.series_mapping_message = {}
 
@@ -4078,7 +4078,7 @@ siac_opra_output_obi_v6_3_a.series_mapping_message_payload = {}
 
 -- Dispatch: Series Mapping Message Payload
 siac_opra_output_obi_v6_3_a.series_mapping_message_payload.dispatch = {
-  [" "] = siac_opra_output_obi_v6_3_a.series_mapping_message.dissect,
+  ["A"] = siac_opra_output_obi_v6_3_a.series_mapping_message.dissect,
 }
 
 -- Dissect: Series Mapping Message Payload

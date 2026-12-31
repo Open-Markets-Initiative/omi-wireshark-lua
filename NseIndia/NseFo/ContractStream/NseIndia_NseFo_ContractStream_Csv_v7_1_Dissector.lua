@@ -248,7 +248,7 @@ nseindia_nsefo_contractstream_csv_v7_1.date = {}
 nseindia_nsefo_contractstream_csv_v7_1.date.delimiter = ","
 -- Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsefo_contractstream_csv_v7_1.date.digits = 9
-nseindia_nsefo_contractstream_csv_v7_1.date.signed = true
+nseindia_nsefo_contractstream_csv_v7_1.date.signed = false
 nseindia_nsefo_contractstream_csv_v7_1.date.zone = nseindia_nsefo_contractstream_csv_v7_1.zones["Asia/Kolkata"]
 
 -- Display: Date
@@ -326,8 +326,8 @@ nseindia_nsefo_contractstream_csv_v7_1.message_type = {}
 
 -- Message Type ends at ","
 nseindia_nsefo_contractstream_csv_v7_1.message_type.delimiter = ","
--- Message Type is text in Ascii
-nseindia_nsefo_contractstream_csv_v7_1.message_type.encoding = ENC_ASCII
+-- Message Type is text in Utf8
+nseindia_nsefo_contractstream_csv_v7_1.message_type.encoding = ENC_UTF_8
 
 -- Display: Message Type
 nseindia_nsefo_contractstream_csv_v7_1.message_type.display = function(value)
@@ -345,7 +345,7 @@ nseindia_nsefo_contractstream_csv_v7_1.message_type.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsefo_contractstream_csv_v7_1.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractstream_csv_v7_1.fields.message_type, buffer(offset, length), text, nseindia_nsefo_contractstream_csv_v7_1.message_type.display(text))
   end
   return index
@@ -420,8 +420,8 @@ nseindia_nsefo_contractstream_csv_v7_1.instrument = {}
 
 -- Instrument ends at ","
 nseindia_nsefo_contractstream_csv_v7_1.instrument.delimiter = ","
--- Instrument is text in Ascii
-nseindia_nsefo_contractstream_csv_v7_1.instrument.encoding = ENC_ASCII
+-- Instrument is text in Utf8
+nseindia_nsefo_contractstream_csv_v7_1.instrument.encoding = ENC_UTF_8
 
 -- Display: Instrument
 nseindia_nsefo_contractstream_csv_v7_1.instrument.display = function(value)
@@ -439,7 +439,7 @@ nseindia_nsefo_contractstream_csv_v7_1.instrument.dissect = function(buffer, off
   end
   local text = string.sub(nseindia_nsefo_contractstream_csv_v7_1.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractstream_csv_v7_1.fields.instrument, buffer(offset, length), text, nseindia_nsefo_contractstream_csv_v7_1.instrument.display(text))
   end
   return index
@@ -450,8 +450,8 @@ nseindia_nsefo_contractstream_csv_v7_1.symbol = {}
 
 -- Symbol ends at ","
 nseindia_nsefo_contractstream_csv_v7_1.symbol.delimiter = ","
--- Symbol is text in Ascii
-nseindia_nsefo_contractstream_csv_v7_1.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nseindia_nsefo_contractstream_csv_v7_1.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nseindia_nsefo_contractstream_csv_v7_1.symbol.display = function(value)
@@ -469,7 +469,7 @@ nseindia_nsefo_contractstream_csv_v7_1.symbol.dissect = function(buffer, offset,
   end
   local text = string.sub(nseindia_nsefo_contractstream_csv_v7_1.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractstream_csv_v7_1.fields.symbol, buffer(offset, length), text, nseindia_nsefo_contractstream_csv_v7_1.symbol.display(text))
   end
   return index
@@ -482,7 +482,7 @@ nseindia_nsefo_contractstream_csv_v7_1.expiry_date = {}
 nseindia_nsefo_contractstream_csv_v7_1.expiry_date.delimiter = ","
 -- Expiry Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsefo_contractstream_csv_v7_1.expiry_date.digits = 9
-nseindia_nsefo_contractstream_csv_v7_1.expiry_date.signed = true
+nseindia_nsefo_contractstream_csv_v7_1.expiry_date.signed = false
 nseindia_nsefo_contractstream_csv_v7_1.expiry_date.zone = nseindia_nsefo_contractstream_csv_v7_1.zones["Asia/Kolkata"]
 
 -- Display: Expiry Date
@@ -560,8 +560,8 @@ nseindia_nsefo_contractstream_csv_v7_1.option_type = {}
 
 -- Option Type ends at ","
 nseindia_nsefo_contractstream_csv_v7_1.option_type.delimiter = ","
--- Option Type is text in Ascii
-nseindia_nsefo_contractstream_csv_v7_1.option_type.encoding = ENC_ASCII
+-- Option Type is text in Utf8
+nseindia_nsefo_contractstream_csv_v7_1.option_type.encoding = ENC_UTF_8
 
 -- Display: Option Type
 nseindia_nsefo_contractstream_csv_v7_1.option_type.labels = {
@@ -585,7 +585,7 @@ nseindia_nsefo_contractstream_csv_v7_1.option_type.dissect = function(buffer, of
   end
   local text = string.sub(nseindia_nsefo_contractstream_csv_v7_1.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractstream_csv_v7_1.fields.option_type, buffer(offset, length), text, nseindia_nsefo_contractstream_csv_v7_1.option_type.display(text))
   end
   return index

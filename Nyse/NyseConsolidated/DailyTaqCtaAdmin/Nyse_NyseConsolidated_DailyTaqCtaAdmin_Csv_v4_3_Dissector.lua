@@ -527,7 +527,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.timestamp = {}
 
 -- Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.timestamp.delimiter = "|"
--- Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.timestamp.fraction = 9
 -- Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.timestamp.zone = nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.zones["America/New_York"]
@@ -568,8 +568,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.display = function(value)
@@ -594,7 +594,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.dissect = function(buffer
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.symbol.display(text))
   end
   return index
@@ -605,8 +605,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category = {}
 
 -- Message Category ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.delimiter = "|"
--- Message Category is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.encoding = ENC_ASCII
+-- Message Category is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.encoding = ENC_UTF_8
 
 -- Display: Message Category
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.labels = {
@@ -629,7 +629,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.dissect = funct
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.message_category, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_category.display(text))
   end
   return index
@@ -640,8 +640,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type = {}
 
 -- Message Type ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.delimiter = "|"
--- Message Type is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.encoding = ENC_ASCII
+-- Message Type is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.encoding = ENC_UTF_8
 
 -- Display: Message Type
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.labels = {
@@ -665,7 +665,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.dissect = function(
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.message_type, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_type.display(text))
   end
   return index
@@ -708,8 +708,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier = {}
 
 -- Participant Identifier ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.delimiter = "|"
--- Participant Identifier is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.encoding = ENC_ASCII
+-- Participant Identifier is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.encoding = ENC_UTF_8
 
 -- Display: Participant Identifier
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.labels = {
@@ -753,7 +753,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.dissect =
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.participant_identifier, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_identifier.display(text))
   end
   return index
@@ -764,7 +764,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_timestamp = {}
 
 -- Participant Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_timestamp.delimiter = "|"
--- Participant Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Participant Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_timestamp.fraction = 9
 -- Participant Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.participant_timestamp.zone = nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.zones["America/New_York"]
@@ -805,8 +805,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status = {}
 
 -- Financial Status ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.delimiter = "|"
--- Financial Status is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.encoding = ENC_ASCII
+-- Financial Status is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.encoding = ENC_UTF_8
 
 -- Display: Financial Status
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.labels = {
@@ -845,7 +845,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.dissect = funct
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.financial_status, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.financial_status.display(text))
   end
   return index
@@ -856,8 +856,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator = {}
 
 -- Currency Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.delimiter = "|"
--- Currency Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.encoding = ENC_ASCII
+-- Currency Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.encoding = ENC_UTF_8
 
 -- Display: Currency Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.display = function(value)
@@ -882,7 +882,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.dissect = fun
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.currency_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.currency_indicator.display(text))
   end
   return index
@@ -893,8 +893,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status = {}
 
 -- Security Status ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.delimiter = "|"
--- Security Status is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.encoding = ENC_ASCII
+-- Security Status is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.encoding = ENC_UTF_8
 
 -- Display: Security Status
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.labels = {
@@ -935,7 +935,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.dissect = functi
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.security_status, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.security_status.display(text))
   end
   return index
@@ -946,8 +946,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason = {}
 
 -- Halt Reason ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.delimiter = "|"
--- Halt Reason is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.encoding = ENC_ASCII
+-- Halt Reason is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.encoding = ENC_UTF_8
 
 -- Display: Halt Reason
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.labels = {
@@ -992,7 +992,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.dissect = function(b
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.halt_reason, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.halt_reason.display(text))
   end
   return index
@@ -1003,8 +1003,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator = {}
 
 -- Related Security Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.delimiter = "|"
--- Related Security Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.encoding = ENC_ASCII
+-- Related Security Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.encoding = ENC_UTF_8
 
 -- Display: Related Security Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.display = function(value)
@@ -1029,7 +1029,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.disse
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.related_security_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.related_security_indicator.display(text))
   end
   return index
@@ -1040,8 +1040,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator = {}
 
 -- Common Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.delimiter = "|"
--- Common Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.encoding = ENC_ASCII
+-- Common Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.encoding = ENC_UTF_8
 
 -- Display: Common Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.display = function(value)
@@ -1066,7 +1066,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.dissect = funct
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.common_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.common_indicator.display(text))
   end
   return index
@@ -1117,8 +1117,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator = {}
 
 -- Status Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.delimiter = "|"
--- Status Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.encoding = ENC_ASCII
+-- Status Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.encoding = ENC_UTF_8
 
 -- Display: Status Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.display = function(value)
@@ -1143,7 +1143,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.dissect = funct
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.status_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.status_indicator.display(text))
   end
   return index
@@ -1312,8 +1312,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator
 
 -- Short Sale Restriction Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator.delimiter = "|"
--- Short Sale Restriction Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator.encoding = ENC_ASCII
+-- Short Sale Restriction Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator.encoding = ENC_UTF_8
 
 -- Display: Short Sale Restriction Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator.labels = {
@@ -1345,7 +1345,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.short_sale_restriction_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.short_sale_restriction_indicator.display(text))
   end
   return index
@@ -1356,8 +1356,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator = 
 
 -- Limit Up Limit Down Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.delimiter = "|"
--- Limit Up Limit Down Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.encoding = ENC_ASCII
+-- Limit Up Limit Down Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.encoding = ENC_UTF_8
 
 -- Display: Limit Up Limit Down Indicator
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.labels = {
@@ -1395,7 +1395,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.di
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.limit_up_limit_down_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.limit_up_limit_down_indicator.display(text))
   end
   return index
@@ -1526,8 +1526,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_stat
 
 -- Market Wide Circuit Breaker Status ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_status.delimiter = "|"
--- Market Wide Circuit Breaker Status is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_status.encoding = ENC_ASCII
+-- Market Wide Circuit Breaker Status is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_status.encoding = ENC_UTF_8
 
 -- Display: Market Wide Circuit Breaker Status
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_status.display = function(value)
@@ -1552,7 +1552,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_stat
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.market_wide_circuit_breaker_status, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.market_wide_circuit_breaker_status.display(text))
   end
   return index
@@ -1563,8 +1563,8 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text = {}
 
 -- Message Text ends at "|"
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.delimiter = "|"
--- Message Text is text in Ascii
-nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.encoding = ENC_ASCII
+-- Message Text is text in Utf8
+nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.encoding = ENC_UTF_8
 
 -- Display: Message Text
 nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.display = function(value)
@@ -1589,7 +1589,7 @@ nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.dissect = function(
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.fields.message_text, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqctaadmin_csv_v4_3.message_text.display(text))
   end
   return index

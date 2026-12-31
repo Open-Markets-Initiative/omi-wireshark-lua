@@ -547,7 +547,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.timestamp = {}
 
 -- Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.timestamp.delimiter = "|"
--- Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.timestamp.fraction = 9
 -- Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.timestamp.zone = nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.zones["America/New_York"]
@@ -588,8 +588,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.display = function(value)
@@ -614,7 +614,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.dissect = function(buffer
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.symbol.display(text))
   end
   return index
@@ -625,8 +625,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category = {}
 
 -- Message Category ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.delimiter = "|"
--- Message Category is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.encoding = ENC_ASCII
+-- Message Category is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.encoding = ENC_UTF_8
 
 -- Display: Message Category
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.labels = {
@@ -648,7 +648,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.dissect = funct
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.message_category, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_category.display(text))
   end
   return index
@@ -659,8 +659,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type = {}
 
 -- Message Type ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.delimiter = "|"
--- Message Type is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.encoding = ENC_ASCII
+-- Message Type is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.encoding = ENC_UTF_8
 
 -- Display: Message Type
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.labels = {
@@ -689,7 +689,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.dissect = function(
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.message_type, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_type.display(text))
   end
   return index
@@ -732,8 +732,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id = {}
 
 -- Market Center Originator Id ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.delimiter = "|"
--- Market Center Originator Id is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.encoding = ENC_ASCII
+-- Market Center Originator Id is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.encoding = ENC_UTF_8
 
 -- Display: Market Center Originator Id
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.labels = {
@@ -778,7 +778,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.diss
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.market_center_originator_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.market_center_originator_id.display(text))
   end
   return index
@@ -789,8 +789,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id 
 
 -- Sub Market Center Originator Id ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.delimiter = "|"
--- Sub Market Center Originator Id is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.encoding = ENC_ASCII
+-- Sub Market Center Originator Id is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.encoding = ENC_UTF_8
 
 -- Display: Sub Market Center Originator Id
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.labels = {
@@ -841,7 +841,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.sub_market_center_originator_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.sub_market_center_originator_id.display(text))
   end
   return index
@@ -852,7 +852,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.participant_timestamp = {}
 
 -- Participant Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.participant_timestamp.delimiter = "|"
--- Participant Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Participant Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.participant_timestamp.fraction = 9
 -- Participant Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.participant_timestamp.zone = nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.zones["America/New_York"]
@@ -900,8 +900,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status = {}
 
 -- Financial Status ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.delimiter = "|"
--- Financial Status is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.encoding = ENC_ASCII
+-- Financial Status is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.encoding = ENC_UTF_8
 
 -- Display: Financial Status
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.labels = {
@@ -938,7 +938,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.dissect = funct
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.financial_status, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.financial_status.display(text))
   end
   return index
@@ -949,8 +949,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator = 
 
 -- Short Sale Treshold Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.delimiter = "|"
--- Short Sale Treshold Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.encoding = ENC_ASCII
+-- Short Sale Treshold Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.encoding = ENC_UTF_8
 
 -- Display: Short Sale Treshold Indicator
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.labels = {
@@ -980,7 +980,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.di
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.short_sale_treshold_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.short_sale_treshold_indicator.display(text))
   end
   return index
@@ -1036,8 +1036,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code = {}
 
 -- Trading Action Code ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.delimiter = "|"
--- Trading Action Code is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.encoding = ENC_ASCII
+-- Trading Action Code is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.encoding = ENC_UTF_8
 
 -- Display: Trading Action Code
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.labels = {
@@ -1070,7 +1070,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.dissect = fu
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.trading_action_code, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_code.display(text))
   end
   return index
@@ -1120,7 +1120,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_timestamp = {}
 
 -- Trading Action Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_timestamp.delimiter = "|"
--- Trading Action Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Trading Action Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_timestamp.fraction = 9
 -- Trading Action Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_timestamp.zone = nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.zones["America/New_York"]
@@ -1168,8 +1168,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason = {}
 
 -- Trading Action Reason ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.delimiter = "|"
--- Trading Action Reason is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.encoding = ENC_ASCII
+-- Trading Action Reason is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.encoding = ENC_UTF_8
 
 -- Display: Trading Action Reason
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.labels = {
@@ -1237,7 +1237,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.dissect = 
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.trading_action_reason, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.trading_action_reason.display(text))
   end
   return index
@@ -1328,8 +1328,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator = {}
 
 -- Luld Price Band Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.delimiter = "|"
--- Luld Price Band Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.encoding = ENC_ASCII
+-- Luld Price Band Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.encoding = ENC_UTF_8
 
 -- Display: Luld Price Band Indicator
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.labels = {
@@ -1363,7 +1363,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.dissec
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.luld_price_band_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.luld_price_band_indicator.display(text))
   end
   return index
@@ -1539,8 +1539,8 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text = {}
 
 -- Message Text ends at "|"
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.delimiter = "|"
--- Message Text is text in Ascii
-nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.encoding = ENC_ASCII
+-- Message Text is text in Utf8
+nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.encoding = ENC_UTF_8
 
 -- Display: Message Text
 nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.display = function(value)
@@ -1565,7 +1565,7 @@ nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.dissect = function(
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.fields.message_text, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqutpadmin_csv_v4_3.message_text.display(text))
   end
   return index

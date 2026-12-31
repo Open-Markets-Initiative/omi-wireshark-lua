@@ -189,8 +189,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.description = {}
 
 -- description ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.description.delimiter = ","
--- description is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.description.encoding = ENC_ASCII
+-- description is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.description.encoding = ENC_UTF_8
 
 -- Display: description
 aquis_aquisstockexchange_securitycomma_csv_v3_2.description.display = function(value)
@@ -208,7 +208,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.description.dissect = function(b
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.description, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.description.display(text))
   end
   return index
@@ -219,8 +219,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker = {}
 
 -- ticker ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.delimiter = ","
--- ticker is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.encoding = ENC_ASCII
+-- ticker is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.encoding = ENC_UTF_8
 
 -- Display: ticker
 aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.display = function(value)
@@ -238,7 +238,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.dissect = function(buffer
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.ticker, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.ticker.display(text))
   end
   return index
@@ -249,8 +249,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.isin = {}
 
 -- isin ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.delimiter = ","
--- isin is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.encoding = ENC_ASCII
+-- isin is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.encoding = ENC_UTF_8
 
 -- Display: isin
 aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.display = function(value)
@@ -268,7 +268,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.dissect = function(buffer, 
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.isin, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.isin.display(text))
   end
   return index
@@ -279,8 +279,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.currency = {}
 
 -- currency ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.delimiter = ","
--- currency is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.encoding = ENC_ASCII
+-- currency is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.encoding = ENC_UTF_8
 
 -- Display: currency
 aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.display = function(value)
@@ -298,7 +298,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.dissect = function(buff
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.currency, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.currency.display(text))
   end
   return index
@@ -309,8 +309,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.mic = {}
 
 -- mic ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.delimiter = ","
--- mic is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.encoding = ENC_ASCII
+-- mic is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.encoding = ENC_UTF_8
 
 -- Display: mic
 aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.labels = {
@@ -337,7 +337,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.dissect = function(buffer, o
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.mic, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.mic.display(text))
   end
   return index
@@ -348,8 +348,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name = {}
 
 -- tick_name ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.delimiter = ","
--- tick_name is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.encoding = ENC_ASCII
+-- tick_name is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.encoding = ENC_UTF_8
 
 -- Display: tick_name
 aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.display = function(value)
@@ -367,7 +367,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.dissect = function(buf
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.tick_name, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.tick_name.display(text))
   end
   return index
@@ -378,8 +378,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.segment = {}
 
 -- segment ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.delimiter = ","
--- segment is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.encoding = ENC_ASCII
+-- segment is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.encoding = ENC_UTF_8
 
 -- Display: segment
 aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.labels = {
@@ -421,7 +421,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.dissect = function(buffe
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.segment, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.segment.display(text))
   end
   return index
@@ -432,8 +432,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type = {}
 
 -- instrument_type ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.delimiter = ","
--- instrument_type is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.encoding = ENC_ASCII
+-- instrument_type is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.encoding = ENC_UTF_8
 
 -- Display: instrument_type
 aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.labels = {
@@ -470,7 +470,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.dissect = functi
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.instrument_type, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.instrument_type.display(text))
   end
   return index
@@ -481,8 +481,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.board = {}
 
 -- board ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.board.delimiter = ","
--- board is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.board.encoding = ENC_ASCII
+-- board is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.board.encoding = ENC_UTF_8
 
 -- Display: board
 aquis_aquisstockexchange_securitycomma_csv_v3_2.board.labels = {
@@ -514,7 +514,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.board.dissect = function(buffer,
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.board, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.board.display(text))
   end
   return index
@@ -525,8 +525,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer = {}
 
 -- issuer ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.delimiter = ","
--- issuer is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.encoding = ENC_ASCII
+-- issuer is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.encoding = ENC_UTF_8
 
 -- Display: issuer
 aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.display = function(value)
@@ -544,7 +544,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.dissect = function(buffer
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.issuer, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.issuer.display(text))
   end
   return index
@@ -555,8 +555,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country = {}
 
 -- origin_country ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.delimiter = ","
--- origin_country is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.encoding = ENC_ASCII
+-- origin_country is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.encoding = ENC_UTF_8
 
 -- Display: origin_country
 aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.display = function(value)
@@ -574,7 +574,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.dissect = functio
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.origin_country, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.origin_country.display(text))
   end
   return index
@@ -649,8 +649,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers = {}
 
 -- market_makers ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.delimiter = ","
--- market_makers is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.encoding = ENC_ASCII
+-- market_makers is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.encoding = ENC_UTF_8
 
 -- Display: market_makers
 aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.display = function(value)
@@ -668,7 +668,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.dissect = function
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.market_makers, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.market_makers.display(text))
   end
   return index
@@ -862,8 +862,8 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases = {}
 
 -- quote_bases ends at ","
 aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.delimiter = ","
--- quote_bases is text in Ascii
-aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.encoding = ENC_ASCII
+-- quote_bases is text in Utf8
+aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.encoding = ENC_UTF_8
 
 -- Display: quote_bases
 aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.display = function(value)
@@ -881,7 +881,7 @@ aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.dissect = function(b
   end
   local text = string.sub(aquis_aquisstockexchange_securitycomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_securitycomma_csv_v3_2.fields.quote_bases, buffer(offset, length), text, aquis_aquisstockexchange_securitycomma_csv_v3_2.quote_bases.display(text))
   end
   return index

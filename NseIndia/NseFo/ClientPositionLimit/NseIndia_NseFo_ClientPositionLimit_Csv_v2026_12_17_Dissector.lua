@@ -109,8 +109,8 @@ nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol = {}
 
 -- SYMBOL ends at ","
 nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.delimiter = ","
--- SYMBOL is text in Ascii
-nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.encoding = ENC_ASCII
+-- SYMBOL is text in Utf8
+nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.encoding = ENC_UTF_8
 
 -- Display: SYMBOL
 nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.display = function(value)
@@ -128,7 +128,7 @@ nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.dissect = function(buf
   end
   local text = string.sub(nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.fields.symbol, buffer(offset, length), text, nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.symbol.display(text))
   end
   return index
@@ -171,8 +171,8 @@ nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange = {}
 
 -- EXCHANGE ends at ","
 nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.delimiter = ","
--- EXCHANGE is text in Ascii
-nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.encoding = ENC_ASCII
+-- EXCHANGE is text in Utf8
+nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.encoding = ENC_UTF_8
 
 -- Display: EXCHANGE
 nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.labels = {
@@ -196,7 +196,7 @@ nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.dissect = function(b
   end
   local text = string.sub(nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.fields.exchange, buffer(offset, length), text, nseindia_nsefo_clientpositionlimit_csv_v2026_12_17.exchange.display(text))
   end
   return index

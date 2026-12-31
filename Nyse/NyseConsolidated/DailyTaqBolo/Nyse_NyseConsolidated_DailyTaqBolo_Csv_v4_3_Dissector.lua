@@ -514,7 +514,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.time = {}
 
 -- Time ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.time.delimiter = "|"
--- Time is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Time is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.time.fraction = 9
 -- Time's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.time.zone = nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.zones["America/New_York"]
@@ -555,8 +555,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.display = function(value)
@@ -574,7 +574,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.dissect = function(buffer, of
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.symbol.display(text))
   end
   return index
@@ -617,8 +617,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote = {}
 
 -- Source Of Quote ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.delimiter = "|"
--- Source Of Quote is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.encoding = ENC_ASCII
+-- Source Of Quote is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.encoding = ENC_UTF_8
 
 -- Display: Source Of Quote
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.labels = {
@@ -641,7 +641,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.dissect = function(b
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.source_of_quote, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.source_of_quote.display(text))
   end
   return index
@@ -652,8 +652,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier = {
 
 -- Sip Generated Message Identifier ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.delimiter = "|"
--- Sip Generated Message Identifier is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.encoding = ENC_ASCII
+-- Sip Generated Message Identifier is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.encoding = ENC_UTF_8
 
 -- Display: Sip Generated Message Identifier
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.labels = {
@@ -682,7 +682,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.dis
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.sip_generated_message_identifier, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.sip_generated_message_identifier.display(text))
   end
   return index
@@ -693,8 +693,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator = {}
 
 -- Bolo Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.delimiter = "|"
--- Bolo Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.encoding = ENC_ASCII
+-- Bolo Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.encoding = ENC_UTF_8
 
 -- Display: Bolo Indicator
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.display = function(value)
@@ -719,7 +719,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.dissect = function(bu
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.bolo_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.bolo_indicator.display(text))
   end
   return index
@@ -730,8 +730,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id = {}
 
 -- Odd Lot Best Bid Participant Id ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.delimiter = "|"
--- Odd Lot Best Bid Participant Id is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.encoding = ENC_ASCII
+-- Odd Lot Best Bid Participant Id is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.encoding = ENC_UTF_8
 
 -- Display: Odd Lot Best Bid Participant Id
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.labels = {
@@ -775,7 +775,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.diss
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.odd_lot_best_bid_participant_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_bid_participant_id.display(text))
   end
   return index
@@ -851,8 +851,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_
 
 -- Odd Lot Finra Best Bid Market Maker Id ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_id.delimiter = "|"
--- Odd Lot Finra Best Bid Market Maker Id is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_id.encoding = ENC_ASCII
+-- Odd Lot Finra Best Bid Market Maker Id is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_id.encoding = ENC_UTF_8
 
 -- Display: Odd Lot Finra Best Bid Market Maker Id
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_id.display = function(value)
@@ -870,7 +870,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.odd_lot_finra_best_bid_market_maker_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_bid_market_maker_id.display(text))
   end
   return index
@@ -881,8 +881,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id = 
 
 -- Odd Lot Best Offer Participant Id ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.delimiter = "|"
--- Odd Lot Best Offer Participant Id is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.encoding = ENC_ASCII
+-- Odd Lot Best Offer Participant Id is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.encoding = ENC_UTF_8
 
 -- Display: Odd Lot Best Offer Participant Id
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.labels = {
@@ -926,7 +926,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.di
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.odd_lot_best_offer_participant_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_best_offer_participant_id.display(text))
   end
   return index
@@ -1002,8 +1002,8 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_make
 
 -- Odd Lot Finra Best Offer Market Maker Id ends at "|"
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_maker_id.delimiter = "|"
--- Odd Lot Finra Best Offer Market Maker Id is text in Ascii
-nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_maker_id.encoding = ENC_ASCII
+-- Odd Lot Finra Best Offer Market Maker Id is text in Utf8
+nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_maker_id.encoding = ENC_UTF_8
 
 -- Display: Odd Lot Finra Best Offer Market Maker Id
 nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_maker_id.display = function(value)
@@ -1021,7 +1021,7 @@ nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_make
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.fields.odd_lot_finra_best_offer_market_maker_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqbolo_csv_v4_3.odd_lot_finra_best_offer_market_maker_id.display(text))
   end
   return index

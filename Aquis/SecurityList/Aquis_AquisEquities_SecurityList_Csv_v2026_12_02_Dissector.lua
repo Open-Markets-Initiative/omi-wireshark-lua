@@ -114,8 +114,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.company_description = {}
 
 -- company description ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.delimiter = ","
--- company description is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.encoding = ENC_ASCII
+-- company description is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.encoding = ENC_UTF_8
 
 -- Display: company description
 aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.display = function(value)
@@ -133,7 +133,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.dissect = f
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.company_description, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.company_description.display(text))
   end
   return index
@@ -176,8 +176,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.mic = {}
 
 -- mic ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.mic.delimiter = ","
--- mic is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.mic.encoding = ENC_ASCII
+-- mic is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.mic.encoding = ENC_UTF_8
 
 -- Display: mic
 aquis_aquisequities_securitylist_csv_v2026_12_02.mic.display = function(value)
@@ -195,7 +195,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.mic.dissect = function(buffer, 
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.mic, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.mic.display(text))
   end
   return index
@@ -206,8 +206,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.isin = {}
 
 -- isin ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.isin.delimiter = ","
--- isin is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.isin.encoding = ENC_ASCII
+-- isin is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.isin.encoding = ENC_UTF_8
 
 -- Display: isin
 aquis_aquisequities_securitylist_csv_v2026_12_02.isin.display = function(value)
@@ -225,7 +225,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.isin.dissect = function(buffer,
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.isin, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.isin.display(text))
   end
   return index
@@ -236,8 +236,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.umtf = {}
 
 -- umtf ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.delimiter = ","
--- umtf is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.encoding = ENC_ASCII
+-- umtf is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.encoding = ENC_UTF_8
 
 -- Display: umtf
 aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.display = function(value)
@@ -255,7 +255,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.dissect = function(buffer,
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.umtf, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.umtf.display(text))
   end
   return index
@@ -266,8 +266,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.currency = {}
 
 -- currency ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.currency.delimiter = ","
--- currency is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.currency.encoding = ENC_ASCII
+-- currency is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.currency.encoding = ENC_UTF_8
 
 -- Display: currency
 aquis_aquisequities_securitylist_csv_v2026_12_02.currency.display = function(value)
@@ -285,7 +285,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.currency.dissect = function(buf
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.currency, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.currency.display(text))
   end
   return index
@@ -296,8 +296,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table = {}
 
 -- tick table ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.delimiter = ","
--- tick table is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.encoding = ENC_ASCII
+-- tick table is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.encoding = ENC_UTF_8
 
 -- Display: tick table
 aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.display = function(value)
@@ -315,7 +315,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.dissect = function(b
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.tick_table, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.tick_table.display(text))
   end
   return index
@@ -326,8 +326,8 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic = {}
 
 -- operating_mic ends at ","
 aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.delimiter = ","
--- operating_mic is text in Ascii
-aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.encoding = ENC_ASCII
+-- operating_mic is text in Utf8
+aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.encoding = ENC_UTF_8
 
 -- Display: operating_mic
 aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.display = function(value)
@@ -345,7 +345,7 @@ aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.dissect = functio
   end
   local text = string.sub(aquis_aquisequities_securitylist_csv_v2026_12_02.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisequities_securitylist_csv_v2026_12_02.fields.operating_mic, buffer(offset, length), text, aquis_aquisequities_securitylist_csv_v2026_12_02.operating_mic.display(text))
   end
   return index

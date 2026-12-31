@@ -171,8 +171,8 @@ aquis_aquisstockexchange_tickcomma_csv_v3_2.name = {}
 
 -- name ends at ","
 aquis_aquisstockexchange_tickcomma_csv_v3_2.name.delimiter = ","
--- name is text in Ascii
-aquis_aquisstockexchange_tickcomma_csv_v3_2.name.encoding = ENC_ASCII
+-- name is text in Utf8
+aquis_aquisstockexchange_tickcomma_csv_v3_2.name.encoding = ENC_UTF_8
 
 -- Display: name
 aquis_aquisstockexchange_tickcomma_csv_v3_2.name.display = function(value)
@@ -190,7 +190,7 @@ aquis_aquisstockexchange_tickcomma_csv_v3_2.name.dissect = function(buffer, offs
   end
   local text = string.sub(aquis_aquisstockexchange_tickcomma_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_tickcomma_csv_v3_2.fields.name, buffer(offset, length), text, aquis_aquisstockexchange_tickcomma_csv_v3_2.name.display(text))
   end
   return index

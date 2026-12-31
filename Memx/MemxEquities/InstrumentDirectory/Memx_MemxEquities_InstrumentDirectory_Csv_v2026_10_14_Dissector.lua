@@ -203,8 +203,8 @@ memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol = {}
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.delimiter = ","
 -- symbol is quoted by """ where it holds its delimiter
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.quote = "\""
--- symbol is text in Ascii
-memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.encoding = ENC_ASCII
+-- symbol is text in Utf8
+memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.encoding = ENC_UTF_8
 
 -- Display: symbol
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.display = function(value)
@@ -225,7 +225,7 @@ memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.dissect = function(
   end
   local text = memx_memxequities_instrumentdirectory_csv_v2026_10_14.lines.unquote(string.sub(memx_memxequities_instrumentdirectory_csv_v2026_10_14.lines.current, offset + 1, offset + length), memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_memx_memxequities_instrumentdirectory_csv_v2026_10_14.fields.symbol, buffer(offset, length), text, memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbol.display(text))
   end
   return index
@@ -238,8 +238,8 @@ memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx = {}
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.delimiter = ","
 -- symbolSfx is quoted by """ where it holds its delimiter
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.quote = "\""
--- symbolSfx is text in Ascii
-memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.encoding = ENC_ASCII
+-- symbolSfx is text in Utf8
+memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.encoding = ENC_UTF_8
 
 -- Display: symbolSfx
 memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.display = function(value)
@@ -260,7 +260,7 @@ memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.dissect = functi
   end
   local text = memx_memxequities_instrumentdirectory_csv_v2026_10_14.lines.unquote(string.sub(memx_memxequities_instrumentdirectory_csv_v2026_10_14.lines.current, offset + 1, offset + length), memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_memx_memxequities_instrumentdirectory_csv_v2026_10_14.fields.symbolsfx, buffer(offset, length), text, memx_memxequities_instrumentdirectory_csv_v2026_10_14.symbolsfx.display(text))
   end
   return index

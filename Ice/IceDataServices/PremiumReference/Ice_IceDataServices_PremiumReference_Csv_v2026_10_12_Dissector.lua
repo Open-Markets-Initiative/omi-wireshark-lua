@@ -235,8 +235,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.record_type = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.delimiter = "|"
 -- Record Type is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.quote = "\""
--- Record Type is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.encoding = ENC_ASCII
+-- Record Type is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.encoding = ENC_UTF_8
 
 -- Display: Record Type
 ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.labels = {
@@ -262,7 +262,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.dissect = funct
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.record_type, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.record_type.display(text))
   end
   return index
@@ -312,8 +312,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.delimiter = "|"
 -- SYMBOL.TICKER is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.quote = "\""
--- SYMBOL.TICKER is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.encoding = ENC_ASCII
+-- SYMBOL.TICKER is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.encoding = ENC_UTF_8
 
 -- Display: SYMBOL.TICKER
 ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.display = function(value)
@@ -334,7 +334,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.symbolticker, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.symbolticker.display(text))
   end
   return index
@@ -347,8 +347,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.delimiter = "|"
 -- VARIABLE.TICK.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.quote = "\""
--- VARIABLE.TICK.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.encoding = ENC_ASCII
+-- VARIABLE.TICK.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.encoding = ENC_UTF_8
 
 -- Display: VARIABLE.TICK.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.display = function(value)
@@ -369,7 +369,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.dissect = 
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.variableticksize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize.display(text))
   end
   return index
@@ -382,8 +382,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.delimiter = "|"
 -- VARIABLE.TICK.SIZE_ALT is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.quote = "\""
--- VARIABLE.TICK.SIZE_ALT is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.encoding = ENC_ASCII
+-- VARIABLE.TICK.SIZE_ALT is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.encoding = ENC_UTF_8
 
 -- Display: VARIABLE.TICK.SIZE_ALT
 ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.display = function(value)
@@ -404,7 +404,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.dissec
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.variableticksize_alt, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.variableticksize_alt.display(text))
   end
   return index
@@ -454,8 +454,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.delimiter = "|"
 -- ODD.LOT.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.quote = "\""
--- ODD.LOT.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.encoding = ENC_ASCII
+-- ODD.LOT.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.encoding = ENC_UTF_8
 
 -- Display: ODD.LOT.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.display = function(value)
@@ -476,7 +476,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.dissect = functi
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.oddlotsize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.oddlotsize.display(text))
   end
   return index
@@ -489,8 +489,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.delimiter = "|"
 -- BLOCK.LOT.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.quote = "\""
--- BLOCK.LOT.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.encoding = ENC_ASCII
+-- BLOCK.LOT.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.encoding = ENC_UTF_8
 
 -- Display: BLOCK.LOT.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.display = function(value)
@@ -511,7 +511,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.blocklotsize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.blocklotsize.display(text))
   end
   return index
@@ -524,8 +524,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.delimiter = "|"
 -- BLOCK.TRADE.CRITERIA.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.quote = "\""
--- BLOCK.TRADE.CRITERIA.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.encoding = ENC_ASCII
+-- BLOCK.TRADE.CRITERIA.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.encoding = ENC_UTF_8
 
 -- Display: BLOCK.TRADE.CRITERIA.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.display = function(value)
@@ -546,7 +546,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.diss
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.blocktradecriteriasize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriasize.display(text))
   end
   return index
@@ -559,8 +559,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.delimiter = "|"
 -- VARIABLE.LOT.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.quote = "\""
--- VARIABLE.LOT.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.encoding = ENC_ASCII
+-- VARIABLE.LOT.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.encoding = ENC_UTF_8
 
 -- Display: VARIABLE.LOT.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.display = function(value)
@@ -581,7 +581,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.variablelotsize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.variablelotsize.display(text))
   end
   return index
@@ -631,8 +631,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.delimiter = "|"
 -- MIN.TRADE.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.quote = "\""
--- MIN.TRADE.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.encoding = ENC_ASCII
+-- MIN.TRADE.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.encoding = ENC_UTF_8
 
 -- Display: MIN.TRADE.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.display = function(value)
@@ -653,7 +653,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.mintradesize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.mintradesize.display(text))
   end
   return index
@@ -703,8 +703,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.delimiter = "|"
 -- LOT.INCREMENT is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.quote = "\""
--- LOT.INCREMENT is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.encoding = ENC_ASCII
+-- LOT.INCREMENT is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.encoding = ENC_UTF_8
 
 -- Display: LOT.INCREMENT
 ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.display = function(value)
@@ -725,7 +725,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.lotincrement, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.lotincrement.display(text))
   end
   return index
@@ -738,8 +738,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.delimiter = "|"
 -- MAX.TRADE.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.quote = "\""
--- MAX.TRADE.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.encoding = ENC_ASCII
+-- MAX.TRADE.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.encoding = ENC_UTF_8
 
 -- Display: MAX.TRADE.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.display = function(value)
@@ -760,7 +760,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.maxtradesize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.maxtradesize.display(text))
   end
   return index
@@ -773,8 +773,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.delimiter = "|"
 -- CROSS.MAX.QTY is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.quote = "\""
--- CROSS.MAX.QTY is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.encoding = ENC_ASCII
+-- CROSS.MAX.QTY is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.encoding = ENC_UTF_8
 
 -- Display: CROSS.MAX.QTY
 ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.display = function(value)
@@ -795,7 +795,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.dissect = funct
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.crossmaxqty, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.crossmaxqty.display(text))
   end
   return index
@@ -846,8 +846,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.delimiter = "|"
 -- BLOCK.QUANTITY.INCREMENT is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.quote = "\""
--- BLOCK.QUANTITY.INCREMENT is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.encoding = ENC_ASCII
+-- BLOCK.QUANTITY.INCREMENT is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.encoding = ENC_UTF_8
 
 -- Display: BLOCK.QUANTITY.INCREMENT
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.display = function(value)
@@ -868,7 +868,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.diss
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.blockquantityincrement, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.blockquantityincrement.display(text))
   end
   return index
@@ -881,8 +881,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue = {
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.delimiter = "|"
 -- BLOCK.TRADE.CRITERIA.VALUE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.quote = "\""
--- BLOCK.TRADE.CRITERIA.VALUE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.encoding = ENC_ASCII
+-- BLOCK.TRADE.CRITERIA.VALUE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.encoding = ENC_UTF_8
 
 -- Display: BLOCK.TRADE.CRITERIA.VALUE
 ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.display = function(value)
@@ -903,7 +903,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.dis
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.blocktradecriteriavalue, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.blocktradecriteriavalue.display(text))
   end
   return index
@@ -916,8 +916,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesi
 ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.delimiter = "|"
 -- ICEBERG.ORDER.MIN.EXECUTABLE.SIZE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.quote = "\""
--- ICEBERG.ORDER.MIN.EXECUTABLE.SIZE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.encoding = ENC_ASCII
+-- ICEBERG.ORDER.MIN.EXECUTABLE.SIZE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.encoding = ENC_UTF_8
 
 -- Display: ICEBERG.ORDER.MIN.EXECUTABLE.SIZE
 ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.display = function(value)
@@ -938,7 +938,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesi
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.icebergorderminexecutablesize, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.icebergorderminexecutablesize.display(text))
   end
   return index
@@ -988,8 +988,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.delimiter = "|"
 -- CONTRACT.UNITS is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.quote = "\""
--- CONTRACT.UNITS is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.encoding = ENC_ASCII
+-- CONTRACT.UNITS is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.encoding = ENC_UTF_8
 
 -- Display: CONTRACT.UNITS
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.display = function(value)
@@ -1010,7 +1010,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.contractunits, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.contractunits.display(text))
   end
   return index
@@ -1060,8 +1060,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.delimiter = "|"
 -- CONTRACT.SIZE.LOCAL is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.quote = "\""
--- CONTRACT.SIZE.LOCAL is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.encoding = ENC_ASCII
+-- CONTRACT.SIZE.LOCAL is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.encoding = ENC_UTF_8
 
 -- Display: CONTRACT.SIZE.LOCAL
 ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.display = function(value)
@@ -1082,7 +1082,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.contractsizelocal, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.contractsizelocal.display(text))
   end
   return index
@@ -1170,8 +1170,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.delimiter = "|"
 -- LIQUIDITY.PROVIDER is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.quote = "\""
--- LIQUIDITY.PROVIDER is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.encoding = ENC_ASCII
+-- LIQUIDITY.PROVIDER is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.encoding = ENC_UTF_8
 
 -- Display: LIQUIDITY.PROVIDER
 ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.display = function(value)
@@ -1192,7 +1192,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.liquidityprovider, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.liquidityprovider.display(text))
   end
   return index
@@ -1279,8 +1279,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.delimiter = "|"
 -- RFQ.MAX.PERCENT.SPREAD is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.quote = "\""
--- RFQ.MAX.PERCENT.SPREAD is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.encoding = ENC_ASCII
+-- RFQ.MAX.PERCENT.SPREAD is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.encoding = ENC_UTF_8
 
 -- Display: RFQ.MAX.PERCENT.SPREAD
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.display = function(value)
@@ -1301,7 +1301,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.dissect
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.rfqmaxpercentspread, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxpercentspread.display(text))
   end
   return index
@@ -1314,8 +1314,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.delimiter = "|"
 -- RFQ.MAX.QUANTITY is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.quote = "\""
--- RFQ.MAX.QUANTITY is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.encoding = ENC_ASCII
+-- RFQ.MAX.QUANTITY is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.encoding = ENC_UTF_8
 
 -- Display: RFQ.MAX.QUANTITY
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.display = function(value)
@@ -1336,7 +1336,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.dissect = fu
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.rfqmaxquantity, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.rfqmaxquantity.display(text))
   end
   return index
@@ -1349,8 +1349,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.delimiter = "|"
 -- RFQ.MIN.QUANTITY is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.quote = "\""
--- RFQ.MIN.QUANTITY is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.encoding = ENC_ASCII
+-- RFQ.MIN.QUANTITY is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.encoding = ENC_UTF_8
 
 -- Display: RFQ.MIN.QUANTITY
 ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.display = function(value)
@@ -1371,7 +1371,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.dissect = fu
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.rfqminquantity, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.rfqminquantity.display(text))
   end
   return index
@@ -1384,8 +1384,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.delimiter = "|"
 -- BLOCK.INDICATOR is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.quote = "\""
--- BLOCK.INDICATOR is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.encoding = ENC_ASCII
+-- BLOCK.INDICATOR is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.encoding = ENC_UTF_8
 
 -- Display: BLOCK.INDICATOR
 ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.display = function(value)
@@ -1406,7 +1406,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.dissect = fu
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.blockindicator, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.blockindicator.display(text))
   end
   return index
@@ -1419,8 +1419,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.delimiter = "|"
 -- DARK.ORDERBOOK is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.quote = "\""
--- DARK.ORDERBOOK is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.encoding = ENC_ASCII
+-- DARK.ORDERBOOK is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.encoding = ENC_UTF_8
 
 -- Display: DARK.ORDERBOOK
 ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.display = function(value)
@@ -1441,7 +1441,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.darkorderbook, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.darkorderbook.display(text))
   end
   return index
@@ -1454,8 +1454,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.delimiter = "|"
 -- DAY.TRADING.IND is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.quote = "\""
--- DAY.TRADING.IND is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.encoding = ENC_ASCII
+-- DAY.TRADING.IND is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.encoding = ENC_UTF_8
 
 -- Display: DAY.TRADING.IND
 ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.display = function(value)
@@ -1476,7 +1476,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.daytradingind, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.daytradingind.display(text))
   end
   return index
@@ -1489,8 +1489,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.delimiter = "|"
 -- FIXING.INDICATOR is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.quote = "\""
--- FIXING.INDICATOR is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.encoding = ENC_ASCII
+-- FIXING.INDICATOR is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.encoding = ENC_UTF_8
 
 -- Display: FIXING.INDICATOR
 ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.display = function(value)
@@ -1511,7 +1511,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.fixingindicator, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.fixingindicator.display(text))
   end
   return index
@@ -1524,8 +1524,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.delimiter = "|"
 -- LOT.TYPE.IND is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.quote = "\""
--- LOT.TYPE.IND is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.encoding = ENC_ASCII
+-- LOT.TYPE.IND is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.encoding = ENC_UTF_8
 
 -- Display: LOT.TYPE.IND
 ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.display = function(value)
@@ -1546,7 +1546,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.dissect = functi
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.lottypeind, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.lottypeind.display(text))
   end
   return index
@@ -1559,8 +1559,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.delimiter = "|"
 -- FRACTIONAL.IND is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.quote = "\""
--- FRACTIONAL.IND is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.encoding = ENC_ASCII
+-- FRACTIONAL.IND is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.encoding = ENC_UTF_8
 
 -- Display: FRACTIONAL.IND
 ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.display = function(value)
@@ -1581,7 +1581,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.fractionalind, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.fractionalind.display(text))
   end
   return index
@@ -1594,8 +1594,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.delimiter = "|"
 -- FX.ADJUSTMENT.FACTOR is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.quote = "\""
--- FX.ADJUSTMENT.FACTOR is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.encoding = ENC_ASCII
+-- FX.ADJUSTMENT.FACTOR is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.encoding = ENC_UTF_8
 
 -- Display: FX.ADJUSTMENT.FACTOR
 ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.display = function(value)
@@ -1616,7 +1616,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.dissect 
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.fxadjustmentfactor, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.fxadjustmentfactor.display(text))
   end
   return index
@@ -1667,8 +1667,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.delimiter = "|"
 -- FIRST.SETTLEMENT.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.quote = "\""
--- FIRST.SETTLEMENT.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.encoding = ENC_ASCII
+-- FIRST.SETTLEMENT.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.encoding = ENC_UTF_8
 
 -- Display: FIRST.SETTLEMENT.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.display = function(value)
@@ -1689,7 +1689,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.dissect
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.firstsettlementdate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.firstsettlementdate.display(text))
   end
   return index
@@ -1739,8 +1739,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.delimiter = "|"
 -- SECOND.SETTLEMENT.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.quote = "\""
--- SECOND.SETTLEMENT.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.encoding = ENC_ASCII
+-- SECOND.SETTLEMENT.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.encoding = ENC_UTF_8
 
 -- Display: SECOND.SETTLEMENT.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.display = function(value)
@@ -1761,7 +1761,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.dissec
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.secondsettlementdate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.secondsettlementdate.display(text))
   end
   return index
@@ -1774,8 +1774,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.delimiter = "|"
 -- FINAL.SETTLE.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.quote = "\""
--- FINAL.SETTLE.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.encoding = ENC_ASCII
+-- FINAL.SETTLE.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.encoding = ENC_UTF_8
 
 -- Display: FINAL.SETTLE.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.display = function(value)
@@ -1796,7 +1796,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.finalsettledate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.finalsettledate.display(text))
   end
   return index
@@ -1846,8 +1846,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.delimiter = "|"
 -- EXPIRATION.CYCLE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.quote = "\""
--- EXPIRATION.CYCLE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.encoding = ENC_ASCII
+-- EXPIRATION.CYCLE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.encoding = ENC_UTF_8
 
 -- Display: EXPIRATION.CYCLE
 ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.display = function(value)
@@ -1868,7 +1868,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.expirationcycle, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.expirationcycle.display(text))
   end
   return index
@@ -1881,8 +1881,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.delimiter = "|"
 -- DELIVERY.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.quote = "\""
--- DELIVERY.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.encoding = ENC_ASCII
+-- DELIVERY.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.encoding = ENC_UTF_8
 
 -- Display: DELIVERY.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.display = function(value)
@@ -1903,7 +1903,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.deliverydate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.deliverydate.display(text))
   end
   return index
@@ -1916,8 +1916,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.delimiter = "|"
 -- DELIVERY.START.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.quote = "\""
--- DELIVERY.START.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.encoding = ENC_ASCII
+-- DELIVERY.START.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.encoding = ENC_UTF_8
 
 -- Display: DELIVERY.START.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.display = function(value)
@@ -1938,7 +1938,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.deliverystartdate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.deliverystartdate.display(text))
   end
   return index
@@ -1951,8 +1951,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.delimiter = "|"
 -- DELIVERY.END.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.quote = "\""
--- DELIVERY.END.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.encoding = ENC_ASCII
+-- DELIVERY.END.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.encoding = ENC_UTF_8
 
 -- Display: DELIVERY.END.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.display = function(value)
@@ -1973,7 +1973,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.deliveryenddate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.deliveryenddate.display(text))
   end
   return index
@@ -1986,8 +1986,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.delimiter = "|"
 -- EXCH.DAY.CODE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.quote = "\""
--- EXCH.DAY.CODE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.encoding = ENC_ASCII
+-- EXCH.DAY.CODE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.encoding = ENC_UTF_8
 
 -- Display: EXCH.DAY.CODE
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.display = function(value)
@@ -2008,7 +2008,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.dissect = funct
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.exchdaycode, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.exchdaycode.display(text))
   end
   return index
@@ -2021,8 +2021,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.delimiter = "|"
 -- EXCH.WEEK.CODE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.quote = "\""
--- EXCH.WEEK.CODE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.encoding = ENC_ASCII
+-- EXCH.WEEK.CODE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.encoding = ENC_UTF_8
 
 -- Display: EXCH.WEEK.CODE
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.display = function(value)
@@ -2043,7 +2043,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.exchweekcode, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.exchweekcode.display(text))
   end
   return index
@@ -2056,8 +2056,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.delimiter = "|"
 -- EXCH.MONTH.CODE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.quote = "\""
--- EXCH.MONTH.CODE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.encoding = ENC_ASCII
+-- EXCH.MONTH.CODE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.encoding = ENC_UTF_8
 
 -- Display: EXCH.MONTH.CODE
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.display = function(value)
@@ -2078,7 +2078,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.exchmonthcode, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.exchmonthcode.display(text))
   end
   return index
@@ -2091,8 +2091,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.delimiter = "|"
 -- EXCH.YEAR.CODE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.quote = "\""
--- EXCH.YEAR.CODE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.encoding = ENC_ASCII
+-- EXCH.YEAR.CODE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.encoding = ENC_UTF_8
 
 -- Display: EXCH.YEAR.CODE
 ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.display = function(value)
@@ -2113,7 +2113,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.exchyearcode, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.exchyearcode.display(text))
   end
   return index
@@ -2126,8 +2126,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.delimiter = "|"
 -- ENUM.LOCATION.DELIVERY is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.quote = "\""
--- ENUM.LOCATION.DELIVERY is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.encoding = ENC_ASCII
+-- ENUM.LOCATION.DELIVERY is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.encoding = ENC_UTF_8
 
 -- Display: ENUM.LOCATION.DELIVERY
 ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.display = function(value)
@@ -2148,7 +2148,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.dissec
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.enumlocationdelivery, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.enumlocationdelivery.display(text))
   end
   return index
@@ -2161,8 +2161,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.delimiter = "|"
 -- MARGIN.ELIGIBLE.IND is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.quote = "\""
--- MARGIN.ELIGIBLE.IND is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.encoding = ENC_ASCII
+-- MARGIN.ELIGIBLE.IND is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.encoding = ENC_UTF_8
 
 -- Display: MARGIN.ELIGIBLE.IND
 ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.display = function(value)
@@ -2183,7 +2183,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.margineligibleind, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.margineligibleind.display(text))
   end
   return index
@@ -2196,8 +2196,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.delimiter = "|"
 -- MONEYNESS is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.quote = "\""
--- MONEYNESS is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.encoding = ENC_ASCII
+-- MONEYNESS is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.encoding = ENC_UTF_8
 
 -- Display: MONEYNESS
 ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.display = function(value)
@@ -2218,7 +2218,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.dissect = functio
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.moneyness, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.moneyness.display(text))
   end
   return index
@@ -2268,8 +2268,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.delimiter = "|"
 -- BENCHMARK.TERM is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.quote = "\""
--- BENCHMARK.TERM is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.encoding = ENC_ASCII
+-- BENCHMARK.TERM is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.encoding = ENC_UTF_8
 
 -- Display: BENCHMARK.TERM
 ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.display = function(value)
@@ -2290,7 +2290,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.dissect = fun
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.benchmarkterm, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.benchmarkterm.display(text))
   end
   return index
@@ -2303,8 +2303,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.delimiter = "|"
 -- PERFORMANCE.PERIOD is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.quote = "\""
--- PERFORMANCE.PERIOD is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.encoding = ENC_ASCII
+-- PERFORMANCE.PERIOD is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.encoding = ENC_UTF_8
 
 -- Display: PERFORMANCE.PERIOD
 ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.display = function(value)
@@ -2325,7 +2325,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.performanceperiod, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.performanceperiod.display(text))
   end
   return index
@@ -2375,8 +2375,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.delimiter = "|"
 -- CONVERSION.RATIO.STRING is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.quote = "\""
--- CONVERSION.RATIO.STRING is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.encoding = ENC_ASCII
+-- CONVERSION.RATIO.STRING is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.encoding = ENC_UTF_8
 
 -- Display: CONVERSION.RATIO.STRING
 ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.display = function(value)
@@ -2397,7 +2397,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.disse
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.conversionratiostring, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.conversionratiostring.display(text))
   end
   return index
@@ -2447,8 +2447,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.delimiter = "|"
 -- STRATEGY.LEGS.LOCAL.CODE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.quote = "\""
--- STRATEGY.LEGS.LOCAL.CODE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.encoding = ENC_ASCII
+-- STRATEGY.LEGS.LOCAL.CODE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.LEGS.LOCAL.CODE
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.display = function(value)
@@ -2469,7 +2469,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.disse
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategylegslocalcode, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode.display(text))
   end
   return index
@@ -2482,8 +2482,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2 = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.delimiter = "|"
 -- STRATEGY.LEGS.LOCAL.CODE2 is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.quote = "\""
--- STRATEGY.LEGS.LOCAL.CODE2 is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.encoding = ENC_ASCII
+-- STRATEGY.LEGS.LOCAL.CODE2 is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.LEGS.LOCAL.CODE2
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.display = function(value)
@@ -2504,7 +2504,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.diss
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategylegslocalcode2, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegslocalcode2.display(text))
   end
   return index
@@ -2517,8 +2517,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.delimiter = "|"
 -- STRATEGY.LEGS.MIC is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.quote = "\""
--- STRATEGY.LEGS.MIC is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.encoding = ENC_ASCII
+-- STRATEGY.LEGS.MIC is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.LEGS.MIC
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.display = function(value)
@@ -2539,7 +2539,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategylegsmic, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsmic.display(text))
   end
   return index
@@ -2552,8 +2552,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot = {
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.delimiter = "|"
 -- STRATEGY.LEGS.PRODUCT.ROOT is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.quote = "\""
--- STRATEGY.LEGS.PRODUCT.ROOT is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.encoding = ENC_ASCII
+-- STRATEGY.LEGS.PRODUCT.ROOT is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.LEGS.PRODUCT.ROOT
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.display = function(value)
@@ -2574,7 +2574,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.dis
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategylegsproductroot, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategylegsproductroot.display(text))
   end
   return index
@@ -2587,8 +2587,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.delimiter = "|"
 -- STRATEGY.REVERSE.LEG.INDICATOR is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.quote = "\""
--- STRATEGY.REVERSE.LEG.INDICATOR is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.encoding = ENC_ASCII
+-- STRATEGY.REVERSE.LEG.INDICATOR is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.REVERSE.LEG.INDICATOR
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.display = function(value)
@@ -2609,7 +2609,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategyreverselegindicator, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategyreverselegindicator.display(text))
   end
   return index
@@ -2622,8 +2622,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.delimiter = "|"
 -- STRATEGY.TYPE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.quote = "\""
--- STRATEGY.TYPE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.encoding = ENC_ASCII
+-- STRATEGY.TYPE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.encoding = ENC_UTF_8
 
 -- Display: STRATEGY.TYPE
 ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.display = function(value)
@@ -2644,7 +2644,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.dissect = func
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.strategytype, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.strategytype.display(text))
   end
   return index
@@ -2657,8 +2657,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.delimiter = "|"
 -- MARGIN.INITIAL.CASH is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.quote = "\""
--- MARGIN.INITIAL.CASH is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.encoding = ENC_ASCII
+-- MARGIN.INITIAL.CASH is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.encoding = ENC_UTF_8
 
 -- Display: MARGIN.INITIAL.CASH
 ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.display = function(value)
@@ -2679,7 +2679,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.margininitialcash, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.margininitialcash.display(text))
   end
   return index
@@ -2692,8 +2692,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.delimiter = "|"
 -- MARGIN.MAINTENANCE.CASH is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.quote = "\""
--- MARGIN.MAINTENANCE.CASH is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.encoding = ENC_ASCII
+-- MARGIN.MAINTENANCE.CASH is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.encoding = ENC_UTF_8
 
 -- Display: MARGIN.MAINTENANCE.CASH
 ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.display = function(value)
@@ -2714,7 +2714,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.disse
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.marginmaintenancecash, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.marginmaintenancecash.display(text))
   end
   return index
@@ -2727,8 +2727,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.delimiter = "|"
 -- ISDA.TRADE.DEFINITION is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.quote = "\""
--- ISDA.TRADE.DEFINITION is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.encoding = ENC_ASCII
+-- ISDA.TRADE.DEFINITION is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.encoding = ENC_UTF_8
 
 -- Display: ISDA.TRADE.DEFINITION
 ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.display = function(value)
@@ -2749,7 +2749,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.dissect
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.isdatradedefinition, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.isdatradedefinition.display(text))
   end
   return index
@@ -2762,8 +2762,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.delimiter = "|"
 -- RESTRUCTURING.TYPE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.quote = "\""
--- RESTRUCTURING.TYPE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.encoding = ENC_ASCII
+-- RESTRUCTURING.TYPE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.encoding = ENC_UTF_8
 
 -- Display: RESTRUCTURING.TYPE
 ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.display = function(value)
@@ -2784,7 +2784,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.restructuringtype, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.restructuringtype.display(text))
   end
   return index
@@ -2797,8 +2797,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.delimiter = "|"
 -- LOCATION.DELIVERY is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.quote = "\""
--- LOCATION.DELIVERY is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.encoding = ENC_ASCII
+-- LOCATION.DELIVERY is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.encoding = ENC_UTF_8
 
 -- Display: LOCATION.DELIVERY
 ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.display = function(value)
@@ -2819,7 +2819,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.dissect = 
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.locationdelivery, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.locationdelivery.display(text))
   end
   return index
@@ -2832,8 +2832,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.delimiter = "|"
 -- FIRST.NOTICE.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.quote = "\""
--- FIRST.NOTICE.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.encoding = ENC_ASCII
+-- FIRST.NOTICE.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.encoding = ENC_UTF_8
 
 -- Display: FIRST.NOTICE.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.display = function(value)
@@ -2854,7 +2854,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.dissect = f
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.firstnoticedate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.firstnoticedate.display(text))
   end
   return index
@@ -2867,8 +2867,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.delimiter = "|"
 -- LAST.NOTICE.DATE is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.quote = "\""
--- LAST.NOTICE.DATE is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.encoding = ENC_ASCII
+-- LAST.NOTICE.DATE is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.encoding = ENC_UTF_8
 
 -- Display: LAST.NOTICE.DATE
 ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.display = function(value)
@@ -2889,7 +2889,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.dissect = fu
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.lastnoticedate, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.lastnoticedate.display(text))
   end
   return index
@@ -2902,8 +2902,8 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag = {}
 ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.delimiter = "|"
 -- DISSEMINATION.FLAG is quoted by """ where it holds its delimiter
 ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.quote = "\""
--- DISSEMINATION.FLAG is text in Ascii
-ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.encoding = ENC_ASCII
+-- DISSEMINATION.FLAG is text in Utf8
+ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.encoding = ENC_UTF_8
 
 -- Display: DISSEMINATION.FLAG
 ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.display = function(value)
@@ -2924,7 +2924,7 @@ ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.dissect =
   end
   local text = ice_icedataservices_premiumreference_csv_v2026_10_12.lines.unquote(string.sub(ice_icedataservices_premiumreference_csv_v2026_10_12.lines.current, offset + 1, offset + length), ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.quote)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_premiumreference_csv_v2026_10_12.fields.disseminationflag, buffer(offset, length), text, ice_icedataservices_premiumreference_csv_v2026_10_12.disseminationflag.display(text))
   end
   return index

@@ -146,8 +146,8 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_name = {}
 
 -- firm_name ends at a tab
 aquis_aquisstockexchange_firm_csv_v3_2.firm_name.delimiter = "\009"
--- firm_name is text in Ascii
-aquis_aquisstockexchange_firm_csv_v3_2.firm_name.encoding = ENC_ASCII
+-- firm_name is text in Utf8
+aquis_aquisstockexchange_firm_csv_v3_2.firm_name.encoding = ENC_UTF_8
 
 -- Display: firm_name
 aquis_aquisstockexchange_firm_csv_v3_2.firm_name.display = function(value)
@@ -165,7 +165,7 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_name.dissect = function(buffer, offs
   end
   local text = string.sub(aquis_aquisstockexchange_firm_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_firm_csv_v3_2.fields.firm_name, buffer(offset, length), text, aquis_aquisstockexchange_firm_csv_v3_2.firm_name.display(text))
   end
   return index
@@ -176,8 +176,8 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_code = {}
 
 -- firm_code ends at a tab
 aquis_aquisstockexchange_firm_csv_v3_2.firm_code.delimiter = "\009"
--- firm_code is text in Ascii
-aquis_aquisstockexchange_firm_csv_v3_2.firm_code.encoding = ENC_ASCII
+-- firm_code is text in Utf8
+aquis_aquisstockexchange_firm_csv_v3_2.firm_code.encoding = ENC_UTF_8
 
 -- Display: firm_code
 aquis_aquisstockexchange_firm_csv_v3_2.firm_code.display = function(value)
@@ -195,7 +195,7 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_code.dissect = function(buffer, offs
   end
   local text = string.sub(aquis_aquisstockexchange_firm_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_firm_csv_v3_2.fields.firm_code, buffer(offset, length), text, aquis_aquisstockexchange_firm_csv_v3_2.firm_code.display(text))
   end
   return index
@@ -206,8 +206,8 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_type = {}
 
 -- firm_type ends at a tab
 aquis_aquisstockexchange_firm_csv_v3_2.firm_type.delimiter = "\009"
--- firm_type is text in Ascii
-aquis_aquisstockexchange_firm_csv_v3_2.firm_type.encoding = ENC_ASCII
+-- firm_type is text in Utf8
+aquis_aquisstockexchange_firm_csv_v3_2.firm_type.encoding = ENC_UTF_8
 
 -- Display: firm_type
 aquis_aquisstockexchange_firm_csv_v3_2.firm_type.labels = {
@@ -230,7 +230,7 @@ aquis_aquisstockexchange_firm_csv_v3_2.firm_type.dissect = function(buffer, offs
   end
   local text = string.sub(aquis_aquisstockexchange_firm_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_firm_csv_v3_2.fields.firm_type, buffer(offset, length), text, aquis_aquisstockexchange_firm_csv_v3_2.firm_type.display(text))
   end
   return index
@@ -241,8 +241,8 @@ aquis_aquisstockexchange_firm_csv_v3_2.mm_group = {}
 
 -- mm_group ends at a tab
 aquis_aquisstockexchange_firm_csv_v3_2.mm_group.delimiter = "\009"
--- mm_group is text in Ascii
-aquis_aquisstockexchange_firm_csv_v3_2.mm_group.encoding = ENC_ASCII
+-- mm_group is text in Utf8
+aquis_aquisstockexchange_firm_csv_v3_2.mm_group.encoding = ENC_UTF_8
 
 -- Display: mm_group
 aquis_aquisstockexchange_firm_csv_v3_2.mm_group.display = function(value)
@@ -260,7 +260,7 @@ aquis_aquisstockexchange_firm_csv_v3_2.mm_group.dissect = function(buffer, offse
   end
   local text = string.sub(aquis_aquisstockexchange_firm_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_firm_csv_v3_2.fields.mm_group, buffer(offset, length), text, aquis_aquisstockexchange_firm_csv_v3_2.mm_group.display(text))
   end
   return index
@@ -303,8 +303,8 @@ aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id = {}
 
 -- trader_sender_id ends at a tab
 aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.delimiter = "\009"
--- trader_sender_id is text in Ascii
-aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.encoding = ENC_ASCII
+-- trader_sender_id is text in Utf8
+aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.encoding = ENC_UTF_8
 
 -- Display: trader_sender_id
 aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.display = function(value)
@@ -322,7 +322,7 @@ aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.dissect = function(buffe
   end
   local text = string.sub(aquis_aquisstockexchange_firm_csv_v3_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_aquis_aquisstockexchange_firm_csv_v3_2.fields.trader_sender_id, buffer(offset, length), text, aquis_aquisstockexchange_firm_csv_v3_2.trader_sender_id.display(text))
   end
   return index

@@ -172,8 +172,8 @@ nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol = {}
 
 -- Symbol ends at ","
 nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.delimiter = ","
--- Symbol is text in Ascii
-nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.display = function(value)
@@ -191,7 +191,7 @@ nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.dissect = function(buffer, of
   end
   local text = string.sub(nseindia_nsefo_symbolmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_symbolmargin_csv_v2026_12_17.fields.symbol, buffer(offset, length), text, nseindia_nsefo_symbolmargin_csv_v2026_12_17.symbol.display(text))
   end
   return index
@@ -202,8 +202,8 @@ nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type = {}
 
 -- Instrument Type ends at ","
 nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.delimiter = ","
--- Instrument Type is text in Ascii
-nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.encoding = ENC_ASCII
+-- Instrument Type is text in Utf8
+nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.encoding = ENC_UTF_8
 
 -- Display: Instrument Type
 nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.labels = {
@@ -226,7 +226,7 @@ nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.dissect = function(b
   end
   local text = string.sub(nseindia_nsefo_symbolmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_symbolmargin_csv_v2026_12_17.fields.instrument_type, buffer(offset, length), text, nseindia_nsefo_symbolmargin_csv_v2026_12_17.instrument_type.display(text))
   end
   return index

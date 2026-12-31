@@ -216,8 +216,8 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name = {}
 
 -- Instrument Name ends at ","
 nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.delimiter = ","
--- Instrument Name is text in Ascii
-nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.encoding = ENC_ASCII
+-- Instrument Name is text in Utf8
+nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.encoding = ENC_UTF_8
 
 -- Display: Instrument Name
 nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.labels = {
@@ -242,7 +242,7 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.dissect = function
   end
   local text = string.sub(nseindia_nsefo_contractmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractmargin_csv_v2026_12_17.fields.instrument_name, buffer(offset, length), text, nseindia_nsefo_contractmargin_csv_v2026_12_17.instrument_name.display(text))
   end
   return index
@@ -253,8 +253,8 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol = {}
 
 -- Symbol ends at ","
 nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.delimiter = ","
--- Symbol is text in Ascii
-nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.display = function(value)
@@ -272,7 +272,7 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.dissect = function(buffer, 
   end
   local text = string.sub(nseindia_nsefo_contractmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractmargin_csv_v2026_12_17.fields.symbol, buffer(offset, length), text, nseindia_nsefo_contractmargin_csv_v2026_12_17.symbol.display(text))
   end
   return index
@@ -283,7 +283,7 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.expiry_date = {}
 
 -- Expiry Date ends at ","
 nseindia_nsefo_contractmargin_csv_v2026_12_17.expiry_date.delimiter = ","
--- Expiry Date is a date, dd-MMM-yyyy, shown as yyyy-mm-dd
+-- Expiry Date is a date, DD-MMM-YYYY, shown as yyyy-mm-dd
 
 -- Display: Expiry Date
 nseindia_nsefo_contractmargin_csv_v2026_12_17.expiry_date.display = function(value)
@@ -302,7 +302,7 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.expiry_date.dissect = function(buf
   local text = string.sub(nseindia_nsefo_contractmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   local value = nseindia_nsefo_contractmargin_csv_v2026_12_17.lines.named(text, true)
   if value == nil then
-    return nil, "Expiry Date \"" .. text .. "\" is not a dd-MMM-yyyy date"
+    return nil, "Expiry Date \"" .. text .. "\" is not a DD-MMM-YYYY date"
   end
   if parent ~= nil then
     parent:add(omi_nseindia_nsefo_contractmargin_csv_v2026_12_17.fields.expiry_date, buffer(offset, length), value, nseindia_nsefo_contractmargin_csv_v2026_12_17.expiry_date.display(value))
@@ -348,8 +348,8 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type = {}
 
 -- Option Type ends at ","
 nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.delimiter = ","
--- Option Type is text in Ascii
-nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.encoding = ENC_ASCII
+-- Option Type is text in Utf8
+nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.encoding = ENC_UTF_8
 
 -- Display: Option Type
 nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.labels = {
@@ -373,7 +373,7 @@ nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.dissect = function(buf
   end
   local text = string.sub(nseindia_nsefo_contractmargin_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_contractmargin_csv_v2026_12_17.fields.option_type, buffer(offset, length), text, nseindia_nsefo_contractmargin_csv_v2026_12_17.option_type.display(text))
   end
   return index

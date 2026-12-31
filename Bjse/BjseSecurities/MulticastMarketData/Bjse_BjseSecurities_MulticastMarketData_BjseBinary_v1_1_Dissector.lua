@@ -4896,6 +4896,12 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.packet_body.dissect = fu
   end
 
   -- Dissect Message Block
+  if bit.rshift(bit.band(flag, 0x0C00), 10) == 1 then
+    local finish = buffer:len() - 4
+    bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect(zlib_decompress(buffer(offset, finish - offset)), 0, packet, parent, flag, msg_count)
+    return finish
+  end
+
   return bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect(buffer, offset, packet, parent, flag, msg_count)
 end
 

@@ -245,8 +245,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_status = {}
 
 -- Product Status ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.delimiter = ";"
--- Product Status is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.encoding = ENC_ASCII
+-- Product Status is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.encoding = ENC_UTF_8
 
 -- Display: Product Status
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.labels = {
@@ -269,7 +269,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.dissect = function
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.product_status, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.product_status.display(text))
   end
   return index
@@ -280,8 +280,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status = {}
 
 -- Instrument Status ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.delimiter = ";"
--- Instrument Status is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.encoding = ENC_ASCII
+-- Instrument Status is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.encoding = ENC_UTF_8
 
 -- Display: Instrument Status
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.labels = {
@@ -304,7 +304,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.instrument_status, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_status.display(text))
   end
   return index
@@ -315,8 +315,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument = {}
 
 -- Instrument ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.delimiter = ";"
--- Instrument is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.encoding = ENC_ASCII
+-- Instrument is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.encoding = ENC_UTF_8
 
 -- Display: Instrument
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.display = function(value)
@@ -334,7 +334,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.dissect = function(buf
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.instrument, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.instrument.display(text))
   end
   return index
@@ -345,8 +345,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.isin = {}
 
 -- ISIN ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.isin.delimiter = ";"
--- ISIN is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.isin.encoding = ENC_ASCII
+-- ISIN is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.isin.encoding = ENC_UTF_8
 
 -- Display: ISIN
 wbag_xetravienna_tradableinstruments_csv_v15_0.isin.display = function(value)
@@ -364,7 +364,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.isin.dissect = function(buffer, o
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.isin, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.isin.display(text))
   end
   return index
@@ -375,8 +375,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_id = {}
 
 -- Product ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.delimiter = ";"
--- Product ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.encoding = ENC_ASCII
+-- Product ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.encoding = ENC_UTF_8
 
 -- Display: Product ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.display = function(value)
@@ -394,7 +394,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.dissect = function(buf
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.product_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.product_id.display(text))
   end
   return index
@@ -405,8 +405,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id = {}
 
 -- Instrument ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.delimiter = ";"
--- Instrument ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.encoding = ENC_ASCII
+-- Instrument ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.encoding = ENC_UTF_8
 
 -- Display: Instrument ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.display = function(value)
@@ -424,7 +424,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.dissect = function(
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.instrument_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_id.display(text))
   end
   return index
@@ -435,8 +435,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.wkn = {}
 
 -- WKN ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.delimiter = ";"
--- WKN is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.encoding = ENC_ASCII
+-- WKN is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.encoding = ENC_UTF_8
 
 -- Display: WKN
 wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.display = function(value)
@@ -454,7 +454,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.dissect = function(buffer, of
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.wkn, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.wkn.display(text))
   end
   return index
@@ -465,8 +465,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic = {}
 
 -- Mnemonic ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.delimiter = ";"
--- Mnemonic is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.encoding = ENC_ASCII
+-- Mnemonic is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.encoding = ENC_UTF_8
 
 -- Display: Mnemonic
 wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.display = function(value)
@@ -484,7 +484,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.dissect = function(buffe
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.mnemonic, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.mnemonic.display(text))
   end
   return index
@@ -495,8 +495,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code = {}
 
 -- MIC Code ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.delimiter = ";"
--- MIC Code is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.encoding = ENC_ASCII
+-- MIC Code is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.encoding = ENC_UTF_8
 
 -- Display: MIC Code
 wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.display = function(value)
@@ -514,7 +514,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.dissect = function(buffe
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.mic_code, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.mic_code.display(text))
   end
   return index
@@ -525,8 +525,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code = {}
 
 -- CCP eligible Code ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.delimiter = ";"
--- CCP eligible Code is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.encoding = ENC_ASCII
+-- CCP eligible Code is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.encoding = ENC_UTF_8
 
 -- Display: CCP eligible Code
 wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.labels = {
@@ -549,7 +549,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.ccp_eligible_code, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.ccp_eligible_code.display(text))
   end
   return index
@@ -560,8 +560,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type = {}
 
 -- Trading Model Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.delimiter = ";"
--- Trading Model Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.encoding = ENC_ASCII
+-- Trading Model Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.encoding = ENC_UTF_8
 
 -- Display: Trading Model Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.labels = {
@@ -587,7 +587,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.trading_model_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.trading_model_type.display(text))
   end
   return index
@@ -598,8 +598,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group = {}
 
 -- Product Assignment Group ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.delimiter = ";"
--- Product Assignment Group is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.encoding = ENC_ASCII
+-- Product Assignment Group is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.encoding = ENC_UTF_8
 
 -- Display: Product Assignment Group
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.display = function(value)
@@ -617,7 +617,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.product_assignment_group, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group.display(text))
   end
   return index
@@ -628,8 +628,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_descript
 
 -- Product Assignment Group Description ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_description.delimiter = ";"
--- Product Assignment Group Description is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_description.encoding = ENC_ASCII
+-- Product Assignment Group Description is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_description.encoding = ENC_UTF_8
 
 -- Display: Product Assignment Group Description
 wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_description.display = function(value)
@@ -647,7 +647,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_descript
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.product_assignment_group_description, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.product_assignment_group_description.display(text))
   end
   return index
@@ -658,8 +658,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id = {}
 
 -- Designated Sponsor Member ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.delimiter = ";"
--- Designated Sponsor Member ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.encoding = ENC_ASCII
+-- Designated Sponsor Member ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.encoding = ENC_UTF_8
 
 -- Display: Designated Sponsor Member ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.display = function(value)
@@ -677,7 +677,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.diss
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.designated_sponsor_member_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor_member_id.display(text))
   end
   return index
@@ -688,8 +688,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor = {}
 
 -- Designated Sponsor ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.delimiter = ";"
--- Designated Sponsor is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.encoding = ENC_ASCII
+-- Designated Sponsor is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.encoding = ENC_UTF_8
 
 -- Display: Designated Sponsor
 wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.display = function(value)
@@ -707,7 +707,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.designated_sponsor, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.designated_sponsor.display(text))
   end
   return index
@@ -718,8 +718,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value = {}
 
 -- Price Range Value ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.delimiter = ";"
--- Price Range Value is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.encoding = ENC_ASCII
+-- Price Range Value is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.encoding = ENC_UTF_8
 
 -- Display: Price Range Value
 wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.display = function(value)
@@ -737,7 +737,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.price_range_value, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_value.display(text))
   end
   return index
@@ -748,8 +748,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage = {}
 
 -- Price Range Percentage ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.delimiter = ";"
--- Price Range Percentage is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.encoding = ENC_ASCII
+-- Price Range Percentage is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.encoding = ENC_UTF_8
 
 -- Display: Price Range Percentage
 wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.display = function(value)
@@ -767,7 +767,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.dissect = 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.price_range_percentage, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.price_range_percentage.display(text))
   end
   return index
@@ -778,8 +778,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size = {}
 
 -- Minimum Quote Size ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.delimiter = ";"
--- Minimum Quote Size is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.encoding = ENC_ASCII
+-- Minimum Quote Size is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.encoding = ENC_UTF_8
 
 -- Display: Minimum Quote Size
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.display = function(value)
@@ -797,7 +797,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.minimum_quote_size, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_quote_size.display(text))
   end
   return index
@@ -808,8 +808,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type = {}
 
 -- Instrument Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.delimiter = ";"
--- Instrument Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.encoding = ENC_ASCII
+-- Instrument Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.encoding = ENC_UTF_8
 
 -- Display: Instrument Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.labels = {
@@ -839,7 +839,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.instrument_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_type.display(text))
   end
   return index
@@ -850,8 +850,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1 = {}
 
 -- Tick Size 1 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.delimiter = ";"
--- Tick Size 1 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.encoding = ENC_ASCII
+-- Tick Size 1 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.encoding = ENC_UTF_8
 
 -- Display: Tick Size 1
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.display = function(value)
@@ -869,7 +869,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_1, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_1.display(text))
   end
   return index
@@ -880,8 +880,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max = {}
 
 -- Upper Price Limit Max ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.delimiter = ";"
--- Upper Price Limit Max is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.encoding = ENC_ASCII
+-- Upper Price Limit Max is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit Max
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.display = function(value)
@@ -899,7 +899,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_max, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_max.display(text))
   end
   return index
@@ -910,8 +910,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2 = {}
 
 -- Tick Size 2 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.delimiter = ";"
--- Tick Size 2 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.encoding = ENC_ASCII
+-- Tick Size 2 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.encoding = ENC_UTF_8
 
 -- Display: Tick Size 2
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.display = function(value)
@@ -929,7 +929,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_2, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_2.display(text))
   end
   return index
@@ -940,8 +940,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2 = {}
 
 -- Upper Price Limit 2 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.delimiter = ";"
--- Upper Price Limit 2 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.encoding = ENC_ASCII
+-- Upper Price Limit 2 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 2
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.display = function(value)
@@ -959,7 +959,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_2, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_2.display(text))
   end
   return index
@@ -970,8 +970,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3 = {}
 
 -- Tick Size 3 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.delimiter = ";"
--- Tick Size 3 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.encoding = ENC_ASCII
+-- Tick Size 3 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.encoding = ENC_UTF_8
 
 -- Display: Tick Size 3
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.display = function(value)
@@ -989,7 +989,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_3, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_3.display(text))
   end
   return index
@@ -1000,8 +1000,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3 = {}
 
 -- Upper Price Limit 3 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.delimiter = ";"
--- Upper Price Limit 3 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.encoding = ENC_ASCII
+-- Upper Price Limit 3 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 3
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.display = function(value)
@@ -1019,7 +1019,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_3, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_3.display(text))
   end
   return index
@@ -1030,8 +1030,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4 = {}
 
 -- Tick Size 4 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.delimiter = ";"
--- Tick Size 4 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.encoding = ENC_ASCII
+-- Tick Size 4 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.encoding = ENC_UTF_8
 
 -- Display: Tick Size 4
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.display = function(value)
@@ -1049,7 +1049,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_4, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_4.display(text))
   end
   return index
@@ -1060,8 +1060,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4 = {}
 
 -- Upper Price Limit 4 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.delimiter = ";"
--- Upper Price Limit 4 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.encoding = ENC_ASCII
+-- Upper Price Limit 4 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 4
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.display = function(value)
@@ -1079,7 +1079,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_4, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_4.display(text))
   end
   return index
@@ -1090,8 +1090,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5 = {}
 
 -- Tick Size 5 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.delimiter = ";"
--- Tick Size 5 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.encoding = ENC_ASCII
+-- Tick Size 5 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.encoding = ENC_UTF_8
 
 -- Display: Tick Size 5
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.display = function(value)
@@ -1109,7 +1109,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_5, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_5.display(text))
   end
   return index
@@ -1120,8 +1120,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5 = {}
 
 -- Upper Price Limit 5 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.delimiter = ";"
--- Upper Price Limit 5 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.encoding = ENC_ASCII
+-- Upper Price Limit 5 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 5
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.display = function(value)
@@ -1139,7 +1139,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_5, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_5.display(text))
   end
   return index
@@ -1150,8 +1150,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6 = {}
 
 -- Tick Size 6 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.delimiter = ";"
--- Tick Size 6 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.encoding = ENC_ASCII
+-- Tick Size 6 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.encoding = ENC_UTF_8
 
 -- Display: Tick Size 6
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.display = function(value)
@@ -1169,7 +1169,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_6, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_6.display(text))
   end
   return index
@@ -1180,8 +1180,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6 = {}
 
 -- Upper Price Limit 6 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.delimiter = ";"
--- Upper Price Limit 6 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.encoding = ENC_ASCII
+-- Upper Price Limit 6 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 6
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.display = function(value)
@@ -1199,7 +1199,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_6, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_6.display(text))
   end
   return index
@@ -1210,8 +1210,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7 = {}
 
 -- Tick Size 7 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.delimiter = ";"
--- Tick Size 7 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.encoding = ENC_ASCII
+-- Tick Size 7 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.encoding = ENC_UTF_8
 
 -- Display: Tick Size 7
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.display = function(value)
@@ -1229,7 +1229,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_7, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_7.display(text))
   end
   return index
@@ -1240,8 +1240,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7 = {}
 
 -- Upper Price Limit 7 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.delimiter = ";"
--- Upper Price Limit 7 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.encoding = ENC_ASCII
+-- Upper Price Limit 7 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 7
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.display = function(value)
@@ -1259,7 +1259,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_7, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_7.display(text))
   end
   return index
@@ -1270,8 +1270,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8 = {}
 
 -- Tick Size 8 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.delimiter = ";"
--- Tick Size 8 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.encoding = ENC_ASCII
+-- Tick Size 8 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.encoding = ENC_UTF_8
 
 -- Display: Tick Size 8
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.display = function(value)
@@ -1289,7 +1289,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_8, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_8.display(text))
   end
   return index
@@ -1300,8 +1300,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8 = {}
 
 -- Upper Price Limit 8 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.delimiter = ";"
--- Upper Price Limit 8 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.encoding = ENC_ASCII
+-- Upper Price Limit 8 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 8
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.display = function(value)
@@ -1319,7 +1319,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_8, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_8.display(text))
   end
   return index
@@ -1330,8 +1330,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9 = {}
 
 -- Tick Size 9 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.delimiter = ";"
--- Tick Size 9 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.encoding = ENC_ASCII
+-- Tick Size 9 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.encoding = ENC_UTF_8
 
 -- Display: Tick Size 9
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.display = function(value)
@@ -1349,7 +1349,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_9, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_9.display(text))
   end
   return index
@@ -1360,8 +1360,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9 = {}
 
 -- Upper Price Limit 9 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.delimiter = ";"
--- Upper Price Limit 9 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.encoding = ENC_ASCII
+-- Upper Price Limit 9 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 9
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.display = function(value)
@@ -1379,7 +1379,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_9, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_9.display(text))
   end
   return index
@@ -1390,8 +1390,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10 = {}
 
 -- Tick Size 10 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.delimiter = ";"
--- Tick Size 10 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.encoding = ENC_ASCII
+-- Tick Size 10 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.encoding = ENC_UTF_8
 
 -- Display: Tick Size 10
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.display = function(value)
@@ -1409,7 +1409,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_10, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_10.display(text))
   end
   return index
@@ -1420,8 +1420,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10 = {}
 
 -- Upper Price Limit 10 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.delimiter = ";"
--- Upper Price Limit 10 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.encoding = ENC_ASCII
+-- Upper Price Limit 10 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 10
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.display = function(value)
@@ -1439,7 +1439,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_10, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_10.display(text))
   end
   return index
@@ -1450,8 +1450,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11 = {}
 
 -- Tick Size 11 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.delimiter = ";"
--- Tick Size 11 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.encoding = ENC_ASCII
+-- Tick Size 11 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.encoding = ENC_UTF_8
 
 -- Display: Tick Size 11
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.display = function(value)
@@ -1469,7 +1469,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_11, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_11.display(text))
   end
   return index
@@ -1480,8 +1480,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11 = {}
 
 -- Upper Price Limit 11 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.delimiter = ";"
--- Upper Price Limit 11 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.encoding = ENC_ASCII
+-- Upper Price Limit 11 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 11
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.display = function(value)
@@ -1499,7 +1499,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_11, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_11.display(text))
   end
   return index
@@ -1510,8 +1510,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12 = {}
 
 -- Tick Size 12 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.delimiter = ";"
--- Tick Size 12 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.encoding = ENC_ASCII
+-- Tick Size 12 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.encoding = ENC_UTF_8
 
 -- Display: Tick Size 12
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.display = function(value)
@@ -1529,7 +1529,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_12, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_12.display(text))
   end
   return index
@@ -1540,8 +1540,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12 = {}
 
 -- Upper Price Limit 12 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.delimiter = ";"
--- Upper Price Limit 12 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.encoding = ENC_ASCII
+-- Upper Price Limit 12 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 12
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.display = function(value)
@@ -1559,7 +1559,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_12, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_12.display(text))
   end
   return index
@@ -1570,8 +1570,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13 = {}
 
 -- Tick Size 13 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.delimiter = ";"
--- Tick Size 13 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.encoding = ENC_ASCII
+-- Tick Size 13 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.encoding = ENC_UTF_8
 
 -- Display: Tick Size 13
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.display = function(value)
@@ -1589,7 +1589,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_13, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_13.display(text))
   end
   return index
@@ -1600,8 +1600,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13 = {}
 
 -- Upper Price Limit 13 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.delimiter = ";"
--- Upper Price Limit 13 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.encoding = ENC_ASCII
+-- Upper Price Limit 13 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 13
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.display = function(value)
@@ -1619,7 +1619,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_13, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_13.display(text))
   end
   return index
@@ -1630,8 +1630,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14 = {}
 
 -- Tick Size 14 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.delimiter = ";"
--- Tick Size 14 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.encoding = ENC_ASCII
+-- Tick Size 14 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.encoding = ENC_UTF_8
 
 -- Display: Tick Size 14
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.display = function(value)
@@ -1649,7 +1649,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_14, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_14.display(text))
   end
   return index
@@ -1660,8 +1660,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14 = {}
 
 -- Upper Price Limit 14 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.delimiter = ";"
--- Upper Price Limit 14 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.encoding = ENC_ASCII
+-- Upper Price Limit 14 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 14
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.display = function(value)
@@ -1679,7 +1679,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_14, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_14.display(text))
   end
   return index
@@ -1690,8 +1690,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15 = {}
 
 -- Tick Size 15 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.delimiter = ";"
--- Tick Size 15 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.encoding = ENC_ASCII
+-- Tick Size 15 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.encoding = ENC_UTF_8
 
 -- Display: Tick Size 15
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.display = function(value)
@@ -1709,7 +1709,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_15, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_15.display(text))
   end
   return index
@@ -1720,8 +1720,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15 = {}
 
 -- Upper Price Limit 15 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.delimiter = ";"
--- Upper Price Limit 15 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.encoding = ENC_ASCII
+-- Upper Price Limit 15 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 15
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.display = function(value)
@@ -1739,7 +1739,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_15, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_15.display(text))
   end
   return index
@@ -1750,8 +1750,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16 = {}
 
 -- Tick Size 16 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.delimiter = ";"
--- Tick Size 16 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.encoding = ENC_ASCII
+-- Tick Size 16 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.encoding = ENC_UTF_8
 
 -- Display: Tick Size 16
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.display = function(value)
@@ -1769,7 +1769,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_16, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_16.display(text))
   end
   return index
@@ -1780,8 +1780,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16 = {}
 
 -- Upper Price Limit 16 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.delimiter = ";"
--- Upper Price Limit 16 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.encoding = ENC_ASCII
+-- Upper Price Limit 16 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 16
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.display = function(value)
@@ -1799,7 +1799,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_16, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_16.display(text))
   end
   return index
@@ -1810,8 +1810,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17 = {}
 
 -- Tick Size 17 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.delimiter = ";"
--- Tick Size 17 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.encoding = ENC_ASCII
+-- Tick Size 17 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.encoding = ENC_UTF_8
 
 -- Display: Tick Size 17
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.display = function(value)
@@ -1829,7 +1829,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_17, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_17.display(text))
   end
   return index
@@ -1840,8 +1840,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17 = {}
 
 -- Upper Price Limit 17 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.delimiter = ";"
--- Upper Price Limit 17 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.encoding = ENC_ASCII
+-- Upper Price Limit 17 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 17
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.display = function(value)
@@ -1859,7 +1859,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_17, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_17.display(text))
   end
   return index
@@ -1870,8 +1870,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18 = {}
 
 -- Tick Size 18 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.delimiter = ";"
--- Tick Size 18 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.encoding = ENC_ASCII
+-- Tick Size 18 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.encoding = ENC_UTF_8
 
 -- Display: Tick Size 18
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.display = function(value)
@@ -1889,7 +1889,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_18, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_18.display(text))
   end
   return index
@@ -1900,8 +1900,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18 = {}
 
 -- Upper Price Limit 18 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.delimiter = ";"
--- Upper Price Limit 18 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.encoding = ENC_ASCII
+-- Upper Price Limit 18 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 18
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.display = function(value)
@@ -1919,7 +1919,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_18, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_18.display(text))
   end
   return index
@@ -1930,8 +1930,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19 = {}
 
 -- Tick Size 19 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.delimiter = ";"
--- Tick Size 19 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.encoding = ENC_ASCII
+-- Tick Size 19 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.encoding = ENC_UTF_8
 
 -- Display: Tick Size 19
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.display = function(value)
@@ -1949,7 +1949,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_19, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_19.display(text))
   end
   return index
@@ -1960,8 +1960,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19 = {}
 
 -- Upper Price Limit 19 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.delimiter = ";"
--- Upper Price Limit 19 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.encoding = ENC_ASCII
+-- Upper Price Limit 19 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 19
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.display = function(value)
@@ -1979,7 +1979,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_19, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_19.display(text))
   end
   return index
@@ -1990,8 +1990,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20 = {}
 
 -- Tick Size 20 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.delimiter = ";"
--- Tick Size 20 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.encoding = ENC_ASCII
+-- Tick Size 20 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.encoding = ENC_UTF_8
 
 -- Display: Tick Size 20
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.display = function(value)
@@ -2009,7 +2009,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_20, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_20.display(text))
   end
   return index
@@ -2020,8 +2020,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20 = {}
 
 -- Upper Price Limit 20 ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.delimiter = ";"
--- Upper Price Limit 20 is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.encoding = ENC_ASCII
+-- Upper Price Limit 20 is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.encoding = ENC_UTF_8
 
 -- Display: Upper Price Limit 20
 wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.display = function(value)
@@ -2039,7 +2039,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.upper_price_limit_20, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.upper_price_limit_20.display(text))
   end
   return index
@@ -2050,8 +2050,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits = {}
 
 -- Number of Decimal Digits ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.delimiter = ";"
--- Number of Decimal Digits is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.encoding = ENC_ASCII
+-- Number of Decimal Digits is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.encoding = ENC_UTF_8
 
 -- Display: Number of Decimal Digits
 wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.display = function(value)
@@ -2069,7 +2069,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.number_of_decimal_digits, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.number_of_decimal_digits.display(text))
   end
   return index
@@ -2080,8 +2080,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation = {}
 
 -- Unit of Quotation ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.delimiter = ";"
--- Unit of Quotation is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.encoding = ENC_ASCII
+-- Unit of Quotation is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.encoding = ENC_UTF_8
 
 -- Display: Unit of Quotation
 wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.display = function(value)
@@ -2099,7 +2099,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.unit_of_quotation, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.unit_of_quotation.display(text))
   end
   return index
@@ -2110,8 +2110,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment = {}
 
 -- Market Segment ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.delimiter = ";"
--- Market Segment is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.encoding = ENC_ASCII
+-- Market Segment is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.encoding = ENC_UTF_8
 
 -- Display: Market Segment
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.display = function(value)
@@ -2129,7 +2129,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.dissect = function
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.market_segment, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment.display(text))
   end
   return index
@@ -2140,8 +2140,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement = {}
 
 -- Market Segment Supplement ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.delimiter = ";"
--- Market Segment Supplement is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.encoding = ENC_ASCII
+-- Market Segment Supplement is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.encoding = ENC_UTF_8
 
 -- Display: Market Segment Supplement
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.display = function(value)
@@ -2159,7 +2159,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.dissect
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.market_segment_supplement, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.market_segment_supplement.display(text))
   end
   return index
@@ -2170,8 +2170,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location = {}
 
 -- Clearing Location ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.delimiter = ";"
--- Clearing Location is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.encoding = ENC_ASCII
+-- Clearing Location is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.encoding = ENC_UTF_8
 
 -- Display: Clearing Location
 wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.display = function(value)
@@ -2189,7 +2189,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.clearing_location, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.clearing_location.display(text))
   end
   return index
@@ -2200,8 +2200,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code = {}
 
 -- Primary Market MIC Code ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.delimiter = ";"
--- Primary Market MIC Code is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.encoding = ENC_ASCII
+-- Primary Market MIC Code is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.encoding = ENC_UTF_8
 
 -- Display: Primary Market MIC Code
 wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.display = function(value)
@@ -2219,7 +2219,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.dissect =
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.primary_market_mic_code, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.primary_market_mic_code.display(text))
   end
   return index
@@ -2230,8 +2230,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market = {}
 
 -- Reporting Market ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.delimiter = ";"
--- Reporting Market is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.encoding = ENC_ASCII
+-- Reporting Market is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.encoding = ENC_UTF_8
 
 -- Display: Reporting Market
 wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.display = function(value)
@@ -2249,7 +2249,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.dissect = functi
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.reporting_market, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.reporting_market.display(text))
   end
   return index
@@ -2260,8 +2260,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period = {}
 
 -- Settlement Period ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.delimiter = ";"
--- Settlement Period is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.encoding = ENC_ASCII
+-- Settlement Period is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.encoding = ENC_UTF_8
 
 -- Display: Settlement Period
 wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.display = function(value)
@@ -2279,7 +2279,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.settlement_period, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_period.display(text))
   end
   return index
@@ -2290,8 +2290,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency = {}
 
 -- Settlement Currency ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.delimiter = ";"
--- Settlement Currency is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.encoding = ENC_ASCII
+-- Settlement Currency is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.encoding = ENC_UTF_8
 
 -- Display: Settlement Currency
 wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.display = function(value)
@@ -2309,7 +2309,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.settlement_currency, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.settlement_currency.display(text))
   end
   return index
@@ -2320,8 +2320,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator = {}
 
 -- Closed Book Indicator ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.delimiter = ";"
--- Closed Book Indicator is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.encoding = ENC_ASCII
+-- Closed Book Indicator is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.encoding = ENC_UTF_8
 
 -- Display: Closed Book Indicator
 wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.display = function(value)
@@ -2339,7 +2339,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.closed_book_indicator, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.closed_book_indicator.display(text))
   end
   return index
@@ -2350,8 +2350,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator = {}
 
 -- Market Imbalance Indicator ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.delimiter = ";"
--- Market Imbalance Indicator is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.encoding = ENC_ASCII
+-- Market Imbalance Indicator is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.encoding = ENC_UTF_8
 
 -- Display: Market Imbalance Indicator
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.display = function(value)
@@ -2369,7 +2369,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.dissec
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.market_imbalance_indicator, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.market_imbalance_indicator.display(text))
   end
   return index
@@ -2380,8 +2380,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator = {}
 
 -- CUM/ EX Indicator ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.delimiter = ";"
--- CUM/ EX Indicator is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.encoding = ENC_ASCII
+-- CUM/ EX Indicator is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.encoding = ENC_UTF_8
 
 -- Display: CUM/ EX Indicator
 wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.labels = {
@@ -2404,7 +2404,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.dissect = functi
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.cum_ex_indicator, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.cum_ex_indicator.display(text))
   end
   return index
@@ -2415,8 +2415,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume = {}
 
 -- Minimum Iceberg Total Volume ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.delimiter = ";"
--- Minimum Iceberg Total Volume is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.encoding = ENC_ASCII
+-- Minimum Iceberg Total Volume is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.encoding = ENC_UTF_8
 
 -- Display: Minimum Iceberg Total Volume
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.display = function(value)
@@ -2434,7 +2434,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.diss
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.minimum_iceberg_total_volume, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_total_volume.display(text))
   end
   return index
@@ -2445,8 +2445,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume = 
 
 -- Minimum Iceberg Display Volume ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.delimiter = ";"
--- Minimum Iceberg Display Volume is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.encoding = ENC_ASCII
+-- Minimum Iceberg Display Volume is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.encoding = ENC_UTF_8
 
 -- Display: Minimum Iceberg Display Volume
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.display = function(value)
@@ -2464,7 +2464,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.di
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.minimum_iceberg_display_volume, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_iceberg_display_volume.display(text))
   end
   return index
@@ -2475,8 +2475,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted = {}
 
 -- EMDI Incremental A - Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.delimiter = ";"
--- EMDI Incremental A - Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.encoding = ENC_ASCII
+-- EMDI Incremental A - Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Incremental A - Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.display = function(value)
@@ -2494,7 +2494,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.disse
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_incremental_a_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted.display(text))
   end
   return index
@@ -2505,8 +2505,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port 
 
 -- EMDI Incremental A – Unnetted Port ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.delimiter = ";"
--- EMDI Incremental A – Unnetted Port is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.encoding = ENC_ASCII
+-- EMDI Incremental A – Unnetted Port is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.encoding = ENC_UTF_8
 
 -- Display: EMDI Incremental A – Unnetted Port
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.display = function(value)
@@ -2524,7 +2524,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_incremental_a_unnetted_port, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_a_unnetted_port.display(text))
   end
   return index
@@ -2535,8 +2535,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted = {}
 
 -- EMDI Incremental B – Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.delimiter = ";"
--- EMDI Incremental B – Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.encoding = ENC_ASCII
+-- EMDI Incremental B – Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Incremental B – Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.display = function(value)
@@ -2554,7 +2554,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.disse
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_incremental_b_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted.display(text))
   end
   return index
@@ -2565,8 +2565,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port 
 
 -- EMDI Incremental B – Unnetted Port ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.delimiter = ";"
--- EMDI Incremental B – Unnetted Port is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.encoding = ENC_ASCII
+-- EMDI Incremental B – Unnetted Port is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.encoding = ENC_UTF_8
 
 -- Display: EMDI Incremental B – Unnetted Port
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.display = function(value)
@@ -2584,7 +2584,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_incremental_b_unnetted_port, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_incremental_b_unnetted_port.display(text))
   end
   return index
@@ -2595,8 +2595,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted = {}
 
 -- EMDI Snapshot A – Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.delimiter = ";"
--- EMDI Snapshot A – Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.encoding = ENC_ASCII
+-- EMDI Snapshot A – Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Snapshot A – Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.display = function(value)
@@ -2614,7 +2614,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_snapshot_a_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted.display(text))
   end
   return index
@@ -2625,8 +2625,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port = {
 
 -- EMDI Snapshot A – Unnetted Port ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.delimiter = ";"
--- EMDI Snapshot A – Unnetted Port is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.encoding = ENC_ASCII
+-- EMDI Snapshot A – Unnetted Port is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.encoding = ENC_UTF_8
 
 -- Display: EMDI Snapshot A – Unnetted Port
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.display = function(value)
@@ -2644,7 +2644,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_snapshot_a_unnetted_port, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_a_unnetted_port.display(text))
   end
   return index
@@ -2655,8 +2655,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted = {}
 
 -- EMDI Snapshot B – Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.delimiter = ";"
--- EMDI Snapshot B – Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.encoding = ENC_ASCII
+-- EMDI Snapshot B – Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Snapshot B – Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.display = function(value)
@@ -2674,7 +2674,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_snapshot_b_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted.display(text))
   end
   return index
@@ -2685,8 +2685,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port = {
 
 -- EMDI Snapshot B – Unnetted Port ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.delimiter = ";"
--- EMDI Snapshot B – Unnetted Port is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.encoding = ENC_ASCII
+-- EMDI Snapshot B – Unnetted Port is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.encoding = ENC_UTF_8
 
 -- Display: EMDI Snapshot B – Unnetted Port
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.display = function(value)
@@ -2704,7 +2704,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_snapshot_b_unnetted_port, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_b_unnetted_port.display(text))
   end
   return index
@@ -2715,8 +2715,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted = {}
 
 -- EMDI Market Depth – Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.delimiter = ";"
--- EMDI Market Depth – Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.encoding = ENC_ASCII
+-- EMDI Market Depth – Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Market Depth – Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.display = function(value)
@@ -2734,7 +2734,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.dissec
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_market_depth_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_unnetted.display(text))
   end
   return index
@@ -2745,8 +2745,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_inter
 
 -- EMDI Snapshot Recovery Time Interval - Unnetted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_interval_unnetted.delimiter = ";"
--- EMDI Snapshot Recovery Time Interval - Unnetted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_interval_unnetted.encoding = ENC_ASCII
+-- EMDI Snapshot Recovery Time Interval - Unnetted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_interval_unnetted.encoding = ENC_UTF_8
 
 -- Display: EMDI Snapshot Recovery Time Interval - Unnetted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_interval_unnetted.display = function(value)
@@ -2764,7 +2764,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_inter
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_snapshot_recovery_time_interval_unnetted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_snapshot_recovery_time_interval_unnetted.display(text))
   end
   return index
@@ -2775,8 +2775,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted = {}
 
 -- EMDI Address A - Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.delimiter = ";"
--- EMDI Address A - Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.encoding = ENC_ASCII
+-- EMDI Address A - Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Address A - Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.display = function(value)
@@ -2794,7 +2794,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_address_a_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_a_netted.display(text))
   end
   return index
@@ -2805,8 +2805,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted = {}
 
 -- EMDI Port A – Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.delimiter = ";"
--- EMDI Port A – Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.encoding = ENC_ASCII
+-- EMDI Port A – Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Port A – Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.display = function(value)
@@ -2824,7 +2824,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_port_a_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_a_netted.display(text))
   end
   return index
@@ -2835,8 +2835,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted = {}
 
 -- EMDI Address B - Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.delimiter = ";"
--- EMDI Address B - Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.encoding = ENC_ASCII
+-- EMDI Address B - Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Address B - Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.display = function(value)
@@ -2854,7 +2854,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_address_b_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_address_b_netted.display(text))
   end
   return index
@@ -2865,8 +2865,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted = {}
 
 -- EMDI Port B – Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.delimiter = ";"
--- EMDI Port B – Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.encoding = ENC_ASCII
+-- EMDI Port B – Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Port B – Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.display = function(value)
@@ -2884,7 +2884,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_port_b_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_port_b_netted.display(text))
   end
   return index
@@ -2895,8 +2895,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted = {}
 
 -- EMDI Market Depth – Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.delimiter = ";"
--- EMDI Market Depth – Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.encoding = ENC_ASCII
+-- EMDI Market Depth – Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Market Depth – Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.display = function(value)
@@ -2914,7 +2914,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_market_depth_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_netted.display(text))
   end
   return index
@@ -2925,8 +2925,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_n
 
 -- EMDI Market Depth Time Interval - Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_netted.delimiter = ";"
--- EMDI Market Depth Time Interval - Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_netted.encoding = ENC_ASCII
+-- EMDI Market Depth Time Interval - Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Market Depth Time Interval - Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_netted.display = function(value)
@@ -2944,7 +2944,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_n
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_market_depth_time_interval_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_market_depth_time_interval_netted.display(text))
   end
   return index
@@ -2955,8 +2955,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_nette
 
 -- EMDI Recovery Time Interval - Netted ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_netted.delimiter = ";"
--- EMDI Recovery Time Interval - Netted is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_netted.encoding = ENC_ASCII
+-- EMDI Recovery Time Interval - Netted is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_netted.encoding = ENC_UTF_8
 
 -- Display: EMDI Recovery Time Interval - Netted
 wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_netted.display = function(value)
@@ -2974,7 +2974,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_nette
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.emdi_recovery_time_interval_netted, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.emdi_recovery_time_interval_netted.display(text))
   end
   return index
@@ -2985,8 +2985,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a = {}
 
 -- EOBI Incremental A ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.delimiter = ";"
--- EOBI Incremental A is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.encoding = ENC_ASCII
+-- EOBI Incremental A is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.encoding = ENC_UTF_8
 
 -- Display: EOBI Incremental A
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.display = function(value)
@@ -3004,7 +3004,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_incremental_a, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_a.display(text))
   end
   return index
@@ -3015,8 +3015,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a = {}
 
 -- EOBI Incremental Port A ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.delimiter = ";"
--- EOBI Incremental Port A is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.encoding = ENC_ASCII
+-- EOBI Incremental Port A is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.encoding = ENC_UTF_8
 
 -- Display: EOBI Incremental Port A
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.display = function(value)
@@ -3034,7 +3034,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.dissect =
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_incremental_port_a, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_a.display(text))
   end
   return index
@@ -3045,8 +3045,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b = {}
 
 -- EOBI Incremental B ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.delimiter = ";"
--- EOBI Incremental B is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.encoding = ENC_ASCII
+-- EOBI Incremental B is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.encoding = ENC_UTF_8
 
 -- Display: EOBI Incremental B
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.display = function(value)
@@ -3064,7 +3064,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_incremental_b, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_b.display(text))
   end
   return index
@@ -3075,8 +3075,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b = {}
 
 -- EOBI Incremental Port B ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.delimiter = ";"
--- EOBI Incremental Port B is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.encoding = ENC_ASCII
+-- EOBI Incremental Port B is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.encoding = ENC_UTF_8
 
 -- Display: EOBI Incremental Port B
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.display = function(value)
@@ -3094,7 +3094,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.dissect =
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_incremental_port_b, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_incremental_port_b.display(text))
   end
   return index
@@ -3105,8 +3105,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a = {}
 
 -- EOBI Snapshot A ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.delimiter = ";"
--- EOBI Snapshot A is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.encoding = ENC_ASCII
+-- EOBI Snapshot A is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.encoding = ENC_UTF_8
 
 -- Display: EOBI Snapshot A
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.display = function(value)
@@ -3124,7 +3124,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_snapshot_a, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_a.display(text))
   end
   return index
@@ -3135,8 +3135,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a = {}
 
 -- EOBI Snapshot Port A ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.delimiter = ";"
--- EOBI Snapshot Port A is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.encoding = ENC_ASCII
+-- EOBI Snapshot Port A is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.encoding = ENC_UTF_8
 
 -- Display: EOBI Snapshot Port A
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.display = function(value)
@@ -3154,7 +3154,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_snapshot_port_a, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_a.display(text))
   end
   return index
@@ -3165,8 +3165,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b = {}
 
 -- EOBI Snapshot B ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.delimiter = ";"
--- EOBI Snapshot B is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.encoding = ENC_ASCII
+-- EOBI Snapshot B is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.encoding = ENC_UTF_8
 
 -- Display: EOBI Snapshot B
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.display = function(value)
@@ -3184,7 +3184,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_snapshot_b, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_b.display(text))
   end
   return index
@@ -3195,8 +3195,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b = {}
 
 -- EOBI Snapshot Port B ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.delimiter = ";"
--- EOBI Snapshot Port B is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.encoding = ENC_ASCII
+-- EOBI Snapshot Port B is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.encoding = ENC_UTF_8
 
 -- Display: EOBI Snapshot Port B
 wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.display = function(value)
@@ -3214,7 +3214,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.eobi_snapshot_port_b, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.eobi_snapshot_port_b.display(text))
   end
   return index
@@ -3225,8 +3225,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id = {}
 
 -- Market Maker Member ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.delimiter = ";"
--- Market Maker Member ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.encoding = ENC_ASCII
+-- Market Maker Member ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.encoding = ENC_UTF_8
 
 -- Display: Market Maker Member ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.display = function(value)
@@ -3244,7 +3244,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.dissect = 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.market_maker_member_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker_member_id.display(text))
   end
   return index
@@ -3255,8 +3255,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker = {}
 
 -- Market Maker ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.delimiter = ";"
--- Market Maker is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.encoding = ENC_ASCII
+-- Market Maker is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.encoding = ENC_UTF_8
 
 -- Display: Market Maker
 wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.display = function(value)
@@ -3274,7 +3274,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.market_maker, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.market_maker.display(text))
   end
   return index
@@ -3285,8 +3285,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument = {}
 
 -- Regulatory Liquid Instrument ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.delimiter = ";"
--- Regulatory Liquid Instrument is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.encoding = ENC_ASCII
+-- Regulatory Liquid Instrument is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.encoding = ENC_UTF_8
 
 -- Display: Regulatory Liquid Instrument
 wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.labels = {
@@ -3309,7 +3309,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.diss
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.regulatory_liquid_instrument, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.regulatory_liquid_instrument.display(text))
   end
   return index
@@ -3320,8 +3320,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value = {}
 
 -- Pre-Trade LIS Value ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.delimiter = ";"
--- Pre-Trade LIS Value is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.encoding = ENC_ASCII
+-- Pre-Trade LIS Value is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.encoding = ENC_UTF_8
 
 -- Display: Pre-Trade LIS Value
 wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.display = function(value)
@@ -3339,7 +3339,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.pretrade_lis_value, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.pretrade_lis_value.display(text))
   end
   return index
@@ -3350,8 +3350,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id = {}
 
 -- Partition ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.delimiter = ";"
--- Partition ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.encoding = ENC_ASCII
+-- Partition ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.encoding = ENC_UTF_8
 
 -- Display: Partition ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.labels = {
@@ -3377,7 +3377,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.partition_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.partition_id.display(text))
   end
   return index
@@ -3388,8 +3388,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible = {}
 
 -- Multi CCP-eligible ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.delimiter = ";"
--- Multi CCP-eligible is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.encoding = ENC_ASCII
+-- Multi CCP-eligible is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.encoding = ENC_UTF_8
 
 -- Display: Multi CCP-eligible
 wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.labels = {
@@ -3412,7 +3412,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.multi_ccpeligible, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.multi_ccpeligible.display(text))
   end
   return index
@@ -3423,8 +3423,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band = {}
 
 -- Tick Size Band ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.delimiter = ";"
--- Tick Size Band is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.encoding = ENC_ASCII
+-- Tick Size Band is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.encoding = ENC_UTF_8
 
 -- Display: Tick Size Band
 wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.display = function(value)
@@ -3442,7 +3442,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.dissect = function
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.tick_size_band, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.tick_size_band.display(text))
   end
   return index
@@ -3453,8 +3453,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type = {}
 
 -- Security Sub Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.delimiter = ";"
--- Security Sub Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.encoding = ENC_ASCII
+-- Security Sub Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.encoding = ENC_UTF_8
 
 -- Display: Security Sub Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.display = function(value)
@@ -3472,7 +3472,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.security_sub_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.security_sub_type.display(text))
   end
   return index
@@ -3483,8 +3483,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date = {}
 
 -- Issue Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.delimiter = ";"
--- Issue Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.encoding = ENC_ASCII
+-- Issue Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.encoding = ENC_UTF_8
 
 -- Display: Issue Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.display = function(value)
@@ -3502,7 +3502,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.dissect = function(buf
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.issue_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.issue_date.display(text))
   end
   return index
@@ -3513,8 +3513,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.underlying = {}
 
 -- Underlying ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.delimiter = ";"
--- Underlying is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.encoding = ENC_ASCII
+-- Underlying is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.encoding = ENC_UTF_8
 
 -- Display: Underlying
 wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.display = function(value)
@@ -3532,7 +3532,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.dissect = function(buf
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.underlying, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.underlying.display(text))
   end
   return index
@@ -3543,8 +3543,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date = {}
 
 -- Maturity Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.delimiter = ";"
--- Maturity Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.encoding = ENC_ASCII
+-- Maturity Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.encoding = ENC_UTF_8
 
 -- Display: Maturity Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.display = function(value)
@@ -3562,7 +3562,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.dissect = function(
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.maturity_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.maturity_date.display(text))
   end
   return index
@@ -3573,8 +3573,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator = {}
 
 -- Flat Indicator ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.delimiter = ";"
--- Flat Indicator is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.encoding = ENC_ASCII
+-- Flat Indicator is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.encoding = ENC_UTF_8
 
 -- Display: Flat Indicator
 wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.labels = {
@@ -3598,7 +3598,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.dissect = function
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.flat_indicator, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.flat_indicator.display(text))
   end
   return index
@@ -3609,8 +3609,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate = {}
 
 -- Coupon Rate ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.delimiter = ";"
--- Coupon Rate is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.encoding = ENC_ASCII
+-- Coupon Rate is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.encoding = ENC_UTF_8
 
 -- Display: Coupon Rate
 wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.display = function(value)
@@ -3628,7 +3628,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.coupon_rate, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.coupon_rate.display(text))
   end
   return index
@@ -3639,8 +3639,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date = {}
 
 -- Previous Coupon Payment Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.delimiter = ";"
--- Previous Coupon Payment Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.encoding = ENC_ASCII
+-- Previous Coupon Payment Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.encoding = ENC_UTF_8
 
 -- Display: Previous Coupon Payment Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.display = function(value)
@@ -3658,7 +3658,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.diss
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.previous_coupon_payment_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.previous_coupon_payment_date.display(text))
   end
   return index
@@ -3669,8 +3669,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date = {}
 
 -- Next Coupon Payment Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.delimiter = ";"
--- Next Coupon Payment Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.encoding = ENC_ASCII
+-- Next Coupon Payment Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.encoding = ENC_UTF_8
 
 -- Display: Next Coupon Payment Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.display = function(value)
@@ -3688,7 +3688,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.next_coupon_payment_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.next_coupon_payment_date.display(text))
   end
   return index
@@ -3699,8 +3699,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor = {}
 
 -- Pool Factor ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.delimiter = ";"
--- Pool Factor is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.encoding = ENC_ASCII
+-- Pool Factor is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.encoding = ENC_UTF_8
 
 -- Display: Pool Factor
 wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.display = function(value)
@@ -3718,7 +3718,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.dissect = function(bu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.pool_factor, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.pool_factor.display(text))
   end
   return index
@@ -3729,8 +3729,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient = {}
 
 -- Indexation Coefficient ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.delimiter = ";"
--- Indexation Coefficient is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.encoding = ENC_ASCII
+-- Indexation Coefficient is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.encoding = ENC_UTF_8
 
 -- Display: Indexation Coefficient
 wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.display = function(value)
@@ -3748,7 +3748,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.dissect = 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.indexation_coefficient, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.indexation_coefficient.display(text))
   end
   return index
@@ -3759,8 +3759,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_meth
 
 -- Accrued Interest Calculation Method ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_method.delimiter = ";"
--- Accrued Interest Calculation Method is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_method.encoding = ENC_ASCII
+-- Accrued Interest Calculation Method is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_method.encoding = ENC_UTF_8
 
 -- Display: Accrued Interest Calculation Method
 wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_method.labels = {
@@ -3789,7 +3789,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_meth
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.accrued_interest_calculation_method, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.accrued_interest_calculation_method.display(text))
   end
   return index
@@ -3800,8 +3800,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue = {}
 
 -- Country Of Issue ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.delimiter = ";"
--- Country Of Issue is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.encoding = ENC_ASCII
+-- Country Of Issue is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.encoding = ENC_UTF_8
 
 -- Display: Country Of Issue
 wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.display = function(value)
@@ -3819,7 +3819,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.dissect = functi
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.country_of_issue, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.country_of_issue.display(text))
   end
   return index
@@ -3830,8 +3830,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit = {}
 
 -- Minimum Tradable Unit ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.delimiter = ";"
--- Minimum Tradable Unit is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.encoding = ENC_ASCII
+-- Minimum Tradable Unit is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.encoding = ENC_UTF_8
 
 -- Display: Minimum Tradable Unit
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.display = function(value)
@@ -3849,7 +3849,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.minimum_tradable_unit, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_tradable_unit.display(text))
   end
   return index
@@ -3860,8 +3860,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription = {}
 
 -- In-Subscription ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.delimiter = ";"
--- In-Subscription is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.encoding = ENC_ASCII
+-- In-Subscription is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.encoding = ENC_UTF_8
 
 -- Display: In-Subscription
 wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.labels = {
@@ -3883,7 +3883,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.dissect = function
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.insubscription, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.insubscription.display(text))
   end
   return index
@@ -3894,8 +3894,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price = {}
 
 -- Strike Price ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.delimiter = ";"
--- Strike Price is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.encoding = ENC_ASCII
+-- Strike Price is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.encoding = ENC_UTF_8
 
 -- Display: Strike Price
 wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.display = function(value)
@@ -3913,7 +3913,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.strike_price, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.strike_price.display(text))
   end
   return index
@@ -3924,8 +3924,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity = {}
 
 -- Minimum Order Quantity ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.delimiter = ";"
--- Minimum Order Quantity is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.encoding = ENC_ASCII
+-- Minimum Order Quantity is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.encoding = ENC_UTF_8
 
 -- Display: Minimum Order Quantity
 wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.display = function(value)
@@ -3943,7 +3943,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.dissect = 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.minimum_order_quantity, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.minimum_order_quantity.display(text))
   end
   return index
@@ -3954,8 +3954,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market = {}
 
 -- Off-Book Reporting Market ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.delimiter = ";"
--- Off-Book Reporting Market is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.encoding = ENC_ASCII
+-- Off-Book Reporting Market is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.encoding = ENC_UTF_8
 
 -- Display: Off-Book Reporting Market
 wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.display = function(value)
@@ -3973,7 +3973,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.dissect 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.offbook_reporting_market, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.offbook_reporting_market.display(text))
   end
   return index
@@ -3984,8 +3984,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type = {}
 
 -- Instrument Auction Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.delimiter = ";"
--- Instrument Auction Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.encoding = ENC_ASCII
+-- Instrument Auction Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.encoding = ENC_UTF_8
 
 -- Display: Instrument Auction Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.labels = {
@@ -4009,7 +4009,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.dissect =
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.instrument_auction_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.instrument_auction_type.display(text))
   end
   return index
@@ -4020,8 +4020,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id = {}
 
 -- Specialist Member ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.delimiter = ";"
--- Specialist Member ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.encoding = ENC_ASCII
+-- Specialist Member ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.encoding = ENC_UTF_8
 
 -- Display: Specialist Member ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.display = function(value)
@@ -4039,7 +4039,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.specialist_member_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_member_id.display(text))
   end
   return index
@@ -4050,8 +4050,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist = {}
 
 -- Specialist ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.delimiter = ";"
--- Specialist is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.encoding = ENC_ASCII
+-- Specialist is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.encoding = ENC_UTF_8
 
 -- Display: Specialist
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.display = function(value)
@@ -4069,7 +4069,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.dissect = function(buf
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.specialist, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.specialist.display(text))
   end
   return index
@@ -4080,8 +4080,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group = {
 
 -- Liquidity Provider User Group ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.delimiter = ";"
--- Liquidity Provider User Group is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.encoding = ENC_ASCII
+-- Liquidity Provider User Group is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.encoding = ENC_UTF_8
 
 -- Display: Liquidity Provider User Group
 wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.display = function(value)
@@ -4099,7 +4099,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.liquidity_provider_user_group, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_provider_user_group.display(text))
   end
   return index
@@ -4110,8 +4110,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group = {}
 
 -- Specialist User Group ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.delimiter = ";"
--- Specialist User Group is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.encoding = ENC_ASCII
+-- Specialist User Group is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.encoding = ENC_UTF_8
 
 -- Display: Specialist User Group
 wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.display = function(value)
@@ -4129,7 +4129,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.dissect = f
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.specialist_user_group, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.specialist_user_group.display(text))
   end
   return index
@@ -4140,8 +4140,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start = {}
 
 -- Quoting Period Start ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.delimiter = ";"
--- Quoting Period Start is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.encoding = ENC_ASCII
+-- Quoting Period Start is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.encoding = ENC_UTF_8
 
 -- Display: Quoting Period Start
 wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.display = function(value)
@@ -4159,7 +4159,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.quoting_period_start, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_start.display(text))
   end
   return index
@@ -4170,8 +4170,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end = {}
 
 -- Quoting Period End ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.delimiter = ";"
--- Quoting Period End is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.encoding = ENC_ASCII
+-- Quoting Period End is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.encoding = ENC_UTF_8
 
 -- Display: Quoting Period End
 wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.display = function(value)
@@ -4189,7 +4189,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.quoting_period_end, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.quoting_period_end.display(text))
   end
   return index
@@ -4200,8 +4200,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.currency = {}
 
 -- Currency ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.currency.delimiter = ";"
--- Currency is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.currency.encoding = ENC_ASCII
+-- Currency is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.currency.encoding = ENC_UTF_8
 
 -- Display: Currency
 wbag_xetravienna_tradableinstruments_csv_v15_0.currency.display = function(value)
@@ -4219,7 +4219,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.currency.dissect = function(buffe
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.currency, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.currency.display(text))
   end
   return index
@@ -4230,8 +4230,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type = {}
 
 -- Warrant Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.delimiter = ";"
--- Warrant Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.encoding = ENC_ASCII
+-- Warrant Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.encoding = ENC_UTF_8
 
 -- Display: Warrant Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.labels = {
@@ -4257,7 +4257,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.warrant_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.warrant_type.display(text))
   end
   return index
@@ -4268,8 +4268,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date = {}
 
 -- First Trading Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.delimiter = ";"
--- First Trading Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.encoding = ENC_ASCII
+-- First Trading Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.encoding = ENC_UTF_8
 
 -- Display: First Trading Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.display = function(value)
@@ -4287,7 +4287,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.dissect = func
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.first_trading_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.first_trading_date.display(text))
   end
   return index
@@ -4298,8 +4298,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date = {}
 
 -- Last Trading Date ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.delimiter = ";"
--- Last Trading Date is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.encoding = ENC_ASCII
+-- Last Trading Date is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.encoding = ENC_UTF_8
 
 -- Display: Last Trading Date
 wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.display = function(value)
@@ -4317,7 +4317,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.dissect = funct
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.last_trading_date, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.last_trading_date.display(text))
   end
   return index
@@ -4328,8 +4328,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type = {}
 
 -- Deposit Type ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.delimiter = ";"
--- Deposit Type is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.encoding = ENC_ASCII
+-- Deposit Type is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.encoding = ENC_UTF_8
 
 -- Display: Deposit Type
 wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.display = function(value)
@@ -4347,7 +4347,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.dissect = function(b
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.deposit_type, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.deposit_type.display(text))
   end
   return index
@@ -4358,8 +4358,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support = {}
 
 -- Single Sided Quote Support ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.delimiter = ";"
--- Single Sided Quote Support is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.encoding = ENC_ASCII
+-- Single Sided Quote Support is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.encoding = ENC_UTF_8
 
 -- Display: Single Sided Quote Support
 wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.labels = {
@@ -4383,7 +4383,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.dissec
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.single_sided_quote_support, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.single_sided_quote_support.display(text))
   end
   return index
@@ -4394,8 +4394,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class = {}
 
 -- Liquidity Class ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.delimiter = ";"
--- Liquidity Class is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.encoding = ENC_ASCII
+-- Liquidity Class is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.encoding = ENC_UTF_8
 
 -- Display: Liquidity Class
 wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.labels = {
@@ -4420,7 +4420,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.liquidity_class, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.liquidity_class.display(text))
   end
   return index
@@ -4431,8 +4431,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator = {}
 
 -- Cover Indicator ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.delimiter = ";"
--- Cover Indicator is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.encoding = ENC_ASCII
+-- Cover Indicator is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.encoding = ENC_UTF_8
 
 -- Display: Cover Indicator
 wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.labels = {
@@ -4456,7 +4456,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.cover_indicator, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.cover_indicator.display(text))
   end
   return index
@@ -4467,8 +4467,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction 
 
 -- VolatilityCorridorOpeningAuction ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.delimiter = ";"
--- VolatilityCorridorOpeningAuction is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.encoding = ENC_ASCII
+-- VolatilityCorridorOpeningAuction is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.encoding = ENC_UTF_8
 
 -- Display: VolatilityCorridorOpeningAuction
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.display = function(value)
@@ -4486,7 +4486,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.volatilitycorridoropeningauction, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridoropeningauction.display(text))
   end
   return index
@@ -4497,8 +4497,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction
 
 -- VolatilityCorridorIntradayAuction ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction.delimiter = ";"
--- VolatilityCorridorIntradayAuction is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction.encoding = ENC_ASCII
+-- VolatilityCorridorIntradayAuction is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction.encoding = ENC_UTF_8
 
 -- Display: VolatilityCorridorIntradayAuction
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction.display = function(value)
@@ -4516,7 +4516,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.volatilitycorridorintradayauction, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorintradayauction.display(text))
   end
   return index
@@ -4527,8 +4527,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction 
 
 -- VolatilityCorridorClosingAuction ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.delimiter = ";"
--- VolatilityCorridorClosingAuction is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.encoding = ENC_ASCII
+-- VolatilityCorridorClosingAuction is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.encoding = ENC_UTF_8
 
 -- Display: VolatilityCorridorClosingAuction
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.display = function(value)
@@ -4546,7 +4546,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.volatilitycorridorclosingauction, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorclosingauction.display(text))
   end
   return index
@@ -4557,8 +4557,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous = {}
 
 -- VolatilityCorridorContinuous ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.delimiter = ";"
--- VolatilityCorridorContinuous is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.encoding = ENC_ASCII
+-- VolatilityCorridorContinuous is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.encoding = ENC_UTF_8
 
 -- Display: VolatilityCorridorContinuous
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.display = function(value)
@@ -4576,7 +4576,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.diss
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.volatilitycorridorcontinuous, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.volatilitycorridorcontinuous.display(text))
   end
   return index
@@ -4587,8 +4587,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading = {}
 
 -- disableOnBookTrading ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.delimiter = ";"
--- disableOnBookTrading is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.encoding = ENC_ASCII
+-- disableOnBookTrading is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.encoding = ENC_UTF_8
 
 -- Display: disableOnBookTrading
 wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.display = function(value)
@@ -4606,7 +4606,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.dissect = fu
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.disableonbooktrading, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.disableonbooktrading.display(text))
   end
   return index
@@ -4617,8 +4617,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity = {}
 
 -- Maximum Order Quantity ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.delimiter = ";"
--- Maximum Order Quantity is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.encoding = ENC_ASCII
+-- Maximum Order Quantity is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.encoding = ENC_UTF_8
 
 -- Display: Maximum Order Quantity
 wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.display = function(value)
@@ -4636,7 +4636,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.dissect = 
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.maximum_order_quantity, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_quantity.display(text))
   end
   return index
@@ -4647,8 +4647,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value = {}
 
 -- Maximum Order Value ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.delimiter = ";"
--- Maximum Order Value is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.encoding = ENC_ASCII
+-- Maximum Order Value is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.encoding = ENC_UTF_8
 
 -- Display: Maximum Order Value
 wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.display = function(value)
@@ -4666,7 +4666,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.dissect = fun
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.maximum_order_value, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.maximum_order_value.display(text))
   end
   return index
@@ -4677,8 +4677,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value = {
 
 -- Security Classification Value ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.delimiter = ";"
--- Security Classification Value is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.encoding = ENC_ASCII
+-- Security Classification Value is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.encoding = ENC_UTF_8
 
 -- Display: Security Classification Value
 wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.labels = {
@@ -4702,7 +4702,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.security_classification_value, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.security_classification_value.display(text))
   end
   return index
@@ -4713,8 +4713,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading = {}
 
 -- MidpointTrading ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.delimiter = ";"
--- MidpointTrading is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.encoding = ENC_ASCII
+-- MidpointTrading is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.encoding = ENC_UTF_8
 
 -- Display: MidpointTrading
 wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.labels = {
@@ -4737,7 +4737,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.dissect = functio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.midpointtrading, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.midpointtrading.display(text))
   end
   return index
@@ -4748,8 +4748,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id = {}
 
 -- Midpoint Execution Venue ID ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.delimiter = ";"
--- Midpoint Execution Venue ID is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.encoding = ENC_ASCII
+-- Midpoint Execution Venue ID is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.encoding = ENC_UTF_8
 
 -- Display: Midpoint Execution Venue ID
 wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.display = function(value)
@@ -4767,7 +4767,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.disse
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.midpoint_execution_venue_id, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.midpoint_execution_venue_id.display(text))
   end
   return index
@@ -4778,8 +4778,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit = {
 
 -- FixedAbsVolaInterruptionLimit ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.delimiter = ";"
--- FixedAbsVolaInterruptionLimit is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.encoding = ENC_ASCII
+-- FixedAbsVolaInterruptionLimit is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.encoding = ENC_UTF_8
 
 -- Display: FixedAbsVolaInterruptionLimit
 wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.display = function(value)
@@ -4797,7 +4797,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.fixedabsvolainterruptionlimit, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.fixedabsvolainterruptionlimit.display(text))
   end
   return index
@@ -4808,8 +4808,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit = {
 
 -- FloatAbsVolaInterruptionLimit ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.delimiter = ";"
--- FloatAbsVolaInterruptionLimit is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.encoding = ENC_ASCII
+-- FloatAbsVolaInterruptionLimit is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.encoding = ENC_UTF_8
 
 -- Display: FloatAbsVolaInterruptionLimit
 wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.display = function(value)
@@ -4827,7 +4827,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.floatabsvolainterruptionlimit, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.floatabsvolainterruptionlimit.display(text))
   end
   return index
@@ -4838,8 +4838,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit = {
 
 -- FixedPctVolaInterruptionLimit ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.delimiter = ";"
--- FixedPctVolaInterruptionLimit is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.encoding = ENC_ASCII
+-- FixedPctVolaInterruptionLimit is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.encoding = ENC_UTF_8
 
 -- Display: FixedPctVolaInterruptionLimit
 wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.display = function(value)
@@ -4857,7 +4857,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.fixedpctvolainterruptionlimit, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.fixedpctvolainterruptionlimit.display(text))
   end
   return index
@@ -4868,8 +4868,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit = {
 
 -- FloatPctVolaInterruptionLimit ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.delimiter = ";"
--- FloatPctVolaInterruptionLimit is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.encoding = ENC_ASCII
+-- FloatPctVolaInterruptionLimit is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.encoding = ENC_UTF_8
 
 -- Display: FloatPctVolaInterruptionLimit
 wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.display = function(value)
@@ -4887,7 +4887,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.dis
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.floatpctvolainterruptionlimit, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.floatpctvolainterruptionlimit.display(text))
   end
   return index
@@ -4898,8 +4898,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default =
 
 -- Cross Match Instruction Default ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.delimiter = ";"
--- Cross Match Instruction Default is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.encoding = ENC_ASCII
+-- Cross Match Instruction Default is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.encoding = ENC_UTF_8
 
 -- Display: Cross Match Instruction Default
 wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.labels = {
@@ -4923,7 +4923,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.d
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.cross_match_instruction_default, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.cross_match_instruction_default.display(text))
   end
   return index
@@ -4934,8 +4934,8 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auctio
 
 -- Volatility Corridor Retail Auction ends at ";"
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auction.delimiter = ";"
--- Volatility Corridor Retail Auction is text in Ascii
-wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auction.encoding = ENC_ASCII
+-- Volatility Corridor Retail Auction is text in Utf8
+wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auction.encoding = ENC_UTF_8
 
 -- Display: Volatility Corridor Retail Auction
 wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auction.display = function(value)
@@ -4953,7 +4953,7 @@ wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auctio
   end
   local text = string.sub(wbag_xetravienna_tradableinstruments_csv_v15_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_wbag_xetravienna_tradableinstruments_csv_v15_0.fields.volatility_corridor_retail_auction, buffer(offset, length), text, wbag_xetravienna_tradableinstruments_csv_v15_0.volatility_corridor_retail_auction.display(text))
   end
   return index

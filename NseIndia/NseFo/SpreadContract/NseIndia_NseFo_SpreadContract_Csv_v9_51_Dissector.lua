@@ -256,8 +256,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator = {}
 
 -- Segment Indicator ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.delimiter = "|"
--- Segment Indicator is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.encoding = ENC_ASCII
+-- Segment Indicator is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.encoding = ENC_UTF_8
 
 -- Display: Segment Indicator
 nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.display = function(value)
@@ -275,7 +275,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.dissect = function(buf
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.segment_indicator, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.segment_indicator.display(text))
   end
   return index
@@ -286,8 +286,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.version_number = {}
 
 -- Version Number ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.version_number.delimiter = "|"
--- Version Number is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.version_number.encoding = ENC_ASCII
+-- Version Number is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.version_number.encoding = ENC_UTF_8
 
 -- Display: Version Number
 nseindia_nsefo_spreadcontract_csv_v9_51.version_number.display = function(value)
@@ -305,7 +305,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.version_number.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.version_number, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.version_number.display(text))
   end
   return index
@@ -380,8 +380,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1 = {}
 
 -- Instrument Name 1 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.delimiter = "|"
--- Instrument Name 1 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.encoding = ENC_ASCII
+-- Instrument Name 1 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.encoding = ENC_UTF_8
 
 -- Display: Instrument Name 1
 nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.display = function(value)
@@ -399,7 +399,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.dissect = function(buf
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.instrument_name_1, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_1.display(text))
   end
   return index
@@ -410,8 +410,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1 = {}
 
 -- Symbol 1 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.delimiter = "|"
--- Symbol 1 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.encoding = ENC_ASCII
+-- Symbol 1 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.encoding = ENC_UTF_8
 
 -- Display: Symbol 1
 nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.display = function(value)
@@ -429,7 +429,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.dissect = function(buffer, offs
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.symbol_1, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.symbol_1.display(text))
   end
   return index
@@ -440,8 +440,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.series_1 = {}
 
 -- Series 1 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.series_1.delimiter = "|"
--- Series 1 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.series_1.encoding = ENC_ASCII
+-- Series 1 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.series_1.encoding = ENC_UTF_8
 
 -- Display: Series 1
 nseindia_nsefo_spreadcontract_csv_v9_51.series_1.display = function(value)
@@ -459,7 +459,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.series_1.dissect = function(buffer, offs
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.series_1, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.series_1.display(text))
   end
   return index
@@ -556,8 +556,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1 = {}
 
 -- Option Type 1 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.delimiter = "|"
--- Option Type 1 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.encoding = ENC_ASCII
+-- Option Type 1 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.encoding = ENC_UTF_8
 
 -- Display: Option Type 1
 nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.labels = {
@@ -581,7 +581,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.dissect = function(buffer,
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.option_type_1, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.option_type_1.display(text))
   end
   return index
@@ -624,8 +624,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2 = {}
 
 -- Instrument Name 2 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.delimiter = "|"
--- Instrument Name 2 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.encoding = ENC_ASCII
+-- Instrument Name 2 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.encoding = ENC_UTF_8
 
 -- Display: Instrument Name 2
 nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.display = function(value)
@@ -643,7 +643,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.dissect = function(buf
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.instrument_name_2, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.instrument_name_2.display(text))
   end
   return index
@@ -654,8 +654,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2 = {}
 
 -- Symbol 2 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.delimiter = "|"
--- Symbol 2 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.encoding = ENC_ASCII
+-- Symbol 2 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.encoding = ENC_UTF_8
 
 -- Display: Symbol 2
 nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.display = function(value)
@@ -673,7 +673,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.dissect = function(buffer, offs
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.symbol_2, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.symbol_2.display(text))
   end
   return index
@@ -684,8 +684,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.series_2 = {}
 
 -- Series 2 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.series_2.delimiter = "|"
--- Series 2 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.series_2.encoding = ENC_ASCII
+-- Series 2 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.series_2.encoding = ENC_UTF_8
 
 -- Display: Series 2
 nseindia_nsefo_spreadcontract_csv_v9_51.series_2.display = function(value)
@@ -703,7 +703,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.series_2.dissect = function(buffer, offs
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.series_2, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.series_2.display(text))
   end
   return index
@@ -800,8 +800,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2 = {}
 
 -- Option Type 2 ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.delimiter = "|"
--- Option Type 2 is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.encoding = ENC_ASCII
+-- Option Type 2 is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.encoding = ENC_UTF_8
 
 -- Display: Option Type 2
 nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.labels = {
@@ -825,7 +825,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.dissect = function(buffer,
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.option_type_2, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.option_type_2.display(text))
   end
   return index
@@ -1220,8 +1220,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.eligibility = {}
 
 -- Eligibility ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.delimiter = "|"
--- Eligibility is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.encoding = ENC_ASCII
+-- Eligibility is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.encoding = ENC_UTF_8
 
 -- Display: Eligibility
 nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.labels = {
@@ -1244,7 +1244,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.eligibility, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.eligibility.display(text))
   end
   return index
@@ -1255,8 +1255,8 @@ nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag = {}
 
 -- Delete Flag ends at "|"
 nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.delimiter = "|"
--- Delete Flag is text in Ascii
-nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.encoding = ENC_ASCII
+-- Delete Flag is text in Utf8
+nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.encoding = ENC_UTF_8
 
 -- Display: Delete Flag
 nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.labels = {
@@ -1279,7 +1279,7 @@ nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsefo_spreadcontract_csv_v9_51.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_spreadcontract_csv_v9_51.fields.delete_flag, buffer(offset, length), text, nseindia_nsefo_spreadcontract_csv_v9_51.delete_flag.display(text))
   end
   return index

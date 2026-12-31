@@ -185,8 +185,8 @@ a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource = {}
 
 -- OpeningPriceSource ends at ","
 a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.delimiter = ","
--- OpeningPriceSource is text in Ascii
-a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.encoding = ENC_ASCII
+-- OpeningPriceSource is text in Utf8
+a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.encoding = ENC_UTF_8
 
 -- Display: OpeningPriceSource
 a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.labels = {
@@ -210,7 +210,7 @@ a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.dissect = functio
   end
   local text = string.sub(a2x_a2xequities_inwardlistedprices_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_inwardlistedprices_csv_v1_2.fields.openingpricesource, buffer(offset, length), text, a2x_a2xequities_inwardlistedprices_csv_v1_2.openingpricesource.display(text))
   end
   return index
@@ -260,8 +260,8 @@ a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource = {}
 
 -- ClosingPriceSource ends at ","
 a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.delimiter = ","
--- ClosingPriceSource is text in Ascii
-a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.encoding = ENC_ASCII
+-- ClosingPriceSource is text in Utf8
+a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.encoding = ENC_UTF_8
 
 -- Display: ClosingPriceSource
 a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.labels = {
@@ -287,7 +287,7 @@ a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.dissect = functio
   end
   local text = string.sub(a2x_a2xequities_inwardlistedprices_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_inwardlistedprices_csv_v1_2.fields.closingpricesource, buffer(offset, length), text, a2x_a2xequities_inwardlistedprices_csv_v1_2.closingpricesource.display(text))
   end
   return index

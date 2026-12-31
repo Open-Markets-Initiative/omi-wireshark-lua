@@ -110,8 +110,8 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index = {}
 
 -- index ends at ","
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.delimiter = ","
--- index is text in Ascii
-nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.encoding = ENC_ASCII
+-- index is text in Utf8
+nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.encoding = ENC_UTF_8
 
 -- Display: index
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.display = function(value)
@@ -129,7 +129,7 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.dissect = function(buffe
   end
   local text = string.sub(nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.fields.index, buffer(offset, length), text, nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.index.display(text))
   end
   return index
@@ -140,8 +140,8 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument = {}
 
 -- instrument ends at ","
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.delimiter = ","
--- instrument is text in Ascii
-nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.encoding = ENC_ASCII
+-- instrument is text in Utf8
+nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.encoding = ENC_UTF_8
 
 -- Display: instrument
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.labels = {
@@ -164,7 +164,7 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.dissect = function(
   end
   local text = string.sub(nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.fields.instrument, buffer(offset, length), text, nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.instrument.display(text))
   end
   return index
@@ -207,8 +207,8 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category = {}
 
 -- category ends at ","
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.delimiter = ","
--- category is text in Ascii
-nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.encoding = ENC_ASCII
+-- category is text in Utf8
+nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.encoding = ENC_UTF_8
 
 -- Display: category
 nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.display = function(value)
@@ -226,7 +226,7 @@ nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.dissect = function(bu
   end
   local text = string.sub(nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.fields.category, buffer(offset, length), text, nseindia_nsefo_indexpositionlimit_csv_v2026_12_17.category.display(text))
   end
   return index

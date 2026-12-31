@@ -344,8 +344,8 @@ nseindia_nsecom_contract_csv_v3_6.market_string = {}
 
 -- Market String ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_string.delimiter = "|"
--- Market String is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_string.encoding = ENC_ASCII
+-- Market String is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_string.encoding = ENC_UTF_8
 
 -- Display: Market String
 nseindia_nsecom_contract_csv_v3_6.market_string.display = function(value)
@@ -363,7 +363,7 @@ nseindia_nsecom_contract_csv_v3_6.market_string.dissect = function(buffer, offse
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_string, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_string.display(text))
   end
   return index
@@ -374,8 +374,8 @@ nseindia_nsecom_contract_csv_v3_6.version_number = {}
 
 -- Version Number ends at "|"
 nseindia_nsecom_contract_csv_v3_6.version_number.delimiter = "|"
--- Version Number is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.version_number.encoding = ENC_ASCII
+-- Version Number is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.version_number.encoding = ENC_UTF_8
 
 -- Display: Version Number
 nseindia_nsecom_contract_csv_v3_6.version_number.display = function(value)
@@ -393,7 +393,7 @@ nseindia_nsecom_contract_csv_v3_6.version_number.dissect = function(buffer, offs
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.version_number, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.version_number.display(text))
   end
   return index
@@ -468,8 +468,8 @@ nseindia_nsecom_contract_csv_v3_6.instrument_name = {}
 
 -- Instrument Name ends at "|"
 nseindia_nsecom_contract_csv_v3_6.instrument_name.delimiter = "|"
--- Instrument Name is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.instrument_name.encoding = ENC_ASCII
+-- Instrument Name is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.instrument_name.encoding = ENC_UTF_8
 
 -- Display: Instrument Name
 nseindia_nsecom_contract_csv_v3_6.instrument_name.display = function(value)
@@ -487,7 +487,7 @@ nseindia_nsecom_contract_csv_v3_6.instrument_name.dissect = function(buffer, off
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.instrument_name, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.instrument_name.display(text))
   end
   return index
@@ -498,8 +498,8 @@ nseindia_nsecom_contract_csv_v3_6.symbol = {}
 
 -- Symbol ends at "|"
 nseindia_nsecom_contract_csv_v3_6.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nseindia_nsecom_contract_csv_v3_6.symbol.display = function(value)
@@ -517,7 +517,7 @@ nseindia_nsecom_contract_csv_v3_6.symbol.dissect = function(buffer, offset, pack
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.symbol, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.symbol.display(text))
   end
   return index
@@ -528,8 +528,8 @@ nseindia_nsecom_contract_csv_v3_6.series = {}
 
 -- Series ends at "|"
 nseindia_nsecom_contract_csv_v3_6.series.delimiter = "|"
--- Series is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.series.encoding = ENC_ASCII
+-- Series is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.series.encoding = ENC_UTF_8
 
 -- Display: Series
 nseindia_nsecom_contract_csv_v3_6.series.display = function(value)
@@ -547,7 +547,7 @@ nseindia_nsecom_contract_csv_v3_6.series.dissect = function(buffer, offset, pack
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.series, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.series.display(text))
   end
   return index
@@ -558,8 +558,8 @@ nseindia_nsecom_contract_csv_v3_6.reserved_1 = {}
 
 -- Reserved 1 ends at "|"
 nseindia_nsecom_contract_csv_v3_6.reserved_1.delimiter = "|"
--- Reserved 1 is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.reserved_1.encoding = ENC_ASCII
+-- Reserved 1 is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.reserved_1.encoding = ENC_UTF_8
 
 -- Display: Reserved 1
 nseindia_nsecom_contract_csv_v3_6.reserved_1.display = function(value)
@@ -577,7 +577,7 @@ nseindia_nsecom_contract_csv_v3_6.reserved_1.dissect = function(buffer, offset, 
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.reserved_1, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.reserved_1.display(text))
   end
   return index
@@ -680,8 +680,8 @@ nseindia_nsecom_contract_csv_v3_6.option_type = {}
 
 -- Option Type ends at "|"
 nseindia_nsecom_contract_csv_v3_6.option_type.delimiter = "|"
--- Option Type is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.option_type.encoding = ENC_ASCII
+-- Option Type is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.option_type.encoding = ENC_UTF_8
 
 -- Display: Option Type
 nseindia_nsecom_contract_csv_v3_6.option_type.labels = {
@@ -705,7 +705,7 @@ nseindia_nsecom_contract_csv_v3_6.option_type.dissect = function(buffer, offset,
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.option_type, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.option_type.display(text))
   end
   return index
@@ -780,8 +780,8 @@ nseindia_nsecom_contract_csv_v3_6.reserved_identifier = {}
 
 -- Reserved Identifier ends at "|"
 nseindia_nsecom_contract_csv_v3_6.reserved_identifier.delimiter = "|"
--- Reserved Identifier is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.reserved_identifier.encoding = ENC_ASCII
+-- Reserved Identifier is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.reserved_identifier.encoding = ENC_UTF_8
 
 -- Display: Reserved Identifier
 nseindia_nsecom_contract_csv_v3_6.reserved_identifier.labels = {
@@ -811,7 +811,7 @@ nseindia_nsecom_contract_csv_v3_6.reserved_identifier.dissect = function(buffer,
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.reserved_identifier, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.reserved_identifier.display(text))
   end
   return index
@@ -933,8 +933,8 @@ nseindia_nsecom_contract_csv_v3_6.market_1_eligibility = {}
 
 -- Market 1 Eligibility ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.delimiter = "|"
--- Market 1 Eligibility is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.encoding = ENC_ASCII
+-- Market 1 Eligibility is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.encoding = ENC_UTF_8
 
 -- Display: Market 1 Eligibility
 nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.labels = {
@@ -957,7 +957,7 @@ nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_1_eligibility, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_1_eligibility.display(text))
   end
   return index
@@ -968,8 +968,8 @@ nseindia_nsecom_contract_csv_v3_6.market_1_reserved = {}
 
 -- Market 1 Reserved ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_1_reserved.delimiter = "|"
--- Market 1 Reserved is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_1_reserved.encoding = ENC_ASCII
+-- Market 1 Reserved is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_1_reserved.encoding = ENC_UTF_8
 
 -- Display: Market 1 Reserved
 nseindia_nsecom_contract_csv_v3_6.market_1_reserved.display = function(value)
@@ -987,7 +987,7 @@ nseindia_nsecom_contract_csv_v3_6.market_1_reserved.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_1_reserved, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_1_reserved.display(text))
   end
   return index
@@ -1039,8 +1039,8 @@ nseindia_nsecom_contract_csv_v3_6.market_2_eligibility = {}
 
 -- Market 2 Eligibility ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.delimiter = "|"
--- Market 2 Eligibility is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.encoding = ENC_ASCII
+-- Market 2 Eligibility is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.encoding = ENC_UTF_8
 
 -- Display: Market 2 Eligibility
 nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.labels = {
@@ -1063,7 +1063,7 @@ nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_2_eligibility, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_2_eligibility.display(text))
   end
   return index
@@ -1074,8 +1074,8 @@ nseindia_nsecom_contract_csv_v3_6.market_2_reserved = {}
 
 -- Market 2 Reserved ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_2_reserved.delimiter = "|"
--- Market 2 Reserved is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_2_reserved.encoding = ENC_ASCII
+-- Market 2 Reserved is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_2_reserved.encoding = ENC_UTF_8
 
 -- Display: Market 2 Reserved
 nseindia_nsecom_contract_csv_v3_6.market_2_reserved.display = function(value)
@@ -1093,7 +1093,7 @@ nseindia_nsecom_contract_csv_v3_6.market_2_reserved.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_2_reserved, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_2_reserved.display(text))
   end
   return index
@@ -1145,8 +1145,8 @@ nseindia_nsecom_contract_csv_v3_6.market_3_eligibility = {}
 
 -- Market 3 Eligibility ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.delimiter = "|"
--- Market 3 Eligibility is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.encoding = ENC_ASCII
+-- Market 3 Eligibility is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.encoding = ENC_UTF_8
 
 -- Display: Market 3 Eligibility
 nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.labels = {
@@ -1169,7 +1169,7 @@ nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_3_eligibility, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_3_eligibility.display(text))
   end
   return index
@@ -1180,8 +1180,8 @@ nseindia_nsecom_contract_csv_v3_6.market_3_reserved = {}
 
 -- Market 3 Reserved ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_3_reserved.delimiter = "|"
--- Market 3 Reserved is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_3_reserved.encoding = ENC_ASCII
+-- Market 3 Reserved is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_3_reserved.encoding = ENC_UTF_8
 
 -- Display: Market 3 Reserved
 nseindia_nsecom_contract_csv_v3_6.market_3_reserved.display = function(value)
@@ -1199,7 +1199,7 @@ nseindia_nsecom_contract_csv_v3_6.market_3_reserved.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_3_reserved, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_3_reserved.display(text))
   end
   return index
@@ -1251,8 +1251,8 @@ nseindia_nsecom_contract_csv_v3_6.market_4_eligibility = {}
 
 -- Market 4 Eligibility ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.delimiter = "|"
--- Market 4 Eligibility is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.encoding = ENC_ASCII
+-- Market 4 Eligibility is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.encoding = ENC_UTF_8
 
 -- Display: Market 4 Eligibility
 nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.labels = {
@@ -1275,7 +1275,7 @@ nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_4_eligibility, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_4_eligibility.display(text))
   end
   return index
@@ -1286,8 +1286,8 @@ nseindia_nsecom_contract_csv_v3_6.market_4_reserved = {}
 
 -- Market 4 Reserved ends at "|"
 nseindia_nsecom_contract_csv_v3_6.market_4_reserved.delimiter = "|"
--- Market 4 Reserved is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.market_4_reserved.encoding = ENC_ASCII
+-- Market 4 Reserved is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.market_4_reserved.encoding = ENC_UTF_8
 
 -- Display: Market 4 Reserved
 nseindia_nsecom_contract_csv_v3_6.market_4_reserved.display = function(value)
@@ -1305,7 +1305,7 @@ nseindia_nsecom_contract_csv_v3_6.market_4_reserved.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.market_4_reserved, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.market_4_reserved.display(text))
   end
   return index
@@ -1318,7 +1318,7 @@ nseindia_nsecom_contract_csv_v3_6.issue_start_date = {}
 nseindia_nsecom_contract_csv_v3_6.issue_start_date.delimiter = "|"
 -- Issue Start Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.issue_start_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.issue_start_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.issue_start_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.issue_start_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Issue Start Date
@@ -1372,7 +1372,7 @@ nseindia_nsecom_contract_csv_v3_6.interest_payment_date = {}
 nseindia_nsecom_contract_csv_v3_6.interest_payment_date.delimiter = "|"
 -- Interest Payment Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.interest_payment_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.interest_payment_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.interest_payment_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.interest_payment_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Interest Payment Date
@@ -1426,7 +1426,7 @@ nseindia_nsecom_contract_csv_v3_6.issue_maturity_date = {}
 nseindia_nsecom_contract_csv_v3_6.issue_maturity_date.delimiter = "|"
 -- Issue Maturity Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.issue_maturity_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.issue_maturity_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.issue_maturity_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.issue_maturity_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Issue Maturity Date
@@ -1714,7 +1714,7 @@ nseindia_nsecom_contract_csv_v3_6.listing_date = {}
 nseindia_nsecom_contract_csv_v3_6.listing_date.delimiter = "|"
 -- Listing Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.listing_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.listing_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.listing_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.listing_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Listing Date
@@ -1768,7 +1768,7 @@ nseindia_nsecom_contract_csv_v3_6.expulsion_date = {}
 nseindia_nsecom_contract_csv_v3_6.expulsion_date.delimiter = "|"
 -- Expulsion Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.expulsion_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.expulsion_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.expulsion_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.expulsion_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Expulsion Date
@@ -1822,7 +1822,7 @@ nseindia_nsecom_contract_csv_v3_6.readmission_date = {}
 nseindia_nsecom_contract_csv_v3_6.readmission_date.delimiter = "|"
 -- Readmission Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.readmission_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.readmission_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.readmission_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.readmission_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Readmission Date
@@ -1876,7 +1876,7 @@ nseindia_nsecom_contract_csv_v3_6.record_date = {}
 nseindia_nsecom_contract_csv_v3_6.record_date.delimiter = "|"
 -- Record Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.record_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.record_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.record_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.record_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Record Date
@@ -1930,7 +1930,7 @@ nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date = {}
 nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date.delimiter = "|"
 -- No Delivery Start Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.no_delivery_start_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: No Delivery Start Date
@@ -1984,7 +1984,7 @@ nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date = {}
 nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date.delimiter = "|"
 -- No Delivery End Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.no_delivery_end_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: No Delivery End Date
@@ -2102,7 +2102,7 @@ nseindia_nsecom_contract_csv_v3_6.ex_date = {}
 nseindia_nsecom_contract_csv_v3_6.ex_date.delimiter = "|"
 -- Ex Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.ex_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.ex_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.ex_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.ex_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Ex Date
@@ -2156,7 +2156,7 @@ nseindia_nsecom_contract_csv_v3_6.book_closure_start_date = {}
 nseindia_nsecom_contract_csv_v3_6.book_closure_start_date.delimiter = "|"
 -- Book Closure Start Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.book_closure_start_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.book_closure_start_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.book_closure_start_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.book_closure_start_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Book Closure Start Date
@@ -2210,7 +2210,7 @@ nseindia_nsecom_contract_csv_v3_6.book_closure_end_date = {}
 nseindia_nsecom_contract_csv_v3_6.book_closure_end_date.delimiter = "|"
 -- Book Closure End Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.book_closure_end_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.book_closure_end_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.book_closure_end_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.book_closure_end_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Book Closure End Date
@@ -2264,7 +2264,7 @@ nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time = {}
 nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time.delimiter = "|"
 -- Local LDB Update Date Time is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time.digits = 9
-nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time.signed = true
+nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time.signed = false
 nseindia_nsecom_contract_csv_v3_6.local_ldb_update_date_time.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Local LDB Update Date Time
@@ -2312,7 +2312,7 @@ nseindia_nsecom_contract_csv_v3_6.exercise_start_date = {}
 nseindia_nsecom_contract_csv_v3_6.exercise_start_date.delimiter = "|"
 -- Exercise Start Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.exercise_start_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.exercise_start_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.exercise_start_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.exercise_start_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Exercise Start Date
@@ -2366,7 +2366,7 @@ nseindia_nsecom_contract_csv_v3_6.exercise_end_date = {}
 nseindia_nsecom_contract_csv_v3_6.exercise_end_date.delimiter = "|"
 -- Exercise End Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nsecom_contract_csv_v3_6.exercise_end_date.digits = 9
-nseindia_nsecom_contract_csv_v3_6.exercise_end_date.signed = true
+nseindia_nsecom_contract_csv_v3_6.exercise_end_date.signed = false
 nseindia_nsecom_contract_csv_v3_6.exercise_end_date.zone = nseindia_nsecom_contract_csv_v3_6.zones["Asia/Kolkata"]
 
 -- Display: Exercise End Date
@@ -2482,8 +2482,8 @@ nseindia_nsecom_contract_csv_v3_6.credit_rating = {}
 
 -- Credit Rating ends at "|"
 nseindia_nsecom_contract_csv_v3_6.credit_rating.delimiter = "|"
--- Credit Rating is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.credit_rating.encoding = ENC_ASCII
+-- Credit Rating is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.credit_rating.encoding = ENC_UTF_8
 
 -- Display: Credit Rating
 nseindia_nsecom_contract_csv_v3_6.credit_rating.display = function(value)
@@ -2501,7 +2501,7 @@ nseindia_nsecom_contract_csv_v3_6.credit_rating.dissect = function(buffer, offse
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.credit_rating, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.credit_rating.display(text))
   end
   return index
@@ -2512,8 +2512,8 @@ nseindia_nsecom_contract_csv_v3_6.name = {}
 
 -- Name ends at "|"
 nseindia_nsecom_contract_csv_v3_6.name.delimiter = "|"
--- Name is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.name.encoding = ENC_ASCII
+-- Name is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.name.encoding = ENC_UTF_8
 
 -- Display: Name
 nseindia_nsecom_contract_csv_v3_6.name.display = function(value)
@@ -2531,7 +2531,7 @@ nseindia_nsecom_contract_csv_v3_6.name.dissect = function(buffer, offset, packet
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.name, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.name.display(text))
   end
   return index
@@ -2542,8 +2542,8 @@ nseindia_nsecom_contract_csv_v3_6.egm_agm = {}
 
 -- EGM AGM ends at "|"
 nseindia_nsecom_contract_csv_v3_6.egm_agm.delimiter = "|"
--- EGM AGM is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.egm_agm.encoding = ENC_ASCII
+-- EGM AGM is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.egm_agm.encoding = ENC_UTF_8
 
 -- Display: EGM AGM
 nseindia_nsecom_contract_csv_v3_6.egm_agm.labels = {
@@ -2568,7 +2568,7 @@ nseindia_nsecom_contract_csv_v3_6.egm_agm.dissect = function(buffer, offset, pac
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.egm_agm, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.egm_agm.display(text))
   end
   return index
@@ -2579,8 +2579,8 @@ nseindia_nsecom_contract_csv_v3_6.interest_dividend = {}
 
 -- Interest Dividend ends at "|"
 nseindia_nsecom_contract_csv_v3_6.interest_dividend.delimiter = "|"
--- Interest Dividend is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.interest_dividend.encoding = ENC_ASCII
+-- Interest Dividend is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.interest_dividend.encoding = ENC_UTF_8
 
 -- Display: Interest Dividend
 nseindia_nsecom_contract_csv_v3_6.interest_dividend.labels = {
@@ -2604,7 +2604,7 @@ nseindia_nsecom_contract_csv_v3_6.interest_dividend.dissect = function(buffer, o
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.interest_dividend, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.interest_dividend.display(text))
   end
   return index
@@ -2615,8 +2615,8 @@ nseindia_nsecom_contract_csv_v3_6.rights_bonus = {}
 
 -- Rights Bonus ends at "|"
 nseindia_nsecom_contract_csv_v3_6.rights_bonus.delimiter = "|"
--- Rights Bonus is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.rights_bonus.encoding = ENC_ASCII
+-- Rights Bonus is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.rights_bonus.encoding = ENC_UTF_8
 
 -- Display: Rights Bonus
 nseindia_nsecom_contract_csv_v3_6.rights_bonus.labels = {
@@ -2641,7 +2641,7 @@ nseindia_nsecom_contract_csv_v3_6.rights_bonus.dissect = function(buffer, offset
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.rights_bonus, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.rights_bonus.display(text))
   end
   return index
@@ -2652,8 +2652,8 @@ nseindia_nsecom_contract_csv_v3_6.mf_aon = {}
 
 -- MF AON ends at "|"
 nseindia_nsecom_contract_csv_v3_6.mf_aon.delimiter = "|"
--- MF AON is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.mf_aon.encoding = ENC_ASCII
+-- MF AON is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.mf_aon.encoding = ENC_UTF_8
 
 -- Display: MF AON
 nseindia_nsecom_contract_csv_v3_6.mf_aon.labels = {
@@ -2678,7 +2678,7 @@ nseindia_nsecom_contract_csv_v3_6.mf_aon.dissect = function(buffer, offset, pack
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.mf_aon, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.mf_aon.display(text))
   end
   return index
@@ -2689,8 +2689,8 @@ nseindia_nsecom_contract_csv_v3_6.remarks = {}
 
 -- Remarks ends at "|"
 nseindia_nsecom_contract_csv_v3_6.remarks.delimiter = "|"
--- Remarks is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.remarks.encoding = ENC_ASCII
+-- Remarks is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.remarks.encoding = ENC_UTF_8
 
 -- Display: Remarks
 nseindia_nsecom_contract_csv_v3_6.remarks.display = function(value)
@@ -2708,7 +2708,7 @@ nseindia_nsecom_contract_csv_v3_6.remarks.dissect = function(buffer, offset, pac
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.remarks, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.remarks.display(text))
   end
   return index
@@ -2719,8 +2719,8 @@ nseindia_nsecom_contract_csv_v3_6.ex_style = {}
 
 -- Ex Style ends at "|"
 nseindia_nsecom_contract_csv_v3_6.ex_style.delimiter = "|"
--- Ex Style is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.ex_style.encoding = ENC_ASCII
+-- Ex Style is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.ex_style.encoding = ENC_UTF_8
 
 -- Display: Ex Style
 nseindia_nsecom_contract_csv_v3_6.ex_style.labels = {
@@ -2743,7 +2743,7 @@ nseindia_nsecom_contract_csv_v3_6.ex_style.dissect = function(buffer, offset, pa
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.ex_style, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.ex_style.display(text))
   end
   return index
@@ -2754,8 +2754,8 @@ nseindia_nsecom_contract_csv_v3_6.ex_allowed = {}
 
 -- Ex Allowed ends at "|"
 nseindia_nsecom_contract_csv_v3_6.ex_allowed.delimiter = "|"
--- Ex Allowed is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.ex_allowed.encoding = ENC_ASCII
+-- Ex Allowed is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.ex_allowed.encoding = ENC_UTF_8
 
 -- Display: Ex Allowed
 nseindia_nsecom_contract_csv_v3_6.ex_allowed.labels = {
@@ -2778,7 +2778,7 @@ nseindia_nsecom_contract_csv_v3_6.ex_allowed.dissect = function(buffer, offset, 
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.ex_allowed, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.ex_allowed.display(text))
   end
   return index
@@ -2789,8 +2789,8 @@ nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed = {}
 
 -- Ex Rejection Allowed ends at "|"
 nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.delimiter = "|"
--- Ex Rejection Allowed is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.encoding = ENC_ASCII
+-- Ex Rejection Allowed is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.encoding = ENC_UTF_8
 
 -- Display: Ex Rejection Allowed
 nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.labels = {
@@ -2813,7 +2813,7 @@ nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.dissect = function(buffer
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.ex_rejection_allowed, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.ex_rejection_allowed.display(text))
   end
   return index
@@ -2824,8 +2824,8 @@ nseindia_nsecom_contract_csv_v3_6.pl_allowed = {}
 
 -- PL Allowed ends at "|"
 nseindia_nsecom_contract_csv_v3_6.pl_allowed.delimiter = "|"
--- PL Allowed is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.pl_allowed.encoding = ENC_ASCII
+-- PL Allowed is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.pl_allowed.encoding = ENC_UTF_8
 
 -- Display: PL Allowed
 nseindia_nsecom_contract_csv_v3_6.pl_allowed.labels = {
@@ -2848,7 +2848,7 @@ nseindia_nsecom_contract_csv_v3_6.pl_allowed.dissect = function(buffer, offset, 
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.pl_allowed, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.pl_allowed.display(text))
   end
   return index
@@ -2859,8 +2859,8 @@ nseindia_nsecom_contract_csv_v3_6.check_sum = {}
 
 -- Check Sum ends at "|"
 nseindia_nsecom_contract_csv_v3_6.check_sum.delimiter = "|"
--- Check Sum is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.check_sum.encoding = ENC_ASCII
+-- Check Sum is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.check_sum.encoding = ENC_UTF_8
 
 -- Display: Check Sum
 nseindia_nsecom_contract_csv_v3_6.check_sum.display = function(value)
@@ -2878,7 +2878,7 @@ nseindia_nsecom_contract_csv_v3_6.check_sum.dissect = function(buffer, offset, p
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.check_sum, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.check_sum.display(text))
   end
   return index
@@ -2889,8 +2889,8 @@ nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted = {}
 
 -- Is Corporate Adjusted ends at "|"
 nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.delimiter = "|"
--- Is Corporate Adjusted is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.encoding = ENC_ASCII
+-- Is Corporate Adjusted is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.encoding = ENC_UTF_8
 
 -- Display: Is Corporate Adjusted
 nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.labels = {
@@ -2913,7 +2913,7 @@ nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.dissect = function(buffe
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.is_corporate_adjusted, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.is_corporate_adjusted.display(text))
   end
   return index
@@ -2924,8 +2924,8 @@ nseindia_nsecom_contract_csv_v3_6.symbol_for_asset = {}
 
 -- Symbol For Asset ends at "|"
 nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.delimiter = "|"
--- Symbol For Asset is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.encoding = ENC_ASCII
+-- Symbol For Asset is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.encoding = ENC_UTF_8
 
 -- Display: Symbol For Asset
 nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.display = function(value)
@@ -2950,7 +2950,7 @@ nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.dissect = function(buffer, of
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.symbol_for_asset, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.symbol_for_asset.display(text))
   end
   return index
@@ -2961,8 +2961,8 @@ nseindia_nsecom_contract_csv_v3_6.launch_day_indicator = {}
 
 -- Launch Day Indicator ends at "|"
 nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.delimiter = "|"
--- Launch Day Indicator is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.encoding = ENC_ASCII
+-- Launch Day Indicator is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.encoding = ENC_UTF_8
 
 -- Display: Launch Day Indicator
 nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.labels = {
@@ -2991,7 +2991,7 @@ nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.dissect = function(buffer
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.launch_day_indicator, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.launch_day_indicator.display(text))
   end
   return index
@@ -3034,8 +3034,8 @@ nseindia_nsecom_contract_csv_v3_6.delete_flag = {}
 
 -- Delete Flag ends at "|"
 nseindia_nsecom_contract_csv_v3_6.delete_flag.delimiter = "|"
--- Delete Flag is text in Ascii
-nseindia_nsecom_contract_csv_v3_6.delete_flag.encoding = ENC_ASCII
+-- Delete Flag is text in Utf8
+nseindia_nsecom_contract_csv_v3_6.delete_flag.encoding = ENC_UTF_8
 
 -- Display: Delete Flag
 nseindia_nsecom_contract_csv_v3_6.delete_flag.labels = {
@@ -3058,7 +3058,7 @@ nseindia_nsecom_contract_csv_v3_6.delete_flag.dissect = function(buffer, offset,
   end
   local text = string.sub(nseindia_nsecom_contract_csv_v3_6.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nsecom_contract_csv_v3_6.fields.delete_flag, buffer(offset, length), text, nseindia_nsecom_contract_csv_v3_6.delete_flag.display(text))
   end
   return index

@@ -197,8 +197,8 @@ a2x_a2xequities_securityplus_csv_v1_2.securityname = {}
 
 -- SecurityName ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.securityname.delimiter = ","
--- SecurityName is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.securityname.encoding = ENC_ASCII
+-- SecurityName is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.securityname.encoding = ENC_UTF_8
 
 -- Display: SecurityName
 a2x_a2xequities_securityplus_csv_v1_2.securityname.display = function(value)
@@ -216,7 +216,7 @@ a2x_a2xequities_securityplus_csv_v1_2.securityname.dissect = function(buffer, of
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.securityname, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.securityname.display(text))
   end
   return index
@@ -227,8 +227,8 @@ a2x_a2xequities_securityplus_csv_v1_2.primaryric = {}
 
 -- PrimaryRic ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.primaryric.delimiter = ","
--- PrimaryRic is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.primaryric.encoding = ENC_ASCII
+-- PrimaryRic is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.primaryric.encoding = ENC_UTF_8
 
 -- Display: PrimaryRic
 a2x_a2xequities_securityplus_csv_v1_2.primaryric.display = function(value)
@@ -246,7 +246,7 @@ a2x_a2xequities_securityplus_csv_v1_2.primaryric.dissect = function(buffer, offs
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primaryric, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.primaryric.display(text))
   end
   return index
@@ -257,8 +257,8 @@ a2x_a2xequities_securityplus_csv_v1_2.primarybbg = {}
 
 -- PrimaryBBG ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.primarybbg.delimiter = ","
--- PrimaryBBG is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.primarybbg.encoding = ENC_ASCII
+-- PrimaryBBG is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.primarybbg.encoding = ENC_UTF_8
 
 -- Display: PrimaryBBG
 a2x_a2xequities_securityplus_csv_v1_2.primarybbg.display = function(value)
@@ -276,7 +276,7 @@ a2x_a2xequities_securityplus_csv_v1_2.primarybbg.dissect = function(buffer, offs
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primarybbg, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.primarybbg.display(text))
   end
   return index
@@ -287,8 +287,8 @@ a2x_a2xequities_securityplus_csv_v1_2.isin = {}
 
 -- ISIN ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.isin.delimiter = ","
--- ISIN is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.isin.encoding = ENC_ASCII
+-- ISIN is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.isin.encoding = ENC_UTF_8
 
 -- Display: ISIN
 a2x_a2xequities_securityplus_csv_v1_2.isin.display = function(value)
@@ -306,7 +306,7 @@ a2x_a2xequities_securityplus_csv_v1_2.isin.dissect = function(buffer, offset, pa
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.isin, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.isin.display(text))
   end
   return index
@@ -317,8 +317,8 @@ a2x_a2xequities_securityplus_csv_v1_2.currencycode = {}
 
 -- CurrencyCode ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.currencycode.delimiter = ","
--- CurrencyCode is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.currencycode.encoding = ENC_ASCII
+-- CurrencyCode is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.currencycode.encoding = ENC_UTF_8
 
 -- Display: CurrencyCode
 a2x_a2xequities_securityplus_csv_v1_2.currencycode.display = function(value)
@@ -336,7 +336,7 @@ a2x_a2xequities_securityplus_csv_v1_2.currencycode.dissect = function(buffer, of
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.currencycode, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.currencycode.display(text))
   end
   return index
@@ -347,8 +347,8 @@ a2x_a2xequities_securityplus_csv_v1_2.primarymic = {}
 
 -- PrimaryMIC ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.primarymic.delimiter = ","
--- PrimaryMIC is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.primarymic.encoding = ENC_ASCII
+-- PrimaryMIC is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.primarymic.encoding = ENC_UTF_8
 
 -- Display: PrimaryMIC
 a2x_a2xequities_securityplus_csv_v1_2.primarymic.display = function(value)
@@ -366,7 +366,7 @@ a2x_a2xequities_securityplus_csv_v1_2.primarymic.dissect = function(buffer, offs
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.primarymic, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.primarymic.display(text))
   end
   return index
@@ -377,8 +377,8 @@ a2x_a2xequities_securityplus_csv_v1_2.a2xric = {}
 
 -- A2XRic ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.a2xric.delimiter = ","
--- A2XRic is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.a2xric.encoding = ENC_ASCII
+-- A2XRic is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.a2xric.encoding = ENC_UTF_8
 
 -- Display: A2XRic
 a2x_a2xequities_securityplus_csv_v1_2.a2xric.display = function(value)
@@ -396,7 +396,7 @@ a2x_a2xequities_securityplus_csv_v1_2.a2xric.dissect = function(buffer, offset, 
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.a2xric, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.a2xric.display(text))
   end
   return index
@@ -407,8 +407,8 @@ a2x_a2xequities_securityplus_csv_v1_2.a2xbbg = {}
 
 -- A2XBBG ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.delimiter = ","
--- A2XBBG is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.encoding = ENC_ASCII
+-- A2XBBG is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.encoding = ENC_UTF_8
 
 -- Display: A2XBBG
 a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.display = function(value)
@@ -426,7 +426,7 @@ a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.dissect = function(buffer, offset, 
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.a2xbbg, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.a2xbbg.display(text))
   end
   return index
@@ -437,8 +437,8 @@ a2x_a2xequities_securityplus_csv_v1_2.umtfcode = {}
 
 -- UMTFCode ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.umtfcode.delimiter = ","
--- UMTFCode is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.umtfcode.encoding = ENC_ASCII
+-- UMTFCode is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.umtfcode.encoding = ENC_UTF_8
 
 -- Display: UMTFCode
 a2x_a2xequities_securityplus_csv_v1_2.umtfcode.display = function(value)
@@ -456,7 +456,7 @@ a2x_a2xequities_securityplus_csv_v1_2.umtfcode.dissect = function(buffer, offset
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.umtfcode, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.umtfcode.display(text))
   end
   return index
@@ -666,8 +666,8 @@ a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid = {}
 
 -- TradingControlID ends at ","
 a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.delimiter = ","
--- TradingControlID is text in Ascii
-a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.encoding = ENC_ASCII
+-- TradingControlID is text in Utf8
+a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.encoding = ENC_UTF_8
 
 -- Display: TradingControlID
 a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.display = function(value)
@@ -685,7 +685,7 @@ a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.dissect = function(buffer
   end
   local text = string.sub(a2x_a2xequities_securityplus_csv_v1_2.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securityplus_csv_v1_2.fields.tradingcontrolid, buffer(offset, length), text, a2x_a2xequities_securityplus_csv_v1_2.tradingcontrolid.display(text))
   end
   return index

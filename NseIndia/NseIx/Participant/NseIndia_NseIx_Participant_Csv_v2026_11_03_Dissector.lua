@@ -194,8 +194,8 @@ nseindia_nseix_participant_csv_v2026_11_03.market_string = {}
 
 -- Market String ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.market_string.delimiter = "|"
--- Market String is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.market_string.encoding = ENC_ASCII
+-- Market String is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.market_string.encoding = ENC_UTF_8
 
 -- Display: Market String
 nseindia_nseix_participant_csv_v2026_11_03.market_string.display = function(value)
@@ -213,7 +213,7 @@ nseindia_nseix_participant_csv_v2026_11_03.market_string.dissect = function(buff
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.market_string, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.market_string.display(text))
   end
   return index
@@ -224,8 +224,8 @@ nseindia_nseix_participant_csv_v2026_11_03.version_number = {}
 
 -- Version Number ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.version_number.delimiter = "|"
--- Version Number is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.version_number.encoding = ENC_ASCII
+-- Version Number is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.version_number.encoding = ENC_UTF_8
 
 -- Display: Version Number
 nseindia_nseix_participant_csv_v2026_11_03.version_number.display = function(value)
@@ -243,7 +243,7 @@ nseindia_nseix_participant_csv_v2026_11_03.version_number.dissect = function(buf
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.version_number, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.version_number.display(text))
   end
   return index
@@ -254,8 +254,8 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_id = {}
 
 -- Participant Id ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.participant_id.delimiter = "|"
--- Participant Id is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.participant_id.encoding = ENC_ASCII
+-- Participant Id is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.participant_id.encoding = ENC_UTF_8
 
 -- Display: Participant Id
 nseindia_nseix_participant_csv_v2026_11_03.participant_id.display = function(value)
@@ -273,7 +273,7 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_id.dissect = function(buf
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.participant_id, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.participant_id.display(text))
   end
   return index
@@ -284,8 +284,8 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_name = {}
 
 -- Participant Name ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.participant_name.delimiter = "|"
--- Participant Name is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.participant_name.encoding = ENC_ASCII
+-- Participant Name is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.participant_name.encoding = ENC_UTF_8
 
 -- Display: Participant Name
 nseindia_nseix_participant_csv_v2026_11_03.participant_name.display = function(value)
@@ -303,7 +303,7 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_name.dissect = function(b
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.participant_name, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.participant_name.display(text))
   end
   return index
@@ -314,8 +314,8 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_status = {}
 
 -- Participant Status ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.participant_status.delimiter = "|"
--- Participant Status is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.participant_status.encoding = ENC_ASCII
+-- Participant Status is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.participant_status.encoding = ENC_UTF_8
 
 -- Display: Participant Status
 nseindia_nseix_participant_csv_v2026_11_03.participant_status.labels = {
@@ -338,7 +338,7 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_status.dissect = function
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.participant_status, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.participant_status.display(text))
   end
   return index
@@ -349,8 +349,8 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag = {}
 
 -- Participant Delete Flag ends at "|"
 nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.delimiter = "|"
--- Participant Delete Flag is text in Ascii
-nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.encoding = ENC_ASCII
+-- Participant Delete Flag is text in Utf8
+nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.encoding = ENC_UTF_8
 
 -- Display: Participant Delete Flag
 nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.labels = {
@@ -373,7 +373,7 @@ nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.dissect = fun
   end
   local text = string.sub(nseindia_nseix_participant_csv_v2026_11_03.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_participant_csv_v2026_11_03.fields.participant_delete_flag, buffer(offset, length), text, nseindia_nseix_participant_csv_v2026_11_03.participant_delete_flag.display(text))
   end
   return index
@@ -386,7 +386,7 @@ nseindia_nseix_participant_csv_v2026_11_03.last_update_time = {}
 nseindia_nseix_participant_csv_v2026_11_03.last_update_time.delimiter = "|"
 -- Last Update Time is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nseix_participant_csv_v2026_11_03.last_update_time.digits = 9
-nseindia_nseix_participant_csv_v2026_11_03.last_update_time.signed = true
+nseindia_nseix_participant_csv_v2026_11_03.last_update_time.signed = false
 nseindia_nseix_participant_csv_v2026_11_03.last_update_time.zone = nseindia_nseix_participant_csv_v2026_11_03.zones["Asia/Kolkata"]
 
 -- Display: Last Update Time

@@ -223,7 +223,7 @@ nseindia_nseix_spreadcontractstream_csv_v1_4.date = {}
 nseindia_nseix_spreadcontractstream_csv_v1_4.date.delimiter = ","
 -- Date is a timestamp: Unit Seconds, Epoch Dos, on the clock of Asia/Kolkata, 9 digits of a fraction of its unit
 nseindia_nseix_spreadcontractstream_csv_v1_4.date.digits = 9
-nseindia_nseix_spreadcontractstream_csv_v1_4.date.signed = true
+nseindia_nseix_spreadcontractstream_csv_v1_4.date.signed = false
 nseindia_nseix_spreadcontractstream_csv_v1_4.date.zone = nseindia_nseix_spreadcontractstream_csv_v1_4.zones["Asia/Kolkata"]
 
 -- Display: Date
@@ -301,8 +301,8 @@ nseindia_nseix_spreadcontractstream_csv_v1_4.message_type = {}
 
 -- Message Type ends at ","
 nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.delimiter = ","
--- Message Type is text in Ascii
-nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.encoding = ENC_ASCII
+-- Message Type is text in Utf8
+nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.encoding = ENC_UTF_8
 
 -- Display: Message Type
 nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.display = function(value)
@@ -320,7 +320,7 @@ nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.dissect = function(buf
   end
   local text = string.sub(nseindia_nseix_spreadcontractstream_csv_v1_4.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nseindia_nseix_spreadcontractstream_csv_v1_4.fields.message_type, buffer(offset, length), text, nseindia_nseix_spreadcontractstream_csv_v1_4.message_type.display(text))
   end
   return index

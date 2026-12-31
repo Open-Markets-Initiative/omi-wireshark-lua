@@ -7328,6 +7328,12 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.packet_body.dissect = f
   end
 
   -- Dissect Message Block
+  if bit.rshift(bit.band(flag, 0x0C00), 10) == 1 then
+    local finish = buffer:len() - 4
+    szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.message_block.dissect(zlib_decompress(buffer(offset, finish - offset)), 0, packet, parent, flag, msg_count)
+    return finish
+  end
+
   return szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.message_block.dissect(buffer, offset, packet, parent, flag, msg_count)
 end
 

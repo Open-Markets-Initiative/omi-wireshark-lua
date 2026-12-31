@@ -1093,13 +1093,18 @@ nasdaq_nsmequities_orders_ouch_v5_0.customer_type.size = 1
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type.parse = TvbRange.string
 
 -- Display: Customer Type
-nasdaq_nsmequities_orders_ouch_v5_0.customer_type.labels = {
-  ["R"] = "Customer Type: Retail Designated Order (R)",
-  ["N"] = "Customer Type: Not Retail Designated (N)",
-}
-
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type.display = function(value)
-  return nasdaq_nsmequities_orders_ouch_v5_0.customer_type.labels[value] or "Customer Type: Unknown("..value..")"
+  if value == " " then
+    return "Customer Type: Use Port Default (<whitespace>)"
+  end
+  if value == "R" then
+    return "Customer Type: Retail Designated Order (R)"
+  end
+  if value == "N" then
+    return "Customer Type: Not Retail Designated (N)"
+  end
+
+  return "Customer Type: Unknown("..value..")"
 end
 
 -- Dissect: Customer Type
@@ -1713,17 +1718,30 @@ nasdaq_nsmequities_orders_ouch_v5_0.handle_inst = {}
 nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.size = 1
 
 -- Display: Handle Inst
-nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.labels = {
-  ["I"] = "Handle Inst: Imbalance Only (I)",
-  ["O"] = "Handle Inst: Retail Order Type 1 (O)",
-  ["T"] = "Handle Inst: Retail Order Type 2 (T)",
-  ["Q"] = "Handle Inst: Retail Price Improvement (Q)",
-  ["B"] = "Handle Inst: Extended Life Continuous (B)",
-  ["D"] = "Handle Inst: Direct Listing Capital Raise (D)",
-}
-
 nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.display = function(value)
-  return nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.labels[value] or "Handle Inst: Unknown("..value..")"
+  if value == " " then
+    return "Handle Inst: No Handling Instructions (<whitespace>)"
+  end
+  if value == "I" then
+    return "Handle Inst: Imbalance Only (I)"
+  end
+  if value == "O" then
+    return "Handle Inst: Retail Order Type 1 (O)"
+  end
+  if value == "T" then
+    return "Handle Inst: Retail Order Type 2 (T)"
+  end
+  if value == "Q" then
+    return "Handle Inst: Retail Price Improvement (Q)"
+  end
+  if value == "B" then
+    return "Handle Inst: Extended Life Continuous (B)"
+  end
+  if value == "D" then
+    return "Handle Inst: Direct Listing Capital Raise (D)"
+  end
+
+  return "Handle Inst: Unknown("..value..")"
 end
 
 -- Dissect: Handle Inst
@@ -1742,7 +1760,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.dissect = function(buffer, offse
   local display = nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a space
-  if range:range(0, 1):uint() == 32 then
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32" then
     display = "Handle Inst: No Value"
   end
 
@@ -3479,13 +3497,18 @@ nasdaq_nsmequities_orders_ouch_v5_0.trade_now.size = 1
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now.parse = TvbRange.string
 
 -- Display: Trade Now
-nasdaq_nsmequities_orders_ouch_v5_0.trade_now.labels = {
-  ["Y"] = "Trade Now: Yes (Y)",
-  ["N"] = "Trade Now: No (N)",
-}
-
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now.display = function(value)
-  return nasdaq_nsmequities_orders_ouch_v5_0.trade_now.labels[value] or "Trade Now: Unknown("..value..")"
+  if value == " " then
+    return "Trade Now: Use Port Default (<whitespace>)"
+  end
+  if value == "Y" then
+    return "Trade Now: Yes (Y)"
+  end
+  if value == "N" then
+    return "Trade Now: No (N)"
+  end
+
+  return "Trade Now: Unknown("..value..")"
 end
 
 -- Dissect: Trade Now

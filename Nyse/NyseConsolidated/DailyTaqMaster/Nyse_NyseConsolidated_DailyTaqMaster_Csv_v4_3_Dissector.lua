@@ -239,8 +239,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.display = function(value)
@@ -258,7 +258,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.dissect = function(buffer, 
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.symbol.display(text))
   end
   return index
@@ -301,8 +301,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip = {}
 
 -- Cusip ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.delimiter = "|"
--- Cusip is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.encoding = ENC_ASCII
+-- Cusip is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.encoding = ENC_UTF_8
 
 -- Display: Cusip
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.display = function(value)
@@ -327,7 +327,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.dissect = function(buffer, o
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.cusip, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.cusip.display(text))
   end
   return index
@@ -338,8 +338,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type = {}
 
 -- Security Type ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.delimiter = "|"
--- Security Type is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.encoding = ENC_ASCII
+-- Security Type is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.encoding = ENC_UTF_8
 
 -- Display: Security Type
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.labels = {
@@ -380,7 +380,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.dissect = function(b
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.security_type, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.security_type.display(text))
   end
   return index
@@ -391,8 +391,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol = {}
 
 -- Sip Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.delimiter = "|"
--- Sip Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.encoding = ENC_ASCII
+-- Sip Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.encoding = ENC_UTF_8
 
 -- Display: Sip Symbol
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.display = function(value)
@@ -410,7 +410,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.dissect = function(buff
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.sip_symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.sip_symbol.display(text))
   end
   return index
@@ -421,8 +421,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol = {}
 
 -- Old Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.delimiter = "|"
--- Old Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.encoding = ENC_ASCII
+-- Old Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.encoding = ENC_UTF_8
 
 -- Display: Old Symbol
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.display = function(value)
@@ -447,7 +447,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.dissect = function(buff
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.old_symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.old_symbol.display(text))
   end
   return index
@@ -458,8 +458,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag = {}
 
 -- Test Symbol Flag ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.delimiter = "|"
--- Test Symbol Flag is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.encoding = ENC_ASCII
+-- Test Symbol Flag is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.encoding = ENC_UTF_8
 
 -- Display: Test Symbol Flag
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.labels = {
@@ -482,7 +482,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.dissect = functio
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.test_symbol_flag, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.test_symbol_flag.display(text))
   end
   return index
@@ -493,8 +493,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange = {}
 
 -- Listed Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.delimiter = "|"
--- Listed Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.encoding = ENC_ASCII
+-- Listed Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.encoding = ENC_UTF_8
 
 -- Display: Listed Exchange
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.labels = {
@@ -538,7 +538,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.dissect = function
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.listed_exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.listed_exchange.display(text))
   end
   return index
@@ -549,8 +549,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape = {}
 
 -- Tape ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.delimiter = "|"
--- Tape is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.encoding = ENC_ASCII
+-- Tape is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.encoding = ENC_UTF_8
 
 -- Display: Tape
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.display = function(value)
@@ -568,7 +568,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.dissect = function(buffer, of
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.tape, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tape.display(text))
   end
   return index
@@ -643,8 +643,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code = {}
 
 -- Nyse Industry Code ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.delimiter = "|"
--- Nyse Industry Code is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.encoding = ENC_ASCII
+-- Nyse Industry Code is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.encoding = ENC_UTF_8
 
 -- Display: Nyse Industry Code
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.labels = {
@@ -837,7 +837,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.dissect = funct
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.nyse_industry_code, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.nyse_industry_code.display(text))
   end
   return index
@@ -888,8 +888,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason = {}
 
 -- Halt Delay Reason ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.delimiter = "|"
--- Halt Delay Reason is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.encoding = ENC_ASCII
+-- Halt Delay Reason is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.encoding = ENC_UTF_8
 
 -- Display: Halt Delay Reason
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.labels = {
@@ -950,7 +950,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.dissect = functi
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.halt_delay_reason, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.halt_delay_reason.display(text))
   end
   return index
@@ -961,8 +961,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent = {}
 
 -- Specialist Clearing Agent ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.delimiter = "|"
--- Specialist Clearing Agent is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.encoding = ENC_ASCII
+-- Specialist Clearing Agent is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.encoding = ENC_UTF_8
 
 -- Display: Specialist Clearing Agent
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.display = function(value)
@@ -987,7 +987,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.dissect 
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.specialist_clearing_agent, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_clearing_agent.display(text))
   end
   return index
@@ -1076,8 +1076,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel = {}
 
 -- Specialist Panel ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.delimiter = "|"
--- Specialist Panel is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.encoding = ENC_ASCII
+-- Specialist Panel is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.encoding = ENC_UTF_8
 
 -- Display: Specialist Panel
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.display = function(value)
@@ -1102,7 +1102,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.dissect = functio
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.specialist_panel, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.specialist_panel.display(text))
   end
   return index
@@ -1705,8 +1705,8 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator = {}
 
 -- Tick Pilot Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.delimiter = "|"
--- Tick Pilot Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.encoding = ENC_ASCII
+-- Tick Pilot Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.encoding = ENC_UTF_8
 
 -- Display: Tick Pilot Indicator
 nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.labels = {
@@ -1738,7 +1738,7 @@ nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.dissect = fun
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.fields.tick_pilot_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqmaster_csv_v4_3.tick_pilot_indicator.display(text))
   end
   return index

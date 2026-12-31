@@ -151,8 +151,8 @@ a2x_a2xequities_tickcomma_csv_v1_0.name = {}
 
 -- name ends at ","
 a2x_a2xequities_tickcomma_csv_v1_0.name.delimiter = ","
--- name is text in Ascii
-a2x_a2xequities_tickcomma_csv_v1_0.name.encoding = ENC_ASCII
+-- name is text in Utf8
+a2x_a2xequities_tickcomma_csv_v1_0.name.encoding = ENC_UTF_8
 
 -- Display: name
 a2x_a2xequities_tickcomma_csv_v1_0.name.display = function(value)
@@ -170,7 +170,7 @@ a2x_a2xequities_tickcomma_csv_v1_0.name.dissect = function(buffer, offset, packe
   end
   local text = string.sub(a2x_a2xequities_tickcomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_tickcomma_csv_v1_0.fields.name, buffer(offset, length), text, a2x_a2xequities_tickcomma_csv_v1_0.name.display(text))
   end
   return index

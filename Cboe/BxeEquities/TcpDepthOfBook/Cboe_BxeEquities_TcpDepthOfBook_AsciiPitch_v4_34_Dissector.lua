@@ -84,7 +84,7 @@ omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.symbol_extended = Pr
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.symbol_long = ProtoField.new("Symbol Long", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.symbollong", ftypes.STRING, nil, nil, nil, "Symbol right padded with spaces.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.symbol_short = ProtoField.new("Symbol Short", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.symbolshort", ftypes.STRING, nil, nil, nil, "Symbol right padded with spaces.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.text = ProtoField.new("Text", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
-omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.timestamp = ProtoField.new("Timestamp", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.timestamp", ftypes.STRING, nil, nil, nil, "Microseconds past midnight London time, ASCII numeric, left-padded")
+omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.timestamp = ProtoField.new("Timestamp", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.timestamp", ftypes.UINT64, nil, nil, nil, "Microseconds past midnight London time, ASCII numeric, left-padded")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.trade_date = ProtoField.new("Trade Date", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.tradedate", ftypes.STRING, nil, nil, nil, "Date the trade occurred, YYYYMMDD.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.trade_flags = ProtoField.new("Trade Flags", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.tradeflags", ftypes.STRING, nil, nil, nil, "Type flags based on MMT standard.")
 omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.trade_id = ProtoField.new("Trade Id", "cboe.bxeequities.tcpdepthofbook.asciipitch.v4.34.tradeid", ftypes.STRING, nil, nil, nil, "Cboe generated identifier, unique for at least 7 calendar days.")
@@ -1617,10 +1617,10 @@ end
 cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.timestamp.size
   local range = buffer(offset, length)
-  local value = tonumber(range:string())
+  local value = ascii_to_uint64(range:string())
 
   if value == nil then
-    value = 0
+    value = UInt64.new("0")
     local item = tree.add(parent, omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.fields.timestamp, range, value, "Timestamp: Not Applicable")
     item:add_proto_expert_info(omi_cboe_bxeequities_tcpdepthofbook_asciipitch_v4_34.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value

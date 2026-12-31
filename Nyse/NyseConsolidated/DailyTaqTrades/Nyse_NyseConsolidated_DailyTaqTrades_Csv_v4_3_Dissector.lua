@@ -539,7 +539,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.time = {}
 
 -- Time ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.time.delimiter = "|"
--- Time is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Time is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.time.fraction = 9
 -- Time's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.time.zone = nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.zones["America/New_York"]
@@ -580,8 +580,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange = {}
 
 -- Exchange ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.delimiter = "|"
--- Exchange is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.encoding = ENC_ASCII
+-- Exchange is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.encoding = ENC_UTF_8
 
 -- Display: Exchange
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.labels = {
@@ -625,7 +625,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.dissect = function(buffer
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.exchange, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.exchange.display(text))
   end
   return index
@@ -636,8 +636,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.display = function(value)
@@ -655,7 +655,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.dissect = function(buffer, 
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.symbol.display(text))
   end
   return index
@@ -666,8 +666,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition = {}
 
 -- Sale Condition ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.delimiter = "|"
--- Sale Condition is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.encoding = ENC_ASCII
+-- Sale Condition is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.encoding = ENC_UTF_8
 
 -- Display: Sale Condition
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.labels = {
@@ -727,7 +727,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.dissect = function(
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.sale_condition, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.sale_condition.display(text))
   end
   return index
@@ -804,8 +804,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator = {}
 
 -- Trade Stop Stock Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.delimiter = "|"
--- Trade Stop Stock Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.encoding = ENC_ASCII
+-- Trade Stop Stock Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.encoding = ENC_UTF_8
 
 -- Display: Trade Stop Stock Indicator
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.labels = {
@@ -835,7 +835,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.dissect
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.trade_stop_stock_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_stop_stock_indicator.display(text))
   end
   return index
@@ -846,8 +846,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator = {}
 
 -- Trade Correction Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.delimiter = "|"
--- Trade Correction Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.encoding = ENC_ASCII
+-- Trade Correction Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.encoding = ENC_UTF_8
 
 -- Display: Trade Correction Indicator
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.labels = {
@@ -875,7 +875,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.dissect
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.trade_correction_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_correction_indicator.display(text))
   end
   return index
@@ -918,8 +918,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id = {}
 
 -- Trade Id ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.delimiter = "|"
--- Trade Id is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.encoding = ENC_ASCII
+-- Trade Id is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.encoding = ENC_UTF_8
 
 -- Display: Trade Id
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.display = function(value)
@@ -937,7 +937,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.dissect = function(buffer
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.trade_id, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_id.display(text))
   end
   return index
@@ -948,8 +948,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade = {}
 
 -- Source Of Trade ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.delimiter = "|"
--- Source Of Trade is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.encoding = ENC_ASCII
+-- Source Of Trade is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.encoding = ENC_UTF_8
 
 -- Display: Source Of Trade
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.labels = {
@@ -972,7 +972,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.dissect = function
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.source_of_trade, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.source_of_trade.display(text))
   end
   return index
@@ -983,8 +983,8 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility = {}
 
 -- Trade Reporting Facility ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.delimiter = "|"
--- Trade Reporting Facility is text in Ascii
-nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.encoding = ENC_ASCII
+-- Trade Reporting Facility is text in Utf8
+nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.encoding = ENC_UTF_8
 
 -- Display: Trade Reporting Facility
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.labels = {
@@ -1036,7 +1036,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.dissect =
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.fields.trade_reporting_facility, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility.display(text))
   end
   return index
@@ -1047,7 +1047,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.participant_timestamp = {}
 
 -- Participant Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.participant_timestamp.delimiter = "|"
--- Participant Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Participant Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.participant_timestamp.fraction = 9
 -- Participant Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.participant_timestamp.zone = nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.zones["America/New_York"]
@@ -1088,7 +1088,7 @@ nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility_trf_times
 
 -- Trade Reporting Facility Trf Timestamp ends at "|"
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility_trf_timestamp.delimiter = "|"
--- Trade Reporting Facility Trf Timestamp is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Trade Reporting Facility Trf Timestamp is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility_trf_timestamp.fraction = 9
 -- Trade Reporting Facility Trf Timestamp's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.trade_reporting_facility_trf_timestamp.zone = nyse_nyseconsolidated_dailytaqtrades_csv_v4_3.zones["America/New_York"]

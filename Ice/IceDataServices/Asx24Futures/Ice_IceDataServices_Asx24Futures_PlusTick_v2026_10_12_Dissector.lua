@@ -590,8 +590,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type = {}
 
 -- Record Type ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.delimiter = "|"
--- Record Type is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.encoding = ENC_ASCII
+-- Record Type is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.encoding = ENC_UTF_8
 
 -- Display: Record Type
 ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.labels = {
@@ -617,7 +617,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.dissect = func
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.record_type, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.record_type.display(text))
   end
   return index
@@ -660,8 +660,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker = {}
 
 -- SYMBOL.TICKER ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.delimiter = "|"
--- SYMBOL.TICKER is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.encoding = ENC_ASCII
+-- SYMBOL.TICKER is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.encoding = ENC_UTF_8
 
 -- Display: SYMBOL.TICKER
 ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.display = function(value)
@@ -679,7 +679,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.dissect = fun
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.symbolticker, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolticker.display(text))
   end
   return index
@@ -690,8 +690,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring = {}
 
 -- CURRENCY.STRING ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.delimiter = "|"
--- CURRENCY.STRING is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.encoding = ENC_ASCII
+-- CURRENCY.STRING is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.encoding = ENC_UTF_8
 
 -- Display: CURRENCY.STRING
 ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.display = function(value)
@@ -709,7 +709,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.dissect = f
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.currencystring, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.currencystring.display(text))
   end
   return index
@@ -720,8 +720,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.isin = {}
 
 -- ISIN ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.delimiter = "|"
--- ISIN is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.encoding = ENC_ASCII
+-- ISIN is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.encoding = ENC_UTF_8
 
 -- Display: ISIN
 ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.display = function(value)
@@ -739,7 +739,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.dissect = function(bu
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.isin, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.isin.display(text))
   end
   return index
@@ -1012,8 +1012,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract = {}
 
 -- FRONT.MONTH.CONTRACT ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.delimiter = "|"
--- FRONT.MONTH.CONTRACT is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.encoding = ENC_ASCII
+-- FRONT.MONTH.CONTRACT is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.encoding = ENC_UTF_8
 
 -- Display: FRONT.MONTH.CONTRACT
 ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.display = function(value)
@@ -1031,7 +1031,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.dissect
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.frontmonthcontract, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.frontmonthcontract.display(text))
   end
   return index
@@ -1177,8 +1177,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot = {}
 
 -- PRODUCT.ROOT ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.delimiter = "|"
--- PRODUCT.ROOT is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.encoding = ENC_ASCII
+-- PRODUCT.ROOT is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.encoding = ENC_UTF_8
 
 -- Display: PRODUCT.ROOT
 ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.display = function(value)
@@ -1196,7 +1196,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.dissect = func
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.productroot, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.productroot.display(text))
   end
   return index
@@ -1207,8 +1207,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker = {}
 
 -- SYMBOL.EXCH.TICKER ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.delimiter = "|"
--- SYMBOL.EXCH.TICKER is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.encoding = ENC_ASCII
+-- SYMBOL.EXCH.TICKER is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.encoding = ENC_UTF_8
 
 -- Display: SYMBOL.EXCH.TICKER
 ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.display = function(value)
@@ -1226,7 +1226,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.dissect =
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.symbolexchticker, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.symbolexchticker.display(text))
   end
   return index
@@ -1444,8 +1444,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode = {}
 
 -- PART.CODE ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.delimiter = "|"
--- PART.CODE is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.encoding = ENC_ASCII
+-- PART.CODE is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.encoding = ENC_UTF_8
 
 -- Display: PART.CODE
 ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.display = function(value)
@@ -1463,7 +1463,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.dissect = functio
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.partcode, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.partcode.display(text))
   end
   return index
@@ -1542,7 +1542,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.exchmessagetimestamp = {}
 
 -- EXCH.MESSAGE.TIMESTAMP ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.exchmessagetimestamp.delimiter = "|"
--- EXCH.MESSAGE.TIMESTAMP is a time of day: Format HHMMSSmmm, 3 digits of a second, Unit Milliseconds, Epoch Midnight
+-- EXCH.MESSAGE.TIMESTAMP is a time of day: Time HHMMSSmmm, 3 digits of a second, Unit Milliseconds, Epoch Midnight
 ice_icedataservices_asx24futures_plustick_v2026_10_12.exchmessagetimestamp.fraction = 3
 -- EXCH.MESSAGE.TIMESTAMP's midnight is in Australia/Sydney, where the Day preference places it
 ice_icedataservices_asx24futures_plustick_v2026_10_12.exchmessagetimestamp.zone = ice_icedataservices_asx24futures_plustick_v2026_10_12.zones["Australia/Sydney"]
@@ -1647,7 +1647,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.tradeofficialtime = {}
 
 -- TRADE.OFFICIAL.TIME ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.tradeofficialtime.delimiter = "|"
--- TRADE.OFFICIAL.TIME is a time of day: Format HHMMSSmmm, 3 digits of a second, Unit Milliseconds, Epoch Midnight
+-- TRADE.OFFICIAL.TIME is a time of day: Time HHMMSSmmm, 3 digits of a second, Unit Milliseconds, Epoch Midnight
 ice_icedataservices_asx24futures_plustick_v2026_10_12.tradeofficialtime.fraction = 3
 -- TRADE.OFFICIAL.TIME's midnight is in Australia/Sydney, where the Day preference places it
 ice_icedataservices_asx24futures_plustick_v2026_10_12.tradeofficialtime.zone = ice_icedataservices_asx24futures_plustick_v2026_10_12.zones["Australia/Sydney"]
@@ -1688,8 +1688,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4 = {}
 
 -- TRADE.COND_4 ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.delimiter = "|"
--- TRADE.COND_4 is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.encoding = ENC_ASCII
+-- TRADE.COND_4 is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.encoding = ENC_UTF_8
 
 -- Display: TRADE.COND_4
 ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.display = function(value)
@@ -1707,7 +1707,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.dissect = func
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.tradecond_4, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.tradecond_4.display(text))
   end
   return index
@@ -1750,8 +1750,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond = {}
 
 -- EXTENDED.TRADE.COND ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.delimiter = "|"
--- EXTENDED.TRADE.COND is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.encoding = ENC_ASCII
+-- EXTENDED.TRADE.COND is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.encoding = ENC_UTF_8
 
 -- Display: EXTENDED.TRADE.COND
 ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.display = function(value)
@@ -1769,7 +1769,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.dissect 
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.extendedtradecond, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.extendedtradecond.display(text))
   end
   return index
@@ -2004,8 +2004,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring = {}
 
 -- COUNTER.PARTY.ID.STRING ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.delimiter = "|"
--- COUNTER.PARTY.ID.STRING is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.encoding = ENC_ASCII
+-- COUNTER.PARTY.ID.STRING is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.encoding = ENC_UTF_8
 
 -- Display: COUNTER.PARTY.ID.STRING
 ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.display = function(value)
@@ -2023,7 +2023,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.disse
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.counterpartyidstring, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.counterpartyidstring.display(text))
   end
   return index
@@ -2492,8 +2492,8 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary = {}
 
 -- ROW.SUMMARY ends at "|"
 ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.delimiter = "|"
--- ROW.SUMMARY is text in Ascii
-ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.encoding = ENC_ASCII
+-- ROW.SUMMARY is text in Utf8
+ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.encoding = ENC_UTF_8
 
 -- Display: ROW.SUMMARY
 ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.display = function(value)
@@ -2511,7 +2511,7 @@ ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.dissect = funct
   end
   local text = string.sub(ice_icedataservices_asx24futures_plustick_v2026_10_12.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_ice_icedataservices_asx24futures_plustick_v2026_10_12.fields.rowsummary, buffer(offset, length), text, ice_icedataservices_asx24futures_plustick_v2026_10_12.rowsummary.display(text))
   end
   return index

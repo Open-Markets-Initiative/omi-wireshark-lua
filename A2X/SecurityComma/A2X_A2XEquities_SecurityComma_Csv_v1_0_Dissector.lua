@@ -153,8 +153,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.description = {}
 
 -- description ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.description.delimiter = ","
--- description is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.description.encoding = ENC_ASCII
+-- description is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.description.encoding = ENC_UTF_8
 
 -- Display: description
 a2x_a2xequities_securitycomma_csv_v1_0.description.display = function(value)
@@ -172,7 +172,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.description.dissect = function(buffer, of
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.description, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.description.display(text))
   end
   return index
@@ -183,8 +183,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.primric = {}
 
 -- primric ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.primric.delimiter = ","
--- primric is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.primric.encoding = ENC_ASCII
+-- primric is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.primric.encoding = ENC_UTF_8
 
 -- Display: primric
 a2x_a2xequities_securitycomma_csv_v1_0.primric.display = function(value)
@@ -202,7 +202,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.primric.dissect = function(buffer, offset
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.primric, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.primric.display(text))
   end
   return index
@@ -213,8 +213,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.primbbg = {}
 
 -- primBbg ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.primbbg.delimiter = ","
--- primBbg is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.primbbg.encoding = ENC_ASCII
+-- primBbg is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.primbbg.encoding = ENC_UTF_8
 
 -- Display: primBbg
 a2x_a2xequities_securitycomma_csv_v1_0.primbbg.display = function(value)
@@ -232,7 +232,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.primbbg.dissect = function(buffer, offset
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.primbbg, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.primbbg.display(text))
   end
   return index
@@ -243,8 +243,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.isin = {}
 
 -- isin ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.isin.delimiter = ","
--- isin is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.isin.encoding = ENC_ASCII
+-- isin is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.isin.encoding = ENC_UTF_8
 
 -- Display: isin
 a2x_a2xequities_securitycomma_csv_v1_0.isin.display = function(value)
@@ -262,7 +262,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.isin.dissect = function(buffer, offset, p
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.isin, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.isin.display(text))
   end
   return index
@@ -273,8 +273,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.code = {}
 
 -- code ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.code.delimiter = ","
--- code is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.code.encoding = ENC_ASCII
+-- code is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.code.encoding = ENC_UTF_8
 
 -- Display: code
 a2x_a2xequities_securitycomma_csv_v1_0.code.display = function(value)
@@ -292,7 +292,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.code.dissect = function(buffer, offset, p
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.code, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.code.display(text))
   end
   return index
@@ -303,8 +303,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.mic = {}
 
 -- mic ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.mic.delimiter = ","
--- mic is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.mic.encoding = ENC_ASCII
+-- mic is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.mic.encoding = ENC_UTF_8
 
 -- Display: mic
 a2x_a2xequities_securitycomma_csv_v1_0.mic.display = function(value)
@@ -322,7 +322,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.mic.dissect = function(buffer, offset, pa
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.mic, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.mic.display(text))
   end
   return index
@@ -333,8 +333,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.aqxric = {}
 
 -- aqxRic ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.aqxric.delimiter = ","
--- aqxRic is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.aqxric.encoding = ENC_ASCII
+-- aqxRic is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.aqxric.encoding = ENC_UTF_8
 
 -- Display: aqxRic
 a2x_a2xequities_securitycomma_csv_v1_0.aqxric.display = function(value)
@@ -352,7 +352,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.aqxric.dissect = function(buffer, offset,
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.aqxric, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.aqxric.display(text))
   end
   return index
@@ -363,8 +363,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg = {}
 
 -- aqxBbg ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.delimiter = ","
--- aqxBbg is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.encoding = ENC_ASCII
+-- aqxBbg is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.encoding = ENC_UTF_8
 
 -- Display: aqxBbg
 a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.display = function(value)
@@ -382,7 +382,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.dissect = function(buffer, offset,
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.aqxbbg, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.aqxbbg.display(text))
   end
   return index
@@ -393,8 +393,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.umtf = {}
 
 -- umtf ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.umtf.delimiter = ","
--- umtf is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.umtf.encoding = ENC_ASCII
+-- umtf is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.umtf.encoding = ENC_UTF_8
 
 -- Display: umtf
 a2x_a2xequities_securitycomma_csv_v1_0.umtf.display = function(value)
@@ -412,7 +412,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.umtf.dissect = function(buffer, offset, p
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.umtf, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.umtf.display(text))
   end
   return index
@@ -423,8 +423,8 @@ a2x_a2xequities_securitycomma_csv_v1_0.tick_name = {}
 
 -- tick_name ends at ","
 a2x_a2xequities_securitycomma_csv_v1_0.tick_name.delimiter = ","
--- tick_name is text in Ascii
-a2x_a2xequities_securitycomma_csv_v1_0.tick_name.encoding = ENC_ASCII
+-- tick_name is text in Utf8
+a2x_a2xequities_securitycomma_csv_v1_0.tick_name.encoding = ENC_UTF_8
 
 -- Display: tick_name
 a2x_a2xequities_securitycomma_csv_v1_0.tick_name.display = function(value)
@@ -442,7 +442,7 @@ a2x_a2xequities_securitycomma_csv_v1_0.tick_name.dissect = function(buffer, offs
   end
   local text = string.sub(a2x_a2xequities_securitycomma_csv_v1_0.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_a2x_a2xequities_securitycomma_csv_v1_0.fields.tick_name, buffer(offset, length), text, a2x_a2xequities_securitycomma_csv_v1_0.tick_name.display(text))
   end
   return index

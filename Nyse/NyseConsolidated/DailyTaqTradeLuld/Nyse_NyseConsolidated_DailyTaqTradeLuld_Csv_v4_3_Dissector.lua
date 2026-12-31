@@ -531,7 +531,7 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.time = {}
 
 -- Time ends at "|"
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.time.delimiter = "|"
--- Time is a time of day: Format HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
+-- Time is a time of day: Time HHMMSSnnnnnnnnn, 9 digits of a second, Unit Nanoseconds, Epoch Midnight
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.time.fraction = 9
 -- Time's midnight is in America/New_York, where the Day preference places it
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.time.zone = nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.zones["America/New_York"]
@@ -604,8 +604,8 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source = {}
 
 -- Source ends at "|"
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.delimiter = "|"
--- Source is text in Ascii
-nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.encoding = ENC_ASCII
+-- Source is text in Utf8
+nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.encoding = ENC_UTF_8
 
 -- Display: Source
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.labels = {
@@ -628,7 +628,7 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.dissect = function(buffe
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.fields.source, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.source.display(text))
   end
   return index
@@ -639,8 +639,8 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol = {}
 
 -- Symbol ends at "|"
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.delimiter = "|"
--- Symbol is text in Ascii
-nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.encoding = ENC_ASCII
+-- Symbol is text in Utf8
+nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.encoding = ENC_UTF_8
 
 -- Display: Symbol
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.display = function(value)
@@ -658,7 +658,7 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.dissect = function(buffe
   end
   local text = string.sub(nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.lines.current, offset + 1, offset + length)
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.fields.symbol, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.symbol.display(text))
   end
   return index
@@ -735,8 +735,8 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator = {}
 
 -- Luld Price Band Indicator ends at "|"
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.delimiter = "|"
--- Luld Price Band Indicator is text in Ascii
-nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.encoding = ENC_ASCII
+-- Luld Price Band Indicator is text in Utf8
+nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.encoding = ENC_UTF_8
 
 -- Display: Luld Price Band Indicator
 nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.labels = {
@@ -775,7 +775,7 @@ nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.disse
     return index
   end
   if parent ~= nil then
-    -- Ascii: the line's own bytes
+    -- Utf8: the line's own bytes
     parent:add(omi_nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.fields.luld_price_band_indicator, buffer(offset, length), text, nyse_nyseconsolidated_dailytaqtradeluld_csv_v4_3.luld_price_band_indicator.display(text))
   end
   return index
