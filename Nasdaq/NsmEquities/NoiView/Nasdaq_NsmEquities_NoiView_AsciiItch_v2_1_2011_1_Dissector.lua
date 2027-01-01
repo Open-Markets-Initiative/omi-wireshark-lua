@@ -1707,7 +1707,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_1.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_1.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 6 values

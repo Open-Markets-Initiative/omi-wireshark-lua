@@ -3865,7 +3865,7 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.login_accepted_packet.fields = function
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -4293,7 +4293,7 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.login_request_packet.fields = function(
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_nsmequities_totalview_itch_v4_0_f.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

@@ -8,6 +8,7 @@
 --   Publication: Thursday, July 30, 2026
 --   Model: Nyse.TexasEquities.ImbalancesFeed.Pillar.v2.2.o
 --   Specification: NYSE_Pillar_Order_Imbalances_Client_Specification.pdf
+--   Specification: NYSE_Pillar_Equities_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

@@ -4300,7 +4300,7 @@ aix_aixmarket_geniuminet_itch_v3_0.login_accepted_packet.fields = function(buffe
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = aix_aixmarket_geniuminet_itch_v3_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = aix_aixmarket_geniuminet_itch_v3_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -4728,7 +4728,7 @@ aix_aixmarket_geniuminet_itch_v3_0.login_request_packet.fields = function(buffer
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = aix_aixmarket_geniuminet_itch_v3_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = aix_aixmarket_geniuminet_itch_v3_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

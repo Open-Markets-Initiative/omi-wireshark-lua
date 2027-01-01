@@ -1788,6 +1788,9 @@ nasdaq_nsmequities_totalviewplus_itch_v1_0.market_category.display = function(va
   if value == "V" then
     return "Market Category: Investors Exchange (V)"
   end
+  if value == "F" then
+    return "Market Category: Texas Stock Exchange (F)"
+  end
   if value == " " then
     return "Market Category: Not Available (<whitespace>)"
   end
@@ -1893,7 +1896,6 @@ nasdaq_nsmequities_totalviewplus_itch_v1_0.market_participant_state.parse = TvbR
 -- Display: Market Participant State
 nasdaq_nsmequities_totalviewplus_itch_v1_0.market_participant_state.labels = {
   ["A"] = "Market Participant State: Active (A)",
-  ["E"] = "Market Participant State: Excused (E)",
   ["W"] = "Market Participant State: Withdrawn (W)",
   ["S"] = "Market Participant State: Suspended (S)",
   ["D"] = "Market Participant State: Deleted (D)",
@@ -1928,8 +1930,8 @@ nasdaq_nsmequities_totalviewplus_itch_v1_0.market_session_indicator.parse = TvbR
 
 -- Display: Market Session Indicator
 nasdaq_nsmequities_totalviewplus_itch_v1_0.market_session_indicator.labels = {
-  [1] = "Market Session Indicator: Nasdaq Extended Session (1)",
-  [2] = "Market Session Indicator: Nasdaq Core Session (2)",
+  [1] = "Market Session Indicator: Nasdaq 9PM - 4AM ET Session (1)",
+  [2] = "Market Session Indicator: Nasdaq 4AM - 8PM ET Session (2)",
   [3] = "Market Session Indicator: Nasdaq Texas (3)",
   [4] = "Market Session Indicator: Psx (4)",
   [5] = "Market Session Indicator: Reserved (5)",
@@ -5547,7 +5549,7 @@ nasdaq_nsmequities_totalviewplus_itch_v1_0.login_accepted_packet.fields = functi
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_nsmequities_totalviewplus_itch_v1_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_nsmequities_totalviewplus_itch_v1_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -5973,7 +5975,7 @@ nasdaq_nsmequities_totalviewplus_itch_v1_0.login_request_packet.fields = functio
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_nsmequities_totalviewplus_itch_v1_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_nsmequities_totalviewplus_itch_v1_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

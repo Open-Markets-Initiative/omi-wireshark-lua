@@ -337,6 +337,60 @@ ascii_to_uint64 = function(str)
 end
 
 
+-- Utc offsets Australia/Sydney keeps, in seconds, each after the second of its own clock it starts at
+local australia_sydney_offsets = {
+  { 39600, 39600 }, { 7527600, 36000 }, { 25671600, 39600 }, { 38977200, 36000 }, { 57726000, 39600 }, { 70426800, 36000 },
+  { 89175600, 39600 }, { 101876400, 36000 }, { 120625200, 39600 }, { 133930800, 36000 }, { 152074800, 39600 }, { 165380400, 36000 },
+  { 183524400, 39600 }, { 196830000, 36000 }, { 215578800, 39600 }, { 228279600, 36000 }, { 247028400, 39600 }, { 259729200, 36000 },
+  { 278478000, 39600 }, { 291178800, 36000 }, { 309927600, 39600 }, { 323233200, 36000 }, { 341377200, 39600 }, { 354682800, 36000 },
+  { 372826800, 39600 }, { 386132400, 36000 }, { 404881200, 39600 }, { 417582000, 36000 }, { 436330800, 39600 }, { 449031600, 36000 },
+  { 467780400, 39600 }, { 481086000, 36000 }, { 499230000, 39600 }, { 512535600, 36000 }, { 530679600, 39600 }, { 543985200, 36000 },
+  { 562129200, 39600 }, { 575434800, 36000 }, { 594183600, 39600 }, { 606884400, 36000 }, { 625633200, 39600 }, { 638334000, 36000 },
+  { 657082800, 39600 }, { 670388400, 36000 }, { 688532400, 39600 }, { 701838000, 36000 }, { 719982000, 39600 }, { 733287600, 36000 },
+  { 752036400, 39600 }, { 764737200, 36000 }, { 783486000, 39600 }, { 796186800, 36000 }, { 814935600, 39600 }, { 828241200, 36000 },
+  { 846385200, 39600 }, { 859690800, 36000 }, { 877834800, 39600 }, { 891140400, 36000 }, { 909284400, 39600 }, { 922590000, 36000 },
+  { 941338800, 39600 }, { 954039600, 36000 }, { 972788400, 39600 }, { 985489200, 36000 }, { 1004238000, 39600 }, { 1017543600, 36000 },
+  { 1035687600, 39600 }, { 1048993200, 36000 }, { 1067137200, 39600 }, { 1080442800, 36000 }, { 1099191600, 39600 }, { 1111892400, 36000 },
+  { 1130641200, 39600 }, { 1143342000, 36000 }, { 1162090800, 39600 }, { 1174791600, 36000 }, { 1193540400, 39600 }, { 1207450800, 36000 },
+  { 1223175600, 39600 }, { 1238900400, 36000 }, { 1254625200, 39600 }, { 1270350000, 36000 }, { 1286074800, 39600 }, { 1301799600, 36000 },
+  { 1317524400, 39600 }, { 1333249200, 36000 }, { 1349578800, 39600 }, { 1365303600, 36000 }, { 1381028400, 39600 }, { 1396753200, 36000 },
+  { 1412478000, 39600 }, { 1428202800, 36000 }, { 1443927600, 39600 }, { 1459652400, 36000 }, { 1475377200, 39600 }, { 1491102000, 36000 },
+  { 1506826800, 39600 }, { 1522551600, 36000 }, { 1538881200, 39600 }, { 1554606000, 36000 }, { 1570330800, 39600 }, { 1586055600, 36000 },
+  { 1601780400, 39600 }, { 1617505200, 36000 }, { 1633230000, 39600 }, { 1648954800, 36000 }, { 1664679600, 39600 }, { 1680404400, 36000 },
+  { 1696129200, 39600 }, { 1712458800, 36000 }, { 1728183600, 39600 }, { 1743908400, 36000 }, { 1759633200, 39600 }, { 1775358000, 36000 },
+  { 1791082800, 39600 }, { 1806807600, 36000 }, { 1822532400, 39600 }, { 1838257200, 36000 }, { 1853982000, 39600 }, { 1869706800, 36000 },
+  { 1886036400, 39600 }, { 1901761200, 36000 }, { 1917486000, 39600 }, { 1933210800, 36000 }, { 1948935600, 39600 }, { 1964660400, 36000 },
+  { 1980385200, 39600 }, { 1996110000, 36000 }, { 2011834800, 39600 }, { 2027559600, 36000 }, { 2043284400, 39600 }, { 2059009200, 36000 },
+  { 2075338800, 39600 }, { 2091063600, 36000 }, { 2106788400, 39600 }, { 2122513200, 36000 }, { 2138238000, 39600 }, { 2153962800, 36000 },
+  { 2169687600, 39600 }, { 2185412400, 36000 }, { 2201137200, 39600 }, { 2216862000, 36000 }, { 2233191600, 39600 }, { 2248916400, 36000 },
+  { 2264641200, 39600 }, { 2280366000, 36000 }, { 2296090800, 39600 }, { 2311815600, 36000 }, { 2327540400, 39600 }, { 2343265200, 36000 },
+  { 2358990000, 39600 }, { 2374714800, 36000 }, { 2390439600, 39600 }, { 2406164400, 36000 }, { 2422494000, 39600 }, { 2438218800, 36000 },
+  { 2453943600, 39600 }, { 2469668400, 36000 }, { 2485393200, 39600 }, { 2501118000, 36000 }, { 2516842800, 39600 }, { 2532567600, 36000 },
+  { 2548292400, 39600 }, { 2564017200, 36000 }, { 2579742000, 39600 }, { 2596071600, 36000 }, { 2611796400, 39600 }, { 2627521200, 36000 },
+  { 2643246000, 39600 }, { 2658970800, 36000 }, { 2674695600, 39600 }, { 2690420400, 36000 }, { 2706145200, 39600 }, { 2721870000, 36000 },
+  { 2737594800, 39600 }, { 2753319600, 36000 }, { 2769649200, 39600 }, { 2785374000, 36000 }, { 2801098800, 39600 }, { 2816823600, 36000 },
+  { 2832548400, 39600 }, { 2848273200, 36000 }, { 2863998000, 39600 }, { 2879722800, 36000 }, { 2895447600, 39600 }, { 2911172400, 36000 },
+  { 2926897200, 39600 }, { 2942622000, 36000 }, { 2958951600, 39600 }, { 2974676400, 36000 }, { 2990401200, 39600 }, { 3006126000, 36000 },
+  { 3021850800, 39600 }, { 3037575600, 36000 }, { 3053300400, 39600 }, { 3069025200, 36000 }, { 3084750000, 39600 }, { 3100474800, 36000 },
+  { 3116804400, 39600 }, { 3132529200, 36000 }, { 3148254000, 39600 }, { 3163978800, 36000 }, { 3179703600, 39600 }
+}
+
+-- Utc seconds of a date and time on Australia/Sydney's clock, given as seconds since 1970 on that clock
+local function utc_from_australia_sydney(clock)
+  local low, high = 1, #australia_sydney_offsets
+
+  while low < high do
+    local middle = math.floor((low + high + 1) / 2)
+
+    if australia_sydney_offsets[middle][1] <= clock then
+      low = middle
+    else
+      high = middle - 1
+    end
+  end
+
+  return clock - australia_sydney_offsets[low][2]
+end
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
   if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
@@ -993,7 +1047,8 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, 
   local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
   local days = era * 146097 + doe - 719468
 
-  local seconds = days * 86400 + hour * 3600 + minute * 60 + second
+  -- Read on the clock the model states, and moved to Utc
+  local seconds = utc_from_australia_sydney(days * 86400 + hour * 3600 + minute * 60 + second)
   tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, packed
@@ -1200,7 +1255,8 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer,
   local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
   local days = era * 146097 + doe - 719468
 
-  local seconds = days * 86400 + hour * 3600 + minute * 60 + second
+  -- Read on the clock the model states, and moved to Utc
+  local seconds = utc_from_australia_sydney(days * 86400 + hour * 3600 + minute * 60 + second)
   tree.add(parent, field, range, NSTime.new(seconds, 0))
 
   return offset + length, packed
@@ -4198,7 +4254,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.fields = fun
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -4626,7 +4682,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.fields = func
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

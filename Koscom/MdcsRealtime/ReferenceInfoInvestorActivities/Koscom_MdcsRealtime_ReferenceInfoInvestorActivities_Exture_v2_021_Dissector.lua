@@ -135,13 +135,15 @@ omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.bon
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.global_index_message = ProtoField.new("Global Index Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.globalindexmessage", ftypes.STRING, nil, nil, nil, "Global Index real-time message. Reports the current value of a foreign index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native currency.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.krx_estimated_index_message = ProtoField.new("Krx Estimated Index Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.krxestimatedindexmessage", ftypes.STRING, nil, nil, nil, "Krx Estimated Index real-time message. Reports the estimated index value during the pre-opening simultaneous-trading window or during regular session estimation. Identical field layout to the Krx Index Message.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.krx_index_message = ProtoField.new("Krx Index Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.krxindexmessage", ftypes.STRING, nil, nil, nil, "Krx Index real-time message. Reports current index value, change against previous day, accumulated trading volume, and accumulated trading value for one index. The Index ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity Derivatives) this record belongs to.")
-omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_buy_in_volume_message = ProtoField.new("Securities Buy In Volume Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiesbuyinvolumemessage", ftypes.STRING, nil, nil, nil, "Buy-in Volume reference.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_investor_activities_per_commodities_message = ProtoField.new("Securities Investor Activities Per Commodities Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiesinvestoractivitiespercommoditiesmessage", ftypes.STRING, nil, nil, nil, "Investor Activities per Commodities.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_investor_activities_per_industry_message = ProtoField.new("Securities Investor Activities Per Industry Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiesinvestoractivitiesperindustrymessage", ftypes.STRING, nil, nil, nil, "Investor Activities per Industry. Aggregated bid/ask volumes and values per investor category and industry.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_investor_activities_per_issue_eod_message = ProtoField.new("Securities Investor Activities Per Issue Eod Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiesinvestoractivitiesperissueeodmessage", ftypes.STRING, nil, nil, nil, "Investor Activities per Issue EOD. Aggregated bid/ask volumes and values per investor category and ISIN at end-of-day.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_short_selling_message = ProtoField.new("Securities Short Selling Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiesshortsellingmessage", ftypes.STRING, nil, nil, nil, "Short Selling activity per issue.")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.securities_treasury_stocks_traded_message = ProtoField.new("Securities Treasury Stocks Traded Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.securitiestreasurystockstradedmessage", ftypes.STRING, nil, nil, nil, "Treasury Stocks Traded Information. Real-time treasury-stock trade dissemination per issue.")
+
+-- Koscom MdcsRealtime ReferenceInfoInvestorActivities 2.021 Session Messages
+omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -166,11 +168,13 @@ local show = {}
 -- Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.021 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.padding = false
 
 -- Register Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.021 Show Options
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
 -- Handle changed preferences
@@ -182,6 +186,9 @@ function omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.p
   end
   if show.padding ~= omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_padding then
     show.padding = omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_padding
+  end
+  if show.session_messages ~= omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_session_messages then
+    show.session_messages = omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_session_messages
   end
   if show.structs ~= omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_structs then
     show.structs = omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.prefs.show_structs
@@ -610,8 +617,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.ask_treasury_s
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.ask_treasury_stock_declaration_id.size = 5
 
 -- Display: Ask Treasury Stock Declaration Id
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.ask_treasury_stock_declaration_id.labels = {
+  ["0"] = "Ask Treasury Stock Declaration Id: Not Applicable (0)",
+  ["N"] = "Ask Treasury Stock Declaration Id: Treasury Stock Direct General (N)",
+  ["S"] = "Ask Treasury Stock Declaration Id: Treasury Stock Direct Stock Options (S)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.ask_treasury_stock_declaration_id.display = function(value)
-  return "Ask Treasury Stock Declaration Id: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.ask_treasury_stock_declaration_id.labels[value] or "Ask Treasury Stock Declaration Id: Unknown("..value..")"
 end
 
 -- Dissect: Ask Treasury Stock Declaration Id
@@ -1212,8 +1225,14 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bid_treasury_s
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bid_treasury_stock_declaration_id.size = 5
 
 -- Display: Bid Treasury Stock Declaration Id
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bid_treasury_stock_declaration_id.labels = {
+  ["0"] = "Bid Treasury Stock Declaration Id: Not Applicable (0)",
+  ["N"] = "Bid Treasury Stock Declaration Id: Treasury Stock Direct General (N)",
+  ["S"] = "Bid Treasury Stock Declaration Id: Treasury Stock Direct Stock Options (S)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bid_treasury_stock_declaration_id.display = function(value)
-  return "Bid Treasury Stock Declaration Id: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bid_treasury_stock_declaration_id.labels[value] or "Bid Treasury Stock Declaration Id: Unknown("..value..")"
 end
 
 -- Dissect: Bid Treasury Stock Declaration Id
@@ -1237,8 +1256,13 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bond_index_id 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bond_index_id.size = 6
 
 -- Display: Bond Index Id
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bond_index_id.labels = {
+  ["BGG01T"] = "Bond Index Id: Ktb Index (BGG01T)",
+  ["BGG03T"] = "Bond Index Id: Ktb 10y Index (BGG03T)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bond_index_id.display = function(value)
-  return "Bond Index Id: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.bond_index_id.labels[value] or "Bond Index Id: Unknown("..value..")"
 end
 
 -- Dissect: Bond Index Id
@@ -1294,8 +1318,13 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.buy_in_type_co
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.buy_in_type_code.parse = TvbRange.string
 
 -- Display: Buy In Type Code
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.buy_in_type_code.labels = {
+  ["1"] = "Buy In Type Code: Regular Buy In (1)",
+  ["2"] = "Buy In Type Code: Same Day Buy In (2)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.buy_in_type_code.display = function(value)
-  return "Buy In Type Code: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.buy_in_type_code.labels[value] or "Buy In Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Buy In Type Code
@@ -1413,7 +1442,18 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.calculation_ti
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -1955,7 +1995,6 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.currency_code.
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",
@@ -2208,8 +2247,13 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.group_code = {
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.group_code.size = 5
 
 -- Display: Group Code
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.group_code.labels = {
+  ["00000"] = "Group Code: Composite Index (00000)",
+  ["10000"] = "Group Code: Ktb (10000)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.group_code.display = function(value)
-  return "Group Code: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.group_code.labels[value] or "Group Code: Unknown("..value..")"
 end
 
 -- Dissect: Group Code
@@ -2496,8 +2540,23 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.investor_code 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.investor_code.size = 4
 
 -- Display: Investor Code
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.investor_code.labels = {
+  ["1000"] = "Investor Code: Financial Investors (1000)",
+  ["2000"] = "Investor Code: Insurance Company (2000)",
+  ["3000"] = "Investor Code: Asset Management Company And Investment Trust Company (3000)",
+  ["3100"] = "Investor Code: Private Equity Fund (3100)",
+  ["4000"] = "Investor Code: Banks (4000)",
+  ["5000"] = "Investor Code: Other Financial Institutions (5000)",
+  ["6000"] = "Investor Code: Pension Fund Etc (6000)",
+  ["7000"] = "Investor Code: Unclassified (7000)",
+  ["7100"] = "Investor Code: Other Corporations (7100)",
+  ["8000"] = "Investor Code: Individual Investors (8000)",
+  ["9000"] = "Investor Code: Foreigner With Identification Number (9000)",
+  ["9001"] = "Investor Code: Foreigner Without Identification Number (9001)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.investor_code.display = function(value)
-  return "Investor Code: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.investor_code.labels[value] or "Investor Code: Unknown("..value..")"
 end
 
 -- Dissect: Investor Code
@@ -2522,6 +2581,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.isin_code.size
 
 -- Display: Isin Code
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.isin_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code: No Value"
+  end
+
   return "Isin Code: "..value
 end
 
@@ -2531,6 +2595,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.isin_code.diss
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.isin_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.isin_code, range, value, display)
 
@@ -2817,8 +2886,21 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.maturity_code 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.maturity_code.size = 3
 
 -- Display: Maturity Code
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.maturity_code.labels = {
+  ["000"] = "Maturity Code: Overall (000)",
+  ["100"] = "Maturity Code: 3 Years (100)",
+  ["110"] = "Maturity Code: 3 Years Prompt Contract (110)",
+  ["120"] = "Maturity Code: 3 Years Front Contract (120)",
+  ["200"] = "Maturity Code: 5 Years (200)",
+  ["210"] = "Maturity Code: 5 Years Prompt Contract (210)",
+  ["220"] = "Maturity Code: 5 Years Front Contract (220)",
+  ["300"] = "Maturity Code: 10 Years (300)",
+  ["310"] = "Maturity Code: 10 Years Prompt Contract (310)",
+  ["320"] = "Maturity Code: 10 Years Front Contract (320)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.maturity_code.display = function(value)
-  return "Maturity Code: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.maturity_code.labels[value] or "Maturity Code: Unknown("..value..")"
 end
 
 -- Dissect: Maturity Code
@@ -2933,8 +3015,43 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.security_group
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.security_group_id.size = 2
 
 -- Display: Security Group Id
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.security_group_id.labels = {
+  ["BB"] = "Security Group Id: Bdc Beneficiary Certificate (BB)",
+  ["BC"] = "Security Group Id: Beneficiary Certificates (BC)",
+  ["BN"] = "Security Group Id: General Bond (BN)",
+  ["BI"] = "Security Group Id: Bdc Investment Company (BI)",
+  ["BS"] = "Security Group Id: Bonds Related To Stocks (BS)",
+  ["DI"] = "Security Group Id: Diesel (DI)",
+  ["DR"] = "Security Group Id: Depository Receipt (DR)",
+  ["EC"] = "Security Group Id: Asset Backed Short Term Bond (EC)",
+  ["EF"] = "Security Group Id: Etf (EF)",
+  ["EN"] = "Security Group Id: Etn (EN)",
+  ["EW"] = "Security Group Id: Elw (EW)",
+  ["FE"] = "Security Group Id: Foreign Etf (FE)",
+  ["FO"] = "Security Group Id: Futures Options (FO)",
+  ["FS"] = "Security Group Id: Foreign Securities (FS)",
+  ["FU"] = "Security Group Id: Futures (FU)",
+  ["FX"] = "Security Group Id: Flex Futures (FX)",
+  ["GA"] = "Security Group Id: Gasoline (GA)",
+  ["GD"] = "Security Group Id: Gold (GD)",
+  ["GE"] = "Security Group Id: Greenhouse Emissions (GE)",
+  ["IC"] = "Security Group Id: Investment Contract Securities (IC)",
+  ["IF"] = "Security Group Id: Infrastructure Fund (IF)",
+  ["KE"] = "Security Group Id: Kerosene (KE)",
+  ["MF"] = "Security Group Id: Investment Company (MF)",
+  ["OP"] = "Security Group Id: Options (OP)",
+  ["PF"] = "Security Group Id: Pof Listed Class (PF)",
+  ["RB"] = "Security Group Id: Bonds Repo (RB)",
+  ["RT"] = "Security Group Id: Rei Ts (RT)",
+  ["SC"] = "Security Group Id: Ship Investment Corporation (SC)",
+  ["SR"] = "Security Group Id: Preemptive Right Certificate (SR)",
+  ["ST"] = "Security Group Id: Securities (ST)",
+  ["SW"] = "Security Group Id: Company Warrant (SW)",
+  ["TC"] = "Security Group Id: Trust Beneficiary Certificate Securities (TC)",
+}
+
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.security_group_id.display = function(value)
-  return "Security Group Id: "..value
+  return koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.security_group_id.labels[value] or "Security Group Id: Unknown("..value..")"
 end
 
 -- Dissect: Security Group Id
@@ -2960,7 +3077,70 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.session_id.siz
 
 -- Display: Session Id
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.session_id.display = function(value)
-  return "Session Id: "..value
+  if value == "00" then
+    return "Session Id: Before Market Open (00)"
+  end
+  if value == "10" then
+    return "Session Id: Opening Single Price (10)"
+  end
+  if value == "11" then
+    return "Session Id: Opening Single Price Extension (11)"
+  end
+  if value == "20" then
+    return "Session Id: Single Price During Regular Session (20)"
+  end
+  if value == "21" then
+    return "Session Id: Single Price Extension During Regular Session (21)"
+  end
+  if value == "30" then
+    return "Session Id: Closing Single Price (30)"
+  end
+  if value == "40" then
+    return "Session Id: Continuous (40)"
+  end
+  if value == "50" then
+    return "Session Id: Vi Single Price During Regular Session (50)"
+  end
+  if value == "51" then
+    return "Session Id: Vi Single Price Extension During Regular Session (51)"
+  end
+  if value == "52" then
+    return "Session Id: Opening Vi Single Price (52)"
+  end
+  if value == "53" then
+    return "Session Id: Opening Vi Single Price Extension (53)"
+  end
+  if value == "54" then
+    return "Session Id: Closing Vi Single Price (54)"
+  end
+  if value == "60" then
+    return "Session Id: Closing Price Start After Market Closing (60)"
+  end
+  if value == "61" then
+    return "Session Id: Receiving Bid Order For Auction (61)"
+  end
+  if value == "62" then
+    return "Session Id: Receiving Ask Order For Auction (62)"
+  end
+  if value == "80" then
+    return "Session Id: Discrete Time Trading (80)"
+  end
+  if value == "90" then
+    return "Session Id: Trading Halt (90)"
+  end
+  if value == "98" then
+    return "Session Id: Shutdown (98)"
+  end
+  if value == "99" then
+    return "Session Id: Market Closing (99)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session Id: No Value"
+  end
+
+  return "Session Id: Unknown("..value..")"
 end
 
 -- Dissect: Session Id
@@ -2969,6 +3149,11 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.session_id.dis
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.session_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Session Id: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.session_id, range, value, display)
 
@@ -4986,7 +5171,7 @@ end
 
 -- Dissect: Polling Data Message
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.polling_data_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_021.polling_data_message.fields(buffer, offset, packet, parent)

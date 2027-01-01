@@ -873,6 +873,9 @@ nyse_amexequities_bqt_xdp_v2_4_b.exchange_code.display = function(value)
   if value == "A" then
     return "Exchange Code: Nyse American (A)"
   end
+  if value == "F" then
+    return "Exchange Code: Txse (F)"
+  end
   if value == "L" then
     return "Exchange Code: Ltse (L)"
   end
@@ -1096,7 +1099,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.halt_condition.display = function(value)
     return "Halt Condition: Equipment Changeover (X)"
   end
   if value == "A" then
-    return "Halt Condition: Additional Information Requested (A)"
+    return "Halt Condition: Sip Outage Material Sip Latency Or Extraordinary Market Activity (A)"
   end
   if value == "C" then
     return "Halt Condition: Regulatory Concern (C)"
@@ -1105,7 +1108,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.halt_condition.display = function(value)
     return "Halt Condition: Merger Effective (E)"
   end
   if value == "F" then
-    return "Halt Condition: Etf Component Prices Not Available (F)"
+    return "Halt Condition: Etf Iiv Etf Component Prices Not Available (F)"
   end
   if value == "N" then
     return "Halt Condition: Corporate Action (N)"
@@ -1114,10 +1117,10 @@ nyse_amexequities_bqt_xdp_v2_4_b.halt_condition.display = function(value)
     return "Halt Condition: New Security Offering (O)"
   end
   if value == "V" then
-    return "Halt Condition: Intraday Indicative Value Not Available (V)"
+    return "Halt Condition: Primary Listing Exchange Discretionary Halt (V)"
   end
   if value == "6" then
-    return "Halt Condition: Suspend (6)"
+    return "Halt Condition: Suspend Operational Halt (6)"
   end
   if value == "1" then
     return "Halt Condition: Market Wide Circuit Breaker Halt Level 1 (1)"
@@ -1409,6 +1412,9 @@ nyse_amexequities_bqt_xdp_v2_4_b.market_state.display = function(value)
 
   if value == "P" then
     return "Market State: Pre Opening (P)"
+  end
+  if value == "N" then
+    return "Market State: Overnight Session (N)"
   end
   if value == "E" then
     return "Market State: Early Session (E)"
@@ -2066,8 +2072,14 @@ nyse_amexequities_bqt_xdp_v2_4_b.price_scale_code.generated = function(value, ra
 end
 
 -- Display: Price Scale Code
+nyse_amexequities_bqt_xdp_v2_4_b.price_scale_code.labels = {
+  [6] = "Price Scale Code: Low Priced Securities (6)",
+  [4] = "Price Scale Code: Medium Priced Securities (4)",
+  [3] = "Price Scale Code: High Priced Securities (3)",
+}
+
 nyse_amexequities_bqt_xdp_v2_4_b.price_scale_code.display = function(value)
-  return "Price Scale Code: "..value
+  return nyse_amexequities_bqt_xdp_v2_4_b.price_scale_code.labels[value] or "Price Scale Code: Unknown("..value..")"
 end
 
 -- Dissect: Price Scale Code
@@ -2534,7 +2546,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_status.display = function(value)
     return "Security Status: Resume (5)"
   end
   if value == "6" then
-    return "Security Status: Suspend (6)"
+    return "Security Status: Suspend Operational Halt (6)"
   end
   if value == "A" then
     return "Security Status: Short Sale Restriction Activated Day 1 (A)"
@@ -2550,6 +2562,9 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_status.display = function(value)
   end
   if value == "B" then
     return "Security Status: Begin Accepting Orders (B)"
+  end
+  if value == "N" then
+    return "Security Status: Overnight Session (N)"
   end
   if value == "E" then
     return "Security Status: Early Session (E)"
@@ -2609,7 +2624,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_type.display = function(value)
   end
 
   if value == "A" then
-    return "Security Type: Adr (A)"
+    return "Security Type: American Depositary Receipts (A)"
   end
   if value == "C" then
     return "Security Type: Common Stock (C)"
@@ -2618,13 +2633,13 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_type.display = function(value)
     return "Security Type: Debentures (D)"
   end
   if value == "E" then
-    return "Security Type: Etf (E)"
+    return "Security Type: Exchange Traded Funds (E)"
   end
   if value == "F" then
     return "Security Type: Foreign (F)"
   end
   if value == "H" then
-    return "Security Type: Us Depositary Shares (H)"
+    return "Security Type: American Depositary Shares (H)"
   end
   if value == "I" then
     return "Security Type: Units (I)"
@@ -2633,7 +2648,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_type.display = function(value)
     return "Security Type: Index Linked Notes (L)"
   end
   if value == "M" then
-    return "Security Type: Miscliquid Trust (M)"
+    return "Security Type: Other Blank (M)"
   end
   if value == "O" then
     return "Security Type: Ordinary Shares (O)"
@@ -2645,7 +2660,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_type.display = function(value)
     return "Security Type: Rights (R)"
   end
   if value == "S" then
-    return "Security Type: Shares Of Beneficiary Interest (S)"
+    return "Security Type: Shares Of Beneficial Interest (S)"
   end
   if value == "T" then
     return "Security Type: Test (T)"
@@ -2654,7 +2669,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.security_type.display = function(value)
     return "Security Type: Closed End Fund (U)"
   end
   if value == "W" then
-    return "Security Type: Warrant (W)"
+    return "Security Type: Warrants (W)"
   end
 
   return "Security Type: Unknown("..value..")"
@@ -2973,7 +2988,7 @@ nyse_amexequities_bqt_xdp_v2_4_b.ssr_triggering_exchange_id.display = function(v
     return "Ssr Triggering Exchange Id: Nyse American (A)"
   end
   if value == "B" then
-    return "Ssr Triggering Exchange Id: Nasdaq Omx Bx (B)"
+    return "Ssr Triggering Exchange Id: Nasdaq Omx Tx (B)"
   end
   if value == "C" then
     return "Ssr Triggering Exchange Id: Nyse National (C)"
@@ -2981,11 +2996,14 @@ nyse_amexequities_bqt_xdp_v2_4_b.ssr_triggering_exchange_id.display = function(v
   if value == "D" then
     return "Ssr Triggering Exchange Id: Finra (D)"
   end
+  if value == "F" then
+    return "Ssr Triggering Exchange Id: Txse (F)"
+  end
   if value == "G" then
     return "Ssr Triggering Exchange Id: 24X (G)"
   end
   if value == "H" then
-    return "Ssr Triggering Exchange Id: Miami Pearl (H)"
+    return "Ssr Triggering Exchange Id: Miax Pearl (H)"
   end
   if value == "I" then
     return "Ssr Triggering Exchange Id: Nasdaq Ise (I)"

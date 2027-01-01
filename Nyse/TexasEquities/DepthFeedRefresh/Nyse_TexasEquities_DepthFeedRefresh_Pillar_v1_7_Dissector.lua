@@ -1023,6 +1023,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.market_state.display = function(
   if value == "P" then
     return "Market State: Pre Opening (P)"
   end
+  if value == "N" then
+    return "Market State: Overnight Session (N)"
+  end
   if value == "E" then
     return "Market State: Early Session (E)"
   end
@@ -1794,6 +1797,9 @@ nyse_texasequities_depthfeedrefresh_pillar_v1_7.security_status.display = functi
   end
   if value == "B" then
     return "Security Status: Begin Accepting Orders (B)"
+  end
+  if value == "N" then
+    return "Security Status: Overnight Session (N)"
   end
   if value == "E" then
     return "Security Status: Early Session (E)"

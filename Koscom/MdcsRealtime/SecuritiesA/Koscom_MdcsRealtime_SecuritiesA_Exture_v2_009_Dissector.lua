@@ -5062,7 +5062,18 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_time.size = 6
 koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_securitiesa_exture_v2_009.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -6285,7 +6296,6 @@ koscom_mdcsrealtime_securitiesa_exture_v2_009.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",

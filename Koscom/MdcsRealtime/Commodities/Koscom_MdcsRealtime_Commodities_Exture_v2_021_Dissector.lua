@@ -67,7 +67,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_level_8_price = Pro
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_level_8_volume = ProtoField.new("Ask Level 8 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.asklevel8volume", ftypes.UINT64, nil, nil, nil, "The eighth highest ask volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_level_9_price = ProtoField.new("Ask Level 9 Price", "koscom.mdcsrealtime.commodities.exture.v2.021.asklevel9price", ftypes.DOUBLE, nil, nil, nil, "The ninth highest ask price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_level_9_volume = ProtoField.new("Ask Level 9 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.asklevel9volume", ftypes.UINT64, nil, nil, nil, "The ninth highest ask volume.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_quote = ProtoField.new("Ask Quote", "koscom.mdcsrealtime.commodities.exture.v2.021.askquote", ftypes.STRING, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_quote = ProtoField.new("Ask Quote", "koscom.mdcsrealtime.commodities.exture.v2.021.askquote", ftypes.DOUBLE, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.auction_bid_volume = ProtoField.new("Auction Bid Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.auctionbidvolume", ftypes.UINT64, nil, nil, nil, "Auction_Bid Volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.auction_price = ProtoField.new("Auction Price", "koscom.mdcsrealtime.commodities.exture.v2.021.auctionprice", ftypes.DOUBLE, nil, nil, nil, "Auction Price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.auction_volume = ProtoField.new("Auction Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.auctionvolume", ftypes.UINT64, nil, nil, nil, "Auction Volume.")
@@ -105,7 +105,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_level_8_price = Pro
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_level_8_volume = ProtoField.new("Bid Level 8 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.bidlevel8volume", ftypes.UINT64, nil, nil, nil, "The eighth lowest bid volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_level_9_price = ProtoField.new("Bid Level 9 Price", "koscom.mdcsrealtime.commodities.exture.v2.021.bidlevel9price", ftypes.DOUBLE, nil, nil, nil, "The ninth lowest bid price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_level_9_volume = ProtoField.new("Bid Level 9 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.bidlevel9volume", ftypes.UINT64, nil, nil, nil, "The ninth lowest bid volume.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_quote = ProtoField.new("Bid Quote", "koscom.mdcsrealtime.commodities.exture.v2.021.bidquote", ftypes.STRING, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_quote = ProtoField.new("Bid Quote", "koscom.mdcsrealtime.commodities.exture.v2.021.bidquote", ftypes.DOUBLE, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_to_cover_ratio = ProtoField.new("Bid To Cover Ratio", "koscom.mdcsrealtime.commodities.exture.v2.021.bidtocoverratio", ftypes.DOUBLE, nil, nil, nil, "Bid-to-cover Ratio.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.block_trading_lower_limit_price = ProtoField.new("Block Trading Lower Limit Price", "koscom.mdcsrealtime.commodities.exture.v2.021.blocktradinglowerlimitprice", ftypes.DOUBLE, nil, nil, nil, "Lower Limit Price of Block Trading After hours.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.block_trading_upper_limit_price = ProtoField.new("Block Trading Upper Limit Price", "koscom.mdcsrealtime.commodities.exture.v2.021.blocktradingupperlimitprice", ftypes.DOUBLE, nil, nil, nil, "Upper Limit Price of Block Trading After hours.")
@@ -116,12 +116,12 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bond_index_id = ProtoFi
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.business_date = ProtoField.new("Business Date", "koscom.mdcsrealtime.commodities.exture.v2.021.businessdate", ftypes.STRING, nil, nil, nil, "Business Date.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.commodities.exture.v2.021.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.commodities.exture.v2.021.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.commodities.exture.v2.021.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.commodities.exture.v2.021.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.commodities.exture.v2.021.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.commodities.exture.v2.021.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.commodities.exture.v2.021.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.cash_inflow = ProtoField.new("Cash Inflow", "koscom.mdcsrealtime.commodities.exture.v2.021.cashinflow", ftypes.DOUBLE, nil, nil, nil, "Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal places).")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.change_from_previous_day = ProtoField.new("Change From Previous Day", "koscom.mdcsrealtime.commodities.exture.v2.021.changefrompreviousday", ftypes.STRING, nil, nil, nil, "999999V99 ex) : \" 1471\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.change_from_previous_day = ProtoField.new("Change From Previous Day", "koscom.mdcsrealtime.commodities.exture.v2.021.changefrompreviousday", ftypes.DOUBLE, nil, nil, nil, "999999V99 ex) : \" 1471\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.change_from_previous_day_sign = ProtoField.new("Change From Previous Day Sign", "koscom.mdcsrealtime.commodities.exture.v2.021.changefrompreviousdaysign", ftypes.STRING, nil, nil, nil, "+' : up ' ' : steady '-' : down.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.clean_price = ProtoField.new("Clean Price", "koscom.mdcsrealtime.commodities.exture.v2.021.cleanprice", ftypes.DOUBLE, nil, nil, nil, "Clean price of the constituent (10 ASCII digits with 2 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.clean_price_index_krx = ProtoField.new("Clean Price Index Krx", "koscom.mdcsrealtime.commodities.exture.v2.021.cleanpriceindexkrx", ftypes.DOUBLE, nil, nil, nil, "Clean price index value (16 ASCII digits with 6 implied decimal places).")
@@ -130,11 +130,11 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.clean_price_index_weigh
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_base_price_of_buy_in = ProtoField.new("Closing Price Base Price Of Buy In", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpricebasepriceofbuyin", ftypes.DOUBLE, nil, nil, nil, "Closing Price_Base Price of Buy-In.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_long = ProtoField.new("Closing Price Long", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpricelong", ftypes.DOUBLE, nil, nil, nil, "Closing price on the day's regular session.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_lower_limit_of_buy_in = ProtoField.new("Closing Price Lower Limit Of Buy In", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpricelowerlimitofbuyin", ftypes.DOUBLE, nil, nil, nil, "Closing Price_Lower Limit of Buy-In.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_short = ProtoField.new("Closing Price Short", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpriceshort", ftypes.STRING, nil, nil, nil, "Average Price of Bid/Ask Quote 999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_short = ProtoField.new("Closing Price Short", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpriceshort", ftypes.DOUBLE, nil, nil, nil, "Average Price of Bid/Ask Quote 999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_type_code = ProtoField.new("Closing Price Type Code", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpricetypecode", ftypes.STRING, nil, nil, nil, "1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of which base price is settled with a today's single price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_upper_limit_of_buy_in = ProtoField.new("Closing Price Upper Limit Of Buy In", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpriceupperlimitofbuyin", ftypes.DOUBLE, nil, nil, nil, "Closing Price_Upper Limit of Buy-In.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_weighted_stock_price_average = ProtoField.new("Closing Price Weighted Stock Price Average", "koscom.mdcsrealtime.commodities.exture.v2.021.closingpriceweightedstockpriceaverage", ftypes.DOUBLE, nil, nil, nil, "- Weighted Average is calculated by adding up an issue's aggregated market value, which is part of a certain index or markets, and dividing it with the total shares listed. - Weighted Stock Price Aver.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.conversion_basic_exchange_rate = ProtoField.new("Conversion Basic Exchange Rate", "koscom.mdcsrealtime.commodities.exture.v2.021.conversionbasicexchangerate", ftypes.STRING, nil, nil, nil, "Provided only in case of \"USDKRW\" - GOLDKRWGR ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.conversion_basic_exchange_rate = ProtoField.new("Conversion Basic Exchange Rate", "koscom.mdcsrealtime.commodities.exture.v2.021.conversionbasicexchangerate", ftypes.DOUBLE, nil, nil, nil, "Provided only in case of \"USDKRW\" - GOLDKRWGR ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.convexity = ProtoField.new("Convexity", "koscom.mdcsrealtime.commodities.exture.v2.021.convexity", ftypes.DOUBLE, nil, nil, nil, "Bond index average convexity (7 ASCII digits with 3 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.currency_code_long = ProtoField.new("Currency Code Long", "koscom.mdcsrealtime.commodities.exture.v2.021.currencycodelong", ftypes.STRING, nil, nil, nil, "Provided only in case of \"USDKRW\" - GOLDKRWGR.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.currency_code_short = ProtoField.new("Currency Code Short", "koscom.mdcsrealtime.commodities.exture.v2.021.currencycodeshort", ftypes.STRING, nil, nil, nil, "ISO 4217 currency code of the index value.")
@@ -151,10 +151,10 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.expected_time_of_expand
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.filler_11 = ProtoField.new("Filler 11", "koscom.mdcsrealtime.commodities.exture.v2.021.filler11", ftypes.BYTES, nil, nil, nil, "Upper Limit Price on the Single Price Trade in the Off-Hours Session.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.filler_4 = ProtoField.new("Filler 4", "koscom.mdcsrealtime.commodities.exture.v2.021.filler4", ftypes.BYTES, nil, nil, nil, "Reserved filler. Always 4 ASCII space characters.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.final_ask_bid_type_code = ProtoField.new("Final Ask Bid Type Code", "koscom.mdcsrealtime.commodities.exture.v2.021.finalaskbidtypecode", ftypes.STRING, nil, nil, nil, "Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2: BID.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.fluctuating_rate = ProtoField.new("Fluctuating Rate", "koscom.mdcsrealtime.commodities.exture.v2.021.fluctuatingrate", ftypes.STRING, nil, nil, nil, "+999999V99 ex1) +1% = \" +100\" ex2) : -1% = \" -100\" ex3) : 0% = \" 0\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.fluctuating_rate = ProtoField.new("Fluctuating Rate", "koscom.mdcsrealtime.commodities.exture.v2.021.fluctuatingrate", ftypes.DOUBLE, nil, nil, nil, "+999999V99 ex1) +1% = \" +100\" ex2) : -1% = \" -100\" ex3) : 0% = \" 0\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.futures_basis_price = ProtoField.new("Futures Basis Price", "koscom.mdcsrealtime.commodities.exture.v2.021.futuresbasisprice", ftypes.DOUBLE, nil, nil, nil, "Futures basis price (10 ASCII digits with 2 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.group_code = ProtoField.new("Group Code", "koscom.mdcsrealtime.commodities.exture.v2.021.groupcode", ftypes.STRING, nil, nil, nil, "Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the specific group.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.high_price = ProtoField.new("High Price", "koscom.mdcsrealtime.commodities.exture.v2.021.highprice", ftypes.STRING, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.high_price = ProtoField.new("High Price", "koscom.mdcsrealtime.commodities.exture.v2.021.highprice", ftypes.DOUBLE, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.commodities.exture.v2.021.index", ftypes.DOUBLE, nil, nil, nil, "Current index value (9 ASCII digits with 2 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.index_change_against_the_previous_day = ProtoField.new("Index Change Against The Previous Day", "koscom.mdcsrealtime.commodities.exture.v2.021.indexchangeagainstthepreviousday", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.index_change_sign_against_the_previous_day = ProtoField.new("Index Change Sign Against The Previous Day", "koscom.mdcsrealtime.commodities.exture.v2.021.indexchangesignagainstthepreviousday", ftypes.STRING, nil, nil, nil, "Sign of the index change against the previous day. '+' ascended, ' ' unchanged, '-' declined.")
@@ -169,7 +169,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.issued_amount = ProtoFi
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.issued_amount_weight = ProtoField.new("Issued Amount Weight", "koscom.mdcsrealtime.commodities.exture.v2.021.issuedamountweight", ftypes.DOUBLE, nil, nil, nil, "Weighted issued amount (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.job_code_symbol = ProtoField.new("Job Code Symbol", "koscom.mdcsrealtime.commodities.exture.v2.021.jobcodesymbol", ftypes.STRING, nil, nil, nil, "\"GOLDUSDOZ \" or \"GOLDKRWGR \".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.listing_date = ProtoField.new("Listing Date", "koscom.mdcsrealtime.commodities.exture.v2.021.listingdate", ftypes.STRING, nil, nil, nil, "Listing Date of derivatives(CLASS) or issues.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.low_price = ProtoField.new("Low Price", "koscom.mdcsrealtime.commodities.exture.v2.021.lowprice", ftypes.STRING, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.low_price = ProtoField.new("Low Price", "koscom.mdcsrealtime.commodities.exture.v2.021.lowprice", ftypes.DOUBLE, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lower_limit_of_base_price = ProtoField.new("Lower Limit Of Base Price", "koscom.mdcsrealtime.commodities.exture.v2.021.lowerlimitofbaseprice", ftypes.DOUBLE, nil, nil, nil, "Lower Price of Base Price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lower_limit_price = ProtoField.new("Lower Limit Price", "koscom.mdcsrealtime.commodities.exture.v2.021.lowerlimitprice", ftypes.DOUBLE, nil, nil, nil, "A price subtracting the price limit from the base price.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_ask_level_1_volume = ProtoField.new("Lp Ask Level 1 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.lpasklevel1volume", ftypes.UINT64, nil, nil, nil, "LP_The best ask volume.")
@@ -192,7 +192,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_bid_level_6_volume =
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_bid_level_7_volume = ProtoField.new("Lp Bid Level 7 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.lpbidlevel7volume", ftypes.UINT64, nil, nil, nil, "LP_The seventh lowest bid volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_bid_level_8_volume = ProtoField.new("Lp Bid Level 8 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.lpbidlevel8volume", ftypes.UINT64, nil, nil, nil, "LP_The eighth lowest bid volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_bid_level_9_volume = ProtoField.new("Lp Bid Level 9 Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.lpbidlevel9volume", ftypes.UINT64, nil, nil, nil, "LP_The ninth lowest bid volume.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_holding_quantity = ProtoField.new("Lp Holding Quantity", "koscom.mdcsrealtime.commodities.exture.v2.021.lpholdingquantity", ftypes.UINT64, nil, nil, nil, "LP holding quantity per each account.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_holding_quantity = ProtoField.new("Lp Holding Quantity", "koscom.mdcsrealtime.commodities.exture.v2.021.lpholdingquantity", ftypes.INT64, nil, nil, nil, "LP holding quantity per each account.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.market_capitalization_weight = ProtoField.new("Market Capitalization Weight", "koscom.mdcsrealtime.commodities.exture.v2.021.marketcapitalizationweight", ftypes.DOUBLE, nil, nil, nil, "Weighted market capitalization (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.market_id = ProtoField.new("Market Id", "koscom.mdcsrealtime.commodities.exture.v2.021.marketid", ftypes.STRING, nil, nil, nil, "Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives etc.).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.market_operation_product_id = ProtoField.new("Market Operation Product Id", "koscom.mdcsrealtime.commodities.exture.v2.021.marketoperationproductid", ftypes.STRING, nil, nil, nil, "The ID refers to a group of products that are traded with the same trading schedule control.")
@@ -207,12 +207,13 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.negotiated_trade_accumu
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.negotiated_trade_accumulated_trading_volume = ProtoField.new("Negotiated Trade Accumulated Trading Volume", "koscom.mdcsrealtime.commodities.exture.v2.021.negotiatedtradeaccumulatedtradingvolume", ftypes.UINT64, nil, nil, nil, "Negotiated Trade_Accumulated Trading volume.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.number_of_bidders = ProtoField.new("Number Of Bidders", "koscom.mdcsrealtime.commodities.exture.v2.021.numberofbidders", ftypes.UINT64, nil, nil, nil, "Number of Bidders.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.opening_price_long = ProtoField.new("Opening Price Long", "koscom.mdcsrealtime.commodities.exture.v2.021.openingpricelong", ftypes.DOUBLE, nil, nil, nil, "The first price that a security traded upon the opening of the regular session.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.opening_price_short = ProtoField.new("Opening Price Short", "koscom.mdcsrealtime.commodities.exture.v2.021.openingpriceshort", ftypes.STRING, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.opening_price_short = ProtoField.new("Opening Price Short", "koscom.mdcsrealtime.commodities.exture.v2.021.openingpriceshort", ftypes.DOUBLE, nil, nil, nil, "999999V999 ex) : \" 1209855\".")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.previous_price = ProtoField.new("Previous Price", "koscom.mdcsrealtime.commodities.exture.v2.021.previousprice", ftypes.DOUBLE, nil, nil, nil, "A trading price made right before the final trading price as of now but with a differenct value. E.g.) 10 am: 90 KRW, 10:10 a.m: 100 KRW, 10:20 a.m (now): 100 -> the previous price is 90 KRW.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.price_limit_range_expansion_for_base_issue_type_code = ProtoField.new("Price Limit Range Expansion For Base Issue Type Code", "koscom.mdcsrealtime.commodities.exture.v2.021.pricelimitrangeexpansionforbaseissuetypecode", ftypes.STRING, nil, nil, nil, "A code to expand price limit range for Base Issue D: descending U: Up X: N/A.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.processing_time_of_trading_system = ProtoField.new("Processing Time Of Trading System", "koscom.mdcsrealtime.commodities.exture.v2.021.processingtimeoftradingsystem", ftypes.STRING, nil, nil, nil, "HHMMSSuuuuuu.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.product_id = ProtoField.new("Product Id", "koscom.mdcsrealtime.commodities.exture.v2.021.productid", ftypes.STRING, nil, nil, nil, "Product ID.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.random_end_trigger_code = ProtoField.new("Random End Trigger Code", "koscom.mdcsrealtime.commodities.exture.v2.021.randomendtriggercode", ftypes.STRING, nil, nil, nil, "1: Trigger of Random End in the opening single price session 2: Removal of Random End in the opening single price session 3: Trigger of Random End in the closing single price session 4: Removal of Ran.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.random_end_event_trigger_code = ProtoField.new("Random End Event Trigger Code", "koscom.mdcsrealtime.commodities.exture.v2.021.randomendeventtriggercode", ftypes.STRING, nil, nil, nil, "1: Trigger of Random End in the opening single price session 2: Removal of Random End in the opening single price session 3: Trigger of Random End in the closing single price session 4: Removal of Ran.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.random_end_trigger_code = ProtoField.new("Random End Trigger Code", "koscom.mdcsrealtime.commodities.exture.v2.021.randomendtriggercode", ftypes.STRING, nil, nil, nil, "In case of trigger and conditional trigger(2) of random end in single price session, random end will be triggered if price requirements defined in the random end rules are met. ##Code Values## 0: No t.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.reinvest_call_cash = ProtoField.new("Reinvest Call Cash", "koscom.mdcsrealtime.commodities.exture.v2.021.reinvestcallcash", ftypes.DOUBLE, nil, nil, nil, "Reinvested call cash during the calculation period (26 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.second_filler_11 = ProtoField.new("Second Filler 11", "koscom.mdcsrealtime.commodities.exture.v2.021.secondfiller11", ftypes.BYTES, nil, nil, nil, "Upper Limit Price on the Single Price Trade in the Off-Hours Session.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.security_group_id = ProtoField.new("Security Group Id", "koscom.mdcsrealtime.commodities.exture.v2.021.securitygroupid", ftypes.STRING, nil, nil, nil, "Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options etc.).")
@@ -278,7 +279,6 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.external_gold_spot_clos
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.global_index_message = ProtoField.new("Global Index Message", "koscom.mdcsrealtime.commodities.exture.v2.021.globalindexmessage", ftypes.STRING, nil, nil, nil, "Global Index real-time message. Reports the current value of a foreign index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native currency.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.krx_estimated_index_message = ProtoField.new("Krx Estimated Index Message", "koscom.mdcsrealtime.commodities.exture.v2.021.krxestimatedindexmessage", ftypes.STRING, nil, nil, nil, "Krx Estimated Index real-time message. Reports the estimated index value during the pre-opening simultaneous-trading window or during regular session estimation. Identical field layout to the Krx Index Message.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.krx_index_message = ProtoField.new("Krx Index Message", "koscom.mdcsrealtime.commodities.exture.v2.021.krxindexmessage", ftypes.STRING, nil, nil, nil, "Krx Index real-time message. Reports current index value, change against previous day, accumulated trading volume, and accumulated trading value for one index. The Index ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity Derivatives) this record belongs to.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.commodities.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_batch_data_message = ProtoField.new("Spot Gold Batch Data Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldbatchdatamessage", ftypes.STRING, nil, nil, nil, "Spot Gold Batch Data. Per-issue reference data dumped at start-of-day.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_issue_closing_message = ProtoField.new("Spot Gold Issue Closing Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldissueclosingmessage", ftypes.STRING, nil, nil, nil, "Spot Gold Issue Closing.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_market_operation_schedule_message = ProtoField.new("Spot Gold Market Operation Schedule Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldmarketoperationschedulemessage", ftypes.STRING, nil, nil, nil, "Spot Gold Market Operation Schedule.")
@@ -290,6 +290,9 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_order_filled_
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_quote_message = ProtoField.new("Spot Gold Quote Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldquotemessage", ftypes.STRING, nil, nil, nil, "Spot Gold Quote. Multi-level bid/ask quotes for Spot Gold.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_random_end_message = ProtoField.new("Spot Gold Random End Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldrandomendmessage", ftypes.STRING, nil, nil, nil, "Spot Gold Random End. Reports random extension of the call auction window when conditional random-end is triggered.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.spot_gold_snapshot_message = ProtoField.new("Spot Gold Snapshot Message", "koscom.mdcsrealtime.commodities.exture.v2.021.spotgoldsnapshotmessage", ftypes.STRING, nil, nil, nil, "Spot Gold Market Data Snapshot. Periodic full state snapshot.")
+
+-- Koscom MdcsRealtime Commodities 2.021 Session Messages
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.commodities.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -314,11 +317,13 @@ local show = {}
 -- Koscom MdcsRealtime Commodities Exture 2.021 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.padding = false
 
 -- Register Koscom MdcsRealtime Commodities Exture 2.021 Show Options
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
 -- Handle changed preferences
@@ -330,6 +335,9 @@ function omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs_changed()
   end
   if show.padding ~= omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_padding then
     show.padding = omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_padding
+  end
+  if show.session_messages ~= omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_session_messages then
+    show.session_messages = omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_session_messages
   end
   if show.structs ~= omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_structs then
     show.structs = omi_koscom_mdcsrealtime_commodities_exture_v2_021.prefs.show_structs
@@ -413,6 +421,47 @@ format_decimal_text = function(str)
   return sign..text
 end
 
+-- is every character a digit
+is_digits = function(str)
+  if str:len() == 0 then
+    return false
+  end
+
+  for index = 1, str:len() do
+    local byte = str:byte(index)
+
+    if byte < 0x30 or byte > 0x39 then
+      return false
+    end
+  end
+
+  return true
+end
+
+-- the number a digit run of implied decimal places spells
+format_implied_decimal_text = function(str, places)
+  local digits = trim_left_spaces(str)
+  local sign = ""
+  local first = digits:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    digits = digits:sub(2)
+  end
+
+  if not is_digits(digits) then
+    return nil
+  end
+
+  digits = trim_left_zeros(digits)
+
+  while digits:len() <= places do
+    digits = "0"..digits
+  end
+
+  return sign..digits:sub(1, digits:len() - places).."."..digits:sub(-places)
+end
+
 -- ascii digits as an unsigned 64 bit value, nil when the run is no number
 ascii_to_uint64 = function(str)
   -- UInt64.new reads a leading zero as octal, so "0045296" would read as 298
@@ -426,6 +475,25 @@ ascii_to_uint64 = function(str)
 
   -- UInt64.new stops at its maximum rather than failing, so a wider run is read back
   if #significant > 19 and tostring(value) ~= significant then
+    return nil
+  end
+
+  return value
+end
+
+-- ascii digits as a signed 64 bit value, nil when the run is no number
+ascii_to_int64 = function(str)
+  -- One pattern for the padding, the sign and the leading zeros
+  local sign, significant = str:match("^%s*(%-?)0*(%d+)%s*$")
+
+  if significant == nil then
+    return nil
+  end
+
+  local value = Int64.new(sign..significant)
+
+  -- Int64.new stops at its limit rather than failing, so a wider run is read back
+  if #significant > 18 and tostring(value) ~= sign..significant then
     return nil
   end
 
@@ -775,8 +843,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.an_issue_of_which_base_price_is_se
 koscom_mdcsrealtime_commodities_exture_v2_021.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse = TvbRange.string
 
 -- Display: An Issue Of Which Base Price Is Settled With A Todays Single Price
+koscom_mdcsrealtime_commodities_exture_v2_021.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.labels = {
+  ["Y"] = "An Issue Of Which Base Price Is Settled With A Todays Single Price: Yes (Y)",
+  ["N"] = "An Issue Of Which Base Price Is Settled With A Todays Single Price: No (N)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display = function(value)
-  return "An Issue Of Which Base Price Is Settled With A Todays Single Price: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.labels[value] or "An Issue Of Which Base Price Is Settled With A Todays Single Price: Unknown("..value..")"
 end
 
 -- Dissect: An Issue Of Which Base Price Is Settled With A Todays Single Price
@@ -1577,15 +1650,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.size = 9
 
 -- Display: Ask Quote
-koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.display = function(value)
-  return "Ask Quote: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.size):string(), 3)
+
+  if text == nil then
+    return "Ask Quote: "..tostring(value)
+  end
+
+  return "Ask Quote: "..text
 end
 
 -- Dissect: Ask Quote
 koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_quote, range, value, "Ask Quote: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Ask Quote is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.ask_quote.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.ask_quote, range, value, display)
@@ -3053,15 +3141,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.size = 9
 
 -- Display: Bid Quote
-koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.display = function(value)
-  return "Bid Quote: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.size):string(), 3)
+
+  if text == nil then
+    return "Bid Quote: "..tostring(value)
+  end
+
+  return "Bid Quote: "..text
 end
 
 -- Dissect: Bid Quote
 koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_quote, range, value, "Bid Quote: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Bid Quote is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.bid_quote.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.bid_quote, range, value, display)
@@ -3240,8 +3343,75 @@ koscom_mdcsrealtime_commodities_exture_v2_021.board_event_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.board_event_id.size = 3
 
 -- Display: Board Event Id
+koscom_mdcsrealtime_commodities_exture_v2_021.board_event_id.labels = {
+  ["AA1"] = "Board Event Id: Start Of Opening Single Price Session (AA1)",
+  ["AB1"] = "Board Event Id: Start Of Trading Ab 1 (AB1)",
+  ["AB2"] = "Board Event Id: End Of Trading Ab 2 (AB2)",
+  ["AC2"] = "Board Event Id: End Of Closing Single Price Session (AC2)",
+  ["AD1"] = "Board Event Id: Start Of Order Reception (AD1)",
+  ["AD2"] = "Board Event Id: End Of Single Price Session (AD2)",
+  ["AD3"] = "Board Event Id: Single Price Session Trading Execution Command (AD3)",
+  ["AE1"] = "Board Event Id: Resumption After Temporary Halt (AE1)",
+  ["AE8"] = "Board Event Id: Market Temporary Halt (AE8)",
+  ["AF1"] = "Board Event Id: Resumption After Stocks Cb (AF1)",
+  ["AF6"] = "Board Event Id: Warning Of Stocks Cb (AF6)",
+  ["AF7"] = "Board Event Id: Releasing A Warning Of Stocks Cb (AF7)",
+  ["AF8"] = "Board Event Id: Halting Stocks Cb (AF8)",
+  ["AG1"] = "Board Event Id: Resumption After Futures Cb (AG1)",
+  ["AG6"] = "Board Event Id: Warning Of Futures Cb (AG6)",
+  ["AG7"] = "Board Event Id: Releasing A Warning Of Futures Cb (AG7)",
+  ["AG8"] = "Board Event Id: Halting Futures Cb (AG8)",
+  ["AH8"] = "Board Event Id: Order Reception Halt (AH8)",
+  ["AH9"] = "Board Event Id: Order Reception Resumption (AH9)",
+  ["AJ3"] = "Board Event Id: Random End Execution (AJ3)",
+  ["AL4"] = "Board Event Id: Program Trading Pre Disclosure Closing (AL4)",
+  ["AL5"] = "Board Event Id: Program Trading Post Disclosure Closing (AL5)",
+  ["ALA"] = "Board Event Id: Allowance Of Post Disclosure Program Trading Sell Order (ALA)",
+  ["ALB"] = "Board Event Id: Allowance Post Disclosure Program Trading Buy Order (ALB)",
+  ["AM2"] = "Board Event Id: End Of Treasury Stock Order (AM2)",
+  ["AN6"] = "Board Event Id: Warning Of Sidecar Sell (AN6)",
+  ["AN7"] = "Board Event Id: Removal Of Sidecar Sell Warning (AN7)",
+  ["AN8"] = "Board Event Id: Sidecar Sell Triggering (AN8)",
+  ["AN9"] = "Board Event Id: Release Sidecar Sell Triggering (AN9)",
+  ["AO6"] = "Board Event Id: Warning Of Sidecar Buy (AO6)",
+  ["AO7"] = "Board Event Id: Removal Of Sidecar Buy Warning (AO7)",
+  ["AO8"] = "Board Event Id: Sidecar Buy Triggering (AO8)",
+  ["AO9"] = "Board Event Id: Release Sidecar Buy Triggering (AO9)",
+  ["AQ3"] = "Board Event Id: Market Closing (AQ3)",
+  ["AS8"] = "Board Event Id: Shutdown Trigger (AS8)",
+  ["AT6"] = "Board Event Id: Price Limit Range Expansion Notice (AT6)",
+  ["BB1"] = "Board Event Id: Start Of Trading Bb 1 (BB1)",
+  ["BC1"] = "Board Event Id: Start Of Closing Single Price Session (BC1)",
+  ["BD3"] = "Board Event Id: Regular Single Price Execution Command (BD3)",
+  ["BE9"] = "Board Event Id: Resumption Of Continuous Trading After Temporary Market Halt (BE9)",
+  ["BF9"] = "Board Event Id: Resumption Of Trading After Circuit Breaker (BF9)",
+  ["BG9"] = "Board Event Id: Resumption Of Trading After Circuit Breaker Futures (BG9)",
+  ["CC1"] = "Board Event Id: Start Of Closing Price Discrete Time Trading 30 Mins (CC1)",
+  ["CD1"] = "Board Event Id: Start Of Discrete Time Trading (CD1)",
+  ["CD3"] = "Board Event Id: Discrete Time Trading 30 Mins (CD3)",
+  ["DB2"] = "Board Event Id: Last Trading Day (DB2)",
+  ["DC1"] = "Board Event Id: Start Of Last Trading Day Closing Price Session (DC1)",
+  ["DC2"] = "Board Event Id: End Of Last Trading Day Session (DC2)",
+  ["EC1"] = "Board Event Id: Resumption Of Auction By Closing Single Price After Trading Halt (EC1)",
+  ["EH8"] = "Board Event Id: Order Reception Halt Issue Wide (EH8)",
+  ["EH9"] = "Board Event Id: Order Reception Resumption Issue Wide (EH9)",
+  ["EI1"] = "Board Event Id: Resumption After Trading Halt (EI1)",
+  ["EI8"] = "Board Event Id: Trading Halt (EI8)",
+  ["EI9"] = "Board Event Id: Resumption Of Auction After Trading Halt (EI9)",
+  ["EP2"] = "Board Event Id: Knock Out Trading Halt (EP2)",
+  ["FH8"] = "Board Event Id: Group Order Acceptance Halt (FH8)",
+  ["FH9"] = "Board Event Id: Group Order Acceptance Release (FH9)",
+  ["GC1"] = "Board Event Id: Start Of Closing Price Discrete Time Trading 10 Mins (GC1)",
+  ["GD1"] = "Board Event Id: Start Of Discrete Time Trading 10 Mins (GD1)",
+  ["GD3"] = "Board Event Id: Discrete Time Trading 10 Mins (GD3)",
+  ["GT1"] = "Board Event Id: Gt Order Calculation (GT1)",
+  ["N01"] = "Board Event Id: Start Of Trading N 01 (N01)",
+  ["N02"] = "Board Event Id: End Of Refusal Of Consignment (N02)",
+  ["N03"] = "Board Event Id: End Of Trading N 03 (N03)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.board_event_id.display = function(value)
-  return "Board Event Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.board_event_id.labels[value] or "Board Event Id: Unknown("..value..")"
 end
 
 -- Dissect: Board Event Id
@@ -3267,8 +3437,38 @@ koscom_mdcsrealtime_commodities_exture_v2_021.board_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.board_id.size = 2
 
 -- Display: Board Id
+koscom_mdcsrealtime_commodities_exture_v2_021.board_id.labels = {
+  ["G1"] = "Board Id: Regular Session (G1)",
+  ["G2"] = "Board Id: Closing Price Trade In Pre Off Hours Session (G2)",
+  ["G3"] = "Board Id: Closing Price Trade In Post Off Hours Session (G3)",
+  ["G4"] = "Board Id: After Market (G4)",
+  ["G5"] = "Board Id: One Way Auction Trade In Pre Off Hours Session (G5)",
+  ["G7"] = "Board Id: Regular Buy In (G7)",
+  ["G8"] = "Board Id: Same Day Buy In (G8)",
+  ["I1"] = "Board Id: A Blox Trade In Regular Session (I1)",
+  ["I2"] = "Board Id: A Blox Trade In Pre Off Hours Session (I2)",
+  ["B1"] = "Board Id: K Blox Trade In Regular Session (B1)",
+  ["B2"] = "Board Id: K Blox Trade In Pre Off Hours Session (B2)",
+  ["B3"] = "Board Id: K Blox Trade In Post Off Hours Session (B3)",
+  ["K1"] = "Board Id: Basket Trade In Regular Session (K1)",
+  ["K2"] = "Board Id: Basket Trade In Pre Off Hours Session (K2)",
+  ["K3"] = "Board Id: Basket Trade In Post Off Hours Session (K3)",
+  ["N1"] = "Board Id: Negotiated Block Trade In Regular Session (N1)",
+  ["N2"] = "Board Id: Negotiated Block Trade In Pre Off Hours Session (N2)",
+  ["N3"] = "Board Id: Negotiated Block Trade In Post Off Hours Session (N3)",
+  ["E1"] = "Board Id: Efp Trade In Regular Session (E1)",
+  ["F1"] = "Board Id: Flex Trade In Regular Session (F1)",
+  ["S1"] = "Board Id: Report Trading In Regular Session (S1)",
+  ["SA"] = "Board Id: Ktb Financial Report Trading In Regular Session (SA)",
+  ["SB"] = "Board Id: Government Repo Trade In Regular Session (SB)",
+  ["WS"] = "Board Id: Wit Report Trading In Regular Session (WS)",
+  ["R1"] = "Board Id: Rfq Trade In Regular Session (R1)",
+  ["G6"] = "Board Id: One Way Auction Trade (G6)",
+  ["AL"] = "Board Id: All Boards (AL)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.board_id.display = function(value)
-  return "Board Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.board_id.labels[value] or "Board Id: Unknown("..value..")"
 end
 
 -- Dissect: Board Id
@@ -3292,8 +3492,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.bond_index_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.bond_index_id.size = 6
 
 -- Display: Bond Index Id
+koscom_mdcsrealtime_commodities_exture_v2_021.bond_index_id.labels = {
+  ["BGG01T"] = "Bond Index Id: Ktb Index (BGG01T)",
+  ["BGG03T"] = "Bond Index Id: Ktb 10y Index (BGG03T)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.bond_index_id.display = function(value)
-  return "Bond Index Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.bond_index_id.labels[value] or "Bond Index Id: Unknown("..value..")"
 end
 
 -- Dissect: Bond Index Id
@@ -3396,8 +3601,7 @@ koscom_mdcsrealtime_commodities_exture_v2_021.calculating_time.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
--- regular session: final calculation timestamp.
+-- Calculation Time: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time = {}
 
@@ -3408,7 +3612,18 @@ koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time.size = 6
 koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_commodities_exture_v2_021.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -3629,15 +3844,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.size = 9
 
 -- Display: Change From Previous Day
-koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.display = function(value)
-  return "Change From Previous Day: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.size):string(), 2)
+
+  if text == nil then
+    return "Change From Previous Day: "..tostring(value)
+  end
+
+  return "Change From Previous Day: "..text
 end
 
 -- Dissect: Change From Previous Day
 koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.change_from_previous_day, range, value, "Change From Previous Day: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Change From Previous Day is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/100
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.change_from_previous_day, range, value, display)
@@ -3658,7 +3888,17 @@ koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day_sign.pars
 
 -- Display: Change From Previous Day Sign
 koscom_mdcsrealtime_commodities_exture_v2_021.change_from_previous_day_sign.display = function(value)
-  return "Change From Previous Day Sign: "..value
+  if value == "+" then
+    return "Change From Previous Day Sign: Up (+)"
+  end
+  if value == " " then
+    return "Change From Previous Day Sign: Steady (<whitespace>)"
+  end
+  if value == "-" then
+    return "Change From Previous Day Sign: Down (-)"
+  end
+
+  return "Change From Previous Day Sign: Unknown("..value..")"
 end
 
 -- Dissect: Change From Previous Day Sign
@@ -3991,15 +4231,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.size = 9
 
 -- Display: Closing Price Short
-koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.display = function(value)
-  return "Closing Price Short: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.size):string(), 3)
+
+  if text == nil then
+    return "Closing Price Short: "..tostring(value)
+  end
+
+  return "Closing Price Short: "..text
 end
 
 -- Dissect: Closing Price Short
 koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_short, range, value, "Closing Price Short: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Closing Price Short is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_short.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.closing_price_short, range, value, display)
@@ -4018,12 +4273,26 @@ koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_type_code.size = 1
 
 -- Display: Closing Price Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.closing_price_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Closing Price Type Code: No Value"
+  if value == "1" then
+    return "Closing Price Type Code: Closing Price (1)"
+  end
+  if value == "2" then
+    return "Closing Price Type Code: Quotation (2)"
+  end
+  if value == "3" then
+    return "Closing Price Type Code: No Trades (3)"
+  end
+  if value == "4" then
+    return "Closing Price Type Code: Quotation With Todays Single Price As Base Price (4)"
+  end
+  if value == "0" then
+    return "Closing Price Type Code: Not Applicable (0)"
+  end
+  if value == " " then
+    return "Closing Price Type Code: No Value (<whitespace>)"
   end
 
-  return "Closing Price Type Code: "..value
+  return "Closing Price Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Closing Price Type Code
@@ -4145,7 +4414,23 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_021.conversion_basic_exchange_rate.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.conversion_basic_exchange_rate.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.conversion_basic_exchange_rate, range, value, "Conversion Basic Exchange Rate: No Value")
+    return offset + length, value
+  end
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.conversion_basic_exchange_rate, range, value, "Conversion Basic Exchange Rate: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Conversion Basic Exchange Rate is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.conversion_basic_exchange_rate.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.conversion_basic_exchange_rate, range, value, display)
@@ -4210,6 +4495,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.currency_code_long.size = 6
 
 -- Display: Currency Code Long
 koscom_mdcsrealtime_commodities_exture_v2_021.currency_code_long.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Currency Code Long: No Value"
+  end
+
   return "Currency Code Long: "..value
 end
 
@@ -4219,6 +4509,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.currency_code_long.dissect = funct
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.currency_code_long.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency Code Long: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.currency_code_long, range, value, display)
 
@@ -4239,7 +4534,6 @@ koscom_mdcsrealtime_commodities_exture_v2_021.currency_code_short.labels = {
   ["JPY"] = "Currency Code Short: Japanese Yen (JPY)",
   ["USD"] = "Currency Code Short: Us Dollar (USD)",
   ["HKD"] = "Currency Code Short: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code Short: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code Short: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code Short: Euro (EUR)",
   ["GBP"] = "Currency Code Short: British Pound (GBP)",
@@ -4352,8 +4646,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.data_type.size = 1
 koscom_mdcsrealtime_commodities_exture_v2_021.data_type.parse = TvbRange.string
 
 -- Display: Data Type
+koscom_mdcsrealtime_commodities_exture_v2_021.data_type.labels = {
+  ["1"] = "Data Type: Real Time (1)",
+  ["2"] = "Data Type: Closing Price (2)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.data_type.display = function(value)
-  return "Data Type: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.data_type.labels[value] or "Data Type: Unknown("..value..")"
 end
 
 -- Dissect: Data Type
@@ -4379,6 +4678,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.delisting_date.size = 8
 
 -- Display: Delisting Date
 koscom_mdcsrealtime_commodities_exture_v2_021.delisting_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Delisting Date: No Value"
+  end
+
   if #value < 8 then
     return "Delisting Date: "..value
   end
@@ -4392,6 +4696,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.delisting_date.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.delisting_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Delisting Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.delisting_date, range, value, display)
 
@@ -4585,7 +4894,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.expected_time_of_expanding_price_l
 
 -- Display: Expected Time Of Expanding Price Limit Range
 koscom_mdcsrealtime_commodities_exture_v2_021.expected_time_of_expanding_price_limit_range.display = function(value)
-  return "Expected Time Of Expanding Price Limit Range: "..value
+  if #value < 9 then
+    return "Expected Time Of Expanding Price Limit Range: "..value
+  end
+
+  return "Expected Time Of Expanding Price Limit Range: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Expected Time Of Expanding Price Limit Range
@@ -4707,15 +5020,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.size = 9
 
 -- Display: Fluctuating Rate
-koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.display = function(value)
-  return "Fluctuating Rate: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.size):string(), 2)
+
+  if text == nil then
+    return "Fluctuating Rate: "..tostring(value)
+  end
+
+  return "Fluctuating Rate: "..text
 end
 
 -- Dissect: Fluctuating Rate
 koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.fluctuating_rate, range, value, "Fluctuating Rate: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Fluctuating Rate is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/100
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.fluctuating_rate.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.fluctuating_rate, range, value, display)
@@ -4780,8 +5108,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.group_code = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.group_code.size = 5
 
 -- Display: Group Code
+koscom_mdcsrealtime_commodities_exture_v2_021.group_code.labels = {
+  ["00000"] = "Group Code: Composite Index (00000)",
+  ["10000"] = "Group Code: Ktb (10000)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.group_code.display = function(value)
-  return "Group Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.group_code.labels[value] or "Group Code: Unknown("..value..")"
 end
 
 -- Dissect: Group Code
@@ -4805,15 +5138,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.high_price = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.high_price.size = 9
 
 -- Display: High Price
-koscom_mdcsrealtime_commodities_exture_v2_021.high_price.display = function(value)
-  return "High Price: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.high_price.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.high_price.size):string(), 3)
+
+  if text == nil then
+    return "High Price: "..tostring(value)
+  end
+
+  return "High Price: "..text
 end
 
 -- Dissect: High Price
 koscom_mdcsrealtime_commodities_exture_v2_021.high_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.high_price.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.high_price, range, value, "High Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.high_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.high_price, range, value, display)
@@ -5092,6 +5440,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.isin_code.size = 12
 
 -- Display: Isin Code
 koscom_mdcsrealtime_commodities_exture_v2_021.isin_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code: No Value"
+  end
+
   return "Isin Code: "..value
 end
 
@@ -5101,6 +5454,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.isin_code.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.isin_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.isin_code, range, value, display)
 
@@ -5117,6 +5475,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.isin_code_of_a_common_stock.size =
 
 -- Display: Isin Code Of A Common Stock
 koscom_mdcsrealtime_commodities_exture_v2_021.isin_code_of_a_common_stock.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code Of A Common Stock: No Value"
+  end
+
   return "Isin Code Of A Common Stock: "..value
 end
 
@@ -5126,6 +5489,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.isin_code_of_a_common_stock.dissec
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code Of A Common Stock: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.isin_code_of_a_common_stock, range, value, display)
 
@@ -5246,8 +5614,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.job_code_symbol = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.job_code_symbol.size = 16
 
 -- Display: Job Code Symbol
+koscom_mdcsrealtime_commodities_exture_v2_021.job_code_symbol.labels = {
+  ["GOLDUSDOZ"] = "Job Code Symbol: Goldusdoz (GOLDUSDOZ)",
+  ["GOLDKRWGR"] = "Job Code Symbol: Goldkrwgr (GOLDKRWGR)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.job_code_symbol.display = function(value)
-  return "Job Code Symbol: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.job_code_symbol.labels[value] or "Job Code Symbol: Unknown("..value..")"
 end
 
 -- Dissect: Job Code Symbol
@@ -5272,6 +5645,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_commodities_exture_v2_021.listing_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Listing Date: No Value"
+  end
+
   if #value < 8 then
     return "Listing Date: "..value
   end
@@ -5285,6 +5663,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.listing_date.dissect = function(bu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.listing_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Listing Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.listing_date, range, value, display)
 
@@ -5300,15 +5683,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.low_price = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.low_price.size = 9
 
 -- Display: Low Price
-koscom_mdcsrealtime_commodities_exture_v2_021.low_price.display = function(value)
-  return "Low Price: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.low_price.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.low_price.size):string(), 3)
+
+  if text == nil then
+    return "Low Price: "..tostring(value)
+  end
+
+  return "Low Price: "..text
 end
 
 -- Dissect: Low Price
 koscom_mdcsrealtime_commodities_exture_v2_021.low_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.low_price.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.low_price, range, value, "Low Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.low_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.low_price, range, value, display)
@@ -6073,10 +6471,10 @@ end
 koscom_mdcsrealtime_commodities_exture_v2_021.lp_holding_quantity.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.lp_holding_quantity.size
   local range = buffer(offset, length)
-  local value = ascii_to_uint64(range:string())
+  local value = ascii_to_int64(range:string())
 
   if value == nil then
-    value = UInt64.new("0")
+    value = Int64.new("0")
     local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: Not Applicable")
     item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Lp Holding Quantity is not a number: '"..range:string().."'")
     return offset + length, value
@@ -6147,8 +6545,24 @@ koscom_mdcsrealtime_commodities_exture_v2_021.market_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.market_id.size = 3
 
 -- Display: Market Id
+koscom_mdcsrealtime_commodities_exture_v2_021.market_id.labels = {
+  ["BND"] = "Market Id: General Bond (BND)",
+  ["CMD"] = "Market Id: Gold Spot (CMD)",
+  ["DRV"] = "Market Id: Derivatives (DRV)",
+  ["ETS"] = "Market Id: Emissions (ETS)",
+  ["GBL"] = "Market Id: Global Market (GBL)",
+  ["KNX"] = "Market Id: Konex (KNX)",
+  ["KSQ"] = "Market Id: Kosdaq (KSQ)",
+  ["KTS"] = "Market Id: Kts (KTS)",
+  ["OIL"] = "Market Id: Oil (OIL)",
+  ["RPO"] = "Market Id: Repo (RPO)",
+  ["SMB"] = "Market Id: Small Bond (SMB)",
+  ["STK"] = "Market Id: Kospi (STK)",
+  ["NDV"] = "Market Id: Night Derivatives (NDV)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.market_id.display = function(value)
-  return "Market Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.market_id.labels[value] or "Market Id: Unknown("..value..")"
 end
 
 -- Dissect: Market Id
@@ -6173,8 +6587,79 @@ koscom_mdcsrealtime_commodities_exture_v2_021.market_operation_product_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.market_operation_product_id.size = 3
 
 -- Display: Market Operation Product Id
+koscom_mdcsrealtime_commodities_exture_v2_021.market_operation_product_id.labels = {
+  ["STK"] = "Market Operation Product Id: Kospi (STK)",
+  ["KSQ"] = "Market Operation Product Id: Kosdaq (KSQ)",
+  ["KNX"] = "Market Operation Product Id: Konex (KNX)",
+  ["BND"] = "Market Operation Product Id: General Bond (BND)",
+  ["SMB"] = "Market Operation Product Id: Small Bond (SMB)",
+  ["KTS"] = "Market Operation Product Id: Korea Treasury Bond (KTS)",
+  ["RPO"] = "Market Operation Product Id: Repo (RPO)",
+  ["ETS"] = "Market Operation Product Id: Emissions (ETS)",
+  ["CMD"] = "Market Operation Product Id: Gold (CMD)",
+  ["FA0"] = "Market Operation Product Id: Energy And Chemicals Futures (FA0)",
+  ["FA1"] = "Market Operation Product Id: Information Technology Futures (FA1)",
+  ["FA2"] = "Market Operation Product Id: Financials Futures (FA2)",
+  ["FA3"] = "Market Operation Product Id: Consumer Discretionary Futures (FA3)",
+  ["FA4"] = "Market Operation Product Id: High Dividend Yield 50 (FA4)",
+  ["FA5"] = "Market Operation Product Id: Growth Dividend Yield 50 (FA5)",
+  ["FA6"] = "Market Operation Product Id: Constructions Futures (FA6)",
+  ["FA7"] = "Market Operation Product Id: Heavy Industries Futures (FA7)",
+  ["FA8"] = "Market Operation Product Id: Health Care Futures (FA8)",
+  ["FA9"] = "Market Operation Product Id: Steels And Materials Futures (FA9)",
+  ["FAA"] = "Market Operation Product Id: Consumer Staples Futures (FAA)",
+  ["FAB"] = "Market Operation Product Id: Industrials Futures (FAB)",
+  ["FAC"] = "Market Operation Product Id: Derivatives Bbig K New Deal Futures (FAC)",
+  ["FAD"] = "Market Operation Product Id: Derivatives Secondary Battery K New Deal Futures (FAD)",
+  ["FAE"] = "Market Operation Product Id: Derivatives Bio K New Deal Futures (FAE)",
+  ["FAH"] = "Market Operation Product Id: Korea Value Up Index Futures (FAH)",
+  ["FAL"] = "Market Operation Product Id: Krx Semicon Index Futures (FAL)",
+  ["FB3"] = "Market Operation Product Id: Ktb Futures 3 Year (FB3)",
+  ["FB5"] = "Market Operation Product Id: Ktb Futures 5 Year (FB5)",
+  ["FBA"] = "Market Operation Product Id: Ktb Futures 10 Year (FBA)",
+  ["FBL"] = "Market Operation Product Id: Ktb Futures 30 Year (FBL)",
+  ["FBC"] = "Market Operation Product Id: Derivatives Futures 310 Y Ktb Futures Spread (FBC)",
+  ["FCN"] = "Market Operation Product Id: Cnh Futures (FCN)",
+  ["FEU"] = "Market Operation Product Id: Euro Futures (FEU)",
+  ["FKG"] = "Market Operation Product Id: Gold Futures (FKG)",
+  ["FKI"] = "Market Operation Product Id: Kospi 200 Futures (FKI)",
+  ["FKQ"] = "Market Operation Product Id: Kosdaq Equity Futures (FKQ)",
+  ["FLH"] = "Market Operation Product Id: Lean Hog Futures (FLH)",
+  ["FMK"] = "Market Operation Product Id: Mini Kospi 200 Futures (FMK)",
+  ["FQG"] = "Market Operation Product Id: Kosdaq Global Index Futures (FQG)",
+  ["FSI"] = "Market Operation Product Id: Kosdaq 150 Futures (FSI)",
+  ["FST"] = "Market Operation Product Id: Equity Futures (FST)",
+  ["FUD"] = "Market Operation Product Id: Usd Futures (FUD)",
+  ["FVK"] = "Market Operation Product Id: Volatility Index Futures (FVK)",
+  ["FX3"] = "Market Operation Product Id: Krx 300 Futures (FX3)",
+  ["FYN"] = "Market Operation Product Id: Jpy Futures (FYN)",
+  ["OKI"] = "Market Operation Product Id: Kospi 200 Options (OKI)",
+  ["OKQ"] = "Market Operation Product Id: Kosdaq Equity Options (OKQ)",
+  ["OMK"] = "Market Operation Product Id: Mini Kospi 200 Options (OMK)",
+  ["OQI"] = "Market Operation Product Id: Kosdaq 150 Options (OQI)",
+  ["OST"] = "Market Operation Product Id: Equity Options (OST)",
+  ["OUD"] = "Market Operation Product Id: Usd Options (OUD)",
+  ["OWK"] = "Market Operation Product Id: Kospi 200 Weekly Options (OWK)",
+  ["OWQ"] = "Market Operation Product Id: Kosdaq 150 Weekly Options (OWQ)",
+  ["OWS"] = "Market Operation Product Id: Weekly Stock Options (OWS)",
+  ["XUD"] = "Market Operation Product Id: Usd Flex Futures (XUD)",
+  ["FRF"] = "Market Operation Product Id: Three Months Rfr Futures (FRF)",
+  ["NFK"] = "Market Operation Product Id: Night Kospi 200 Futures (NFK)",
+  ["NFM"] = "Market Operation Product Id: Night Mini Kospi 200 Futures (NFM)",
+  ["NFQ"] = "Market Operation Product Id: Night Kosdaq 150 Futures (NFQ)",
+  ["NOK"] = "Market Operation Product Id: Night Kospi 200 Options (NOK)",
+  ["NOM"] = "Market Operation Product Id: Night Mini Kospi 200 Options (NOM)",
+  ["NOW"] = "Market Operation Product Id: Night Kospi 200 Weekly Options (NOW)",
+  ["NOQ"] = "Market Operation Product Id: Night Kosdaq 150 Options (NOQ)",
+  ["NF3"] = "Market Operation Product Id: Night 3 Year Ktb Futures (NF3)",
+  ["NFA"] = "Market Operation Product Id: Night 10 Year Ktb Futures (NFA)",
+  ["NFU"] = "Market Operation Product Id: Night Usd Futures (NFU)",
+  ["NWQ"] = "Market Operation Product Id: Night Kosdaq 150 Weekly Options (NWQ)",
+  ["ALL"] = "Market Operation Product Id: All (ALL)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.market_operation_product_id.display = function(value)
-  return "Market Operation Product Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.market_operation_product_id.labels[value] or "Market Operation Product Id: Unknown("..value..")"
 end
 
 -- Dissect: Market Operation Product Id
@@ -6341,8 +6826,21 @@ koscom_mdcsrealtime_commodities_exture_v2_021.maturity_code = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.maturity_code.size = 3
 
 -- Display: Maturity Code
+koscom_mdcsrealtime_commodities_exture_v2_021.maturity_code.labels = {
+  ["000"] = "Maturity Code: Overall (000)",
+  ["100"] = "Maturity Code: 3 Years (100)",
+  ["110"] = "Maturity Code: 3 Years Prompt Contract (110)",
+  ["120"] = "Maturity Code: 3 Years Front Contract (120)",
+  ["200"] = "Maturity Code: 5 Years (200)",
+  ["210"] = "Maturity Code: 5 Years Prompt Contract (210)",
+  ["220"] = "Maturity Code: 5 Years Front Contract (220)",
+  ["300"] = "Maturity Code: 10 Years (300)",
+  ["310"] = "Maturity Code: 10 Years Prompt Contract (310)",
+  ["320"] = "Maturity Code: 10 Years Front Contract (320)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.maturity_code.display = function(value)
-  return "Maturity Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.maturity_code.labels[value] or "Maturity Code: Unknown("..value..")"
 end
 
 -- Dissect: Maturity Code
@@ -6642,15 +7140,30 @@ koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.size = 9
 
 -- Display: Opening Price Short
-koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.display = function(value)
-  return "Opening Price Short: "..value
+koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.display = function(value, buffer, offset, packet, parent)
+  local text = format_implied_decimal_text(buffer(offset, koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.size):string(), 3)
+
+  if text == nil then
+    return "Opening Price Short: "..tostring(value)
+  end
+
+  return "Opening Price Short: "..text
 end
 
 -- Dissect: Opening Price Short
 koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.opening_price_short, range, value, "Opening Price Short: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_commodities_exture_v2_021.experts.not_a_number, "Opening Price Short is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+  value = value/1000
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.opening_price_short.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.opening_price_short, range, value, display)
@@ -6709,20 +7222,36 @@ koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_ba
 -- Size: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.size = 1
 
--- Parse: Price Limit Range Expansion For Base Issue Type Code
-koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.parse = TvbRange.string
-
 -- Display: Price Limit Range Expansion For Base Issue Type Code
+koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.labels = {
+  ["D"] = "Price Limit Range Expansion For Base Issue Type Code: Descending (D)",
+  ["U"] = "Price Limit Range Expansion For Base Issue Type Code: Up (U)",
+  ["X"] = "Price Limit Range Expansion For Base Issue Type Code: Not Applicable (X)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.display = function(value)
-  return "Price Limit Range Expansion For Base Issue Type Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.labels[value] or "Price Limit Range Expansion For Base Issue Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+  end
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Limit Range Expansion For Base Issue Type Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
 
@@ -6771,6 +7300,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.product_id.size = 11
 
 -- Display: Product Id
 koscom_mdcsrealtime_commodities_exture_v2_021.product_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Product Id: No Value"
+  end
+
   return "Product Id: "..value
 end
 
@@ -6781,15 +7315,59 @@ koscom_mdcsrealtime_commodities_exture_v2_021.product_id.dissect = function(buff
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.product_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Product Id: No Value"
+  end
+
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.product_id, range, value, display)
 
   return offset + length, value
 end
 
 -----------------------------------------------------------------------
--- Random End Trigger Code: 1: Trigger of Random End in the opening single price session 2: Removal
--- of Random End in the opening single price session 3: Trigger of Random End in the closing single
--- price session 4: Removal of Ran.
+-- Random End Event Trigger Code: 1: Trigger of Random End in the opening single price session 2:
+-- Removal of Random End in the opening single price session 3: Trigger of Random End in the closing
+-- single price session 4: Removal of Ran.
+
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code = {}
+
+-- Size: Random End Event Trigger Code
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.size = 1
+
+-- Parse: Random End Event Trigger Code
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.parse = TvbRange.string
+
+-- Display: Random End Event Trigger Code
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.labels = {
+  ["1"] = "Random End Event Trigger Code: Trigger Of Random End In The Opening Single Price Session (1)",
+  ["2"] = "Random End Event Trigger Code: Removal Of Random End In The Opening Single Price Session (2)",
+  ["3"] = "Random End Event Trigger Code: Trigger Of Random End In The Closing Single Price Session (3)",
+  ["4"] = "Random End Event Trigger Code: Removal Of Random End In The Closing Single Price Session (4)",
+  ["5"] = "Random End Event Trigger Code: Trigger Of Random End In The Single Price In Off Hours Session (5)",
+  ["6"] = "Random End Event Trigger Code: Removal Of Random End In The Single Price In Off Hours Session (6)",
+}
+
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.display = function(value)
+  return koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.labels[value] or "Random End Event Trigger Code: Unknown("..value..")"
+end
+
+-- Dissect: Random End Event Trigger Code
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.size
+  local range = buffer(offset, length)
+  local value = koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+  local display = koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.random_end_event_trigger_code, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Random End Trigger Code: In case of trigger and conditional trigger(2) of random end in single
+-- price session, random end will be triggered if price requirements defined in the random end rules
+-- are met. ##Code Values## 0: No t.
 
 koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code = {}
 
@@ -6800,8 +7378,14 @@ koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.size = 1
 koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.parse = TvbRange.string
 
 -- Display: Random End Trigger Code
+koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.labels = {
+  ["0"] = "Random End Trigger Code: No Trigger (0)",
+  ["1"] = "Random End Trigger Code: Trigger (1)",
+  ["2"] = "Random End Trigger Code: Conditional Trigger (2)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.display = function(value)
-  return "Random End Trigger Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.labels[value] or "Random End Trigger Code: Unknown("..value..")"
 end
 
 -- Dissect: Random End Trigger Code
@@ -6902,8 +7486,43 @@ koscom_mdcsrealtime_commodities_exture_v2_021.security_group_id = {}
 koscom_mdcsrealtime_commodities_exture_v2_021.security_group_id.size = 2
 
 -- Display: Security Group Id
+koscom_mdcsrealtime_commodities_exture_v2_021.security_group_id.labels = {
+  ["BB"] = "Security Group Id: Bdc Beneficiary Certificate (BB)",
+  ["BC"] = "Security Group Id: Beneficiary Certificates (BC)",
+  ["BN"] = "Security Group Id: General Bond (BN)",
+  ["BI"] = "Security Group Id: Bdc Investment Company (BI)",
+  ["BS"] = "Security Group Id: Bonds Related To Stocks (BS)",
+  ["DI"] = "Security Group Id: Diesel (DI)",
+  ["DR"] = "Security Group Id: Depository Receipt (DR)",
+  ["EC"] = "Security Group Id: Asset Backed Short Term Bond (EC)",
+  ["EF"] = "Security Group Id: Etf (EF)",
+  ["EN"] = "Security Group Id: Etn (EN)",
+  ["EW"] = "Security Group Id: Elw (EW)",
+  ["FE"] = "Security Group Id: Foreign Etf (FE)",
+  ["FO"] = "Security Group Id: Futures Options (FO)",
+  ["FS"] = "Security Group Id: Foreign Securities (FS)",
+  ["FU"] = "Security Group Id: Futures (FU)",
+  ["FX"] = "Security Group Id: Flex Futures (FX)",
+  ["GA"] = "Security Group Id: Gasoline (GA)",
+  ["GD"] = "Security Group Id: Gold (GD)",
+  ["GE"] = "Security Group Id: Greenhouse Emissions (GE)",
+  ["IC"] = "Security Group Id: Investment Contract Securities (IC)",
+  ["IF"] = "Security Group Id: Infrastructure Fund (IF)",
+  ["KE"] = "Security Group Id: Kerosene (KE)",
+  ["MF"] = "Security Group Id: Investment Company (MF)",
+  ["OP"] = "Security Group Id: Options (OP)",
+  ["PF"] = "Security Group Id: Pof Listed Class (PF)",
+  ["RB"] = "Security Group Id: Bonds Repo (RB)",
+  ["RT"] = "Security Group Id: Rei Ts (RT)",
+  ["SC"] = "Security Group Id: Ship Investment Corporation (SC)",
+  ["SR"] = "Security Group Id: Preemptive Right Certificate (SR)",
+  ["ST"] = "Security Group Id: Securities (ST)",
+  ["SW"] = "Security Group Id: Company Warrant (SW)",
+  ["TC"] = "Security Group Id: Trust Beneficiary Certificate Securities (TC)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.security_group_id.display = function(value)
-  return "Security Group Id: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.security_group_id.labels[value] or "Security Group Id: Unknown("..value..")"
 end
 
 -- Dissect: Security Group Id
@@ -6929,7 +7548,70 @@ koscom_mdcsrealtime_commodities_exture_v2_021.session_id.size = 2
 
 -- Display: Session Id
 koscom_mdcsrealtime_commodities_exture_v2_021.session_id.display = function(value)
-  return "Session Id: "..value
+  if value == "00" then
+    return "Session Id: Before Market Open (00)"
+  end
+  if value == "10" then
+    return "Session Id: Opening Single Price (10)"
+  end
+  if value == "11" then
+    return "Session Id: Opening Single Price Extension (11)"
+  end
+  if value == "20" then
+    return "Session Id: Single Price During Regular Session (20)"
+  end
+  if value == "21" then
+    return "Session Id: Single Price Extension During Regular Session (21)"
+  end
+  if value == "30" then
+    return "Session Id: Closing Single Price (30)"
+  end
+  if value == "40" then
+    return "Session Id: Continuous (40)"
+  end
+  if value == "50" then
+    return "Session Id: Vi Single Price During Regular Session (50)"
+  end
+  if value == "51" then
+    return "Session Id: Vi Single Price Extension During Regular Session (51)"
+  end
+  if value == "52" then
+    return "Session Id: Opening Vi Single Price (52)"
+  end
+  if value == "53" then
+    return "Session Id: Opening Vi Single Price Extension (53)"
+  end
+  if value == "54" then
+    return "Session Id: Closing Vi Single Price (54)"
+  end
+  if value == "60" then
+    return "Session Id: Closing Price Start After Market Closing (60)"
+  end
+  if value == "61" then
+    return "Session Id: Receiving Bid Order For Auction (61)"
+  end
+  if value == "62" then
+    return "Session Id: Receiving Ask Order For Auction (62)"
+  end
+  if value == "80" then
+    return "Session Id: Discrete Time Trading (80)"
+  end
+  if value == "90" then
+    return "Session Id: Trading Halt (90)"
+  end
+  if value == "98" then
+    return "Session Id: Shutdown (98)"
+  end
+  if value == "99" then
+    return "Session Id: Market Closing (99)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session Id: No Value"
+  end
+
+  return "Session Id: Unknown("..value..")"
 end
 
 -- Dissect: Session Id
@@ -6938,6 +7620,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.session_id.dissect = function(buff
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.session_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Session Id: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.session_id, range, value, display)
 
@@ -6956,7 +7643,31 @@ koscom_mdcsrealtime_commodities_exture_v2_021.session_start_end_code.size = 2
 
 -- Display: Session Start End Code
 koscom_mdcsrealtime_commodities_exture_v2_021.session_start_end_code.display = function(value)
-  return "Session Start End Code: "..value
+  if value == "BS" then
+    return "Session Start End Code: Board Start (BS)"
+  end
+  if value == "BE" then
+    return "Session Start End Code: Board End (BE)"
+  end
+  if value == "SS" then
+    return "Session Start End Code: Session Start (SS)"
+  end
+  if value == "SE" then
+    return "Session Start End Code: Session End (SE)"
+  end
+  if value == "SH" then
+    return "Session Start End Code: Session Halt (SH)"
+  end
+  if value == "SR" then
+    return "Session Start End Code: Session Resumption (SR)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session Start End Code: No Value"
+  end
+
+  return "Session Start End Code: Unknown("..value..")"
 end
 
 -- Dissect: Session Start End Code
@@ -6965,6 +7676,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.session_start_end_code.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.session_start_end_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Session Start End Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.session_start_end_code, range, value, display)
 
@@ -6981,7 +7697,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.start_time_of_a_board_event.size =
 
 -- Display: Start Time Of A Board Event
 koscom_mdcsrealtime_commodities_exture_v2_021.start_time_of_a_board_event.display = function(value)
-  return "Start Time Of A Board Event: "..value
+  if #value < 9 then
+    return "Start Time Of A Board Event: "..value
+  end
+
+  return "Start Time Of A Board Event: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Start Time Of A Board Event
@@ -7579,8 +8299,13 @@ koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt.size = 1
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt.parse = TvbRange.string
 
 -- Display: Trading Halt
+koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt.labels = {
+  ["Y"] = "Trading Halt: Yes (Y)",
+  ["N"] = "Trading Halt: No (N)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt.display = function(value)
-  return "Trading Halt: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt.labels[value] or "Trading Halt: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt
@@ -7606,7 +8331,628 @@ koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_reason_code.size = 3
 
 -- Display: Trading Halt Reason Code
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_reason_code.display = function(value)
-  return "Trading Halt Reason Code: "..value
+  if value == "101" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor (101)"
+  end
+  if value == "102" then
+    return "Trading Halt Reason Code: Heavy Trading Volume (102)"
+  end
+  if value == "103" then
+    return "Trading Halt Reason Code: Market Control (103)"
+  end
+  if value == "104" then
+    return "Trading Halt Reason Code: Unfaithful Disclosure Corporate Designated (104)"
+  end
+  if value == "105" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By A Violation Of Disclosure Upon Inquiry (105)"
+  end
+  if value == "106" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By A Reversal Of Notices (106)"
+  end
+  if value == "107" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By Changes Of Important Issues (107)"
+  end
+  if value == "108" then
+    return "Trading Halt Reason Code: Dishonor And Suspension Of Bank Transaction Issued Elw And Issued Etn Included (108)"
+  end
+  if value == "109" then
+    return "Trading Halt Reason Code: Halt Of Major Business Activities (109)"
+  end
+  if value == "110" then
+    return "Trading Halt Reason Code: Application Conclusion Nullification For Legal Management (110)"
+  end
+  if value == "111" then
+    return "Trading Halt Reason Code: Merger Divestiture Transfer And Takeover On Business (111)"
+  end
+  if value == "112" then
+    return "Trading Halt Reason Code: Occurrence Of Reason Causing Break Up Such As Bankruptcy (112)"
+  end
+  if value == "114" then
+    return "Trading Halt Reason Code: Bonus Issue (114)"
+  end
+  if value == "115" then
+    return "Trading Halt Reason Code: Stock Dividend (115)"
+  end
+  if value == "116" then
+    return "Trading Halt Reason Code: Reduction Of Capital Shares Retirement (116)"
+  end
+  if value == "117" then
+    return "Trading Halt Reason Code: Business Activity Stop Issued Elw And Issued Etn Included (117)"
+  end
+  if value == "118" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity (118)"
+  end
+  if value == "119" then
+    return "Trading Halt Reason Code: Restrictive Limit Of Auditing Opinion (119)"
+  end
+  if value == "120" then
+    return "Trading Halt Reason Code: Restriction On Stock Transfer (120)"
+  end
+  if value == "121" then
+    return "Trading Halt Reason Code: Lack Of Number Of Outside Directors (121)"
+  end
+  if value == "122" then
+    return "Trading Halt Reason Code: Business A Half Term Or Quarterly Reports Have Not Submitted (122)"
+  end
+  if value == "123" then
+    return "Trading Halt Reason Code: Inappropriate Audit Opinion (123)"
+  end
+  if value == "124" then
+    return "Trading Halt Reason Code: Refusal To Audit Opinion (124)"
+  end
+  if value == "125" then
+    return "Trading Halt Reason Code: All Capital Impaired 125 (125)"
+  end
+  if value == "126" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Status Of Stock Distribution (126)"
+  end
+  if value == "127" then
+    return "Trading Halt Reason Code: Violation Of Disclosure Obligation (127)"
+  end
+  if value == "128" then
+    return "Trading Halt Reason Code: Other Public Benefit And Protection Of Investors And Market Control (128)"
+  end
+  if value == "130" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 130 (130)"
+  end
+  if value == "131" then
+    return "Trading Halt Reason Code: End Of Delisting Suspension (131)"
+  end
+  if value == "132" then
+    return "Trading Halt Reason Code: Protection Of Investors Other Public Interest (132)"
+  end
+  if value == "133" then
+    return "Trading Halt Reason Code: Safeguard Deposit Excluding Common Stock (133)"
+  end
+  if value == "134" then
+    return "Trading Halt Reason Code: Expiration Of Subscription Right Exercising Period (134)"
+  end
+  if value == "135" then
+    return "Trading Halt Reason Code: Inappropriate Opinion About A Half Term Review (135)"
+  end
+  if value == "136" then
+    return "Trading Halt Reason Code: Refusal To Opinion About A Half Term Review (136)"
+  end
+  if value == "137" then
+    return "Trading Halt Reason Code: Shortage Of Total Sales (137)"
+  end
+  if value == "138" then
+    return "Trading Halt Reason Code: Shortage Of Stock Level (138)"
+  end
+  if value == "139" then
+    return "Trading Halt Reason Code: Shortage Of Market Cap (139)"
+  end
+  if value == "140" then
+    return "Trading Halt Reason Code: Less Than Krw 300 Million Of Trusted Capital (140)"
+  end
+  if value == "141" then
+    return "Trading Halt Reason Code: Maturity Of Trust Period Or Redemption Prior To Maturity (141)"
+  end
+  if value == "144" then
+    return "Trading Halt Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Not Applicable To Backdoor Listing (144)"
+  end
+  if value == "145" then
+    return "Trading Halt Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Applicable To Backdoor Listing But Meets The Requirements For Backdoor Listing (145)"
+  end
+  if value == "146" then
+    return "Trading Halt Reason Code: Designation Of Administrative Issue 146 (146)"
+  end
+  if value == "147" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Issued Elw And Issued Etn Included (147)"
+  end
+  if value == "148" then
+    return "Trading Halt Reason Code: Dismission Of Application For Restoration Procedure (148)"
+  end
+  if value == "150" then
+    return "Trading Halt Reason Code: Applicable To Designation Of Administration Issue Of Underlying Asset (150)"
+  end
+  if value == "151" then
+    return "Trading Halt Reason Code: Applicable To Delisting Standard Of Underlying Asset (151)"
+  end
+  if value == "153" then
+    return "Trading Halt Reason Code: Other Public Benefit And Protection Of Investors And Market Control Elw (153)"
+  end
+  if value == "154" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Important Issued Elw And Issued Etn Included (154)"
+  end
+  if value == "155" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Lack Of Financial Conditions Such As Net Capital Ratio Elw (155)"
+  end
+  if value == "156" then
+    return "Trading Halt Reason Code: Completion Of Exercising Right Etc (156)"
+  end
+  if value == "157" then
+    return "Trading Halt Reason Code: Possession Of Issuers All El Ws (157)"
+  end
+  if value == "158" then
+    return "Trading Halt Reason Code: No Conclusion Of Lp Contract Etc (158)"
+  end
+  if value == "159" then
+    return "Trading Halt Reason Code: Possession Of Liquidity Providers All El Ws (159)"
+  end
+  if value == "160" then
+    return "Trading Halt Reason Code: No Settlement And A Possibility To Occur (160)"
+  end
+  if value == "161" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Financial Conditions Elw Etn (161)"
+  end
+  if value == "162" then
+    return "Trading Halt Reason Code: Bank Account Stop (162)"
+  end
+  if value == "163" then
+    return "Trading Halt Reason Code: Impaired Capital (163)"
+  end
+  if value == "164" then
+    return "Trading Halt Reason Code: Other Market Control 164 (164)"
+  end
+  if value == "165" then
+    return "Trading Halt Reason Code: Incorporation Of Holding Company Into Fully Owned Subsidiary (165)"
+  end
+  if value == "166" then
+    return "Trading Halt Reason Code: Operation Stop (166)"
+  end
+  if value == "167" then
+    return "Trading Halt Reason Code: Lack Of Asset Components Size And Liquidity (167)"
+  end
+  if value == "168" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Asset Components (168)"
+  end
+  if value == "169" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Dividends (169)"
+  end
+  if value == "171" then
+    return "Trading Halt Reason Code: Calculations For Target Price And Index Are Temporarily Suspended Or Not Allowed (171)"
+  end
+  if value == "172" then
+    return "Trading Halt Reason Code: Intentional Negligent Habitual Violations Of Disclosure (172)"
+  end
+  if value == "173" then
+    return "Trading Halt Reason Code: No Change Of Liquidity Provider (173)"
+  end
+  if value == "174" then
+    return "Trading Halt Reason Code: Lack Of Derivatives Trade Counterpartys Credit Rating (174)"
+  end
+  if value == "175" then
+    return "Trading Halt Reason Code: Operating Report Or Closing Document Is Not Submitted (175)"
+  end
+  if value == "176" then
+    return "Trading Halt Reason Code: Business Is Suspended (176)"
+  end
+  if value == "177" then
+    return "Trading Halt Reason Code: Meet The Delisting Criteria For The Foreign Exchanges In Which The Instrument Is Listed (177)"
+  end
+  if value == "178" then
+    return "Trading Halt Reason Code: Others Contrary To Public Interest And Investor Protection (178)"
+  end
+  if value == "179" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Required 179 (179)"
+  end
+  if value == "180" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 180 (180)"
+  end
+  if value == "181" then
+    return "Trading Halt Reason Code: Spac Merger Boards Decision 181 (181)"
+  end
+  if value == "182" then
+    return "Trading Halt Reason Code: Spac Merger Cancel Or Deny After It Is Decided 182 (182)"
+  end
+  if value == "183" then
+    return "Trading Halt Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 183 (183)"
+  end
+  if value == "185" then
+    return "Trading Halt Reason Code: Bankruptcy Petition (185)"
+  end
+  if value == "186" then
+    return "Trading Halt Reason Code: Designation Of Short Term Feverish Instrument 186 (186)"
+  end
+  if value == "187" then
+    return "Trading Halt Reason Code: Lack Of Requisites For No Of Shareholders For Class Share (187)"
+  end
+  if value == "188" then
+    return "Trading Halt Reason Code: Lack Of Requisites For No Of Listed Class Shares (188)"
+  end
+  if value == "189" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity Of Class Share (189)"
+  end
+  if value == "190" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Market Cap Of Class Share (190)"
+  end
+  if value == "191" then
+    return "Trading Halt Reason Code: Other Market Control Right Warrant Excluded Issued Elw Included And Issued Etn (191)"
+  end
+  if value == "192" then
+    return "Trading Halt Reason Code: Other Market Control Right Warrant Issued Elw Excluded (192)"
+  end
+  if value == "193" then
+    return "Trading Halt Reason Code: Dismission Of Application For Restoration Procedure Etc (193)"
+  end
+  if value == "194" then
+    return "Trading Halt Reason Code: Temporary Halt Of Stock Price Index Calculation As Underlying Asset (194)"
+  end
+  if value == "195" then
+    return "Trading Halt Reason Code: Unfair Audit Opinion Refusal To Audit Opinion (195)"
+  end
+  if value == "196" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Reason To Break Up By Act Of Law Elw Etn (196)"
+  end
+  if value == "197" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Dishonor And Suspension Of Bank Transaction Elw Etn (197)"
+  end
+  if value == "198" then
+    return "Trading Halt Reason Code: Disqualification From Other Listed Corporation (198)"
+  end
+  if value == "199" then
+    return "Trading Halt Reason Code: Trouble With Individual Instrument 199 (199)"
+  end
+  if value == "200" then
+    return "Trading Halt Reason Code: Incapability Of Calculating Stock Price Index As Underlying Asset (200)"
+  end
+  if value == "201" then
+    return "Trading Halt Reason Code: Violations Of Disclosure For Listed Corporation (201)"
+  end
+  if value == "202" then
+    return "Trading Halt Reason Code: Others Contrary To Public Interest Investor Protection And Market Control (202)"
+  end
+  if value == "203" then
+    return "Trading Halt Reason Code: Issue Or Otc Derivatives Product Trading Business Approval Cancellation (203)"
+  end
+  if value == "204" then
+    return "Trading Halt Reason Code: Less Than 500 Billion Won Of Equity Capital (204)"
+  end
+  if value == "205" then
+    return "Trading Halt Reason Code: Credit Rating Is Less Than Investment Qualified Level (205)"
+  end
+  if value == "206" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Lack Of Financial Conditions Such As Net Capital Ratio Etn (206)"
+  end
+  if value == "207" then
+    return "Trading Halt Reason Code: Calculation Of Base Index Isnt Allowed Or Calculation Base Is Changed (207)"
+  end
+  if value == "210" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Business Activity Stop Elw Etn (210)"
+  end
+  if value == "211" then
+    return "Trading Halt Reason Code: Investment Warning And Risk (211)"
+  end
+  if value == "212" then
+    return "Trading Halt Reason Code: Occurrence Of Early Closing (212)"
+  end
+  if value == "301" then
+    return "Trading Halt Reason Code: Investment Warning And Risk Rise Of Stock Price After Designating An Risky Issue To Invest (301)"
+  end
+  if value == "302" then
+    return "Trading Halt Reason Code: Investment Precaution Issue (302)"
+  end
+  if value == "303" then
+    return "Trading Halt Reason Code: Consolidation Or Split Up Of Etn Stocks (303)"
+  end
+  if value == "304" then
+    return "Trading Halt Reason Code: Early Redemption Of Etn (304)"
+  end
+  if value == "401" then
+    return "Trading Halt Reason Code: Financial Reports Have Not Submitted (401)"
+  end
+  if value == "402" then
+    return "Trading Halt Reason Code: Inappropriate Or Refusal To Audit Opinion (402)"
+  end
+  if value == "403" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Reason To Break Up By Act Of Law New Securities (403)"
+  end
+  if value == "404" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Dishonor And Suspension Of Bank Transaction New Securities (404)"
+  end
+  if value == "405" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Business Activity Stop New Securities (405)"
+  end
+  if value == "406" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Or Bankruptcy Petition (406)"
+  end
+  if value == "407" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation All Capital Impaired New Securities (407)"
+  end
+  if value == "408" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Other Public Benefit And Protection Of Investors New Securities (408)"
+  end
+  if value == "409" then
+    return "Trading Halt Reason Code: Restriction On Securities Transfer (409)"
+  end
+  if value == "410" then
+    return "Trading Halt Reason Code: Early Redemption Of Securities (410)"
+  end
+  if value == "411" then
+    return "Trading Halt Reason Code: Absence Of The Designated Counsellor (411)"
+  end
+  if value == "412" then
+    return "Trading Halt Reason Code: Termination Of Trust Contract (412)"
+  end
+  if value == "413" then
+    return "Trading Halt Reason Code: Failure Of Asset Protection From Bankruptcy (413)"
+  end
+  if value == "414" then
+    return "Trading Halt Reason Code: Shortage Of Listed Number Of Securities (414)"
+  end
+  if value == "415" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Securities Dispersion (415)"
+  end
+  if value == "416" then
+    return "Trading Halt Reason Code: Request For Explanation Disclosure (416)"
+  end
+  if value == "417" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration (417)"
+  end
+  if value == "418" then
+    return "Trading Halt Reason Code: New Securities Other Public Benefit And Protection Of Investors (418)"
+  end
+  if value == "419" then
+    return "Trading Halt Reason Code: Occurrence Of Delisting Reason (419)"
+  end
+  if value == "420" then
+    return "Trading Halt Reason Code: Other Public Interest Investor Protection And Market Manangement (420)"
+  end
+  if value == "421" then
+    return "Trading Halt Reason Code: Significant Premium Discount (421)"
+  end
+  if value == "422" then
+    return "Trading Halt Reason Code: Investor Protection And Market Stability Required Due To Sudden Market Changes (422)"
+  end
+  if value == "423" then
+    return "Trading Halt Reason Code: Trading Volume Spike (423)"
+  end
+  if value == "424" then
+    return "Trading Halt Reason Code: Investment Caution Stock (424)"
+  end
+  if value == "601" then
+    return "Trading Halt Reason Code: Regarding News Report Or Rumor (601)"
+  end
+  if value == "602" then
+    return "Trading Halt Reason Code: Concerns Regarding Unfairness On Trade (602)"
+  end
+  if value == "609" then
+    return "Trading Halt Reason Code: Extraordinary Quotes Occur (609)"
+  end
+  if value == "610" then
+    return "Trading Halt Reason Code: Designation Of An Unfaithful Disclosure Company (610)"
+  end
+  if value == "611" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 611 (611)"
+  end
+  if value == "612" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Issued Elw Included (612)"
+  end
+  if value == "613" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Designate Administration Issue (613)"
+  end
+  if value == "614" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Delist (614)"
+  end
+  if value == "615" then
+    return "Trading Halt Reason Code: No Submitted Regular Report (615)"
+  end
+  if value == "616" then
+    return "Trading Halt Reason Code: Investor Protection (616)"
+  end
+  if value == "622" then
+    return "Trading Halt Reason Code: Backdoor Listing Y N And Confirmationof The Requisites (622)"
+  end
+  if value == "623" then
+    return "Trading Halt Reason Code: Violation Of Declaration Period Of Inquiry Disclosure 623 (623)"
+  end
+  if value == "624" then
+    return "Trading Halt Reason Code: Investment Warning And Danger Rise Of Stock Price After Designating An Risky Issue To Invest (624)"
+  end
+  if value == "625" then
+    return "Trading Halt Reason Code: Target Of Comprehensive Review Of Listing Eligibility (625)"
+  end
+  if value == "626" then
+    return "Trading Halt Reason Code: Application For Bankruptcy (626)"
+  end
+  if value == "627" then
+    return "Trading Halt Reason Code: Resolution Of Investment Company For Open Type Business (627)"
+  end
+  if value == "628" then
+    return "Trading Halt Reason Code: Expiration Of Pre Emptive Right (628)"
+  end
+  if value == "630" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Required 630 (630)"
+  end
+  if value == "631" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 631 (631)"
+  end
+  if value == "632" then
+    return "Trading Halt Reason Code: Application For Voluntary Delisting (632)"
+  end
+  if value == "633" then
+    return "Trading Halt Reason Code: Other Market Control 633 (633)"
+  end
+  if value == "634" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity Capital Reduction Consolidation At Par Value Etc (634)"
+  end
+  if value == "651" then
+    return "Trading Halt Reason Code: Bank Administration (651)"
+  end
+  if value == "652" then
+    return "Trading Halt Reason Code: Merger (652)"
+  end
+  if value == "653" then
+    return "Trading Halt Reason Code: Split Ups (653)"
+  end
+  if value == "654" then
+    return "Trading Halt Reason Code: Business Transfer (654)"
+  end
+  if value == "655" then
+    return "Trading Halt Reason Code: Free Capital Increase (655)"
+  end
+  if value == "656" then
+    return "Trading Halt Reason Code: Capital Decrease (656)"
+  end
+  if value == "657" then
+    return "Trading Halt Reason Code: Profits Retirement (657)"
+  end
+  if value == "658" then
+    return "Trading Halt Reason Code: Stock Dividends (658)"
+  end
+  if value == "659" then
+    return "Trading Halt Reason Code: Stock Exchange Transfer (659)"
+  end
+  if value == "660" then
+    return "Trading Halt Reason Code: Others 660 (660)"
+  end
+  if value == "666" then
+    return "Trading Halt Reason Code: Collective Action Related To Securities (666)"
+  end
+  if value == "672" then
+    return "Trading Halt Reason Code: Violation Of Accounting Standard (672)"
+  end
+  if value == "673" then
+    return "Trading Halt Reason Code: Administrative Issue Designation Is Being Concerned (673)"
+  end
+  if value == "674" then
+    return "Trading Halt Reason Code: Contract For Sales Or Supply (674)"
+  end
+  if value == "675" then
+    return "Trading Halt Reason Code: Business Suspension For Critical Cause (675)"
+  end
+  if value == "680" then
+    return "Trading Halt Reason Code: Spac Merger Boards Decision 680 (680)"
+  end
+  if value == "681" then
+    return "Trading Halt Reason Code: Spac Merger Cancel Or Deny After It Is Decided 681 (681)"
+  end
+  if value == "682" then
+    return "Trading Halt Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 682 (682)"
+  end
+  if value == "683" then
+    return "Trading Halt Reason Code: Designation Of Short Term Feverish Instrument 683 (683)"
+  end
+  if value == "684" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Designate Administration Issue For Class Share (684)"
+  end
+  if value == "685" then
+    return "Trading Halt Reason Code: Trouble With Individual Instrument 685 (685)"
+  end
+  if value == "686" then
+    return "Trading Halt Reason Code: Bdc Modified Audit Opinion (686)"
+  end
+  if value == "687" then
+    return "Trading Halt Reason Code: Bdc Occurrence Of A Delisting Event (687)"
+  end
+  if value == "701" then
+    return "Trading Halt Reason Code: Contract Termination Of The Designated Counselor (701)"
+  end
+  if value == "702" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Delist Konex Stock (702)"
+  end
+  if value == "703" then
+    return "Trading Halt Reason Code: Other Investor Protection (703)"
+  end
+  if value == "B10" then
+    return "Trading Halt Reason Code: Inquiry Disclosure Such As Rumor (B10)"
+  end
+  if value == "B11" then
+    return "Trading Halt Reason Code: No Submitted Business A Half Term Quarterly Report (B11)"
+  end
+  if value == "B21" then
+    return "Trading Halt Reason Code: Fail To Meet 0 Point 5 B Krw Of Capital (B21)"
+  end
+  if value == "B23" then
+    return "Trading Halt Reason Code: Audit Opinion Unfair Opinion Of Review (B23)"
+  end
+  if value == "B24" then
+    return "Trading Halt Reason Code: All Capital Impaired B 24 (B24)"
+  end
+  if value == "B25" then
+    return "Trading Halt Reason Code: Break Up (B25)"
+  end
+  if value == "B26" then
+    return "Trading Halt Reason Code: Dishonor Suspension Of Bank Transaction (B26)"
+  end
+  if value == "B27" then
+    return "Trading Halt Reason Code: Suspension Of Main Business (B27)"
+  end
+  if value == "B28" then
+    return "Trading Halt Reason Code: Disqualification Of The Investigation For Delisting Stock Rejection Of The Application Cancellation Of Decision On Commencement Disallowance Of Rehabilitation Plan And Decision On Abolition After The Application For Revival Procedure (B28)"
+  end
+  if value == "B29" then
+    return "Trading Halt Reason Code: False Entry Or Omission In The Examination Document For Listing (B29)"
+  end
+  if value == "B30" then
+    return "Trading Halt Reason Code: Material Breach Of Domestic Accounting Standard (B30)"
+  end
+  if value == "B31" then
+    return "Trading Halt Reason Code: Delisting For Making Other Public Benefit And Protection Of Investors (B31)"
+  end
+  if value == "B40" then
+    return "Trading Halt Reason Code: Designation Of Administrative Issue B 40 (B40)"
+  end
+  if value == "B41" then
+    return "Trading Halt Reason Code: Violation Of Declaration Period Of Inquiry Disclosure B 41 (B41)"
+  end
+  if value == "B60" then
+    return "Trading Halt Reason Code: Forgery Falsification Of Listed Securities (B60)"
+  end
+  if value == "B70" then
+    return "Trading Halt Reason Code: Regarding Commencement Of Restoration Procedure (B70)"
+  end
+  if value == "B71" then
+    return "Trading Halt Reason Code: Conversion Of Part Of Contingent Convertible Bond Into Stock Or Exemption Of Principal And Interest Payment Obligation (B71)"
+  end
+  if value == "B80" then
+    return "Trading Halt Reason Code: Dishonor Of Guarantee Organization Suspension Of Business (B80)"
+  end
+  if value == "B90" then
+    return "Trading Halt Reason Code: Others B 90 (B90)"
+  end
+  if value == "B91" then
+    return "Trading Halt Reason Code: Designation As Investment Precaution Bond (B91)"
+  end
+  if value == "B99" then
+    return "Trading Halt Reason Code: Arrival Of Maturity Date For Holiday (B99)"
+  end
+  if value == "R01" then
+    return "Trading Halt Reason Code: Partial Redemption (R01)"
+  end
+  if value == "R02" then
+    return "Trading Halt Reason Code: Redemption In Full (R02)"
+  end
+  if value == "R03" then
+    return "Trading Halt Reason Code: Delisting (R03)"
+  end
+  if value == "R04" then
+    return "Trading Halt Reason Code: Less Than Aa Of Rating (R04)"
+  end
+  if value == "R05" then
+    return "Trading Halt Reason Code: Exchange (R05)"
+  end
+  if value == "R06" then
+    return "Trading Halt Reason Code: Designation Of The Exchange (R06)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading Halt Reason Code: No Value"
+  end
+
+  return "Trading Halt Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt Reason Code
@@ -7615,6 +8961,11 @@ koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_reason_code.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_reason_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trading Halt Reason Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.trading_halt_reason_code, range, value, display)
 
@@ -7631,20 +8982,43 @@ koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code = {}
 -- Size: Trading Halt Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.size = 1
 
--- Parse: Trading Halt Type Code
-koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.parse = TvbRange.string
-
 -- Display: Trading Halt Type Code
+koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.labels = {
+  ["1"] = "Trading Halt Type Code: Treasury Stock (1)",
+  ["2"] = "Trading Halt Type Code: Warrant (2)",
+  ["3"] = "Trading Halt Type Code: Right (3)",
+  ["4"] = "Trading Halt Type Code: Underlying Asset Elw (4)",
+  ["5"] = "Trading Halt Type Code: Issue Elw (5)",
+  ["6"] = "Trading Halt Type Code: Listed Company (6)",
+  ["7"] = "Trading Halt Type Code: Underlying Asset Applied Market (7)",
+  ["8"] = "Trading Halt Type Code: Index (8)",
+  ["9"] = "Trading Halt Type Code: Issue Etn (9)",
+  ["D"] = "Trading Halt Type Code: Issue (D)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.display = function(value)
-  return "Trading Halt Type Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.labels[value] or "Trading Halt Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+  end
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.trading_halt_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trading Halt Type Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.trading_halt_type_code, range, value, display)
 
@@ -8175,20 +9549,37 @@ koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code
 -- Size: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.size = 1
 
--- Parse: Yesterdays Closing Price Type Code
-koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.parse = TvbRange.string
-
 -- Display: Yesterdays Closing Price Type Code
+koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.labels = {
+  ["1"] = "Yesterdays Closing Price Type Code: Regular Closing Price (1)",
+  ["2"] = "Yesterdays Closing Price Type Code: Quotation (2)",
+  ["3"] = "Yesterdays Closing Price Type Code: No Trades (3)",
+  ["4"] = "Yesterdays Closing Price Type Code: Quotation With Todays Single Price As Base Price (4)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.display = function(value)
-  return "Yesterdays Closing Price Type Code: "..value
+  return koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.labels[value] or "Yesterdays Closing Price Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.parse(range, koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(koscom_mdcsrealtime_commodities_exture_v2_021.text_encoding)
+  end
+
   local display = koscom_mdcsrealtime_commodities_exture_v2_021.yesterdays_closing_price_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Yesterdays Closing Price Type Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.yesterdays_closing_price_type_code, range, value, display)
 
@@ -8356,7 +9747,7 @@ koscom_mdcsrealtime_commodities_exture_v2_021.spot_gold_random_end_message.size 
   koscom_mdcsrealtime_commodities_exture_v2_021.board_id.size + 
   koscom_mdcsrealtime_commodities_exture_v2_021.isin_code.size + 
   koscom_mdcsrealtime_commodities_exture_v2_021.a_designated_number_for_an_issue.size + 
-  koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.size + 
+  koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.size + 
   koscom_mdcsrealtime_commodities_exture_v2_021.end_keyword.size
 
 -- Display: Spot Gold Random End Message
@@ -8380,8 +9771,8 @@ koscom_mdcsrealtime_commodities_exture_v2_021.spot_gold_random_end_message.field
   -- A Designated Number For An Issue: Int
   index, a_designated_number_for_an_issue = koscom_mdcsrealtime_commodities_exture_v2_021.a_designated_number_for_an_issue.dissect(buffer, index, packet, parent)
 
-  -- Random End Trigger Code: String
-  index, random_end_trigger_code = koscom_mdcsrealtime_commodities_exture_v2_021.random_end_trigger_code.dissect(buffer, index, packet, parent)
+  -- Random End Event Trigger Code: String
+  index, random_end_event_trigger_code = koscom_mdcsrealtime_commodities_exture_v2_021.random_end_event_trigger_code.dissect(buffer, index, packet, parent)
 
   -- End Keyword: String
   index, end_keyword = koscom_mdcsrealtime_commodities_exture_v2_021.end_keyword.dissect(buffer, index, packet, parent)
@@ -12691,7 +14082,7 @@ end
 
 -- Dissect: Polling Data Message
 koscom_mdcsrealtime_commodities_exture_v2_021.polling_data_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_koscom_mdcsrealtime_commodities_exture_v2_021.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_commodities_exture_v2_021.polling_data_message.fields(buffer, offset, packet, parent)

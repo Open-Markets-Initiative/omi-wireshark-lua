@@ -2378,7 +2378,7 @@ jnx_jnxbonds_pts_ouch_v2_01.login_accepted_packet.fields = function(buffer, offs
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = jnx_jnxbonds_pts_ouch_v2_01.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = jnx_jnxbonds_pts_ouch_v2_01.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3028,7 +3028,7 @@ jnx_jnxbonds_pts_ouch_v2_01.login_request_packet.fields = function(buffer, offse
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = jnx_jnxbonds_pts_ouch_v2_01.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = jnx_jnxbonds_pts_ouch_v2_01.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

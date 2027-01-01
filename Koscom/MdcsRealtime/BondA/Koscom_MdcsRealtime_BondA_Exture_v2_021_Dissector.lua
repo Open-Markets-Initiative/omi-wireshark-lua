@@ -174,7 +174,7 @@ omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.business_date = ProtoField.ne
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.bonda.exture.v2.021.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.bonda.exture.v2.021.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.calculation_time_long = ProtoField.new("Calculation Time Long", "koscom.mdcsrealtime.bonda.exture.v2.021.calculationtimelong", ftypes.STRING, nil, nil, nil, "Calculation Time.")
-omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.calculation_time_short = ProtoField.new("Calculation Time Short", "koscom.mdcsrealtime.bonda.exture.v2.021.calculationtimeshort", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.calculation_time_short = ProtoField.new("Calculation Time Short", "koscom.mdcsrealtime.bonda.exture.v2.021.calculationtimeshort", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.bonda.exture.v2.021.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.bonda.exture.v2.021.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.bonda.exture.v2.021.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
@@ -483,7 +483,6 @@ omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.ktb_short_term_yield_message 
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.market_operation_schedule_message = ProtoField.new("Market Operation Schedule Message", "koscom.mdcsrealtime.bonda.exture.v2.021.marketoperationschedulemessage", ftypes.STRING, nil, nil, nil, "Market Operation Schedule. Reports session-level schedule and configuration changes.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.market_operation_ts_message = ProtoField.new("Market Operation Ts Message", "koscom.mdcsrealtime.bonda.exture.v2.021.marketoperationtsmessage", ftypes.STRING, nil, nil, nil, "Market Operation TS. Reports per-issue when a Market Operation event occurs (halts, resumes, expirations). Information Category byte 3 selects market (K=KTB, B=Bonds, M=Baby Bonds, R=REPO, S=KOSPI, Q=KOSDAQ, X=KONEX, G=Gold, E=Emissions, F=Derivatives).")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.member_firm_sanctions_message = ProtoField.new("Member Firm Sanctions Message", "koscom.mdcsrealtime.bonda.exture.v2.021.memberfirmsanctionsmessage", ftypes.STRING, nil, nil, nil, "Member firm imposing/lifting of sanctions. Information Category byte 3 selects market.")
-omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.bonda.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.regular_bonds_disclosure_basic_exchange_rate_message = ProtoField.new("Regular Bonds Disclosure Basic Exchange Rate Message", "koscom.mdcsrealtime.bonda.exture.v2.021.regularbondsdisclosurebasicexchangeratemessage", ftypes.STRING, nil, nil, nil, "Regular Bonds Disclosure of Basic Exchange Rate for Settlement.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.regular_bonds_installment_repayment_date_message = ProtoField.new("Regular Bonds Installment Repayment Date Message", "koscom.mdcsrealtime.bonda.exture.v2.021.regularbondsinstallmentrepaymentdatemessage", ftypes.STRING, nil, nil, nil, "Regular Bonds installment repayment date.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.regular_bonds_ktb_quote_message = ProtoField.new("Regular Bonds Ktb Quote Message", "koscom.mdcsrealtime.bonda.exture.v2.021.regularbondsktbquotemessage", ftypes.STRING, nil, nil, nil, "Regular Bonds and KTB Quote. Multi-level bid/ask quotes and remaining quantities.")
@@ -494,6 +493,9 @@ omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.repo_order_filled_plus_quote_
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.repo_quote_message = ProtoField.new("Repo Quote Message", "koscom.mdcsrealtime.bonda.exture.v2.021.repoquotemessage", ftypes.STRING, nil, nil, nil, "REPO Quote (IFMSRPD0025) — Bonds A RPO. 5-level depth + designated bid levels 1-10 with REPO amounts.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.repo_trade_availability_per_term_message = ProtoField.new("Repo Trade Availability Per Term Message", "koscom.mdcsrealtime.bonda.exture.v2.021.repotradeavailabilitypertermmessage", ftypes.STRING, nil, nil, nil, "REPO Trade Availability per Term.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.retail_bonds_type_code_message = ProtoField.new("Retail Bonds Type Code Message", "koscom.mdcsrealtime.bonda.exture.v2.021.retailbondstypecodemessage", ftypes.STRING, nil, nil, nil, "Retail Bonds Type Code reference (IFMSBTD0018) — Bonds A BND variant.")
+
+-- Koscom MdcsRealtime BondA 2.021 Session Messages
+omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.bonda.exture.v2.021.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
 -----------------------------------------------------------------------
 -- Declare Protocol Expert Info
@@ -518,11 +520,13 @@ local show = {}
 -- Koscom MdcsRealtime BondA Exture 2.021 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.padding = false
 
 -- Register Koscom MdcsRealtime BondA Exture 2.021 Show Options
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
 -- Handle changed preferences
@@ -534,6 +538,9 @@ function omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs_changed()
   end
   if show.padding ~= omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_padding then
     show.padding = omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_padding
+  end
+  if show.session_messages ~= omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_session_messages then
+    show.session_messages = omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_session_messages
   end
   if show.structs ~= omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_structs then
     show.structs = omi_koscom_mdcsrealtime_bonda_exture_v2_021.prefs.show_structs
@@ -1244,8 +1251,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.amortization_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.amortization_type_code.parse = TvbRange.string
 
 -- Display: Amortization Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.amortization_type_code.labels = {
+  ["1"] = "Amortization Type Code: Level Payment Of Principal (1)",
+  ["2"] = "Amortization Type Code: Level Payment Of Principal And Interest (2)",
+  ["3"] = "Amortization Type Code: Un Level Payment (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.amortization_type_code.display = function(value)
-  return "Amortization Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.amortization_type_code.labels[value] or "Amortization Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Amortization Type Code
@@ -3053,8 +3066,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.ask_repo_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.ask_repo_type_code.size = 2
 
 -- Display: Ask Repo Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.ask_repo_type_code.labels = {
+  ["CA"] = "Ask Repo Type Code: Other Bonds (CA)",
+  ["GA"] = "Ask Repo Type Code: Korea Treasury Bond Or Municipal Bonds (GA)",
+  ["SA"] = "Ask Repo Type Code: Monetary Stabilization Bond Or Deposit Insurance Bond (SA)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.ask_repo_type_code.display = function(value)
-  return "Ask Repo Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.ask_repo_type_code.labels[value] or "Ask Repo Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Ask Repo Type Code
@@ -3625,8 +3644,31 @@ koscom_mdcsrealtime_bonda_exture_v2_021.baby_bonds_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.baby_bonds_type_code.size = 3
 
 -- Display: Baby Bonds Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.baby_bonds_type_code.labels = {
+  ["L11"] = "Baby Bonds Type Code: Seoul Metropolitan City Subway Current Month Contract (L11)",
+  ["L12"] = "Baby Bonds Type Code: Seoul Metropolitan City Subway Previous Month Contract (L12)",
+  ["L31"] = "Baby Bonds Type Code: Municipal Subway Current Month Contract (L31)",
+  ["L32"] = "Baby Bonds Type Code: Municipal Subway Previous Month Contract (L32)",
+  ["L41"] = "Baby Bonds Type Code: Provincial Development Bond Current Month Contract (L41)",
+  ["L42"] = "Baby Bonds Type Code: Provincial Development Bond Previous Month Contract (L42)",
+  ["L51"] = "Baby Bonds Type Code: Provincial Development Bond I Current Month Contract Coupon Rate 1 Point 5 Percent (L51)",
+  ["L52"] = "Baby Bonds Type Code: Provincial Development Bond I Previous Month Contract Coupon Rate 1 Point 5 Percent (L52)",
+  ["L61"] = "Baby Bonds Type Code: Municipal Subway Current Month Contract Coupon Rate 1 Point 5 Percent (L61)",
+  ["L62"] = "Baby Bonds Type Code: Municipal Subway Previous Month Contract Coupon Rate 1 Point 5 Percent (L62)",
+  ["L71"] = "Baby Bonds Type Code: Provincial Development Bond Current Month Contract Coupon Rate 1 Point 25 Percent (L71)",
+  ["L72"] = "Baby Bonds Type Code: Provincial Development Bond Previous Month Contract Coupon Rate 1 Point 25 Percent (L72)",
+  ["L81"] = "Baby Bonds Type Code: Provincial Development I Spot Month Contract (L81)",
+  ["L82"] = "Baby Bonds Type Code: Provincial Development I Previous Month Contract (L82)",
+  ["L91"] = "Baby Bonds Type Code: Provincial Development Spot Month Contract (L91)",
+  ["L92"] = "Baby Bonds Type Code: Provincial Development Previous Month Contract (L92)",
+  ["N11"] = "Baby Bonds Type Code: Korea National Housing Bond Current Month Contract (N11)",
+  ["N12"] = "Baby Bonds Type Code: Korea National Housing Bond Previous Month Contract (N12)",
+  ["N21"] = "Baby Bonds Type Code: Korea National Housing Bond 75 Current Month Contract Coupon Rate 1 Point 75 Percent (N21)",
+  ["N22"] = "Baby Bonds Type Code: Korea National Housing Bond 75 Previous Month Contract Coupon Rate 1 Point 75 Percent (N22)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.baby_bonds_type_code.display = function(value)
-  return "Baby Bonds Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.baby_bonds_type_code.labels[value] or "Baby Bonds Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Baby Bonds Type Code
@@ -3682,8 +3724,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.base_interest_rate_on_bank_holidays_type
 koscom_mdcsrealtime_bonda_exture_v2_021.base_interest_rate_on_bank_holidays_type_code.parse = TvbRange.string
 
 -- Display: Base Interest Rate On Bank Holidays Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.base_interest_rate_on_bank_holidays_type_code.labels = {
+  ["1"] = "Base Interest Rate On Bank Holidays Type Code: Coupon Rate (1)",
+  ["2"] = "Base Interest Rate On Bank Holidays Type Code: Market Rate (2)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.base_interest_rate_on_bank_holidays_type_code.display = function(value)
-  return "Base Interest Rate On Bank Holidays Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.base_interest_rate_on_bank_holidays_type_code.labels[value] or "Base Interest Rate On Bank Holidays Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Base Interest Rate On Bank Holidays Type Code
@@ -5262,8 +5309,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bid_repo_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.bid_repo_type_code.size = 2
 
 -- Display: Bid Repo Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bid_repo_type_code.labels = {
+  ["CA"] = "Bid Repo Type Code: Other Bonds (CA)",
+  ["GA"] = "Bid Repo Type Code: Korea Treasury Bond Or Municipal Bonds (GA)",
+  ["SA"] = "Bid Repo Type Code: Monetary Stabilization Bond Or Deposit Insurance Bond (SA)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bid_repo_type_code.display = function(value)
-  return "Bid Repo Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bid_repo_type_code.labels[value] or "Bid Repo Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bid Repo Type Code
@@ -5355,8 +5408,75 @@ koscom_mdcsrealtime_bonda_exture_v2_021.board_event_id = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.board_event_id.size = 3
 
 -- Display: Board Event Id
+koscom_mdcsrealtime_bonda_exture_v2_021.board_event_id.labels = {
+  ["AA1"] = "Board Event Id: Start Of Opening Single Price Session (AA1)",
+  ["AB1"] = "Board Event Id: Start Of Trading Ab 1 (AB1)",
+  ["AB2"] = "Board Event Id: End Of Trading Ab 2 (AB2)",
+  ["AC2"] = "Board Event Id: End Of Closing Single Price Session (AC2)",
+  ["AD1"] = "Board Event Id: Start Of Order Reception (AD1)",
+  ["AD2"] = "Board Event Id: End Of Single Price Session (AD2)",
+  ["AD3"] = "Board Event Id: Single Price Session Trading Execution Command (AD3)",
+  ["AE1"] = "Board Event Id: Resumption After Temporary Halt (AE1)",
+  ["AE8"] = "Board Event Id: Market Temporary Halt (AE8)",
+  ["AF1"] = "Board Event Id: Resumption After Stocks Cb (AF1)",
+  ["AF6"] = "Board Event Id: Warning Of Stocks Cb (AF6)",
+  ["AF7"] = "Board Event Id: Releasing A Warning Of Stocks Cb (AF7)",
+  ["AF8"] = "Board Event Id: Halting Stocks Cb (AF8)",
+  ["AG1"] = "Board Event Id: Resumption After Futures Cb (AG1)",
+  ["AG6"] = "Board Event Id: Warning Of Futures Cb (AG6)",
+  ["AG7"] = "Board Event Id: Releasing A Warning Of Futures Cb (AG7)",
+  ["AG8"] = "Board Event Id: Halting Futures Cb (AG8)",
+  ["AH8"] = "Board Event Id: Order Reception Halt (AH8)",
+  ["AH9"] = "Board Event Id: Order Reception Resumption (AH9)",
+  ["AJ3"] = "Board Event Id: Random End Execution (AJ3)",
+  ["AL4"] = "Board Event Id: Program Trading Pre Disclosure Closing (AL4)",
+  ["AL5"] = "Board Event Id: Program Trading Post Disclosure Closing (AL5)",
+  ["ALA"] = "Board Event Id: Allowance Of Post Disclosure Program Trading Sell Order (ALA)",
+  ["ALB"] = "Board Event Id: Allowance Post Disclosure Program Trading Buy Order (ALB)",
+  ["AM2"] = "Board Event Id: End Of Treasury Stock Order (AM2)",
+  ["AN6"] = "Board Event Id: Warning Of Sidecar Sell (AN6)",
+  ["AN7"] = "Board Event Id: Removal Of Sidecar Sell Warning (AN7)",
+  ["AN8"] = "Board Event Id: Sidecar Sell Triggering (AN8)",
+  ["AN9"] = "Board Event Id: Release Sidecar Sell Triggering (AN9)",
+  ["AO6"] = "Board Event Id: Warning Of Sidecar Buy (AO6)",
+  ["AO7"] = "Board Event Id: Removal Of Sidecar Buy Warning (AO7)",
+  ["AO8"] = "Board Event Id: Sidecar Buy Triggering (AO8)",
+  ["AO9"] = "Board Event Id: Release Sidecar Buy Triggering (AO9)",
+  ["AQ3"] = "Board Event Id: Market Closing (AQ3)",
+  ["AS8"] = "Board Event Id: Shutdown Trigger (AS8)",
+  ["AT6"] = "Board Event Id: Price Limit Range Expansion Notice (AT6)",
+  ["BB1"] = "Board Event Id: Start Of Trading Bb 1 (BB1)",
+  ["BC1"] = "Board Event Id: Start Of Closing Single Price Session (BC1)",
+  ["BD3"] = "Board Event Id: Regular Single Price Execution Command (BD3)",
+  ["BE9"] = "Board Event Id: Resumption Of Continuous Trading After Temporary Market Halt (BE9)",
+  ["BF9"] = "Board Event Id: Resumption Of Trading After Circuit Breaker (BF9)",
+  ["BG9"] = "Board Event Id: Resumption Of Trading After Circuit Breaker Futures (BG9)",
+  ["CC1"] = "Board Event Id: Start Of Closing Price Discrete Time Trading 30 Mins (CC1)",
+  ["CD1"] = "Board Event Id: Start Of Discrete Time Trading (CD1)",
+  ["CD3"] = "Board Event Id: Discrete Time Trading 30 Mins (CD3)",
+  ["DB2"] = "Board Event Id: Last Trading Day (DB2)",
+  ["DC1"] = "Board Event Id: Start Of Last Trading Day Closing Price Session (DC1)",
+  ["DC2"] = "Board Event Id: End Of Last Trading Day Session (DC2)",
+  ["EC1"] = "Board Event Id: Resumption Of Auction By Closing Single Price After Trading Halt (EC1)",
+  ["EH8"] = "Board Event Id: Order Reception Halt Issue Wide (EH8)",
+  ["EH9"] = "Board Event Id: Order Reception Resumption Issue Wide (EH9)",
+  ["EI1"] = "Board Event Id: Resumption After Trading Halt (EI1)",
+  ["EI8"] = "Board Event Id: Trading Halt (EI8)",
+  ["EI9"] = "Board Event Id: Resumption Of Auction After Trading Halt (EI9)",
+  ["EP2"] = "Board Event Id: Knock Out Trading Halt (EP2)",
+  ["FH8"] = "Board Event Id: Group Order Acceptance Halt (FH8)",
+  ["FH9"] = "Board Event Id: Group Order Acceptance Release (FH9)",
+  ["GC1"] = "Board Event Id: Start Of Closing Price Discrete Time Trading 10 Mins (GC1)",
+  ["GD1"] = "Board Event Id: Start Of Discrete Time Trading 10 Mins (GD1)",
+  ["GD3"] = "Board Event Id: Discrete Time Trading 10 Mins (GD3)",
+  ["GT1"] = "Board Event Id: Gt Order Calculation (GT1)",
+  ["N01"] = "Board Event Id: Start Of Trading N 01 (N01)",
+  ["N02"] = "Board Event Id: End Of Refusal Of Consignment (N02)",
+  ["N03"] = "Board Event Id: End Of Trading N 03 (N03)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.board_event_id.display = function(value)
-  return "Board Event Id: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.board_event_id.labels[value] or "Board Event Id: Unknown("..value..")"
 end
 
 -- Dissect: Board Event Id
@@ -5382,8 +5502,38 @@ koscom_mdcsrealtime_bonda_exture_v2_021.board_id = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.board_id.size = 2
 
 -- Display: Board Id
+koscom_mdcsrealtime_bonda_exture_v2_021.board_id.labels = {
+  ["G1"] = "Board Id: Regular Session (G1)",
+  ["G2"] = "Board Id: Closing Price Trade In Pre Off Hours Session (G2)",
+  ["G3"] = "Board Id: Closing Price Trade In Post Off Hours Session (G3)",
+  ["G4"] = "Board Id: After Market (G4)",
+  ["G5"] = "Board Id: One Way Auction Trade In Pre Off Hours Session (G5)",
+  ["G7"] = "Board Id: Regular Buy In (G7)",
+  ["G8"] = "Board Id: Same Day Buy In (G8)",
+  ["I1"] = "Board Id: A Blox Trade In Regular Session (I1)",
+  ["I2"] = "Board Id: A Blox Trade In Pre Off Hours Session (I2)",
+  ["B1"] = "Board Id: K Blox Trade In Regular Session (B1)",
+  ["B2"] = "Board Id: K Blox Trade In Pre Off Hours Session (B2)",
+  ["B3"] = "Board Id: K Blox Trade In Post Off Hours Session (B3)",
+  ["K1"] = "Board Id: Basket Trade In Regular Session (K1)",
+  ["K2"] = "Board Id: Basket Trade In Pre Off Hours Session (K2)",
+  ["K3"] = "Board Id: Basket Trade In Post Off Hours Session (K3)",
+  ["N1"] = "Board Id: Negotiated Block Trade In Regular Session (N1)",
+  ["N2"] = "Board Id: Negotiated Block Trade In Pre Off Hours Session (N2)",
+  ["N3"] = "Board Id: Negotiated Block Trade In Post Off Hours Session (N3)",
+  ["E1"] = "Board Id: Efp Trade In Regular Session (E1)",
+  ["F1"] = "Board Id: Flex Trade In Regular Session (F1)",
+  ["S1"] = "Board Id: Report Trading In Regular Session (S1)",
+  ["SA"] = "Board Id: Ktb Financial Report Trading In Regular Session (SA)",
+  ["SB"] = "Board Id: Government Repo Trade In Regular Session (SB)",
+  ["WS"] = "Board Id: Wit Report Trading In Regular Session (WS)",
+  ["R1"] = "Board Id: Rfq Trade In Regular Session (R1)",
+  ["G6"] = "Board Id: One Way Auction Trade (G6)",
+  ["AL"] = "Board Id: All Boards (AL)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.board_id.display = function(value)
-  return "Board Id: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.board_id.labels[value] or "Board Id: Unknown("..value..")"
 end
 
 -- Dissect: Board Id
@@ -5407,8 +5557,84 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_category_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_category_code.size = 6
 
 -- Display: Bond Category Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_category_code.labels = {
+  ["0"] = "Bond Category Code: Non Categorized Bond (0)",
+  ["111100"] = "Bond Category Code: Korea Treasury Bond (111100)",
+  ["111200"] = "Bond Category Code: Korea National Housing I (111200)",
+  ["111300"] = "Bond Category Code: Korea National Housing Ii (111300)",
+  ["111350"] = "Bond Category Code: Korea National Housing Iii (111350)",
+  ["111400"] = "Bond Category Code: Grain Bond (111400)",
+  ["111500"] = "Bond Category Code: Foreign Exchange Stabilization Bond (111500)",
+  ["111600"] = "Bond Category Code: Treasury Bond Bill (111600)",
+  ["111700"] = "Bond Category Code: Ex Bond To Compensate Public Land (111700)",
+  ["111800"] = "Bond Category Code: Railway Bond To Compensate Public Land (111800)",
+  ["111900"] = "Bond Category Code: Other Government Bond (111900)",
+  ["112100"] = "Bond Category Code: Seoul Metropolitan City Subway (112100)",
+  ["112310"] = "Bond Category Code: Daejeon Metropolitan City Subway (112310)",
+  ["112320"] = "Bond Category Code: Incheon Metropolitan City Subway (112320)",
+  ["112330"] = "Bond Category Code: Gwangju Metropolitan City Subway (112330)",
+  ["112340"] = "Bond Category Code: Daegu Metropolitan City Subway (112340)",
+  ["112350"] = "Bond Category Code: Busan Metropolitan City Subway (112350)",
+  ["112360"] = "Bond Category Code: Jeonnam Gwangju Metropolitan City Subway (112360)",
+  ["112501"] = "Bond Category Code: Daejeon Provincial Development (112501)",
+  ["112503"] = "Bond Category Code: Incheon Provincial Development (112503)",
+  ["112505"] = "Bond Category Code: Gwangju Provincial Development (112505)",
+  ["112507"] = "Bond Category Code: Busan Provincial Development (112507)",
+  ["112509"] = "Bond Category Code: Daegu Provincial Development (112509)",
+  ["112511"] = "Bond Category Code: Ulsan Provincial Development (112511)",
+  ["112551"] = "Bond Category Code: Gangwon Provincial Development (112551)",
+  ["112553"] = "Bond Category Code: Chungnam Provincial Development (112553)",
+  ["112555"] = "Bond Category Code: Chungbuk Provincial Development (112555)",
+  ["112557"] = "Bond Category Code: Gyeonggi Provincial Development (112557)",
+  ["112559"] = "Bond Category Code: Jeonbuk Provincial Development (112559)",
+  ["112561"] = "Bond Category Code: Jeonnam Provincial Development (112561)",
+  ["112563"] = "Bond Category Code: Gyeongbuk Provincial Development (112563)",
+  ["112565"] = "Bond Category Code: Gyeongnam Provincial Development (112565)",
+  ["112567"] = "Bond Category Code: Jeju Provincial Development (112567)",
+  ["112569"] = "Bond Category Code: Seoul Provincial Development (112569)",
+  ["112571"] = "Bond Category Code: Changwon Provincial Development (112571)",
+  ["112573"] = "Bond Category Code: Sejong Provincial Development (112573)",
+  ["112575"] = "Bond Category Code: Jeonnam Gwangju Provincial Development (112575)",
+  ["112700"] = "Bond Category Code: Public Offered Municipal Bond (112700)",
+  ["112900"] = "Bond Category Code: Other Municipal Bond (112900)",
+  ["113100"] = "Bond Category Code: Msb (113100)",
+  ["113312"] = "Bond Category Code: Special Bank Bond (113312)",
+  ["113501"] = "Bond Category Code: Kepco Bond (113501)",
+  ["113503"] = "Bond Category Code: Seoul Metro Bond (113503)",
+  ["113505"] = "Bond Category Code: Kt Bond (113505)",
+  ["113507"] = "Bond Category Code: Land Development Bond (113507)",
+  ["113509"] = "Bond Category Code: Korea Expressway Corp Expressway Development (113509)",
+  ["113511"] = "Bond Category Code: Korea National Housing Corp Bond (113511)",
+  ["113513"] = "Bond Category Code: Kamco Bond (113513)",
+  ["113515"] = "Bond Category Code: Deposit Insurance Fund (113515)",
+  ["113519"] = "Bond Category Code: Busan Traffic Bond (113519)",
+  ["113520"] = "Bond Category Code: Land And Housing Bond (113520)",
+  ["113590"] = "Bond Category Code: Other Non Financial Special Bond (113590)",
+  ["113600"] = "Bond Category Code: Local Public Company Bond 113600 (113600)",
+  ["116100"] = "Bond Category Code: Average Corporate Bond (116100)",
+  ["116210"] = "Bond Category Code: Average Bank Bond (116210)",
+  ["116220"] = "Bond Category Code: Card Bond (116220)",
+  ["116230"] = "Bond Category Code: Lease Bond (116230)",
+  ["116240"] = "Bond Category Code: Merchant Bank Bond (116240)",
+  ["116250"] = "Bond Category Code: Installment Bond (116250)",
+  ["116260"] = "Bond Category Code: Securities Bond (116260)",
+  ["116290"] = "Bond Category Code: Other Financial Bond (116290)",
+  ["116300"] = "Bond Category Code: Local Public Company Bond 116300 (116300)",
+  ["116510"] = "Bond Category Code: Convertible Bond (116510)",
+  ["116520"] = "Bond Category Code: Bond With Warrant (116520)",
+  ["116530"] = "Bond Category Code: Exchangeable Bond (116530)",
+  ["116540"] = "Bond Category Code: Participation Bond (116540)",
+  ["116600"] = "Bond Category Code: Els Elb (116600)",
+  ["116700"] = "Bond Category Code: Dls Dlb (116700)",
+  ["130000"] = "Bond Category Code: Foreign Bond (130000)",
+  ["310000"] = "Bond Category Code: Usd Denominated Bond (310000)",
+  ["320000"] = "Bond Category Code: Jpy Denominated Bond (320000)",
+  ["330000"] = "Bond Category Code: Euro Denominated Bond (330000)",
+  ["411000"] = "Bond Category Code: Ktb Strip (411000)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_category_code.display = function(value)
-  return "Bond Category Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_category_code.labels[value] or "Bond Category Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Category Code
@@ -5462,8 +5688,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_delisting_reason_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_delisting_reason_code.size = 2
 
 -- Display: Bond Delisting Reason Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_delisting_reason_code.labels = {
+  ["01"] = "Bond Delisting Reason Code: Matured (01)",
+  ["02"] = "Bond Delisting Reason Code: Repaid In Full Before Maturity (02)",
+  ["03"] = "Bond Delisting Reason Code: Rights Exercised Etc (03)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_delisting_reason_code.display = function(value)
-  return "Bond Delisting Reason Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_delisting_reason_code.labels[value] or "Bond Delisting Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Delisting Reason Code
@@ -5489,12 +5721,29 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_guaranteed_type_code.size = 1
 
 -- Display: Bond Guaranteed Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_guaranteed_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Bond Guaranteed Type Code: No Value"
+  if value == "1" then
+    return "Bond Guaranteed Type Code: Guaranteed (1)"
+  end
+  if value == "2" then
+    return "Bond Guaranteed Type Code: Partial Guaranteed (2)"
+  end
+  if value == "3" then
+    return "Bond Guaranteed Type Code: Collateral Backed (3)"
+  end
+  if value == "4" then
+    return "Bond Guaranteed Type Code: Non Guaranteed (4)"
+  end
+  if value == "5" then
+    return "Bond Guaranteed Type Code: Government Guaranteed (5)"
+  end
+  if value == "6" then
+    return "Bond Guaranteed Type Code: Covered Bond (6)"
+  end
+  if value == " " then
+    return "Bond Guaranteed Type Code: No Value (<whitespace>)"
   end
 
-  return "Bond Guaranteed Type Code: "..value
+  return "Bond Guaranteed Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Guaranteed Type Code
@@ -5526,8 +5775,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_index_id = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_index_id.size = 6
 
 -- Display: Bond Index Id
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_index_id.labels = {
+  ["BGG01T"] = "Bond Index Id: Ktb Index (BGG01T)",
+  ["BGG03T"] = "Bond Index Id: Ktb 10y Index (BGG03T)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_index_id.display = function(value)
-  return "Bond Index Id: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_index_id.labels[value] or "Bond Index Id: Unknown("..value..")"
 end
 
 -- Dissect: Bond Index Id
@@ -5653,8 +5907,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_listing_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_listing_type_code.parse = TvbRange.string
 
 -- Display: Bond Listing Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_listing_type_code.labels = {
+  ["D"] = "Bond Listing Type Code: Delisted (D)",
+  ["E"] = "Bond Listing Type Code: Others (E)",
+  ["I"] = "Bond Listing Type Code: Pre Issue (I)",
+  ["N"] = "Bond Listing Type Code: Not Listed (N)",
+  ["Y"] = "Bond Listing Type Code: Listed (Y)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_listing_type_code.display = function(value)
-  return "Bond Listing Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_listing_type_code.labels[value] or "Bond Listing Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Listing Type Code
@@ -5681,8 +5943,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_odd_lot_days_base_interest_type_cod
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_odd_lot_days_base_interest_type_code.parse = TvbRange.string
 
 -- Display: Bond Odd Lot Days Base Interest Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_odd_lot_days_base_interest_type_code.labels = {
+  ["1"] = "Bond Odd Lot Days Base Interest Type Code: Days 360 (1)",
+  ["2"] = "Bond Odd Lot Days Base Interest Type Code: Days 365 (2)",
+  ["3"] = "Bond Odd Lot Days Base Interest Type Code: Days 366 (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_odd_lot_days_base_interest_type_code.display = function(value)
-  return "Bond Odd Lot Days Base Interest Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_odd_lot_days_base_interest_type_code.labels[value] or "Bond Odd Lot Days Base Interest Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Odd Lot Days Base Interest Type Code
@@ -5707,12 +5975,20 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_sale_type_code.size = 1
 
 -- Display: Bond Sale Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_sale_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Bond Sale Type Code: No Value"
+  if value == "1" then
+    return "Bond Sale Type Code: Pre Issue Sale (1)"
+  end
+  if value == "2" then
+    return "Bond Sale Type Code: Issue Sale (2)"
+  end
+  if value == "3" then
+    return "Bond Sale Type Code: Post Issue Sale (3)"
+  end
+  if value == " " then
+    return "Bond Sale Type Code: No Value (<whitespace>)"
   end
 
-  return "Bond Sale Type Code: "..value
+  return "Bond Sale Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Sale Type Code
@@ -5745,8 +6021,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.bond_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_type_code.size = 2
 
 -- Display: Bond Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.bond_type_code.labels = {
+  ["AB"] = "Bond Type Code: Special Bonds (AB)",
+  ["CO"] = "Bond Type Code: Corporate Bonds (CO)",
+  ["FO"] = "Bond Type Code: Foreign Bonds (FO)",
+  ["GB"] = "Bond Type Code: Governmental Bonds (GB)",
+  ["MB"] = "Bond Type Code: Municipal Bonds (MB)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.bond_type_code.display = function(value)
-  return "Bond Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.bond_type_code.labels[value] or "Bond Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Bond Type Code
@@ -5905,7 +6189,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_long.size = 9
 
 -- Display: Calculation Time Long
 koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_long.display = function(value)
-  return "Calculation Time Long: "..value
+  if #value < 9 then
+    return "Calculation Time Long: "..value
+  end
+
+  return "Calculation Time Long: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Calculation Time Long
@@ -5921,8 +6209,7 @@ koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_long.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Calculation Time Short: Index calculation time. During market hours: HHMMSS (time:min:sec). End
--- of the regular session: final calculation timestamp.
+-- Calculation Time Short: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short = {}
 
@@ -5933,7 +6220,18 @@ koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short.size = 6
 koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short.parse = TvbRange.string
 
 -- Display: Calculation Time Short
+koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short.labels = {
+  ["PREJJJ"] = "Calculation Time Short: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time Short: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time Short: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short.display = function(value)
+  local label = koscom_mdcsrealtime_bonda_exture_v2_021.calculation_time_short.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time Short: "..value
   end
@@ -6109,8 +6407,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.cancellation.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.cancellation.parse = TvbRange.string
 
 -- Display: Cancellation
+koscom_mdcsrealtime_bonda_exture_v2_021.cancellation.labels = {
+  ["Y"] = "Cancellation: Yes (Y)",
+  ["N"] = "Cancellation: No (N)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.cancellation.display = function(value)
-  return "Cancellation: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.cancellation.labels[value] or "Cancellation: Unknown("..value..")"
 end
 
 -- Dissect: Cancellation
@@ -6613,12 +6916,26 @@ koscom_mdcsrealtime_bonda_exture_v2_021.closing_price_type_code.size = 1
 
 -- Display: Closing Price Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.closing_price_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Closing Price Type Code: No Value"
+  if value == "1" then
+    return "Closing Price Type Code: Closing Price (1)"
+  end
+  if value == "2" then
+    return "Closing Price Type Code: Quotation (2)"
+  end
+  if value == "3" then
+    return "Closing Price Type Code: No Trades (3)"
+  end
+  if value == "4" then
+    return "Closing Price Type Code: Quotation With Todays Single Price As Base Price (4)"
+  end
+  if value == "0" then
+    return "Closing Price Type Code: Not Applicable (0)"
+  end
+  if value == " " then
+    return "Closing Price Type Code: No Value (<whitespace>)"
   end
 
-  return "Closing Price Type Code: "..value
+  return "Closing Price Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Closing Price Type Code
@@ -6794,8 +7111,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.co_cos_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.co_cos_type_code.parse = TvbRange.string
 
 -- Display: Co Cos Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.co_cos_type_code.labels = {
+  ["0"] = "Co Cos Type Code: Not Applicable (0)",
+  ["1"] = "Co Cos Type Code: Conversion (1)",
+  ["2"] = "Co Cos Type Code: Write Off (2)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.co_cos_type_code.display = function(value)
-  return "Co Cos Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.co_cos_type_code.labels[value] or "Co Cos Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Co Cos Type Code
@@ -6961,12 +7284,17 @@ koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_date_type_code.size = 1
 
 -- Display: Coupon Payment Date Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_date_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Coupon Payment Date Type Code: No Value"
+  if value == "1" then
+    return "Coupon Payment Date Type Code: Based On The Date (1)"
+  end
+  if value == "2" then
+    return "Coupon Payment Date Type Code: Based On The Last Date (2)"
+  end
+  if value == " " then
+    return "Coupon Payment Date Type Code: No Value (<whitespace>)"
   end
 
-  return "Coupon Payment Date Type Code: "..value
+  return "Coupon Payment Date Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Coupon Payment Date Type Code
@@ -7001,12 +7329,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_decision_code_for_bank_ho
 
 -- Display: Coupon Payment Decision Code For Bank Holidays
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_decision_code_for_bank_holidays.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Coupon Payment Decision Code For Bank Holidays: No Value"
+  if value == "1" then
+    return "Coupon Payment Decision Code For Bank Holidays: Previous Business Day Without Accrued Interest (1)"
+  end
+  if value == "2" then
+    return "Coupon Payment Decision Code For Bank Holidays: Previous Business Day With Accrued Interest (2)"
+  end
+  if value == "3" then
+    return "Coupon Payment Decision Code For Bank Holidays: Next Business Day Without Accrued Interest (3)"
+  end
+  if value == "4" then
+    return "Coupon Payment Decision Code For Bank Holidays: Next Business Day With Accrued Interest (4)"
+  end
+  if value == " " then
+    return "Coupon Payment Decision Code For Bank Holidays: No Value (<whitespace>)"
   end
 
-  return "Coupon Payment Decision Code For Bank Holidays: "..value
+  return "Coupon Payment Decision Code For Bank Holidays: Unknown("..value..")"
 end
 
 -- Dissect: Coupon Payment Decision Code For Bank Holidays
@@ -7039,12 +7378,17 @@ koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_timing_code.size = 1
 
 -- Display: Coupon Payment Timing Code
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_timing_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Coupon Payment Timing Code: No Value"
+  if value == " " then
+    return "Coupon Payment Timing Code: No Value (<whitespace>)"
+  end
+  if value == "1" then
+    return "Coupon Payment Timing Code: Paid In Advance (1)"
+  end
+  if value == "2" then
+    return "Coupon Payment Timing Code: Paid Afterwards (2)"
   end
 
-  return "Coupon Payment Timing Code: "..value
+  return "Coupon Payment Timing Code: Unknown("..value..")"
 end
 
 -- Dissect: Coupon Payment Timing Code
@@ -7079,12 +7423,46 @@ koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_type_code.size = 2
 
 -- Display: Coupon Payment Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_payment_type_code.display = function(value)
+  if value == "" then
+    return "Coupon Payment Type Code: No Value (<whitespace>)"
+  end
+  if value == "11" then
+    return "Coupon Payment Type Code: Fixed Rate Discount Bond (11)"
+  end
+  if value == "12" then
+    return "Coupon Payment Type Code: Fixed Rate Compounding Interest Bond (12)"
+  end
+  if value == "13" then
+    return "Coupon Payment Type Code: Fixed Rate Coupon Bond (13)"
+  end
+  if value == "14" then
+    return "Coupon Payment Type Code: Fixed Rate Simple Interest Bond (14)"
+  end
+  if value == "15" then
+    return "Coupon Payment Type Code: Fixed Rate Compound And Simple (15)"
+  end
+  if value == "19" then
+    return "Coupon Payment Type Code: Fixed Rate Others (19)"
+  end
+  if value == "21" then
+    return "Coupon Payment Type Code: Variable Rate Coupon Bond (21)"
+  end
+  if value == "22" then
+    return "Coupon Payment Type Code: Variable Rate Compounding Interest Bond (22)"
+  end
+  if value == "23" then
+    return "Coupon Payment Type Code: Variable Rate Simple Interest Bond (23)"
+  end
+  if value == "29" then
+    return "Coupon Payment Type Code: Variable Rate Others (29)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Coupon Payment Type Code: No Value"
   end
 
-  return "Coupon Payment Type Code: "..value
+  return "Coupon Payment Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Coupon Payment Type Code
@@ -7185,8 +7563,40 @@ koscom_mdcsrealtime_bonda_exture_v2_021.coupon_rate_decision_base_rate_type_code
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_rate_decision_base_rate_type_code.size = 2
 
 -- Display: Coupon Rate Decision Base Rate Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.coupon_rate_decision_base_rate_type_code.labels = {
+  ["01"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Month 3 (01)",
+  ["02"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Month 6 (02)",
+  ["03"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 1 (03)",
+  ["04"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 3 (04)",
+  ["05"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 5 (05)",
+  ["06"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 10 (06)",
+  ["07"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 20 (07)",
+  ["08"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Nhb Year 5 (08)",
+  ["10"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Cd Day 91 (10)",
+  ["12"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 30 (12)",
+  ["13"] = "Coupon Rate Decision Base Rate Type Code: Final Quotes Ktb Year 50 (13)",
+  ["20"] = "Coupon Rate Decision Base Rate Type Code: Final Quote Non Guaranteed Cb Year 3 Aa Minus (20)",
+  ["21"] = "Coupon Rate Decision Base Rate Type Code: Final Quote Non Guaranteed Cb Year 3 Bbb Minus (21)",
+  ["31"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Bank Guarantor (31)",
+  ["32"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Regional Bank Guarantor (32)",
+  ["33"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Other Guarantor (33)",
+  ["34"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Aaa (34)",
+  ["35"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Aa Plus (35)",
+  ["36"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Aa 0 (36)",
+  ["37"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Aa Minus (37)",
+  ["38"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market A Plus (38)",
+  ["39"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market A 0 (39)",
+  ["40"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market A Minus (40)",
+  ["41"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Bbb Plus (41)",
+  ["42"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Bbb 0 (42)",
+  ["43"] = "Coupon Rate Decision Base Rate Type Code: Mark To Market Bbb Minus (43)",
+  ["60"] = "Coupon Rate Decision Base Rate Type Code: Usd 3 M Libor (60)",
+  ["61"] = "Coupon Rate Decision Base Rate Type Code: Libor 6 M (61)",
+  ["90"] = "Coupon Rate Decision Base Rate Type Code: Others (90)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.coupon_rate_decision_base_rate_type_code.display = function(value)
-  return "Coupon Rate Decision Base Rate Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.coupon_rate_decision_base_rate_type_code.labels[value] or "Coupon Rate Decision Base Rate Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Coupon Rate Decision Base Rate Type Code
@@ -7210,8 +7620,12 @@ koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_1 = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_1.size = 4
 
 -- Display: Credit Rating Agency Code No 1
+koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_1.labels = {
+  ["9201"] = "Credit Rating Agency Code No 1: Nice Information Service Co Ltd (9201)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_1.display = function(value)
-  return "Credit Rating Agency Code No 1: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_1.labels[value] or "Credit Rating Agency Code No 1: Unknown("..value..")"
 end
 
 -- Dissect: Credit Rating Agency Code No 1
@@ -7235,8 +7649,12 @@ koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_2 = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_2.size = 4
 
 -- Display: Credit Rating Agency Code No 2
+koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_2.labels = {
+  ["9202"] = "Credit Rating Agency Code No 2: Korea Investors Service (9202)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_2.display = function(value)
-  return "Credit Rating Agency Code No 2: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_2.labels[value] or "Credit Rating Agency Code No 2: Unknown("..value..")"
 end
 
 -- Dissect: Credit Rating Agency Code No 2
@@ -7260,8 +7678,12 @@ koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_3 = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_3.size = 4
 
 -- Display: Credit Rating Agency Code No 3
+koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_3.labels = {
+  ["9203"] = "Credit Rating Agency Code No 3: Korea Ratings (9203)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_3.display = function(value)
-  return "Credit Rating Agency Code No 3: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_3.labels[value] or "Credit Rating Agency Code No 3: Unknown("..value..")"
 end
 
 -- Dissect: Credit Rating Agency Code No 3
@@ -7285,8 +7707,12 @@ koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_4 = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_4.size = 4
 
 -- Display: Credit Rating Agency Code No 4
+koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_4.labels = {
+  ["9204"] = "Credit Rating Agency Code No 4: Seoul Credit Rating And Information Inc (9204)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_4.display = function(value)
-  return "Credit Rating Agency Code No 4: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.credit_rating_agency_code_no_4.labels[value] or "Credit Rating Agency Code No 4: Unknown("..value..")"
 end
 
 -- Dissect: Credit Rating Agency Code No 4
@@ -7443,7 +7869,6 @@ koscom_mdcsrealtime_bonda_exture_v2_021.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",
@@ -7479,8 +7904,21 @@ koscom_mdcsrealtime_bonda_exture_v2_021.currency_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.currency_type_code.parse = TvbRange.string
 
 -- Display: Currency Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.currency_type_code.labels = {
+  ["1"] = "Currency Type Code: Korean Won (1)",
+  ["2"] = "Currency Type Code: Us Dollar (2)",
+  ["3"] = "Currency Type Code: Japanese Yen (3)",
+  ["4"] = "Currency Type Code: Euro (4)",
+  ["5"] = "Currency Type Code: Yuan Renminbi (5)",
+  ["6"] = "Currency Type Code: Pound Sterling (6)",
+  ["7"] = "Currency Type Code: Hong Kong Dollar (7)",
+  ["8"] = "Currency Type Code: Australian Dollar (8)",
+  ["9"] = "Currency Type Code: Singapore Dollar (9)",
+  ["0"] = "Currency Type Code: Others (0)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.currency_type_code.display = function(value)
-  return "Currency Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.currency_type_code.labels[value] or "Currency Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Currency Type Code
@@ -7544,7 +7982,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.date_to_end_exercising.size = 8
 
 -- Display: Date To End Exercising
 koscom_mdcsrealtime_bonda_exture_v2_021.date_to_end_exercising.display = function(value)
-  return "Date To End Exercising: "..value
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Date To End Exercising: No Value"
+  end
+
+  if #value < 8 then
+    return "Date To End Exercising: "..value
+  end
+
+  return "Date To End Exercising: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Date To End Exercising
@@ -7553,6 +8000,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.date_to_end_exercising.dissect = functio
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.date_to_end_exercising.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Date To End Exercising: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.date_to_end_exercising, range, value, display)
 
@@ -7569,7 +8021,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.date_to_start_exercising.size = 8
 
 -- Display: Date To Start Exercising
 koscom_mdcsrealtime_bonda_exture_v2_021.date_to_start_exercising.display = function(value)
-  return "Date To Start Exercising: "..value
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Date To Start Exercising: No Value"
+  end
+
+  if #value < 8 then
+    return "Date To Start Exercising: "..value
+  end
+
+  return "Date To Start Exercising: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Date To Start Exercising
@@ -7578,6 +8039,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.date_to_start_exercising.dissect = funct
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.date_to_start_exercising.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Date To Start Exercising: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.date_to_start_exercising, range, value, display)
 
@@ -7594,12 +8060,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.decimal_point_of_coupon_type_code.size =
 
 -- Display: Decimal Point Of Coupon Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.decimal_point_of_coupon_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Decimal Point Of Coupon Type Code: No Value"
+  if value == "0" then
+    return "Decimal Point Of Coupon Type Code: No Rounding (0)"
+  end
+  if value == "1" then
+    return "Decimal Point Of Coupon Type Code: Floor (1)"
+  end
+  if value == "2" then
+    return "Decimal Point Of Coupon Type Code: Ceiling (2)"
+  end
+  if value == "3" then
+    return "Decimal Point Of Coupon Type Code: Rounding Up (3)"
+  end
+  if value == " " then
+    return "Decimal Point Of Coupon Type Code: No Value (<whitespace>)"
   end
 
-  return "Decimal Point Of Coupon Type Code: "..value
+  return "Decimal Point Of Coupon Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Decimal Point Of Coupon Type Code
@@ -8652,8 +9129,52 @@ koscom_mdcsrealtime_bonda_exture_v2_021.disclosing_data_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.disclosing_data_type_code.size = 3
 
 -- Display: Disclosing Data Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.disclosing_data_type_code.labels = {
+  ["611"] = "Disclosing Data Type Code: Change Of Base Price (611)",
+  ["612"] = "Disclosing Data Type Code: Change Of Appraised Price (612)",
+  ["621"] = "Disclosing Data Type Code: Change Of Trading Type (621)",
+  ["622"] = "Disclosing Data Type Code: Pre Off Hours Session Start (622)",
+  ["623"] = "Disclosing Data Type Code: Change Of Administrative Issue Designation (623)",
+  ["624"] = "Disclosing Data Type Code: Change Of Short Term Overheat Issue Designation (624)",
+  ["625"] = "Disclosing Data Type Code: Change Of Low Liquidity Issue Designation (625)",
+  ["626"] = "Disclosing Data Type Code: Change Of Abnormal Rise Issue Designation (626)",
+  ["627"] = "Disclosing Data Type Code: Change Of Investment Precaution Issue Designation (627)",
+  ["628"] = "Disclosing Data Type Code: Change Of Preferred Stocks With Lesser Shares Designation (628)",
+  ["631"] = "Disclosing Data Type Code: Change Of The Number Of Listed Issues (631)",
+  ["641"] = "Disclosing Data Type Code: Change Of Trading Unit (641)",
+  ["651"] = "Disclosing Data Type Code: Halt The Disclosure Of Estimated Trading Price (651)",
+  ["652"] = "Disclosing Data Type Code: Restart The Estimated Trading Price Disclosure (652)",
+  ["711"] = "Disclosing Data Type Code: Member Sanctions 711 (711)",
+  ["712"] = "Disclosing Data Type Code: Member Sanctions 712 (712)",
+  ["803"] = "Disclosing Data Type Code: Change Of Issued Date (803)",
+  ["804"] = "Disclosing Data Type Code: Change Of Redemption Date (804)",
+  ["805"] = "Disclosing Data Type Code: Change Of Bond Issuing Rate (805)",
+  ["806"] = "Disclosing Data Type Code: Change Of Coupon Rate (806)",
+  ["807"] = "Disclosing Data Type Code: Change Of Maturity Redemption Rate (807)",
+  ["808"] = "Disclosing Data Type Code: Change Of Guaranteed Yield (808)",
+  ["810"] = "Disclosing Data Type Code: Change Of Currency Type Code (810)",
+  ["811"] = "Disclosing Data Type Code: Change Of Coupon Payment Type Code (811)",
+  ["812"] = "Disclosing Data Type Code: Change Of Monthly Cycle Of Coupon Payment (812)",
+  ["813"] = "Disclosing Data Type Code: Change Of Sale Date (813)",
+  ["814"] = "Disclosing Data Type Code: Change Of Coupon Payment Base Date Type Code (814)",
+  ["815"] = "Disclosing Data Type Code: Change Of Month End Coupon Type Code (815)",
+  ["816"] = "Disclosing Data Type Code: Change Of Decimal Point Of Payment Code (816)",
+  ["817"] = "Disclosing Data Type Code: Change Of Pre Issue Sale Type Of Coupon Payment Code (817)",
+  ["818"] = "Disclosing Data Type Code: Change Of Coupon Payment Decision Code For Bank Holidays (818)",
+  ["819"] = "Disclosing Data Type Code: Change Of Perpetual Bond Maturity Structure Status (819)",
+  ["821"] = "Disclosing Data Type Code: Change Of Number Of Months For Grace (821)",
+  ["822"] = "Disclosing Data Type Code: Change Of Number Of Amortization (822)",
+  ["824"] = "Disclosing Data Type Code: Yield Spread (824)",
+  ["825"] = "Disclosing Data Type Code: Change Of Coupon Rate Decision Base Date (825)",
+  ["826"] = "Disclosing Data Type Code: Coupon Rate Decision Condition Interest Rate Code (826)",
+  ["827"] = "Disclosing Data Type Code: Change Of Base Price Of The Day (827)",
+  ["890"] = "Disclosing Data Type Code: Disclosure Of Basic Exchange Rate Applied To Settlement (890)",
+  ["891"] = "Disclosing Data Type Code: Change Of Basic Exchange Rate Applied To Settlement (891)",
+  ["900"] = "Disclosing Data Type Code: Change Of Liquidation Trade Status (900)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.disclosing_data_type_code.display = function(value)
-  return "Disclosing Data Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.disclosing_data_type_code.labels[value] or "Disclosing Data Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Disclosing Data Type Code
@@ -8679,7 +9200,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.disclosure_time.size = 9
 
 -- Display: Disclosure Time
 koscom_mdcsrealtime_bonda_exture_v2_021.disclosure_time.display = function(value)
-  return "Disclosure Time: "..value
+  if #value < 9 then
+    return "Disclosure Time: "..value
+  end
+
+  return "Disclosure Time: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Disclosure Time
@@ -8939,8 +9464,18 @@ koscom_mdcsrealtime_bonda_exture_v2_021.equity_linked_bond_rights_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.equity_linked_bond_rights_type_code.size = 2
 
 -- Display: Equity Linked Bond Rights Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.equity_linked_bond_rights_type_code.labels = {
+  ["10"] = "Equity Linked Bond Rights Type Code: Convertible (10)",
+  ["11"] = "Equity Linked Bond Rights Type Code: Converting Debt To Stock (11)",
+  ["21"] = "Equity Linked Bond Rights Type Code: Newly Issued Underwriting Separable (21)",
+  ["22"] = "Equity Linked Bond Rights Type Code: Newly Issued Underwriting Non Separable (22)",
+  ["31"] = "Equity Linked Bond Rights Type Code: Exchangeable Separable (31)",
+  ["32"] = "Equity Linked Bond Rights Type Code: Exchangeable Non Separable (32)",
+  ["40"] = "Equity Linked Bond Rights Type Code: Profit Participating (40)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.equity_linked_bond_rights_type_code.display = function(value)
-  return "Equity Linked Bond Rights Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.equity_linked_bond_rights_type_code.labels[value] or "Equity Linked Bond Rights Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Equity Linked Bond Rights Type Code
@@ -8965,6 +9500,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.event_end_date.size = 8
 
 -- Display: Event End Date
 koscom_mdcsrealtime_bonda_exture_v2_021.event_end_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Event End Date: No Value"
+  end
+
   if #value < 8 then
     return "Event End Date: "..value
   end
@@ -8978,6 +9518,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.event_end_date.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.event_end_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Event End Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.event_end_date, range, value, display)
 
@@ -8995,8 +9540,400 @@ koscom_mdcsrealtime_bonda_exture_v2_021.event_reason_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.event_reason_code.size = 4
 
 -- Display: Event Reason Code
+koscom_mdcsrealtime_bonda_exture_v2_021.event_reason_code.labels = {
+  ["0000"] = "Event Reason Code: Not Applicable (0000)",
+  ["101"] = "Event Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor (101)",
+  ["102"] = "Event Reason Code: Heavy Trading Volume (102)",
+  ["103"] = "Event Reason Code: Market Control (103)",
+  ["104"] = "Event Reason Code: Unfaithful Disclosure Corporate Designated (104)",
+  ["105"] = "Event Reason Code: Designated As Unfaithful Disclosure Corporate By A Violation Of Disclosure Upon Inquiry (105)",
+  ["106"] = "Event Reason Code: Designated As Unfaithful Disclosure Corporate By A Reversal Of Notices (106)",
+  ["107"] = "Event Reason Code: Designated As Unfaithful Disclosure Corporate By Changes Of Important Issues (107)",
+  ["108"] = "Event Reason Code: Dishonor And Suspension Of Bank Transaction Issued Elw And Issued Etn Included (108)",
+  ["109"] = "Event Reason Code: Halt Of Major Business Activities (109)",
+  ["110"] = "Event Reason Code: Application Conclusion Nullification For Legal Management (110)",
+  ["111"] = "Event Reason Code: Merger Divestiture Transfer And Takeover On Business (111)",
+  ["112"] = "Event Reason Code: Occurrence Of Reason Causing Break Up Such As Bankruptcy (112)",
+  ["114"] = "Event Reason Code: Bonus Issue (114)",
+  ["115"] = "Event Reason Code: Stock Dividend (115)",
+  ["116"] = "Event Reason Code: Reduction Of Capital Shares Retirement (116)",
+  ["117"] = "Event Reason Code: Business Activity Stop Issued Elw And Issued Etn Included (117)",
+  ["118"] = "Event Reason Code: Lack Of Requisites For Trading Quantity (118)",
+  ["119"] = "Event Reason Code: Restrictive Limit Of Auditing Opinion (119)",
+  ["120"] = "Event Reason Code: Restriction On Stock Transfer (120)",
+  ["121"] = "Event Reason Code: Lack Of Number Of Outside Directors 121 (121)",
+  ["122"] = "Event Reason Code: Business A Half Term Or Quarterly Reports Have Not Submitted (122)",
+  ["123"] = "Event Reason Code: Inappropriate Audit Opinion (123)",
+  ["124"] = "Event Reason Code: Refusal To Audit Opinion Issued Elw And Issued Etn Included (124)",
+  ["125"] = "Event Reason Code: All Capital Impaired 125 (125)",
+  ["126"] = "Event Reason Code: Lack Of Requisites For Status Of Stock Distribution (126)",
+  ["127"] = "Event Reason Code: Violation Of Disclosure Obligation (127)",
+  ["128"] = "Event Reason Code: Other Public Benefit And Protection Of Investors And Market Control (128)",
+  ["130"] = "Event Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 130 (130)",
+  ["131"] = "Event Reason Code: End Of Delisting Suspension (131)",
+  ["132"] = "Event Reason Code: Protection Of Investors Other Public Interest (132)",
+  ["133"] = "Event Reason Code: Safeguard Deposit Excluding Common Stock (133)",
+  ["134"] = "Event Reason Code: Expiration Of Subscription Right Exercising Period (134)",
+  ["135"] = "Event Reason Code: Inappropriate Opinion About A Half Term Review (135)",
+  ["136"] = "Event Reason Code: Refusal To Opinion About A Half Term Review (136)",
+  ["137"] = "Event Reason Code: Shortage Of Total Sales (137)",
+  ["138"] = "Event Reason Code: Shortage Of Stock Level (138)",
+  ["139"] = "Event Reason Code: Shortage Of Market Cap (139)",
+  ["140"] = "Event Reason Code: Less Than Krw 300 Million Of Trusted Capital (140)",
+  ["141"] = "Event Reason Code: Maturity Of Trust Period Or Redemption Prior To Maturity (141)",
+  ["144"] = "Event Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Not Applicable To Backdoor Listing (144)",
+  ["145"] = "Event Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Applicable To Backdoor Listing But Meets The Requirements For Backdoor Listing (145)",
+  ["146"] = "Event Reason Code: Designation Of Administrative Issue 146 (146)",
+  ["147"] = "Event Reason Code: Application For Restoration Procedure Issued Elw And Issued Etn Included (147)",
+  ["148"] = "Event Reason Code: Dismission Of Application For Restoration Procedure (148)",
+  ["150"] = "Event Reason Code: Applicable To Designation Of Administration Issue Of Underlying Asset (150)",
+  ["151"] = "Event Reason Code: Applicable To Delisting Standard Of Underlying Asset (151)",
+  ["153"] = "Event Reason Code: Other Public Benefit And Protection Of Investors And Market Control Elw (153)",
+  ["154"] = "Event Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Important Issued Elw And Issued Etn Included (154)",
+  ["155"] = "Event Reason Code: Disqualified Listing Corporation Lack Of Financial Conditions Such As Net Capital Ratio Elw (155)",
+  ["156"] = "Event Reason Code: Completion Of Exercising Right Etc (156)",
+  ["157"] = "Event Reason Code: Possession Of Issuers All El Ws (157)",
+  ["158"] = "Event Reason Code: No Conclusion Of Lp Contract Etc (158)",
+  ["159"] = "Event Reason Code: Possession Of Liquidity Providers All El Ws (159)",
+  ["160"] = "Event Reason Code: No Settlement And A Possibility To Occur (160)",
+  ["161"] = "Event Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Financial Conditions Elw Etn (161)",
+  ["162"] = "Event Reason Code: Bank Account Stop (162)",
+  ["163"] = "Event Reason Code: Impaired Capital (163)",
+  ["164"] = "Event Reason Code: Other Market Control 164 (164)",
+  ["165"] = "Event Reason Code: Incorporation Of Holding Company Into Fully Owned Subsidiary (165)",
+  ["166"] = "Event Reason Code: Operation Stop (166)",
+  ["167"] = "Event Reason Code: Lack Of Asset Components Size And Liquidity (167)",
+  ["168"] = "Event Reason Code: Lack Of Requisites For Asset Components Rei Ts (168)",
+  ["169"] = "Event Reason Code: Lack Of Requisites For Dividends Ship Investment Company And Rei Ts (169)",
+  ["171"] = "Event Reason Code: Calculations For Target Price And Index Are Temporarily Suspended Or Not Allowed (171)",
+  ["172"] = "Event Reason Code: Intentional Negligent Habitual Violations Of Disclosure (172)",
+  ["173"] = "Event Reason Code: No Change Of Liquidity Provider (173)",
+  ["174"] = "Event Reason Code: Lack Of Derivatives Trade Counterpartys Credit Rating (174)",
+  ["175"] = "Event Reason Code: Operating Report Or Closing Document Is Not Submitted (175)",
+  ["176"] = "Event Reason Code: Business Is Suspended (176)",
+  ["177"] = "Event Reason Code: Meet The Delisting Criteria For The Foreign Exchanges In Which The Instrument Is Listed (177)",
+  ["178"] = "Event Reason Code: Others Contrary To Public Interest And Investor Protection (178)",
+  ["179"] = "Event Reason Code: Spac Merger Listing Eligibility Examination Is Required 179 (179)",
+  ["180"] = "Event Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 180 (180)",
+  ["181"] = "Event Reason Code: Spac Merger Boards Decision 181 (181)",
+  ["182"] = "Event Reason Code: Spac Merger Cancel Or Deny After It Is Decided 182 (182)",
+  ["183"] = "Event Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 183 (183)",
+  ["185"] = "Event Reason Code: Bankruptcy Petition (185)",
+  ["186"] = "Event Reason Code: Designation Of Short Term Feverish Instrument 186 (186)",
+  ["187"] = "Event Reason Code: Lack Of Requisites For No Of Shareholders For Class Share 187 (187)",
+  ["188"] = "Event Reason Code: Lack Of Requisites For No Of Listed Class Shares 188 (188)",
+  ["189"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Of Class Share 189 (189)",
+  ["190"] = "Event Reason Code: Lack Of Requisites For Market Cap Of Class Share (190)",
+  ["191"] = "Event Reason Code: Other Market Control Right Warrant Excluded Issued Elw Included And Issued Etn (191)",
+  ["192"] = "Event Reason Code: Other Market Control Right Warrant Issued Elw Excluded (192)",
+  ["193"] = "Event Reason Code: Dismission Of Application For Restoration Procedure Etc (193)",
+  ["194"] = "Event Reason Code: Temporary Halt Of Stock Price Index Calculation As Underlying Asset (194)",
+  ["195"] = "Event Reason Code: Unfair Audit Opinion Refusal To Audit Opinion (195)",
+  ["196"] = "Event Reason Code: Disqualified Listing Corporation Reason To Break Up By Act Of Law Elw Etn (196)",
+  ["197"] = "Event Reason Code: Disqualified Listing Corporation Dishonor And Suspension Of Bank Transaction Elw Etn (197)",
+  ["198"] = "Event Reason Code: Disqualification From Other Listed Corporation (198)",
+  ["199"] = "Event Reason Code: Trouble With Individual Instrument 199 (199)",
+  ["200"] = "Event Reason Code: Incapability Of Calculating Stock Price Index As Underlying Asset (200)",
+  ["201"] = "Event Reason Code: Violations Of Disclosure For Listed Corporation (201)",
+  ["202"] = "Event Reason Code: Others Contrary To Public Interest Investor Protection And Market Control (202)",
+  ["203"] = "Event Reason Code: Issue Or Otc Derivatives Product Trading Business Approval Cancellation (203)",
+  ["204"] = "Event Reason Code: Less Than 500 Billion Won Of Equity Capital (204)",
+  ["205"] = "Event Reason Code: Credit Rating Is Less Than Investment Qualified Level (205)",
+  ["206"] = "Event Reason Code: Disqualification From Issue Corporation Lack Of Financial Conditions Such As Net Capital Ratio Etn (206)",
+  ["207"] = "Event Reason Code: Calculation Of Base Index Isnt Allowed Or Calculation Base Is Changed (207)",
+  ["210"] = "Event Reason Code: Disqualification From Issue Corporation Business Activity Stop Elw Etn (210)",
+  ["211"] = "Event Reason Code: Investment Warning And Risk (211)",
+  ["212"] = "Event Reason Code: Occurrence Of Early Closing (212)",
+  ["301"] = "Event Reason Code: Investment Warning And Risk Rise Of Stock Price After Designating An Risky Issue To Invest (301)",
+  ["302"] = "Event Reason Code: Investment Precaution Issue (302)",
+  ["303"] = "Event Reason Code: Consolidation Or Split Up Of Etn Stocks (303)",
+  ["304"] = "Event Reason Code: Early Redemption Of Etn (304)",
+  ["401"] = "Event Reason Code: Financial Reports Have Not Submitted (401)",
+  ["402"] = "Event Reason Code: Inappropriate Or Refusal To Audit Opinion (402)",
+  ["403"] = "Event Reason Code: Disqualification From Issue Corporation Reason To Break Up By Act Of Law New Securities (403)",
+  ["404"] = "Event Reason Code: Disqualification From Issue Corporation Dishonor And Suspension Of Bank Transaction New Securities (404)",
+  ["405"] = "Event Reason Code: Disqualification From Issue Corporation Business Activity Stop New Securities (405)",
+  ["406"] = "Event Reason Code: Application For Restoration Procedure Or Bankruptcy Petition (406)",
+  ["407"] = "Event Reason Code: Disqualification From Issue Corporation All Capital Impaired New Securities (407)",
+  ["408"] = "Event Reason Code: Disqualification From Issue Corporation Other Public Benefit And Protection Of Investors New Securities (408)",
+  ["409"] = "Event Reason Code: Restriction On Securities Transfer (409)",
+  ["410"] = "Event Reason Code: Early Redemption Of Securities (410)",
+  ["411"] = "Event Reason Code: Absence Of The Designated Counsellor (411)",
+  ["412"] = "Event Reason Code: Termination Of Trust Contract (412)",
+  ["413"] = "Event Reason Code: Failure Of Asset Protection From Bankruptcy (413)",
+  ["414"] = "Event Reason Code: Shortage Of Listed Number Of Securities (414)",
+  ["415"] = "Event Reason Code: New Securities Lack Of Requisites For Securities Dispersion (415)",
+  ["416"] = "Event Reason Code: Request For Explanation Disclosure (416)",
+  ["417"] = "Event Reason Code: Change Or Cancellation Of Electronic Registration (417)",
+  ["418"] = "Event Reason Code: New Securities Other Public Benefit And Protection Of Investors (418)",
+  ["419"] = "Event Reason Code: Multiple Class Fund X Class Beneficiary Certificate Occurrence Of Delisting Reason (419)",
+  ["420"] = "Event Reason Code: Other Public Interest Investor Protection And Market Manangement (420)",
+  ["421"] = "Event Reason Code: Significant Premium Discount (421)",
+  ["422"] = "Event Reason Code: Investor Protection And Market Stability Required Due To Sudden Market Changes (422)",
+  ["423"] = "Event Reason Code: Trading Volume Spike (423)",
+  ["424"] = "Event Reason Code: Investment Caution Stock (424)",
+  ["601"] = "Event Reason Code: Regarding News Report Or Rumor (601)",
+  ["602"] = "Event Reason Code: Concerns Regarding Unfairness On Trade (602)",
+  ["609"] = "Event Reason Code: Extraordinary Quotes Occur (609)",
+  ["610"] = "Event Reason Code: Designation Of An Unfaithful Disclosure Company (610)",
+  ["611"] = "Event Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 611 (611)",
+  ["612"] = "Event Reason Code: Application For Restoration Procedure Issued Elw Included (612)",
+  ["613"] = "Event Reason Code: Occurrence Of Reason To Designate Administration Issue (613)",
+  ["614"] = "Event Reason Code: Occurrence Of Reason To Delist (614)",
+  ["615"] = "Event Reason Code: No Submitted Regular Report (615)",
+  ["616"] = "Event Reason Code: Investor Protection (616)",
+  ["622"] = "Event Reason Code: Backdoor Listing Y N And Confirmationof The Requisites (622)",
+  ["623"] = "Event Reason Code: Violation Of Declaration Period Of Inquiry Disclosure 623 (623)",
+  ["624"] = "Event Reason Code: Investment Warning And Danger Rise Of Stock Price After Designating An Risky Issue To Invest (624)",
+  ["625"] = "Event Reason Code: Target Of Comprehensive Review Of Listing Eligibility (625)",
+  ["626"] = "Event Reason Code: Application For Bankruptcy (626)",
+  ["627"] = "Event Reason Code: Resolution Of Investment Company For Open Type Business (627)",
+  ["628"] = "Event Reason Code: Expiration Of Pre Emptive Right (628)",
+  ["630"] = "Event Reason Code: Spac Merger Listing Eligibility Examination Is Required 630 (630)",
+  ["631"] = "Event Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 631 (631)",
+  ["632"] = "Event Reason Code: Application For Voluntary Delisting (632)",
+  ["633"] = "Event Reason Code: Other Market Control 633 (633)",
+  ["634"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Capital Reduction Consolidation At Par Value Etc (634)",
+  ["651"] = "Event Reason Code: Bank Administration (651)",
+  ["652"] = "Event Reason Code: Merger 652 (652)",
+  ["653"] = "Event Reason Code: Split Ups (653)",
+  ["654"] = "Event Reason Code: Business Transfer (654)",
+  ["655"] = "Event Reason Code: Free Capital Increase (655)",
+  ["656"] = "Event Reason Code: Capital Decrease (656)",
+  ["657"] = "Event Reason Code: Profits Retirement (657)",
+  ["658"] = "Event Reason Code: Stock Dividends (658)",
+  ["659"] = "Event Reason Code: Stock Exchange Transfer (659)",
+  ["660"] = "Event Reason Code: Others 660 (660)",
+  ["666"] = "Event Reason Code: Collective Action Related To Securities (666)",
+  ["672"] = "Event Reason Code: Violation Of Accounting Standard (672)",
+  ["673"] = "Event Reason Code: Administrative Issue Designation Is Being Concerned (673)",
+  ["674"] = "Event Reason Code: Contract For Sales Or Supply (674)",
+  ["675"] = "Event Reason Code: Business Suspension For Critical Cause (675)",
+  ["680"] = "Event Reason Code: Spac Merger Boards Decision 680 (680)",
+  ["681"] = "Event Reason Code: Spac Merger Cancel Or Deny After It Is Decided 681 (681)",
+  ["682"] = "Event Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 682 (682)",
+  ["683"] = "Event Reason Code: Designation Of Short Term Feverish Instrument 683 (683)",
+  ["684"] = "Event Reason Code: Occurrence Of Reason To Designate Administration Issue For Class Share (684)",
+  ["685"] = "Event Reason Code: Trouble With Individual Instrument 685 (685)",
+  ["686"] = "Event Reason Code: Bdc Modified Audit Opinion (686)",
+  ["687"] = "Event Reason Code: Bdc Occurrence Of A Delisting Event (687)",
+  ["701"] = "Event Reason Code: Contract Termination Of The Designated Counselor (701)",
+  ["702"] = "Event Reason Code: Occurrence Of Reason To Delist Konex Stock (702)",
+  ["703"] = "Event Reason Code: Other Investor Protection (703)",
+  ["B10"] = "Event Reason Code: Inquiry Disclosure Such As Rumor (B10)",
+  ["B11"] = "Event Reason Code: No Submitted Business A Half Term Quarterly Report (B11)",
+  ["B21"] = "Event Reason Code: Fail To Meet 0 Point 5 B Krw Of Capital (B21)",
+  ["B23"] = "Event Reason Code: Audit Opinion Unfair Opinion Of Review (B23)",
+  ["B24"] = "Event Reason Code: All Capital Impaired B 24 (B24)",
+  ["B25"] = "Event Reason Code: Break Up (B25)",
+  ["B26"] = "Event Reason Code: Dishonor Suspension Of Bank Transaction B 26 (B26)",
+  ["B27"] = "Event Reason Code: Suspension Of Main Business (B27)",
+  ["B28"] = "Event Reason Code: Disqualification Of The Investigation For Delisting Stock Rejection Of The Application Cancellation Of Decision On Commencement Disallowance Of Rehabilitation Plan And Decision On Abolition After The Application For Revival Procedure (B28)",
+  ["B29"] = "Event Reason Code: False Entry Or Omission In The Examination Document For Listing (B29)",
+  ["B30"] = "Event Reason Code: Material Breach Of Domestic Accounting Standard (B30)",
+  ["B31"] = "Event Reason Code: Delisting For Making Other Public Benefit And Protection Of Investors (B31)",
+  ["B40"] = "Event Reason Code: Designation Of Administrative Issue B 40 (B40)",
+  ["B41"] = "Event Reason Code: Violation Of Declaration Period Of Inquiry Disclosure B 41 (B41)",
+  ["B60"] = "Event Reason Code: Forgery Falsification Of Listed Securities (B60)",
+  ["B70"] = "Event Reason Code: Regarding Commencement Of Restoration Procedure (B70)",
+  ["B71"] = "Event Reason Code: Conversion Of Part Of Contingent Convertible Bond Into Stock Or Exemption Of Principal And Interest Payment Obligation (B71)",
+  ["B80"] = "Event Reason Code: Dishonor Of Guarantee Organization Suspension Of Business (B80)",
+  ["B90"] = "Event Reason Code: Others B 90 (B90)",
+  ["B91"] = "Event Reason Code: Designation As Investment Precaution Bond (B91)",
+  ["B99"] = "Event Reason Code: Arrival Of Maturity Date For Holiday (B99)",
+  ["R01"] = "Event Reason Code: Partial Redemption (R01)",
+  ["R02"] = "Event Reason Code: Redemption In Full (R02)",
+  ["R03"] = "Event Reason Code: Delisting (R03)",
+  ["R04"] = "Event Reason Code: Less Than Aa Of Rating (R04)",
+  ["R05"] = "Event Reason Code: Exchange (R05)",
+  ["R06"] = "Event Reason Code: Designation Of The Exchange (R06)",
+  ["1100"] = "Event Reason Code: Report Has Not Submitted (1100)",
+  ["1101"] = "Event Reason Code: Report Has Not Submitted Business Report (1101)",
+  ["1102"] = "Event Reason Code: Report Has Not Submitted A Half Term Report (1102)",
+  ["1103"] = "Event Reason Code: Report Has Not Submitted Quarterly Report (1103)",
+  ["1200"] = "Event Reason Code: Audit Opinion (1200)",
+  ["1201"] = "Event Reason Code: Unfair Audit Opinion For Three Consecutive Years (1201)",
+  ["1202"] = "Event Reason Code: Refusal To Audit Opinion For Three Consecutive Years (1202)",
+  ["1203"] = "Event Reason Code: Unfair Audit Opinion (1203)",
+  ["1204"] = "Event Reason Code: Refusal To Audit Opinion (1204)",
+  ["1205"] = "Event Reason Code: Restrictive Auditing Opinion Due To Limit Of Auditing Scope (1205)",
+  ["1206"] = "Event Reason Code: Unfair Opinion Of A Half Term Review (1206)",
+  ["1207"] = "Event Reason Code: Refusal To Opinion Of A Half Term Review (1207)",
+  ["1300"] = "Event Reason Code: Business Activity Operation Stop Winding Up (1300)",
+  ["1301"] = "Event Reason Code: Business Activity Stop (1301)",
+  ["1302"] = "Event Reason Code: Suspension Of All Operations (1302)",
+  ["1303"] = "Event Reason Code: Business License Cancellation (1303)",
+  ["1304"] = "Event Reason Code: Suspension Of Operation For Six Months (1304)",
+  ["1305"] = "Event Reason Code: Merger 1305 (1305)",
+  ["1306"] = "Event Reason Code: Petition For Bankruptch Bankruptch (1306)",
+  ["1307"] = "Event Reason Code: Court Order To Break Up Judgement (1307)",
+  ["1308"] = "Event Reason Code: Resolution To Break Up (1308)",
+  ["1309"] = "Event Reason Code: Occurrence Of Reason To Break Up In Prospectus (1309)",
+  ["1400"] = "Event Reason Code: Dishonor Suspension Of Bank Transaction 1400 (1400)",
+  ["1401"] = "Event Reason Code: Dishonor And Suspension Of Bank Transaction (1401)",
+  ["1402"] = "Event Reason Code: Application For Corporate Reorganization Procedure And Dishonor (1402)",
+  ["1403"] = "Event Reason Code: Application For Composition Procedure Dishonor (1403)",
+  ["1500"] = "Event Reason Code: Imparied Capital (1500)",
+  ["1501"] = "Event Reason Code: All Capital Impaired For Three Consecutive Years (1501)",
+  ["1502"] = "Event Reason Code: All Capital Impaired 1502 (1502)",
+  ["1503"] = "Event Reason Code: Imparied Capital More Than 50 Percent (1503)",
+  ["1600"] = "Event Reason Code: Conditions Of Stock Distribution (1600)",
+  ["1601"] = "Event Reason Code: Ratio Of Small Shareholders Is Less Than 10 Percent (1601)",
+  ["1602"] = "Event Reason Code: Lack Of Requisites For Stock Distribution Less Than 200 Of Small Shareholders (1602)",
+  ["1603"] = "Event Reason Code: Lack Of Requisites For Stock Distribution A Number Of Small Shareholdersstock Is Less Than 10 Percent (1603)",
+  ["1604"] = "Event Reason Code: Lack Of Requisites For Stock Distribution Lack Of A Number Of Small Shareholders Securities (1604)",
+  ["1605"] = "Event Reason Code: Largest Shareholders Of Shares More Than 80100 Lack Of Requisites For Stock Distribution (1605)",
+  ["1700"] = "Event Reason Code: Requisities For Trading Quantity (1700)",
+  ["1701"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Average Monthly Trading Quantity Is Less Than 1 Percent (1701)",
+  ["1702"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Less Than 10b Krw Of Capital Less Than 2 Percent Of Trading Quantity (1702)",
+  ["1703"] = "Event Reason Code: Lack Of Requisites For Trading Quantity More Than 10 B Krw Of Capital Less Than 1 Percent Of Trading Quantity (1703)",
+  ["1800"] = "Event Reason Code: Company Liqudiation Composition (1800)",
+  ["1801"] = "Event Reason Code: Application For Commencement Of Liquidation Procedure (1801)",
+  ["1802"] = "Event Reason Code: Refusal Of Application For Commencement Of Liquidation Procedure (1802)",
+  ["1803"] = "Event Reason Code: Withdrawal Cancellation Of Application For Commencement Of Liquidation Procedure (1803)",
+  ["1804"] = "Event Reason Code: Rejection Of Application For Commencement Of Liquidation Procedure (1804)",
+  ["1805"] = "Event Reason Code: Decided To Commence Liquidation Procedure (1805)",
+  ["1806"] = "Event Reason Code: Decided To Approve A Liquidation Plan (1806)",
+  ["1807"] = "Event Reason Code: Decided To Ablish Liquidation Procedure (1807)",
+  ["1808"] = "Event Reason Code: Commencement Of Liquidation De Facto (1808)",
+  ["1809"] = "Event Reason Code: Application For Commencement Of Composition Procedure (1809)",
+  ["1810"] = "Event Reason Code: Rejection Of Application For Commencement Of Composition Procedure (1810)",
+  ["1811"] = "Event Reason Code: Withdrawal Cancellation Of Application For Commencement Of Composition Procedure (1811)",
+  ["1812"] = "Event Reason Code: Decided To Reject Application For Commencement Of Composition Procedure (1812)",
+  ["1813"] = "Event Reason Code: Decided To Commence Composition Procedure (1813)",
+  ["1814"] = "Event Reason Code: Decided To Abolish Composition Procedure (1814)",
+  ["1815"] = "Event Reason Code: Composition Approval (1815)",
+  ["1900"] = "Event Reason Code: Outside Director Audit Committee (1900)",
+  ["1901"] = "Event Reason Code: Lack Of The Number Of Outside Directors (1901)",
+  ["1902"] = "Event Reason Code: Lack Of Number Of Outside Directors Shortage In The First General Meeting (1902)",
+  ["1903"] = "Event Reason Code: No Establishment Of Audit Committee (1903)",
+  ["1904"] = "Event Reason Code: Lack Of Requisites For Audit Committee In Business Report (1904)",
+  ["1905"] = "Event Reason Code: Lack Of Requisites For Audit Committee Shortage In The First General Meeting (1905)",
+  ["2000"] = "Event Reason Code: Sales Stock Price Market Cap (2000)",
+  ["2002"] = "Event Reason Code: Lack Of Stock Price Level (2002)",
+  ["2003"] = "Event Reason Code: Lack Of Market Cap (2003)",
+  ["2004"] = "Event Reason Code: Market Capitalization Shortfall (2004)",
+  ["2005"] = "Event Reason Code: Insufficient Sales Less Than 10 Billion Won (2005)",
+  ["2006"] = "Event Reason Code: Insufficient Sales Less Than 20 Billion Won (2006)",
+  ["2007"] = "Event Reason Code: Insufficient Sales Less Than 30 Billion Won (2007)",
+  ["2008"] = "Event Reason Code: Below Minimum Share Price Penny Stock 2008 (2008)",
+  ["2100"] = "Event Reason Code: Others 2100 (2100)",
+  ["2200"] = "Event Reason Code: Real Estate Investment Company (2200)",
+  ["2201"] = "Event Reason Code: Lack Of Requisites For Asset Components (2201)",
+  ["2202"] = "Event Reason Code: Lack Of Requisites For Dividends (2202)",
+  ["2300"] = "Event Reason Code: Ship Investment Company (2300)",
+  ["2301"] = "Event Reason Code: Lack Of Conditions For Income Distribution (2301)",
+  ["2400"] = "Event Reason Code: Violation Of Disclosure Duty 2400 (2400)",
+  ["2401"] = "Event Reason Code: Violation Of Disclosure Duty 2401 (2401)",
+  ["2500"] = "Event Reason Code: Spac (2500)",
+  ["2501"] = "Event Reason Code: Spac Disqualification Of The Executive 2501 (2501)",
+  ["2502"] = "Event Reason Code: Spac Breach Of Placement Of Funds 2502 (2502)",
+  ["2503"] = "Event Reason Code: Spac Violate Limits On Financing Activities 2503 (2503)",
+  ["2504"] = "Event Reason Code: Spac Fail To Submit Application For Listing Eligibility Examination 2504 (2504)",
+  ["2505"] = "Event Reason Code: Spac Fail To Meet The Issue Amount Of Stocks Etc Held By Financial Investment Company 2505 (2505)",
+  ["4000"] = "Event Reason Code: Application For Revival Procedure (4000)",
+  ["5100"] = "Event Reason Code: Designation Of Administrative Issue For Class Share (5100)",
+  ["5101"] = "Event Reason Code: Lack Of Requisites For Stock Distribution Of Class Share (5101)",
+  ["5102"] = "Event Reason Code: Lack Of Requisites For No Of Listed Class Shares Less Than 50000 Shares (5102)",
+  ["5103"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Of Class Share Average Monthly Trading Quantity Is Less Than 10000 Shares (5103)",
+  ["5104"] = "Event Reason Code: Lack Of Market Cap Of Class Share Price Less Than 500 Million Krw For The Consecutive 30 Days 5104 (5104)",
+  ["5200"] = "Event Reason Code: Etf Administrative Issue Designation (5200)",
+  ["5201"] = "Event Reason Code: Less Than Krw 5 Billion Of Etf Trusted Capital And Total Net Asset (5201)",
+  ["5202"] = "Event Reason Code: Less Than Krw 5 Million Of Etf Daily Average Trading Value During 6 Months (5202)",
+  ["5300"] = "Event Reason Code: Etn Administrative Issue Designation (5300)",
+  ["5301"] = "Event Reason Code: Less Than Krw 5 Billion Of Etn Issue Scale (5301)",
+  ["5302"] = "Event Reason Code: Less Than Krw 5 Million Of Etn Daily Average Trading Value During 6 Months (5302)",
+  ["5303"] = "Event Reason Code: Etn Other Investor Protection (5303)",
+  ["5401"] = "Event Reason Code: Occurrence Of Delisting Reason (5401)",
+  ["5500"] = "Event Reason Code: New Securities Designation Of Instruments For Monitoring (5500)",
+  ["5501"] = "Event Reason Code: New Securities Non Submission Of Final Accounts Report (5501)",
+  ["5502"] = "Event Reason Code: New Securities Non Submission Of Semiannual Final Accounts Report (5502)",
+  ["5503"] = "Event Reason Code: New Securities Semiannual Adverse Opinion (5503)",
+  ["5504"] = "Event Reason Code: New Securities Semiannaul Disclaimer Of Opinion (5504)",
+  ["5505"] = "Event Reason Code: New Securities Qualified Opinion Due To Audit Limitation (5505)",
+  ["5506"] = "Event Reason Code: New Securities Capital Impairment (5506)",
+  ["5507"] = "Event Reason Code: New Securities Termination Of A Contract Of Designated Counsellor (5507)",
+  ["5508"] = "Event Reason Code: New Securities Termination Of Contracts Related To Asset Protection From Bankrupcy (5508)",
+  ["5509"] = "Event Reason Code: New Securities Lacking Requirement Of Stock Distribution Status (5509)",
+  ["5510"] = "Event Reason Code: New Securities Shortfall Of Listing Instruments (5510)",
+  ["5511"] = "Event Reason Code: New Securities Not Implement Requests To Rectify By The Exchange For The Violation On The Duty To Report (5511)",
+  ["5512"] = "Event Reason Code: New Securities Managing Other Markets (5512)",
+  ["5600"] = "Event Reason Code: Designation Of Multiple Class Fund X Class Beneficiary Certificate For Monitoring (5600)",
+  ["5601"] = "Event Reason Code: The Trust Principal And Total Net Asset Value Of Multiple Class Fund X Class Beneficiary Certificate Are Less Than 5 Billion Krw (5601)",
+  ["5602"] = "Event Reason Code: In Case Of Receiving A Corrective Order From The Innovative Financial Services (5602)",
+  ["5603"] = "Event Reason Code: In Case Of Withrawal Of Designation Requested By The Innovative Financial Services (5603)",
+  ["5604"] = "Event Reason Code: In Case Of Suspension Order From The Innovative Financial Services (5604)",
+  ["6023"] = "Event Reason Code: Fail To Meet Three Billion Krw Of Sales (6023)",
+  ["6024"] = "Event Reason Code: During The Third Quarter Excess 50 Percent Of The Second Quarter Equity Capital Occur Loss Of Before Corporate Tax Continued Business (6024)",
+  ["6027"] = "Event Reason Code: Less Than 1 Billion Krw Of Equity Capital (6027)",
+  ["6028"] = "Event Reason Code: No Review Report Within 10 Days Has Been Declared Since Following Date Of Legal Submit Period Of A Half Term Report (6028)",
+  ["6034"] = "Event Reason Code: Poor Trading Performance (6034)",
+  ["6035"] = "Event Reason Code: Unfaithful Disclosure (6035)",
+  ["6036"] = "Event Reason Code: Lack Of Requisites For Securities Dispersion (6036)",
+  ["6037"] = "Event Reason Code: No Submitted Business Report (6037)",
+  ["6038"] = "Event Reason Code: No Submitted A Half Term Report (6038)",
+  ["6039"] = "Event Reason Code: No Submitted Quarterly Report (6039)",
+  ["6040"] = "Event Reason Code: Lack Of Number Of Outside Directors 6040 (6040)",
+  ["6041"] = "Event Reason Code: Lack Of Requisites For Constitution Or No Constituted Audit Committee (6041)",
+  ["6042"] = "Event Reason Code: No Regular General Meeting Or No Approval Of Financial Statement (6042)",
+  ["6043"] = "Event Reason Code: Violation To Financial Management Standard (6043)",
+  ["6044"] = "Event Reason Code: Application For Commencement Of Restoration Procedure (6044)",
+  ["6045"] = "Event Reason Code: Less Than 4 Billion Krw Of Market Cap For Thirty Consecutive Days (6045)",
+  ["6046"] = "Event Reason Code: Consecutive Loss Occurred During The 4 Th Quarter (6046)",
+  ["6047"] = "Event Reason Code: Petition For Bankruptcy (6047)",
+  ["6048"] = "Event Reason Code: Spac Disqualification Of The Executive 6048 (6048)",
+  ["6049"] = "Event Reason Code: Spac Breach Of Placement Of Funds 6049 (6049)",
+  ["6050"] = "Event Reason Code: Spac Violate Limits On Financing Activities 6050 (6050)",
+  ["6051"] = "Event Reason Code: Spac Fail To Submit Application For Listing Eligibility Examination 6051 (6051)",
+  ["6052"] = "Event Reason Code: Spac Fail To Meet The Issue Amount Of Stocks Etc Held By Financial Investment Company 6052 (6052)",
+  ["6053"] = "Event Reason Code: Foreign Companys Accounting Standards Changes (6053)",
+  ["6054"] = "Event Reason Code: Foreign Companys Violation Of Obligation To Designate An Auditor Appointment 6054 (6054)",
+  ["6060"] = "Event Reason Code: Below Minimum Share Price Penny Stock 6060 (6060)",
+  ["6101"] = "Event Reason Code: Designation Of Administrative Issue For Common Stock (6101)",
+  ["6102"] = "Event Reason Code: Lack Of Requisites For No Of Listed Class Shares 6102 (6102)",
+  ["6103"] = "Event Reason Code: Lack Of Requisites For Trading Quantity Of Class Share 6103 (6103)",
+  ["6104"] = "Event Reason Code: Lack Of Requisites For No Of Shareholders For Class Share 6104 (6104)",
+  ["6105"] = "Event Reason Code: Lack Of Market Cap Of Class Share Price Less Than 500 Million Krw For The Consecutive 30 Days 6105 (6105)",
+  ["6106"] = "Event Reason Code: Bdc Investment Company Less Than 5 Billion Won Of Equity Capital (6106)",
+  ["6107"] = "Event Reason Code: Bdc Investment Company Exceeding The Permitted Number Of Disclosure Violations (6107)",
+  ["6108"] = "Event Reason Code: Bdc Investment Company Measures Imposed By The Financial Services Commission Due To Non Compliance With Investment Ratio Requirements And Violations Of Operational Regulations (6108)",
+  ["6109"] = "Event Reason Code: Bdc Investment Company Modified Audit Opinion (6109)",
+  ["6110"] = "Event Reason Code: Bdc Investment Company Disposal Of Locked Up Shares (6110)",
+  ["6111"] = "Event Reason Code: Bdc Beneficiary Certificate Less Than 5 Billion Won Of The Trust Principal (6111)",
+  ["6112"] = "Event Reason Code: Bdc Beneficiary Certificate Exceeding The Permitted Number Of Disclosure Violations (6112)",
+  ["6113"] = "Event Reason Code: Bdc Beneficiary Certificate Measures Imposed By The Financial Services Commission Due To Non Compliance With Investment Ratio Requirements And Violations Of Operational Regulations (6113)",
+  ["6114"] = "Event Reason Code: Bdc Beneficiary Certificate Modified Audit Opinion (6114)",
+  ["6115"] = "Event Reason Code: Bdc Beneficiary Certificate Disposal Of Locked Up Shares (6115)",
+  ["1"] = "Event Reason Code: Merger 1 (1)",
+  ["2"] = "Event Reason Code: Share Exchange (2)",
+  ["3"] = "Event Reason Code: Swap (3)",
+  ["4"] = "Event Reason Code: Business Acquisition (4)",
+  ["00"] = "Event Reason Code: Not Applicable 00 (00)",
+  ["6016"] = "Event Reason Code: Qualified By Going Concern Uncertainty (6016)",
+  ["6017"] = "Event Reason Code: Foreign Companys Violation Of Obligation To Designate An Auditor Appointment 6017 (6017)",
+  ["6019"] = "Event Reason Code: Semiannual More Than 50 Percent Capital Impaired (6019)",
+  ["6020"] = "Event Reason Code: Semiannual Less Than A Billion Won Of Equity Capital (6020)",
+  ["6021"] = "Event Reason Code: Adverse Opinion In Semiannual Audit (6021)",
+  ["1002"] = "Event Reason Code: Investment Warning Issue (1002)",
+  ["1003"] = "Event Reason Code: Investment Danger Issue (1003)",
+  ["3001"] = "Event Reason Code: Disparate Ratio (3001)",
+  ["04"] = "Event Reason Code: Resolution Of Meeting Of Bondholders (04)",
+  ["05"] = "Event Reason Code: Concerns Regarding Credit Of Corporate Bond And Surge Plunge In Prices (05)",
+  ["06"] = "Event Reason Code: Designation Alert Others (06)",
+  ["99"] = "Event Reason Code: Designation (99)",
+  ["11"] = "Event Reason Code: Designation All Capital Impaired (11)",
+  ["12"] = "Event Reason Code: Designation No Submitted Regular Report (12)",
+  ["13"] = "Event Reason Code: No Submitted Quarterly A Half Term Report (13)",
+  ["14"] = "Event Reason Code: Denial Or Inappropriate Opinion About A Review (14)",
+  ["15"] = "Event Reason Code: Denial Or Inappropriate Auditing Opinion (15)",
+  ["16"] = "Event Reason Code: Restrictive Limit Of Scope Of Auditing Opinion (16)",
+  ["17"] = "Event Reason Code: Restrictive Limit Of Scope Of Auditing Opinion For Two Consecutive Years (17)",
+  ["18"] = "Event Reason Code: Designation Others (18)",
+  ["1000"] = "Event Reason Code: Single Price Auction (1000)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.event_reason_code.display = function(value)
-  return "Event Reason Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.event_reason_code.labels[value] or "Event Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Event Reason Code
@@ -9051,8 +9988,31 @@ koscom_mdcsrealtime_bonda_exture_v2_021.event_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.event_type_code.size = 2
 
 -- Display: Event Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.event_type_code.labels = {
+  ["01"] = "Event Type Code: Trading Halt (01)",
+  ["02"] = "Event Type Code: Administrative Issues (02)",
+  ["03"] = "Event Type Code: Unfaithful Disclosure (03)",
+  ["04"] = "Event Type Code: Liquidation Trade (04)",
+  ["05"] = "Event Type Code: Backdoor Listing (05)",
+  ["06"] = "Event Type Code: Abeyance Of Collateralized Security (06)",
+  ["07"] = "Event Type Code: Superior Corporate Governance (07)",
+  ["08"] = "Event Type Code: Covered Short Selling Not Allowed (08)",
+  ["09"] = "Event Type Code: Regulation S (09)",
+  ["10"] = "Event Type Code: Venture Company Designation (10)",
+  ["11"] = "Event Type Code: Investment Caution Issues (11)",
+  ["12"] = "Event Type Code: Short Term Feverish Issues (12)",
+  ["13"] = "Event Type Code: Trading Closure (13)",
+  ["14"] = "Event Type Code: Super Low Liquidity Issues (14)",
+  ["15"] = "Event Type Code: Investment Precaution Bond (15)",
+  ["16"] = "Event Type Code: Abnormal Rise Issues (16)",
+  ["17"] = "Event Type Code: Overheated Short Selling Issues (17)",
+  ["18"] = "Event Type Code: Optional Lp System (18)",
+  ["19"] = "Event Type Code: Investment Precaution (19)",
+  ["20"] = "Event Type Code: Preferred Stocks With Lesser Shares (20)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.event_type_code.display = function(value)
-  return "Event Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.event_type_code.labels[value] or "Event Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Event Type Code
@@ -9124,7 +10084,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.expected_time_of_expanding_price_limit_r
 
 -- Display: Expected Time Of Expanding Price Limit Range
 koscom_mdcsrealtime_bonda_exture_v2_021.expected_time_of_expanding_price_limit_range.display = function(value)
-  return "Expected Time Of Expanding Price Limit Range: "..value
+  if #value < 9 then
+    return "Expected Time Of Expanding Price Limit Range: "..value
+  end
+
+  return "Expected Time Of Expanding Price Limit Range: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Expected Time Of Expanding Price Limit Range
@@ -9224,6 +10188,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_end_date.size = 8
 
 -- Display: First Call Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_end_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "First Call Exercise End Date: No Value"
+  end
+
   if #value < 8 then
     return "First Call Exercise End Date: "..value
   end
@@ -9237,6 +10206,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_end_date.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_end_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "First Call Exercise End Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.first_call_exercise_end_date, range, value, display)
 
@@ -9253,6 +10227,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_start_date.size = 8
 
 -- Display: First Call Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_start_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "First Call Exercise Start Date: No Value"
+  end
+
   if #value < 8 then
     return "First Call Exercise Start Date: "..value
   end
@@ -9266,6 +10245,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_start_date.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.first_call_exercise_start_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "First Call Exercise Start Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.first_call_exercise_start_date, range, value, display)
 
@@ -9282,6 +10266,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_end_date.size = 8
 
 -- Display: First Put Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_end_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "First Put Exercise End Date: No Value"
+  end
+
   if #value < 8 then
     return "First Put Exercise End Date: "..value
   end
@@ -9295,6 +10284,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_end_date.dissect = fu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_end_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "First Put Exercise End Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.first_put_exercise_end_date, range, value, display)
 
@@ -9311,6 +10305,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_start_date.size = 8
 
 -- Display: First Put Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_start_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "First Put Exercise Start Date: No Value"
+  end
+
   if #value < 8 then
     return "First Put Exercise Start Date: "..value
   end
@@ -9324,6 +10323,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_start_date.dissect = 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.first_put_exercise_start_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "First Put Exercise Start Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.first_put_exercise_start_date, range, value, display)
 
@@ -9387,8 +10391,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.group_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.group_code.size = 5
 
 -- Display: Group Code
+koscom_mdcsrealtime_bonda_exture_v2_021.group_code.labels = {
+  ["00000"] = "Group Code: Composite Index (00000)",
+  ["10000"] = "Group Code: Ktb (10000)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.group_code.display = function(value)
-  return "Group Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.group_code.labels[value] or "Group Code: Unknown("..value..")"
 end
 
 -- Dissect: Group Code
@@ -9844,6 +10853,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.installment_repayment_date.size = 8
 
 -- Display: Installment Repayment Date
 koscom_mdcsrealtime_bonda_exture_v2_021.installment_repayment_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Installment Repayment Date: No Value"
+  end
+
   if #value < 8 then
     return "Installment Repayment Date: "..value
   end
@@ -9857,6 +10871,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.installment_repayment_date.dissect = fun
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.installment_repayment_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Installment Repayment Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.installment_repayment_date, range, value, display)
 
@@ -9898,12 +10917,17 @@ koscom_mdcsrealtime_bonda_exture_v2_021.interest_payment.size = 1
 
 -- Display: Interest Payment
 koscom_mdcsrealtime_bonda_exture_v2_021.interest_payment.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Interest Payment: No Value"
+  if value == "1" then
+    return "Interest Payment: Issuing Date (1)"
+  end
+  if value == "2" then
+    return "Interest Payment: Redemption Date (2)"
+  end
+  if value == " " then
+    return "Interest Payment: No Value (<whitespace>)"
   end
 
-  return "Interest Payment: "..value
+  return "Interest Payment: Unknown("..value..")"
 end
 
 -- Dissect: Interest Payment
@@ -9963,8 +10987,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.interest_type_code_during_amortization.s
 koscom_mdcsrealtime_bonda_exture_v2_021.interest_type_code_during_amortization.parse = TvbRange.string
 
 -- Display: Interest Type Code During Amortization
+koscom_mdcsrealtime_bonda_exture_v2_021.interest_type_code_during_amortization.labels = {
+  ["1"] = "Interest Type Code During Amortization: Simple Interest (1)",
+  ["2"] = "Interest Type Code During Amortization: Compounding Interest (2)",
+  ["3"] = "Interest Type Code During Amortization: Coupon Bond (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.interest_type_code_during_amortization.display = function(value)
-  return "Interest Type Code During Amortization: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.interest_type_code_during_amortization.labels[value] or "Interest Type Code During Amortization: Unknown("..value..")"
 end
 
 -- Dissect: Interest Type Code During Amortization
@@ -9992,8 +11022,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.investment_caution_bond_type_code.size =
 koscom_mdcsrealtime_bonda_exture_v2_021.investment_caution_bond_type_code.parse = TvbRange.string
 
 -- Display: Investment Caution Bond Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.investment_caution_bond_type_code.labels = {
+  ["0"] = "Investment Caution Bond Type Code: Not Applicable (0)",
+  ["1"] = "Investment Caution Bond Type Code: Designation Alert (1)",
+  ["2"] = "Investment Caution Bond Type Code: Designation (2)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.investment_caution_bond_type_code.display = function(value)
-  return "Investment Caution Bond Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.investment_caution_bond_type_code.labels[value] or "Investment Caution Bond Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Investment Caution Bond Type Code
@@ -10019,8 +11055,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.investor_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.investor_code.size = 4
 
 -- Display: Investor Code
+koscom_mdcsrealtime_bonda_exture_v2_021.investor_code.labels = {
+  ["1000"] = "Investor Code: Financial Investors (1000)",
+  ["2000"] = "Investor Code: Insurance Company (2000)",
+  ["3000"] = "Investor Code: Asset Management Company And Investment Trust Company (3000)",
+  ["3100"] = "Investor Code: Private Equity Fund (3100)",
+  ["4000"] = "Investor Code: Banks (4000)",
+  ["5000"] = "Investor Code: Other Financial Institutions (5000)",
+  ["6000"] = "Investor Code: Pension Fund Etc (6000)",
+  ["7000"] = "Investor Code: Unclassified (7000)",
+  ["7100"] = "Investor Code: Other Corporations (7100)",
+  ["8000"] = "Investor Code: Individual Investors (8000)",
+  ["9000"] = "Investor Code: Foreigner With Identification Number (9000)",
+  ["9001"] = "Investor Code: Foreigner Without Identification Number (9001)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.investor_code.display = function(value)
-  return "Investor Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.investor_code.labels[value] or "Investor Code: Unknown("..value..")"
 end
 
 -- Dissect: Investor Code
@@ -10080,6 +11131,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.isin_code.size = 12
 
 -- Display: Isin Code
 koscom_mdcsrealtime_bonda_exture_v2_021.isin_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code: No Value"
+  end
+
   return "Isin Code: "..value
 end
 
@@ -10089,6 +11145,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.isin_code.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.isin_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.isin_code, range, value, display)
 
@@ -10105,6 +11166,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.isin_code_of_a_common_stock.size = 12
 
 -- Display: Isin Code Of A Common Stock
 koscom_mdcsrealtime_bonda_exture_v2_021.isin_code_of_a_common_stock.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code Of A Common Stock: No Value"
+  end
+
   return "Isin Code Of A Common Stock: "..value
 end
 
@@ -10114,6 +11180,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.isin_code_of_a_common_stock.dissect = fu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code Of A Common Stock: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.isin_code_of_a_common_stock, range, value, display)
 
@@ -10435,8 +11506,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.liquidation_trade.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.liquidation_trade.parse = TvbRange.string
 
 -- Display: Liquidation Trade
+koscom_mdcsrealtime_bonda_exture_v2_021.liquidation_trade.labels = {
+  ["Y"] = "Liquidation Trade: Yes (Y)",
+  ["N"] = "Liquidation Trade: No (N)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.liquidation_trade.display = function(value)
-  return "Liquidation Trade: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.liquidation_trade.labels[value] or "Liquidation Trade: Unknown("..value..")"
 end
 
 -- Dissect: Liquidation Trade
@@ -10508,6 +11584,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.listing_date.size = 8
 
 -- Display: Listing Date
 koscom_mdcsrealtime_bonda_exture_v2_021.listing_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Listing Date: No Value"
+  end
+
   if #value < 8 then
     return "Listing Date: "..value
   end
@@ -10521,6 +11602,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.listing_date.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.listing_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Listing Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.listing_date, range, value, display)
 
@@ -10726,8 +11812,79 @@ koscom_mdcsrealtime_bonda_exture_v2_021.market_operation_product_id = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.market_operation_product_id.size = 3
 
 -- Display: Market Operation Product Id
+koscom_mdcsrealtime_bonda_exture_v2_021.market_operation_product_id.labels = {
+  ["STK"] = "Market Operation Product Id: Kospi (STK)",
+  ["KSQ"] = "Market Operation Product Id: Kosdaq (KSQ)",
+  ["KNX"] = "Market Operation Product Id: Konex (KNX)",
+  ["BND"] = "Market Operation Product Id: General Bond (BND)",
+  ["SMB"] = "Market Operation Product Id: Small Bond (SMB)",
+  ["KTS"] = "Market Operation Product Id: Korea Treasury Bond (KTS)",
+  ["RPO"] = "Market Operation Product Id: Repo (RPO)",
+  ["ETS"] = "Market Operation Product Id: Emissions (ETS)",
+  ["CMD"] = "Market Operation Product Id: Gold (CMD)",
+  ["FA0"] = "Market Operation Product Id: Energy And Chemicals Futures (FA0)",
+  ["FA1"] = "Market Operation Product Id: Information Technology Futures (FA1)",
+  ["FA2"] = "Market Operation Product Id: Financials Futures (FA2)",
+  ["FA3"] = "Market Operation Product Id: Consumer Discretionary Futures (FA3)",
+  ["FA4"] = "Market Operation Product Id: High Dividend Yield 50 (FA4)",
+  ["FA5"] = "Market Operation Product Id: Growth Dividend Yield 50 (FA5)",
+  ["FA6"] = "Market Operation Product Id: Constructions Futures (FA6)",
+  ["FA7"] = "Market Operation Product Id: Heavy Industries Futures (FA7)",
+  ["FA8"] = "Market Operation Product Id: Health Care Futures (FA8)",
+  ["FA9"] = "Market Operation Product Id: Steels And Materials Futures (FA9)",
+  ["FAA"] = "Market Operation Product Id: Consumer Staples Futures (FAA)",
+  ["FAB"] = "Market Operation Product Id: Industrials Futures (FAB)",
+  ["FAC"] = "Market Operation Product Id: Derivatives Bbig K New Deal Futures (FAC)",
+  ["FAD"] = "Market Operation Product Id: Derivatives Secondary Battery K New Deal Futures (FAD)",
+  ["FAE"] = "Market Operation Product Id: Derivatives Bio K New Deal Futures (FAE)",
+  ["FAH"] = "Market Operation Product Id: Korea Value Up Index Futures (FAH)",
+  ["FAL"] = "Market Operation Product Id: Krx Semicon Index Futures (FAL)",
+  ["FB3"] = "Market Operation Product Id: Ktb Futures 3 Year (FB3)",
+  ["FB5"] = "Market Operation Product Id: Ktb Futures 5 Year (FB5)",
+  ["FBA"] = "Market Operation Product Id: Ktb Futures 10 Year (FBA)",
+  ["FBL"] = "Market Operation Product Id: Ktb Futures 30 Year (FBL)",
+  ["FBC"] = "Market Operation Product Id: Derivatives Futures 310 Y Ktb Futures Spread (FBC)",
+  ["FCN"] = "Market Operation Product Id: Cnh Futures (FCN)",
+  ["FEU"] = "Market Operation Product Id: Euro Futures (FEU)",
+  ["FKG"] = "Market Operation Product Id: Gold Futures (FKG)",
+  ["FKI"] = "Market Operation Product Id: Kospi 200 Futures (FKI)",
+  ["FKQ"] = "Market Operation Product Id: Kosdaq Equity Futures (FKQ)",
+  ["FLH"] = "Market Operation Product Id: Lean Hog Futures (FLH)",
+  ["FMK"] = "Market Operation Product Id: Mini Kospi 200 Futures (FMK)",
+  ["FQG"] = "Market Operation Product Id: Kosdaq Global Index Futures (FQG)",
+  ["FSI"] = "Market Operation Product Id: Kosdaq 150 Futures (FSI)",
+  ["FST"] = "Market Operation Product Id: Equity Futures (FST)",
+  ["FUD"] = "Market Operation Product Id: Usd Futures (FUD)",
+  ["FVK"] = "Market Operation Product Id: Volatility Index Futures (FVK)",
+  ["FX3"] = "Market Operation Product Id: Krx 300 Futures (FX3)",
+  ["FYN"] = "Market Operation Product Id: Jpy Futures (FYN)",
+  ["OKI"] = "Market Operation Product Id: Kospi 200 Options (OKI)",
+  ["OKQ"] = "Market Operation Product Id: Kosdaq Equity Options (OKQ)",
+  ["OMK"] = "Market Operation Product Id: Mini Kospi 200 Options (OMK)",
+  ["OQI"] = "Market Operation Product Id: Kosdaq 150 Options (OQI)",
+  ["OST"] = "Market Operation Product Id: Equity Options (OST)",
+  ["OUD"] = "Market Operation Product Id: Usd Options (OUD)",
+  ["OWK"] = "Market Operation Product Id: Kospi 200 Weekly Options (OWK)",
+  ["OWQ"] = "Market Operation Product Id: Kosdaq 150 Weekly Options (OWQ)",
+  ["OWS"] = "Market Operation Product Id: Weekly Stock Options (OWS)",
+  ["XUD"] = "Market Operation Product Id: Usd Flex Futures (XUD)",
+  ["FRF"] = "Market Operation Product Id: Three Months Rfr Futures (FRF)",
+  ["NFK"] = "Market Operation Product Id: Night Kospi 200 Futures (NFK)",
+  ["NFM"] = "Market Operation Product Id: Night Mini Kospi 200 Futures (NFM)",
+  ["NFQ"] = "Market Operation Product Id: Night Kosdaq 150 Futures (NFQ)",
+  ["NOK"] = "Market Operation Product Id: Night Kospi 200 Options (NOK)",
+  ["NOM"] = "Market Operation Product Id: Night Mini Kospi 200 Options (NOM)",
+  ["NOW"] = "Market Operation Product Id: Night Kospi 200 Weekly Options (NOW)",
+  ["NOQ"] = "Market Operation Product Id: Night Kosdaq 150 Options (NOQ)",
+  ["NF3"] = "Market Operation Product Id: Night 3 Year Ktb Futures (NF3)",
+  ["NFA"] = "Market Operation Product Id: Night 10 Year Ktb Futures (NFA)",
+  ["NFU"] = "Market Operation Product Id: Night Usd Futures (NFU)",
+  ["NWQ"] = "Market Operation Product Id: Night Kosdaq 150 Weekly Options (NWQ)",
+  ["ALL"] = "Market Operation Product Id: All (ALL)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.market_operation_product_id.display = function(value)
-  return "Market Operation Product Id: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.market_operation_product_id.labels[value] or "Market Operation Product Id: Unknown("..value..")"
 end
 
 -- Dissect: Market Operation Product Id
@@ -10934,8 +12091,21 @@ koscom_mdcsrealtime_bonda_exture_v2_021.maturity_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.maturity_code.size = 3
 
 -- Display: Maturity Code
+koscom_mdcsrealtime_bonda_exture_v2_021.maturity_code.labels = {
+  ["000"] = "Maturity Code: Overall (000)",
+  ["100"] = "Maturity Code: 3 Years (100)",
+  ["110"] = "Maturity Code: 3 Years Prompt Contract (110)",
+  ["120"] = "Maturity Code: 3 Years Front Contract (120)",
+  ["200"] = "Maturity Code: 5 Years (200)",
+  ["210"] = "Maturity Code: 5 Years Prompt Contract (210)",
+  ["220"] = "Maturity Code: 5 Years Front Contract (220)",
+  ["300"] = "Maturity Code: 10 Years (300)",
+  ["310"] = "Maturity Code: 10 Years Prompt Contract (310)",
+  ["320"] = "Maturity Code: 10 Years Front Contract (320)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.maturity_code.display = function(value)
-  return "Maturity Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.maturity_code.labels[value] or "Maturity Code: Unknown("..value..")"
 end
 
 -- Dissect: Maturity Code
@@ -11008,12 +12178,26 @@ koscom_mdcsrealtime_bonda_exture_v2_021.mb_type_code.size = 1
 
 -- Display: Mb Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.mb_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Mb Type Code: No Value"
+  if value == "1" then
+    return "Mb Type Code: Offering Regional Bond (1)"
+  end
+  if value == "2" then
+    return "Mb Type Code: Regional Development Bond (2)"
+  end
+  if value == "3" then
+    return "Mb Type Code: City Railroad Bond (3)"
+  end
+  if value == "4" then
+    return "Mb Type Code: Other Mb (4)"
+  end
+  if value == "5" then
+    return "Mb Type Code: Others (5)"
+  end
+  if value == " " then
+    return "Mb Type Code: No Value (<whitespace>)"
   end
 
-  return "Mb Type Code: "..value
+  return "Mb Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Mb Type Code
@@ -11046,8 +12230,15 @@ koscom_mdcsrealtime_bonda_exture_v2_021.member_firm_trust_principal_type_code = 
 koscom_mdcsrealtime_bonda_exture_v2_021.member_firm_trust_principal_type_code.size = 5
 
 -- Display: Member Firm Trust Principal Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.member_firm_trust_principal_type_code.labels = {
+  [1] = "Member Firm Trust Principal Type Code: Ask Trust (1)",
+  [2] = "Member Firm Trust Principal Type Code: Ask Principal (2)",
+  [4] = "Member Firm Trust Principal Type Code: Bid Trust (4)",
+  [8] = "Member Firm Trust Principal Type Code: Bid Principal (8)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.member_firm_trust_principal_type_code.display = function(value)
-  return "Member Firm Trust Principal Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.member_firm_trust_principal_type_code.labels[value] or "Member Firm Trust Principal Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Member Firm Trust Principal Type Code
@@ -11214,6 +12405,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.next_coupon_payment_date.size = 8
 
 -- Display: Next Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_021.next_coupon_payment_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Next Coupon Payment Date: No Value"
+  end
+
   if #value < 8 then
     return "Next Coupon Payment Date: "..value
   end
@@ -11227,6 +12423,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.next_coupon_payment_date.dissect = funct
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.next_coupon_payment_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Next Coupon Payment Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.next_coupon_payment_date, range, value, display)
 
@@ -11420,8 +12621,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.option_embedded_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.option_embedded_type_code.parse = TvbRange.string
 
 -- Display: Option Embedded Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.option_embedded_type_code.labels = {
+  ["1"] = "Option Embedded Type Code: Call (1)",
+  ["2"] = "Option Embedded Type Code: Put (2)",
+  ["3"] = "Option Embedded Type Code: Call And Put (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.option_embedded_type_code.display = function(value)
-  return "Option Embedded Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.option_embedded_type_code.labels[value] or "Option Embedded Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Option Embedded Type Code
@@ -11522,8 +12729,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.other_types_of_bond.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.other_types_of_bond.parse = TvbRange.string
 
 -- Display: Other Types Of Bond
+koscom_mdcsrealtime_bonda_exture_v2_021.other_types_of_bond.labels = {
+  ["1"] = "Other Types Of Bond: Regular Bond (1)",
+  ["2"] = "Other Types Of Bond: Equity Related Bond (2)",
+  ["3"] = "Other Types Of Bond: Els Or Elb (3)",
+  ["4"] = "Other Types Of Bond: Dls Or Dlb (4)",
+  ["5"] = "Other Types Of Bond: Electronic Short Term (5)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.other_types_of_bond.display = function(value)
-  return "Other Types Of Bond: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.other_types_of_bond.labels[value] or "Other Types Of Bond: Unknown("..value..")"
 end
 
 -- Dissect: Other Types Of Bond
@@ -11649,8 +12864,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.perpetual_bond_maturity_structure_status
 koscom_mdcsrealtime_bonda_exture_v2_021.perpetual_bond_maturity_structure_status.parse = TvbRange.string
 
 -- Display: Perpetual Bond Maturity Structure Status
+koscom_mdcsrealtime_bonda_exture_v2_021.perpetual_bond_maturity_structure_status.labels = {
+  ["Y"] = "Perpetual Bond Maturity Structure Status: Applicable (Y)",
+  ["N"] = "Perpetual Bond Maturity Structure Status: Not Applicable (N)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.perpetual_bond_maturity_structure_status.display = function(value)
-  return "Perpetual Bond Maturity Structure Status: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.perpetual_bond_maturity_structure_status.labels[value] or "Perpetual Bond Maturity Structure Status: Unknown("..value..")"
 end
 
 -- Dissect: Perpetual Bond Maturity Structure Status
@@ -11677,12 +12897,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.pre_issue_sale_coupon_payment_type_code.
 
 -- Display: Pre Issue Sale Coupon Payment Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.pre_issue_sale_coupon_payment_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Pre Issue Sale Coupon Payment Type Code: No Value"
+  if value == "1" then
+    return "Pre Issue Sale Coupon Payment Type Code: At Sales (1)"
+  end
+  if value == "2" then
+    return "Pre Issue Sale Coupon Payment Type Code: At 1 St Coupon Payment (2)"
+  end
+  if value == "3" then
+    return "Pre Issue Sale Coupon Payment Type Code: At Maturity (3)"
+  end
+  if value == "4" then
+    return "Pre Issue Sale Coupon Payment Type Code: At Sales Ktb Types (4)"
+  end
+  if value == " " then
+    return "Pre Issue Sale Coupon Payment Type Code: No Value (<whitespace>)"
   end
 
-  return "Pre Issue Sale Coupon Payment Type Code: "..value
+  return "Pre Issue Sale Coupon Payment Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Pre Issue Sale Coupon Payment Type Code
@@ -11714,20 +12945,36 @@ koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_iss
 -- Size: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.size = 1
 
--- Parse: Price Limit Range Expansion For Base Issue Type Code
-koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.parse = TvbRange.string
-
 -- Display: Price Limit Range Expansion For Base Issue Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.labels = {
+  ["D"] = "Price Limit Range Expansion For Base Issue Type Code: Descending (D)",
+  ["U"] = "Price Limit Range Expansion For Base Issue Type Code: Up (U)",
+  ["X"] = "Price Limit Range Expansion For Base Issue Type Code: Not Applicable (X)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.display = function(value)
-  return "Price Limit Range Expansion For Base Issue Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.labels[value] or "Price Limit Range Expansion For Base Issue Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding)
+  end
+
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Limit Range Expansion For Base Issue Type Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
 
@@ -11794,8 +13041,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.principal_base_rate_on_bank_holidays_typ
 koscom_mdcsrealtime_bonda_exture_v2_021.principal_base_rate_on_bank_holidays_type_code.parse = TvbRange.string
 
 -- Display: Principal Base Rate On Bank Holidays Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.principal_base_rate_on_bank_holidays_type_code.labels = {
+  ["1"] = "Principal Base Rate On Bank Holidays Type Code: Coupon Rate (1)",
+  ["2"] = "Principal Base Rate On Bank Holidays Type Code: Market Rate (2)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.principal_base_rate_on_bank_holidays_type_code.display = function(value)
-  return "Principal Base Rate On Bank Holidays Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.principal_base_rate_on_bank_holidays_type_code.labels[value] or "Principal Base Rate On Bank Holidays Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Principal Base Rate On Bank Holidays Type Code
@@ -11869,12 +13121,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.principal_payment_methods_on_bank_holida
 
 -- Display: Principal Payment Methods On Bank Holidays Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.principal_payment_methods_on_bank_holidays_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Principal Payment Methods On Bank Holidays Type Code: No Value"
+  if value == "1" then
+    return "Principal Payment Methods On Bank Holidays Type Code: Prior To Business Day Without Accrued Interest (1)"
+  end
+  if value == "2" then
+    return "Principal Payment Methods On Bank Holidays Type Code: Prior To Business Day With Accrued Interest (2)"
+  end
+  if value == "3" then
+    return "Principal Payment Methods On Bank Holidays Type Code: Post Business Day Without Accrued Interest (3)"
+  end
+  if value == "4" then
+    return "Principal Payment Methods On Bank Holidays Type Code: Post Business Day With Accrued Interest (4)"
+  end
+  if value == " " then
+    return "Principal Payment Methods On Bank Holidays Type Code: No Value (<whitespace>)"
   end
 
-  return "Principal Payment Methods On Bank Holidays Type Code: "..value
+  return "Principal Payment Methods On Bank Holidays Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Principal Payment Methods On Bank Holidays Type Code
@@ -11907,6 +13170,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.prior_coupon_payment_date.size = 8
 
 -- Display: Prior Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_021.prior_coupon_payment_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Prior Coupon Payment Date: No Value"
+  end
+
   if #value < 8 then
     return "Prior Coupon Payment Date: "..value
   end
@@ -11920,6 +13188,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.prior_coupon_payment_date.dissect = func
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.prior_coupon_payment_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prior Coupon Payment Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.prior_coupon_payment_date, range, value, display)
 
@@ -11968,6 +13241,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.product_id.size = 11
 
 -- Display: Product Id
 koscom_mdcsrealtime_bonda_exture_v2_021.product_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Product Id: No Value"
+  end
+
   return "Product Id: "..value
 end
 
@@ -11977,6 +13255,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.product_id.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.product_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Product Id: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.product_id, range, value, display)
 
@@ -12075,8 +13358,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.record_date_of_dividend_payout.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.record_date_of_dividend_payout.parse = TvbRange.string
 
 -- Display: Record Date Of Dividend Payout
+koscom_mdcsrealtime_bonda_exture_v2_021.record_date_of_dividend_payout.labels = {
+  ["1"] = "Record Date Of Dividend Payout: Exercise Day (1)",
+  ["2"] = "Record Date Of Dividend Payout: Last Day Of Previous Year (2)",
+  ["3"] = "Record Date Of Dividend Payout: Last Day Of Current Year (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.record_date_of_dividend_payout.display = function(value)
-  return "Record Date Of Dividend Payout: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.record_date_of_dividend_payout.labels[value] or "Record Date Of Dividend Payout: Unknown("..value..")"
 end
 
 -- Dissect: Record Date Of Dividend Payout
@@ -12103,8 +13392,15 @@ koscom_mdcsrealtime_bonda_exture_v2_021.record_process_category.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.record_process_category.parse = TvbRange.string
 
 -- Display: Record Process Category
+koscom_mdcsrealtime_bonda_exture_v2_021.record_process_category.labels = {
+  ["D"] = "Record Process Category: Delete (D)",
+  ["I"] = "Record Process Category: Insert (I)",
+  ["O"] = "Record Process Category: Old (O)",
+  ["U"] = "Record Process Category: Update (U)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.record_process_category.display = function(value)
-  return "Record Process Category: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.record_process_category.labels[value] or "Record Process Category: Unknown("..value..")"
 end
 
 -- Dissect: Record Process Category
@@ -12129,6 +13425,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.redemption_date.size = 8
 
 -- Display: Redemption Date
 koscom_mdcsrealtime_bonda_exture_v2_021.redemption_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Redemption Date: No Value"
+  end
+
   if #value < 8 then
     return "Redemption Date: "..value
   end
@@ -12142,6 +13443,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.redemption_date.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.redemption_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Redemption Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.redemption_date, range, value, display)
 
@@ -12159,12 +13465,23 @@ koscom_mdcsrealtime_bonda_exture_v2_021.redemption_priority_type_code.size = 1
 
 -- Display: Redemption Priority Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.redemption_priority_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Redemption Priority Type Code: No Value"
+  if value == "1" then
+    return "Redemption Priority Type Code: Senior (1)"
+  end
+  if value == "2" then
+    return "Redemption Priority Type Code: Sub Senior (2)"
+  end
+  if value == "3" then
+    return "Redemption Priority Type Code: Subordinated (3)"
+  end
+  if value == "4" then
+    return "Redemption Priority Type Code: Equity Like (4)"
+  end
+  if value == " " then
+    return "Redemption Priority Type Code: No Value (<whitespace>)"
   end
 
-  return "Redemption Priority Type Code: "..value
+  return "Redemption Priority Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Redemption Priority Type Code
@@ -12923,8 +14240,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_generated_quotes.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_generated_quotes.parse = TvbRange.string
 
 -- Display: Retail Bond Generated Quotes
+koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_generated_quotes.labels = {
+  ["Y"] = "Retail Bond Generated Quotes: Yes (Y)",
+  ["N"] = "Retail Bond Generated Quotes: No (N)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_generated_quotes.display = function(value)
-  return "Retail Bond Generated Quotes: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_generated_quotes.labels[value] or "Retail Bond Generated Quotes: Unknown("..value..")"
 end
 
 -- Dissect: Retail Bond Generated Quotes
@@ -12949,8 +14271,17 @@ koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_type_code = {}
 koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_type_code.size = 2
 
 -- Display: Retail Bond Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_type_code.labels = {
+  ["BA"] = "Retail Bond Type Code: Financial Bonds (BA)",
+  ["CA"] = "Retail Bond Type Code: Corporate Bonds (CA)",
+  ["ET"] = "Retail Bond Type Code: Municipal Bonds (ET)",
+  ["EC"] = "Retail Bond Type Code: Others (EC)",
+  ["GA"] = "Retail Bond Type Code: Ktb (GA)",
+  ["MA"] = "Retail Bond Type Code: Msb (MA)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_type_code.display = function(value)
-  return "Retail Bond Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.retail_bond_type_code.labels[value] or "Retail Bond Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Retail Bond Type Code
@@ -13024,8 +14355,14 @@ koscom_mdcsrealtime_bonda_exture_v2_021.risk_bond_redemption_type_code.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.risk_bond_redemption_type_code.parse = TvbRange.string
 
 -- Display: Risk Bond Redemption Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.risk_bond_redemption_type_code.labels = {
+  ["1"] = "Risk Bond Redemption Type Code: Maturity (1)",
+  ["2"] = "Risk Bond Redemption Type Code: Partially Redeemed (2)",
+  ["3"] = "Risk Bond Redemption Type Code: Perpetual Bond (3)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.risk_bond_redemption_type_code.display = function(value)
-  return "Risk Bond Redemption Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.risk_bond_redemption_type_code.labels[value] or "Risk Bond Redemption Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Risk Bond Redemption Type Code
@@ -13079,6 +14416,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_end_date.size = 8
 
 -- Display: Second Call Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_end_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Second Call Exercise End Date: No Value"
+  end
+
   if #value < 8 then
     return "Second Call Exercise End Date: "..value
   end
@@ -13092,6 +14434,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_end_date.dissect = 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_end_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Second Call Exercise End Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.second_call_exercise_end_date, range, value, display)
 
@@ -13108,6 +14455,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_start_date.size = 8
 
 -- Display: Second Call Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_start_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Second Call Exercise Start Date: No Value"
+  end
+
   if #value < 8 then
     return "Second Call Exercise Start Date: "..value
   end
@@ -13121,6 +14473,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_start_date.dissect 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.second_call_exercise_start_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Second Call Exercise Start Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.second_call_exercise_start_date, range, value, display)
 
@@ -13137,6 +14494,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_end_date.size = 8
 
 -- Display: Second Put Exercise End Date
 koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_end_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Second Put Exercise End Date: No Value"
+  end
+
   if #value < 8 then
     return "Second Put Exercise End Date: "..value
   end
@@ -13150,6 +14512,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_end_date.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_end_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Second Put Exercise End Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.second_put_exercise_end_date, range, value, display)
 
@@ -13166,6 +14533,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_start_date.size = 8
 
 -- Display: Second Put Exercise Start Date
 koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_start_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Second Put Exercise Start Date: No Value"
+  end
+
   if #value < 8 then
     return "Second Put Exercise Start Date: "..value
   end
@@ -13179,6 +14551,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_start_date.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.second_put_exercise_start_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Second Put Exercise Start Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.second_put_exercise_start_date, range, value, display)
 
@@ -13197,12 +14574,37 @@ koscom_mdcsrealtime_bonda_exture_v2_021.securitization_type_code.size = 2
 
 -- Display: Securitization Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.securitization_type_code.display = function(value)
+  if value == "11" then
+    return "Securitization Type Code: Abs Bond (11)"
+  end
+  if value == "12" then
+    return "Securitization Type Code: Abs Beneficiary Certificate (12)"
+  end
+  if value == "13" then
+    return "Securitization Type Code: Abs Unstructured (13)"
+  end
+  if value == "21" then
+    return "Securitization Type Code: Mbs Bond (21)"
+  end
+  if value == "22" then
+    return "Securitization Type Code: Mbs Beneficiary Certificate (22)"
+  end
+  if value == "31" then
+    return "Securitization Type Code: Slbs Bond (31)"
+  end
+  if value == "32" then
+    return "Securitization Type Code: Slbs Beneficiary Certificate (32)"
+  end
+  if value == "" then
+    return "Securitization Type Code: No Value (<whitespace>)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Securitization Type Code: No Value"
   end
 
-  return "Securitization Type Code: "..value
+  return "Securitization Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Securitization Type Code
@@ -13228,7 +14630,70 @@ koscom_mdcsrealtime_bonda_exture_v2_021.session_id.size = 2
 
 -- Display: Session Id
 koscom_mdcsrealtime_bonda_exture_v2_021.session_id.display = function(value)
-  return "Session Id: "..value
+  if value == "00" then
+    return "Session Id: Before Market Open (00)"
+  end
+  if value == "10" then
+    return "Session Id: Opening Single Price (10)"
+  end
+  if value == "11" then
+    return "Session Id: Opening Single Price Extension (11)"
+  end
+  if value == "20" then
+    return "Session Id: Single Price During Regular Session (20)"
+  end
+  if value == "21" then
+    return "Session Id: Single Price Extension During Regular Session (21)"
+  end
+  if value == "30" then
+    return "Session Id: Closing Single Price (30)"
+  end
+  if value == "40" then
+    return "Session Id: Continuous (40)"
+  end
+  if value == "50" then
+    return "Session Id: Vi Single Price During Regular Session (50)"
+  end
+  if value == "51" then
+    return "Session Id: Vi Single Price Extension During Regular Session (51)"
+  end
+  if value == "52" then
+    return "Session Id: Opening Vi Single Price (52)"
+  end
+  if value == "53" then
+    return "Session Id: Opening Vi Single Price Extension (53)"
+  end
+  if value == "54" then
+    return "Session Id: Closing Vi Single Price (54)"
+  end
+  if value == "60" then
+    return "Session Id: Closing Price Start After Market Closing (60)"
+  end
+  if value == "61" then
+    return "Session Id: Receiving Bid Order For Auction (61)"
+  end
+  if value == "62" then
+    return "Session Id: Receiving Ask Order For Auction (62)"
+  end
+  if value == "80" then
+    return "Session Id: Discrete Time Trading (80)"
+  end
+  if value == "90" then
+    return "Session Id: Trading Halt (90)"
+  end
+  if value == "98" then
+    return "Session Id: Shutdown (98)"
+  end
+  if value == "99" then
+    return "Session Id: Market Closing (99)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session Id: No Value"
+  end
+
+  return "Session Id: Unknown("..value..")"
 end
 
 -- Dissect: Session Id
@@ -13237,6 +14702,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.session_id.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.session_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Session Id: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.session_id, range, value, display)
 
@@ -13255,7 +14725,31 @@ koscom_mdcsrealtime_bonda_exture_v2_021.session_start_end_code.size = 2
 
 -- Display: Session Start End Code
 koscom_mdcsrealtime_bonda_exture_v2_021.session_start_end_code.display = function(value)
-  return "Session Start End Code: "..value
+  if value == "BS" then
+    return "Session Start End Code: Board Start (BS)"
+  end
+  if value == "BE" then
+    return "Session Start End Code: Board End (BE)"
+  end
+  if value == "SS" then
+    return "Session Start End Code: Session Start (SS)"
+  end
+  if value == "SE" then
+    return "Session Start End Code: Session End (SE)"
+  end
+  if value == "SH" then
+    return "Session Start End Code: Session Halt (SH)"
+  end
+  if value == "SR" then
+    return "Session Start End Code: Session Resumption (SR)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session Start End Code: No Value"
+  end
+
+  return "Session Start End Code: Unknown("..value..")"
 end
 
 -- Dissect: Session Start End Code
@@ -13264,6 +14758,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.session_start_end_code.dissect = functio
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.session_start_end_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Session Start End Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.session_start_end_code, range, value, display)
 
@@ -13574,7 +15073,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.start_time_of_a_board_event.size = 9
 
 -- Display: Start Time Of A Board Event
 koscom_mdcsrealtime_bonda_exture_v2_021.start_time_of_a_board_event.display = function(value)
-  return "Start Time Of A Board Event: "..value
+  if #value < 9 then
+    return "Start Time Of A Board Event: "..value
+  end
+
+  return "Start Time Of A Board Event: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Start Time Of A Board Event
@@ -13680,12 +15183,20 @@ koscom_mdcsrealtime_bonda_exture_v2_021.strip_bond_type_code.size = 1
 
 -- Display: Strip Bond Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.strip_bond_type_code.display = function(value)
-  -- Check if field has value
-  if value == nil or value == 0 or value == " " then
-    return "Strip Bond Type Code: No Value"
+  if value == "1" then
+    return "Strip Bond Type Code: General Bond (1)"
+  end
+  if value == "2" then
+    return "Strip Bond Type Code: Separation Of Principal (2)"
+  end
+  if value == "3" then
+    return "Strip Bond Type Code: Separation Of Interest (3)"
+  end
+  if value == " " then
+    return "Strip Bond Type Code: No Value (<whitespace>)"
   end
 
-  return "Strip Bond Type Code: "..value
+  return "Strip Bond Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Strip Bond Type Code
@@ -13796,6 +15307,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.the_1_st_coupon_payment_date.size = 8
 
 -- Display: The 1 St Coupon Payment Date
 koscom_mdcsrealtime_bonda_exture_v2_021.the_1_st_coupon_payment_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "The 1 St Coupon Payment Date: No Value"
+  end
+
   if #value < 8 then
     return "The 1 St Coupon Payment Date: "..value
   end
@@ -13809,6 +15325,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.the_1_st_coupon_payment_date.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.the_1_st_coupon_payment_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "The 1 St Coupon Payment Date: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.the_1_st_coupon_payment_date, range, value, display)
 
@@ -13825,7 +15346,16 @@ koscom_mdcsrealtime_bonda_exture_v2_021.the_date_to_decide_interest_rate.size = 
 
 -- Display: The Date To Decide Interest Rate
 koscom_mdcsrealtime_bonda_exture_v2_021.the_date_to_decide_interest_rate.display = function(value)
-  return "The Date To Decide Interest Rate: "..value
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "The Date To Decide Interest Rate: No Value"
+  end
+
+  if #value < 8 then
+    return "The Date To Decide Interest Rate: "..value
+  end
+
+  return "The Date To Decide Interest Rate: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: The Date To Decide Interest Rate
@@ -13834,6 +15364,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.the_date_to_decide_interest_rate.dissect
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.the_date_to_decide_interest_rate.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "The Date To Decide Interest Rate: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.the_date_to_decide_interest_rate, range, value, display)
 
@@ -13852,8 +15387,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.timing_of_interest_rate_decision_type_co
 koscom_mdcsrealtime_bonda_exture_v2_021.timing_of_interest_rate_decision_type_code.parse = TvbRange.string
 
 -- Display: Timing Of Interest Rate Decision Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.timing_of_interest_rate_decision_type_code.labels = {
+  ["1"] = "Timing Of Interest Rate Decision Type Code: Morning (1)",
+  ["2"] = "Timing Of Interest Rate Decision Type Code: Afternoon (2)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.timing_of_interest_rate_decision_type_code.display = function(value)
-  return "Timing Of Interest Rate Decision Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.timing_of_interest_rate_decision_type_code.labels[value] or "Timing Of Interest Rate Decision Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Timing Of Interest Rate Decision Type Code
@@ -14693,8 +16233,13 @@ koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt.size = 1
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt.parse = TvbRange.string
 
 -- Display: Trading Halt
+koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt.labels = {
+  ["Y"] = "Trading Halt: Yes (Y)",
+  ["N"] = "Trading Halt: No (N)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt.display = function(value)
-  return "Trading Halt: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt.labels[value] or "Trading Halt: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt
@@ -14720,7 +16265,628 @@ koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_reason_code.size = 3
 
 -- Display: Trading Halt Reason Code
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_reason_code.display = function(value)
-  return "Trading Halt Reason Code: "..value
+  if value == "101" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor (101)"
+  end
+  if value == "102" then
+    return "Trading Halt Reason Code: Heavy Trading Volume (102)"
+  end
+  if value == "103" then
+    return "Trading Halt Reason Code: Market Control (103)"
+  end
+  if value == "104" then
+    return "Trading Halt Reason Code: Unfaithful Disclosure Corporate Designated (104)"
+  end
+  if value == "105" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By A Violation Of Disclosure Upon Inquiry (105)"
+  end
+  if value == "106" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By A Reversal Of Notices (106)"
+  end
+  if value == "107" then
+    return "Trading Halt Reason Code: Designated As Unfaithful Disclosure Corporate By Changes Of Important Issues (107)"
+  end
+  if value == "108" then
+    return "Trading Halt Reason Code: Dishonor And Suspension Of Bank Transaction Issued Elw And Issued Etn Included (108)"
+  end
+  if value == "109" then
+    return "Trading Halt Reason Code: Halt Of Major Business Activities (109)"
+  end
+  if value == "110" then
+    return "Trading Halt Reason Code: Application Conclusion Nullification For Legal Management (110)"
+  end
+  if value == "111" then
+    return "Trading Halt Reason Code: Merger Divestiture Transfer And Takeover On Business (111)"
+  end
+  if value == "112" then
+    return "Trading Halt Reason Code: Occurrence Of Reason Causing Break Up Such As Bankruptcy (112)"
+  end
+  if value == "114" then
+    return "Trading Halt Reason Code: Bonus Issue (114)"
+  end
+  if value == "115" then
+    return "Trading Halt Reason Code: Stock Dividend (115)"
+  end
+  if value == "116" then
+    return "Trading Halt Reason Code: Reduction Of Capital Shares Retirement (116)"
+  end
+  if value == "117" then
+    return "Trading Halt Reason Code: Business Activity Stop Issued Elw And Issued Etn Included (117)"
+  end
+  if value == "118" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity (118)"
+  end
+  if value == "119" then
+    return "Trading Halt Reason Code: Restrictive Limit Of Auditing Opinion (119)"
+  end
+  if value == "120" then
+    return "Trading Halt Reason Code: Restriction On Stock Transfer (120)"
+  end
+  if value == "121" then
+    return "Trading Halt Reason Code: Lack Of Number Of Outside Directors (121)"
+  end
+  if value == "122" then
+    return "Trading Halt Reason Code: Business A Half Term Or Quarterly Reports Have Not Submitted (122)"
+  end
+  if value == "123" then
+    return "Trading Halt Reason Code: Inappropriate Audit Opinion (123)"
+  end
+  if value == "124" then
+    return "Trading Halt Reason Code: Refusal To Audit Opinion (124)"
+  end
+  if value == "125" then
+    return "Trading Halt Reason Code: All Capital Impaired 125 (125)"
+  end
+  if value == "126" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Status Of Stock Distribution (126)"
+  end
+  if value == "127" then
+    return "Trading Halt Reason Code: Violation Of Disclosure Obligation (127)"
+  end
+  if value == "128" then
+    return "Trading Halt Reason Code: Other Public Benefit And Protection Of Investors And Market Control (128)"
+  end
+  if value == "130" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 130 (130)"
+  end
+  if value == "131" then
+    return "Trading Halt Reason Code: End Of Delisting Suspension (131)"
+  end
+  if value == "132" then
+    return "Trading Halt Reason Code: Protection Of Investors Other Public Interest (132)"
+  end
+  if value == "133" then
+    return "Trading Halt Reason Code: Safeguard Deposit Excluding Common Stock (133)"
+  end
+  if value == "134" then
+    return "Trading Halt Reason Code: Expiration Of Subscription Right Exercising Period (134)"
+  end
+  if value == "135" then
+    return "Trading Halt Reason Code: Inappropriate Opinion About A Half Term Review (135)"
+  end
+  if value == "136" then
+    return "Trading Halt Reason Code: Refusal To Opinion About A Half Term Review (136)"
+  end
+  if value == "137" then
+    return "Trading Halt Reason Code: Shortage Of Total Sales (137)"
+  end
+  if value == "138" then
+    return "Trading Halt Reason Code: Shortage Of Stock Level (138)"
+  end
+  if value == "139" then
+    return "Trading Halt Reason Code: Shortage Of Market Cap (139)"
+  end
+  if value == "140" then
+    return "Trading Halt Reason Code: Less Than Krw 300 Million Of Trusted Capital (140)"
+  end
+  if value == "141" then
+    return "Trading Halt Reason Code: Maturity Of Trust Period Or Redemption Prior To Maturity (141)"
+  end
+  if value == "144" then
+    return "Trading Halt Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Not Applicable To Backdoor Listing (144)"
+  end
+  if value == "145" then
+    return "Trading Halt Reason Code: As A Result Of Backdoor Listing Assessment Followed By Merge Report Submission It Is Applicable To Backdoor Listing But Meets The Requirements For Backdoor Listing (145)"
+  end
+  if value == "146" then
+    return "Trading Halt Reason Code: Designation Of Administrative Issue 146 (146)"
+  end
+  if value == "147" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Issued Elw And Issued Etn Included (147)"
+  end
+  if value == "148" then
+    return "Trading Halt Reason Code: Dismission Of Application For Restoration Procedure (148)"
+  end
+  if value == "150" then
+    return "Trading Halt Reason Code: Applicable To Designation Of Administration Issue Of Underlying Asset (150)"
+  end
+  if value == "151" then
+    return "Trading Halt Reason Code: Applicable To Delisting Standard Of Underlying Asset (151)"
+  end
+  if value == "153" then
+    return "Trading Halt Reason Code: Other Public Benefit And Protection Of Investors And Market Control Elw (153)"
+  end
+  if value == "154" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Important Issued Elw And Issued Etn Included (154)"
+  end
+  if value == "155" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Lack Of Financial Conditions Such As Net Capital Ratio Elw (155)"
+  end
+  if value == "156" then
+    return "Trading Halt Reason Code: Completion Of Exercising Right Etc (156)"
+  end
+  if value == "157" then
+    return "Trading Halt Reason Code: Possession Of Issuers All El Ws (157)"
+  end
+  if value == "158" then
+    return "Trading Halt Reason Code: No Conclusion Of Lp Contract Etc (158)"
+  end
+  if value == "159" then
+    return "Trading Halt Reason Code: Possession Of Liquidity Providers All El Ws (159)"
+  end
+  if value == "160" then
+    return "Trading Halt Reason Code: No Settlement And A Possibility To Occur (160)"
+  end
+  if value == "161" then
+    return "Trading Halt Reason Code: Abrupt Movements Of Stock Prices And Trading Quantity By Rumor Financial Conditions Elw Etn (161)"
+  end
+  if value == "162" then
+    return "Trading Halt Reason Code: Bank Account Stop (162)"
+  end
+  if value == "163" then
+    return "Trading Halt Reason Code: Impaired Capital (163)"
+  end
+  if value == "164" then
+    return "Trading Halt Reason Code: Other Market Control 164 (164)"
+  end
+  if value == "165" then
+    return "Trading Halt Reason Code: Incorporation Of Holding Company Into Fully Owned Subsidiary (165)"
+  end
+  if value == "166" then
+    return "Trading Halt Reason Code: Operation Stop (166)"
+  end
+  if value == "167" then
+    return "Trading Halt Reason Code: Lack Of Asset Components Size And Liquidity (167)"
+  end
+  if value == "168" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Asset Components (168)"
+  end
+  if value == "169" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Dividends (169)"
+  end
+  if value == "171" then
+    return "Trading Halt Reason Code: Calculations For Target Price And Index Are Temporarily Suspended Or Not Allowed (171)"
+  end
+  if value == "172" then
+    return "Trading Halt Reason Code: Intentional Negligent Habitual Violations Of Disclosure (172)"
+  end
+  if value == "173" then
+    return "Trading Halt Reason Code: No Change Of Liquidity Provider (173)"
+  end
+  if value == "174" then
+    return "Trading Halt Reason Code: Lack Of Derivatives Trade Counterpartys Credit Rating (174)"
+  end
+  if value == "175" then
+    return "Trading Halt Reason Code: Operating Report Or Closing Document Is Not Submitted (175)"
+  end
+  if value == "176" then
+    return "Trading Halt Reason Code: Business Is Suspended (176)"
+  end
+  if value == "177" then
+    return "Trading Halt Reason Code: Meet The Delisting Criteria For The Foreign Exchanges In Which The Instrument Is Listed (177)"
+  end
+  if value == "178" then
+    return "Trading Halt Reason Code: Others Contrary To Public Interest And Investor Protection (178)"
+  end
+  if value == "179" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Required 179 (179)"
+  end
+  if value == "180" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 180 (180)"
+  end
+  if value == "181" then
+    return "Trading Halt Reason Code: Spac Merger Boards Decision 181 (181)"
+  end
+  if value == "182" then
+    return "Trading Halt Reason Code: Spac Merger Cancel Or Deny After It Is Decided 182 (182)"
+  end
+  if value == "183" then
+    return "Trading Halt Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 183 (183)"
+  end
+  if value == "185" then
+    return "Trading Halt Reason Code: Bankruptcy Petition (185)"
+  end
+  if value == "186" then
+    return "Trading Halt Reason Code: Designation Of Short Term Feverish Instrument 186 (186)"
+  end
+  if value == "187" then
+    return "Trading Halt Reason Code: Lack Of Requisites For No Of Shareholders For Class Share (187)"
+  end
+  if value == "188" then
+    return "Trading Halt Reason Code: Lack Of Requisites For No Of Listed Class Shares (188)"
+  end
+  if value == "189" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity Of Class Share (189)"
+  end
+  if value == "190" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Market Cap Of Class Share (190)"
+  end
+  if value == "191" then
+    return "Trading Halt Reason Code: Other Market Control Right Warrant Excluded Issued Elw Included And Issued Etn (191)"
+  end
+  if value == "192" then
+    return "Trading Halt Reason Code: Other Market Control Right Warrant Issued Elw Excluded (192)"
+  end
+  if value == "193" then
+    return "Trading Halt Reason Code: Dismission Of Application For Restoration Procedure Etc (193)"
+  end
+  if value == "194" then
+    return "Trading Halt Reason Code: Temporary Halt Of Stock Price Index Calculation As Underlying Asset (194)"
+  end
+  if value == "195" then
+    return "Trading Halt Reason Code: Unfair Audit Opinion Refusal To Audit Opinion (195)"
+  end
+  if value == "196" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Reason To Break Up By Act Of Law Elw Etn (196)"
+  end
+  if value == "197" then
+    return "Trading Halt Reason Code: Disqualified Listing Corporation Dishonor And Suspension Of Bank Transaction Elw Etn (197)"
+  end
+  if value == "198" then
+    return "Trading Halt Reason Code: Disqualification From Other Listed Corporation (198)"
+  end
+  if value == "199" then
+    return "Trading Halt Reason Code: Trouble With Individual Instrument 199 (199)"
+  end
+  if value == "200" then
+    return "Trading Halt Reason Code: Incapability Of Calculating Stock Price Index As Underlying Asset (200)"
+  end
+  if value == "201" then
+    return "Trading Halt Reason Code: Violations Of Disclosure For Listed Corporation (201)"
+  end
+  if value == "202" then
+    return "Trading Halt Reason Code: Others Contrary To Public Interest Investor Protection And Market Control (202)"
+  end
+  if value == "203" then
+    return "Trading Halt Reason Code: Issue Or Otc Derivatives Product Trading Business Approval Cancellation (203)"
+  end
+  if value == "204" then
+    return "Trading Halt Reason Code: Less Than 500 Billion Won Of Equity Capital (204)"
+  end
+  if value == "205" then
+    return "Trading Halt Reason Code: Credit Rating Is Less Than Investment Qualified Level (205)"
+  end
+  if value == "206" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Lack Of Financial Conditions Such As Net Capital Ratio Etn (206)"
+  end
+  if value == "207" then
+    return "Trading Halt Reason Code: Calculation Of Base Index Isnt Allowed Or Calculation Base Is Changed (207)"
+  end
+  if value == "210" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Business Activity Stop Elw Etn (210)"
+  end
+  if value == "211" then
+    return "Trading Halt Reason Code: Investment Warning And Risk (211)"
+  end
+  if value == "212" then
+    return "Trading Halt Reason Code: Occurrence Of Early Closing (212)"
+  end
+  if value == "301" then
+    return "Trading Halt Reason Code: Investment Warning And Risk Rise Of Stock Price After Designating An Risky Issue To Invest (301)"
+  end
+  if value == "302" then
+    return "Trading Halt Reason Code: Investment Precaution Issue (302)"
+  end
+  if value == "303" then
+    return "Trading Halt Reason Code: Consolidation Or Split Up Of Etn Stocks (303)"
+  end
+  if value == "304" then
+    return "Trading Halt Reason Code: Early Redemption Of Etn (304)"
+  end
+  if value == "401" then
+    return "Trading Halt Reason Code: Financial Reports Have Not Submitted (401)"
+  end
+  if value == "402" then
+    return "Trading Halt Reason Code: Inappropriate Or Refusal To Audit Opinion (402)"
+  end
+  if value == "403" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Reason To Break Up By Act Of Law New Securities (403)"
+  end
+  if value == "404" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Dishonor And Suspension Of Bank Transaction New Securities (404)"
+  end
+  if value == "405" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Business Activity Stop New Securities (405)"
+  end
+  if value == "406" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Or Bankruptcy Petition (406)"
+  end
+  if value == "407" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation All Capital Impaired New Securities (407)"
+  end
+  if value == "408" then
+    return "Trading Halt Reason Code: Disqualification From Issue Corporation Other Public Benefit And Protection Of Investors New Securities (408)"
+  end
+  if value == "409" then
+    return "Trading Halt Reason Code: Restriction On Securities Transfer (409)"
+  end
+  if value == "410" then
+    return "Trading Halt Reason Code: Early Redemption Of Securities (410)"
+  end
+  if value == "411" then
+    return "Trading Halt Reason Code: Absence Of The Designated Counsellor (411)"
+  end
+  if value == "412" then
+    return "Trading Halt Reason Code: Termination Of Trust Contract (412)"
+  end
+  if value == "413" then
+    return "Trading Halt Reason Code: Failure Of Asset Protection From Bankruptcy (413)"
+  end
+  if value == "414" then
+    return "Trading Halt Reason Code: Shortage Of Listed Number Of Securities (414)"
+  end
+  if value == "415" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Securities Dispersion (415)"
+  end
+  if value == "416" then
+    return "Trading Halt Reason Code: Request For Explanation Disclosure (416)"
+  end
+  if value == "417" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration (417)"
+  end
+  if value == "418" then
+    return "Trading Halt Reason Code: New Securities Other Public Benefit And Protection Of Investors (418)"
+  end
+  if value == "419" then
+    return "Trading Halt Reason Code: Occurrence Of Delisting Reason (419)"
+  end
+  if value == "420" then
+    return "Trading Halt Reason Code: Other Public Interest Investor Protection And Market Manangement (420)"
+  end
+  if value == "421" then
+    return "Trading Halt Reason Code: Significant Premium Discount (421)"
+  end
+  if value == "422" then
+    return "Trading Halt Reason Code: Investor Protection And Market Stability Required Due To Sudden Market Changes (422)"
+  end
+  if value == "423" then
+    return "Trading Halt Reason Code: Trading Volume Spike (423)"
+  end
+  if value == "424" then
+    return "Trading Halt Reason Code: Investment Caution Stock (424)"
+  end
+  if value == "601" then
+    return "Trading Halt Reason Code: Regarding News Report Or Rumor (601)"
+  end
+  if value == "602" then
+    return "Trading Halt Reason Code: Concerns Regarding Unfairness On Trade (602)"
+  end
+  if value == "609" then
+    return "Trading Halt Reason Code: Extraordinary Quotes Occur (609)"
+  end
+  if value == "610" then
+    return "Trading Halt Reason Code: Designation Of An Unfaithful Disclosure Company (610)"
+  end
+  if value == "611" then
+    return "Trading Halt Reason Code: Change Or Cancellation Of Electronic Registration Such As Reverse Stock Split Stock Split Etc 611 (611)"
+  end
+  if value == "612" then
+    return "Trading Halt Reason Code: Application For Restoration Procedure Issued Elw Included (612)"
+  end
+  if value == "613" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Designate Administration Issue (613)"
+  end
+  if value == "614" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Delist (614)"
+  end
+  if value == "615" then
+    return "Trading Halt Reason Code: No Submitted Regular Report (615)"
+  end
+  if value == "616" then
+    return "Trading Halt Reason Code: Investor Protection (616)"
+  end
+  if value == "622" then
+    return "Trading Halt Reason Code: Backdoor Listing Y N And Confirmationof The Requisites (622)"
+  end
+  if value == "623" then
+    return "Trading Halt Reason Code: Violation Of Declaration Period Of Inquiry Disclosure 623 (623)"
+  end
+  if value == "624" then
+    return "Trading Halt Reason Code: Investment Warning And Danger Rise Of Stock Price After Designating An Risky Issue To Invest (624)"
+  end
+  if value == "625" then
+    return "Trading Halt Reason Code: Target Of Comprehensive Review Of Listing Eligibility (625)"
+  end
+  if value == "626" then
+    return "Trading Halt Reason Code: Application For Bankruptcy (626)"
+  end
+  if value == "627" then
+    return "Trading Halt Reason Code: Resolution Of Investment Company For Open Type Business (627)"
+  end
+  if value == "628" then
+    return "Trading Halt Reason Code: Expiration Of Pre Emptive Right (628)"
+  end
+  if value == "630" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Required 630 (630)"
+  end
+  if value == "631" then
+    return "Trading Halt Reason Code: Spac Merger Listing Eligibility Examination Is Not Required 631 (631)"
+  end
+  if value == "632" then
+    return "Trading Halt Reason Code: Application For Voluntary Delisting (632)"
+  end
+  if value == "633" then
+    return "Trading Halt Reason Code: Other Market Control 633 (633)"
+  end
+  if value == "634" then
+    return "Trading Halt Reason Code: Lack Of Requisites For Trading Quantity Capital Reduction Consolidation At Par Value Etc (634)"
+  end
+  if value == "651" then
+    return "Trading Halt Reason Code: Bank Administration (651)"
+  end
+  if value == "652" then
+    return "Trading Halt Reason Code: Merger (652)"
+  end
+  if value == "653" then
+    return "Trading Halt Reason Code: Split Ups (653)"
+  end
+  if value == "654" then
+    return "Trading Halt Reason Code: Business Transfer (654)"
+  end
+  if value == "655" then
+    return "Trading Halt Reason Code: Free Capital Increase (655)"
+  end
+  if value == "656" then
+    return "Trading Halt Reason Code: Capital Decrease (656)"
+  end
+  if value == "657" then
+    return "Trading Halt Reason Code: Profits Retirement (657)"
+  end
+  if value == "658" then
+    return "Trading Halt Reason Code: Stock Dividends (658)"
+  end
+  if value == "659" then
+    return "Trading Halt Reason Code: Stock Exchange Transfer (659)"
+  end
+  if value == "660" then
+    return "Trading Halt Reason Code: Others 660 (660)"
+  end
+  if value == "666" then
+    return "Trading Halt Reason Code: Collective Action Related To Securities (666)"
+  end
+  if value == "672" then
+    return "Trading Halt Reason Code: Violation Of Accounting Standard (672)"
+  end
+  if value == "673" then
+    return "Trading Halt Reason Code: Administrative Issue Designation Is Being Concerned (673)"
+  end
+  if value == "674" then
+    return "Trading Halt Reason Code: Contract For Sales Or Supply (674)"
+  end
+  if value == "675" then
+    return "Trading Halt Reason Code: Business Suspension For Critical Cause (675)"
+  end
+  if value == "680" then
+    return "Trading Halt Reason Code: Spac Merger Boards Decision 680 (680)"
+  end
+  if value == "681" then
+    return "Trading Halt Reason Code: Spac Merger Cancel Or Deny After It Is Decided 681 (681)"
+  end
+  if value == "682" then
+    return "Trading Halt Reason Code: Spac Merger Decision Of General Meeting Of Stockholders When Violations Are Found 682 (682)"
+  end
+  if value == "683" then
+    return "Trading Halt Reason Code: Designation Of Short Term Feverish Instrument 683 (683)"
+  end
+  if value == "684" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Designate Administration Issue For Class Share (684)"
+  end
+  if value == "685" then
+    return "Trading Halt Reason Code: Trouble With Individual Instrument 685 (685)"
+  end
+  if value == "686" then
+    return "Trading Halt Reason Code: Bdc Modified Audit Opinion (686)"
+  end
+  if value == "687" then
+    return "Trading Halt Reason Code: Bdc Occurrence Of A Delisting Event (687)"
+  end
+  if value == "701" then
+    return "Trading Halt Reason Code: Contract Termination Of The Designated Counselor (701)"
+  end
+  if value == "702" then
+    return "Trading Halt Reason Code: Occurrence Of Reason To Delist Konex Stock (702)"
+  end
+  if value == "703" then
+    return "Trading Halt Reason Code: Other Investor Protection (703)"
+  end
+  if value == "B10" then
+    return "Trading Halt Reason Code: Inquiry Disclosure Such As Rumor (B10)"
+  end
+  if value == "B11" then
+    return "Trading Halt Reason Code: No Submitted Business A Half Term Quarterly Report (B11)"
+  end
+  if value == "B21" then
+    return "Trading Halt Reason Code: Fail To Meet 0 Point 5 B Krw Of Capital (B21)"
+  end
+  if value == "B23" then
+    return "Trading Halt Reason Code: Audit Opinion Unfair Opinion Of Review (B23)"
+  end
+  if value == "B24" then
+    return "Trading Halt Reason Code: All Capital Impaired B 24 (B24)"
+  end
+  if value == "B25" then
+    return "Trading Halt Reason Code: Break Up (B25)"
+  end
+  if value == "B26" then
+    return "Trading Halt Reason Code: Dishonor Suspension Of Bank Transaction (B26)"
+  end
+  if value == "B27" then
+    return "Trading Halt Reason Code: Suspension Of Main Business (B27)"
+  end
+  if value == "B28" then
+    return "Trading Halt Reason Code: Disqualification Of The Investigation For Delisting Stock Rejection Of The Application Cancellation Of Decision On Commencement Disallowance Of Rehabilitation Plan And Decision On Abolition After The Application For Revival Procedure (B28)"
+  end
+  if value == "B29" then
+    return "Trading Halt Reason Code: False Entry Or Omission In The Examination Document For Listing (B29)"
+  end
+  if value == "B30" then
+    return "Trading Halt Reason Code: Material Breach Of Domestic Accounting Standard (B30)"
+  end
+  if value == "B31" then
+    return "Trading Halt Reason Code: Delisting For Making Other Public Benefit And Protection Of Investors (B31)"
+  end
+  if value == "B40" then
+    return "Trading Halt Reason Code: Designation Of Administrative Issue B 40 (B40)"
+  end
+  if value == "B41" then
+    return "Trading Halt Reason Code: Violation Of Declaration Period Of Inquiry Disclosure B 41 (B41)"
+  end
+  if value == "B60" then
+    return "Trading Halt Reason Code: Forgery Falsification Of Listed Securities (B60)"
+  end
+  if value == "B70" then
+    return "Trading Halt Reason Code: Regarding Commencement Of Restoration Procedure (B70)"
+  end
+  if value == "B71" then
+    return "Trading Halt Reason Code: Conversion Of Part Of Contingent Convertible Bond Into Stock Or Exemption Of Principal And Interest Payment Obligation (B71)"
+  end
+  if value == "B80" then
+    return "Trading Halt Reason Code: Dishonor Of Guarantee Organization Suspension Of Business (B80)"
+  end
+  if value == "B90" then
+    return "Trading Halt Reason Code: Others B 90 (B90)"
+  end
+  if value == "B91" then
+    return "Trading Halt Reason Code: Designation As Investment Precaution Bond (B91)"
+  end
+  if value == "B99" then
+    return "Trading Halt Reason Code: Arrival Of Maturity Date For Holiday (B99)"
+  end
+  if value == "R01" then
+    return "Trading Halt Reason Code: Partial Redemption (R01)"
+  end
+  if value == "R02" then
+    return "Trading Halt Reason Code: Redemption In Full (R02)"
+  end
+  if value == "R03" then
+    return "Trading Halt Reason Code: Delisting (R03)"
+  end
+  if value == "R04" then
+    return "Trading Halt Reason Code: Less Than Aa Of Rating (R04)"
+  end
+  if value == "R05" then
+    return "Trading Halt Reason Code: Exchange (R05)"
+  end
+  if value == "R06" then
+    return "Trading Halt Reason Code: Designation Of The Exchange (R06)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading Halt Reason Code: No Value"
+  end
+
+  return "Trading Halt Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt Reason Code
@@ -14729,6 +16895,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_reason_code.dissect = funct
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding))
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_reason_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trading Halt Reason Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.trading_halt_reason_code, range, value, display)
 
@@ -14745,20 +16916,43 @@ koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code = {}
 -- Size: Trading Halt Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.size = 1
 
--- Parse: Trading Halt Type Code
-koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.parse = TvbRange.string
-
 -- Display: Trading Halt Type Code
+koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.labels = {
+  ["1"] = "Trading Halt Type Code: Treasury Stock (1)",
+  ["2"] = "Trading Halt Type Code: Warrant (2)",
+  ["3"] = "Trading Halt Type Code: Right (3)",
+  ["4"] = "Trading Halt Type Code: Underlying Asset Elw (4)",
+  ["5"] = "Trading Halt Type Code: Issue Elw (5)",
+  ["6"] = "Trading Halt Type Code: Listed Company (6)",
+  ["7"] = "Trading Halt Type Code: Underlying Asset Applied Market (7)",
+  ["8"] = "Trading Halt Type Code: Index (8)",
+  ["9"] = "Trading Halt Type Code: Issue Etn (9)",
+  ["D"] = "Trading Halt Type Code: Issue (D)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.display = function(value)
-  return "Trading Halt Type Code: "..value
+  return koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.labels[value] or "Trading Halt Type Code: Unknown("..value..")"
 end
 
 -- Dissect: Trading Halt Type Code
 koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.size
   local range = buffer(offset, length)
-  local value = koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.parse(range, koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(koscom_mdcsrealtime_bonda_exture_v2_021.text_encoding)
+  end
+
   local display = koscom_mdcsrealtime_bonda_exture_v2_021.trading_halt_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trading Halt Type Code: No Value"
+  end
 
   tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.trading_halt_type_code, range, value, display)
 
@@ -14924,7 +17118,11 @@ koscom_mdcsrealtime_bonda_exture_v2_021.transmission_time_long.size = 9
 
 -- Display: Transmission Time Long
 koscom_mdcsrealtime_bonda_exture_v2_021.transmission_time_long.display = function(value)
-  return "Transmission Time Long: "..value
+  if #value < 9 then
+    return "Transmission Time Long: "..value
+  end
+
+  return "Transmission Time Long: "..value:sub(1, 2)..":"..value:sub(3, 4)..":"..value:sub(5, 6).."."..value:sub(7, 9)
 end
 
 -- Dissect: Transmission Time Long
@@ -20961,7 +23159,7 @@ end
 
 -- Dissect: Polling Data Message
 koscom_mdcsrealtime_bonda_exture_v2_021.polling_data_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_koscom_mdcsrealtime_bonda_exture_v2_021.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_bonda_exture_v2_021.polling_data_message.fields(buffer, offset, packet, parent)

@@ -682,6 +682,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_2.price.display = function(value, buffer, o
     return "Price: No Value"
   end
 
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 4 then
+    return "Price: "..text.." (expected 4 places)"
+  end
+
   return "Price: "..text
 end
 
@@ -2138,7 +2145,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_2.login_accepted_packet.fields = function(b
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_ntxequities_drop_asciidrop_v2_2.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_ntxequities_drop_asciidrop_v2_2.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   return index
@@ -2489,7 +2496,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_2.login_request_packet.fields = function(bu
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_ntxequities_drop_asciidrop_v2_2.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_ntxequities_drop_asciidrop_v2_2.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

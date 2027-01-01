@@ -1718,7 +1718,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_13.packet_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Market Day Identifier: 9 Byte Ascii String
+  -- Market Day Identifier: 9 Byte Unsigned Ascii String
   index, market_day_identifier = imperative_intelligentcross_depthofbook_aspen_v1_13.market_day_identifier.dissect(buffer, index, packet, parent)
 
   -- Feed Identifier: 1 Byte Ascii String

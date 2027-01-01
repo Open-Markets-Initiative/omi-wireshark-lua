@@ -38,12 +38,12 @@ local asx_asxderivatives_t24_itch_v1_13 = {}
 -- Asx AsxDerivatives T24 Itch 1.13 Fields
 omi_asx_asxderivatives_t24_itch_v1_13.fields.activated = ProtoField.new("Activated", "asx.asxderivatives.t24.itch.v1.13.activated", ftypes.STRING, nil, nil, nil, "For single session options only, “Y” indicates strike is active or is activated, “N” indicates strike is inactive or is deactivated.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.all_fields = ProtoField.new("All Fields", "asx.asxderivatives.t24.itch.v1.13.allfields", ftypes.UINT8, nil, base.DEC, 0xC0)
-omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_lower_price = ProtoField.new("Aot Lower Price", "asx.asxderivatives.t24.itch.v1.13.aotlowerprice", ftypes.DOUBLE, nil, nil, nil, "Lower range of the AOT.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_price = ProtoField.new("Aot Price", "asx.asxderivatives.t24.itch.v1.13.aotprice", ftypes.DOUBLE, nil, nil, nil, "Anomalous Order Threshold price (AOT).")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_upper_price = ProtoField.new("Aot Upper Price", "asx.asxderivatives.t24.itch.v1.13.aotupperprice", ftypes.DOUBLE, nil, nil, nil, "Upper range of the AOT.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.best_ask_price = ProtoField.new("Best Ask Price", "asx.asxderivatives.t24.itch.v1.13.bestaskprice", ftypes.DOUBLE, nil, nil, nil, "Best Ask Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_lower_price = ProtoField.new("Aot Lower Price", "asx.asxderivatives.t24.itch.v1.13.aotlowerprice", ftypes.INT32, nil, nil, nil, "Lower range of the AOT.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_price = ProtoField.new("Aot Price", "asx.asxderivatives.t24.itch.v1.13.aotprice", ftypes.INT32, nil, nil, nil, "Anomalous Order Threshold price (AOT).")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_upper_price = ProtoField.new("Aot Upper Price", "asx.asxderivatives.t24.itch.v1.13.aotupperprice", ftypes.INT32, nil, nil, nil, "Upper range of the AOT.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.best_ask_price = ProtoField.new("Best Ask Price", "asx.asxderivatives.t24.itch.v1.13.bestaskprice", ftypes.INT32, nil, nil, nil, "Best Ask Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.best_ask_quantity = ProtoField.new("Best Ask Quantity", "asx.asxderivatives.t24.itch.v1.13.bestaskquantity", ftypes.UINT32, nil, nil, nil, "Best Ask Volume.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.best_bid_price = ProtoField.new("Best Bid Price", "asx.asxderivatives.t24.itch.v1.13.bestbidprice", ftypes.DOUBLE, nil, nil, nil, "Best Bid Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.best_bid_price = ProtoField.new("Best Bid Price", "asx.asxderivatives.t24.itch.v1.13.bestbidprice", ftypes.INT32, nil, nil, nil, "Best Bid Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.best_bid_quantity = ProtoField.new("Best Bid Quantity", "asx.asxderivatives.t24.itch.v1.13.bestbidquantity", ftypes.UINT32, nil, nil, nil, "Best Bid Volume.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.buyer = ProtoField.new("Buyer", "asx.asxderivatives.t24.itch.v1.13.buyer", ftypes.UINT32, nil, nil, nil, "Buyer Contract Number Field Element Identifier.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.buyer_order_number = ProtoField.new("Buyer Order Number", "asx.asxderivatives.t24.itch.v1.13.buyerordernumber", ftypes.UINT64, nil, nil, nil, "Buyer’s Reference number of order.")
@@ -52,15 +52,15 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.buying_order_number = ProtoField.ne
 omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_legs = ProtoField.new("Contract Legs", "asx.asxderivatives.t24.itch.v1.13.contractlegs", ftypes.STRING)
 omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_number = ProtoField.new("Contract Number", "asx.asxderivatives.t24.itch.v1.13.contractnumber", ftypes.UINT32, nil, nil, nil, "Contract Number Field Element Identifier")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_type = ProtoField.new("Contract Type", "asx.asxderivatives.t24.itch.v1.13.contracttype", ftypes.STRING, nil, nil, nil, "Indicates the type of contract.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.coupon_rate = ProtoField.new("Coupon Rate", "asx.asxderivatives.t24.itch.v1.13.couponrate", ftypes.UINT16, nil, nil, nil, "Implied 2 decimal value indicating the coupon rate for bonds, e.g. 1234=12.34%, Financial Type is “X” only")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.coupon_rate = ProtoField.new("Coupon Rate", "asx.asxderivatives.t24.itch.v1.13.couponrate", ftypes.DOUBLE, nil, nil, nil, "Implied 2 decimal value indicating the coupon rate for bonds, e.g. 1234=12.34%, Financial Type is “X” only")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.cumulative_volume = ProtoField.new("Cumulative Volume", "asx.asxderivatives.t24.itch.v1.13.cumulativevolume", ftypes.UINT32, nil, nil, nil, "Volume traded or cleared for the specified VOI trade date.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.currency = ProtoField.new("Currency", "asx.asxderivatives.t24.itch.v1.13.currency", ftypes.STRING, nil, nil, nil, "Currency of contract")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.custom_market_order_number = ProtoField.new("Custom Market Order Number", "asx.asxderivatives.t24.itch.v1.13.custommarketordernumber", ftypes.UINT64, nil, nil, nil, "Custom Market Order Reference number of order.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.custom_market_quantity_remaining = ProtoField.new("Custom Market Quantity Remaining", "asx.asxderivatives.t24.itch.v1.13.custommarketquantityremaining", ftypes.UINT32, nil, nil, nil, "Volume remaining on custom market order after matching. If zero, custom market order has traded out and should be deleted.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.equilibrium_price = ProtoField.new("Equilibrium Price", "asx.asxderivatives.t24.itch.v1.13.equilibriumprice", ftypes.DOUBLE, nil, nil, nil, "Price at which matching will occur.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_lower_price = ProtoField.new("Etr Lower Price", "asx.asxderivatives.t24.itch.v1.13.etrlowerprice", ftypes.DOUBLE, nil, nil, nil, "Lower range of the ETR.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_price = ProtoField.new("Etr Price", "asx.asxderivatives.t24.itch.v1.13.etrprice", ftypes.DOUBLE, nil, nil, nil, "Extreme Trade Range price (ETR); if zero, MIR is not enforced.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_upper_price = ProtoField.new("Etr Upper Price", "asx.asxderivatives.t24.itch.v1.13.etrupperprice", ftypes.DOUBLE, nil, nil, nil, "Upper range of the ETR.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.equilibrium_price = ProtoField.new("Equilibrium Price", "asx.asxderivatives.t24.itch.v1.13.equilibriumprice", ftypes.INT32, nil, nil, nil, "Price at which matching will occur.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_lower_price = ProtoField.new("Etr Lower Price", "asx.asxderivatives.t24.itch.v1.13.etrlowerprice", ftypes.INT32, nil, nil, nil, "Lower range of the ETR.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_price = ProtoField.new("Etr Price", "asx.asxderivatives.t24.itch.v1.13.etrprice", ftypes.INT32, nil, nil, nil, "Extreme Trade Range price (ETR); if zero, MIR is not enforced.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_upper_price = ProtoField.new("Etr Upper Price", "asx.asxderivatives.t24.itch.v1.13.etrupperprice", ftypes.INT32, nil, nil, nil, "Upper range of the ETR.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.event_code = ProtoField.new("Event Code", "asx.asxderivatives.t24.itch.v1.13.eventcode", ftypes.STRING, nil, nil, nil, "See System Event Code Explanation below")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.exchange = ProtoField.new("Exchange", "asx.asxderivatives.t24.itch.v1.13.exchange", ftypes.STRING, nil, nil, nil, "Denotes the exchange identifier of the contract")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.executed_quantity = ProtoField.new("Executed Quantity", "asx.asxderivatives.t24.itch.v1.13.executedquantity", ftypes.UINT32, nil, nil, nil, "Volume traded.")
@@ -68,17 +68,17 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.expiry_month = ProtoField.new("Expi
 omi_asx_asxderivatives_t24_itch_v1_13.fields.expiry_year = ProtoField.new("Expiry Year", "asx.asxderivatives.t24.itch.v1.13.expiryyear", ftypes.UINT16, nil, nil, nil, "Year of expiry (YYYY) for Contract Type “F”, zero otherwise")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.financial_type = ProtoField.new("Financial Type", "asx.asxderivatives.t24.itch.v1.13.financialtype", ftypes.STRING, nil, nil, nil, "Indicates the how to valuate a contract.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.first_leg_contract_number = ProtoField.new("First Leg Contract Number", "asx.asxderivatives.t24.itch.v1.13.firstlegcontractnumber", ftypes.UINT32, nil, nil, nil, "Underlying Contract Number Field Element Identifier of the first contract leg.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.highest_trade = ProtoField.new("Highest Trade", "asx.asxderivatives.t24.itch.v1.13.highesttrade", ftypes.DOUBLE, nil, nil, nil, "Highest Traded Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.highest_trade = ProtoField.new("Highest Trade", "asx.asxderivatives.t24.itch.v1.13.highesttrade", ftypes.INT32, nil, nil, nil, "Highest Traded Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.highest_traded_price = ProtoField.new("Highest Traded Price", "asx.asxderivatives.t24.itch.v1.13.highesttradedprice", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Has Highest Traded Price Changed")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.instrument = ProtoField.new("Instrument", "asx.asxderivatives.t24.itch.v1.13.instrument", ftypes.STRING, nil, nil, nil, "Denotes the instrument identifier of the contract")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.last_trade = ProtoField.new("Last Trade", "asx.asxderivatives.t24.itch.v1.13.lasttrade", ftypes.DOUBLE, nil, nil, nil, "Last Traded Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.last_trade = ProtoField.new("Last Trade", "asx.asxderivatives.t24.itch.v1.13.lasttrade", ftypes.INT32, nil, nil, nil, "Last Traded Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.last_traded_price = ProtoField.new("Last Traded Price", "asx.asxderivatives.t24.itch.v1.13.lasttradedprice", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Has Last Traded Price Changed")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.last_traded_volume = ProtoField.new("Last Traded Volume", "asx.asxderivatives.t24.itch.v1.13.lasttradedvolume", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
 omi_asx_asxderivatives_t24_itch_v1_13.fields.last_trading_date = ProtoField.new("Last Trading Date", "asx.asxderivatives.t24.itch.v1.13.lasttradingdate", ftypes.UINT32, nil, nil, nil, "Last Trading Date and Time. Applicable to Contract Types “F” only, zero otherwise. Note where the time is defined, it is local time AEST or ADST depending if the expiry date is during AEST or ADST.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.last_volume = ProtoField.new("Last Volume", "asx.asxderivatives.t24.itch.v1.13.lastvolume", ftypes.UINT32, nil, nil, nil, "Last Traded Volume.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.legs = ProtoField.new("Legs", "asx.asxderivatives.t24.itch.v1.13.legs", ftypes.UINT8, nil, nil, nil, "Number of legs.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.lot_size_or_face_value = ProtoField.new("Lot Size Or Face Value", "asx.asxderivatives.t24.itch.v1.13.lotsizeorfacevalue", ftypes.UINT32, nil, nil, nil, "Size of each lot or face value of each lot")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.lowest_trade = ProtoField.new("Lowest Trade", "asx.asxderivatives.t24.itch.v1.13.lowesttrade", ftypes.DOUBLE, nil, nil, nil, "Lowest Traded Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.lowest_trade = ProtoField.new("Lowest Trade", "asx.asxderivatives.t24.itch.v1.13.lowesttrade", ftypes.INT32, nil, nil, nil, "Lowest Traded Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.lowest_traded_price = ProtoField.new("Lowest Traded Price", "asx.asxderivatives.t24.itch.v1.13.lowesttradedprice", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Has Lowest Traded Price Changed")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.market_updates = ProtoField.new("Market Updates", "asx.asxderivatives.t24.itch.v1.13.marketupdates", ftypes.STRING, nil, nil, nil, "Bitwise flags indicating which fields have been adjusted")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.match_number = ProtoField.new("Match Number", "asx.asxderivatives.t24.itch.v1.13.matchnumber", ftypes.UINT32, nil, nil, nil, "Deal Number.")
@@ -88,19 +88,19 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.message_length = ProtoField.new("Me
 omi_asx_asxderivatives_t24_itch_v1_13.fields.message_type = ProtoField.new("Message Type", "asx.asxderivatives.t24.itch.v1.13.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.nanoseconds = ProtoField.new("Nanoseconds", "asx.asxderivatives.t24.itch.v1.13.nanoseconds", ftypes.UINT32, nil, nil, nil, "Nanoseconds portion of the timestamp.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.open_interest = ProtoField.new("Open Interest", "asx.asxderivatives.t24.itch.v1.13.openinterest", ftypes.UINT32, nil, nil, nil, "Number of open contracts at end of day for the specified VOI trade date.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.opening_trade = ProtoField.new("Opening Trade", "asx.asxderivatives.t24.itch.v1.13.openingtrade", ftypes.DOUBLE, nil, nil, nil, "Opening Traded Price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.opening_trade = ProtoField.new("Opening Trade", "asx.asxderivatives.t24.itch.v1.13.openingtrade", ftypes.INT32, nil, nil, nil, "Opening Traded Price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.opening_trade_price = ProtoField.new("Opening Trade Price", "asx.asxderivatives.t24.itch.v1.13.openingtradeprice", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Has Opening Trade Price Changed")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.option_type = ProtoField.new("Option Type", "asx.asxderivatives.t24.itch.v1.13.optiontype", ftypes.STRING, nil, nil, nil, "Indicates the type of option “P” – Put Option or “C” – Call Option.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.order_book_priority = ProtoField.new("Order Book Priority", "asx.asxderivatives.t24.itch.v1.13.orderbookpriority", ftypes.UINT32, nil, nil, nil, "Time priority within the order book.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.order_number = ProtoField.new("Order Number", "asx.asxderivatives.t24.itch.v1.13.ordernumber", ftypes.UINT64, nil, nil, nil, "Order number assigned by Matching Engine.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.payments_per_year = ProtoField.new("Payments Per Year", "asx.asxderivatives.t24.itch.v1.13.paymentsperyear", ftypes.UINT8, nil, nil, nil, "Number payments per year for bonds, Financial Type is “X” only")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.price = ProtoField.new("Price", "asx.asxderivatives.t24.itch.v1.13.price", ftypes.DOUBLE, nil, nil, nil, "Price of the order.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.price = ProtoField.new("Price", "asx.asxderivatives.t24.itch.v1.13.price", ftypes.INT32, nil, nil, nil, "Price of the order.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.price_decimal_position = ProtoField.new("Price Decimal Position", "asx.asxderivatives.t24.itch.v1.13.pricedecimalposition", ftypes.UINT8, nil, nil, nil, "Position of the decimal point in the price")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.price_fractional_denominator = ProtoField.new("Price Fractional Denominator", "asx.asxderivatives.t24.itch.v1.13.pricefractionaldenominator", ftypes.UINT32, nil, nil, nil, "Denominator of the fractional part")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.price_minimum_tick = ProtoField.new("Price Minimum Tick", "asx.asxderivatives.t24.itch.v1.13.priceminimumtick", ftypes.UINT16, nil, nil, nil, "Minimum tick size")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.primary_ratio = ProtoField.new("Primary Ratio", "asx.asxderivatives.t24.itch.v1.13.primaryratio", ftypes.UINT8, nil, nil, nil, "Ratio of the first contract leg.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.printable = ProtoField.new("Printable", "asx.asxderivatives.t24.itch.v1.13.printable", ftypes.STRING, nil, nil, nil, "Indicates if the execution should be reflected on time and sale displays: “N” = non-printable or “Y” = printable.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.prior_day_settlement = ProtoField.new("Prior Day Settlement", "asx.asxderivatives.t24.itch.v1.13.priordaysettlement", ftypes.DOUBLE, nil, nil, nil, "Prior Day Settlement price")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.prior_day_settlement = ProtoField.new("Prior Day Settlement", "asx.asxderivatives.t24.itch.v1.13.priordaysettlement", ftypes.INT32, nil, nil, nil, "Prior Day Settlement price")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.protocol_version = ProtoField.new("Protocol Version", "asx.asxderivatives.t24.itch.v1.13.protocolversion", ftypes.STRING, nil, nil, nil, "T24 identifies the ASX Trade24 Trading System")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.quantity = ProtoField.new("Quantity", "asx.asxderivatives.t24.itch.v1.13.quantity", ftypes.UINT32, nil, nil, nil, "Number of lots added to the book (all volume is visible).")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.quantity_remaining = ProtoField.new("Quantity Remaining", "asx.asxderivatives.t24.itch.v1.13.quantityremaining", ftypes.UINT32, nil, nil, nil, "Volume remaining on Order after matching, if 0, order has traded out and should be deleted.")
@@ -116,13 +116,13 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.sequence_number = ProtoField.new("S
 omi_asx_asxderivatives_t24_itch_v1_13.fields.session = ProtoField.new("Session", "asx.asxderivatives.t24.itch.v1.13.session", ftypes.STRING)
 omi_asx_asxderivatives_t24_itch_v1_13.fields.session_week = ProtoField.new("Session Week", "asx.asxderivatives.t24.itch.v1.13.sessionweek", ftypes.STRING, nil, nil, nil, "WW is the week of the year (week of 1st of January is week 1)")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.session_year = ProtoField.new("Session Year", "asx.asxderivatives.t24.itch.v1.13.sessionyear", ftypes.STRING, nil, nil, nil, "Year in format YY")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.settlement_price = ProtoField.new("Settlement Price", "asx.asxderivatives.t24.itch.v1.13.settlementprice", ftypes.DOUBLE, nil, nil, nil, "Settlement Price as indicated by Settlement Type.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.settlement_price = ProtoField.new("Settlement Price", "asx.asxderivatives.t24.itch.v1.13.settlementprice", ftypes.INT32, nil, nil, nil, "Settlement Price as indicated by Settlement Type.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.settlement_type = ProtoField.new("Settlement Type", "asx.asxderivatives.t24.itch.v1.13.settlementtype", ftypes.STRING, nil, nil, nil, "Settlement Type.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.side = ProtoField.new("Side", "asx.asxderivatives.t24.itch.v1.13.side", ftypes.STRING, nil, nil, nil, "Type of order: “B” – Buy Order, “S” – Sell Order.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.side_of_buyer = ProtoField.new("Side Of Buyer", "asx.asxderivatives.t24.itch.v1.13.sideofbuyer", ftypes.STRING, nil, nil, nil, "Side of order: “B” – Buy Order, “S” – Sell Order.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.side_of_seller = ProtoField.new("Side Of Seller", "asx.asxderivatives.t24.itch.v1.13.sideofseller", ftypes.STRING, nil, nil, nil, "Side of order: “B” – Buy Order, “S” – Sell Order.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.source_id = ProtoField.new("Source Id", "asx.asxderivatives.t24.itch.v1.13.sourceid", ftypes.STRING, nil, nil, nil, "Indicates source of message.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.spread_trade_price = ProtoField.new("Spread Trade Price", "asx.asxderivatives.t24.itch.v1.13.spreadtradeprice", ftypes.DOUBLE, nil, nil, nil, "If a spread-to-spread trade, this will be set to the spread price.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.spread_trade_price = ProtoField.new("Spread Trade Price", "asx.asxderivatives.t24.itch.v1.13.spreadtradeprice", ftypes.INT32, nil, nil, nil, "If a spread-to-spread trade, this will be set to the spread price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.strike = ProtoField.new("Strike", "asx.asxderivatives.t24.itch.v1.13.strike", ftypes.UINT32, nil, nil, nil, "Strike price of contract.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.strike_price_decimal_position = ProtoField.new("Strike Price Decimal Position", "asx.asxderivatives.t24.itch.v1.13.strikepricedecimalposition", ftypes.UINT8, nil, nil, nil, "Position of the decimal point in the price.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.strike_price_fractional_denominator = ProtoField.new("Strike Price Fractional Denominator", "asx.asxderivatives.t24.itch.v1.13.strikepricefractionaldenominator", ftypes.UINT32, nil, nil, nil, "Denominator of the fractional part.")
@@ -132,7 +132,7 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.total_traded_volume = ProtoField.ne
 omi_asx_asxderivatives_t24_itch_v1_13.fields.total_traded_volume_and_total_trades = ProtoField.new("Total Traded Volume and Total Trades", "asx.asxderivatives.t24.itch.v1.13.totaltradedvolumeandtotaltrades", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Has Total Traded Volume and Total Trades Changed")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.total_trades = ProtoField.new("Total Trades", "asx.asxderivatives.t24.itch.v1.13.totaltrades", ftypes.UINT32, nil, nil, nil, "Total Number of Trades.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_date = ProtoField.new("Trade Date", "asx.asxderivatives.t24.itch.v1.13.tradedate", ftypes.UINT16, nil, nil, nil, "Trade Date of event as applicable, if Event Code is “P” or “R”, applies to all active trade dates.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_price = ProtoField.new("Trade Price", "asx.asxderivatives.t24.itch.v1.13.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Price of Trade.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_price = ProtoField.new("Trade Price", "asx.asxderivatives.t24.itch.v1.13.tradeprice", ftypes.INT32, nil, nil, nil, "Price of Trade.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_side_of_leg = ProtoField.new("Trade Side Of Leg", "asx.asxderivatives.t24.itch.v1.13.tradesideofleg", ftypes.STRING, nil, nil, nil, "‘B’ – Order Leg is Buyer, ‘S’ – Order Leg is Seller.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_side_of_non_custom_order = ProtoField.new("Trade Side Of Non Custom Order", "asx.asxderivatives.t24.itch.v1.13.tradesideofnoncustomorder", ftypes.STRING, nil, nil, nil, "Side of non-custom order: “B” – is the Buyer, “S” – is the Seller.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_type = ProtoField.new("Trade Type", "asx.asxderivatives.t24.itch.v1.13.tradetype", ftypes.STRING, nil, nil, nil, "Trade Type Explanation.")
@@ -141,7 +141,7 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.trading_service = ProtoField.new("T
 omi_asx_asxderivatives_t24_itch_v1_13.fields.trading_status = ProtoField.new("Trading Status", "asx.asxderivatives.t24.itch.v1.13.tradingstatus", ftypes.STRING, nil, nil, nil, "Indicates the current session state for the contract.")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.underlying_contract_number = ProtoField.new("Underlying Contract Number", "asx.asxderivatives.t24.itch.v1.13.underlyingcontractnumber", ftypes.UINT32, nil, nil, nil, "Underlying Future Contract Number (zero if Contract Type “E”).")
 omi_asx_asxderivatives_t24_itch_v1_13.fields.voi_trade_date = ProtoField.new("Voi Trade Date", "asx.asxderivatives.t24.itch.v1.13.voitradedate", ftypes.UINT16, nil, nil, nil, "Trade date to which the VOI information applies.")
-omi_asx_asxderivatives_t24_itch_v1_13.fields.volatility = ProtoField.new("Volatility", "asx.asxderivatives.t24.itch.v1.13.volatility", ftypes.UINT32, nil, nil, nil, "Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.")
+omi_asx_asxderivatives_t24_itch_v1_13.fields.volatility = ProtoField.new("Volatility", "asx.asxderivatives.t24.itch.v1.13.volatility", ftypes.DOUBLE, nil, nil, nil, "Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.")
 
 -- Asx AsxDerivatives T24 Itch 1.13 Framing
 omi_asx_asxderivatives_t24_itch_v1_13.fields.message = ProtoField.new("Message", "asx.asxderivatives.t24.itch.v1.13.message", ftypes.STRING, nil, nil, nil, "Mold Udp64 Message")
@@ -190,6 +190,25 @@ omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_legs_index = ProtoField.ne
 omi_asx_asxderivatives_t24_itch_v1_13.fields.message_index = ProtoField.new("Message Index", "asx.asxderivatives.t24.itch.v1.13.messageindex", ftypes.UINT16)
 omi_asx_asxderivatives_t24_itch_v1_13.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "asx.asxderivatives.t24.itch.v1.13.messagesequencenumber", ftypes.UINT64)
 omi_asx_asxderivatives_t24_itch_v1_13.fields.timestamp = ProtoField.new("Timestamp", "asx.asxderivatives.t24.itch.v1.13.timestamp", ftypes.UINT64)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_lower_price = ProtoField.new("Scaled Aot Lower Price", "asx.asxderivatives.t24.itch.v1.13.scaledaotlowerprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_price = ProtoField.new("Scaled Aot Price", "asx.asxderivatives.t24.itch.v1.13.scaledaotprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_upper_price = ProtoField.new("Scaled Aot Upper Price", "asx.asxderivatives.t24.itch.v1.13.scaledaotupperprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_best_ask_price = ProtoField.new("Scaled Best Ask Price", "asx.asxderivatives.t24.itch.v1.13.scaledbestaskprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_best_bid_price = ProtoField.new("Scaled Best Bid Price", "asx.asxderivatives.t24.itch.v1.13.scaledbestbidprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_equilibrium_price = ProtoField.new("Scaled Equilibrium Price", "asx.asxderivatives.t24.itch.v1.13.scaledequilibriumprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_lower_price = ProtoField.new("Scaled Etr Lower Price", "asx.asxderivatives.t24.itch.v1.13.scaledetrlowerprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_price = ProtoField.new("Scaled Etr Price", "asx.asxderivatives.t24.itch.v1.13.scaledetrprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_upper_price = ProtoField.new("Scaled Etr Upper Price", "asx.asxderivatives.t24.itch.v1.13.scaledetrupperprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_highest_trade = ProtoField.new("Scaled Highest Trade", "asx.asxderivatives.t24.itch.v1.13.scaledhighesttrade", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_last_trade = ProtoField.new("Scaled Last Trade", "asx.asxderivatives.t24.itch.v1.13.scaledlasttrade", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_lowest_trade = ProtoField.new("Scaled Lowest Trade", "asx.asxderivatives.t24.itch.v1.13.scaledlowesttrade", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_opening_trade = ProtoField.new("Scaled Opening Trade", "asx.asxderivatives.t24.itch.v1.13.scaledopeningtrade", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_price = ProtoField.new("Scaled Price", "asx.asxderivatives.t24.itch.v1.13.scaledprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_prior_day_settlement = ProtoField.new("Scaled Prior Day Settlement", "asx.asxderivatives.t24.itch.v1.13.scaledpriordaysettlement", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_settlement_price = ProtoField.new("Scaled Settlement Price", "asx.asxderivatives.t24.itch.v1.13.scaledsettlementprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_spread_trade_price = ProtoField.new("Scaled Spread Trade Price", "asx.asxderivatives.t24.itch.v1.13.scaledspreadtradeprice", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_strike = ProtoField.new("Scaled Strike", "asx.asxderivatives.t24.itch.v1.13.scaledstrike", ftypes.DOUBLE)
+omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_trade_price = ProtoField.new("Scaled Trade Price", "asx.asxderivatives.t24.itch.v1.13.scaledtradeprice", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
 -- Asx AsxDerivatives T24 Itch 1.13 Formatting
@@ -205,6 +224,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 asx_asxderivatives_t24_itch_v1_13.timestamp_format = 3
 
+-- Scaled Prior Day Settlement format (true = decimal-scaled, false = raw mantissa)
+asx_asxderivatives_t24_itch_v1_13.format_decimals = true
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -213,6 +235,7 @@ asx_asxderivatives_t24_itch_v1_13.timestamp_format = 3
 local show = {}
 
 -- Asx AsxDerivatives T24 Itch 1.13 Element Dissection Options
+show.records = true
 show.application_messages = true
 show.structs = true
 show.headers = true
@@ -220,11 +243,13 @@ show.indexes = true
 show.sequences = true
 
 -- Register Asx AsxDerivatives T24 Itch 1.13 Show Options
+omi_asx_asxderivatives_t24_itch_v1_13.prefs.resolve_records = Pref.bool("Store Records", show.records, "Cache records and resolve cross-packet lookups")
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+omi_asx_asxderivatives_t24_itch_v1_13.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_asx_asxderivatives_t24_itch_v1_13.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -232,6 +257,9 @@ omi_asx_asxderivatives_t24_itch_v1_13.prefs.timestamp_format = Pref.enum("Timest
 function omi_asx_asxderivatives_t24_itch_v1_13.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_asx_asxderivatives_t24_itch_v1_13.prefs.resolve_records then
+    show.records = omi_asx_asxderivatives_t24_itch_v1_13.prefs.resolve_records
+  end
   if show.application_messages ~= omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_application_messages then
     show.application_messages = omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_application_messages
   end
@@ -246,6 +274,9 @@ function omi_asx_asxderivatives_t24_itch_v1_13.prefs_changed()
   end
   if show.sequences ~= omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_sequences then
     show.sequences = omi_asx_asxderivatives_t24_itch_v1_13.prefs.show_sequences
+  end
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals ~= omi_asx_asxderivatives_t24_itch_v1_13.prefs.format_decimals then
+    asx_asxderivatives_t24_itch_v1_13.format_decimals = omi_asx_asxderivatives_t24_itch_v1_13.prefs.format_decimals
   end
   if asx_asxderivatives_t24_itch_v1_13.timestamp_format ~= omi_asx_asxderivatives_t24_itch_v1_13.prefs.timestamp_format then
     asx_asxderivatives_t24_itch_v1_13.timestamp_format = omi_asx_asxderivatives_t24_itch_v1_13.prefs.timestamp_format
@@ -285,7 +316,7 @@ asx_asxderivatives_t24_itch_v1_13.conversation.data = function(packet)
   local key = asx_asxderivatives_t24_itch_v1_13.conversation.key(packet)
   local data = asx_asxderivatives_t24_itch_v1_13.conversation.flows[key]
   if data == nil then
-    data = { second = { last = nil, frames = {} } }
+    data = { second = { last = nil, frames = {} }, future_symbol_directory_message = {} }
     asx_asxderivatives_t24_itch_v1_13.conversation.flows[key] = data
   end
   return data
@@ -365,17 +396,11 @@ asx_asxderivatives_t24_itch_v1_13.aot_lower_price.display = function(value)
   return "Aot Lower Price: "..value
 end
 
--- Translate: Aot Lower Price
-asx_asxderivatives_t24_itch_v1_13.aot_lower_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Aot Lower Price
 asx_asxderivatives_t24_itch_v1_13.aot_lower_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_lower_price, range, value, display)
@@ -399,17 +424,11 @@ asx_asxderivatives_t24_itch_v1_13.aot_price.display = function(value)
   return "Aot Price: "..value
 end
 
--- Translate: Aot Price
-asx_asxderivatives_t24_itch_v1_13.aot_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Aot Price
 asx_asxderivatives_t24_itch_v1_13.aot_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.aot_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.aot_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.aot_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.aot_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.aot_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_price, range, value, display)
@@ -433,17 +452,11 @@ asx_asxderivatives_t24_itch_v1_13.aot_upper_price.display = function(value)
   return "Aot Upper Price: "..value
 end
 
--- Translate: Aot Upper Price
-asx_asxderivatives_t24_itch_v1_13.aot_upper_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Aot Upper Price
 asx_asxderivatives_t24_itch_v1_13.aot_upper_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_upper_price, range, value, display)
@@ -467,17 +480,11 @@ asx_asxderivatives_t24_itch_v1_13.best_ask_price.display = function(value)
   return "Best Ask Price: "..value
 end
 
--- Translate: Best Ask Price
-asx_asxderivatives_t24_itch_v1_13.best_ask_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Best Ask Price
 asx_asxderivatives_t24_itch_v1_13.best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.best_ask_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.best_ask_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.best_ask_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.best_ask_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.best_ask_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.best_ask_price, range, value, display)
@@ -529,17 +536,11 @@ asx_asxderivatives_t24_itch_v1_13.best_bid_price.display = function(value)
   return "Best Bid Price: "..value
 end
 
--- Translate: Best Bid Price
-asx_asxderivatives_t24_itch_v1_13.best_bid_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Best Bid Price
 asx_asxderivatives_t24_itch_v1_13.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.best_bid_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.best_bid_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.best_bid_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.best_bid_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.best_bid_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.best_bid_price, range, value, display)
@@ -699,6 +700,43 @@ asx_asxderivatives_t24_itch_v1_13.contract_number.size = 4
 -- Parse: Contract Number
 asx_asxderivatives_t24_itch_v1_13.contract_number.parse = TvbRange.uint
 
+-- Lookup: Contract Number
+asx_asxderivatives_t24_itch_v1_13.contract_number.lookup = function(buffer, offset, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.contract_number.size
+  local range = buffer(offset, length)
+  local value = asx_asxderivatives_t24_itch_v1_13.contract_number.parse(range)
+  local display = asx_asxderivatives_t24_itch_v1_13.contract_number.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current = nil
+    tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_number, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Future Symbol Directory Message record
+  local record = asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current = record
+
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.contract_number, range, value, display)
+
+  if record ~= nil then
+    if record.price_decimal_position ~= nil then
+      local entry_price_decimal_position = tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.price_decimal_position, record.price_decimal_position)
+      tree.set_generated(entry_price_decimal_position)
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Contract Number
 asx_asxderivatives_t24_itch_v1_13.contract_number.display = function(value)
   return "Contract Number: "..value
@@ -771,11 +809,17 @@ asx_asxderivatives_t24_itch_v1_13.coupon_rate.display = function(value)
   return "Coupon Rate: "..value
 end
 
+-- Translate: Coupon Rate
+asx_asxderivatives_t24_itch_v1_13.coupon_rate.translate = function(raw)
+  return raw/100
+end
+
 -- Dissect: Coupon Rate
 asx_asxderivatives_t24_itch_v1_13.coupon_rate.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.coupon_rate.size
   local range = buffer(offset, length)
-  local value = asx_asxderivatives_t24_itch_v1_13.coupon_rate.parse(range)
+  local raw = asx_asxderivatives_t24_itch_v1_13.coupon_rate.parse(range)
+  local value = asx_asxderivatives_t24_itch_v1_13.coupon_rate.translate(raw)
   local display = asx_asxderivatives_t24_itch_v1_13.coupon_rate.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.coupon_rate, range, value, display)
@@ -909,17 +953,11 @@ asx_asxderivatives_t24_itch_v1_13.equilibrium_price.display = function(value)
   return "Equilibrium Price: "..value
 end
 
--- Translate: Equilibrium Price
-asx_asxderivatives_t24_itch_v1_13.equilibrium_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Equilibrium Price
 asx_asxderivatives_t24_itch_v1_13.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.equilibrium_price, range, value, display)
@@ -943,17 +981,11 @@ asx_asxderivatives_t24_itch_v1_13.etr_lower_price.display = function(value)
   return "Etr Lower Price: "..value
 end
 
--- Translate: Etr Lower Price
-asx_asxderivatives_t24_itch_v1_13.etr_lower_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Etr Lower Price
 asx_asxderivatives_t24_itch_v1_13.etr_lower_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_lower_price, range, value, display)
@@ -977,17 +1009,11 @@ asx_asxderivatives_t24_itch_v1_13.etr_price.display = function(value)
   return "Etr Price: "..value
 end
 
--- Translate: Etr Price
-asx_asxderivatives_t24_itch_v1_13.etr_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Etr Price
 asx_asxderivatives_t24_itch_v1_13.etr_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.etr_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.etr_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.etr_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.etr_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.etr_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_price, range, value, display)
@@ -1011,17 +1037,11 @@ asx_asxderivatives_t24_itch_v1_13.etr_upper_price.display = function(value)
   return "Etr Upper Price: "..value
 end
 
--- Translate: Etr Upper Price
-asx_asxderivatives_t24_itch_v1_13.etr_upper_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Etr Upper Price
 asx_asxderivatives_t24_itch_v1_13.etr_upper_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_upper_price, range, value, display)
@@ -1255,17 +1275,11 @@ asx_asxderivatives_t24_itch_v1_13.highest_trade.display = function(value)
   return "Highest Trade: "..value
 end
 
--- Translate: Highest Trade
-asx_asxderivatives_t24_itch_v1_13.highest_trade.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Highest Trade
 asx_asxderivatives_t24_itch_v1_13.highest_trade.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.highest_trade.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.highest_trade.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.highest_trade.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.highest_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.highest_trade.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.highest_trade, range, value, display)
@@ -1314,17 +1328,11 @@ asx_asxderivatives_t24_itch_v1_13.last_trade.display = function(value)
   return "Last Trade: "..value
 end
 
--- Translate: Last Trade
-asx_asxderivatives_t24_itch_v1_13.last_trade.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Last Trade
 asx_asxderivatives_t24_itch_v1_13.last_trade.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.last_trade.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.last_trade.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.last_trade.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.last_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.last_trade.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.last_trade, range, value, display)
@@ -1465,17 +1473,11 @@ asx_asxderivatives_t24_itch_v1_13.lowest_trade.display = function(value)
   return "Lowest Trade: "..value
 end
 
--- Translate: Lowest Trade
-asx_asxderivatives_t24_itch_v1_13.lowest_trade.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Lowest Trade
 asx_asxderivatives_t24_itch_v1_13.lowest_trade.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.lowest_trade.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.lowest_trade.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.lowest_trade.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.lowest_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.lowest_trade.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.lowest_trade, range, value, display)
@@ -1729,17 +1731,11 @@ asx_asxderivatives_t24_itch_v1_13.opening_trade.display = function(value)
   return "Opening Trade: "..value
 end
 
--- Translate: Opening Trade
-asx_asxderivatives_t24_itch_v1_13.opening_trade.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Opening Trade
 asx_asxderivatives_t24_itch_v1_13.opening_trade.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.opening_trade.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.opening_trade.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.opening_trade.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.opening_trade.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.opening_trade.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.opening_trade, range, value, display)
@@ -1880,17 +1876,11 @@ asx_asxderivatives_t24_itch_v1_13.price.display = function(value)
   return "Price: "..value
 end
 
--- Translate: Price
-asx_asxderivatives_t24_itch_v1_13.price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Price
 asx_asxderivatives_t24_itch_v1_13.price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.price, range, value, display)
@@ -1910,8 +1900,19 @@ asx_asxderivatives_t24_itch_v1_13.price_decimal_position.size = 1
 asx_asxderivatives_t24_itch_v1_13.price_decimal_position.parse = TvbRange.uint
 
 -- Display: Price Decimal Position
+asx_asxderivatives_t24_itch_v1_13.price_decimal_position.labels = {
+  [0] = "Price Decimal Position: Zero Decimals (0)",
+  [1] = "Price Decimal Position: One Decimals (1)",
+  [2] = "Price Decimal Position: Two Decimals (2)",
+  [3] = "Price Decimal Position: Three Decimals (3)",
+  [4] = "Price Decimal Position: Four Decimals (4)",
+  [5] = "Price Decimal Position: Five Decimals (5)",
+  [6] = "Price Decimal Position: Six Decimals (6)",
+  [7] = "Price Decimal Position: Seven Decimals (7)",
+}
+
 asx_asxderivatives_t24_itch_v1_13.price_decimal_position.display = function(value)
-  return "Price Decimal Position: "..value
+  return asx_asxderivatives_t24_itch_v1_13.price_decimal_position.labels[value] or "Price Decimal Position: Unknown("..value..")"
 end
 
 -- Dissect: Price Decimal Position
@@ -2060,17 +2061,11 @@ asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.display = function(value)
   return "Prior Day Settlement: "..value
 end
 
--- Translate: Prior Day Settlement
-asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Prior Day Settlement
 asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.prior_day_settlement, range, value, display)
@@ -2474,17 +2469,11 @@ asx_asxderivatives_t24_itch_v1_13.settlement_price.display = function(value)
   return "Settlement Price: "..value
 end
 
--- Translate: Settlement Price
-asx_asxderivatives_t24_itch_v1_13.settlement_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Settlement Price
 asx_asxderivatives_t24_itch_v1_13.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.settlement_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.settlement_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.settlement_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.settlement_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.settlement_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.settlement_price, range, value, display)
@@ -2660,17 +2649,11 @@ asx_asxderivatives_t24_itch_v1_13.spread_trade_price.display = function(value)
   return "Spread Trade Price: "..value
 end
 
--- Translate: Spread Trade Price
-asx_asxderivatives_t24_itch_v1_13.spread_trade_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Spread Trade Price
 asx_asxderivatives_t24_itch_v1_13.spread_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.spread_trade_price, range, value, display)
@@ -2718,8 +2701,19 @@ asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.size = 1
 asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.parse = TvbRange.uint
 
 -- Display: Strike Price Decimal Position
+asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.labels = {
+  [0] = "Strike Price Decimal Position: Zero Decimals (0)",
+  [1] = "Strike Price Decimal Position: One Decimals (1)",
+  [2] = "Strike Price Decimal Position: Two Decimals (2)",
+  [3] = "Strike Price Decimal Position: Three Decimals (3)",
+  [4] = "Strike Price Decimal Position: Four Decimals (4)",
+  [5] = "Strike Price Decimal Position: Five Decimals (5)",
+  [6] = "Strike Price Decimal Position: Six Decimals (6)",
+  [7] = "Strike Price Decimal Position: Seven Decimals (7)",
+}
+
 asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.display = function(value)
-  return "Strike Price Decimal Position: "..value
+  return asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.labels[value] or "Strike Price Decimal Position: Unknown("..value..")"
 end
 
 -- Dissect: Strike Price Decimal Position
@@ -2916,17 +2910,11 @@ asx_asxderivatives_t24_itch_v1_13.trade_price.display = function(value)
   return "Trade Price: "..value
 end
 
--- Translate: Trade Price
-asx_asxderivatives_t24_itch_v1_13.trade_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Trade Price
 asx_asxderivatives_t24_itch_v1_13.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.trade_price.size
   local range = buffer(offset, length)
-  local raw = asx_asxderivatives_t24_itch_v1_13.trade_price.parse(range)
-  local value = asx_asxderivatives_t24_itch_v1_13.trade_price.translate(raw)
+  local value = asx_asxderivatives_t24_itch_v1_13.trade_price.parse(range)
   local display = asx_asxderivatives_t24_itch_v1_13.trade_price.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_price, range, value, display)
@@ -3209,16 +3197,502 @@ asx_asxderivatives_t24_itch_v1_13.volatility.display = function(value)
   return "Volatility: "..value
 end
 
+-- Translate: Volatility
+asx_asxderivatives_t24_itch_v1_13.volatility.translate = function(raw)
+  return raw/1000
+end
+
 -- Dissect: Volatility
 asx_asxderivatives_t24_itch_v1_13.volatility.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.volatility.size
   local range = buffer(offset, length)
-  local value = asx_asxderivatives_t24_itch_v1_13.volatility.parse(range)
+  local raw = asx_asxderivatives_t24_itch_v1_13.volatility.parse(range)
+  local value = asx_asxderivatives_t24_itch_v1_13.volatility.translate(raw)
   local display = asx_asxderivatives_t24_itch_v1_13.volatility.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.volatility, range, value, display)
 
   return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Scaled Aot Lower Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price = {}
+
+-- Display: Scaled Aot Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.display = function(value)
+  return "Scaled Aot Lower Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Aot Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_lower_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_lower_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Aot Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.aot_lower_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Aot Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_price = {}
+
+-- Display: Scaled Aot Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.display = function(value)
+  return "Scaled Aot Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Aot Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.aot_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.aot_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Aot Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.aot_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Aot Upper Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price = {}
+
+-- Display: Scaled Aot Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.display = function(value)
+  return "Scaled Aot Upper Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Aot Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_aot_upper_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.aot_upper_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Aot Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.aot_upper_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Best Ask Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price = {}
+
+-- Display: Scaled Best Ask Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.display = function(value)
+  return "Scaled Best Ask Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Best Ask Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.best_ask_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_best_ask_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.best_ask_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.best_ask_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Best Ask Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.best_ask_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Best Bid Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price = {}
+
+-- Display: Scaled Best Bid Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.display = function(value)
+  return "Scaled Best Bid Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Best Bid Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.best_bid_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_best_bid_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.best_bid_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.best_bid_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Best Bid Price
+asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.best_bid_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Equilibrium Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price = {}
+
+-- Display: Scaled Equilibrium Price
+asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.display = function(value)
+  return "Scaled Equilibrium Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Equilibrium Price
+asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_equilibrium_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.equilibrium_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Equilibrium Price
+asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.equilibrium_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Etr Lower Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price = {}
+
+-- Display: Scaled Etr Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.display = function(value)
+  return "Scaled Etr Lower Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Etr Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_lower_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_lower_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Etr Lower Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.etr_lower_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Etr Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_price = {}
+
+-- Display: Scaled Etr Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.display = function(value)
+  return "Scaled Etr Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Etr Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.etr_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.etr_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Etr Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.etr_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Etr Upper Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price = {}
+
+-- Display: Scaled Etr Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.display = function(value)
+  return "Scaled Etr Upper Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Etr Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_etr_upper_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.etr_upper_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Etr Upper Price
+asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.etr_upper_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Highest Trade
+
+asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade = {}
+
+-- Display: Scaled Highest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.display = function(value)
+  return "Scaled Highest Trade: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Highest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.highest_trade.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_highest_trade, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.highest_trade.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.highest_trade, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Highest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.highest_trade.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Last Trade
+
+asx_asxderivatives_t24_itch_v1_13.scaled_last_trade = {}
+
+-- Display: Scaled Last Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.display = function(value)
+  return "Scaled Last Trade: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Last Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.last_trade.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_last_trade, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.last_trade.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.last_trade, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Last Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.last_trade.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Lowest Trade
+
+asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade = {}
+
+-- Display: Scaled Lowest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.display = function(value)
+  return "Scaled Lowest Trade: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Lowest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.lowest_trade.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_lowest_trade, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.lowest_trade.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.lowest_trade, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Lowest Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.lowest_trade.dissect(buffer, offset, packet, parent)
 end
 
 -----------------------------------------------------------------------
@@ -3271,6 +3745,333 @@ asx_asxderivatives_t24_itch_v1_13.timestamp.dissect = function(buffer, offset, p
   return asx_asxderivatives_t24_itch_v1_13.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-----------------------------------------------------------------------
+-- Scaled Opening Trade
+
+asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade = {}
+
+-- Display: Scaled Opening Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.display = function(value)
+  return "Scaled Opening Trade: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Opening Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.opening_trade.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_opening_trade, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.opening_trade.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.opening_trade, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Opening Trade
+asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.opening_trade.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_price = {}
+
+-- Display: Scaled Price
+asx_asxderivatives_t24_itch_v1_13.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price
+asx_asxderivatives_t24_itch_v1_13.scaled_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price
+asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Prior Day Settlement
+
+asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement = {}
+
+-- Display: Scaled Prior Day Settlement
+asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display = function(value)
+  return "Scaled Prior Day Settlement: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Prior Day Settlement with an unrecognised code
+asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display_uncoded = function(value)
+  return "Scaled Prior Day Settlement: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Prior Day Settlement
+asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.dissect = function(buffer, offset, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if price_decimal_position == 0 then
+    value = mantissa
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 1 then
+    value = mantissa / (10 ^ 1)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 2 then
+    value = mantissa / (10 ^ 2)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 3 then
+    value = mantissa / (10 ^ 3)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 4 then
+    value = mantissa / (10 ^ 4)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 5 then
+    value = mantissa / (10 ^ 5)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 6 then
+    value = mantissa / (10 ^ 6)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  elseif price_decimal_position == 7 then
+    value = mantissa / (10 ^ 7)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display(value)
+  else
+    value = mantissa
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.display_uncoded(value)
+  end
+
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_prior_day_settlement, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.prior_day_settlement, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Scaled Settlement Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price = {}
+
+-- Display: Scaled Settlement Price
+asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.display = function(value)
+  return "Scaled Settlement Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Settlement Price
+asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.settlement_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_settlement_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.settlement_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.settlement_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Settlement Price
+asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.settlement_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Spread Trade Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price = {}
+
+-- Display: Scaled Spread Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.display = function(value)
+  return "Scaled Spread Trade Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Spread Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_spread_trade_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.spread_trade_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Spread Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.spread_trade_price.dissect(buffer, offset, packet, parent)
+end
+
+-----------------------------------------------------------------------
+-- Scaled Strike
+
+asx_asxderivatives_t24_itch_v1_13.scaled_strike = {}
+
+-- Display: Scaled Strike
+asx_asxderivatives_t24_itch_v1_13.scaled_strike.display = function(value)
+  return "Scaled Strike: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Strike with an unrecognised code
+asx_asxderivatives_t24_itch_v1_13.scaled_strike.display_uncoded = function(value)
+  return "Scaled Strike: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Strike
+asx_asxderivatives_t24_itch_v1_13.scaled_strike.dissect = function(buffer, offset, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.strike.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local strike_price_decimal_position = buffer(offset + length + asx_asxderivatives_t24_itch_v1_13.underlying_contract_number.size + asx_asxderivatives_t24_itch_v1_13.price_decimal_position.size + asx_asxderivatives_t24_itch_v1_13.price_fractional_denominator.size + asx_asxderivatives_t24_itch_v1_13.price_minimum_tick.size, asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.size):uint()
+
+  local value
+  local display
+  if strike_price_decimal_position == 0 then
+    value = mantissa
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 1 then
+    value = mantissa / (10 ^ 1)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 2 then
+    value = mantissa / (10 ^ 2)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 3 then
+    value = mantissa / (10 ^ 3)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 4 then
+    value = mantissa / (10 ^ 4)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 5 then
+    value = mantissa / (10 ^ 5)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 6 then
+    value = mantissa / (10 ^ 6)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  elseif strike_price_decimal_position == 7 then
+    value = mantissa / (10 ^ 7)
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display(value)
+  else
+    value = mantissa
+    display = asx_asxderivatives_t24_itch_v1_13.scaled_strike.display_uncoded(value)
+  end
+
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_strike, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.strike.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.strike, range, mantissa, mantissa_display)
+
+  local strike_price_decimal_position_entry = tree.add(field_tree, "Strike Price Decimal Position: " .. tostring(strike_price_decimal_position))
+  tree.set_generated(strike_price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Scaled Trade Price
+
+asx_asxderivatives_t24_itch_v1_13.scaled_trade_price = {}
+
+-- Display: Scaled Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.display = function(value)
+  return "Scaled Trade Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.composite = function(buffer, offset, record, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_13.trade_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local value = mantissa / (10 ^ record.price_decimal_position)
+  local display = asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.display(value)
+  local field_tree = tree.add(parent, omi_asx_asxderivatives_t24_itch_v1_13.fields.scaled_trade_price, range, value, display)
+  local mantissa_display = asx_asxderivatives_t24_itch_v1_13.trade_price.display(mantissa)
+
+  tree.add(field_tree, omi_asx_asxderivatives_t24_itch_v1_13.fields.trade_price, range, mantissa, mantissa_display)
+
+  local price_decimal_position_entry = tree.add(field_tree, "Price Decimal Position: " .. tostring(record.price_decimal_position))
+  tree.set_generated(price_decimal_position_entry)
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Trade Price
+asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.dissect = function(buffer, offset, packet, parent)
+  if asx_asxderivatives_t24_itch_v1_13.format_decimals then
+    local record = asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.current
+    if record ~= nil and record.price_decimal_position ~= nil then
+      return asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return asx_asxderivatives_t24_itch_v1_13.trade_price.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Asx AsxDerivatives T24 Itch 1.13
@@ -3307,8 +4108,8 @@ asx_asxderivatives_t24_itch_v1_13.volume_and_open_interest_message.fields = func
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Cumulative Volume: Numeric
   index, cumulative_volume = asx_asxderivatives_t24_itch_v1_13.cumulative_volume.dissect(buffer, index, packet, parent)
@@ -3375,26 +4176,26 @@ asx_asxderivatives_t24_itch_v1_13.anomalous_order_threshold_publish_message.fiel
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Aot Price: Price
-  index, aot_price = asx_asxderivatives_t24_itch_v1_13.aot_price.dissect(buffer, index, packet, parent)
+  index, aot_price = asx_asxderivatives_t24_itch_v1_13.scaled_aot_price.dissect(buffer, index, packet, parent)
 
   -- Aot Upper Price: Price
-  index, aot_upper_price = asx_asxderivatives_t24_itch_v1_13.aot_upper_price.dissect(buffer, index, packet, parent)
+  index, aot_upper_price = asx_asxderivatives_t24_itch_v1_13.scaled_aot_upper_price.dissect(buffer, index, packet, parent)
 
   -- Aot Lower Price: Price
-  index, aot_lower_price = asx_asxderivatives_t24_itch_v1_13.aot_lower_price.dissect(buffer, index, packet, parent)
+  index, aot_lower_price = asx_asxderivatives_t24_itch_v1_13.scaled_aot_lower_price.dissect(buffer, index, packet, parent)
 
   -- Etr Price: Price
-  index, etr_price = asx_asxderivatives_t24_itch_v1_13.etr_price.dissect(buffer, index, packet, parent)
+  index, etr_price = asx_asxderivatives_t24_itch_v1_13.scaled_etr_price.dissect(buffer, index, packet, parent)
 
   -- Etr Upper Price: Price
-  index, etr_upper_price = asx_asxderivatives_t24_itch_v1_13.etr_upper_price.dissect(buffer, index, packet, parent)
+  index, etr_upper_price = asx_asxderivatives_t24_itch_v1_13.scaled_etr_upper_price.dissect(buffer, index, packet, parent)
 
   -- Etr Lower Price: Price
-  index, etr_lower_price = asx_asxderivatives_t24_itch_v1_13.etr_lower_price.dissect(buffer, index, packet, parent)
+  index, etr_lower_price = asx_asxderivatives_t24_itch_v1_13.scaled_etr_lower_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3445,11 +4246,11 @@ asx_asxderivatives_t24_itch_v1_13.request_for_quote_message.fields = function(bu
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Quantity: Numeric
   index, quantity = asx_asxderivatives_t24_itch_v1_13.quantity.dissect(buffer, index, packet, parent)
@@ -3562,11 +4363,11 @@ asx_asxderivatives_t24_itch_v1_13.market_settlement_message.fields = function(bu
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Settlement Price: Price
-  index, settlement_price = asx_asxderivatives_t24_itch_v1_13.settlement_price.dissect(buffer, index, packet, parent)
+  index, settlement_price = asx_asxderivatives_t24_itch_v1_13.scaled_settlement_price.dissect(buffer, index, packet, parent)
 
   -- Volatility: Numeric
   index, volatility = asx_asxderivatives_t24_itch_v1_13.volatility.dissect(buffer, index, packet, parent)
@@ -3719,20 +4520,20 @@ asx_asxderivatives_t24_itch_v1_13.open_high_low_last_trade_adjustment_message.fi
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Opening Trade: Price
-  index, opening_trade = asx_asxderivatives_t24_itch_v1_13.opening_trade.dissect(buffer, index, packet, parent)
+  index, opening_trade = asx_asxderivatives_t24_itch_v1_13.scaled_opening_trade.dissect(buffer, index, packet, parent)
 
   -- Highest Trade: Price
-  index, highest_trade = asx_asxderivatives_t24_itch_v1_13.highest_trade.dissect(buffer, index, packet, parent)
+  index, highest_trade = asx_asxderivatives_t24_itch_v1_13.scaled_highest_trade.dissect(buffer, index, packet, parent)
 
   -- Lowest Trade: Price
-  index, lowest_trade = asx_asxderivatives_t24_itch_v1_13.lowest_trade.dissect(buffer, index, packet, parent)
+  index, lowest_trade = asx_asxderivatives_t24_itch_v1_13.scaled_lowest_trade.dissect(buffer, index, packet, parent)
 
   -- Last Trade: Price
-  index, last_trade = asx_asxderivatives_t24_itch_v1_13.last_trade.dissect(buffer, index, packet, parent)
+  index, last_trade = asx_asxderivatives_t24_itch_v1_13.scaled_last_trade.dissect(buffer, index, packet, parent)
 
   -- Last Volume: Numeric
   index, last_volume = asx_asxderivatives_t24_itch_v1_13.last_volume.dissect(buffer, index, packet, parent)
@@ -3800,17 +4601,17 @@ asx_asxderivatives_t24_itch_v1_13.equilibrium_price_auction_info_message.fields 
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Equilibrium Price: Price
-  index, equilibrium_price = asx_asxderivatives_t24_itch_v1_13.equilibrium_price.dissect(buffer, index, packet, parent)
+  index, equilibrium_price = asx_asxderivatives_t24_itch_v1_13.scaled_equilibrium_price.dissect(buffer, index, packet, parent)
 
   -- Best Bid Price: Price
-  index, best_bid_price = asx_asxderivatives_t24_itch_v1_13.best_bid_price.dissect(buffer, index, packet, parent)
+  index, best_bid_price = asx_asxderivatives_t24_itch_v1_13.scaled_best_bid_price.dissect(buffer, index, packet, parent)
 
   -- Best Ask Price: Price
-  index, best_ask_price = asx_asxderivatives_t24_itch_v1_13.best_ask_price.dissect(buffer, index, packet, parent)
+  index, best_ask_price = asx_asxderivatives_t24_itch_v1_13.scaled_best_ask_price.dissect(buffer, index, packet, parent)
 
   -- Best Bid Quantity: Numeric
   index, best_bid_quantity = asx_asxderivatives_t24_itch_v1_13.best_bid_quantity.dissect(buffer, index, packet, parent)
@@ -3934,8 +4735,8 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_trade_message.fields = function(
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4227,8 +5028,8 @@ asx_asxderivatives_t24_itch_v1_13.spread_executed_message.fields = function(buff
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4255,7 +5056,7 @@ asx_asxderivatives_t24_itch_v1_13.spread_executed_message.fields = function(buff
   index, traded_contract_number = asx_asxderivatives_t24_itch_v1_13.traded_contract_number.dissect(buffer, index, packet, parent)
 
   -- Spread Trade Price: Price
-  index, spread_trade_price = asx_asxderivatives_t24_itch_v1_13.spread_trade_price.dissect(buffer, index, packet, parent)
+  index, spread_trade_price = asx_asxderivatives_t24_itch_v1_13.scaled_spread_trade_price.dissect(buffer, index, packet, parent)
 
   -- Trade Side Of Leg: Alpha
   index, trade_side_of_leg = asx_asxderivatives_t24_itch_v1_13.trade_side_of_leg.dissect(buffer, index, packet, parent)
@@ -4320,8 +5121,8 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_with_price_message.fields = fun
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Buying Order Number: Numeric
   index, buying_order_number = asx_asxderivatives_t24_itch_v1_13.buying_order_number.dissect(buffer, index, packet, parent)
@@ -4345,7 +5146,7 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_with_price_message.fields = fun
   index, executed_quantity = asx_asxderivatives_t24_itch_v1_13.executed_quantity.dissect(buffer, index, packet, parent)
 
   -- Trade Price: Price
-  index, trade_price = asx_asxderivatives_t24_itch_v1_13.trade_price.dissect(buffer, index, packet, parent)
+  index, trade_price = asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4404,8 +5205,8 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_message.fields = function(buffe
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4426,7 +5227,7 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_message.fields = function(buffe
   index, executed_quantity = asx_asxderivatives_t24_itch_v1_13.executed_quantity.dissect(buffer, index, packet, parent)
 
   -- Trade Price: Price
-  index, trade_price = asx_asxderivatives_t24_itch_v1_13.trade_price.dissect(buffer, index, packet, parent)
+  index, trade_price = asx_asxderivatives_t24_itch_v1_13.scaled_trade_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4592,8 +5393,8 @@ asx_asxderivatives_t24_itch_v1_13.contract_legs.fields = function(buffer, offset
     tree.set_generated(iteration)
   end
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4602,7 +5403,7 @@ asx_asxderivatives_t24_itch_v1_13.contract_legs.fields = function(buffer, offset
   index, ratio = asx_asxderivatives_t24_itch_v1_13.ratio.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4724,8 +5525,8 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_deleted_message.fields = functio
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4788,8 +5589,8 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_replaced_message.fields = functi
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4804,7 +5605,7 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_replaced_message.fields = functi
   index, quantity = asx_asxderivatives_t24_itch_v1_13.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4860,8 +5661,8 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_added_message.fields = function(
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4876,7 +5677,7 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_added_message.fields = function(
   index, quantity = asx_asxderivatives_t24_itch_v1_13.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4929,8 +5730,8 @@ asx_asxderivatives_t24_itch_v1_13.order_deleted_message.fields = function(buffer
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -4992,8 +5793,8 @@ asx_asxderivatives_t24_itch_v1_13.order_volume_cancelled_message.fields = functi
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -5058,8 +5859,8 @@ asx_asxderivatives_t24_itch_v1_13.order_replaced_message.fields = function(buffe
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -5074,7 +5875,7 @@ asx_asxderivatives_t24_itch_v1_13.order_replaced_message.fields = function(buffe
   index, quantity = asx_asxderivatives_t24_itch_v1_13.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5131,8 +5932,8 @@ asx_asxderivatives_t24_itch_v1_13.order_added_message.fields = function(buffer, 
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = asx_asxderivatives_t24_itch_v1_13.side.dissect(buffer, index, packet, parent)
@@ -5147,7 +5948,7 @@ asx_asxderivatives_t24_itch_v1_13.order_added_message.fields = function(buffer, 
   index, quantity = asx_asxderivatives_t24_itch_v1_13.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = asx_asxderivatives_t24_itch_v1_13.price.dissect(buffer, index, packet, parent)
+  index, price = asx_asxderivatives_t24_itch_v1_13.scaled_price.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -5198,8 +5999,8 @@ asx_asxderivatives_t24_itch_v1_13.order_book_state_message.fields = function(buf
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_13.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric
-  index, contract_number = asx_asxderivatives_t24_itch_v1_13.contract_number.dissect(buffer, index, packet, parent)
+  -- Contract Number: Numeric (record lookup)
+  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_13.contract_number.lookup(buffer, index, packet, parent)
 
   -- Trading Status: Alpha
   index, trading_status = asx_asxderivatives_t24_itch_v1_13.trading_status.dissect(buffer, index, packet, parent)
@@ -5304,7 +6105,7 @@ asx_asxderivatives_t24_itch_v1_13.option_symbol_directory_message.fields = funct
   index, option_type = asx_asxderivatives_t24_itch_v1_13.option_type.dissect(buffer, index, packet, parent)
 
   -- Strike: Numeric
-  index, strike = asx_asxderivatives_t24_itch_v1_13.strike.dissect(buffer, index, packet, parent)
+  index, strike = asx_asxderivatives_t24_itch_v1_13.scaled_strike.dissect(buffer, index, packet, parent)
 
   -- Underlying Contract Number: Numeric
   index, underlying_contract_number = asx_asxderivatives_t24_itch_v1_13.underlying_contract_number.dissect(buffer, index, packet, parent)
@@ -5331,7 +6132,7 @@ asx_asxderivatives_t24_itch_v1_13.option_symbol_directory_message.fields = funct
   index, last_trading_date = asx_asxderivatives_t24_itch_v1_13.last_trading_date.dissect(buffer, index, packet, parent)
 
   -- Prior Day Settlement: Price
-  index, prior_day_settlement = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.dissect(buffer, index, packet, parent)
+  index, prior_day_settlement = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.dissect(buffer, index, packet, parent)
 
   -- Volatility: Numeric
   index, volatility = asx_asxderivatives_t24_itch_v1_13.volatility.dissect(buffer, index, packet, parent)
@@ -5356,6 +6157,16 @@ asx_asxderivatives_t24_itch_v1_13.option_symbol_directory_message.fields = funct
 
   -- Activated: Alpha
   index, activated = asx_asxderivatives_t24_itch_v1_13.activated.dissect(buffer, index, packet, parent)
+
+  -- Cache Option Symbol Directory Message record by contract_number
+  if show.records and not packet.visited then
+    asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number] = {
+      record_frame = packet.number,
+      record_previous = asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number],
+      contract_number = contract_number,
+      price_decimal_position = price_decimal_position,
+    }
+  end
 
   return index
 end
@@ -5444,6 +6255,16 @@ asx_asxderivatives_t24_itch_v1_13.spread_symbol_directory_message.fields = funct
 
   -- Price Minimum Tick: Numeric
   index, price_minimum_tick = asx_asxderivatives_t24_itch_v1_13.price_minimum_tick.dissect(buffer, index, packet, parent)
+
+  -- Cache Spread Symbol Directory Message record by contract_number
+  if show.records and not packet.visited then
+    asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number] = {
+      record_frame = packet.number,
+      record_previous = asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number],
+      contract_number = contract_number,
+      price_decimal_position = price_decimal_position,
+    }
+  end
 
   return index
 end
@@ -5542,7 +6363,7 @@ asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.fields = funct
   index, last_trading_date = asx_asxderivatives_t24_itch_v1_13.last_trading_date.dissect(buffer, index, packet, parent)
 
   -- Prior Day Settlement: Price
-  index, prior_day_settlement = asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.dissect(buffer, index, packet, parent)
+  index, prior_day_settlement = asx_asxderivatives_t24_itch_v1_13.scaled_prior_day_settlement.dissect(buffer, index, packet, parent)
 
   -- Financial Type: Alpha
   index, financial_type = asx_asxderivatives_t24_itch_v1_13.financial_type.dissect(buffer, index, packet, parent)
@@ -5561,6 +6382,16 @@ asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.fields = funct
 
   -- Payments Per Year: Numeric
   index, payments_per_year = asx_asxderivatives_t24_itch_v1_13.payments_per_year.dissect(buffer, index, packet, parent)
+
+  -- Cache Future Symbol Directory Message record by contract_number
+  if show.records and not packet.visited then
+    asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number] = {
+      record_frame = packet.number,
+      record_previous = asx_asxderivatives_t24_itch_v1_13.conversation.current.future_symbol_directory_message[contract_number],
+      contract_number = contract_number,
+      price_decimal_position = price_decimal_position,
+    }
+  end
 
   return index
 end

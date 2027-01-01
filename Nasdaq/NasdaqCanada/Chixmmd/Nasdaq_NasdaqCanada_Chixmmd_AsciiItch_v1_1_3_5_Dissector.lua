@@ -2097,7 +2097,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.fields = function(
   -- Length: 2 Byte Unsigned Fixed Width Integer
   index, length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.dissect(buffer, index, packet, parent)
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 11 values

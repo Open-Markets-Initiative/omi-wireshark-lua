@@ -1565,7 +1565,7 @@ end
 nasdaq_nsmequities_totalview_asciiitch_v2_0.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nsmequities_totalview_asciiitch_v2_0.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 6 values
@@ -1939,7 +1939,7 @@ end
 nasdaq_nsmequities_totalview_asciiitch_v2_0.sequenced_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nsmequities_totalview_asciiitch_v2_0.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 6 values
@@ -2092,7 +2092,7 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0.login_accepted_packet.fields = funct
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_nsmequities_totalview_asciiitch_v2_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 10 Byte Ascii String
+  -- Accepted Sequence Number: 10 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_nsmequities_totalview_asciiitch_v2_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   return index
@@ -2443,7 +2443,7 @@ nasdaq_nsmequities_totalview_asciiitch_v2_0.login_request_packet.fields = functi
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_nsmequities_totalview_asciiitch_v2_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 10 Byte Ascii String
+  -- Requested Sequence Number: 10 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_nsmequities_totalview_asciiitch_v2_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

@@ -1166,6 +1166,9 @@ nasdaq_nsmequities_basicplus_itch_v1_0.market_category.display = function(value)
   if value == " " then
     return "Market Category: Not Available (<whitespace>)"
   end
+  if value == "F" then
+    return "Market Category: Texas Stock Exchange (F)"
+  end
 
   return "Market Category: Unknown("..value..")"
 end

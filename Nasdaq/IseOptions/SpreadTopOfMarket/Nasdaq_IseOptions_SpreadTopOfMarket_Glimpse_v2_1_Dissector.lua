@@ -2838,7 +2838,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.login_accepted_packet.fields = 
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3264,7 +3264,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.login_request_packet.fields = f
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_1.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

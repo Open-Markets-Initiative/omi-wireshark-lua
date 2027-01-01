@@ -2377,7 +2377,7 @@ end
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 11 values

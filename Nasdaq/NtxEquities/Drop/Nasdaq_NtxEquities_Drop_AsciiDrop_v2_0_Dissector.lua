@@ -526,6 +526,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_0.price.display = function(value, buffer, o
     return "Price: No Value"
   end
 
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 4 then
+    return "Price: "..text.." (expected 4 places)"
+  end
+
   return "Price: "..text
 end
 

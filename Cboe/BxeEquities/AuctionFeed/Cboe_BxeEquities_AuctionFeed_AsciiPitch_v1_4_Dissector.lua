@@ -1237,7 +1237,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = cboe_bxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String Enum with 2 values

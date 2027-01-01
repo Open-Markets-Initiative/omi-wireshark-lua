@@ -6405,7 +6405,18 @@ koscom_mdcsrealtime_securitiesb_exture_v2_018.calculation_time.size = 6
 koscom_mdcsrealtime_securitiesb_exture_v2_018.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_securitiesb_exture_v2_018.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_securitiesb_exture_v2_018.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_securitiesb_exture_v2_018.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end

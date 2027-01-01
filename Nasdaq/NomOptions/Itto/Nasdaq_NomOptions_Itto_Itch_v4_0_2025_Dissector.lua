@@ -4842,7 +4842,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.login_accepted_packet.fields = function(bu
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_nomoptions_itto_itch_v4_0_2025.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_nomoptions_itto_itch_v4_0_2025.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -5268,7 +5268,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.login_request_packet.fields = function(buf
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_nomoptions_itto_itch_v4_0_2025.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_nomoptions_itto_itch_v4_0_2025.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

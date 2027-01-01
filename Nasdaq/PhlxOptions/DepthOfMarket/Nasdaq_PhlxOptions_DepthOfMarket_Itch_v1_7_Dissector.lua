@@ -5139,7 +5139,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_accepted_packet.fields = functi
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -5567,7 +5567,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.login_request_packet.fields = functio
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

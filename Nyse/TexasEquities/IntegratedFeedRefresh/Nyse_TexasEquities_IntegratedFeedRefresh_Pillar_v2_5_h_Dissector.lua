@@ -8,6 +8,7 @@
 --   Publication: Thursday, July 30, 2026
 --   Model: Nyse.TexasEquities.IntegratedFeedRefresh.Pillar.v2.5.h
 --   Specification: NYSE_Pillar_Integrated_Feed_Client_Specification.pdf
+--   Specification: NYSE_Pillar_Equities_Common_Client_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

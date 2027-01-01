@@ -2891,7 +2891,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 11 Byte Ascii String
+  -- Timestamp: 11 Byte Unsigned Ascii String
   index, timestamp = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.timestamp.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String Enum with 15 values

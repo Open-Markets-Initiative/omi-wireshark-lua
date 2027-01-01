@@ -4901,10 +4901,10 @@ end
 jpx_fseequities_standard_flex_v19_5.message_serial_no.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Multicast Group Number: 3 Byte Ascii String
+  -- Multicast Group Number: 3 Byte Unsigned Ascii String
   index, multicast_group_number = jpx_fseequities_standard_flex_v19_5.multicast_group_number.dissect(buffer, index, packet, parent)
 
-  -- Sequence Number: 8 Byte Ascii String Nullable
+  -- Sequence Number: 8 Byte Unsigned Ascii String Nullable
   index, sequence_number = jpx_fseequities_standard_flex_v19_5.sequence_number.dissect(buffer, index, packet, parent)
 
   return index
@@ -4952,7 +4952,7 @@ end
 jpx_fseequities_standard_flex_v19_5.service_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Length: 6 Byte Ascii String
+  -- Message Length: 6 Byte Unsigned Ascii String
   index, message_length = jpx_fseequities_standard_flex_v19_5.message_length.dissect(buffer, index, packet, parent)
 
   -- Message Serial No: Struct of 2 fields

@@ -2013,7 +2013,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.fields = fu
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -2375,7 +2375,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.fields = fun
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

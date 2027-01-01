@@ -55,7 +55,7 @@ omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.bond_index_id = ProtoF
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.business_date = ProtoField.new("Business Date", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.businessdate", ftypes.STRING, nil, nil, nil, "Business date for the index calculation in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
-omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
@@ -113,6 +113,8 @@ omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.bond_prime_index_messa
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.global_index_message = ProtoField.new("Global Index Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.globalindexmessage", ftypes.STRING, nil, nil, nil, "Global Index real-time message. Reports the current value of a foreign index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native currency.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.krx_estimated_index_message = ProtoField.new("Krx Estimated Index Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.krxestimatedindexmessage", ftypes.STRING, nil, nil, nil, "Krx Estimated Index real-time message. Reports the estimated index value during the pre-opening simultaneous-trading window or during regular session estimation. Identical field layout to the Krx Index Message.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.krx_index_message = ProtoField.new("Krx Index Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.krxindexmessage", ftypes.STRING, nil, nil, nil, "Krx Index real-time message. Reports current index value, change against previous day, accumulated trading volume, and accumulated trading value for one index. The Index ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity Derivatives) this record belongs to.")
+
+-- Koscom MdcsRealtime IndexProduct3 1.39 Session Messages
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
 -----------------------------------------------------------------------
@@ -138,11 +140,13 @@ local show = {}
 -- Koscom MdcsRealtime IndexProduct3 Exture 1.39 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.padding = false
 
 -- Register Koscom MdcsRealtime IndexProduct3 Exture 1.39 Show Options
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
 -- Handle changed preferences
@@ -154,6 +158,9 @@ function omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs_changed()
   end
   if show.padding ~= omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_padding then
     show.padding = omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_padding
+  end
+  if show.session_messages ~= omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_session_messages then
+    show.session_messages = omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_session_messages
   end
   if show.structs ~= omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_structs then
     show.structs = omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.prefs.show_structs
@@ -960,8 +967,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.bond_index_id = {}
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.bond_index_id.size = 6
 
 -- Display: Bond Index Id
+koscom_mdcsrealtime_indexproduct3_exture_v1_39.bond_index_id.labels = {
+  ["BGG01T"] = "Bond Index Id: Ktb Index (BGG01T)",
+  ["BGG03T"] = "Bond Index Id: Ktb 10y Index (BGG03T)",
+}
+
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.bond_index_id.display = function(value)
-  return "Bond Index Id: "..value
+  return koscom_mdcsrealtime_indexproduct3_exture_v1_39.bond_index_id.labels[value] or "Bond Index Id: Unknown("..value..")"
 end
 
 -- Dissect: Bond Index Id
@@ -1064,8 +1076,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculating_time.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
--- regular session: final calculation timestamp.
+-- Calculation Time: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time = {}
 
@@ -1076,7 +1087,18 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time.size = 6
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_indexproduct3_exture_v1_39.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -1538,7 +1560,6 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",
@@ -1763,8 +1784,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.group_code = {}
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.group_code.size = 5
 
 -- Display: Group Code
+koscom_mdcsrealtime_indexproduct3_exture_v1_39.group_code.labels = {
+  ["00000"] = "Group Code: Composite Index (00000)",
+  ["10000"] = "Group Code: Ktb (10000)",
+}
+
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.group_code.display = function(value)
-  return "Group Code: "..value
+  return koscom_mdcsrealtime_indexproduct3_exture_v1_39.group_code.labels[value] or "Group Code: Unknown("..value..")"
 end
 
 -- Dissect: Group Code
@@ -2346,8 +2372,21 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.maturity_code = {}
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.maturity_code.size = 3
 
 -- Display: Maturity Code
+koscom_mdcsrealtime_indexproduct3_exture_v1_39.maturity_code.labels = {
+  ["000"] = "Maturity Code: Overall (000)",
+  ["100"] = "Maturity Code: 3 Years (100)",
+  ["110"] = "Maturity Code: 3 Years Prompt Contract (110)",
+  ["120"] = "Maturity Code: 3 Years Front Contract (120)",
+  ["200"] = "Maturity Code: 5 Years (200)",
+  ["210"] = "Maturity Code: 5 Years Prompt Contract (210)",
+  ["220"] = "Maturity Code: 5 Years Front Contract (220)",
+  ["300"] = "Maturity Code: 10 Years (300)",
+  ["310"] = "Maturity Code: 10 Years Prompt Contract (310)",
+  ["320"] = "Maturity Code: 10 Years Front Contract (320)",
+}
+
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.maturity_code.display = function(value)
-  return "Maturity Code: "..value
+  return koscom_mdcsrealtime_indexproduct3_exture_v1_39.maturity_code.labels[value] or "Maturity Code: Unknown("..value..")"
 end
 
 -- Dissect: Maturity Code
@@ -3738,7 +3777,7 @@ end
 
 -- Dissect: Polling Data Message
 koscom_mdcsrealtime_indexproduct3_exture_v1_39.polling_data_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_indexproduct3_exture_v1_39.polling_data_message.fields(buffer, offset, packet, parent)

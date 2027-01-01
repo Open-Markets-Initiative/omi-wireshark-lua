@@ -4652,7 +4652,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.login_accepted_packet.fields = f
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -5078,7 +5078,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.login_request_packet.fields = fu
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_gemxoptions_depthofmarket_itch_v2_1_2026.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

@@ -5134,7 +5134,7 @@ tadawul_saudiexchange_totalview_itch_v1_9_composite.login_accepted_packet.fields
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = tadawul_saudiexchange_totalview_itch_v1_9_composite.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = tadawul_saudiexchange_totalview_itch_v1_9_composite.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -5562,7 +5562,7 @@ tadawul_saudiexchange_totalview_itch_v1_9_composite.login_request_packet.fields 
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = tadawul_saudiexchange_totalview_itch_v1_9_composite.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = tadawul_saudiexchange_totalview_itch_v1_9_composite.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

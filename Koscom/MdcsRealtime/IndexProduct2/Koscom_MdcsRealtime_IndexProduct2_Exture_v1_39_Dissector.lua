@@ -36,64 +36,102 @@ local koscom_mdcsrealtime_indexproduct2_exture_v1_39 = {}
 
 -- Koscom MdcsRealtime IndexProduct2 Exture 1.39 Fields
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.accumulated_cash = ProtoField.new("Accumulated Cash", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.accumulatedcash", ftypes.DOUBLE, nil, nil, nil, "Accumulated cash position (26 ASCII digits with 6 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.accumulated_trading_value = ProtoField.new("Accumulated Trading Value", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.accumulatedtradingvalue", ftypes.UINT64, nil, nil, nil, "Accumulated trading value of the index constituents (12 ASCII digits). Unit: Million KRW.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.accumulated_trading_volume = ProtoField.new("Accumulated Trading Volume", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.accumulatedtradingvolume", ftypes.UINT64, nil, nil, nil, "Accumulated trading volume of the index constituents (12 ASCII digits). Unit: 1,000 shares.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_convexity = ProtoField.new("Average Convexity", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageconvexity", ftypes.DOUBLE, nil, nil, nil, "Average convexity across the index constituents (16 ASCII digits with 6 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_coupon_price = ProtoField.new("Average Coupon Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averagecouponprice", ftypes.DOUBLE, nil, nil, nil, "Average coupon price (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.accumulated_trading_value = ProtoField.new("Accumulated Trading Value", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.accumulatedtradingvalue", ftypes.UINT64, nil, nil, nil, "Accumulated trading value. Always 000000000000.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.accumulated_trading_volume = ProtoField.new("Accumulated Trading Volume", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.accumulatedtradingvolume", ftypes.UINT64, nil, nil, nil, "Accumulated trading volume. Always 000000000000.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_convexity = ProtoField.new("Average Convexity", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageconvexity", ftypes.DOUBLE, nil, nil, nil, "Average Convexity.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_coupon_price = ProtoField.new("Average Coupon Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averagecouponprice", ftypes.DOUBLE, nil, nil, nil, "Average Coupon Price. Unit: percent.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_current_yield = ProtoField.new("Average Current Yield", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averagecurrentyield", ftypes.DOUBLE, nil, nil, nil, "Average current yield (16 ASCII digits with 6 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_duration = ProtoField.new("Average Duration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageduration", ftypes.DOUBLE, nil, nil, nil, "Average duration across the index constituents (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_duration = ProtoField.new("Average Duration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageduration", ftypes.DOUBLE, nil, nil, nil, "Average Duration.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_forward_ytm = ProtoField.new("Average Forward Ytm", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageforwardytm", ftypes.DOUBLE, nil, nil, nil, "Average forward yield to maturity (7 ASCII digits with 3 implied decimal places). Unit: percent.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_remaining_maturity_price = ProtoField.new("Average Remaining Maturity Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageremainingmaturityprice", ftypes.DOUBLE, nil, nil, nil, "Average remaining maturity (16 ASCII digits with 6 implied decimal places). Unit: year.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_remaining_maturity_price = ProtoField.new("Average Remaining Maturity Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageremainingmaturityprice", ftypes.DOUBLE, nil, nil, nil, "Average Remaining Maturity Price. Unit: year.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_spread = ProtoField.new("Average Spread", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averagespread", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_spread_sign = ProtoField.new("Average Spread Sign", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averagespreadsign", ftypes.STRING, nil, nil, nil, "Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_yld = ProtoField.new("Average Yld", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageyld", ftypes.DOUBLE, nil, nil, nil, "Average yield across the index constituents (16 ASCII digits with 6 implied decimal places). Unit: percent.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_yld = ProtoField.new("Average Yld", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageyld", ftypes.DOUBLE, nil, nil, nil, "Average YLD. Unit: percent.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.average_ytm = ProtoField.new("Average Ytm", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.averageytm", ftypes.DOUBLE, nil, nil, nil, "Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit: percent.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.base_date = ProtoField.new("Base Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.basedate", ftypes.STRING, nil, nil, nil, "Base date for the index calculation in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.base_time = ProtoField.new("Base Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.basetime", ftypes.STRING, nil, nil, nil, "Base time for the index calculation in HHMMSS format.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.basis_price = ProtoField.new("Basis Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.basisprice", ftypes.DOUBLE, nil, nil, nil, "Basis price of the constituent (10 ASCII digits with 2 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.batch_date = ProtoField.new("Batch Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.batchdate", ftypes.STRING, nil, nil, nil, "Batch Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.bond_index_id = ProtoField.new("Bond Index Id", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.bondindexid", ftypes.STRING, nil, nil, nil, "Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.business_date = ProtoField.new("Business Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.businessdate", ftypes.STRING, nil, nil, nil, "Business date for the index calculation in YYYYMMDD format.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.business_date = ProtoField.new("Business Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.businessdate", ftypes.STRING, nil, nil, nil, "Business Date. YYYYMMDD.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculating Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.cash_inflow = ProtoField.new("Cash Inflow", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cashinflow", ftypes.DOUBLE, nil, nil, nil, "Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price = ProtoField.new("Clean Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cleanprice", ftypes.DOUBLE, nil, nil, nil, "Clean price of the constituent (10 ASCII digits with 2 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index = ProtoField.new("Clean Price Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cleanpriceindex", ftypes.DOUBLE, nil, nil, nil, "Clean Price Index.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index_krx = ProtoField.new("Clean Price Index Krx", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cleanpriceindexkrx", ftypes.DOUBLE, nil, nil, nil, "Clean price index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index_ktb = ProtoField.new("Clean Price Index Ktb", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cleanpriceindexktb", ftypes.DOUBLE, nil, nil, nil, "Clean price index (11 ASCII digits with 4 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index_weight = ProtoField.new("Clean Price Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.cleanpriceindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted clean price index value (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.closing_price_type_code = ProtoField.new("Closing Price Type Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.closingpricetypecode", ftypes.STRING, nil, nil, nil, "Space during the regular session, 0 the day's closing price, 1 the previous day's closing price, 2 no calculation during the regular session.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.convexity = ProtoField.new("Convexity", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.convexity", ftypes.DOUBLE, nil, nil, nil, "Bond index average convexity (7 ASCII digits with 3 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.currency_code = ProtoField.new("Currency Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.currencycode", ftypes.STRING, nil, nil, nil, "ISO 4217 currency code of the index value.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.credit_grade = ProtoField.new("Credit Grade", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.creditgrade", ftypes.STRING, nil, nil, nil, "Credit Grade.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.currency_code = ProtoField.new("Currency Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.currencycode", ftypes.STRING, nil, nil, nil, "Currency Code.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.current_time = ProtoField.new("Current Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.currenttime", ftypes.STRING, nil, nil, nil, "Current time in HHMM format, transmitted at one-minute intervals.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.date = ProtoField.new("Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.date", ftypes.STRING, nil, nil, nil, "Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.duration = ProtoField.new("Duration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.duration", ftypes.DOUBLE, nil, nil, nil, "Bond index average duration (7 ASCII digits with 3 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.end_keyword = ProtoField.new("End Keyword", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.endkeyword", ftypes.UINT8, nil, nil, nil, "End of text sentinel (0xFF) marking the end of the message.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.face_yield = ProtoField.new("Face Yield", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.faceyield", ftypes.DOUBLE, nil, nil, nil, "Face Yield. Unit: percent.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.filler_4 = ProtoField.new("Filler 4", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.filler4", ftypes.BYTES, nil, nil, nil, "Reserved filler. Always 4 ASCII space characters.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.futures_basis_price = ProtoField.new("Futures Basis Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.futuresbasisprice", ftypes.DOUBLE, nil, nil, nil, "Futures basis price (10 ASCII digits with 2 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.group_code = ProtoField.new("Group Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.groupcode", ftypes.STRING, nil, nil, nil, "Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the specific group.")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.index", ftypes.DOUBLE, nil, nil, nil, "Current index value (9 ASCII digits with 2 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_change_against_the_previous_day = ProtoField.new("Index Change Against The Previous Day", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexchangeagainstthepreviousday", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the index change against the previous day (9 ASCII digits with 2 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.index", ftypes.DOUBLE, nil, nil, nil, "Current index value.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_change_against_the_previous_day = ProtoField.new("Index Change Against The Previous Day", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexchangeagainstthepreviousday", ftypes.DOUBLE, nil, nil, nil, "Magnitude of the index change against the previous day.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_change_sign_against_the_previous_day = ProtoField.new("Index Change Sign Against The Previous Day", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexchangesignagainstthepreviousday", ftypes.STRING, nil, nil, nil, "Sign of the index change against the previous day. '+' ascended, ' ' unchanged, '-' declined.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_code = ProtoField.new("Index Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexcode", ftypes.STRING, nil, nil, nil, "ISIN code of the index: KRD020020JY7.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_constituent = ProtoField.new("Index Constituent", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexconstituent", ftypes.STRING, nil, nil, nil, "Flag identifying whether the security is included in the index. '0' securities are included in the ETF but not in the Index; '1' securities are included in the Index.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_id = ProtoField.new("Index Id", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexid", ftypes.STRING, nil, nil, nil, "Index identifier. Refer to Code Table sheet \"Index List by Contracts (Real-Time)\".")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_market_capitalization = ProtoField.new("Index Market Capitalization", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexmarketcapitalization", ftypes.UINT64, nil, nil, nil, "Total market capitalization of the index constituents (20 ASCII digits). Unit: KRW.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_name = ProtoField.new("Index Name", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexname", ftypes.STRING, nil, nil, nil, "Index Name: KRX U.S. Treasury Bond 10Y Index.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_name_in_en = ProtoField.new("Index Name In En", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexnameinen", ftypes.STRING, nil, nil, nil, "Index Name in EN: KRX U.S. Treasury Bond 10Y Index.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_number_of_securities = ProtoField.new("Index Number Of Securities", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.indexnumberofsecurities", ftypes.UINT32, nil, nil, nil, "Number of constituent securities included in the index (8 ASCII digits).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.interest_calculation_cycle = ProtoField.new("Interest Calculation Cycle", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.interestcalculationcycle", ftypes.UINT16, nil, nil, nil, "Interest Calculation Cycle.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.isin_code = ProtoField.new("Isin Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.isincode", ftypes.STRING, nil, nil, nil, "ISIN code for the index. Refer to Code Table sheet \"Index List by Contracts (Real-Time)\".")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_date = ProtoField.new("Issue Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issuedate", ftypes.STRING, nil, nil, nil, "Issue Date. YYYYMMDD.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_isin = ProtoField.new("Issue Isin", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issueisin", ftypes.STRING, nil, nil, nil, "Issue ISIN.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_name = ProtoField.new("Issue Name", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issuename", ftypes.STRING, nil, nil, nil, "Issue Name.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issued_amount = ProtoField.new("Issued Amount", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issuedamount", ftypes.UINT64, nil, nil, nil, "Total issued amount across constituents (20 ASCII digits). Unit: KRW.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issued_amount_weight = ProtoField.new("Issued Amount Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issuedamountweight", ftypes.DOUBLE, nil, nil, nil, "Weighted issued amount (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issuer_name = ProtoField.new("Issuer Name", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.issuername", ftypes.STRING, nil, nil, nil, "Issuer Name.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.last_valuation_base_date = ProtoField.new("Last Valuation Base Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.lastvaluationbasedate", ftypes.STRING, nil, nil, nil, "Last Valuation Base Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_capitalization_weight = ProtoField.new("Market Capitalization Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.marketcapitalizationweight", ftypes.DOUBLE, nil, nil, nil, "Weighted market capitalization (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index = ProtoField.new("Market Price Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.marketpriceindex", ftypes.DOUBLE, nil, nil, nil, "Market Price Index.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index_krx = ProtoField.new("Market Price Index Krx", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.marketpriceindexkrx", ftypes.DOUBLE, nil, nil, nil, "Market price index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index_ktb = ProtoField.new("Market Price Index Ktb", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.marketpriceindexktb", ftypes.DOUBLE, nil, nil, nil, "Market price index (11 ASCII digits with 4 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index_weight = ProtoField.new("Market Price Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.marketpriceindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted market price index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.maturity_code = ProtoField.new("Maturity Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.maturitycode", ftypes.STRING, nil, nil, nil, "Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for the specific maturity bucket.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.maturity_date = ProtoField.new("Maturity Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.maturitydate", ftypes.STRING, nil, nil, nil, "Maturity Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.messagesequencenumber", ftypes.UINT32, nil, nil, nil, "Message sequence number assigned by the Market Engine.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.message_sequence_number_treasury = ProtoField.new("Message Sequence Number Treasury", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.messagesequencenumbertreasury", ftypes.STRING, nil, nil, nil, "Message Sequence Number.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_bond_accrued_interest = ProtoField.new("Previous Day Bond Accrued Interest", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdaybondaccruedinterest", ftypes.DOUBLE, nil, nil, nil, "Previous Day Bond Accrued Interest.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_clean_price = ProtoField.new("Previous Day Clean Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdaycleanprice", ftypes.DOUBLE, nil, nil, nil, "Previous Day Clean Price.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_convexity = ProtoField.new("Previous Day Convexity", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayconvexity", ftypes.DOUBLE, nil, nil, nil, "Previous Day Convexity.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_duration = ProtoField.new("Previous Day Duration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayduration", ftypes.DOUBLE, nil, nil, nil, "Previous Day Duration.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_occurrence_cash = ProtoField.new("Previous Day Occurrence Cash", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayoccurrencecash", ftypes.DOUBLE, nil, nil, nil, "Previous Day Occurrence Cash.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_price = ProtoField.new("Previous Day Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayprice", ftypes.DOUBLE, nil, nil, nil, "Previous Day Price.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_weight = ProtoField.new("Previous Day Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayweight", ftypes.DOUBLE, nil, nil, nil, "Previous Day Weight.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_ytm_market_value = ProtoField.new("Previous Day Ytm Market Value", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.previousdayytmmarketvalue", ftypes.DOUBLE, nil, nil, nil, "Previous Day YTM Market Value. Unit: percent.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.reinvest_call_cash = ProtoField.new("Reinvest Call Cash", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.reinvestcallcash", ftypes.DOUBLE, nil, nil, nil, "Reinvested call cash during the calculation period (26 ASCII digits with 6 implied decimal places).")
-omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.total_earnings_index = ProtoField.new("Total Earnings Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.totalearningsindex", ftypes.DOUBLE, nil, nil, nil, "Total earnings index value (16 ASCII digits with 6 implied decimal places).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.remaining_expiration = ProtoField.new("Remaining Expiration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.remainingexpiration", ftypes.DOUBLE, nil, nil, nil, "Remaining Expiration. Unit: year.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.sector_class = ProtoField.new("Sector Class", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.sectorclass", ftypes.STRING, nil, nil, nil, "Sector Class.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.sequence_number = ProtoField.new("Sequence Number", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.sequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence Number.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_bond_accrued_interest = ProtoField.new("Today Bond Accrued Interest", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todaybondaccruedinterest", ftypes.DOUBLE, nil, nil, nil, "Today Bond Accrued Interest.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_clean_price = ProtoField.new("Today Clean Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todaycleanprice", ftypes.DOUBLE, nil, nil, nil, "Today Clean Price.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_convexity = ProtoField.new("Today Convexity", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayconvexity", ftypes.DOUBLE, nil, nil, nil, "Today Convexity.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_duration = ProtoField.new("Today Duration", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayduration", ftypes.DOUBLE, nil, nil, nil, "Today Duration.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_occurrence_cash = ProtoField.new("Today Occurrence Cash", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayoccurrencecash", ftypes.DOUBLE, nil, nil, nil, "Today Occurrence Cash.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_price = ProtoField.new("Today Price", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayprice", ftypes.DOUBLE, nil, nil, nil, "Today Price.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_weight = ProtoField.new("Today Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayweight", ftypes.DOUBLE, nil, nil, nil, "Today Weight.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_ytm_market_value = ProtoField.new("Today Ytm Market Value", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.todayytmmarketvalue", ftypes.DOUBLE, nil, nil, nil, "Today YTM Market Value. Unit: percent.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.total_earnings_index = ProtoField.new("Total Earnings Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.totalearningsindex", ftypes.DOUBLE, nil, nil, nil, "Total Earnings Index.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.total_earnings_index_weight = ProtoField.new("Total Earnings Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.totalearningsindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted total earnings index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.total_profit_index = ProtoField.new("Total Profit Index", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.totalprofitindex", ftypes.DOUBLE, nil, nil, nil, "Total profit index (11 ASCII digits with 4 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.tr_code = ProtoField.new("Tr Code", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.trcode", ftypes.STRING, nil, nil, nil, "Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by concatenating a 2-character Data Category (message family, e.g. \"IA\" Krx Index, \"B6\" Quote, \"C4\" Negotiated Trade, \"A7\" Market Operation TS) with a 3-character Information Category (market/product variant, typically 2-digit information code plus 1-character market code, e.g. \"01S\" = Equities/KOSPI, \"01F\" = Derivatives, \"000\" = All Market).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.transmission_time = ProtoField.new("Transmission Time", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.transmissiontime", ftypes.STRING, nil, nil, nil, "Transmission time in HHMMSSMM format (8 ASCII digits).")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.valuation_base_date = ProtoField.new("Valuation Base Date", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.valuationbasedate", ftypes.STRING, nil, nil, nil, "Valuation Base Date. YYYYMMDD.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight = ProtoField.new("Weight Of Call Re Investment Index Value For Integrity Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.weightofcallreinvestmentindexvalueforintegrityindexweight", ftypes.DOUBLE, nil, nil, nil, "Integrity-index weight for the call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.weight_of_clean_index_value_for_integrity_index_weight = ProtoField.new("Weight Of Clean Index Value For Integrity Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.weightofcleanindexvalueforintegrityindexweight", ftypes.DOUBLE, nil, nil, nil, "Integrity-index weight for the clean index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.weight_of_sum_index_value_for_integrity_index_weight = ProtoField.new("Weight Of Sum Index Value For Integrity Index Weight", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.weightofsumindexvalueforintegrityindexweight", ftypes.DOUBLE, nil, nil, nil, "Integrity-index weight for the sum index value (16 ASCII digits with 6 implied decimal places).")
@@ -110,9 +148,16 @@ omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.bond_index_krx_message
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.bond_ktb_index_message = ProtoField.new("Bond Ktb Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.bondktbindexmessage", ftypes.STRING, nil, nil, nil, "Bond KTB Index intraday calculation. Reports total profit, clean price, market price, call and zero re-investment indices, futures basis price, duration, convexity, and YTM for one KTB-based Bond Index ID.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.bond_ktb_index_term_structure_message = ProtoField.new("Bond Ktb Index Term Structure Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.bondktbindextermstructuremessage", ftypes.STRING, nil, nil, nil, "Bond KTB Index TermStructure. One record per ISIN constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent flag.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.bond_prime_index_message = ProtoField.new("Bond Prime Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.bondprimeindexmessage", ftypes.STRING, nil, nil, nil, "Bond Prime Index intraday calculation. Reports clean and total-earnings index values plus their weighted variants and average duration / convexity / yield for one Group Code and Maturity Code pair.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_1_holiday_message = ProtoField.new("Foreign Partnership Index 1 Holiday Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.foreignpartnershipindex1holidaymessage", ftypes.STRING, nil, nil, nil, "Value on a KRX holiday of an index in partnership with foreign institutions, group 1. Batch data sent at 8:30 on the next business day.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_1_message = ProtoField.new("Foreign Partnership Index 1 Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.foreignpartnershipindex1message", ftypes.STRING, nil, nil, nil, "Real-time value of an index in partnership with foreign institutions, group 1: Korea Taiwan IT Premier Index, S&P/KRX Carbon Efficient Capped and S&P/KRX ESG Dividend Opportunities Index.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_2_message = ProtoField.new("Foreign Partnership Index 2 Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.foreignpartnershipindex2message", ftypes.STRING, nil, nil, nil, "Real-time value of an index in partnership with foreign institutions, group 2: the KRX CSI Korea China indices.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.global_index_message = ProtoField.new("Global Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.globalindexmessage", ftypes.STRING, nil, nil, nil, "Global Index real-time message. Reports the current value of a foreign index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native currency.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_estimated_index_message = ProtoField.new("Krx Estimated Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.krxestimatedindexmessage", ftypes.STRING, nil, nil, nil, "Krx Estimated Index real-time message. Reports the estimated index value during the pre-opening simultaneous-trading window or during regular session estimation. Identical field layout to the Krx Index Message.")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_index_message = ProtoField.new("Krx Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.krxindexmessage", ftypes.STRING, nil, nil, nil, "Krx Index real-time message. Reports current index value, change against previous day, accumulated trading volume, and accumulated trading value for one index. The Index ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity Derivatives) this record belongs to.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_us_treasury_bond_10_y_index_constituent_message = ProtoField.new("Krx Us Treasury Bond 10 Y Index Constituent Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.krxustreasurybond10yindexconstituentmessage", ftypes.STRING, nil, nil, nil, "A constituent of the KRX U.S. Treasury Bond 10Y Index, end of day: the issue, and its valuation on the valuation base date and on the one before. Batch data sent at 19:00:00.")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_us_treasury_bond_10_y_index_message = ProtoField.new("Krx Us Treasury Bond 10 Y Index Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.krxustreasurybond10yindexmessage", ftypes.STRING, nil, nil, nil, "KRX U.S. Treasury Bond 10Y Index, end of day. Batch data sent at 19:00:00.")
+
+-- Koscom MdcsRealtime IndexProduct2 1.39 Session Messages
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.indexproduct2.exture.v1.39.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
 -----------------------------------------------------------------------
@@ -138,11 +183,13 @@ local show = {}
 -- Koscom MdcsRealtime IndexProduct2 Exture 1.39 Element Dissection Options
 show.application_messages = true
 show.structs = true
+show.session_messages = true
 show.padding = false
 
 -- Register Koscom MdcsRealtime IndexProduct2 Exture 1.39 Show Options
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 
 -- Handle changed preferences
@@ -154,6 +201,9 @@ function omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs_changed()
   end
   if show.padding ~= omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_padding then
     show.padding = omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_padding
+  end
+  if show.session_messages ~= omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_session_messages then
+    show.session_messages = omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_session_messages
   end
   if show.structs ~= omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_structs then
     show.structs = omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.prefs.show_structs
@@ -309,8 +359,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_cash.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Accumulated Trading Value: Accumulated trading value of the index constituents (12 ASCII digits).
--- Unit: Million KRW.
+-- Accumulated Trading Value: Accumulated trading value. Always 000000000000.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_value = {}
 
@@ -343,8 +392,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_value.dissect
 end
 
 -----------------------------------------------------------------------
--- Accumulated Trading Volume: Accumulated trading volume of the index constituents (12 ASCII
--- digits). Unit: 1,000 shares.
+-- Accumulated Trading Volume: Accumulated trading volume. Always 000000000000.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_volume = {}
 
@@ -377,8 +425,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_volume.dissec
 end
 
 -----------------------------------------------------------------------
--- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
--- implied decimal places).
+-- Average Convexity: Average Convexity.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_convexity = {}
 
@@ -425,7 +472,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_convexity.dissect = funct
 end
 
 -----------------------------------------------------------------------
--- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
+-- Average Coupon Price: Average Coupon Price. Unit: percent.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_coupon_price = {}
 
@@ -519,8 +566,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_current_yield.dissect = f
 end
 
 -----------------------------------------------------------------------
--- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
--- decimal places).
+-- Average Duration: Average Duration.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_duration = {}
 
@@ -615,8 +661,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_forward_ytm.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
--- decimal places). Unit: year.
+-- Average Remaining Maturity Price: Average Remaining Maturity Price. Unit: year.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_remaining_maturity_price = {}
 
@@ -748,8 +793,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_spread_sign.dissect = fun
 end
 
 -----------------------------------------------------------------------
--- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
--- places). Unit: percent.
+-- Average Yld: Average YLD. Unit: percent.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_yld = {}
 
@@ -952,6 +996,35 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.basis_price.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
+-- Batch Date: Batch Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date = {}
+
+-- Size: Batch Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.size = 8
+
+-- Display: Batch Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.display = function(value)
+  if #value < 8 then
+    return "Batch Date: "..value
+  end
+
+  return "Batch Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Batch Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.batch_date, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id = {}
@@ -960,8 +1033,13 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id = {}
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id.size = 6
 
 -- Display: Bond Index Id
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id.labels = {
+  ["BGG01T"] = "Bond Index Id: Ktb Index (BGG01T)",
+  ["BGG03T"] = "Bond Index Id: Ktb 10y Index (BGG03T)",
+}
+
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id.display = function(value)
-  return "Bond Index Id: "..value
+  return koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id.labels[value] or "Bond Index Id: Unknown("..value..")"
 end
 
 -- Dissect: Bond Index Id
@@ -977,7 +1055,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_id.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Business Date: Business date for the index calculation in YYYYMMDD format.
+-- Business Date: Business Date. YYYYMMDD.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.business_date = {}
 
@@ -1006,7 +1084,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.business_date.dissect = function(
 end
 
 -----------------------------------------------------------------------
--- Calculating Date: Calculation date in YYYYMMDD format.
+-- Calculating Date: Calculating Date. YYYYMMDD.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculating_date = {}
 
@@ -1064,8 +1142,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculating_time.dissect = functi
 end
 
 -----------------------------------------------------------------------
--- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
--- regular session: final calculation timestamp.
+-- Calculation Time: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time = {}
 
@@ -1076,7 +1153,18 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.size = 6
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -1336,6 +1424,53 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price.dissect = function(bu
 end
 
 -----------------------------------------------------------------------
+-- Clean Price Index: Clean Price Index.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index = {}
+
+-- Size: Clean Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.size = 16
+
+-- Display: Clean Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Clean Price Index: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Clean Price Index: "..text.." (expected 6 places)"
+  end
+
+  return "Clean Price Index: "..text
+end
+
+-- Dissect: Clean Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index, range, value, "Clean Price Index: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Clean Price Index is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.clean_price_index, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index_krx = {}
@@ -1478,6 +1613,48 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index_weight.dissect 
 end
 
 -----------------------------------------------------------------------
+-- Closing Price Type Code: Space during the regular session, 0 the day's closing price, 1 the
+-- previous day's closing price, 2 no calculation during the regular session.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code = {}
+
+-- Size: Closing Price Type Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.size = 1
+
+-- Parse: Closing Price Type Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.parse = TvbRange.string
+
+-- Display: Closing Price Type Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.display = function(value)
+  if value == " " then
+    return "Closing Price Type Code: Regular Session (<whitespace>)"
+  end
+  if value == "0" then
+    return "Closing Price Type Code: Closing Price (0)"
+  end
+  if value == "1" then
+    return "Closing Price Type Code: Previous Days Closing Price (1)"
+  end
+  if value == "2" then
+    return "Closing Price Type Code: No Calculation During Regular Session (2)"
+  end
+
+  return "Closing Price Type Code: Unknown("..value..")"
+end
+
+-- Dissect: Closing Price Type Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.size
+  local range = buffer(offset, length)
+  local value = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.parse(range, koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding)
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.closing_price_type_code, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.convexity = {}
@@ -1525,7 +1702,32 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.convexity.dissect = function(buff
 end
 
 -----------------------------------------------------------------------
--- Currency Code: ISO 4217 currency code of the index value.
+-- Credit Grade: Credit Grade.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade = {}
+
+-- Size: Credit Grade
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.size = 4
+
+-- Display: Credit Grade
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.display = function(value)
+  return "Credit Grade: "..value
+end
+
+-- Dissect: Credit Grade
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.credit_grade, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Currency Code: Currency Code.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.currency_code = {}
 
@@ -1538,7 +1740,6 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",
@@ -1595,6 +1796,35 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.current_time.dissect = function(b
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.current_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.current_time, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Date: Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.date = {}
+
+-- Size: Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.size = 8
+
+-- Display: Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.display = function(value)
+  if #value < 8 then
+    return "Date: "..value
+  end
+
+  return "Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.date, range, value, display)
 
   return offset + length, value
 end
@@ -1674,6 +1904,53 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect = function(bu
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.end_keyword, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Face Yield: Face Yield. Unit: percent.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield = {}
+
+-- Size: Face Yield
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.size = 14
+
+-- Display: Face Yield
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Face Yield: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 5 then
+    return "Face Yield: "..text.." (expected 5 places)"
+  end
+
+  return "Face Yield: "..text
+end
+
+-- Dissect: Face Yield
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.face_yield, range, value, "Face Yield: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Face Yield is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.face_yield, range, value, display)
 
   return offset + length, value
 end
@@ -1763,8 +2040,13 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code = {}
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code.size = 5
 
 -- Display: Group Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code.labels = {
+  ["00000"] = "Group Code: Composite Index (00000)",
+  ["10000"] = "Group Code: Ktb (10000)",
+}
+
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code.display = function(value)
-  return "Group Code: "..value
+  return koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code.labels[value] or "Group Code: Unknown("..value..")"
 end
 
 -- Dissect: Group Code
@@ -1780,7 +2062,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.group_code.dissect = function(buf
 end
 
 -----------------------------------------------------------------------
--- Index: Current index value (9 ASCII digits with 2 implied decimal places).
+-- Index: Current index value.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.index = {}
 
@@ -1827,8 +2109,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.dissect = function(buffer, 
 end
 
 -----------------------------------------------------------------------
--- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
--- ASCII digits with 2 implied decimal places).
+-- Index Change Against The Previous Day: Magnitude of the index change against the previous day.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_against_the_previous_day = {}
 
@@ -1909,6 +2190,31 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_sign_against_the_pre
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_change_sign_against_the_previous_day, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Index Code: ISIN code of the index: KRD020020JY7.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code = {}
+
+-- Size: Index Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.size = 12
+
+-- Display: Index Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.display = function(value)
+  return "Index Code: "..value
+end
+
+-- Dissect: Index Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_code, range, value, display)
 
   return offset + length, value
 end
@@ -2007,6 +2313,56 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_market_capitalization.disse
 end
 
 -----------------------------------------------------------------------
+-- Index Name: Index Name: KRX U.S. Treasury Bond 10Y Index.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name = {}
+
+-- Size: Index Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.size = 80
+
+-- Display: Index Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.display = function(value)
+  return "Index Name: "..value
+end
+
+-- Dissect: Index Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_name, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Index Name In En: Index Name in EN: KRX U.S. Treasury Bond 10Y Index.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en = {}
+
+-- Size: Index Name In En
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.size = 80
+
+-- Display: Index Name In En
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.display = function(value)
+  return "Index Name In En: "..value
+end
+
+-- Dissect: Index Name In En
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.index_name_in_en, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
 -- digits).
 
@@ -2041,6 +2397,39 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_number_of_securities.dissec
 end
 
 -----------------------------------------------------------------------
+-- Interest Calculation Cycle: Interest Calculation Cycle.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle = {}
+
+-- Size: Interest Calculation Cycle
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.size = 4
+
+-- Display: Interest Calculation Cycle
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.display = function(value)
+  return "Interest Calculation Cycle: "..value
+end
+
+-- Dissect: Interest Calculation Cycle
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.interest_calculation_cycle, range, value, "Interest Calculation Cycle: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Interest Calculation Cycle is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.interest_calculation_cycle, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Isin Code: ISIN code for the index. Refer to Code Table sheet "Index List by Contracts
 -- (Real-Time)".
 
@@ -2062,6 +2451,85 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.dissect = function(buff
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.isin_code, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Issue Date: Issue Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date = {}
+
+-- Size: Issue Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.size = 8
+
+-- Display: Issue Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.display = function(value)
+  if #value < 8 then
+    return "Issue Date: "..value
+  end
+
+  return "Issue Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Issue Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_date, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Issue Isin: Issue ISIN.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin = {}
+
+-- Size: Issue Isin
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.size = 12
+
+-- Display: Issue Isin
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.display = function(value)
+  return "Issue Isin: "..value
+end
+
+-- Dissect: Issue Isin
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_isin, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Issue Name: Issue Name.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name = {}
+
+-- Size: Issue Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.size = 40
+
+-- Display: Issue Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.display = function(value)
+  return "Issue Name: "..value
+end
+
+-- Dissect: Issue Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issue_name, range, value, display)
 
   return offset + length, value
 end
@@ -2147,6 +2615,60 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.issued_amount_weight.dissect = fu
 end
 
 -----------------------------------------------------------------------
+-- Issuer Name: Issuer Name.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name = {}
+
+-- Size: Issuer Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.size = 80
+
+-- Display: Issuer Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.display = function(value)
+  return "Issuer Name: "..value
+end
+
+-- Dissect: Issuer Name
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.issuer_name, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Last Valuation Base Date: Last Valuation Base Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date = {}
+
+-- Size: Last Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.size = 8
+
+-- Display: Last Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.display = function(value)
+  if #value < 8 then
+    return "Last Valuation Base Date: "..value
+  end
+
+  return "Last Valuation Base Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Last Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.last_valuation_base_date, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
 -- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -2190,6 +2712,53 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_capitalization_weight.diss
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_capitalization_weight.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_capitalization_weight, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Market Price Index: Market Price Index.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index = {}
+
+-- Size: Market Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.size = 16
+
+-- Display: Market Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Market Price Index: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Market Price Index: "..text.." (expected 6 places)"
+  end
+
+  return "Market Price Index: "..text
+end
+
+-- Dissect: Market Price Index
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index, range, value, "Market Price Index: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Market Price Index is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.market_price_index, range, value, display)
 
   return offset + length, value
 end
@@ -2346,8 +2915,21 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code = {}
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.size = 3
 
 -- Display: Maturity Code
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.labels = {
+  ["000"] = "Maturity Code: Overall (000)",
+  ["100"] = "Maturity Code: 3 Years (100)",
+  ["110"] = "Maturity Code: 3 Years Prompt Contract (110)",
+  ["120"] = "Maturity Code: 3 Years Front Contract (120)",
+  ["200"] = "Maturity Code: 5 Years (200)",
+  ["210"] = "Maturity Code: 5 Years Prompt Contract (210)",
+  ["220"] = "Maturity Code: 5 Years Front Contract (220)",
+  ["300"] = "Maturity Code: 10 Years (300)",
+  ["310"] = "Maturity Code: 10 Years Prompt Contract (310)",
+  ["320"] = "Maturity Code: 10 Years Front Contract (320)",
+}
+
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.display = function(value)
-  return "Maturity Code: "..value
+  return koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.labels[value] or "Maturity Code: Unknown("..value..")"
 end
 
 -- Dissect: Maturity Code
@@ -2358,6 +2940,35 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.dissect = function(
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_code.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.maturity_code, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Maturity Date: Maturity Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date = {}
+
+-- Size: Maturity Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.size = 8
+
+-- Display: Maturity Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.display = function(value)
+  if #value < 8 then
+    return "Maturity Date: "..value
+  end
+
+  return "Maturity Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Maturity Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.maturity_date, range, value, display)
 
   return offset + length, value
 end
@@ -2398,6 +3009,407 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number.dissect =
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.message_sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Message Sequence Number Treasury: Message Sequence Number.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury = {}
+
+-- Size: Message Sequence Number Treasury
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.size = 8
+
+-- Display: Message Sequence Number Treasury
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.display = function(value)
+  return "Message Sequence Number Treasury: "..value
+end
+
+-- Dissect: Message Sequence Number Treasury
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.message_sequence_number_treasury, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Bond Accrued Interest: Previous Day Bond Accrued Interest.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest = {}
+
+-- Size: Previous Day Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.size = 16
+
+-- Display: Previous Day Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Bond Accrued Interest: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Bond Accrued Interest: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Bond Accrued Interest: "..text
+end
+
+-- Dissect: Previous Day Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_bond_accrued_interest, range, value, "Previous Day Bond Accrued Interest: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Bond Accrued Interest is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_bond_accrued_interest, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Clean Price: Previous Day Clean Price.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price = {}
+
+-- Size: Previous Day Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.size = 16
+
+-- Display: Previous Day Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Clean Price: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Clean Price: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Clean Price: "..text
+end
+
+-- Dissect: Previous Day Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_clean_price, range, value, "Previous Day Clean Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Clean Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_clean_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Convexity: Previous Day Convexity.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity = {}
+
+-- Size: Previous Day Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.size = 17
+
+-- Display: Previous Day Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Convexity: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Convexity: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Convexity: "..text
+end
+
+-- Dissect: Previous Day Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_convexity, range, value, "Previous Day Convexity: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Convexity is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_convexity, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Duration: Previous Day Duration.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration = {}
+
+-- Size: Previous Day Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.size = 17
+
+-- Display: Previous Day Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Duration: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Duration: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Duration: "..text
+end
+
+-- Dissect: Previous Day Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_duration, range, value, "Previous Day Duration: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Duration is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_duration, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Occurrence Cash: Previous Day Occurrence Cash.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash = {}
+
+-- Size: Previous Day Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.size = 26
+
+-- Display: Previous Day Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Occurrence Cash: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Occurrence Cash: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Occurrence Cash: "..text
+end
+
+-- Dissect: Previous Day Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_occurrence_cash, range, value, "Previous Day Occurrence Cash: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Occurrence Cash is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_occurrence_cash, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Price: Previous Day Price.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price = {}
+
+-- Size: Previous Day Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.size = 16
+
+-- Display: Previous Day Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Price: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Price: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Price: "..text
+end
+
+-- Dissect: Previous Day Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_price, range, value, "Previous Day Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Weight: Previous Day Weight.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight = {}
+
+-- Size: Previous Day Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.size = 13
+
+-- Display: Previous Day Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Weight: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Weight: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Weight: "..text
+end
+
+-- Dissect: Previous Day Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_weight, range, value, "Previous Day Weight: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Weight is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_weight, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Previous Day Ytm Market Value: Previous Day YTM Market Value. Unit: percent.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value = {}
+
+-- Size: Previous Day Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.size = 13
+
+-- Display: Previous Day Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Previous Day Ytm Market Value: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Previous Day Ytm Market Value: "..text.." (expected 6 places)"
+  end
+
+  return "Previous Day Ytm Market Value: "..text
+end
+
+-- Dissect: Previous Day Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_ytm_market_value, range, value, "Previous Day Ytm Market Value: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Previous Day Ytm Market Value is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.previous_day_ytm_market_value, range, value, display)
 
   return offset + length, value
 end
@@ -2451,7 +3463,488 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.reinvest_call_cash.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
+-- Remaining Expiration: Remaining Expiration. Unit: year.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration = {}
+
+-- Size: Remaining Expiration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.size = 22
+
+-- Display: Remaining Expiration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Remaining Expiration: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 8 then
+    return "Remaining Expiration: "..text.." (expected 8 places)"
+  end
+
+  return "Remaining Expiration: "..text
+end
+
+-- Dissect: Remaining Expiration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.remaining_expiration, range, value, "Remaining Expiration: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Remaining Expiration is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.remaining_expiration, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sector Class: Sector Class.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class = {}
+
+-- Size: Sector Class
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.size = 8
+
+-- Display: Sector Class
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.display = function(value)
+  return "Sector Class: "..value
+end
+
+-- Dissect: Sector Class
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.sector_class, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Sequence Number: Sequence Number.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number = {}
+
+-- Size: Sequence Number
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.size = 11
+
+-- Display: Sequence Number
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.display = function(value)
+  return "Sequence Number: "..value
+end
+
+-- Dissect: Sequence Number
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.size
+  local range = buffer(offset, length)
+  local value = ascii_to_uint64(range:string())
+
+  if value == nil then
+    value = UInt64.new("0")
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Bond Accrued Interest: Today Bond Accrued Interest.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest = {}
+
+-- Size: Today Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.size = 16
+
+-- Display: Today Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Bond Accrued Interest: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Bond Accrued Interest: "..text.." (expected 6 places)"
+  end
+
+  return "Today Bond Accrued Interest: "..text
+end
+
+-- Dissect: Today Bond Accrued Interest
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_bond_accrued_interest, range, value, "Today Bond Accrued Interest: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Bond Accrued Interest is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_bond_accrued_interest, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Clean Price: Today Clean Price.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price = {}
+
+-- Size: Today Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.size = 16
+
+-- Display: Today Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Clean Price: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Clean Price: "..text.." (expected 6 places)"
+  end
+
+  return "Today Clean Price: "..text
+end
+
+-- Dissect: Today Clean Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_clean_price, range, value, "Today Clean Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Clean Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_clean_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Convexity: Today Convexity.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity = {}
+
+-- Size: Today Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.size = 17
+
+-- Display: Today Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Convexity: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Convexity: "..text.." (expected 6 places)"
+  end
+
+  return "Today Convexity: "..text
+end
+
+-- Dissect: Today Convexity
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_convexity, range, value, "Today Convexity: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Convexity is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_convexity, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Duration: Today Duration.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration = {}
+
+-- Size: Today Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.size = 17
+
+-- Display: Today Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Duration: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Duration: "..text.." (expected 6 places)"
+  end
+
+  return "Today Duration: "..text
+end
+
+-- Dissect: Today Duration
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_duration, range, value, "Today Duration: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Duration is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_duration, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Occurrence Cash: Today Occurrence Cash.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash = {}
+
+-- Size: Today Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.size = 26
+
+-- Display: Today Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Occurrence Cash: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Occurrence Cash: "..text.." (expected 6 places)"
+  end
+
+  return "Today Occurrence Cash: "..text
+end
+
+-- Dissect: Today Occurrence Cash
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_occurrence_cash, range, value, "Today Occurrence Cash: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Occurrence Cash is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_occurrence_cash, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Price: Today Price.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price = {}
+
+-- Size: Today Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.size = 16
+
+-- Display: Today Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Price: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Price: "..text.." (expected 6 places)"
+  end
+
+  return "Today Price: "..text
+end
+
+-- Dissect: Today Price
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_price, range, value, "Today Price: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_price, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Weight: Today Weight.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight = {}
+
+-- Size: Today Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.size = 13
+
+-- Display: Today Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Weight: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Weight: "..text.." (expected 6 places)"
+  end
+
+  return "Today Weight: "..text
+end
+
+-- Dissect: Today Weight
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_weight, range, value, "Today Weight: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Weight is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_weight, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Today Ytm Market Value: Today YTM Market Value. Unit: percent.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value = {}
+
+-- Size: Today Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.size = 13
+
+-- Display: Today Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Today Ytm Market Value: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 6 then
+    return "Today Ytm Market Value: "..text.." (expected 6 places)"
+  end
+
+  return "Today Ytm Market Value: "..text
+end
+
+-- Dissect: Today Ytm Market Value
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.size
+  local range = buffer(offset, length)
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_ytm_market_value, range, value, "Today Ytm Market Value: Not Applicable")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.experts.not_a_number, "Today Ytm Market Value is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.today_ytm_market_value, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Total Earnings Index: Total Earnings Index.
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.total_earnings_index = {}
 
@@ -2614,6 +4107,11 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.tr_code.labels = {
   ["K1000"] = "Tr Code: Bond Ktb Index Message (K1000)",
   ["K8000"] = "Tr Code: Bond Ktb Index Term Structure Message (K8000)",
   ["IG000"] = "Tr Code: Bond Index Krx Message (IG000)",
+  ["Z5000"] = "Tr Code: Foreign Partnership Index 1 Message (Z5000)",
+  ["Z6000"] = "Tr Code: Foreign Partnership Index 2 Message (Z6000)",
+  ["Z4000"] = "Tr Code: Foreign Partnership Index 1 Holiday Message (Z4000)",
+  ["IH000"] = "Tr Code: Krx Us Treasury Bond 10 Y Index Message (IH000)",
+  ["II000"] = "Tr Code: Krx Us Treasury Bond 10 Y Index Constituent Message (II000)",
 }
 
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.tr_code.display = function(value)
@@ -2660,6 +4158,35 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.transmission_time.dissect = funct
   local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.transmission_time.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.transmission_time, range, value, display)
+
+  return offset + length, value
+end
+
+-----------------------------------------------------------------------
+-- Valuation Base Date: Valuation Base Date. YYYYMMDD.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date = {}
+
+-- Size: Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.size = 8
+
+-- Display: Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.display = function(value)
+  if #value < 8 then
+    return "Valuation Base Date: "..value
+  end
+
+  return "Valuation Base Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
+end
+
+-- Dissect: Valuation Base Date
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.dissect = function(buffer, offset, packet, parent)
+  local length = koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct2_exture_v1_39.text_encoding))
+  local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.display(value, buffer, offset, packet, parent)
+
+  tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.valuation_base_date, range, value, display)
 
   return offset + length, value
 end
@@ -3004,6 +4531,511 @@ end
 -----------------------------------------------------------------------
 -- Dissect Koscom MdcsRealtime IndexProduct2 Exture 1.39
 -----------------------------------------------------------------------
+
+-----------------------------------------------------------------------
+-- Krx Us Treasury Bond 10 Y Index Constituent Message: A constituent of the KRX U.S. Treasury Bond
+-- 10Y Index, end of day: the issue, and its valuation on the valuation base date and on the one
+-- before. Batch data sent at 19:00:00.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message = {}
+
+-- Size: Krx Us Treasury Bond 10 Y Index Constituent Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.size =
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.currency_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.size
+
+-- Display: Krx Us Treasury Bond 10 Y Index Constituent Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Krx Us Treasury Bond 10 Y Index Constituent Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Sequence Number: Long
+  index, sequence_number = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Date: String
+  index, date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.date.dissect(buffer, index, packet, parent)
+
+  -- Index Code: String
+  index, index_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_code.dissect(buffer, index, packet, parent)
+
+  -- Index Id: String
+  index, index_id = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.dissect(buffer, index, packet, parent)
+
+  -- Index Name: String
+  index, index_name = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name.dissect(buffer, index, packet, parent)
+
+  -- Index Name In En: String
+  index, index_name_in_en = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_name_in_en.dissect(buffer, index, packet, parent)
+
+  -- Issue Isin: String
+  index, issue_isin = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_isin.dissect(buffer, index, packet, parent)
+
+  -- Issue Name: String
+  index, issue_name = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_name.dissect(buffer, index, packet, parent)
+
+  -- Issuer Name: String
+  index, issuer_name = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issuer_name.dissect(buffer, index, packet, parent)
+
+  -- Issue Date: String
+  index, issue_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.issue_date.dissect(buffer, index, packet, parent)
+
+  -- Maturity Date: String
+  index, maturity_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.maturity_date.dissect(buffer, index, packet, parent)
+
+  -- Remaining Expiration: FLOAT128
+  index, remaining_expiration = koscom_mdcsrealtime_indexproduct2_exture_v1_39.remaining_expiration.dissect(buffer, index, packet, parent)
+
+  -- Face Yield: Double
+  index, face_yield = koscom_mdcsrealtime_indexproduct2_exture_v1_39.face_yield.dissect(buffer, index, packet, parent)
+
+  -- Interest Calculation Cycle: Int
+  index, interest_calculation_cycle = koscom_mdcsrealtime_indexproduct2_exture_v1_39.interest_calculation_cycle.dissect(buffer, index, packet, parent)
+
+  -- Currency Code: String
+  index, currency_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.currency_code.dissect(buffer, index, packet, parent)
+
+  -- Credit Grade: String
+  index, credit_grade = koscom_mdcsrealtime_indexproduct2_exture_v1_39.credit_grade.dissect(buffer, index, packet, parent)
+
+  -- Sector Class: String
+  index, sector_class = koscom_mdcsrealtime_indexproduct2_exture_v1_39.sector_class.dissect(buffer, index, packet, parent)
+
+  -- Valuation Base Date: String
+  index, valuation_base_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.valuation_base_date.dissect(buffer, index, packet, parent)
+
+  -- Today Clean Price: FLOAT128
+  index, today_clean_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_clean_price.dissect(buffer, index, packet, parent)
+
+  -- Today Price: FLOAT128
+  index, today_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_price.dissect(buffer, index, packet, parent)
+
+  -- Today Weight: Double
+  index, today_weight = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_weight.dissect(buffer, index, packet, parent)
+
+  -- Today Ytm Market Value: Double
+  index, today_ytm_market_value = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_ytm_market_value.dissect(buffer, index, packet, parent)
+
+  -- Today Bond Accrued Interest: FLOAT128
+  index, today_bond_accrued_interest = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_bond_accrued_interest.dissect(buffer, index, packet, parent)
+
+  -- Today Occurrence Cash: FLOAT128
+  index, today_occurrence_cash = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_occurrence_cash.dissect(buffer, index, packet, parent)
+
+  -- Today Duration: FLOAT128
+  index, today_duration = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_duration.dissect(buffer, index, packet, parent)
+
+  -- Today Convexity: FLOAT128
+  index, today_convexity = koscom_mdcsrealtime_indexproduct2_exture_v1_39.today_convexity.dissect(buffer, index, packet, parent)
+
+  -- Last Valuation Base Date: String
+  index, last_valuation_base_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.last_valuation_base_date.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Clean Price: FLOAT128
+  index, previous_day_clean_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_clean_price.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Price: FLOAT128
+  index, previous_day_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_price.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Weight: Double
+  index, previous_day_weight = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_weight.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Ytm Market Value: Double
+  index, previous_day_ytm_market_value = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_ytm_market_value.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Bond Accrued Interest: FLOAT128
+  index, previous_day_bond_accrued_interest = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_bond_accrued_interest.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Occurrence Cash: FLOAT128
+  index, previous_day_occurrence_cash = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_occurrence_cash.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Duration: FLOAT128
+  index, previous_day_duration = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_duration.dissect(buffer, index, packet, parent)
+
+  -- Previous Day Convexity: FLOAT128
+  index, previous_day_convexity = koscom_mdcsrealtime_indexproduct2_exture_v1_39.previous_day_convexity.dissect(buffer, index, packet, parent)
+
+  -- End Keyword: String
+  index, end_keyword = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Krx Us Treasury Bond 10 Y Index Constituent Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_us_treasury_bond_10_y_index_constituent_message, buffer(offset, 0))
+    local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Krx Us Treasury Bond 10 Y Index Message: KRX U.S. Treasury Bond 10Y Index, end of day. Batch data
+-- sent at 19:00:00.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message = {}
+
+-- Size: Krx Us Treasury Bond 10 Y Index Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.size =
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculating_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.total_earnings_index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_duration.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_convexity.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_yld.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_coupon_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_remaining_maturity_price.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.size
+
+-- Display: Krx Us Treasury Bond 10 Y Index Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Krx Us Treasury Bond 10 Y Index Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Sequence Number Treasury: String
+  index, message_sequence_number_treasury = koscom_mdcsrealtime_indexproduct2_exture_v1_39.message_sequence_number_treasury.dissect(buffer, index, packet, parent)
+
+  -- Calculating Date: String
+  index, calculating_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculating_date.dissect(buffer, index, packet, parent)
+
+  -- Index Id: String
+  index, index_id = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.dissect(buffer, index, packet, parent)
+
+  -- Total Earnings Index: FLOAT128
+  index, total_earnings_index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.total_earnings_index.dissect(buffer, index, packet, parent)
+
+  -- Clean Price Index: FLOAT128
+  index, clean_price_index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.clean_price_index.dissect(buffer, index, packet, parent)
+
+  -- Market Price Index: FLOAT128
+  index, market_price_index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.market_price_index.dissect(buffer, index, packet, parent)
+
+  -- Average Duration: FLOAT128
+  index, average_duration = koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_duration.dissect(buffer, index, packet, parent)
+
+  -- Average Convexity: FLOAT128
+  index, average_convexity = koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_convexity.dissect(buffer, index, packet, parent)
+
+  -- Average Yld: FLOAT128
+  index, average_yld = koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_yld.dissect(buffer, index, packet, parent)
+
+  -- Average Coupon Price: FLOAT128
+  index, average_coupon_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_coupon_price.dissect(buffer, index, packet, parent)
+
+  -- Average Remaining Maturity Price: FLOAT128
+  index, average_remaining_maturity_price = koscom_mdcsrealtime_indexproduct2_exture_v1_39.average_remaining_maturity_price.dissect(buffer, index, packet, parent)
+
+  -- End Keyword: String
+  index, end_keyword = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Krx Us Treasury Bond 10 Y Index Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.krx_us_treasury_bond_10_y_index_message, buffer(offset, 0))
+    local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Foreign Partnership Index 1 Holiday Message: Value on a KRX holiday of an index in partnership
+-- with foreign institutions, group 1. Batch data sent at 8:30 on the next business day.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message = {}
+
+-- Size: Foreign Partnership Index 1 Holiday Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.size =
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.business_date.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.size
+
+-- Display: Foreign Partnership Index 1 Holiday Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Foreign Partnership Index 1 Holiday Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Batch Date: String
+  index, batch_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.batch_date.dissect(buffer, index, packet, parent)
+
+  -- Business Date: String
+  index, business_date = koscom_mdcsrealtime_indexproduct2_exture_v1_39.business_date.dissect(buffer, index, packet, parent)
+
+  -- Index Id: String
+  index, index_id = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.dissect(buffer, index, packet, parent)
+
+  -- Isin Code: String
+  index, isin_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.dissect(buffer, index, packet, parent)
+
+  -- Index: Double
+  index, index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.dissect(buffer, index, packet, parent)
+
+  -- Closing Price Type Code: String
+  index, closing_price_type_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.dissect(buffer, index, packet, parent)
+
+  -- Filler 4: String
+  if show.padding then
+    index, filler_4 = koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size
+  end
+
+  -- End Keyword: String
+  index, end_keyword = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Foreign Partnership Index 1 Holiday Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_1_holiday_message, buffer(offset, 0))
+    local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Foreign Partnership Index 2 Message: Real-time value of an index in partnership with foreign
+-- institutions, group 2: the KRX CSI Korea China indices.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message = {}
+
+-- Size: Foreign Partnership Index 2 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.size =
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_sign_against_the_previous_day.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_against_the_previous_day.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_volume.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_value.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.size
+
+-- Display: Foreign Partnership Index 2 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Foreign Partnership Index 2 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Index Id: String
+  index, index_id = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.dissect(buffer, index, packet, parent)
+
+  -- Isin Code: String
+  index, isin_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.dissect(buffer, index, packet, parent)
+
+  -- Calculation Time: String
+  index, calculation_time = koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.dissect(buffer, index, packet, parent)
+
+  -- Index: Double
+  index, index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.dissect(buffer, index, packet, parent)
+
+  -- Index Change Sign Against The Previous Day: String
+  index, index_change_sign_against_the_previous_day = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_sign_against_the_previous_day.dissect(buffer, index, packet, parent)
+
+  -- Index Change Against The Previous Day: Double
+  index, index_change_against_the_previous_day = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_change_against_the_previous_day.dissect(buffer, index, packet, parent)
+
+  -- Accumulated Trading Volume: Long
+  index, accumulated_trading_volume = koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_volume.dissect(buffer, index, packet, parent)
+
+  -- Accumulated Trading Value: Long
+  index, accumulated_trading_value = koscom_mdcsrealtime_indexproduct2_exture_v1_39.accumulated_trading_value.dissect(buffer, index, packet, parent)
+
+  -- Closing Price Type Code: String
+  index, closing_price_type_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.dissect(buffer, index, packet, parent)
+
+  -- Filler 4: String
+  if show.padding then
+    index, filler_4 = koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size
+  end
+
+  -- End Keyword: String
+  index, end_keyword = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Foreign Partnership Index 2 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_2_message, buffer(offset, 0))
+    local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-----------------------------------------------------------------------
+-- Foreign Partnership Index 1 Message: Real-time value of an index in partnership with foreign
+-- institutions, group 1: Korea Taiwan IT Premier Index, S&P/KRX Carbon Efficient Capped and S&P/KRX
+-- ESG Dividend Opportunities Index.
+
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message = {}
+
+-- Size: Foreign Partnership Index 1 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.size =
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size + 
+  koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.size
+
+-- Display: Foreign Partnership Index 1 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Foreign Partnership Index 1 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Index Id: String
+  index, index_id = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index_id.dissect(buffer, index, packet, parent)
+
+  -- Isin Code: String
+  index, isin_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.isin_code.dissect(buffer, index, packet, parent)
+
+  -- Calculation Time: String
+  index, calculation_time = koscom_mdcsrealtime_indexproduct2_exture_v1_39.calculation_time.dissect(buffer, index, packet, parent)
+
+  -- Index: Double
+  index, index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.index.dissect(buffer, index, packet, parent)
+
+  -- Closing Price Type Code: String
+  index, closing_price_type_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.closing_price_type_code.dissect(buffer, index, packet, parent)
+
+  -- Filler 4: String
+  if show.padding then
+    index, filler_4 = koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + koscom_mdcsrealtime_indexproduct2_exture_v1_39.filler_4.size
+  end
+
+  -- End Keyword: String
+  index, end_keyword = koscom_mdcsrealtime_indexproduct2_exture_v1_39.end_keyword.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Foreign Partnership Index 1 Message
+koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.foreign_partnership_index_1_message, buffer(offset, 0))
+    local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    tree.set_len(parent, length)
+    local display = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.display(packet, parent, length)
+    tree.append_text(parent, display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.fields(buffer, offset, packet, parent)
+  end
+end
 
 -----------------------------------------------------------------------
 -- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
@@ -3738,7 +5770,7 @@ end
 
 -- Dissect: Polling Data Message
 koscom_mdcsrealtime_indexproduct2_exture_v1_39.polling_data_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = tree.add(parent, omi_koscom_mdcsrealtime_indexproduct2_exture_v1_39.fields.polling_data_message, buffer(offset, 0))
     local index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.polling_data_message.fields(buffer, offset, packet, parent)
@@ -3769,6 +5801,11 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.payload.dispatch = {
   ["K1000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_ktb_index_message.dissect,
   ["K8000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_ktb_index_term_structure_message.dissect,
   ["IG000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.bond_index_krx_message.dissect,
+  ["Z5000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_message.dissect,
+  ["Z6000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_2_message.dissect,
+  ["Z4000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.foreign_partnership_index_1_holiday_message.dissect,
+  ["IH000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_message.dissect,
+  ["II000"] = koscom_mdcsrealtime_indexproduct2_exture_v1_39.krx_us_treasury_bond_10_y_index_constituent_message.dissect,
 }
 
 -- Dissect: Payload
@@ -3803,7 +5840,7 @@ koscom_mdcsrealtime_indexproduct2_exture_v1_39.packet.dissect = function(buffer,
     -- Tr Code: String
     index, tr_code = koscom_mdcsrealtime_indexproduct2_exture_v1_39.tr_code.dissect(buffer, index, packet, parent)
 
-    -- Payload: Runtime Type with 8 branches
+    -- Payload: Runtime Type with 13 branches
     index = koscom_mdcsrealtime_indexproduct2_exture_v1_39.payload.dissect(buffer, index, packet, parent, tr_code)
   end
 

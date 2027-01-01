@@ -2332,7 +2332,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.fields = function(
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3138,7 +3138,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.fields = function(b
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = jpx_osederivatives_geniuminet_ouch_v5_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

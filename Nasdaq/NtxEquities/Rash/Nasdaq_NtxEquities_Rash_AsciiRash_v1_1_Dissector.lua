@@ -2669,7 +2669,7 @@ end
 nasdaq_ntxequities_rash_asciirash_v1_1.sequenced_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_ntxequities_rash_asciirash_v1_1.timestamp.dissect(buffer, index, packet, parent)
 
   -- Sequenced Message Type: 1 Byte Ascii String Enum with 7 values
@@ -2859,7 +2859,7 @@ nasdaq_ntxequities_rash_asciirash_v1_1.login_accepted_packet.fields = function(b
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_ntxequities_rash_asciirash_v1_1.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_ntxequities_rash_asciirash_v1_1.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3613,7 +3613,7 @@ nasdaq_ntxequities_rash_asciirash_v1_1.login_request_packet.fields = function(bu
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_ntxequities_rash_asciirash_v1_1.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_ntxequities_rash_asciirash_v1_1.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

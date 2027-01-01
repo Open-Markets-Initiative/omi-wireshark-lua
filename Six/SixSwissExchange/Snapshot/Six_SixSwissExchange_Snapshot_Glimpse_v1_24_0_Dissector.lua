@@ -2884,7 +2884,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.fields = fun
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3312,7 +3312,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.fields = func
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

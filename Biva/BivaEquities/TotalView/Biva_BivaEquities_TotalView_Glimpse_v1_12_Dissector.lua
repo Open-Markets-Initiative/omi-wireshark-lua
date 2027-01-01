@@ -3190,7 +3190,7 @@ biva_bivaequities_totalview_glimpse_v1_12.login_accepted_packet.fields = functio
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = biva_bivaequities_totalview_glimpse_v1_12.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = biva_bivaequities_totalview_glimpse_v1_12.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -3618,7 +3618,7 @@ biva_bivaequities_totalview_glimpse_v1_12.login_request_packet.fields = function
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = biva_bivaequities_totalview_glimpse_v1_12.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = biva_bivaequities_totalview_glimpse_v1_12.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

@@ -132,7 +132,7 @@ omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.fill_price = ProtoField.new(
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.fill_qty = ProtoField.new("Fill Qty", "nseindia.nsecm.orderentry.nnfdirect.v6.6.fillqty", ftypes.INT32, nil, nil, nil, "This field contains the traded volume")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.filler = ProtoField.new("Filler", "nseindia.nsecm.orderentry.nnfdirect.v6.6.filler", ftypes.BYTES)
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.filler_9 = ProtoField.new("Filler 9", "nseindia.nsecm.orderentry.nnfdirect.v6.6.filler9", ftypes.BYTES, nil, nil, nil, "Filler")
-omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.freeze_percent = ProtoField.new("Freeze Percent", "nseindia.nsecm.orderentry.nnfdirect.v6.6.freezepercent", ftypes.INT16, nil, nil, nil, "This field contains the volume freeze percent w.r.t")
+omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.freeze_percent = ProtoField.new("Freeze Percent", "nseindia.nsecm.orderentry.nnfdirect.v6.6.freezepercent", ftypes.DOUBLE, nil, nil, nil, "This field contains the volume freeze percent w.r.t")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.frozen = ProtoField.new("Frozen", "nseindia.nsecm.orderentry.nnfdirect.v6.6.frozen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "Order has resulted in a freeze awaiting approval")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.good_till_date_seconds_utc = ProtoField.new("GoodTillDate", "nseindia.nsecm.orderentry.nnfdirect.v6.6.goodtilldateseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
 omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.good_till_date_seconds = ProtoField.new("GoodTillDate", "nseindia.nsecm.orderentry.nnfdirect.v6.6.goodtilldateseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Good till date as an absolute date, in seconds since midnight January 1, 1980")
@@ -2699,11 +2699,17 @@ nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.display = function(value
   return "Freeze Percent: "..value
 end
 
+-- Translate: Freeze Percent
+nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.translate = function(raw)
+  return raw/10000
+end
+
 -- Dissect: Freeze Percent
 nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.dissect = function(buffer, offset, packet, parent)
   local length = nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.size
   local range = buffer(offset, length)
-  local value = nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.parse(range)
+  local raw = nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.parse(range)
+  local value = nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.translate(raw)
   local display = nseindia_nsecm_orderentry_nnfdirect_v6_6.freeze_percent.display(value, buffer, offset, packet, parent)
 
   tree.add(parent, omi_nseindia_nsecm_orderentry_nnfdirect_v6_6.fields.freeze_percent, range, value, display)

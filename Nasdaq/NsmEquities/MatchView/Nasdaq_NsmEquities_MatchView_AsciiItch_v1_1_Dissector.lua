@@ -650,7 +650,7 @@ end
 nasdaq_nsmequities_matchview_asciiitch_v1_1.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Timestamp: 8 Byte Ascii String
+  -- Timestamp: 8 Byte Unsigned Ascii String
   index, timestamp = nasdaq_nsmequities_matchview_asciiitch_v1_1.timestamp.dissect(buffer, index, packet, parent)
 
   -- Message Type: 1 Byte Ascii String Enum with 1 values

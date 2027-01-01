@@ -566,6 +566,13 @@ cboe_cxeequities_lastsale_asciipitch_v1_3.price.display = function(value, buffer
     return "Price: No Value"
   end
 
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 9 then
+    return "Price: "..text.." (expected 9 places)"
+  end
+
   return "Price: "..text
 end
 

@@ -90,7 +90,7 @@ omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculating_date 
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculation_of_redemption_price_end_date = ProtoField.new("Calculation Of Redemption Price End Date", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.calculationofredemptionpriceenddate", ftypes.STRING, nil, nil, nil, "Calculation of Redemption Price_End Date.")
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculation_of_redemption_price_start_date = ProtoField.new("Calculation Of Redemption Price Start Date", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.calculationofredemptionpricestartdate", ftypes.STRING, nil, nil, nil, "Calculation of Redemption Price_Start Date.")
-omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.equityderivatives.exture.v2.020.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
@@ -2441,8 +2441,7 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_of_redemption_pr
 end
 
 -----------------------------------------------------------------------
--- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
--- regular session: final calculation timestamp.
+-- Calculation Time: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time = {}
 
@@ -2453,7 +2452,18 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time.size = 6
 koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_equityderivatives_exture_v2_020.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -3394,7 +3404,6 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",

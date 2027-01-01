@@ -4026,7 +4026,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.login_accepted_packet.fields = function(buf
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_phlxoptions_orders_itch_v1_92.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_phlxoptions_orders_itch_v1_92.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Store Accepted Sequence Number Value
@@ -4452,7 +4452,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.login_request_packet.fields = function(buff
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_phlxoptions_orders_itch_v1_92.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_phlxoptions_orders_itch_v1_92.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

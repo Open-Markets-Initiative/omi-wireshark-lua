@@ -3571,7 +3571,7 @@ nasdaq_utp_snapshot_utp_v6_0.login_accepted_packet.fields = function(buffer, off
   -- Accepted Session: 10 Byte Ascii String
   index, accepted_session = nasdaq_utp_snapshot_utp_v6_0.accepted_session.dissect(buffer, index, packet, parent)
 
-  -- Accepted Sequence Number: 20 Byte Ascii String
+  -- Accepted Sequence Number: 20 Byte Unsigned Ascii String
   index, accepted_sequence_number = nasdaq_utp_snapshot_utp_v6_0.accepted_sequence_number.dissect(buffer, index, packet, parent)
 
   return index
@@ -5846,7 +5846,7 @@ nasdaq_utp_snapshot_utp_v6_0.login_request_packet.fields = function(buffer, offs
   -- Requested Session: 10 Byte Ascii String
   index, requested_session = nasdaq_utp_snapshot_utp_v6_0.requested_session.dissect(buffer, index, packet, parent)
 
-  -- Requested Sequence Number: 20 Byte Ascii String
+  -- Requested Sequence Number: 20 Byte Unsigned Ascii String
   index, requested_sequence_number = nasdaq_utp_snapshot_utp_v6_0.requested_sequence_number.dissect(buffer, index, packet, parent)
 
   return index

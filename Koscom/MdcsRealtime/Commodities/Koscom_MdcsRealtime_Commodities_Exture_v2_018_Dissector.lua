@@ -116,7 +116,7 @@ omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bond_index_id = ProtoFi
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.business_date = ProtoField.new("Business Date", "koscom.mdcsrealtime.commodities.exture.v2.018.businessdate", ftypes.STRING, nil, nil, nil, "Business Date.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.commodities.exture.v2.018.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.commodities.exture.v2.018.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
-omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.commodities.exture.v2.018.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.calculation_time = ProtoField.new("Calculation Time", "koscom.mdcsrealtime.commodities.exture.v2.018.calculationtime", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.commodities.exture.v2.018.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.commodities.exture.v2.018.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.commodities.exture.v2.018.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
@@ -3396,8 +3396,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.calculating_time.dissect = functio
 end
 
 -----------------------------------------------------------------------
--- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
--- regular session: final calculation timestamp.
+-- Calculation Time: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time = {}
 
@@ -3408,7 +3407,18 @@ koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.size = 6
 koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.parse = TvbRange.string
 
 -- Display: Calculation Time
+koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.labels = {
+  ["PREJJJ"] = "Calculation Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.display = function(value)
+  local label = koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time: "..value
   end
@@ -4239,7 +4249,6 @@ koscom_mdcsrealtime_commodities_exture_v2_018.currency_code_short.labels = {
   ["JPY"] = "Currency Code Short: Japanese Yen (JPY)",
   ["USD"] = "Currency Code Short: Us Dollar (USD)",
   ["HKD"] = "Currency Code Short: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code Short: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code Short: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code Short: Euro (EUR)",
   ["GBP"] = "Currency Code Short: British Pound (GBP)",

@@ -130,7 +130,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.futures_basis_price = ProtoFi
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.futures_basis_price_nullable = ProtoField.new("Futures Basis Price Nullable", "koscom.mdcsrealtime.koscom.exture.v1.20.futuresbasispricenullable", ftypes.DOUBLE, nil, nil, nil, "Futures basis price. Not calculated; set to '0'.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.fx_category = ProtoField.new("Fx Category", "koscom.mdcsrealtime.koscom.exture.v1.20.fxcategory", ftypes.STRING, nil, nil, nil, "1:KRW 2:USD 3:YEN 4:EURO 5:CNY 6:GBP 7:HKD 8:AUD 9:SGD 0:miscellaneous.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.high_price = ProtoField.new("High Price", "koscom.mdcsrealtime.koscom.exture.v1.20.highprice", ftypes.UINT32, nil, nil, nil, "High price.")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.hours = ProtoField.new("Hours", "koscom.mdcsrealtime.koscom.exture.v1.20.hours", ftypes.STRING, nil, nil, nil, "HHMMSS:During Market hours JUNJJJ:Market Closure.")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.hours = ProtoField.new("Hours", "koscom.mdcsrealtime.koscom.exture.v1.20.hours", ftypes.STRING, nil, nil, nil, "Calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index = ProtoField.new("Index", "koscom.mdcsrealtime.koscom.exture.v1.20.index", ftypes.DOUBLE, nil, nil, nil, "Current MKF Index value (999999.99, the decimal point written).")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index_id = ProtoField.new("Index Id", "koscom.mdcsrealtime.koscom.exture.v1.20.indexid", ftypes.STRING, nil, nil, nil, "MKF Bond Index identifier. Refer to the Code Table sheet.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.input_date = ProtoField.new("Input Date", "koscom.mdcsrealtime.koscom.exture.v1.20.inputdate", ftypes.STRING, nil, nil, nil, "YYYYMMDD.")
@@ -217,7 +217,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.subcategory = ProtoField.new(
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.subscription_time = ProtoField.new("Subscription Time", "koscom.mdcsrealtime.koscom.exture.v1.20.subscriptiontime", ftypes.STRING, nil, nil, nil, "Subscription time.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.tax_base_nav_as_of_the_day_before_the_previous_day = ProtoField.new("Tax Base Nav As Of The Day Before The Previous Day", "koscom.mdcsrealtime.koscom.exture.v1.20.taxbasenavasofthedaybeforethepreviousday", ftypes.DOUBLE, nil, nil, nil, "9999999V99 Information Category 03S: Fund unit, 05S: TU unit.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.theoretical_warrant_price = ProtoField.new("Theoretical Warrant Price", "koscom.mdcsrealtime.koscom.exture.v1.20.theoreticalwarrantprice", ftypes.DOUBLE, nil, nil, nil, "9(8)9V9(2).")
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.time = ProtoField.new("Time", "koscom.mdcsrealtime.koscom.exture.v1.20.time", ftypes.STRING, nil, nil, nil, "During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.")
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.time = ProtoField.new("Time", "koscom.mdcsrealtime.koscom.exture.v1.20.time", ftypes.STRING, nil, nil, nil, "Calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_danger_exposure_amount = ProtoField.new("Total Danger Exposure Amount", "koscom.mdcsrealtime.koscom.exture.v1.20.totaldangerexposureamount", ftypes.UINT64, nil, nil, nil, "Unit:Won.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_profit_index = ProtoField.new("Total Profit Index", "koscom.mdcsrealtime.koscom.exture.v1.20.totalprofitindex", ftypes.DOUBLE, nil, nil, nil, "Total profit index (10 ASCII digits with 4 implied decimal places). Standard 10,000.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_remaining_quantity_of_ask = ProtoField.new("Total Remaining Quantity Of Ask", "koscom.mdcsrealtime.koscom.exture.v1.20.totalremainingquantityofask", ftypes.UINT64, nil, nil, nil, "Total remaining quantity of ask.")
@@ -3710,7 +3710,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.high_price.dissect = function(buffer, of
 end
 
 -----------------------------------------------------------------------
--- Hours: HHMMSS:During Market hours JUNJJJ:Market Closure.
+-- Hours: Calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.hours = {}
 
@@ -3721,7 +3721,16 @@ koscom_mdcsrealtime_koscom_exture_v1_20.hours.size = 6
 koscom_mdcsrealtime_koscom_exture_v1_20.hours.parse = TvbRange.string
 
 -- Display: Hours
+koscom_mdcsrealtime_koscom_exture_v1_20.hours.labels = {
+  ["JUNJJJ"] = "Hours: Market Close (JUNJJJ)",
+}
+
 koscom_mdcsrealtime_koscom_exture_v1_20.hours.display = function(value)
+  local label = koscom_mdcsrealtime_koscom_exture_v1_20.hours.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Hours: "..value
   end
@@ -6597,7 +6606,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.theoretical_warrant_price.dissect = func
 end
 
 -----------------------------------------------------------------------
--- Time: During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.
+-- Time: Calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.time = {}
 
@@ -6608,7 +6617,17 @@ koscom_mdcsrealtime_koscom_exture_v1_20.time.size = 6
 koscom_mdcsrealtime_koscom_exture_v1_20.time.parse = TvbRange.string
 
 -- Display: Time
+koscom_mdcsrealtime_koscom_exture_v1_20.time.labels = {
+  ["PREJJJ"] = "Time: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Time: Market Close (JUNJJJ)",
+}
+
 koscom_mdcsrealtime_koscom_exture_v1_20.time.display = function(value)
+  local label = koscom_mdcsrealtime_koscom_exture_v1_20.time.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Time: "..value
   end

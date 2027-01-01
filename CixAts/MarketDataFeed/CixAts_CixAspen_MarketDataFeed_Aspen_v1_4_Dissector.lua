@@ -1974,7 +1974,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Market Day Identifier: 9 Byte Ascii String
+  -- Market Day Identifier: 9 Byte Unsigned Ascii String
   index, market_day_identifier = cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier.dissect(buffer, index, packet, parent)
 
   -- Feed Identifier: 1 Byte Ascii String Enum with 6 values

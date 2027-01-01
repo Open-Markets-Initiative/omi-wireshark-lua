@@ -174,7 +174,7 @@ omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.business_date = ProtoField.ne
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.calculating_date = ProtoField.new("Calculating Date", "koscom.mdcsrealtime.bonda.exture.v2.020.calculatingdate", ftypes.STRING, nil, nil, nil, "Calculation date in YYYYMMDD format.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.calculating_time = ProtoField.new("Calculating Time", "koscom.mdcsrealtime.bonda.exture.v2.020.calculatingtime", ftypes.STRING, nil, nil, nil, "Calculation time in HHMMSS plus two trailing spaces.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.calculation_time_long = ProtoField.new("Calculation Time Long", "koscom.mdcsrealtime.bonda.exture.v2.020.calculationtimelong", ftypes.STRING, nil, nil, nil, "Calculation Time.")
-omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.calculation_time_short = ProtoField.new("Calculation Time Short", "koscom.mdcsrealtime.bonda.exture.v2.020.calculationtimeshort", ftypes.STRING, nil, nil, nil, "Index calculation time. During market hours: HHMMSS (time:min:sec). End of the regular session: final calculation timestamp.")
+omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.calculation_time_short = ProtoField.new("Calculation Time Short", "koscom.mdcsrealtime.bonda.exture.v2.020.calculationtimeshort", ftypes.STRING, nil, nil, nil, "Index calculation time as HHMMSS, or a session code.")
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.call_re_investment_index_weight = ProtoField.new("Call Re Investment Index Weight", "koscom.mdcsrealtime.bonda.exture.v2.020.callreinvestmentindexweight", ftypes.DOUBLE, nil, nil, nil, "Weighted call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.call_reinvestment_index_krx = ProtoField.new("Call Re-Investment Index Krx", "koscom.mdcsrealtime.bonda.exture.v2.020.callreinvestmentindexkrx", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index value (16 ASCII digits with 6 implied decimal places).")
 omi_koscom_mdcsrealtime_bonda_exture_v2_020.fields.call_reinvestment_index_ktb = ProtoField.new("Call Re-Investment Index Ktb", "koscom.mdcsrealtime.bonda.exture.v2.020.callreinvestmentindexktb", ftypes.DOUBLE, nil, nil, nil, "Call re-investment index (11 ASCII digits with 4 implied decimal places).")
@@ -5921,8 +5921,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_long.dissect = function
 end
 
 -----------------------------------------------------------------------
--- Calculation Time Short: Index calculation time. During market hours: HHMMSS (time:min:sec). End
--- of the regular session: final calculation timestamp.
+-- Calculation Time Short: Index calculation time as HHMMSS, or a session code.
 
 koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short = {}
 
@@ -5933,7 +5932,18 @@ koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short.size = 6
 koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short.parse = TvbRange.string
 
 -- Display: Calculation Time Short
+koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short.labels = {
+  ["PREJJJ"] = "Calculation Time Short: Pre-Opening (PREJJJ)",
+  ["JUNJJJ"] = "Calculation Time Short: Market Close (JUNJJJ)",
+  ["EXTJJJ"] = "Calculation Time Short: Off-Hours Close (EXTJJJ)",
+}
+
 koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short.display = function(value)
+  local label = koscom_mdcsrealtime_bonda_exture_v2_020.calculation_time_short.labels[value]
+  if label then
+    return label
+  end
+
   if #value < 6 then
     return "Calculation Time Short: "..value
   end
@@ -7443,7 +7453,6 @@ koscom_mdcsrealtime_bonda_exture_v2_020.currency_code.labels = {
   ["JPY"] = "Currency Code: Japanese Yen (JPY)",
   ["USD"] = "Currency Code: Us Dollar (USD)",
   ["HKD"] = "Currency Code: Hong Kong Dollar (HKD)",
-  ["TWD"] = "Currency Code: Taiwan Dollar (TWD)",
   ["CNY"] = "Currency Code: Chinese Yuan (CNY)",
   ["EUR"] = "Currency Code: Euro (EUR)",
   ["GBP"] = "Currency Code: British Pound (GBP)",

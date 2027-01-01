@@ -777,6 +777,13 @@ cboe_bxeequities_lastsale_asciipitch_v1_9.notional_amount.display = function(val
     return "Notional Amount: No Value"
   end
 
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 9 then
+    return "Notional Amount: "..text.." (expected 9 places)"
+  end
+
   return "Notional Amount: "..text
 end
 
@@ -1007,6 +1014,13 @@ cboe_bxeequities_lastsale_asciipitch_v1_9.price.display = function(value, buffer
 
   if text == nil then
     return "Price: No Value"
+  end
+
+  local point = text:find(".", 1, true)
+  local places = point and (#text - point) or 0
+
+  if places ~= 9 then
+    return "Price: "..text.." (expected 9 places)"
   end
 
   return "Price: "..text
